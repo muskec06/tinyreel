@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "timeline",
+ "still": false,
+ "turns": 8,
+ "cost": 0.08322,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 11.5s bg=#0a0f1d poster=4\ntext title 320,46 \"Project Milestones\" size=22 weight=700 anchor=middle fill=#f8fafc\ntext subhead 320,70 \"From initial concept to global scale\" size=12 weight=400 anchor=middle fill=#94a3b8\nfade title 0s..0.5s\nmove title 0s..0.5s from=0,-10\nfade subhead 0.2s..0.7s\nmove subhead 0.2s..0.7s from=0,-10\n\n# Background guide track\nline track 140,170 500,170 stroke=#1e293b width=3 cap=round\n\n# Connector 1 (2020 -> 2022)\nline conn1 140,170 320,170 stroke=#38bdf8 width=3 cap=round\ndraw conn1 3.5s..4.0s\n\n# Connector 2 (2022 -> 2024)\nline conn2 320,170 500,170 stroke=#a78bfa width=3 cap=round\ndraw conn2 6.8s..7.3s\n\n# --- 2020 Milestone ---\ncircle glow1 140,170 18 fill=#38bdf8 op=0.15\ncircle dot1 140,170 8 fill=#38bdf8\ncircle inner1 140,170 3 fill=#ffffff\ntext yr1 140,138 \"2020\" size=18 weight=700 anchor=middle fill=#38bdf8\nrect card1 65,198 150x58 r=10 fill=#111827 stroke=#38bdf8 width=1.5 op=0.9\ntext lbl1_title 140,222 \"Platform Launch\" size=13 weight=700 anchor=middle fill=#ffffff\ntext lbl1_desc 140,240 \"First public release\" size=11 weight=400 anchor=middle fill=#94a3b8\n\nscale glow1 0.5s..0.9s 0..1 ease=back\nscale dot1 0.5s..0.9s 0..1 ease=back\nscale inner1 0.5s..0.9s 0..1 ease=back\nfade yr1 0.6s..1s\nmove yr1 0.6s..1s from=0,-8\nfade card1 0.7s..1.1s\nmove card1 0.7s..1.1s from=0,10\nfade lbl1_title 0.7s..1.1s\nmove lbl1_title 0.7s..1.1s from=0,10\nfade lbl1_desc 0.7s..1.1s\nmove lbl1_desc 0.7s..1.1s from=0,10\nsfx 0.5s pop\nsay 0.6s \"2020: Platform launch.\"\n\n# --- 2022 Milestone ---\ncircle glow2 320,170 18 fill=#a78bfa op=0.15\ncircle dot2 320,170 8 fill=#a78bfa\ncircle inner2 320,170 3 fill=#ffffff\ntext yr2 320,138 \"2022\" size=18 weight=700 anchor=middle fill=#a78bfa\nrect card2 245,198 150x58 r=10 fill=#111827 stroke=#a78bfa width=1.5 op=0.9\ntext lbl2_title 320,222 \"Global Expansion\" size=13 weight=700 anchor=middle fill=#ffffff\ntext lbl2_desc 320,240 \"Over fifty countries\" size=11 weight=400 anchor=middle fill=#94a3b8\n\nscale glow2 4.0s..4.4s 0..1 ease=back\nscale dot2 4.0s..4.4s 0..1 ease=back\nscale inner2 4.0s..4.4s 0..1 ease=back\nfade yr2 4.1s..4.5s\nmove yr2 4.1s..4.5s from=0,-8\nfade card2 4.2s..4.6s\nmove card2 4.2s..4.6s from=0,10\nfade lbl2_title 4.2s..4.6s\nmove lbl2_title 4.2s..4.6s from=0,10\nfade lbl2_desc 4.2s..4.6s\nmove lbl2_desc 4.2s..4.6s from=0,10\nsfx 4.0s pop\nsay 4.1s \"2022: Global expansion.\"\n\n# --- 2024 Milestone ---\ncircle glow3 500,170 18 fill=#34d399 op=0.15\ncircle dot3 500,170 8 fill=#34d399\ncircle inner3 500,170 3 fill=#ffffff\ntext yr3 500,138 \"2024\" size=18 weight=700 anchor=middle fill=#34d399\nrect card3 425,198 150x58 r=10 fill=#111827 stroke=#34d399 width=1.5 op=0.9\ntext lbl3_title 500,222 \"Next-Gen Scale\" size=13 weight=700 anchor=middle fill=#ffffff\ntext lbl3_desc 500,240 \"Ten million users\" size=11 weight=400 anchor=middle fill=#94a3b8\n\nscale glow3 7.3s..7.7s 0..1 ease=back\nscale dot3 7.3s..7.7s 0..1 ease=back\nscale inner3 7.3s..7.7s 0..1 ease=back\nfade yr3 7.4s..7.8s\nmove yr3 7.4s..7.8s from=0,-8\nfade card3 7.5s..7.9s\nmove card3 7.5s..7.9s from=0,10\nfade lbl3_title 7.5s..7.9s\nmove lbl3_title 7.5s..7.9s from=0,10\nfade lbl3_desc 7.5s..7.9s\nmove lbl3_desc 7.5s..7.9s from=0,10\nsfx 7.3s pop\nsfx 7.8s chime\nsay 7.4s \"2024: Scaling to new heights.\"",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Timeline with three ordered dots, years and labels is clear and balanced; the subtitle sits below the cards without overlap, though the small subtext is slightly tiny and the layout leaves some empty space.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   9.2
+  ],
+  "cost": 0.0026
+ }
+}

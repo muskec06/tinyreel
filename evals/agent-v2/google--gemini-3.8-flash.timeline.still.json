@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "timeline",
+ "still": true,
+ "turns": 12,
+ "cost": 0.10565,
+ "builds": 4,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 9s bg=#0b1120 poster=4 sub=words\nsay 0.6s \"2020: Remote work begins.\" rate=175\nsay 3.2s \"2022: Hybrid work emerges.\" rate=175\nsay 5.8s \"2024: The AI boom arrives.\" rate=175\n",
+ "judge": {
+  "layout": 2,
+  "text": 4,
+  "brief": 1,
+  "score": 2.33,
+  "note": "Both frames show only a subtitle on an empty dark background; no timeline, dots or labels are visible.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   7.2
+  ],
+  "cost": 0.00228
+ }
+}

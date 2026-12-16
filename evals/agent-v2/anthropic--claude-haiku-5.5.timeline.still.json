@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "timeline",
+ "still": true,
+ "turns": 4,
+ "cost": 0.00279,
+ "builds": 1,
+ "stills": 2,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=3\nline axis 60,180 580,180 stroke=#3a4a6b width=4 cap=round\ndraw axis 0s..0.6s\ncircle d1 160,180 10 fill=#4cc9f0\ncircle d2 320,180 10 fill=#4cc9f0\ncircle d3 480,180 10 fill=#4cc9f0\nscale d1 0.6s..1s 0..1 ease=back\nscale d2 1.6s..2s 0..1 ease=back\nscale d3 2.6s..3s 0..1 ease=back\ntext y1 160,140 \"2020\" size=24 weight=700 anchor=middle fill=#ffffff\ntext y2 320,140 \"2022\" size=24 weight=700 anchor=middle fill=#ffffff\ntext y3 480,140 \"2024\" size=24 weight=700 anchor=middle fill=#ffffff\ntext l1 160,220 \"Launch\" size=16 anchor=middle fill=#9fb3d1\ntext l2 320,220 \"Growth\" size=16 anchor=middle fill=#9fb3d1\ntext l3 480,220 \"Expansion\" size=16 anchor=middle fill=#9fb3d1\nfade y1 0.9s..1.3s\nmove y1 0.9s..1.3s from=0,10\nfade l1 1.0s..1.4s\nfade y2 1.9s..2.3s\nmove y2 1.9s..2.3s from=0,10\nfade l2 2.0s..2.4s\nfade y3 2.9s..3.3s\nmove y3 2.9s..3.3s from=0,10\nfade l3 3.0s..3.4s\nsfx 0.6s pop\nsfx 1.6s pop\nsfx 2.6s pop",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 5,
+  "score": 5,
+  "note": "Clean timeline with three evenly spaced dots, years and labels; the first frame shows the 2024 entry still dimmed and the later frame shows all three, so the sequential reveal works.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   4.8
+  ],
+  "cost": 0.00255
+ }
+}

@@ -1,6 +1,8 @@
 # Agent loop eval
 
-Models drive the tinyreel MCP server through OpenRouter tool calling (temperature 0, up to 12 turns), once with build/check/guide only and once also with `tinyreel_still`, which returns a frame as an image. Briefs: bars, timeline, request from evals/prompts.jsonl. "Warnings left" counts warnings in the last successful build. Runs in evals/agent/. Regenerate: `node tools/agent-eval.mjs --write`.
+Models drive the tinyreel MCP server through OpenRouter tool calling (temperature 0, up to 12 turns), once with build/check/guide only and once also with `tinyreel_still`, which returns a frame as an image. Briefs: bars, timeline, request from evals/prompts.jsonl. "Warnings left" counts warnings in the last successful build. Regenerate: `node tools/agent-eval.mjs --write`.
+
+## Phase 7 runs (evals/agent/)
 
 | model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -12,3 +14,20 @@ Models drive the tinyreel MCP server through OpenRouter tool calling (temperatur
 | openai/gpt-6.2-sol | with still | 3 | 3 | 0.00 | 6.0 | 12 | $0.0391 |
 
 With `tinyreel_still`, Claude Haiku 5.5 and GPT-6.2 Sol looked at frames in every run and rebuilt after looking in 5 of 6 (builds 6 → 14 across the six runs); runs cost about 2.3–2.7× more. Gemini 3.8 Flash rebuilds until the turn limit either way. Every run ended with a built file. Whether the frames made the videos better is not scored here.
+
+## Phase 9 runs with a judge (evals/agent-v2/)
+
+Same setup; each run keeps its last built scene, and tools/agent-judge.mjs scores two frames of it.
+
+| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) | judge score (1–5, mean) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | build only | 3 | 3 | 0.00 | 4.0 | 0 | $0.0026 | 3.89 |
+| anthropic/claude-haiku-5.5 | with still | 3 | 3 | 0.00 | 4.7 | 8 | $0.0044 | 4.33 |
+| google/gemini-3.8-flash | build only | 3 | 3 | 0.00 | 9.3 | 0 | $0.0703 | 4.11 |
+| google/gemini-3.8-flash | with still | 3 | 3 | 0.00 | 12.0 | 6 | $0.0907 | 3.78 |
+| openai/gpt-6.2-sol | build only | 3 | 3 | 0.00 | 3.0 | 0 | $0.0160 | 2.67 |
+| openai/gpt-6.2-sol | with still | 3 | 3 | 0.00 | 6.0 | 12 | $0.0389 | 4.56 |
+
+Judge: Claude Sonnet 5.5 (not one of the three agents), temperature 0, rubric in tools/agent-judge.mjs (layout, text, brief; 1–5 each), two frames per run (poster and 80 %). Runs $0.67, judging $0.05.
+
+With frames the mean score rose from 3.56 to 4.22 (layout 3.44 → 4.22, text 3.33 → 4.22, brief 3.89 → 4.22). The gain is GPT-6.2 Sol (2.67 → 4.56) and Claude Haiku 5.5 (3.89 → 4.33). Without frames GPT wrote titles like `text title 64,62 "…"` in all three runs: `text` is centred on x by default, so the title ran off the left edge; with frames it saw this and fixed it every time. Gemini 3.8 Flash scored lower with frames (4.11 → 3.78): one timeline run hit the turn limit with both judged frames empty. Three runs per cell and one judge: a direction, not a precise number.

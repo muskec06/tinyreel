@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "request",
+ "still": true,
+ "turns": 12,
+ "cost": 0.11513,
+ "builds": 2,
+ "stills": 3,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0b1120 poster=4 sub=words\n\n# Header\ntext title 320,42 \"Client - Server - Database\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext subtitle 320,62 \"REQUEST & RESPONSE LIFECYCLE\" size=10 weight=600 anchor=middle fill=#64748b font=mono\n\n# Connection tracks\nrect trk1 155,148 120x4 r=2 fill=#1e293b\nline trk1_d 155,150 275,150 stroke=#38bdf8 width=1.5 dash=4,6 op=0.5\nrect trk2 365,148 120x4 r=2 fill=#1e293b\nline trk2_d 365,150 485,150 stroke=#34d399 width=1.5 dash=4,6 op=0.5\n\n# Node 1: Client\nrect u_card 65,95 90x100 r=18 fill=#0f172a stroke=#38bdf8 width=2\nicon u_icon 110,135 user size=36 stroke=#38bdf8\ntext u_lbl 110,175 \"Client\" size=13 weight=700 anchor=middle fill=#f8fafc\ntext u_sub 110,216 \"Browser\" size=11 weight=500 anchor=middle fill=#64748b\n\n# Node 2: Server\nrect s_card 275,95 90x100 r=18 fill=#0f172a stroke=#818cf8 width=2\nicon s_icon 320,135 server size=36 stroke=#818cf8\ntext s_lbl 320,175 \"Server\" size=13 weight=700 anchor=middle fill=#f8fafc\ntext s_sub 320,216 \"API Gateway\" size=11 weight=500 anchor=middle fill=#64748b\n\n# Node 3: Database\nrect d_card 485,95 90x100 r=18 fill=#0f172a stroke=#34d399 width=2\nicon d_icon 530,135 database size=36 stroke=#34d399\ntext d_lbl 530,175 \"Database\" size=13 weight=700 anchor=middle fill=#f8fafc\ntext d_sub 530,216 \"PostgreSQL\" size=11 weight=500 anchor=middle fill=#64748b\n\n# Appear animations for nodes\nfade u_card,u_icon,u_lbl,u_sub 0s..0.4s\nfade s_card,s_icon,s_lbl,s_sub 0.2s..0.6s\nfade d_card,d_icon,d_lbl,d_sub 0.4s..0.8s\n\n# Packet 1: Client -> Server (Request)\nrect req1 141,138 68x24 r=12 fill=#0284c7 stroke=#38bdf8 width=1.5\ntext req1_t 175,154 \"GET →\" size=11 weight=700 anchor=middle fill=#ffffff\nshow req1,req1_t 0.6s\nhide req1,req1_t 2.1s\nmove req1,req1_t 0.6s..2.0s to=80,0 ease=inout\nsfx 0.6s pop\n\n# Server ping 1\ncircle s_glow 320,145 48 fill=none stroke=#818cf8 width=2 op=0\nfade s_glow 2.0s..2.2s 0..1\nscale s_glow 2.0s..2.5s 0.8..1.25\nfade s_glow 2.3s..2.6s 1..0\nsfx 2.1s click\n\n# Packet 2: Server -> DB (Query)\nrect req2 346,138 78x24 r=12 fill=#4f46e5 stroke=#818cf8 width=1.5\ntext req2_t 385,154 \"QUERY →\" size=11 weight=700 anchor=middle fill=#ffffff\nshow req2,req2_t 2.5s\nhide req2,req2_t 4.0s\nmove req2,req2_t 2.5s..3.9s to=80,0 ease=inout\nsfx 2.5s whoosh\n\n# DB ping\ncircle d_glow 530,145 48 fill=none stroke=#34d399 width=2 op=0\nfade d_glow 3.9s..4.1s 0..1\nscale d_glow 3.9s..4.4s 0.8..1.25\nfade d_glow 4.2s..4.5s 1..0\nsfx 4.0s beep\n\n# Packet 3: DB -> Server (Data)\nrect res1 429,138 72x24 r=12 fill=#059669 stroke=#34d399 width=1.5\ntext res1_t 465,154 \"← DATA\" size=11 weight=700 anchor=middle fill=#ffffff\nshow res1,res1_t 4.4s\nhide res1,res1_t 5.8s\nmove res1,res1_t 4.4s..5.6s to=-80,0 ease=inout\nsfx 4.4s pop\n\n# Server ping 2\ncircle s_glow2 320,145 48 fill=none stroke=#818cf8 width=2 op=0\nfade s_glow2 5.6s..5.8s 0..1\nscale s_glow2 5.6s..6.1s 0.8..1.25\nfade s_glow2 5.9s..6.2s 1..0\nsfx 5.6s click\n\n# Packet 4: Server -> Client (Response)\nrect res2 214,138 82x24 r=12 fill=#0284c7 stroke=#38bdf8 width=1.5\ntext res2_t 255,154 \"← 200 OK\" size=11 weight=700 anchor=middle fill=#ffffff\nshow res2,res2_t 5.9s\nhide res2,res2_t 7.2s\nmove res2,res2_t 5.9s..7.1s to=-80,0 ease=inout\nsfx 5.9s whoosh\n\n# Client ping at completion\ncircle u_glow 110,145 48 fill=none stroke=#38bdf8 width=2 op=0\nfade u_glow 7.1s..7.3s 0..1\nscale u_glow 7.1s..7.6s 0.8..1.25\nfade u_glow 7.4s..7.7s 1..0\nsfx 7.1s chime\n\n# Voiceover\nsay 0.4s \"A user request hits the server.\" rate=175\nsay 2.5s \"The server queries the database,\" rate=175\nsay 4.8s \"and sends the response back.\" rate=175\n",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Clear icon-based client→server→database flow with subtitles; the QUERY pill overlaps the database box edge in frame 1, and the small gray sublabels are low contrast.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   6.4
+  ],
+  "cost": 0.00252
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "bars",
+ "still": true,
+ "turns": 6,
+ "cost": 0.03338,
+ "builds": 2,
+ "stills": 4,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 7s bg=#101827 poster=5\ntext title 45,42 \"Monthly totals\" size=27 weight=700 anchor=start fill=#f4f7ff\ntext kicker 594,40 \"JAN–APR\" size=12 weight=700 anchor=end fill=#aebcd3\nline g24 79,90 593,90 stroke=#33435b\nline g18 79,130 593,130 stroke=#33435b\nline g12 79,170 593,170 stroke=#33435b\nline g6 79,210 593,210 stroke=#33435b\ntext y24 66,95 \"24\" size=13 anchor=end fill=#aebcd3\ntext y18 66,135 \"18\" size=13 anchor=end fill=#aebcd3\ntext y12 66,175 \"12\" size=13 anchor=end fill=#aebcd3\ntext y6 66,215 \"6\" size=13 anchor=end fill=#aebcd3\ntext y0 66,255 \"0\" size=13 anchor=end fill=#aebcd3\nrect jan 108,170 72x80 r=3 fill=#86aaff\nrect feb 237,130 72x120 r=3 fill=#86aaff\nrect mar 366,190 72x60 r=3 fill=#86aaff\nrect apr 495,90 72x160 r=3 fill=#54e3b4\nline baseline 79,250 593,250 stroke=#687b98\ntext janlab 144,275 \"Jan\" size=15 anchor=middle fill=#d7e0f2\ntext feblab 273,275 \"Feb\" size=15 anchor=middle fill=#d7e0f2\ntext marlab 402,275 \"Mar\" size=15 anchor=middle fill=#d7e0f2\ntext aprlab 531,275 \"Apr\" size=15 weight=700 anchor=middle fill=#54e3b4\ntext janval 144,158 \"12\" size=16 weight=700 anchor=middle fill=#f4f7ff\ntext febval 273,118 \"18\" size=16 weight=700 anchor=middle fill=#f4f7ff\ntext marval 402,185 \"9\" size=16 weight=700 anchor=middle fill=#f4f7ff\ntext aprval 531,78 \"24\" size=17 weight=700 anchor=middle fill=#54e3b4\nscale jan 0.35s..1.05s 0..1 axis=y origin=144,250\nscale feb 1.2s..1.9s 0..1 axis=y origin=273,250\nscale mar 2.05s..2.75s 0..1 axis=y origin=402,250\nscale apr 2.9s..3.7s 0..1 axis=y origin=531,250\nfade janval 0.95s..1.12s 0..1\nfade febval 1.8s..1.97s 0..1\nfade marval 2.65s..2.82s 0..1\nfade aprval 3.6s..3.8s 0..1\nsay 3.85s \"April had the highest total: twenty-four.\"",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 4,
+  "score": 4.67,
+  "note": "Clean, balanced chart with correct values and the best month (April) highlighted, and the subtitle names it; the poster frame is already fully grown, so the one-after-another growth cannot be seen.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5,
+   5.6
+  ],
+  "cost": 0.00257
+ }
+}

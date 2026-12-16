@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "bars",
+ "still": true,
+ "turns": 4,
+ "cost": 0.0023,
+ "builds": 2,
+ "stills": 2,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=5\ntext title 320,50 \"Monthly results\" size=24 weight=700 anchor=middle\nchart c 90,80 460x230 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr\nscale c-1 0s..0.6s 0..1 origin=320,310\nscale c-2 0.7s..1.3s 0..1 origin=320,310\nscale c-3 1.4s..2s 0..1 origin=320,310\nscale c-4 2.1s..2.8s 0..1 origin=320,310\ncolor c-4 3s #f5b942\nsay 0.3s \"The bars grow month by month. April is the best, with 24.\"",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Clean balanced chart with the best month highlighted in yellow and a readable subtitle; the poster frame already shows all bars fully grown and its subtitle is dim, but the content matches the brief.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5,
+   4.8
+  ],
+  "cost": 0.00258
+ }
+}

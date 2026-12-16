@@ -4,7 +4,8 @@
 //
 // Agent loop eval: models drive the tinyreel MCP server (OpenRouter tool calling), with and without tinyreel_still.
 // Records turns, cost, builds, frames looked at and warnings left in the last build; writes bench/AGENT.md.
-//   NODE_USE_ENV_PROXY=1 node tools/agent-eval.mjs [--max-usd 1] [--models a/b,c/d] [--briefs bars,timeline]
+//   NODE_USE_ENV_PROXY=1 node tools/agent-eval.mjs [--max-usd 1] [--models a/b,c/d] [--briefs bars,timeline] [--dir evals/agent]
+// Runs keep the last scene that built (`reel`), so tools/agent-judge.mjs can score it.
 //   node tools/agent-eval.mjs --write        (table from saved runs in evals/agent/)
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ import { loadBriefs } from './eval.mjs';
 
 const a = process.argv.slice(2), opt = (f, d) => (a.includes(f) ? a[a.indexOf(f) + 1] : d);
 const MODELS = opt('--models', 'anthropic/claude-haiku-5.5,openai/gpt-6.2-sol,google/gemini-3.8-flash').split(',');
-const BRIEFS = opt('--briefs', 'bars,timeline,request').split(','), MAX = +opt('--max-usd', 1), DIR = 'evals/agent';
+const BRIEFS = opt('--briefs', 'bars,timeline,request').split(','), MAX = +opt('--max-usd', 1), DIR = opt('--dir', 'evals/agent');
 
 /** One agent run: returns { turns, cost, builds, stills, warnings, built, error }. */
 async function run(model, brief, withStill) {
@@ -47,7 +48,7 @@ async function run(model, brief, withStill) {
         const img = res2.content.find((x) => x.type === 'image'), txt = res2.content.filter((x) => x.type === 'text').map((x) => x.text).join('\n');
         if (c.function.name === 'tinyreel_build') {
           r.builds++;
-          if (!res2.isError) { r.built = true; const w = /\nwarnings:\n([\s\S]*?)(\nnotes|$)/.exec(txt); r.warnings = w ? w[1].split('\n').filter((l) => /^line \d+/.test(l) && !/no voice engine/.test(l)).length : 0; }
+          if (!res2.isError) { r.built = true; r.reel = String(args.reel ?? ''); const w = /\nwarnings:\n([\s\S]*?)(\nnotes|$)/.exec(txt); r.warnings = w ? w[1].split('\n').filter((l) => /^line \d+/.test(l) && !/no voice engine/.test(l)).length : 0; }
         }
         if (c.function.name === 'tinyreel_still' && img) r.stills++;
         messages.push({ role: 'tool', tool_call_id: c.id, content: txt + (img ? '\n(the frame follows as an image)' : '') });
@@ -77,13 +78,18 @@ if (!a.includes('--write')) {
   }
 }
 
-// table from saved runs
-const runs = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(DIR, f), 'utf8'))) : [];
-const rows = ['| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) |', '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'];
-for (const model of [...new Set(runs.map((r) => r.model))].sort()) for (const still of [false, true]) {
-  const g = runs.filter((r) => r.model === model && r.still === still), n = g.length, mean = (k) => (n ? g.reduce((s, r) => s + (r[k] ?? 0), 0) / n : 0);
-  if (n) rows.push(`| ${model} | ${still ? 'with still' : 'build only'} | ${n} | ${g.filter((r) => r.built).length} | ${mean('warnings').toFixed(2)} | ${mean('turns').toFixed(1)} | ${g.reduce((s, r) => s + r.stills, 0)} | $${mean('cost').toFixed(4)} |`);
+// tables from saved runs: phase 7 (evals/agent) and phase 9 (evals/agent-v2, with the final scene and a judge score)
+function table(dir) {
+  const runs = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))) : [];
+  const judged = runs.some((r) => r.judge), mean = (g, f) => (g.length ? g.reduce((s, r) => s + (f(r) ?? 0), 0) / g.length : 0);
+  const rows = [`| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) |${judged ? ' judge score (1–5, mean) |' : ''}`, `| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |${judged ? ' ---: |' : ''}`];
+  for (const model of [...new Set(runs.map((r) => r.model))].sort()) for (const still of [false, true]) {
+    const g = runs.filter((r) => r.model === model && r.still === still), j = g.filter((r) => r.judge);
+    if (g.length) rows.push(`| ${model} | ${still ? 'with still' : 'build only'} | ${g.length} | ${g.filter((r) => r.built).length} | ${mean(g, (r) => r.warnings).toFixed(2)} | ${mean(g, (r) => r.turns).toFixed(1)} | ${g.reduce((s, r) => s + r.stills, 0)} | $${mean(g, (r) => r.cost).toFixed(4)} |${judged ? ` ${j.length ? mean(j, (r) => r.judge.score).toFixed(2) : '–'} |` : ''}`);
+  }
+  return runs.length ? rows.join('\n') : '';
 }
-const md = rows.join('\n');
-console.log(md);
-if (a.includes('--write') || !a.includes('--no-write')) writeFileSync('bench/AGENT.md', `# Agent loop eval\n\nModels drive the tinyreel MCP server through OpenRouter tool calling (temperature 0, up to 12 turns), once with build/check/guide only and once also with \`tinyreel_still\`, which returns a frame as an image. Briefs: ${BRIEFS.join(', ')} from evals/prompts.jsonl. "Warnings left" counts warnings in the last successful build. Runs in evals/agent/. Regenerate: \`node tools/agent-eval.mjs --write\`.\n\n${md}\n${existsSync('evals/AGENT-NOTES.md') ? `\n${readFileSync('evals/AGENT-NOTES.md', 'utf8')}` : ''}`);
+const md = table('evals/agent'), md2 = table('evals/agent-v2');
+console.log(DIR === 'evals/agent' ? md : table(DIR));
+const notes = (f) => (existsSync(f) ? `\n${readFileSync(f, 'utf8')}` : '');
+if (a.includes('--write') || !a.includes('--no-write')) writeFileSync('bench/AGENT.md', `# Agent loop eval\n\nModels drive the tinyreel MCP server through OpenRouter tool calling (temperature 0, up to 12 turns), once with build/check/guide only and once also with \`tinyreel_still\`, which returns a frame as an image. Briefs: bars, timeline, request from evals/prompts.jsonl. "Warnings left" counts warnings in the last successful build. Regenerate: \`node tools/agent-eval.mjs --write\`.\n\n## Phase 7 runs (evals/agent/)\n\n${md}\n${notes('evals/AGENT-NOTES.md')}${md2 ? `\n## Phase 9 runs with a judge (evals/agent-v2/)\n\nSame setup; each run keeps its last built scene, and tools/agent-judge.mjs scores two frames of it.\n\n${md2}\n${notes('evals/AGENT-JUDGE-NOTES.md')}` : ''}`);

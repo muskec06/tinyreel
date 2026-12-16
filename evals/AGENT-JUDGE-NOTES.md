@@ -1,0 +1,3 @@
+Judge: Claude Sonnet 5.5 (not one of the three agents), temperature 0, rubric in tools/agent-judge.mjs (layout, text, brief; 1–5 each), two frames per run (poster and 80 %). Runs $0.67, judging $0.05.
+
+With frames the mean score rose from 3.56 to 4.22 (layout 3.44 → 4.22, text 3.33 → 4.22, brief 3.89 → 4.22). The gain is GPT-6.2 Sol (2.67 → 4.56) and Claude Haiku 5.5 (3.89 → 4.33). Without frames GPT wrote titles like `text title 64,62 "…"` in all three runs: `text` is centred on x by default, so the title ran off the left edge; with frames it saw this and fixed it every time. Gemini 3.8 Flash scored lower with frames (4.11 → 3.78): one timeline run hit the turn limit with both judged frames empty. Three runs per cell and one judge: a direction, not a precise number.

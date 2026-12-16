@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "request",
+ "still": false,
+ "turns": 8,
+ "cost": 0.07228,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0b132b poster=4\n\n# Title & header\ntext title 320,44 \"Client-Server Request Lifecycle\" size=20 weight=700 fill=#f8f9fa anchor=middle\ntext subtitle 320,68 \"How data flows across the web\" size=12 weight=400 fill=#64748b anchor=middle\n\n# Tracks between nodes\nline trk_req1 145,152 275,152 stroke=#1e293b width=3 dash=4,4\nline trk_req2 365,152 495,152 stroke=#1e293b width=3 dash=4,4\nline trk_res1 495,188 365,188 stroke=#1e293b width=3 dash=4,4\nline trk_res2 275,188 145,188 stroke=#1e293b width=3 dash=4,4\n\n# Step labels\ntext step1 210,138 \"1. Request\" size=11 weight=600 fill=#38bdf8 anchor=middle op=0\ntext step2 430,138 \"2. Query\" size=11 weight=600 fill=#34d399 anchor=middle op=0\ntext step3 430,212 \"3. Data\" size=11 weight=600 fill=#fbbf24 anchor=middle op=0\ntext step4 210,212 \"4. Response\" size=11 weight=600 fill=#38bdf8 anchor=middle op=0\n\n# Node cards\nrect card_user 55,115 90x110 r=14 fill=#141e33 stroke=#2c3e66 width=2\nicon ic_user 100,155 user size=38 stroke=#38bdf8 width=2\ntext lbl_user 100,202 \"User\" size=14 weight=600 fill=#e2e8f0 anchor=middle\n\nrect card_srv 275,115 90x110 r=14 fill=#141e33 stroke=#2c3e66 width=2\nicon ic_srv 320,155 server size=38 stroke=#34d399 width=2\ntext lbl_srv 320,202 \"Server\" size=14 weight=600 fill=#e2e8f0 anchor=middle\n\nrect card_db 495,115 90x110 r=14 fill=#141e33 stroke=#2c3e66 width=2\nicon ic_db 540,155 database size=38 stroke=#fbbf24 width=2\ntext lbl_db 540,202 \"Database\" size=14 weight=600 fill=#e2e8f0 anchor=middle\n\n# Pulse rings\nrect glow_user 51,111 98x118 r=18 stroke=#38bdf8 width=2 fill=none op=0\nrect glow_srv 271,111 98x118 r=18 stroke=#34d399 width=2 fill=none op=0\nrect glow_db 491,111 98x118 r=18 stroke=#fbbf24 width=2 fill=none op=0\n\n# Packets\ncircle pkt1 145,152 7 fill=#38bdf8 op=0\ncircle pkt2 365,152 7 fill=#34d399 op=0\ncircle pkt3 495,188 7 fill=#fbbf24 op=0\ncircle pkt4 275,188 7 fill=#38bdf8 op=0\n\n# Entrance\nfade card_user,ic_user,lbl_user 0s..0.4s\nfade card_srv,ic_srv,lbl_srv 0.15s..0.55s\nfade card_db,ic_db,lbl_db 0.3s..0.7s\n\n# Step 1: User to Server\nsay 0.4s \"A user request travels to the server,\"\nfade step1 0.5s..0.7s 0..1\nfade pkt1 0.6s..0.7s 0..1\nsfx 0.6s whoosh\nmove pkt1 0.6s..1.8s from=0,0 to=130,0\nfade pkt1 1.8s..1.9s 0\nsfx 1.8s beep\nfade glow_srv 1.8s..2.0s 0..1\nfade glow_srv 2.1s..2.3s 1..0\n\n# Step 2: Server to Database\nsay 2.8s \"queries the database,\"\nfade step2 2.4s..2.6s 0..1\nfade pkt2 2.5s..2.6s 0..1\nsfx 2.5s whoosh\nmove pkt2 2.5s..3.7s from=0,0 to=130,0\nfade pkt2 3.7s..3.8s 0\nsfx 3.7s chime\nfade glow_db 3.7s..3.9s 0..1\nfade glow_db 4.0s..4.2s 1..0\n\n# Step 3 & 4: Database to Server to User\nsay 4.3s \"and returns data back to the user.\"\nfade step3 4.2s..4.4s 0..1\nfade pkt3 4.2s..4.3s 0..1\nsfx 4.2s whoosh\nmove pkt3 4.2s..5.2s from=0,0 to=-130,0\nfade pkt3 5.2s..5.3s 0\nfade glow_srv 5.2s..5.4s 0..1\nfade glow_srv 5.5s..5.7s 1..0\n\nfade step4 5.5s..5.7s 0..1\nfade pkt4 5.5s..5.6s 0..1\nsfx 5.5s whoosh\nmove pkt4 5.5s..6.5s from=0,0 to=-130,0\nfade pkt4 6.5s..6.6s 0\nsfx 6.5s success\nfade glow_user 6.5s..6.8s 0..1\nfade glow_user 7.2s..7.6s 1..0",
+ "judge": {
+  "layout": 4,
+  "text": 3,
+  "brief": 3,
+  "score": 3.33,
+  "note": "Clean, balanced three-icon layout with readable labels, but the subtitle and subtitle are fairly small and the subtitle line under the title is dim; no visible request/response motion or arrows in either frame, so the flow is only implied by dotted lines.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   6.4
+  ],
+  "cost": 0.00276
+ }
+}

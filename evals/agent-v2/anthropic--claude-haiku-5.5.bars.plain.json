@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "bars",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00184,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=7 sub=words\nchart sales 80,40 480x260 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr\nscale sales-1 0.5s..1.2s 0..1 axis=y\nscale sales-2 1.4s..2.1s 0..1 axis=y\nscale sales-3 2.3s..3s 0..1 axis=y\nscale sales-4 3.2s..4s 0..1 axis=y\nsay 4.3s \"April was the best month, with 24.\"",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Clean, balanced bar chart with correct values and a subtitle naming April as best month; the month labels are slightly dim, and the frames show only the finished chart, not the sequential growth.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7,
+   6.4
+  ],
+  "cost": 0.00254
+ }
+}

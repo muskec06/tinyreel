@@ -2,6 +2,7 @@
 
 ## Unreleased
 - `tinyreel share scene.reel`: a playground link that carries the scene (deflate + base64url in the hash, same as the Share button; tools/share.mjs). Gallery scenes: 665–1,985 characters. docs/LANGUAGE.md: an "Open in the playground" link under every still.
+- Agent runs keep their last built scene; tools/agent-judge.mjs scores two frames with a judge model. 18 new runs (evals/agent-v2): 3.56 → 4.22 of 5 with frames (bench/AGENT.md); $0.72.
 - Playground: line numbers with error, warning and note marks; warnings and notes are listed too (before, only errors were), and clicking one selects its line. tools/playground-still.mjs checks a broken line gets its mark.
 - tools/stagger-savings.mjs also measures `prefix-*` wildcards: 0.24 % of answer tokens, so they were not added (D-036).
 

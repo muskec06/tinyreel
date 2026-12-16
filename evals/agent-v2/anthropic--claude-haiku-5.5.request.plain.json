@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00388,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=3 audio=small\nicon user 100,150 user size=64 stroke=#e6edf7\nicon server 320,150 server size=64 stroke=#e6edf7\nicon database 540,150 database size=64 stroke=#e6edf7\ntext lab1 100,215 \"User\" size=16 anchor=middle fill=#9fb3d1\ntext lab2 320,215 \"Server\" size=16 anchor=middle fill=#9fb3d1\ntext lab3 540,215 \"Database\" size=16 anchor=middle fill=#9fb3d1\nline a1 170,150 250,150 stroke=#5b6f94 width=3\nline a2 390,150 470,150 stroke=#5b6f94 width=3\ncircle req 100,150 8 fill=#f5b942\ncircle rep 540,262 7 fill=#4fd1a5\nfade user 0s..0.6s\nfade lab1 0s..0.6s\nfade server 1.2s..1.8s\nfade lab2 1.2s..1.8s\nfade a1 1s..1.5s\nfade database 2.6s..3.2s\nfade lab3 2.6s..3.2s\nfade a2 2.4s..2.9s\nshow req 1.4s\nmove req 1.5s..2.5s from=0,0 to=220,0 ease=inout\nmove req 3.6s..4.6s from=0,0 to=220,0 ease=inout\nhide req 5.3s\nshow rep 5.4s\nmove rep 5.4s..6.8s from=0,0 to=-440,0 ease=inout\nsay 0.3s \"A user sends a request.\"\nsay 2.6s \"The server asks the database.\"\nsay 5.2s \"The answer returns.\"",
+ "judge": {
+  "layout": 3,
+  "text": 4,
+  "brief": 3,
+  "score": 3.33,
+  "note": "The icons, labels and subtitles are clear and well placed. In the second frame the green dot sits below the User icon, off the connecting line, which looks like a motion error. The yellow dot in frame one also overlaps the server icon. The flow still reads as user to server to database and back.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   6.4
+  ],
+  "cost": 0.00282
+ }
+}

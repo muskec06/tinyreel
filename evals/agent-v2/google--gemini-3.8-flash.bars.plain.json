@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "bars",
+ "still": false,
+ "turns": 12,
+ "cost": 0.05535,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 9.5s bg=#0f172a poster=7.5\nrect card 70,30 500x280 r=16 fill=#1e293b\ntext title 320,62 \"Monthly Performance\" size=20 weight=700 anchor=middle fill=#f8fafc\nchart c 120,95 400x170 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr\nscale c-1 0.8s..1.8s 0..1 axis=y\nscale c-2 2.0s..3.0s 0..1 axis=y\nscale c-3 3.2s..4.2s 0..1 axis=y\nscale c-4 4.4s..5.4s 0..1 axis=y\nrect badge 435,88 70x24 r=12 fill=#22c55e\ntext badge_txt 470,104 \"BEST\" size=11 weight=700 fill=#ffffff anchor=middle\nfade badge 6.4s..6.8s\nfade badge_txt 6.4s..6.8s\nscale badge 6.4s..6.8s 0..1 ease=back\nscale badge_txt 6.4s..6.8s 0..1 ease=back\nsfx 0.8s pop\nsfx 2.0s pop\nsfx 3.2s pop\nsfx 4.4s chime\nsfx 6.4s success\nsay 0.4s \"Four months of results: twelve, eighteen, nine, and twenty-four.\"\nsay 6.5s \"April is clearly the best month.\"\n",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 4,
+  "score": 4.67,
+  "note": "Clean, balanced chart with the correct values, a BEST badge on April and a clear subtitle; the growth animation can't be judged because both frames look identical, though the poster frame already shows the final state.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7.5,
+   7.6
+  ],
+  "cost": 0.00258
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "bars",
+ "still": true,
+ "turns": 12,
+ "cost": 0.05121,
+ "builds": 3,
+ "stills": 3,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 9.5s bg=#0f172a poster=7 sub=dark,words\ntext title 320,40 \"Quarterly Growth\" size=22 weight=700 fill=#f8fafc anchor=middle\nchart c 100,75 440x195 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr\nfade c-v1 0.5s..1.0s\nscale c-1 0.5s..1.3s 0..1 axis=y\nfade c-v2 2.2s..2.7s\nscale c-2 2.2s..3.0s 0..1 axis=y\nfade c-v3 3.9s..4.4s\nscale c-3 3.9s..4.7s 0..1 axis=y\nfade c-v4 5.6s..6.1s\nscale c-4 5.6s..6.4s 0..1 axis=y\ncolor c-4 6.4s..6.9s #3b82f6>#10b981\nrect badge 440,48 90x24 r=12 fill=#10b981\ntext badge-t 485,64 \"★ BEST\" size=12 weight=700 fill=#ffffff anchor=middle\nscale badge 6.4s..6.8s 0..1 ease=back origin=485,60\nscale badge-t 6.4s..6.8s 0..1 ease=back origin=485,64\nsfx 0.5s pop\nsfx 2.2s pop\nsfx 3.9s pop\nsfx 5.6s pop\nsfx 6.4s chime\nsay 0.5s \"January reaches twelve.\"\nsay 2.2s \"February hits eighteen.\"\nsay 3.9s \"March drops to nine.\"\nsay 5.6s \"And April is our best month with twenty-four!\"\n",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 5,
+  "score": 4.67,
+  "note": "The chart is clean and balanced, the bars have correct values and April is highlighted as best with a badge; the subtitle is legible but its outlined style is slightly rough, and the poster frame already shows the full chart.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7,
+   7.6
+  ],
+  "cost": 0.00262
+ }
+}

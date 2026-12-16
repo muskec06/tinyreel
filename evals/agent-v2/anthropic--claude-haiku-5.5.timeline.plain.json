@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "timeline",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00202,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=5\nline axis 80,180 560,180 stroke=#3a4a6b width=4 cap=round\ndraw axis 0s..1s\ncircle d1 160,180 12 fill=#4fd1c5\ncircle d2 320,180 12 fill=#4fd1c5\ncircle d3 480,180 12 fill=#4fd1c5\nscale d1 1s..1.5s 0..1 ease=back\nscale d2 2s..2.5s 0..1 ease=back\nscale d3 3s..3.5s 0..1 ease=back\ntext y1 160,140 \"2020\" size=26 weight=700 fill=#ffffff anchor=middle\ntext y2 320,140 \"2022\" size=26 weight=700 fill=#ffffff anchor=middle\ntext y3 480,140 \"2024\" size=26 weight=700 fill=#ffffff anchor=middle\nfade y1 1s..1.5s\nfade y2 2s..2.5s\nfade y3 3s..3.5s\ntext l1 160,225 \"First release\" size=16 fill=#a0aec0 anchor=middle\ntext l2 320,225 \"Major update\" size=16 fill=#a0aec0 anchor=middle\ntext l3 480,225 \"Global launch\" size=16 fill=#a0aec0 anchor=middle\nfade l1 1.2s..1.7s\nfade l2 2.2s..2.7s\nfade l3 3.2s..3.7s",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 4,
+  "score": 4,
+  "note": "Clean, balanced timeline with three years, dots and short labels; the labels are a bit small and low-contrast, and both frames look identical so the sequential dot appearance isn't visible.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5,
+   4.8
+  ],
+  "cost": 0.00254
+ }
+}

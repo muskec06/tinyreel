@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "timeline",
+ "still": true,
+ "turns": 6,
+ "cost": 0.03328,
+ "builds": 2,
+ "stills": 4,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 6s bg=#101a26 poster=4.8\nrect panel 24,22 592x316 r=20 fill=#152333 stroke=#2c4053 width=1\nrect accent 56,58 23x3 r=1.5 fill=#79ecd0\ntext range 124,65 \"2020–2024\" anchor=middle size=13 weight=700 fill=#9db3c6 font=mono\ntext title 145,116 \"Timeline\" anchor=middle size=43 weight=700 fill=#f1f6fb\nline divider 56,143 584,143 stroke=#2c4053 width=1\nline rail 64,219 576,219 stroke=#3a5168 width=2 cap=round\nline progress1 120,219 320,219 stroke=#79ecd0 width=2 cap=round\nline progress2 320,219 520,219 stroke=#79ecd0 width=2 cap=round\ndraw progress1 1.35s..2.20s\ndraw progress2 2.95s..3.80s\ncircle ring1 120,219 13 fill=#152333 stroke=#79ecd0 width=1.5\ncircle dot1 120,219 7 fill=#79ecd0\ntext year1 120,193 \"2020\" anchor=middle size=26 weight=700 fill=#f1f6fb\ntext lab1 120,262 \"Start\" anchor=middle size=16 fill=#bacbda\ncircle ring2 320,219 13 fill=#152333 stroke=#79ecd0 width=1.5\ncircle dot2 320,219 7 fill=#79ecd0\ntext year2 320,193 \"2022\" anchor=middle size=26 weight=700 fill=#f1f6fb\ntext lab2 320,262 \"Midpoint\" anchor=middle size=16 fill=#bacbda\ncircle ring3 520,219 13 fill=#152333 stroke=#79ecd0 width=1.5\ncircle dot3 520,219 7 fill=#79ecd0\ntext year3 520,193 \"2024\" anchor=middle size=26 weight=700 fill=#f1f6fb\ntext lab3 520,262 \"End\" anchor=middle size=16 fill=#bacbda\nfade ring1,dot1,year1,lab1 0.60s..0.95s\nfade ring2,dot2,year2,lab2 2.20s..2.55s\nfade ring3,dot3,year3,lab3 3.80s..4.15s\nscale ring1,dot1 0.60s..0.95s 0..1 ease=back origin=120,219\nscale ring2,dot2 2.20s..2.55s 0..1 ease=back origin=320,219\nscale ring3,dot3 3.80s..4.15s 0..1 ease=back origin=520,219\nmove year1,lab1 0.60s..0.95s from=0,6\nmove year2,lab2 2.20s..2.55s from=0,6\nmove year3,lab3 3.80s..4.15s from=0,6",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 5,
+  "score": 5,
+  "note": "Clean, balanced timeline with 2020, 2022 and 2024 dots, each with a short label (Start, Midpoint, End), all legible. The dots appear in their final state in both frames, so the sequential reveal can't be confirmed.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4.8,
+   4.8
+  ],
+  "cost": 0.00273
+ }
+}

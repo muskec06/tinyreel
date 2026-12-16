@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "request",
+ "still": false,
+ "turns": 3,
+ "cost": 0.02143,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 720x400 8s bg=#0B1322 poster=3.25 audio=speech\ntext title 40,54 \"The request round trip\" size=32 weight=700 fill=#F1F5FF\ntext kicker 42,82 \"WEB BASICS  /  CLIENT–SERVER FLOW\" size=13 weight=700 fill=#9BAFCB\nline divider 40,100 680,100 stroke=#2C3D56 width=1\nline outA 200,164 288,164 stroke=#305A66 width=2\nline outB 432,164 520,164 stroke=#305A66 width=2\nline backA 200,209 288,209 stroke=#4B4169 width=2\nline backB 432,209 520,209 stroke=#4B4169 width=2\npath arrowA \"M245 158 L251 164 L245 170\" fill=none stroke=#6BA6AA width=2 cap=round join=round\npath arrowB \"M477 158 L483 164 L477 170\" fill=none stroke=#6BA6AA width=2 cap=round join=round\npath arrowC \"M483 203 L477 209 L483 215\" fill=none stroke=#A090C7 width=2 cap=round join=round\npath arrowD \"M251 203 L245 209 L251 215\" fill=none stroke=#A090C7 width=2 cap=round join=round\nrect person 56,126 144x132 r=18 fill=#16243A stroke=#344A68 width=2\nrect app 288,126 144x132 r=18 fill=#16243A stroke=#344A68 width=2\nrect store 520,126 144x132 r=18 fill=#16243A stroke=#344A68 width=2\nicon personIcon 128,181 user size=48 stroke=#C4D6F5\nicon appIcon 360,181 server size=48 stroke=#C4D6F5\nicon storeIcon 592,181 database size=48 stroke=#C4D6F5\ntext userLabel 128,235 \"USER\" size=16 weight=700 anchor=middle fill=#F1F5FF\ntext serverLabel 360,235 \"SERVER\" size=16 weight=700 anchor=middle fill=#F1F5FF\ntext dbLabel 592,235 \"DATABASE\" size=16 weight=700 anchor=middle fill=#F1F5FF\ncircle p1 207,164 7 fill=#65F2D3\nmove p1 0.65s..1.85s from=0,0 to=74,0 ease=inout\nshow p1 0.65s\nhide p1 1.86s\ncircle p2 439,164 7 fill=#65F2D3\nmove p2 2.48s..3.58s from=0,0 to=74,0 ease=inout\nshow p2 2.48s\nhide p2 3.59s\ncircle p3 513,209 7 fill=#C4A5FF\nmove p3 4.18s..5.28s from=0,0 to=-74,0 ease=inout\nshow p3 4.18s\nhide p3 5.29s\ncircle p4 281,209 7 fill=#C4A5FF\nmove p4 5.95s..7.1s from=0,0 to=-74,0 ease=inout\nshow p4 5.95s\nhide p4 7.11s\nrect status 174,280 372x48 r=24 fill=#121E31 stroke=#2C3D56 width=1\ntext step1 360,310 \"01  /  Send request\" size=19 anchor=middle weight=700 fill=#65F2D3\nhide step1 2.15s\ntext step2 360,310 \"02  /  Query database\" size=19 anchor=middle weight=700 fill=#65F2D3\nshow step2 2.15s\nhide step2 3.89s\ntext step3 360,310 \"03  /  Return data\" size=19 anchor=middle weight=700 fill=#C4A5FF\nshow step3 3.89s\nhide step3 5.68s\ntext step4 360,310 \"04  /  Send response\" size=19 anchor=middle weight=700 fill=#C4A5FF\nshow step4 5.68s\nhide step4 7.13s\ntext done 360,310 \"Response received\" size=19 anchor=middle weight=700 fill=#C4A5FF\nshow done 7.13s\nsay 0.15s \"You send a request.\" rate=170\nsay 2.15s \"The server queries the database.\" rate=175\nsay 3.92s \"The database returns the data.\" rate=175\nsay 5.72s \"The server sends you the response.\" rate=175",
+ "judge": {
+  "layout": 2,
+  "text": 2,
+  "brief": 4,
+  "score": 2.67,
+  "note": "The title is cut off at the left edge ('uest round trip' and a truncated breadcrumb), which hurts the layout and text; the icon flow diagram and narration subtitles otherwise match the brief well.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3.25,
+   6.4
+  ],
+  "cost": 0.00297
+ }
+}

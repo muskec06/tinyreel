@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "request",
+ "still": true,
+ "turns": 6,
+ "cost": 0.05002,
+ "builds": 2,
+ "stills": 4,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 800x450 8s bg=#101827 poster=2.8\nrect topaccent 48,39 24x3 r=1 fill=#60e8ff\ntext eyebrow 82,45 \"HOW THE WEB WORKS\" anchor=start size=13 weight=700 fill=#8fa6c4\ntext title 48,99 \"The request round trip\" anchor=start size=42 weight=700 fill=#f4f8ff\nrect card1 48,135 192x129 r=18 fill=#19263a stroke=#374b64 width=1\nrect card2 304,135 192x129 r=18 fill=#19263a stroke=#374b64 width=1\nrect card3 560,135 192x129 r=18 fill=#19263a stroke=#374b64 width=1\nrect rim1 48,135 192x129 r=18 fill=none stroke=#91efb1 width=2\nrect rim2 304,135 192x129 r=18 fill=none stroke=#60e8ff width=2\nrect rim3 560,135 192x129 r=18 fill=none stroke=#60e8ff width=2\nfade rim2 1.75s..2s 0..1\nfade rim2 2.2s..2.5s 1..0\nfade rim3 3.25s..3.55s 0..1\nfade rim3 4.15s..4.45s 1..0\nfade rim1 6.65s..7s 0..1\nicon i1 144,182 user size=43 stroke=#d6e6ff\nicon i2 400,182 server size=43 stroke=#d6e6ff\nicon i3 656,182 database size=43 stroke=#d6e6ff\ntext t1 144,239 \"User\" anchor=middle size=20 weight=700 fill=#f4f8ff\ntext t2 400,239 \"Server\" anchor=middle size=20 weight=700 fill=#f4f8ff\ntext t3 656,239 \"Database\" anchor=middle size=20 weight=700 fill=#f4f8ff\nline s1 144,264 144,354 stroke=#415672 width=2\nline s2 400,264 400,354 stroke=#415672 width=2\nline s3 656,264 656,354 stroke=#415672 width=2\nline outbound 144,302 656,302 stroke=#415672 width=2\nline inbound 144,354 656,354 stroke=#415672 width=2\nline track1 144,302 656,302 stroke=#60e8ff width=3\nline track2 656,354 144,354 stroke=#91efb1 width=3\nfade track1 0.55s..0.8s 0..1\nfade track1 3.75s..4.15s 1..0\nfade track2 4.05s..4.3s 0..1\npath arrows1 \"M265 295L275 302L265 309 M521 295L531 302L521 309\" fill=none stroke=#60e8ff width=3 cap=round join=round\npath arrows2 \"M279 347L269 354L279 361 M535 347L525 354L535 361\" fill=none stroke=#91efb1 width=3 cap=round join=round\nfade arrows1 0.55s..0.8s 0..1\nfade arrows1 3.75s..4.15s 1..0\nfade arrows2 4.05s..4.3s 0..1\ntext label1 126,307 \"Request\" anchor=end size=14 weight=700 fill=#60e8ff\ntext label2 126,359 \"Response\" anchor=end size=14 weight=700 fill=#91efb1\nfade label1 0.55s..0.8s 0.35..1\nfade label1 3.75s..4.15s 1..0.35\nfade label2 4.05s..4.3s 0.35..1\ncircle packet1 144,302 9 fill=#eefeff stroke=#0996b0 width=3\nfade packet1 0.55s..0.8s 0..1\nmove packet1 0.8s..1.95s from=0,0 to=256,0 ease=inout\nmove packet1 2.3s..3.55s from=0,0 to=256,0 ease=inout\nfade packet1 3.75s..4.1s 1..0\ncircle packet2 656,354 9 fill=#f2fff6 stroke=#2f9b64 width=3\nfade packet2 4.05s..4.3s 0..1\nmove packet2 4.3s..5.4s from=0,0 to=-256,0 ease=inout\nmove packet2 5.7s..6.9s from=0,0 to=-256,0 ease=inout\nsay 0.23s \"Your request goes to the server.\" rate=174\nsay 2.25s \"It asks the database for data.\" rate=172\nsay 4.15s \"The database sends data back.\" rate=168\nsay 5.9s \"The server responds to you.\" rate=170",
+ "judge": {
+  "layout": 4,
+  "text": 3,
+  "brief": 5,
+  "score": 4,
+  "note": "Clear icon-based flow of request and response with good balance; the poster subtitle is low-contrast grey and the 80% frame shows no subtitle, but the content matches the brief.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   2.8,
+   6.4
+  ],
+  "cost": 0.0033
+ }
+}
