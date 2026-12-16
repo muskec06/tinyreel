@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use tinyreel, please cite it as below."
+title: "tinyreel: picture, motion, subtitles and sound in one self-contained SVG"
+type: software
+authors:
+  - family-names: Keceli
+    given-names: Mustafa
+repository-code: "https://github.com/muskec06/tinyreel"
+url: "https://muskec06.github.io/tinyreel/"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-16
+keywords: [svg, video, audio, codec, mdct, llm, text-to-video]

@@ -1,0 +1,428 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="system-ui, sans-serif" data-duration="7" data-poster="3.6">
+<!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
+<style>.a{animation-duration:7s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
+@keyframes k0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}100%{opacity:1}}
+@keyframes k1{0%{transform:translate(0px,20px)}0.000%{transform:translate(0px,20px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.000%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+@keyframes k2{0%{opacity:0}5.714%{opacity:0}14.286%{opacity:1}100%{opacity:1}}
+@keyframes k3{0%{opacity:0}11.429%{opacity:0}20.000%{opacity:1}100%{opacity:1}}
+@keyframes k4{0%{transform:scale(0)}4.286%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes k5{0%{transform:scale(0)}7.143%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}12.857%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes k6{0%{transform:scale(0)}10.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}15.714%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes k7{0%{transform:scale(0)}12.857%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.571%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes k8{0%{transform:rotate(0deg)}17.143%{transform:rotate(0deg)}34.286%{transform:rotate(90deg)}100%{transform:rotate(90deg)}}
+@keyframes k9{0%{transform:translate(0px,0px)}17.143%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}34.286%{transform:translate(0px,-30px)}100%{transform:translate(0px,-30px)}}
+@keyframes k10{0%{fill:#c792ea}20.000%{fill:#c792ea}22.857%{fill:#82aaff}100%{fill:#82aaff}}
+@keyframes k11{0%{transform:scale(1)}34.286%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}40.000%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes k12{0%{transform:scale(1)}35.714%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}41.429%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes k13{0%{transform:scale(1)}37.143%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}42.857%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes k14{0%{transform:scale(1)}38.571%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}44.286%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes k15{0%{transform:scale(1,0)}37.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}42.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k16{0%{transform:scale(1,0)}37.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}42.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k17{0%{transform:scale(1,0)}38.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k18{0%{transform:scale(1,0)}38.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k19{0%{transform:scale(1,0)}38.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k20{0%{transform:scale(1,0)}39.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}44.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k21{0%{transform:scale(1,0)}39.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}44.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k22{0%{transform:scale(1,0)}40.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}45.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k23{0%{transform:scale(1,0)}40.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}45.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k24{0%{transform:scale(1,0)}41.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k25{0%{transform:scale(1,0)}41.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k26{0%{transform:scale(1,0)}41.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k27{0%{transform:scale(1,0)}42.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}47.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k28{0%{transform:scale(1,0)}42.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}47.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k29{0%{transform:scale(1,0)}43.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}48.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k30{0%{transform:scale(1,0)}43.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}48.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k31{0%{transform:scale(1,0)}44.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k32{0%{transform:scale(1,0)}44.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k33{0%{transform:scale(1,0)}44.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k34{0%{transform:scale(1,0)}45.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k35{0%{transform:scale(1,0)}45.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k36{0%{transform:scale(1,0)}46.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}51.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k37{0%{transform:scale(1,0)}46.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}51.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k38{0%{transform:scale(1,0)}47.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k39{0%{transform:scale(1,0)}47.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k40{0%{transform:scale(1,0)}47.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k41{0%{transform:scale(1,0)}48.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}53.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k42{0%{transform:scale(1,0)}48.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}53.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k43{0%{transform:scale(1,0)}49.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}54.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k44{0%{transform:scale(1,0)}49.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}54.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k45{0%{transform:scale(1,0)}50.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}55.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k46{0%{transform:scale(1,0)}50.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}55.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k47{0%{opacity:0.5}45.714%{opacity:0.5}48.714%{opacity:1}54.286%{opacity:0.5}54.286%{opacity:0.5}57.286%{opacity:1}62.857%{opacity:0.5}62.857%{opacity:0.5}65.857%{opacity:1}71.429%{opacity:0.5}71.429%{opacity:0.5}74.429%{opacity:1}80.000%{opacity:0.5}80.000%{opacity:0.5}83.000%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
+@keyframes k48{0%{opacity:0.5}45.714%{opacity:0.5}48.714%{opacity:1}54.286%{opacity:0.5}54.286%{opacity:0.5}57.286%{opacity:1}62.857%{opacity:0.5}62.857%{opacity:0.5}65.857%{opacity:1}71.429%{opacity:0.5}71.429%{opacity:0.5}74.429%{opacity:1}80.000%{opacity:0.5}80.000%{opacity:0.5}83.000%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
+@keyframes k49{0%{opacity:0.5}48.571%{opacity:0.5}51.571%{opacity:1}57.143%{opacity:0.5}57.143%{opacity:0.5}60.143%{opacity:1}65.714%{opacity:0.5}65.714%{opacity:0.5}68.714%{opacity:1}74.286%{opacity:0.5}74.286%{opacity:0.5}77.286%{opacity:1}82.857%{opacity:0.5}82.857%{opacity:0.5}85.857%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
+@keyframes k50{0%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes k51{0%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes k52{0%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes k53{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k54{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k55{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k56{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k57{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k58{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k59{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k60{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k61{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k62{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k63{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k64{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k65{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k66{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k67{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k68{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k69{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k70{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k71{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k72{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k73{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k74{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k75{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k76{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k77{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k78{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k79{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k80{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k81{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k82{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k83{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes k84{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}</style>
+<rect width="1280" height="400" fill="#0b111d"/>
+<g id="logo"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k50"><text x="96" y="190" text-anchor="start" font-size="86" font-weight="700" fill="#e8eef7">tinyreel</text></g></g></g></g>
+<g id="tag"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k51"><text x="100" y="240" text-anchor="start" font-size="24" font-weight="400" fill="#8fa3bf">picture · motion · words · sound — one SVG</text></g></g></g>
+<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k52"><text x="100" y="282" text-anchor="start" font-size="18" font-weight="400" fill="#3cff9a">written by AI in a few hundred tokens</text></g></g></g>
+<g id="sq"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k11"><rect x="700" y="150" width="90" height="90" rx="14" fill="#2b6cff"/></g></g></g></g>
+<g id="ci"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k12"><circle cx="870" cy="195" r="46" fill="#ff8a3d"/></g></g></g></g>
+<g id="tr"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k13"><polygon points="966,240 1014,150 1062,240" fill="#c792ea" class="a" style="animation-name:k10"/></g></g></g>
+<g id="aa"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k14"><text x="1150" y="222" text-anchor="middle" font-size="56" font-weight="700" fill="#3cff9a">Aa</text></g></g></g>
+<g id="b0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k53"><rect x="680" y="191" width="10" height="18" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k54"><rect x="697" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k55"><rect x="714" y="172" width="10" height="56" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k18"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k56"><rect x="731" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k19"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k57"><rect x="748" y="170" width="10" height="60" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k20"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k58"><rect x="765" y="175" width="10" height="50" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k21"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k59"><rect x="782" y="186" width="10" height="28" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k22"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k60"><rect x="799" y="165" width="10" height="70" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k23"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k61"><rect x="816" y="147" width="10" height="106" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k24"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k62"><rect x="833" y="148" width="10" height="105" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k25"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k63"><rect x="850" y="154" width="10" height="93" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k26"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k64"><rect x="867" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b12"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k27"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k65"><rect x="884" y="174" width="10" height="53" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b13"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k28"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k66"><rect x="901" y="144" width="10" height="112" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b14"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k29"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k49"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k67"><rect x="918" y="126" width="10" height="148" rx="5" fill="#3cff9a"/></g></g></g></g>
+<g id="b15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k30"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k47"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k68"><rect x="935" y="136" width="10" height="129" rx="5" fill="#3cff9a"/></g></g></g></g>
+<g id="b16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k31"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k48"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k69"><rect x="952" y="153" width="10" height="94" rx="5" fill="#3cff9a"/></g></g></g></g>
+<g id="b17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k32"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k70"><rect x="969" y="181" width="10" height="39" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b18"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k33"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k71"><rect x="986" y="166" width="10" height="69" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b19"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k34"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k72"><rect x="1003" y="143" width="10" height="114" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b20"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k35"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k73"><rect x="1020" y="136" width="10" height="128" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b21"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k36"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k74"><rect x="1037" y="153" width="10" height="94" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b22"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k37"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k75"><rect x="1054" y="170" width="10" height="60" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b23"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k38"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k76"><rect x="1071" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b24"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k39"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k77"><rect x="1088" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b25"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k40"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k78"><rect x="1105" y="164" width="10" height="73" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b26"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k41"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k79"><rect x="1122" y="163" width="10" height="74" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b27"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k42"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k80"><rect x="1139" y="177" width="10" height="46" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b28"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k43"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k81"><rect x="1156" y="184" width="10" height="33" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b29"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k44"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k82"><rect x="1173" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b30"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k45"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k83"><rect x="1190" y="185" width="10" height="31" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b31"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k46"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k84"><rect x="1207" y="181" width="10" height="38" rx="5" fill="#3cff9a"/></g></g></g>
+<audio-code sr="16000" hop="512" samples="112000">
+<track id="s0" kind="notes" at="0.300s" vol="0.5" frames="36">
+<g at="0.000s" gainDb="30">
+<cosine at="0.000s" gainOffsetDb="-9" bins="28:2,3,-2,-6,-9,-9,-7,-4,3,3 88:2,2,0,-3,-4,-4,-3,-2 177:2,0,-3,-4,-4,-3,-2"/>
+<cosine at="0.032s" gainOffsetDb="-3" bins="29:1,0,-3,6,-9,-6,-2,2 90:-2,-2,-7,2,-2 179:-2,-3,5"/>
+<cosine at="0.064s" gainOffsetDb="-1" bins="31:2,4,9,-4,2 91:-4,0,3 180:4,-3"/>
+<cosine at="0.096s" gainOffsetDb="-5" bins="30:2,2,-7,9,6,2,-2 90:2,-2,8,2,2 180:-6,3"/>
+<cosine at="0.128s" gainOffsetDb="-1" bins="31:-2,-4,-9,4,-2 91:4,4,-3 180:4,2"/>
+<cosine at="0.160s" gainOffsetDb="-7" bins="30:-2,-2,7,-9,-7,-3,2 90:-2,4,-8,-3,-2 179:2,-5,-4"/>
+<cosine at="0.192s" gainOffsetDb="-3" bins="31:2,0,9,-5,2,0,-2,-2,-3,-4,-5,-5,-5,-3,-2 91:-2,-5,3 114:2,2,0,-2,-2 179:-2,2,4 226:-2,-2,-2,-2,-2"/>
+<cosine at="0.224s" gainOffsetDb="-3" bins="32:-4,4,3 38:2,-2,3,-9,-8,5,-3,2 91:-3,3,2 114:2,1,7,2,2 180:2,-3 225:-2,0,-5,-3"/>
+<cosine at="0.256s" gainOffsetDb="-3" bins="33:-5,3 39:2,0,-9,4,4 92:3,-2 115:4,4,-4 180:-2,2 226:1,-4,-4"/>
+<cosine at="0.288s" gainOffsetDb="-3" bins="32:2,-2,-2 40:2,-8,9,3,2 91:1 114:-2,3,-7,-2,-2 180:2 226:2,-3,-4"/>
+<cosine at="0.320s" gainOffsetDb="-1" bins="33:2 40:2,-4,9,0,2 92:-2 115:-4,-4,3 227:2,-4"/>
+<cosine at="0.352s" gainOffsetDb="-2" bins="40:2,5,9,-2,2 114:1,-3,6,3 227:4,-3"/>
+<cosine at="0.384s" gainOffsetDb="-8" bins="33:-2 39:-2,-2,9,9,-5,0,2,-2,-4,-4,-2,3,4,4,2 115:4,7,-5 135:-2,-2,0,2,3,2 227:6,-4 268:-2 271:2,2"/>
+<cosine at="0.416s" gainOffsetDb="-5" bins="39:-2,0,6,-3,-2 46:2,-4,4,6,-9,-6,4,-2 115:3,-4,-2 134:2,-2,2,0,-7,-5,2,-2 227:4 269:-2,-5,-3,2,-2"/>
+<cosine at="0.448s" gainOffsetDb="0" bins="41:4,-4 48:-2,3,-9,0,-2 116:-3,2 137:-3,-4,3 227:2 270:4,2"/>
+<cosine at="0.480s" gainOffsetDb="-1" bins="41:2,-3 48:-2,-5,-9,2,-1 115:-1 136:2,-3,6,3,2 270:-4,-3"/>
+</g>
+<g at="0.512s" gainDb="29">
+<cosine at="0.512s" gainOffsetDb="-4" bins="42:-3 47:2,-2,-9,-9,3 116:2 136:2,4,6,-4,2 270:5,4"/>
+<cosine at="0.544s" gainOffsetDb="-3" bins="42:-2 47:2,0,-9,-2,3 136:-2,3,-7,-3,-2 270:-4,-4"/>
+<cosine at="0.576s" gainOffsetDb="-4" bins="48:1,-9,8,3,2 136:-1,-4,-6,4 269:-1,4,4"/>
+<cosine at="0.608s" gainOffsetDb="-5" bins="48:3,-6,9,-2 63:-3,2,5,-5,-9,-7,3,3,-2 137:-4,5 182:2,-3,-6,-6,-3,2 270:-2,-4 358:2,0,-4,-3,2,3"/>
+<cosine at="0.640s" gainOffsetDb="0" bins="49:-2,5,-2 66:-5,9 138:3,-2 183:-2,4,5 271:2 361:-5"/>
+<cosine at="0.672s" gainOffsetDb="-1" bins="49:2,3,-1 66:6,-9 137:2,-2 183:2,0,-6 271:-2 360:2,-4,-3"/>
+<cosine at="0.704s" gainOffsetDb="-2" bins="49:2,2 66:-7,9 138:-2 183:-2,-5,5 360:2,4,-4"/>
+<cosine at="0.736s" gainOffsetDb="-2" bins="49:2 66:7,-9 184:6,-4 361:5,0,1"/>
+<cosine at="0.768s" gainOffsetDb="-3" bins="50:-1 64:-1,-2,-8,9 184:-7,3 360:-2,4,4"/>
+<cosine at="0.800s" gainOffsetDb="-6" bins="50:-1 64:2,-3,9,-9,3 183:-2,6,0,1 360:-2,-4,4"/>
+<cosine at="0.832s" gainOffsetDb="-12" bins="64:-2,3,-9,9,-3 183:2,-6,-4 360:2,-6,3,-2"/>
+<cosine at="0.864s" gainOffsetDb="-17" bins="64:1,-3,9,-9,3 183:-2,3,5 360:3,-4,-3"/>
+<cosine at="0.896s" gainOffsetDb="-22" bins="65:3,-9,8,-3 184:3,-6,2 360:2,4,-4"/>
+<cosine at="0.928s" gainOffsetDb="-27" bins="65:-3,9,-8,3 184:-5,5,-2 360:-2,5,-2,2"/>
+<cosine at="0.960s" gainOffsetDb="-32" bins="65:3,-9,7,-3 183:-2,6,-5,2 360:-2,4,3"/>
+<cosine at="0.992s" gainOffsetDb="-37" bins="65:-3,9,-7,2 183:2,-6,3,-2 360:-2,-3,4"/>
+</g>
+<g at="1.024s" gainDb="-15">
+<cosine at="1.024s" gainOffsetDb="0" bins="54:-1 57:2,2,0,-2,-2,0,2,3,5,-9,8,-2,0,-2,-2,0,2,2,0,-1 182:-2,-4,5,-3,-2,-2,0,2 360:3,-5,4"/>
+<cosine at="1.056s" gainOffsetDb="-31" bins="49:-4 52:-4 55:-4,5,0,-5,7,0,-7,8,0,-9,7,6,-9,5,8,-8,0,7,-6,0,6 78:4 180:-5,0,4,-6,0,5,-5,0,6 191:5 362:5 365:4"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-42 0.128s:-44 0.256s:-50 0.384s:-49 0.512s:-55 0.640s:-59 0.768s:-64 0.896s:-80 1.024s:-63"/>
+<band lo="4" hi="7" knots="0.000s:-39 0.128s:-43 0.256s:-50 0.384s:-45 0.512s:-53 0.640s:-62 0.768s:-63 0.896s:-80 1.024s:-64"/>
+<band lo="8" hi="15" knots="0.000s:-36 0.128s:-39 0.256s:-48 0.384s:-44 0.512s:-52 0.640s:-59 0.768s:-60 0.896s:-79 1.024s:-63"/>
+<band lo="16" hi="23" knots="0.000s:-26 0.128s:-31 0.256s:-42 0.384s:-41 0.512s:-48 0.640s:-57 0.768s:-59 0.896s:-78 1.024s:-63"/>
+<band lo="24" hi="31" knots="0.000s:-11 0.128s:-13 0.256s:-20 0.384s:-32 0.512s:-42 0.640s:-53 0.768s:-59 0.896s:-75 1.024s:-62"/>
+<band lo="32" hi="47" knots="0.000s:-8 0.128s:-7 0.384s:-8 0.512s:-16 0.640s:-28 0.768s:-46 0.896s:-69 1.024s:-60"/>
+<band lo="48" hi="63" knots="0.000s:-34 0.128s:-26 0.256s:-29 0.384s:-10 0.512s:-9 0.640s:-16 0.768s:-21 0.896s:-44 1.024s:-58"/>
+<band lo="64" hi="95" knots="0.000s:-15 0.256s:-20 0.384s:-32 0.512s:-16 0.640s:-13 0.768s:-14 0.896s:-35 1.024s:-59"/>
+<band lo="96" hi="127" knots="0.000s:-28 0.128s:-18 0.256s:-11 0.384s:-16 0.512s:-28 0.640s:-47 0.768s:-61 0.896s:-77 1.024s:-72"/>
+<band lo="128" hi="255" knots="0.000s:-21 0.128s:-19 0.256s:-20 0.384s:-18 0.768s:-22 0.896s:-43 1.024s:-65"/>
+<band lo="256" hi="511" knots="0.000s:-75 0.128s:-69 0.256s:-75 0.384s:-24 0.512s:-26 0.640s:-23 0.768s:-28 0.896s:-48 1.024s:-68"/>
+</track>
+<track id="s1" kind="sfx" at="2.600s" vol="0.6" frames="20">
+<g at="0.000s" gainDb="27">
+<cosine at="0.000s" gainOffsetDb="-40" bins="1:-7,-9,-9,-7 8:6,8,9,8,7,6,5,0,-5,0,7,8,7,0,5,6,6 30:5,6,6 41:-5,-6,-6 55:-5 66:5,6 73:5"/>
+<cosine at="0.032s" gainOffsetDb="-18" bins="0:9,0,-4,-8 6:5,5,0,5 12:6,9,6,-6,-4,0,-6,-6,0,4 24:-4,-4,-5,0,5,6,5,7,5,0,-5 45:4 49:4 60:-5 73:-4 106:4"/>
+<cosine at="0.064s" gainOffsetDb="-11" bins="0:6 5:-5,7,7,0,-5,0,6,9,-5 16:-6,-4,4,5 23:-4 29:5,4,-5 34:-5 37:4,5,6,5 47:-4,-5,0,5 57:4 60:5 70:4,0,4"/>
+<cosine at="0.096s" gainOffsetDb="-8" bins="2:5,8,9,9,-9,0,6 12:6,-5 16:5 19:6,7,6,7,7,-5,-6 28:-7,0,6,0,-5,-5,-5,-6,-7,0,-6,-8,0,5 69:5 94:-5"/>
+<cosine at="0.128s" gainOffsetDb="-6" bins="2:9,-7,-8 8:5,0,6,-8,-5,-5,0,-5,0,-9,6 21:-6,5 25:-6 28:-7 33:-6 36:5 39:5 45:-7 48:-7,0,5 56:-5 62:5 78:6 85:-5,0,-5 90:-5,0,-5"/>
+<cosine at="0.160s" gainOffsetDb="-3" bins="0:8,8 6:-7,-7,0,6 12:9,0,-6 17:-6 22:-5,6 28:-6,-5,7 33:5,0,-7 40:-6,6,-6 45:6,0,-5,0,5,6,6,6 66:6,5 74:5 95:5"/>
+<cosine at="0.192s" gainOffsetDb="-6" bins="2:6,0,6,7 9:7 15:-7,-9 19:8,0,8 24:7,-6,0,7 31:7,6,6,0,-8 41:9,-6 47:6 50:-7 59:6 62:-7,0,7 71:6,6 89:-6 115:6 128:7 133:6"/>
+<cosine at="0.224s" gainOffsetDb="0" bins="0:-6,0,-9 6:-5 9:5,0,-6 15:-5,5,0,-5,0,-5 23:-5,0,-7 30:-7,0,-7,6,7,5,0,-5 45:-7,-5,0,-6 53:6 58:-6,0,-6 66:-5 76:6 88:-5 108:-5 136:6"/>
+<cosine at="0.256s" gainOffsetDb="-1" bins="1:6,-6,8,-7,-7 10:-6,-6 14:9,0,-7,0,6,-7 22:-6 27:-6 32:7 37:6 42:-6 53:-5,7,0,5 66:6,0,-6 74:-5 88:-6 97:5 130:5 147:-5 157:-5 199:-5"/>
+<cosine at="0.288s" gainOffsetDb="-3" bins="0:8,0,9,7,7 17:8,6 22:8,7,0,-7 28:6,-6 34:-6 40:7,0,7 45:-8 53:6 56:-7 59:6 65:7 68:9 72:6 76:7 80:7 84:-7,6 108:-6 114:-6 149:6"/>
+<cosine at="0.320s" gainOffsetDb="-2" bins="8:8,7,-6,0,-7,0,8 18:-9,0,7 23:-8,0,-7 28:-8,8,-9 33:7,6 42:7 49:-7 57:-6,-7,0,8,7 64:7 67:6 70:7 76:7,-6 81:-6 92:-7 149:-6"/>
+<cosine at="0.352s" gainOffsetDb="-1" bins="3:6,0,-8 8:-7 12:-7,-6 16:6,-8 20:-9 25:8,-7,-6 30:-6,7,0,6 36:-7 40:-7,0,-6 45:-6 50:-6,0,6,0,7,7 58:6 63:-6 73:6 79:-6 90:-6 97:-6"/>
+<cosine at="0.384s" gainOffsetDb="-1" bins="0:7 6:9,-7 10:5,6 14:-6,-9 19:8 23:-6,6 27:-6,5,-6 33:-7,-5 44:6 47:6 50:-6,-7 57:-5,-6 63:5 79:-5 98:-6,0,7 103:-5 109:6 151:-5"/>
+<cosine at="0.416s" gainOffsetDb="0" bins="2:5,0,-7,5,5 9:-5 14:5 18:-5,-6 25:-5,5,0,6,9,0,5,0,7,0,-6 41:-6 45:5 51:-6,6 59:5 65:-5 73:5 83:-5,0,-6 89:4,0,-5 112:4 120:5"/>
+<cosine at="0.448s" gainOffsetDb="-6" bins="2:-9 7:7,-7,0,-7,0,6,-7,7,0,-6,0,-6,6 26:-9 29:7 33:6,-8,6,0,-6 40:6 44:-7,7,0,8,0,-6 56:-6,6 64:6 69:-6 72:-6,6 146:-6"/>
+<cosine at="0.480s" gainOffsetDb="-6" bins="1:-5,6,0,-6 7:8,9,0,6,7,-7 15:-8 18:9,-8,0,-5,-5,7,-7 31:-7,0,6 36:-7,7 40:-6,0,6,0,5 49:6,5,0,5,0,-6 58:5,-6"/>
+</g>
+<g at="0.512s" gainDb="15">
+<cosine at="0.512s" gainOffsetDb="0" bins="1:-8,-6,-8 6:9,-6 10:8,-7,6 15:-6,-7,6 22:-6,6,-8,8 31:-6 37:7,-6,0,5,-5 44:-6 53:5 62:-6 82:-6 88:5 93:-5,5 113:7"/>
+<cosine at="0.544s" gainOffsetDb="0" bins="0:6 4:4,4,-5,-4,7,6,-9,6,-7,5,-6,5,0,6,4,-5,-5,4,0,-5 26:-6 29:5,-4 43:5,-4 50:4 56:-5 74:-5 97:-4"/>
+<cosine at="0.576s" gainOffsetDb="-8" bins="0:6,-6,0,-5,0,5,-9,0,6,6,-5,-4,4 17:-6 20:6,-5,4,0,-5,5,0,-4,4,-5 33:4,-5,5,-6,5,-4 47:4 65:4 98:4"/>
+<cosine at="0.608s" gainOffsetDb="-27" bins="0:-6,9,-9,9,-9,8,0,-7,7,0,-5,3,4,-3,0,4,0,-5,7,-6,4,0,-4 29:-4,4 33:3,-3 42:-4,4 86:-3,4 90:4,-4"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:0 0.128s:6 0.256s:11 0.384s:5 0.512s:-6"/>
+<band lo="4" hi="7" knots="0.000s:-6 0.128s:8 0.256s:11 0.384s:3 0.512s:-4"/>
+<band lo="8" hi="15" knots="0.000s:-2 0.128s:5 0.256s:10 0.384s:5 0.512s:-5"/>
+<band lo="16" hi="23" knots="0.000s:-5 0.128s:5 0.256s:8 0.384s:7 0.512s:-9"/>
+<band lo="24" hi="31" knots="0.000s:-6 0.128s:8 0.256s:10 0.384s:6 0.512s:-5"/>
+<band lo="32" hi="47" knots="0.000s:-6 0.128s:6 0.256s:10 0.384s:6 0.512s:-6"/>
+<band lo="48" hi="63" knots="0.000s:-3 0.128s:6 0.256s:10 0.384s:7 0.512s:-6"/>
+<band lo="64" hi="95" knots="0.000s:-6 0.128s:7 0.256s:10 0.384s:8 0.512s:-6"/>
+<band lo="96" hi="127" knots="0.000s:-5 0.128s:6 0.256s:10 0.384s:6 0.512s:-8"/>
+<band lo="128" hi="255" knots="0.000s:-9 0.128s:4 0.256s:7 0.384s:3 0.512s:-11"/>
+<band lo="256" hi="511" knots="0.000s:-14 0.128s:0 0.256s:3 0.384s:0 0.512s:-15"/>
+</track>
+<track id="s2" kind="tone" at="3.200s" vol="0.3" frames="56">
+<g at="0.000s" gainDb="29">
+<cosine at="0.000s" gainOffsetDb="-8" bins="12:3,3,-3,-7,-9,-9,-7,-3,3,2 50:-2,-2,-1 82:1,2"/>
+<cosine at="0.032s" gainOffsetDb="-3" bins="13:2,0,-5,-3,9,-2,-1 50:-4 83:2"/>
+<cosine at="0.064s" gainOffsetDb="-2" bins="14:2,3,9,-7,2 49:-2,-3 84:2"/>
+<cosine at="0.096s" gainOffsetDb="0" bins="14:-2,2,-9,-2,-2 49:-2,-2"/>
+<cosine at="0.128s" gainOffsetDb="-4" bins="13:1,2,-4,9,8,2,-2 49:-3,2 83:-2 117:-2"/>
+<cosine at="0.160s" gainOffsetDb="-5" bins="13:-2,0,4,5,-9,0,2 49:-2,4 83:-2 117:2"/>
+<cosine at="0.192s" gainOffsetDb="-3" bins="14:-2,-3,-9,6,-2 50:3 84:-2"/>
+<cosine at="0.224s" gainOffsetDb="-2" bins="14:2,-2,9,3,2 49:2,2 83:2"/>
+<cosine at="0.256s" gainOffsetDb="-7" bins="13:-2,-2,4,-9,-8,-2,2 49:3,-2,-1 83:2 117:2"/>
+<cosine at="0.288s" gainOffsetDb="-7" bins="13:2,0,-4,-6,9,-2,-2 49:2,-4 83:2,2 117:-2"/>
+<cosine at="0.320s" gainOffsetDb="-4" bins="14:2,3,9,-6,2 50:-3"/>
+<cosine at="0.352s" gainOffsetDb="-3" bins="14:-2,2,-9,-3,-2 49:-2,-2 83:-2"/>
+<cosine at="0.384s" gainOffsetDb="-9" bins="13:2,2,-5,9,9,2,-2 49:-3,0,1 83:-2"/>
+<cosine at="0.416s" gainOffsetDb="-9" bins="13:-2,0,4,7,-9,2,2 49:-3,3 84:-2 117:2"/>
+<cosine at="0.448s" gainOffsetDb="-5" bins="14:-2,-2,-9,5,-2 50:3 83:2"/>
+<cosine at="0.480s" gainOffsetDb="-5" bins="14:2,-2,9,4,2 49:2,3 83:2"/>
+</g>
+<g at="0.512s" gainDb="22">
+<cosine at="0.512s" gainOffsetDb="-4" bins="13:-2,-2,5,-8,-9,-2,2 49:3,2,-1 83:2,2"/>
+<cosine at="0.544s" gainOffsetDb="-4" bins="13:2,-2,-4,-7,9,-2,-2 49:3,-3 84:2"/>
+<cosine at="0.576s" gainOffsetDb="0" bins="14:2,2,9,-5,2 49:2,-3 83:-2"/>
+<cosine at="0.608s" gainOffsetDb="0" bins="14:-2,2,-9,-4,-2 50:-3 83:-2"/>
+<cosine at="0.640s" gainOffsetDb="-5" bins="13:2,0,-5,7,9,2,-2 49:-3,-3 84:-2"/>
+<cosine at="0.672s" gainOffsetDb="-6" bins="13:-2,2,4,8,-9,2,2 49:-3,2,1 83:2,-2"/>
+<cosine at="0.704s" gainOffsetDb="-1" bins="14:-2,-2,-9,4,-2 49:-2,3 83:2"/>
+<cosine at="0.736s" gainOffsetDb="-2" bins="14:2,-3,9,5,2 50:3 83:2"/>
+<cosine at="0.768s" gainOffsetDb="-6" bins="13:-2,0,4,-6,-9,-2,2 49:3,3 84:2 117:-2"/>
+<cosine at="0.800s" gainOffsetDb="-8" bins="13:2,-2,-4,-9,9,-2,-2 49:3,0,-2 83:-2"/>
+<cosine at="0.832s" gainOffsetDb="-3" bins="14:2,1,9,-4,2 49:2,-3 83:-2"/>
+<cosine at="0.864s" gainOffsetDb="-4" bins="14:-2,3,-9,-5,-2 50:-3"/>
+<cosine at="0.896s" gainOffsetDb="-8" bins="13:2,0,-5,5,9,0,-2 49:-2,-4 83:2,-2 117:2"/>
+<cosine at="0.928s" gainOffsetDb="-8" bins="13:-1,2,4,9,-8,2,2 49:-3,-2,1 83:2 117:-2"/>
+<cosine at="0.960s" gainOffsetDb="-4" bins="14:-2,0,-9,3,-2 49:-2,2 83:2"/>
+<cosine at="0.992s" gainOffsetDb="-6" bins="14:2,-3,9,6,2 49:-2,3 84:1"/>
+</g>
+<g at="1.024s" gainDb="16">
+<cosine at="1.024s" gainOffsetDb="-3" bins="13:-2,0,4,-4,-9,0,2 49:2,4 83:-2 117:-1"/>
+<cosine at="1.056s" gainOffsetDb="-3" bins="14:-2,-4,-9,8,-2,-2 49:3,2 83:-2 117:2"/>
+<cosine at="1.088s" gainOffsetDb="0" bins="14:2,0,9,-2,2 49:2,-2"/>
+<cosine at="1.120s" gainOffsetDb="-2" bins="14:-2,3,-9,-6,-2 49:2,-3 84:-1"/>
+<cosine at="1.152s" gainOffsetDb="-5" bins="13:2,0,-4,3,9,0,-2 50:-4 83:2"/>
+<cosine at="1.184s" gainOffsetDb="-4" bins="14:2,3,9,-7,2,1 49:-2,-3 83:2 117:-1"/>
+<cosine at="1.216s" gainOffsetDb="-1" bins="14:-2,0,-9,1,-2 49:-2"/>
+<cosine at="1.248s" gainOffsetDb="-5" bins="14:2,-4,9,7,2,-2 49:-2,3 83:-2"/>
+<cosine at="1.280s" gainOffsetDb="-7" bins="13:-2,0,5,2,-9,0,2 50:4 83:-2"/>
+<cosine at="1.312s" gainOffsetDb="-5" bins="14:-2,-3,-9,7,-2 49:2,3 83:-2"/>
+<cosine at="1.344s" gainOffsetDb="-3" bins="14:2,0,9,0,2 49:2"/>
+<cosine at="1.376s" gainOffsetDb="-7" bins="14:-2,4,-9,-7,-2,2 49:3,-3 83:2 117:2"/>
+<cosine at="1.408s" gainOffsetDb="-8" bins="13:2,0,-4,-4,9,0,-2 49:2,-4 83:2"/>
+<cosine at="1.440s" gainOffsetDb="-6" bins="14:2,3,9,-6,2 49:-2,-3 84:1"/>
+<cosine at="1.472s" gainOffsetDb="-5" bins="14:-2,2,-9,-2,-2 49:-2,-2"/>
+<cosine at="1.504s" gainOffsetDb="-11" bins="13:2,0,-5,9,8,0,-2 49:-3,2 83:-2 117:-2"/>
+</g>
+<g at="1.536s" gainDb="1">
+<cosine at="1.536s" gainOffsetDb="0" bins="13:-1,2,4,6,-9,2,2 49:-3,4 83:-2 117:2"/>
+<cosine at="1.568s" gainOffsetDb="-2" bins="14:-2,2,-9,7,-3 50:3 84:-1"/>
+<cosine at="1.600s" gainOffsetDb="-7" bins="14:2,-4,9,-3,3 49:2,2 83:2"/>
+<cosine at="1.632s" gainOffsetDb="-19" bins="13:-2,0,6,-9,-8,-2,2 49:4,-2 83:3 116:-1,2 150:-1"/>
+<cosine at="1.664s" gainOffsetDb="-22" bins="13:1,-2,-3,-7,9,-2,-2 49:3,-4 84:2 117:-2"/>
+<cosine at="1.696s" gainOffsetDb="-24" bins="14:2,-2,9,-6,3 50:-3 84:1"/>
+<cosine at="1.728s" gainOffsetDb="-29" bins="13:-2,-2,4,-9,2,-3 49:-2,-3 83:-2"/>
+<cosine at="1.760s" gainOffsetDb="-54" bins="1:-4,4 6:-4,4,-4,0,4,-7,7,-5,-5,5,5,-9,9,-5,-6,8,-6,4,0,-4,5,-5,4 31:4,-4,4 37:-4 50:4"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-32 0.128s:-34 0.256s:-35 0.384s:-37 0.512s:-39 0.640s:-41 0.768s:-42 0.896s:-44 1.024s:-46 1.152s:-48 1.280s:-49 1.408s:-52 1.536s:-63 1.664s:-78"/>
+<band lo="4" hi="7" knots="0.000s:-24 0.128s:-30 0.256s:-31 0.384s:-33 0.512s:-35 0.640s:-36 0.768s:-38 0.896s:-40 1.024s:-41 1.152s:-43 1.280s:-45 1.408s:-47 1.536s:-56 1.664s:-75"/>
+<band lo="8" hi="15" knots="0.000s:-12 0.128s:-14 0.384s:-15 0.512s:-18 0.768s:-21 0.896s:-23 1.024s:-25 1.280s:-28 1.408s:-29 1.536s:-39 1.664s:-62"/>
+<band lo="16" hi="23" knots="0.000s:-7 0.256s:-8 0.384s:-12 0.640s:-17 0.768s:-16 0.896s:-19 1.152s:-24 1.408s:-25 1.536s:-35 1.664s:-56"/>
+<band lo="24" hi="31" knots="0.000s:-23 0.128s:-29 0.256s:-31 0.384s:-33 0.512s:-34 0.640s:-36 0.768s:-38 0.896s:-39 1.024s:-41 1.152s:-43 1.280s:-44 1.408s:-46 1.536s:-55 1.664s:-74"/>
+<band lo="32" hi="47" knots="0.000s:-30 0.128s:-35 0.256s:-37 0.384s:-39 0.512s:-40 0.640s:-42 0.768s:-43 0.896s:-45 1.024s:-47 1.152s:-48 1.280s:-50 1.408s:-52 1.536s:-62 1.664s:-77"/>
+<band lo="48" hi="63" knots="0.000s:-16 0.128s:-17 0.256s:-18 0.384s:-22 0.512s:-24 0.640s:-26 0.768s:-25 0.896s:-27 1.024s:-28 1.152s:-30 1.280s:-33 1.408s:-34 1.536s:-43 1.664s:-63"/>
+<band lo="64" hi="95" knots="0.000s:-19 0.128s:-23 0.384s:-26 0.512s:-30 0.768s:-31 0.896s:-33 1.152s:-35 1.280s:-36 1.408s:-38 1.536s:-51 1.664s:-70"/>
+<band lo="96" hi="127" knots="0.000s:-22 0.128s:-24 0.256s:-26 0.512s:-27 0.640s:-29 0.768s:-32 0.896s:-35 1.024s:-36 1.280s:-38 1.408s:-40 1.536s:-52 1.664s:-74"/>
+<band lo="128" hi="255" knots="0.000s:-29 0.128s:-30 0.256s:-32 0.384s:-33 0.512s:-35 0.640s:-37 0.768s:-38 0.896s:-40 1.024s:-42 1.152s:-44 1.280s:-45 1.408s:-47 1.536s:-57 1.664s:-79"/>
+<band lo="256" hi="511" knots="0.000s:-41 0.256s:-43 0.384s:-45 0.512s:-46 0.640s:-48 0.768s:-50 0.896s:-52 1.024s:-53 1.152s:-55 1.280s:-57 1.408s:-58 1.536s:-69 1.664s:-90"/>
+</track>
+</audio-code>
+<script><![CDATA[
+(function attachPlayer(root, decodeModel, domToModel) {
+  const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
+  const poster = parseFloat(root.getAttribute('data-poster') || String(D * 0.5));
+  const ac = root.querySelector('audio-code');
+  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+  const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
+  const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
+  const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
+  const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, ui);
+  const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, ui);
+  let t = poster, playing = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+  const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
+  const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
+  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
+  const decode = () => { if (!pcm && ac) pcm = decodeModel(domToModel(ac)); return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+  const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
+  function tick() {
+    t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
+    if (t >= D) { stop(); seek(D); return; }
+    for (const a of anims()) a.currentTime = t * 1000;
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false; cancelAnimationFrame(raf);
+    if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
+    timers.forEach(clearTimeout); timers = [];
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    draw();
+  }
+  async function play() {
+    if (playing) return;
+    if (t >= D - 0.05 || t === poster) t = 0;
+    playing = true;
+    for (const a of anims()) a.pause();
+    const audio = decode();
+    if (audio && window.AudioContext) {
+      ctx = ctx || new AudioContext();
+      await ctx.resume();
+      const buf = ctx.createBuffer(1, audio.pcm.length, audio.sr);
+      buf.copyToChannel(audio.pcm, 0);
+      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+      t0 = ctx.currentTime - t; src.start(0, t);
+    } else { ctx = null; t0 = performance.now() / 1000 - t; }
+    for (const p of pending()) {
+      const at = parseFloat(p.getAttribute('at')) - t;
+      if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  root.addEventListener('click', () => (playing ? stop() : play()));
+  root.setAttribute('tabindex', '0');
+  root.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); playing ? stop() : play(); } });
+  const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
+  root.tinyreel = api; window.tinyreel = api;
+  requestAnimationFrame(() => seek(poster));
+  return api;
+})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, function decodeModel(model) {
+  const { sr, hop: M, samples: N } = model;
+  const L = 8 * M, cosT = new Float32Array(L), win = new Float32Array(2 * M);
+  for (let i = 0; i < L; i++) cosT[i] = Math.cos((2 * Math.PI * i) / L);
+  for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
+  const mix = new Float32Array(N);
+  let seed = 1;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (const tr of model.tracks) {
+    const F = tr.frames;
+    if (!F) continue;
+    const C = new Float32Array(F * M), main = new Uint8Array(F * M);
+    for (const g of tr.groups) for (const c of g.cos) {
+      const A = Math.pow(10, (g.gainDb + c.off) / 20);
+      for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
+        if (q) { C[c.frame * M + lo + j] = Math.sign(q) * A * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
+      });
+    }
+    seed = 1;
+    for (const b of tr.bands) {
+      const ks = b.knots;
+      for (let i = 0; i < F; i++) {
+        let d;
+        if (i <= ks[0][0]) d = ks[0][1];
+        else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
+        else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
+        if (d <= -89) continue;
+        const rms = Math.pow(10, d / 20) * 0.7;
+        for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
+      }
+    }
+    const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
+    for (let i = 0; i < F; i++) {
+      fr.fill(0);
+      let any = false;
+      for (let k = 0; k < M; k++) {
+        const c = C[i * M + k];
+        if (!c) continue;
+        any = true;
+        const kk = 2 * k + 1;
+        for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
+      }
+      if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += win[n] * fr[n] * (2 / M);
+    }
+    const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
+    for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
+  }
+  let peak = 0;
+  for (const v of mix) peak = Math.max(peak, Math.abs(v));
+  if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;
+  return mix;
+}, function domToModel(el) {
+  const ga = (e, n) => e.getAttribute(n) ?? e.getAttribute(n.toLowerCase());
+  const sr = +ga(el, 'sr'), hop = +ga(el, 'hop'), fr = (s) => Math.round(parseFloat(s) * sr / hop);
+  const tracks = [...el.querySelectorAll('track')].map((t) => ({
+    at: parseFloat(ga(t, 'at') || '0'), frames: +ga(t, 'frames'), kind: ga(t, 'kind'), text: ga(t, 'text'),
+    lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
+    groups: [...t.querySelectorAll('g')].map((g) => ({
+      gainDb: +ga(g, 'gainDb'),
+      cos: [...g.querySelectorAll('cosine')].map((c) => ({
+        frame: fr(ga(c, 'at')), off: +ga(c, 'gainOffsetDb'),
+        runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }),
+      })),
+    })),
+    bands: [...t.querySelectorAll('band')].map((b) => ({
+      lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
+      knots: ga(b, 'knots').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
+    })),
+  }));
+  return { sr, hop, samples: +ga(el, 'samples'), tracks };
+});
+]]></script>
+</svg>

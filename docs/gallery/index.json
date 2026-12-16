@@ -22,6 +22,17 @@
   "sourceBytes": 1736
  },
  {
+  "name": "banner",
+  "title": "Banner: picture, motion, words and sound in one file. Loops; shapes turn into a waveform.",
+  "bytes": 46824,
+  "visualBytes": 23205,
+  "audioBytes": 16060,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 7,
+  "sourceBytes": 4989
+ },
+ {
   "name": "code-to-video",
   "title": "Code → video: A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
   "bytes": 73654,

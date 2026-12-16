@@ -1,6 +1,6 @@
 <div align="center">
 
-# tinyreel
+<a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
 A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.5× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
@@ -10,74 +10,95 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 [![dependencies](https://img.shields.io/badge/runtime_dependencies-0-brightgreen.svg)](package.json)
 [![Playground](https://img.shields.io/badge/try_it-playground-3cff9a.svg)](https://muskec06.github.io/tinyreel/)
 
-[**Playground**](https://muskec06.github.io/tinyreel/) · [Gallery](#gallery) · [Benchmark](#benchmark) · [How sound becomes text](#how-sound-becomes-text) · [AI prompt](ai/SYSTEM_PROMPT.md) · [Format spec](spec/CODEAUDIO.md)
-
-<a href="https://muskec06.github.io/tinyreel/?ex=hello"><img src="docs/gallery/hello.preview.svg" width="560" alt="A circuit board slides in, its LED lights up and radio waves pulse, with subtitles: Hello. This little scene is a single SVG file."></a>
-
-<sub>Above: the 5 KB silent preview. <a href="https://muskec06.github.io/tinyreel/?ex=hello"><b>▶ Play it with sound</b></a>, or download <a href="docs/gallery/hello.svg">hello.svg</a> (59 KB) and open it in any browser.</sub>
+[**Playground**](https://muskec06.github.io/tinyreel/) · [One file](#one-file-for-picture-motion-words-and-sound) · [Gallery](#gallery) · [Benchmark](#benchmark) · [Sound as text](#sound) · [AI prompt](ai/SYSTEM_PROMPT.md) · [Format spec](spec/CODEAUDIO.md)
 
 </div>
 
----
-
-## Why
+## Overview
 
 Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a project file. Change one word of the narration and everything is rendered again.
 
-tinyreel keeps the whole thing as **text in one file**. A model writes a few lines; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 7 KB player inside the file keeps picture and sound in sync.
+tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 7 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
 
-<table>
-<tr><th>You (or a model) write: 27 lines</th><th>You get: one SVG that plays</th></tr>
-<tr>
-<td valign="top">
+## One file for picture, motion, words and sound
+
+<a href="https://muskec06.github.io/tinyreel/media/code-to-video.mp4"><img src="https://muskec06.github.io/tinyreel/media/code-to-video.webp" width="100%" alt="Left: the hello scene's source, each line typed when it takes effect. Right: the scene playing."></a>
+
+<sub>Left, the scene's own source; right, what it compiles to. Each motion and sound line is typed the moment it takes effect. Made by [`tools/split.mjs`](tools/split.mjs) from [`hello.reel`](examples/hello.reel) · [▶ MP4 with sound](https://muskec06.github.io/tinyreel/media/code-to-video.mp4) · [open the SVG](docs/gallery/code-to-video.svg)</sub>
+
+### Editing is a one-line change
+
+<a href="https://muskec06.github.io/tinyreel/media/agent-edit.mp4"><img src="https://muskec06.github.io/tinyreel/media/agent-edit.webp" width="100%" alt="A request: make the button orange and call it Ready. Two lines of the scene change, and the result follows."></a>
+
+Because the video is source code, an agent edits it like code: "make the button orange and call it Ready" is two changed lines, then `tinyreel build`. Voices whose text did not change are reused byte for byte. [▶ MP4](https://muskec06.github.io/tinyreel/media/agent-edit.mp4) · [`agent-edit.reel`](examples/agent-edit.reel)
+
+### Picture
+
+Shapes are `rect circle ellipse line path poly text code`, each with an id; `in=parent` nests one shape in another so they move together.
 
 ```
-reel 640x360 6.6s bg=#0e1726 poster=2.4
 rect board 200,140 240x120 r=10 fill=#14664a
-rect chip 270,168 84x64 r=4 in=board fill=#1c1f24
 circle led 410,166 8 in=board fill=#3a3f46
-path wave1 "M462 186 A18 18 0 0 1 462 214" stroke=#3cff9a
-…
-move  board 0s..0.9s from=0,70
-color led   1.4s #3a3f46>#3cff9a
-pulse wave1 1.5s..6.6s period=1.2s
-sfx 1.4s chime
+code src 40,60 "rect box 10,10 50x20\nsay 0.5s \"Hi.\"" size=12
+```
+
+### Motion
+
+Every motion sits on one absolute timeline: `move fade scale spin color pulse draw show hide type`.
+
+```
+move  board 0s..0.9s from=0,70        # slide in
+color led   1.4s #3a3f46>#3cff9a      # LED on
+draw  wave1 1.5s..2s                  # stroke draws itself
+type  src   0.2s..3s cursor           # code typed letter by letter
+```
+
+### Words
+
+`say` speaks a line and shows it as a subtitle timed to the real voice; `sub` adds a subtitle without voice. The compiler warns when two lines talk over each other and says where to move them.
+
+```
 say 0.4s "Hello. This little scene is a single SVG file."
 ```
 
-</td>
-<td valign="top">
+### Sound
 
-```xml
-<g id="board"><g class="a" style="animation-name:k2">…
-<g class="a sub" style="animation-name:u0">
-  <text …>Hello. This little scene is a single SVG file.</text>
-<audio-code sr="16000" hop="512" samples="105600">
-<track id="s1" kind="voice" at="0.400s" text="Hello. …">
-<g at="0.000s" gainDb="29">
-<cosine at="0.096s" gainOffsetDb="-1" bins="21:5,0,-9,-8 …"/>
-…
-<script>/* 7 KB player: click to play */</script>
-```
-
-</td>
-</tr>
-</table>
-
-Full source: [`examples/hello.reel`](examples/hello.reel) → [`docs/gallery/hello.svg`](docs/gallery/hello.svg).
-
-## Gallery
-
-Every scene below is one `.reel` file and one SVG. Click a picture to hear it in the playground.
+Voice, effects (`sfx chime`), notes (`notes 2s C5,E5,G5`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs):
 
 | | |
 |:-:|:-:|
-| <a href="https://muskec06.github.io/tinyreel/?ex=ohms-law"><img src="docs/gallery/ohms-law.preview.svg" width="400" alt="Ohm's law explainer: a circuit draws itself"></a><br>**Explainer**: a circuit draws itself, current flows, the formula lands · [`ohms-law.reel`](examples/ohms-law.reel) | <a href="https://muskec06.github.io/tinyreel/?ex=app-tap"><img src="docs/gallery/app-tap.preview.svg" width="400" alt="App demo: a tap, a ripple and a toast"></a><br>**Product demo**: tap, ripple, toast, click sound · [`app-tap.reel`](examples/app-tap.reel) |
-| <a href="https://muskec06.github.io/tinyreel/?ex=data-story"><img src="docs/gallery/data-story.preview.svg" width="400" alt="Bar chart growing quarter by quarter"></a><br>**Data story**: bars grow, the narrator gives the number · [`data-story.reel`](examples/data-story.reel) | <a href="https://muskec06.github.io/tinyreel/?ex=jingle"><img src="docs/gallery/jingle.preview.svg" width="400" alt="Equalizer bars and a check mark"></a><br>**Music**: a melody and a chord written as notes · [`jingle.reel`](examples/jingle.reel) |
+| <a href="https://muskec06.github.io/tinyreel/media/explain-windowing.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-windowing.jpg" width="400" alt="Windowing"></a><br>**1 · Windowing**: 64 ms sine windows, 32 ms apart; each is one `<cosine>` line | <a href="https://muskec06.github.io/tinyreel/media/explain-cosines.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-cosines.jpg" width="400" alt="Cosines"></a><br>**2 · Cosines**: one window is a sum of cosines, each a bin and a digit |
+| <a href="https://muskec06.github.io/tinyreel/media/explain-ladder.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-ladder.jpg" width="400" alt="The q9 ladder"></a><br>**3 · The q9 ladder**: amplitude = A·(q/9)², finer steps for quiet parts | <a href="https://muskec06.github.io/tinyreel/media/explain-reconstruction.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-reconstruction.jpg" width="400" alt="Reconstruction"></a><br>**4 · Reconstruction**: the voice you hear, rebuilt from those numbers |
+
+```xml
+<audio-code sr="16000" hop="512" samples="131200">
+<track id="s1" kind="voice" at="0.400s" text="Hello. …" voice="piper:en_US-ljspeech-medium" rate="150" frames="109">
+<g at="0.000s" gainDb="34">
+<cosine at="0.032s" gainOffsetDb="-3" bins="15:5,5 31:4,7,6 40:-3,0,3,-5,-3,5,3,-6,-9,-8,-4 …"/>
+```
+
+- **Frames.** 512 real coefficients per 32 ms (MDCT, sine window). Bin *k* sits at (k + 0.5) × 15.6 Hz.
+- **Gains.** Every 16 frames share a `gainDb`; each frame stores a whole-dB `gainOffsetDb`.
+- **q9.** A coefficient becomes `round(9·√(|c|/A))` with its sign: −9…9. Runs are written as `start:q,q,q`.
+- **Noise bands.** What is left is stored as 11 band levels every 128 ms and filled back with seeded noise, so the browser and Node decode the same samples.
+
+The decoder is 60 lines of JavaScript and lives inside every file. Details: [`spec/CODEAUDIO.md`](spec/CODEAUDIO.md).
+
+## Gallery
+
+Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser.
+
+| | |
+|:-:|:-:|
+| <a href="https://muskec06.github.io/tinyreel/media/ohms-law.mp4"><img src="https://muskec06.github.io/tinyreel/media/ohms-law.jpg" width="400" alt="Ohm's law explainer: a circuit draws itself"></a><br>**Explainer**: a circuit draws itself, current flows · [`.reel`](examples/ohms-law.reel) · [SVG](docs/gallery/ohms-law.svg) | <a href="https://muskec06.github.io/tinyreel/media/app-tap.mp4"><img src="https://muskec06.github.io/tinyreel/media/app-tap.jpg" width="400" alt="App demo: a tap, a ripple and a toast"></a><br>**Product demo**: tap, ripple, toast, click · [`.reel`](examples/app-tap.reel) · [SVG](docs/gallery/app-tap.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/data-story.mp4"><img src="https://muskec06.github.io/tinyreel/media/data-story.jpg" width="400" alt="Bar chart growing quarter by quarter"></a><br>**Data story**: bars grow, the narrator gives the number · [`.reel`](examples/data-story.reel) · [SVG](docs/gallery/data-story.svg) | <a href="https://muskec06.github.io/tinyreel/media/jingle.mp4"><img src="https://muskec06.github.io/tinyreel/media/jingle.jpg" width="400" alt="Equalizer bars and a check mark"></a><br>**Music**: a melody and a chord written as notes · [`.reel`](examples/jingle.reel) · [SVG](docs/gallery/jingle.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/hello.mp4"><img src="https://muskec06.github.io/tinyreel/media/hello.jpg" width="400" alt="A board wakes up and says hello"></a><br>**Hello**: a board wakes up and says hello · [`.reel`](examples/hello.reel) · [SVG](docs/gallery/hello.svg) | <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.jpg" width="400" alt="Banner: shapes become a waveform"></a><br>**Banner**: the loop at the top of this page · [`.reel`](examples/banner.reel) · [SVG](docs/gallery/banner.svg) |
+
+No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
 ## Benchmark
 
-What a model has to write for the same scene. The right column is the compiler's own SVG + CSS for **picture and motion only** (already compact, so this is a lower bound); the sound is not counted there, because nobody writes it by hand.
+What a model has to write for the same scene. The right column is the compiler's own SVG + CSS for **picture and motion only** (already compact, so this is a lower bound); the sound is not counted, because nobody writes it by hand. Generated scenes (split, explainers, banner) are left out.
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
@@ -91,20 +112,6 @@ What a model has to write for the same scene. The right column is the compiler's
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,200 tokens and is read once per conversation. Reproduce: `npm run bench`.
 
-## How sound becomes text
-
-```
-PCM 16 kHz ──► MDCT, 64 ms window, 32 ms hop ──► per frame: strongest coefficients ──► q9 integers
-                                                └─► the rest: noise level per band ──► <band knots="…">
-```
-
-- **Frames.** 512 real coefficients per 32 ms. Bin *k* sits at (k + 0.5) × 15.6 Hz.
-- **Gains.** Every 16 frames share a `gainDb`; each frame stores a whole-dB `gainOffsetDb`.
-- **q9.** A coefficient becomes `round(9·√(|c|/A))` with its sign: −9…9, finer steps for quiet parts, about a 38 dB range. Runs are written as `start:q,q,q`.
-- **Noise bands.** What is left is stored as 11 band levels every 128 ms and filled back with seeded noise, so the browser and Node decode the same samples.
-
-The decoder is 60 lines of JavaScript and lives inside every file. Details: [`spec/CODEAUDIO.md`](spec/CODEAUDIO.md).
-
 ## Quick start
 
 ```bash
@@ -115,9 +122,10 @@ node bin/tinyreel.js check my-scene.reel        # "file:line: message" errors
 node bin/tinyreel.js stats out/hello.svg        # picture / sound / player sizes
 node bin/tinyreel.js audio voice.wav -o voice.xml   # any WAV as a codeaudio track
 node tools/render.mjs out/hello.svg -o out/hello.mp4   # frame-exact MP4 (Chrome + ffmpeg)
+node tools/split.mjs examples/hello.reel -o out/split.reel   # code → video side by side
 ```
 
-Without espeak-ng the build still works: subtitles are timed by an estimate and the player speaks `say` lines with the browser's own voice.
+Without a voice engine the build still works: subtitles are timed by an estimate and the player speaks `say` lines with the browser's own voice.
 
 **Natural voice (optional, offline):** [Piper](https://github.com/OHF-Voice/piper1-gpl) runs as a separate program, so its GPL license does not touch tinyreel or your SVGs. The LJSpeech voice is trained on public-domain recordings.
 
@@ -133,18 +141,34 @@ Other Piper voices: `say 1s "Hi." voice=piper:en_GB-alan-low` loads `en_GB-alan-
 
 ## Use it with an AI
 
-Give your model [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) and ask for a scene. Coding agents (Claude Code, Codex, Cursor) can follow [`AGENTS.md`](AGENTS.md): write, `check`, build, look at a still, render.
+Give your model [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) and ask for a scene. Coding agents (Claude Code, Codex, Cursor) can follow [`AGENTS.md`](AGENTS.md): write, `check`, build, look at a still, render. To change a video, ask for the change: the agent edits the lines, rebuilds with `--reuse`, and only new voice lines are synthesised.
 
 ## Honest limits
 
 - **Not a compression format.** Sound costs about 6 KB per second as text, roughly three times Opus at similar quality. The point is that it is editable, diffable and lives in the same file.
 - **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns 16 kHz samples can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
 - **16 kHz.** Fine for speech and effects; music above 8 kHz is cut.
-- **Flat shapes.** No bitmaps, filters or 3D yet.
+- **Flat shapes.** No bitmaps, filters or 3D yet. Typing uses an estimated character width for proportional fonts.
 
 ## Credits
 
 The idea of keeping sound as frame-wise cosine coefficients next to SVG drawings comes from the *Qwen-SVG* technical report (Qwen team, 2026, arXiv:2612.15631), which describes the format but releases no code. tinyreel is an independent, open implementation of that idea with its own scene language, encoder, decoder and player.
+
+## Citation
+
+```bibtex
+@software{keceli2026tinyreel,
+  author  = {Keceli, Mustafa},
+  title   = {tinyreel: picture, motion, subtitles and sound in one self-contained SVG},
+  year    = {2026},
+  url     = {https://github.com/muskec06/tinyreel},
+  license = {Apache-2.0}
+}
+```
+
+Or use GitHub's "Cite this repository" ([`CITATION.cff`](CITATION.cff)).
+
+[![Star History](https://api.star-history.com/svg?repos=muskec06/tinyreel&type=Date)](https://star-history.com/#muskec06/tinyreel&Date)
 
 ## License
 
