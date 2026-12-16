@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-9/05-phase9-gate](steps/phase-9/05-phase9-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8
+**Next step:** [phase-10/01-off-frame-text](steps/phase-10/01-off-frame-text.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9
 
 ## Phases
 
@@ -18,17 +18,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 6 | Agent loop | 5 | done |
 | 7 | Fewer round trips | 5 | done |
 | 8 | Even fewer tokens | 5 | done |
-| 9 | Share and check | 5 | active |
-
-## Phase 8 — Even fewer tokens
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-stagger](steps/phase-8/01-stagger.md) | done | 6164767 |
-| [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | ceed943 |
-| [03-eval-v5](steps/phase-8/03-eval-v5.md) | done | 8b12a3e |
-| [04-reference-page](steps/phase-8/04-reference-page.md) | done | b572f15 |
-| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | e20eb81 |
+| 9 | Share and check | 5 | done |
+| 10 | Catch what frames catch | 5 | active |
 
 ## Phase 9 — Share and check
 
@@ -38,7 +29,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | 72800b9 |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | done | 596952c |
 | [04-playground-errors](steps/phase-9/04-playground-errors.md) | done | fd433e7 |
-| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
+| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | done | HASH |
+
+## Phase 10 — Catch what frames catch
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | pending | |
+| [02-empty-frame](steps/phase-10/02-empty-frame.md) | pending | |
+| [03-rescore](steps/phase-10/03-rescore.md) | pending | |
+| [04-package-check](steps/phase-10/04-package-check.md) | pending | |
+| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -48,6 +49,10 @@ States: pending · partial · done · skipped · deferred
 - Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
 
 ## Handoff notes (last 3)
+
+### phase-9/05-phase9-gate — done (HASH)
+- What exists: docs/reports/2026-12-16-phase-9.md, CHANGELOG/package/CITATION 0.10.0, PROJECT §5 phase 10, docs/steps/phase-10/01..05
+- Decision: phase 10 turns the judge's findings into compiler warnings (text off the frame, empty poster); release (phase-5/04) stays with the owner, last
 
 ### phase-9/03-agent-quality — done (596952c)
 - Found: phase-7 runs kept no scene, so 18 runs were repeated into evals/agent-v2 (agent-eval keeps `reel`, `--dir`); tools/agent-judge.mjs (Sonnet 5.5, 2 frames, rubric) → `judge` in each run; bench/AGENT.md has both tables
@@ -59,7 +64,3 @@ States: pending · partial · done · skipped · deferred
 - Found: the playground used to show compile errors only, never warnings or notes
 - Checked: tools/playground-still.mjs adds a broken line, waits for its gutter mark, clicks the error, checks the selection; also saves `-error.png`
 - Note: done before 03, whose agent runs were still going · Next: phase-9/03 (in progress)
-
-### phase-9/02-wildcards — done, not added (72800b9)
-- Measured: tools/stagger-savings.mjs now also counts runs that name every shape with a common prefix: 135 runs, 665 tokens (0.24 %) on 517 answers; stagger alone 8,676 (3.1 %)
-- Decision: D-036, no wildcards (bar was 1 %); listed in "Tried and rejected" · Next: phase-9/03 agent quality
