@@ -16,6 +16,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { writeWav } from '../src/node.js';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 const a = process.argv.slice(2);
 const opt = (f, d) => { const i = a.indexOf(f); if (i < 0) return d; const v = a[i + 1]; a.splice(i, 2); return v; };
@@ -33,6 +35,7 @@ const { w, h, dur } = await page.evaluate(() => { const v = document.documentEle
 await page.setViewportSize({ width: w, height: h });
 const shot = (t, type = 'jpeg') => page.evaluate((s) => tinyreel.seek(s), t).then(() => page.screenshot(type === 'png' ? { type } : { type, quality: 92 }));
 
+mkdirSync(dirname(resolve(out)), { recursive: true });
 if (still !== null) {
   await page.evaluate((s) => tinyreel.seek(s), +still);
   await page.screenshot({ path: out });

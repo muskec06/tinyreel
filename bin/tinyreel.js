@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Mustafa Keceli
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
 import { compile, voiceCache, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP } from '../src/index.js';
 import { espeakVoice, readWav, writeWav, hasEspeak } from '../src/node.js';
@@ -18,6 +18,7 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
 const argv = process.argv.slice(2), cmd = argv.shift();
 const flag = (f) => { const i = argv.indexOf(f); if (i < 0) return false; argv.splice(i, 1); return true; };
 const opt = (f) => { const i = argv.indexOf(f); if (i < 0) return null; const v = argv[i + 1]; argv.splice(i, 2); return v; };
+const writeFileSync = (f, d) => { mkdirSync(dirname(resolve(f)), { recursive: true }); fsWrite(f, d); };
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 
 async function tokenizer() {
