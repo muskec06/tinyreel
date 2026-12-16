@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-5/05-phase5-gate](steps/phase-5/05-phase5-gate.md) (04 release stays with the owner, last)
-**Finished phases:** 0, 1, 2, 3, 4
+**Next step:** [phase-6/01-mcp-still](steps/phase-6/01-mcp-still.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner)
 
 ## Phases
 
@@ -14,17 +14,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 2 | Scenarios | 6 | done |
 | 3 | Integrations | 5 | done |
 | 4 | Reach | 5 | done |
-| 5 | Longer videos | 5 | active |
-
-## Phase 4 — Reach
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-weak-model-errors](steps/phase-4/01-weak-model-errors.md) | done | 36fd6a0 |
-| [02-npm-package](steps/phase-4/02-npm-package.md) | done (publish → 5/04) | f1448c7 |
-| [03-playground-3d-and-langs](steps/phase-4/03-playground-3d-and-langs.md) | done | 1b5eb5c |
-| [04-transients](steps/phase-4/04-transients.md) | done | bd0ea42 |
-| [05-phase4-gate](steps/phase-4/05-phase4-gate.md) | done | de215c5 |
+| 5 | Longer videos | 5 | done (04 owner) |
+| 6 | Agent loop | 5 | active |
 
 ## Phase 5 — Longer videos
 
@@ -34,7 +25,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-chart](steps/phase-5/02-chart.md) | done | 5c3667f |
 | [03-word-highlight](steps/phase-5/03-word-highlight.md) | done | 8e66f83 |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
-| [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | pending | |
+| [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | done | (gate) |
+
+## Phase 6 — Agent loop
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-mcp-still](steps/phase-6/01-mcp-still.md) | pending | |
+| [02-part-transitions](steps/phase-6/02-part-transitions.md) | pending | |
+| [03-visual-ci](steps/phase-6/03-visual-ci.md) | pending | |
+| [04-long-eval](steps/phase-6/04-long-eval.md) | pending | |
+| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -43,6 +44,10 @@ States: pending · partial · done · skipped · deferred
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 
 ## Handoff notes (last 3)
+
+### phase-5/05-phase5-gate — done (gate)
+- What exists: docs/reports/2026-12-16-phase-5.md, CHANGELOG/package/CITATION 0.6.0, PROJECT §5 phase 6, docs/steps/phase-6/01..05
+- Decision: 5/04 release stays open for the owner and stays last; phase 6 starts meanwhile
 
 ### phase-5/03-word-highlight — done (8e66f83)
 - What exists: `sub=words` / `sub=dark,words` (syllable timing, step-end fill keyframe per word, ~300 B/s in `npm run bench`); subtitles wider than the frame wrap; a subtitle ends when the next starts; passwords.reel uses words
@@ -53,10 +58,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: `chart id x,y WxH bars|line 1,2,3 labels= values=` expands in src/parse.js into plain shapes `id-1…`, `id-l1…`, `id-v1…`, `id-axis`; `scale` grows a bar from its base by default
 - data-story rewritten: 651 → 407 tokens; bench total 4.2× (now with passwords); prompt 1,299 tokens (trimmed clip row, wording)
 - Decision: D-026 · Open: prompt trimmed twice without a new eval run; one cheap run is worth doing in 03
-
-### phase-5/01-parts — done (2993858)
-- What exists: `part 8s name` + `reel … auto` in src/parse.js (times shifted, part shapes get show/hide), warnings name the part; examples/passwords.reel (36 s, 4 parts); eval `--set long` (evals/prompts-long.jsonl)
-- Also: `rect … 40,20` and `circle … r=8` now compile (D-023 style). Prompt 1,298 tokens; old gallery SVGs byte-identical
-- Eval: Gemini 3.8 Flash 3/3 clean with parts, Qwen 3.8 Flash 1/3 ($0.12; total spend $3.86)
-- Decision: D-025 · Open: long subtitles overflow the frame → noted in phase-5/03
 
