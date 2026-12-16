@@ -33,7 +33,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-stagger](steps/phase-8/01-stagger.md) | done | HASH |
+| [01-stagger](steps/phase-8/01-stagger.md) | done | 6164767 |
 | [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | pending | |
 | [03-eval-v5](steps/phase-8/03-eval-v5.md) | pending | |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | pending | |
@@ -47,7 +47,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-8/01-stagger — done (HASH)
+### phase-8/01-stagger — done (6164767)
 - What exists: `kind a,b,c time … stagger=s` expands in src/parse.js (one motion per id; also inside parts and with aliases); test in test/parse.test.js
 - Measured: tools/stagger-savings.mjs — 439 saved answers, 175 with repeated lines, 825 lines / 8,080 tokens (3.3 %) saveable
 - Prompt: one example in "Style that works" (1,299 tokens; trimmed "Start the next after it", easing default wording)
