@@ -38,3 +38,16 @@
 - What exists: docs/launch/*.md (4 texts, <200 words, bench numbers), CHANGELOG 0.2.0, docs/reports/2026-12-16-phase-1.md, docs/steps/phase-2/*
 - Owner: push the tag (proxy refuses tag pushes): `git tag -a v0.2.0 4cb6be5 -m 0.2.0 && git push origin v0.2.0`; post the launch texts; upload the social preview; decide on npm publish; phase-2/04 needs API + spend limit
 - Next step will use: `encodeTrack(pcm, opts)` (kMax, relDb) and `decodeModel` for the quality metric
+
+## Phase 1 — Showcase
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-neural-voice](steps/phase-1/01-neural-voice.md) | done | 1f18e74 |
+| [02a-type-and-code-panel](steps/phase-1/02a-type-and-code-panel.md) | done | 058bcd0 |
+| [02b-split-tool](steps/phase-1/02b-split-tool.md) | done | ab7054b |
+| [03-media-pipeline](steps/phase-1/03-media-pipeline.md) | done | 4ed56e0 |
+| [04-codec-explainers](steps/phase-1/04-codec-explainers.md) | done | b06fdf7 |
+| [05-banner-and-readme](steps/phase-1/05-banner-and-readme.md) | done | dbab5c4 |
+| [06-phase1-gate](steps/phase-1/06-phase1-gate.md) | done | 4cb6be5 |
+

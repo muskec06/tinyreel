@@ -11,3 +11,15 @@
 - Run: put `de_DE-thorsten-medium.onnx` next to TINYREEL_PIPER_MODEL for German; Turkish uses espeak-ng
 - Decision: D-016 one SVG per language (no in-player switch); the only Turkish Piper voice (dfki) is CC-BY-NC, so it is not used
 - Open: playground has no language picker yet; typing cursor overshoots on proportional text (estimate)
+
+### phase-2/04a-eval-harness — done (8f0a728)
+- What exists: evals/prompts.jsonl (20 briefs), tools/eval.mjs (`extractReel`, `scoreAnswer`, `scoreModel`; `--write` → bench/EVAL.md; `--brief <id>` prints prompt + brief), test/eval.test.js re-scores evals/responses/* offline
+- Next step will use: answers saved as evals/responses/<model>/<id>.txt
+- Decision: step split; live API client waits for the owner's API, models and spend limit (04b)
+- Left: 04b live eval; 05 phase-2 gate
+
+### phase-2/03-icons-and-images — done (de7372b)
+- What exists: src/icons.js (44 own line icons), shapes `icon id cx,cy name size=` and `image id x,y WxH "file"` (data URI, fit cover, >50 KB warns), examples/request-flow.reel, warning for a second `color` on one id/prop
+- Run: `node bin/tinyreel.js build examples/request-flow.reel`; images resolve next to the .reel
+- Decision: D-017; SYSTEM_PROMPT is 1,299 tokens (at the limit: trim before adding syntax)
+- Open: playground cannot load images (no file access); icon list in the prompt is abbreviated
