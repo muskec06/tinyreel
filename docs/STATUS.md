@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-share-links](steps/phase-9/01-share-links.md) | done | HASH |
+| [01-share-links](steps/phase-9/01-share-links.md) | done | 3c6cbc7 |
 | [02-wildcards](steps/phase-9/02-wildcards.md) | pending | |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | pending | |
 | [04-playground-errors](steps/phase-9/04-playground-errors.md) | pending | |
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-9/01-share-links — done (HASH)
+### phase-9/01-share-links — done (3c6cbc7)
 - Found: the playground already had a Share button (`#z=` deflate-raw + base64url); this step adds the Node side
 - What exists: tools/share.mjs (shareLink/readCode, `--gallery` lengths: 665–1,985 chars for hand-written scenes, 6,686 for the longest explainer); `tinyreel share file.reel`; LANGUAGE.md links via `language-stills.mjs --links`; tests decode every link
 - Checked: a Node-made link opened in Chrome fills the editor with the exact file · Next: phase-9/02 wildcards
