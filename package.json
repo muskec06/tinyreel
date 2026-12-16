@@ -15,7 +15,11 @@
   "files": [
     "src",
     "bin",
-    "tools",
+    "tools/render.mjs",
+    "tools/share.mjs",
+    "tools/shot3d.mjs",
+    "tools/split.mjs",
+    "docs/LANGUAGE.md",
     "ai",
     "spec",
     "examples/*.reel",
