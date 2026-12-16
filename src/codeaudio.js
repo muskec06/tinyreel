@@ -52,7 +52,7 @@ const db = (v) => 20 * Math.log10(v + 1e-12);
 export const PRESETS = { small: { kMax: 12, relDb: -24 }, speech: { kMax: 28, relDb: -32 }, music: { kMax: 48, relDb: -40 } };
 
 export function encodeTrack(pcm, opts = {}) {
-  const { kMax = 28, relDb = -32, floorDb = -60 } = { ...(opts.preset ? PRESETS[opts.preset] : {}), ...opts };
+  const { kMax = 28, relDb = -32, floorDb = -60, knot = KNOT } = { ...(opts.preset ? PRESETS[opts.preset] : {}), ...opts };
   const M = HOP, C = mdct(pcm, M), F = C.length;
   const peak = C.map((r) => db(r.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
   const resid = C.map((r) => Float64Array.from(r));
@@ -93,11 +93,11 @@ export function encodeTrack(pcm, opts = {}) {
   for (let j = 0; j + 1 < BANDS.length; j++) {
     const lo = BANDS[j], hi = BANDS[j + 1] - 1, knots = [];
     let last = null;
-    for (let i = 0; i < F; i += KNOT) {
+    for (let i = 0; i < F; i += knot) {
       let e = 0, n = 0;
-      for (let f = i; f < Math.min(i + KNOT, F); f++) for (let b = lo; b <= hi; b++) { e += resid[f][b] ** 2; n++; }
+      for (let f = i; f < Math.min(i + knot, F); f++) for (let b = lo; b <= hi; b++) { e += resid[f][b] ** 2; n++; }
       const d = Math.max(-90, Math.round(10 * Math.log10(e / n + 1e-12)));
-      if (d !== last || i + KNOT >= F) { knots.push([i, d]); last = d; }
+      if (d !== last || i + knot >= F) { knots.push([i, d]); last = d; }
     }
     if (knots.some(([, d]) => d > -90)) bands.push({ lo, hi, knots });
   }

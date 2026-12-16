@@ -272,7 +272,7 @@ export async function compile(src, opts = {}) {
     } else {
       const pcm = await soundPcm(s, opts, warnings);
       if (pcm) {
-        const tr = encodeTrack(pcm, { preset: S.audio, ...opts.encode });
+        const tr = encodeTrack(pcm, { preset: S.audio, ...(s.kind === 'sfx' || s.kind === 'drums' ? { knot: 1 } : {}), ...opts.encode });
         xml = trackToXml(tr, attrs);
         dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
       } else {

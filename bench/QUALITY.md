@@ -9,8 +9,9 @@ The voice source has already been through the codec once (the committed gallery 
 | voice (hello, Piper, decoded once) | 4,086 | 3.6 dB | 6,030 | 3.1 dB | 8,541 | 2.9 dB |
 | notes (tri melody) | 3,447 | 6.7 dB | 4,119 | 5.0 dB | 5,244 | 2.5 dB |
 | chords (C+E+G, F+A+C, G+B+D) | 4,059 | 4.8 dB | 5,209 | 3.9 dB | 6,934 | 2.1 dB |
-| drums (khsh x4, 120 bpm) | 3,211 | 9.7 dB | 4,436 | 8.3 dB | 5,999 | 6.9 dB |
-| sfx chime | 5,569 | 5.7 dB | 6,582 | 4.4 dB | 8,131 | 3.8 dB |
-| sfx whoosh | 5,023 | 6.8 dB | 7,103 | 6.5 dB | 9,637 | 6.0 dB |
+| drums (khsh x4, 120 bpm), knot every frame as built | 5,156 | 2.8 dB | 6,401 | 2.6 dB | 7,988 | 2.2 dB |
+| drums, knot every 4 frames (before phase-4/04) | 3,211 | 9.7 dB | 4,436 | 8.3 dB | 5,999 | 6.9 dB |
+| sfx chime (knot 1) | 8,421 | 3.8 dB | 9,474 | 2.7 dB | 11,056 | 2.1 dB |
+| sfx whoosh (knot 1) | 7,430 | 3.0 dB | 9,653 | 3.4 dB | 12,112 | 2.7 dB |
 
 Presets (`reel … audio=small|speech|music`): small = 12 coefficients/frame, -24 dB floor; speech = 28 coefficients/frame, -32 dB floor; music = 48 coefficients/frame, -40 dB floor.

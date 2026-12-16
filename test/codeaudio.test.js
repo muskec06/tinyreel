@@ -46,3 +46,11 @@ test('encoder presets: same format, more coefficients cost more bytes', async ()
   assert.ok(size('small') < size('speech') && size('speech') < size('music'));
   assert.equal(trackToXml(encodeTrack(x, { preset: 'speech' }), {}), trackToXml(encodeTrack(x), {}), 'speech is the default');
 });
+
+test('knot spacing is the encoder choice: one per frame keeps a drum attack', async () => {
+  const { drums } = await import('../src/index.js');
+  const pcm = drums('k.s.', 0.25, 2), a = encodeTrack(pcm, { preset: 'music' }), b = encodeTrack(pcm, { preset: 'music', knot: 1 });
+  const knots = (t) => t.bands.reduce((n, x) => n + x.knots.length, 0);
+  assert.ok(knots(b) > knots(a));
+  assert.ok(b.bands.every((x) => x.knots.every(([f], i, k) => i === 0 || f > k[i - 1][0])), 'knot times increase');
+});

@@ -86,7 +86,7 @@ Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats
 
 The decoder is 60 lines of JavaScript and lives inside every file. Details: [`spec/CODEAUDIO.md`](spec/CODEAUDIO.md).
 
-**Size vs quality:** `reel … audio=small|speech|music` picks an encoder preset; the format stays the same. Measured by `node tools/quality.mjs` in [`bench/QUALITY.md`](bench/QUALITY.md): `small` saves about a third of the voice bytes for +0.5 dB band error, `music` halves the error on notes and chords; drums stay the hardest (6.9 dB).
+**Size vs quality:** `reel … audio=small|speech|music` picks an encoder preset; the format stays the same. Measured by `node tools/quality.mjs` in [`bench/QUALITY.md`](bench/QUALITY.md): `small` saves about a third of the voice bytes for +0.5 dB band error, `music` halves the error on notes and chords; effects and drums get a noise level per frame (drums 6.9 → 2.2 dB for a third more bytes).
 
 ## Gallery
 
@@ -108,14 +108,14 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,562 | 4.6× | 59.6 KB |
-| app-tap | 762 | 2,158 | 2.8× | 45.7 KB |
-| data-story | 651 | 1,894 | 2.9× | 50.4 KB |
-| greeting | 371 | 1,261 | 3.4× | 39.0 KB |
-| hello | 579 | 2,063 | 3.6× | 58.8 KB |
-| jingle | 679 | 2,248 | 3.3× | 47.0 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 54.4 KB |
-| request-flow | 577 | 2,461 | 4.3× | 56.8 KB |
+| agent-edit | 773 | 3,562 | 4.6× | 61.6 KB |
+| app-tap | 762 | 2,158 | 2.8× | 47.7 KB |
+| data-story | 651 | 1,894 | 2.9× | 51.5 KB |
+| greeting | 371 | 1,261 | 3.4× | 39.3 KB |
+| hello | 579 | 2,063 | 3.6× | 59.9 KB |
+| jingle | 679 | 2,248 | 3.3× | 54.1 KB |
+| ohms-law | 746 | 2,652 | 3.6× | 54.8 KB |
+| request-flow | 577 | 2,461 | 4.3× | 60.2 KB |
 | **total** | **5,138** | **18,299** | **3.6×** | |
 
 **Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. All runs: $3.74 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
