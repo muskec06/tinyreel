@@ -6,3 +6,5 @@
 - Prompt: one example in "Style that works" (1,299 tokens; trimmed "Start the next after it", easing default wording)
 - Example: request-flow 577 → 514 tokens, SVG byte-identical; bench total 6,367 (5.0×) · Decision: D-034
 - Next: phase-8/02 pill-and-subs
+
+

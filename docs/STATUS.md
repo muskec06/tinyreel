@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-8/01-stagger](steps/phase-8/01-stagger.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7
+**Next step:** [phase-9/01-share-links](steps/phase-9/01-share-links.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8
 
 ## Phases
 
@@ -17,17 +17,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 5 | Longer videos | 5 | done (04 owner) |
 | 6 | Agent loop | 5 | done |
 | 7 | Fewer round trips | 5 | done |
-| 8 | Even fewer tokens | 5 | active |
-
-## Phase 7 — Fewer round trips
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | done | 1473ee4 |
-| [02-playground-new](steps/phase-7/02-playground-new.md) | done | 9ce8834 |
-| [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | 182f0cb |
-| [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | done | b42a619 |
-| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | ba01bc2 |
+| 8 | Even fewer tokens | 5 | done |
+| 9 | Share and check | 5 | active |
 
 ## Phase 8 — Even fewer tokens
 
@@ -37,7 +28,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | ceed943 |
 | [03-eval-v5](steps/phase-8/03-eval-v5.md) | done | 8b12a3e |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | done | b572f15 |
-| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
+| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | HASH |
+
+## Phase 9 — Share and check
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-share-links](steps/phase-9/01-share-links.md) | pending | |
+| [02-wildcards](steps/phase-9/02-wildcards.md) | pending | |
+| [03-agent-quality](steps/phase-9/03-agent-quality.md) | pending | |
+| [04-playground-errors](steps/phase-9/04-playground-errors.md) | pending | |
+| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -47,10 +48,19 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-8/05-phase8-gate — done (HASH)
+- What exists: docs/reports/2026-12-16-phase-8.md, CHANGELOG/package/CITATION 0.9.0, PROJECT §5 phase 9, docs/steps/phase-9/01..05
+- Decision: release (phase-5/04) still waits for the owner and stays last · Next: phase-9/01 share links
+
 ### phase-8/03-eval-v5 — done (8b12a3e)
 - What exists: evals/responses/*@v5 (Haiku, GPT-6.2 Sol, Gemini 3.8 Flash, Qwen 3.8 Flash; 20 briefs), notes in evals/NOTES.md, bench/EVAL.md rewritten
 - Result: mean .reel tokens 450 → 423 (−6 %); Haiku 300 tokens, 20/20 clean; Gemini 13 clean (voice overlaps, one size error); stagger in 6 answers, chart in 1
 - Spend $0.46 (total $6.27) · Run: `node tools/eval.mjs` · Open: Gemini overlaps > 0.5 s are still warnings
+
+### phase-8/04-reference-page — done (b572f15)
+- What exists: docs/LANGUAGE.md (24 reel blocks, one per command + parts, langs, stagger); tools/language-stills.mjs (`--check` compiles only; else PNG stills at poster= into media/lang/, Pages step); test/language.test.js; README nav link
+- Checked: contact sheet of all 24 stills (fixed a cut-off title: text anchors at the middle by default, now said on the page)
+- Note: phase-8/03 eval-v5 runs in the background; done after this · Next: 03, then 05 gate
 
 ### phase-8/04-reference-page — done (b572f15)
 - What exists: docs/LANGUAGE.md (24 reel blocks, one per command + parts, langs, stagger); tools/language-stills.mjs (`--check` compiles only; else PNG stills at poster= into media/lang/, Pages step); test/language.test.js; README nav link

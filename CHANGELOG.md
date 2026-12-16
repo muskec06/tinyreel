@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 — 2026-12-16 (Even fewer tokens)
 - One motion line for many shapes: `fade a,b,c 0s..0.5s stagger=0.2` (each next id 0.2 s later). tools/stagger-savings.mjs: in 439 saved eval answers it would save 825 lines, 8,080 tokens (3.3 %). request-flow uses it (577 → 514 tokens).
 - Player: the time pill fades out 0.8 s after play starts and comes back on pause or when the pointer moves, so it no longer covers long subtitles (player 7.9 KB).
 - docs/LANGUAGE.md: every command with a small scene and its still (tools/language-stills.mjs, built into Pages media/lang/; a test compiles every block).

@@ -40,4 +40,5 @@ editable, diffable text file (SVG). Public showcase for the owner: stars, talks,
 - Phase 5 — Longer videos (done; 04 release waits for the owner, last): 01 parts (relative times) · 02 chart shape · 03 word highlight in subtitles · 04 release (owner, last) · 05 gate.
 - Phase 6 — Agent loop (done): 01 MCP still (the agent looks) · 02 part transitions · 03 visual checks in CI · 04 long-video eval, wider · 05 gate.
 - Phase 7 — Fewer round trips (done): 01 small voice overlaps fixed by the compiler · 02 playground shows the new language · 03 MCP render MP4 · 04 agent loop eval · 05 gate. (Release, phase-5/04, stays with the owner and last.)
-- Phase 8 — Even fewer tokens: 01 one motion line for many shapes (stagger) · 02 time pill clears subtitles · 03 eval v5 · 04 language reference page · 05 gate.
+- Phase 8 — Even fewer tokens (done): 01 one motion line for many shapes (stagger) · 02 time pill clears subtitles · 03 eval v5 · 04 language reference page · 05 gate.
+- Phase 9 — Share and check: 01 playground share links (scene in the URL) · 02 wildcard ids, only if they save ≥ 1 % · 03 do frames make better agent videos (judge, $1 cap) · 04 playground marks problems on their lines · 05 gate. (Release, phase-5/04, stays with the owner and last.)
