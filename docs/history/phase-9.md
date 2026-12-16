@@ -8,3 +8,9 @@
 ### phase-9/02-wildcards — done, not added (72800b9)
 - Measured: tools/stagger-savings.mjs now also counts runs that name every shape with a common prefix: 135 runs, 665 tokens (0.24 %) on 517 answers; stagger alone 8,676 (3.1 %)
 - Decision: D-036, no wildcards (bar was 1 %); listed in "Tried and rejected" · Next: phase-9/03 agent quality
+
+### phase-9/04-playground-errors — done (fd433e7)
+- What exists: playground gutter (line numbers; ● red error, ● amber warning, • note) synced to the textarea; #err lists errors, warnings and notes (not "no voice engine"); click → selects the line
+- Found: the playground used to show compile errors only, never warnings or notes
+- Checked: tools/playground-still.mjs adds a broken line, waits for its gutter mark, clicks the error, checks the selection; also saves `-error.png`
+- Note: done before 03, whose agent runs were still going · Next: phase-9/03 (in progress)

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-10/01-off-frame-text](steps/phase-10/01-off-frame-text.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-10/02-empty-frame](steps/phase-10/02-empty-frame.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9
 
 ## Phases
@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | pending | |
+| [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | done | HASH |
 | [02-empty-frame](steps/phase-10/02-empty-frame.md) | pending | |
 | [03-rescore](steps/phase-10/03-rescore.md) | pending | |
 | [04-package-check](steps/phase-10/04-package-check.md) | pending | |
@@ -50,6 +50,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-10/01-off-frame-text — done (HASH)
+- What exists: `offFrame()` in src/compile.js (uses textLines; left/right/top/bottom, anchor hint); test in test/compile.test.js; tools/warning-counts.mjs (warning kinds over saved answers + agent runs, `--show kind`)
+- Measured: 23 of 523 compiling answers warn (mostly GPT titles at x≈30–90); gallery and LANGUAGE.md: none · Decision: D-038
+- Next: phase-10/02 empty poster (warning-counts already has the `empty-poster` kind)
+
 ### phase-9/05-phase9-gate — done (9140848)
 - What exists: docs/reports/2026-12-16-phase-9.md, CHANGELOG/package/CITATION 0.10.0, PROJECT §5 phase 10, docs/steps/phase-10/01..05
 - Decision: phase 10 turns the judge's findings into compiler warnings (text off the frame, empty poster); release (phase-5/04) stays with the owner, last
@@ -58,9 +63,3 @@ States: pending · partial · done · skipped · deferred
 - Found: phase-7 runs kept no scene, so 18 runs were repeated into evals/agent-v2 (agent-eval keeps `reel`, `--dir`); tools/agent-judge.mjs (Sonnet 5.5, 2 frames, rubric) → `judge` in each run; bench/AGENT.md has both tables
 - Result: judge mean 3.56 → 4.22 with frames; GPT 2.67 → 4.56 (titles cut off at the left without frames: `text` centres on x); Gemini 4.11 → 3.78 (one empty run)
 - Spend $0.72 (total $6.99) · Decision: D-037 · Open: warn when text runs off the frame (good phase-10 step)
-
-### phase-9/04-playground-errors — done (fd433e7)
-- What exists: playground gutter (line numbers; ● red error, ● amber warning, • note) synced to the textarea; #err lists errors, warnings and notes (not "no voice engine"); click → selects the line
-- Found: the playground used to show compile errors only, never warnings or notes
-- Checked: tools/playground-still.mjs adds a broken line, waits for its gutter mark, clicks the error, checks the selection; also saves `-error.png`
-- Note: done before 03, whose agent runs were still going · Next: phase-9/03 (in progress)

@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+//
+// How often does each kind of compiler warning fire on the answers models wrote (saved eval answers and the last scene
+// of each agent run)? Run it before and after adding a warning to see how many answers it touches.
+//   node tools/warning-counts.mjs [--show kind]   (kind: a word from the table, e.g. off-frame, to list those answers)
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { compile } from '../src/index.js';
+import { extractReel } from './eval.mjs';
+
+export const KINDS = [
+  ['off-frame', /" runs (off|above|below) /], ['empty-poster', /nothing is visible at the poster/], ['voice-overlap', /voice starts at .* while line/],
+  ['voice-late', /after the reel/], ['second-color', /a second color/], ['other', /./],
+];
+export const kindOf = (w) => KINDS.find(([, re]) => re.test(w))[0];
+
+/** Every saved answer: { where, src }. */
+export function answers() {
+  const out = [];
+  for (const d of ['evals/responses', 'evals/responses-long']) for (const m of existsSync(d) ? readdirSync(d) : []) {
+    if (!statSync(join(d, m)).isDirectory()) continue;
+    for (const f of readdirSync(join(d, m)).filter((f) => f.endsWith('.txt'))) {
+      const src = extractReel(readFileSync(join(d, m, f), 'utf8'));
+      if (src) out.push({ where: `${m}/${f}`, src });
+    }
+  }
+  for (const d of ['evals/agent', 'evals/agent-v2']) for (const f of existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')) : []) {
+    const r = JSON.parse(readFileSync(join(d, f), 'utf8'));
+    if (r.reel) out.push({ where: `${d.split('/')[1]}/${f}`, src: r.reel });
+  }
+  return out;
+}
+
+if (process.argv[1] && process.argv[1].endsWith('warning-counts.mjs')) {
+  const a = process.argv.slice(2), show = a.includes('--show') ? a[a.indexOf('--show') + 1] : null;
+  const count = Object.fromEntries(KINDS.map(([k]) => [k, 0])), listed = [];
+  let valid = 0, n = 0;
+  for (const { where, src } of answers()) {
+    n++;
+    let r;
+    try { r = await compile(src, { voice: null }); } catch { continue; }
+    valid++;
+    const kinds = new Set(r.warnings.filter((w) => !/no voice engine/.test(w)).map(kindOf));
+    for (const k of kinds) count[k]++;
+    if (show) for (const w of r.warnings) if (kindOf(w) === show) listed.push(`${where}: ${w}`);
+  }
+  console.log(`${valid} of ${n} saved answers compile. Answers with at least one warning of each kind:`);
+  console.log(['| kind | answers |', '| --- | ---: |', ...KINDS.map(([k]) => `| ${k} | ${count[k]} |`)].join('\n'));
+  if (show) console.log(listed.join('\n'));
+}

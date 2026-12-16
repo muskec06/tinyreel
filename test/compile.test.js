@@ -142,3 +142,13 @@ test('a voice up to 0.5 s early is moved after the one before (note); a later on
   assert.deepEqual(far.notes, []);
   assert.match(far.warnings.join('\n'), /line 3: voice starts at 1\.00s/);
 });
+
+test('a text that runs off the frame at its resting place is a warning; anchored, moved away or inside is not', async () => {
+  const w = async (body) => (await compile(`reel 320x180 2s\n${body}`, { voice: null })).warnings.filter((x) => / runs (off|above|below) /.test(x));
+  assert.match((await w('text t 30,40 "A long title that is centred"'))[0], /line 2: text "t" runs off the left edge by ~\d+ px \(text is centred on x: use anchor=start/);
+  assert.match((await w('text t 300,40 "Ends far right" anchor=start size=20'))[0], /off the right edge/);
+  assert.match((await w('text t 160,6 "Too high" size=24'))[0], /above the top edge/);
+  assert.deepEqual(await w('text t 30,40 "A long title that is anchored" anchor=start'), []);
+  assert.deepEqual(await w('text t 160,90 "Centred in the frame"'), []);
+  assert.deepEqual(await w('text t 30,40 "A long title that is centred"\nmove t 0s..1s to=100,0'), []);
+});

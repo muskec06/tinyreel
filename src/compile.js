@@ -35,6 +35,27 @@ function textLines(o) {
   return { size, cw, pad: mono ? 0 : size * 0.5, lines, w, x: w.map((v) => +(X - v * shift).toFixed(1)), y: lines.map((_, i) => +(Y + i * lh).toFixed(1)) };
 }
 
+/**
+ * Warn when a text or code block runs past the frame at its own place (where it rests unless a move sends it elsewhere).
+ * Widths use a low estimate (0.5 em a character, 0.6 for mono) so only clear cases warn: models often place a
+ * left-aligned title at x=40 and forget that text centres on x.
+ */
+function offFrame(ast, S, warnings) {
+  const moved = new Set(ast.motions.filter((m) => m.kind === 'move' && m.kw.to && m.kw.to !== '0,0').map((m) => m.id));
+  for (const o of ast.objects) {
+    if ((o.kind !== 'text' && o.kind !== 'code') || moved.has(o.id) || o.kw.in) continue;
+    const L = textLines(o), mono = o.kind === 'code' || o.kw.font === 'mono', k = mono ? 1 : 0.5 / 0.58;
+    const anchor = o.kind === 'code' ? 'start' : o.kw.anchor ?? 'middle', shift = { start: 0, middle: 0.5, end: 1 }[anchor] ?? 0.5;
+    const X = L.x[0] + L.w[0] * shift, w = L.w.map((v) => v * k), left = Math.min(...w.map((v) => X - v * shift)), right = Math.max(...w.map((v) => X + v * (1 - shift)));
+    const top = L.y[0] - L.size * 0.75, bottom = L.y[L.y.length - 1] + L.size * 0.2, tol = L.size * 0.25, out = [];
+    if (left < -tol) out.push(`off the left edge by ~${Math.round(-left)} px${anchor === 'middle' ? ' (text is centred on x: use anchor=start or a larger x)' : ''}`);
+    if (right > S.w + tol) out.push(`off the right edge by ~${Math.round(right - S.w)} px${anchor === 'middle' ? ' (text is centred on x: use anchor=end, a smaller x or size)' : ''}`);
+    if (top < -tol) out.push(`above the top edge by ~${Math.round(-top)} px`);
+    if (bottom > S.h + tol) out.push(`below the bottom edge by ~${Math.round(bottom - S.h)} px`);
+    if (out.length) warnings.push(`line ${o.ln}: ${o.kind} "${o.id}" runs ${out.join(' and ')}`);
+  }
+}
+
 /** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
 const lum = (c) => { const h = c.length < 6 ? c.slice(1, 4).replace(/./g, '$&$&') : c.slice(1, 7); return (0.3 * parseInt(h.slice(0, 2), 16) + 0.59 * parseInt(h.slice(2, 4), 16) + 0.11 * parseInt(h.slice(4, 6), 16)) / 255; };
 
@@ -258,6 +279,7 @@ export async function compile(src, opts = {}) {
     if (colored[k]) warnings.push(`line ${m.ln}: a second color on "${m.id}" overrides line ${colored[k]} for the whole timeline; use one color per object and property (or pulse/show/hide)`);
     else colored[k] = m.ln;
   }
+  offFrame(ast, S, warnings);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
     if (m.kind === 'type') {
