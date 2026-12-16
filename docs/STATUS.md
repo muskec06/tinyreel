@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-5/01-parts](steps/phase-5/01-parts.md)
+**Next step:** [phase-5/02-chart](steps/phase-5/02-chart.md)
 **Finished phases:** 0, 1, 2, 3, 4
 
 ## Phases
@@ -30,7 +30,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-parts](steps/phase-5/01-parts.md) | pending | |
+| [01-parts](steps/phase-5/01-parts.md) | done | (this) |
 | [02-chart](steps/phase-5/02-chart.md) | pending | |
 | [03-word-highlight](steps/phase-5/03-word-highlight.md) | pending | |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
@@ -44,6 +44,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-5/01-parts — done (this)
+- What exists: `part 8s name` + `reel … auto` in src/parse.js (times shifted, part shapes get show/hide), warnings name the part; examples/passwords.reel (36 s, 4 parts); eval `--set long` (evals/prompts-long.jsonl)
+- Also: `rect … 40,20` and `circle … r=8` now compile (D-023 style). Prompt 1,298 tokens; old gallery SVGs byte-identical
+- Eval: Gemini 3.8 Flash 3/3 clean with parts, Qwen 3.8 Flash 1/3 ($0.12; total spend $3.86)
+- Decision: D-025 · Open: long subtitles overflow the frame → noted in phase-5/03
+
 ### phase-4/05-phase4-gate — done (de215c5)
 - What exists: docs/reports/2026-12-16-phase-4.md, CHANGELOG/package/CITATION 0.5.0, PROJECT §5 phase 5, docs/steps/phase-5/01..05
 - Decision: owner wants npm publish last → phase-5/04 release (with tags and launch posts)
@@ -52,9 +58,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: tarball 76 kB / 42 files (examples/*.reel, *.t3 only); smoke test from the tarball: `npx tinyreel check|build`, `npx tinyreel-mcp` answers initialize (fixed: server did not start through the .bin symlink)
 - Owner: names `tinyreel` and `tinyreel-mcp` were free on 2026-12-16; publish with `npm publish` from main (needs your npm account), then README can show `npx -y tinyreel-mcp`
 - Left: publish (owner); 05 gate
-
-### phase-4/04-transients — done (bd0ea42)
-- What exists: `encodeTrack(pcm, { knot })` (noise-band knot spacing, default 4), compile uses knot 1 for sfx/drums, tools/quality.mjs rows with extra encoder options, spec note, gallery rebuilt
-- Numbers (music preset): drums 6.9 → 2.2 dB at 6.0 → 8.0 KB/s; whoosh 6.0 → 2.7 dB; voices unchanged
-- Decision: D-024
 

@@ -6,6 +6,7 @@
 //   node tools/eval.mjs [--write]          score evals/responses/<model>/<id>.txt (or .reel); --write -> bench/EVAL.md
 //   node tools/eval.mjs --brief <id>       print the system prompt + brief to send to a model by hand
 //   node tools/eval.mjs --live --model a/b,c/d [--max-usd 5] [--tag v2] [--max-tokens 8000]   (--tag: answers go to <model>@v2/)
+//   --set long: briefs from evals/prompts-long.jsonl, answers in evals/responses-long/
 //       ask models through OpenRouter (key in OPENROUTER_API_KEY), save answers + usage, stop at the spend limit.
 //       Existing answers are kept (delete one to ask again). Node 22 behind a proxy: NODE_USE_ENV_PROXY=1.
 // An answer is "valid" when it parses and compiles, "clean" when it also has no warnings.
@@ -63,12 +64,12 @@ export async function scoreModel(dir, briefs) {
 export const modelDir = (id) => id.replace(/[^\w.-]+/g, '--');
 
 /** Ask each model for each brief once, one request at a time so the spend limit holds; returns dollars spent. */
-async function live(models, briefs, maxUsd, tag = '', maxTokens = 8000) {
+async function live(models, briefs, maxUsd, tag = '', maxTokens = 8000, set = '') {
   const system = readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
   const key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
   let spent = 0;
   for (const model of models) {
-    const dir = join(ROOT, 'evals/responses', modelDir(model) + (tag ? `@${tag}` : '')), uf = join(dir, 'usage.json');
+    const dir = join(ROOT, `evals/responses${set && `-${set}`}`, modelDir(model) + (tag ? `@${tag}` : '')), uf = join(dir, 'usage.json');
     mkdirSync(dir, { recursive: true });
     const usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model, prompt: createHash('sha256').update(system).digest('hex').slice(0, 12), answers: {} };
     for (const b of briefs) {
@@ -103,7 +104,8 @@ function cost(dir) {
 }
 
 async function main() {
-  const args = process.argv.slice(2), briefs = loadBriefs();
+  const args = process.argv.slice(2), si = args.indexOf('--set'), set = si >= 0 ? args[si + 1] : '';
+  const briefs = loadBriefs(join(ROOT, `evals/prompts${set && `-${set}`}.jsonl`));
   const bi = args.indexOf('--brief');
   if (bi >= 0) {
     const b = briefs.find((x) => x.id === args[bi + 1]);
@@ -114,10 +116,22 @@ async function main() {
   if (args.includes('--live')) {
     const mi = args.indexOf('--model'), ui = args.indexOf('--max-usd'), ti = args.indexOf('--tag');
     if (mi < 0) throw new Error('--live needs --model <openrouter id>[,<id>...]');
-    const spent = await live(args[mi + 1].split(','), briefs, ui >= 0 ? +args[ui + 1] : 5, ti >= 0 ? args[ti + 1] : '', args.includes('--max-tokens') ? +args[args.indexOf('--max-tokens') + 1] : 8000);
+    const spent = await live(args[mi + 1].split(','), briefs, ui >= 0 ? +args[ui + 1] : 5, ti >= 0 ? args[ti + 1] : '', args.includes('--max-tokens') ? +args[args.indexOf('--max-tokens') + 1] : 8000, set);
     console.error(`spent $${spent.toFixed(3)}`);
   }
-  const base = join(ROOT, 'evals/responses');
+  const { md, notes } = await table(set, briefs);
+  console.log(md);
+  if (notes.length) console.log(`\n${notes.length} answers with errors or warnings`);
+  if (args.includes('--write')) {
+    const long = existsSync(join(ROOT, 'evals/prompts-long.jsonl')) ? await table('long', loadBriefs(join(ROOT, 'evals/prompts-long.jsonl'))) : null;
+    const longMd = long ? `\n## Long videos in parts\n\n${loadBriefs(join(ROOT, 'evals/prompts-long.jsonl')).length} briefs of 30–60 s in evals/prompts-long.jsonl (\`--set long\`), answers in evals/responses-long/.\n\n${long.md}\n` : '';
+    const all = [...notes, ...(long ? long.notes.map((n) => n.replace('- ', '- long: ')) : [])];
+    writeFileSync(join(ROOT, 'bench/EVAL.md'), `# Model eval\n\n${briefs.length} briefs in evals/prompts.jsonl; answers in evals/responses/<model>/. Valid = compiles; clean = no warnings (voice lengths estimated at 0.36 s a word, no voice engine). Tokenizer: o200k_base. Live answers: OpenRouter, temperature 0, ai/SYSTEM_PROMPT.md as the system message, one pass.\nRegenerate with \`node tools/eval.mjs --write\`.\n\n${md}\n${longMd}${existsSync(join(ROOT, "evals/NOTES.md")) ? `\n${readFileSync(join(ROOT, "evals/NOTES.md"), "utf8")}` : ""}${all.length ? `\n## First problem per answer\n\n${all.join('\n')}\n` : ''}`);
+  }
+}
+
+async function table(set, briefs) {
+  const base = join(ROOT, `evals/responses${set && `-${set}`}`);
   const models = existsSync(base) ? readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : [];
   const lines = ['| model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |'];
   const notes = [];
@@ -127,12 +141,7 @@ async function main() {
     for (const r of s.rows) if (!r.missing && !r.clean) notes.push(`- ${m}/${r.id}: ${r.error || r.warnings[0]}`);
   }
   if (!models.length) lines.push('| (no saved answers yet) | | | | | | |');
-  const md = lines.join('\n');
-  console.log(md);
-  if (notes.length) console.log(`\n${notes.length} answers with errors or warnings`);
-  if (args.includes('--write')) {
-    writeFileSync(join(ROOT, 'bench/EVAL.md'), `# Model eval\n\n${briefs.length} briefs in evals/prompts.jsonl; answers in evals/responses/<model>/. Valid = compiles; clean = no warnings (voice lengths estimated at 0.36 s a word, no voice engine). Tokenizer: o200k_base. Live answers: OpenRouter, temperature 0, ai/SYSTEM_PROMPT.md as the system message, one pass.\nRegenerate with \`node tools/eval.mjs --write\`.\n\n${md}\n${existsSync(join(ROOT, "evals/NOTES.md")) ? `\n${readFileSync(join(ROOT, "evals/NOTES.md"), "utf8")}` : ""}${notes.length ? `\n## First problem per answer\n\n${notes.join('\n')}\n` : ''}`);
-  }
+  return { md: lines.join('\n'), notes };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });

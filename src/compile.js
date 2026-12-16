@@ -61,8 +61,8 @@ function highlight(line, fill) {
 function shape(o, extra) {
   const { args: a, kw, ln } = o, p = paint(kw), x = extra ? ` ${extra}` : '';
   switch (o.kind) {
-    case 'rect': { const [X, Y] = pair(a[0], ln), [w, h] = pair(a[1], ln, 'x'); return `<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="${kw.r ?? 0}" ${p}${x}/>`; }
-    case 'circle': { const [X, Y] = pair(a[0], ln); return `<circle cx="${X}" cy="${Y}" r="${num(a[1], ln)}" ${p}${x}/>`; }
+    case 'rect': { const [X, Y] = pair(a[0], ln), [w, h] = pair(String(a[1]).replace(/^([\d.]+),([\d.]+)$/, '$1x$2'), ln, 'x'); return `<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="${kw.r ?? 0}" ${p}${x}/>`; }
+    case 'circle': { const [X, Y] = pair(a[0], ln); return `<circle cx="${X}" cy="${Y}" r="${num(a[1] ?? kw.r, ln, 'radius')}" ${p}${x}/>`; }
     case 'ellipse': { const [X, Y] = pair(a[0], ln), [rx, ry] = pair(a[1], ln); return `<ellipse cx="${X}" cy="${Y}" rx="${rx}" ry="${ry}" ${p}${x}/>`; }
     case 'line': { const [x1, y1] = pair(a[0], ln), [x2, y2] = pair(a[1], ln); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${p || 'stroke="#fff"'}${x}/>`; }
     case 'path': return `<path d="${esc(a[0])}" ${p || 'fill="none" stroke="#fff"'}${x}/>`;
@@ -227,7 +227,7 @@ function localize(ast, lang, voiceFor) {
 }
 
 export async function compile(src, opts = {}) {
-  const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [];
+  const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, colored = {};
@@ -355,6 +355,12 @@ ${audio}
 ${script}
 </svg>
 `;
+  // Compiler warnings give absolute times: name the part so a model can map them back to its local times.
+  const partOf = (ln) => ast.parts.findLast((p) => p.ln <= ln);
+  for (let i = ast.warnings.length; i < warnings.length; i++) {
+    const p = partOf(+(/^line (\d+):/.exec(warnings[i]) || [])[1]);
+    if (p && !warnings[i].includes('part "')) warnings[i] += ` (in part "${p.name}", which starts at ${p.t0}s)`;
+  }
   return {
     svg, warnings,
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },

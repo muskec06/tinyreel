@@ -1,0 +1,270 @@
+```reel
+reel 640x360 auto bg=#0b132b sub=light
+
+# ========================================================
+# PART 1: SUNLIGHT (0s..10s)
+# ========================================================
+part 10s sunlight
+
+# Title Badge
+rect badge1 20,20 230x34 r=17 fill=#1e293b stroke=#38bdf8 width=1.5
+text btext1 135,42 "STEP 1: SUNLIGHT" size=13 weight=700 anchor=middle fill=#38bdf8 in=badge1
+fade badge1 0s..0.4s
+move badge1 0s..0.5s from=-40,0
+
+# Friendly Sun
+circle sun_glow 500,100 56 fill=#f59e0b op=0.25
+circle sun_core 500,100 40 fill=#facc15 stroke=#fbbf24 width=3
+line ray1 500,44 500,28 stroke=#facc15 width=3 cap=round
+line ray2 500,156 500,172 stroke=#facc15 width=3 cap=round
+line ray3 444,100 428,100 stroke=#facc15 width=3 cap=round
+line ray4 556,100 572,100 stroke=#facc15 width=3 cap=round
+line ray5 460,60 448,48 stroke=#facc15 width=3 cap=round
+line ray6 540,140 552,152 stroke=#facc15 width=3 cap=round
+line ray7 460,140 448,152 stroke=#facc15 width=3 cap=round
+line ray8 540,60 552,48 stroke=#facc15 width=3 cap=round
+circle eye1 488,94 3.5 fill=#78350f
+circle eye2 512,94 3.5 fill=#78350f
+path smile 492,105 "M 492 105 Q 500 114 508 105" stroke=#78350f width=2.5 cap=round fill=none
+scale sun_core 0.3s..1s 0..1 ease=back
+fade sun_glow 0.3s..1s
+spin sun_glow 1s..10s 90
+pulse sun_glow 2s..10s period=2 min=0.15
+
+# Sprout and Leaf
+line stem1 180,310 180,210 stroke=#22c55e width=8 cap=round
+draw stem1 0.4s..1.2s
+path leaf1 180,230 "M 180 230 C 230 200 270 215 280 240 C 270 270 215 270 180 230 Z" fill=#16a34a stroke=#4ade80 width=2
+scale leaf1 0.8s..1.6s 0..1 origin=180,230 ease=back
+path vein1 185,232 "M 185 232 Q 225 240 265 242" stroke=#86efac width=2 fill=none
+draw vein1 1.4s..2s
+
+# Sunbeams traveling to leaf
+line beam1 455,120 280,215 stroke=#fde047 width=3 dash=6,6 cap=round op=0.8
+line beam2 465,135 270,240 stroke=#fde047 width=3 dash=6,6 cap=round op=0.8
+draw beam1 5.2s..6.2s
+draw beam2 5.5s..6.5s
+
+# Floating energy photon particles
+circle p1 420,140 5 fill=#fef08a
+circle p2 360,170 6 fill=#fef08a
+circle p3 300,200 5 fill=#fef08a
+fade p1 5.6s..6s
+fade p2 6.0s..6.4s
+fade p3 6.4s..6.8s
+move p1 5.6s..7s from=40,-20 to=-30,20
+move p2 6.0s..7.4s from=40,-20 to=-30,20
+move p3 6.4s..7.8s from=40,-20 to=-30,20
+
+# Audio & Narration
+sfx 0.2s pop
+tone 0.6s C5 0.3 wave=sine
+say 0.5s "Plants make their own food using a superpower called photosynthesis!"
+sfx 5.2s chime
+say 5.2s "Step one: leaves catch golden energy from the sun."
+
+# ========================================================
+# PART 2: WATER FROM ROOTS (0s..11s)
+# ========================================================
+part 11s roots
+
+# Title Badge
+rect badge2 20,20 230x34 r=17 fill=#1e293b stroke=#38bdf8 width=1.5
+text btext2 135,42 "STEP 2: THIRSTY ROOTS" size=13 weight=700 anchor=middle fill=#38bdf8 in=badge2
+fade badge2 0s..0.4s
+move badge2 0s..0.5s from=-40,0
+
+# Ground & Soil layer
+rect soil 0,130 640x180 fill=#271c14
+line grassline 0,130 640,130 stroke=#4ade80 width=5
+fade soil 0s..0.4s
+fade grassline 0s..0.4s
+
+# Stem above ground
+line stem2 320,130 320,50 stroke=#22c55e width=10 cap=round
+draw stem2 0.3s..0.9s
+
+# Root system branching down
+path mainroot 320,130 "M 320 130 Q 320 200 320 280" stroke=#d97706 width=7 cap=round fill=none
+path root_l1 320,170 "M 320 170 Q 280 190 240 210" stroke=#b45309 width=4 cap=round fill=none
+path root_r1 320,185 "M 320 185 Q 360 205 400 220" stroke=#b45309 width=4 cap=round fill=none
+path root_l2 320,220 "M 320 220 Q 270 240 250 270" stroke=#b45309 width=3 cap=round fill=none
+path root_r2 320,235 "M 320 235 Q 370 255 385 285" stroke=#b45309 width=3 cap=round fill=none
+draw mainroot 0.5s..1.3s
+draw root_l1 0.8s..1.5s
+draw root_r1 0.9s..1.6s
+draw root_l2 1.1s..1.8s
+draw root_r2 1.2s..1.9s
+
+# Rain drops soaking into soil
+path drop1 200,90 "M 200 90 C 195 100 195 108 200 112 C 205 108 205 100 200 90 Z" fill=#38bdf8
+path drop2 440,80 "M 440 80 C 435 90 435 98 440 102 C 445 98 445 90 440 80 Z" fill=#38bdf8
+move drop1 0.8s..2s to=0,60
+move drop2 1.2s..2.4s to=0,60
+fade drop1 0.8s..2s
+fade drop2 1.2s..2.4s
+
+# Water molecules (H2O) flowing up into roots
+circle w1 240,210 9 fill=#0284c7 stroke=#bae6fd width=1.5
+circle w2 400,220 9 fill=#0284c7 stroke=#bae6fd width=1.5
+circle w3 320,260 9 fill=#0284c7 stroke=#bae6fd width=1.5
+text wt1 240,214 "H₂O" size=9 weight=700 anchor=middle fill=#ffffff in=w1
+text wt2 400,224 "H₂O" size=9 weight=700 anchor=middle fill=#ffffff in=w2
+text wt3 320,264 "H₂O" size=9 weight=700 anchor=middle fill=#ffffff in=w3
+
+fade w1 5s..5.4s
+fade w2 5.3s..5.7s
+fade w3 5.6s..6s
+move w1 5.4s..7.5s to=80,-80
+move w2 5.7s..7.8s to=-80,-90
+move w3 6.0s..8.5s to=0,-170
+
+# Audio & Narration
+sfx 0.3s whoosh
+say 0.5s "Deep underground, thirsty roots act like giant drinking straws."
+sfx 5s pop
+tone 5.5s D4 0.2 wave=sine
+tone 6.2s G4 0.2 wave=sine
+say 5s "They pull up cool water and send it climbing up the stem!"
+
+# ========================================================
+# PART 3: CARBON DIOXIDE (CO2) IN AIR (0s..11s)
+# ========================================================
+part 11s stomata
+
+# Title Badge
+rect badge3 20,20 230x34 r=17 fill=#1e293b stroke=#38bdf8 width=1.5
+text btext3 135,42 "STEP 3: BREATHING CO₂" size=13 weight=700 anchor=middle fill=#38bdf8 in=badge3
+fade badge3 0s..0.4s
+move badge3 0s..0.5s from=-40,0
+
+# Leaf background card (Zoomed-in look)
+rect leaf_bg 60,70 520,220 r=24 fill=#14532d stroke=#22c55e width=2 op=0.8
+fade leaf_bg 0s..0.5s
+
+# Stoma Pores (Guard cells)
+text pore_lbl 320,110 "Leaf Stoma (Tiny Pores)" size=14 weight=700 anchor=middle fill=#86efac
+fade pore_lbl 0.4s..0.9s
+
+# Guard cells forming open mouth pore
+ellipse guard_left 295,190 26,45 fill=#16a34a stroke=#4ade80 width=2
+ellipse guard_right 345,190 26,45 fill=#16a34a stroke=#4ade80 width=2
+ellipse pore_hole 320,190 14,35 fill=#052e16
+scale guard_left 0.6s..1.2s 0..1 origin=295,190 ease=back
+scale guard_right 0.6s..1.2s 0..1 origin=345,190 ease=back
+scale pore_hole 1.2s..2s 0..1 origin=320,190
+
+# Carbon Dioxide Molecules (CO2: Carbon + 2 Oxygens)
+# Molecule 1
+circle c1 120,140 13 fill=#475569 stroke=#94a3b8 width=1.5
+text t_c1 120,144 "C" size=11 weight=700 anchor=middle fill=#ffffff in=c1
+circle o1a 102,130 9 fill=#ef4444
+text t_o1a 102,133 "O" size=9 weight=700 anchor=middle fill=#ffffff in=o1a
+circle o1b 138,150 9 fill=#ef4444
+text t_o1b 138,153 "O" size=9 weight=700 anchor=middle fill=#ffffff in=o1b
+
+# Molecule 2
+circle c2 500,160 13 fill=#475569 stroke=#94a3b8 width=1.5
+text t_c2 500,164 "C" size=11 weight=700 anchor=middle fill=#ffffff in=c2
+circle o2a 482,150 9 fill=#ef4444
+text t_o2a 482,153 "O" size=9 weight=700 anchor=middle fill=#ffffff in=o2a
+circle o2b 518,170 9 fill=#ef4444
+text t_o2b 518,173 "O" size=9 weight=700 anchor=middle fill=#ffffff in=o2b
+
+fade c1 1.5s..2s
+fade o1a 1.5s..2s
+fade o1b 1.5s..2s
+fade c2 2s..2.5s
+fade o2a 2s..2.5s
+fade o2b 2s..2.5s
+
+# Floating into the stoma pore
+move c1 5s..8s to=190,45
+move o1a 5s..8s to=190,45
+move o1b 5s..8s to=190,45
+
+move c2 5.5s..8.5s to=-170,25
+move o2a 5.5s..8.5s to=-170,25
+move o2b 5.5s..8.5s to=-170,25
+
+fade c1 7.5s..8.2s 0
+fade o1a 7.5s..8.2s 0
+fade o1b 7.5s..8.2s 0
+fade c2 8s..8.7s 0
+fade o2a 8s..8.7s 0
+fade o2b 8s..8.7s 0
+
+# Audio & Narration
+sfx 0.4s chime
+say 0.5s "Next, leaves breathe in carbon dioxide from the fresh air."
+sfx 5s whoosh
+say 5s "The gas enters through tiny microscopic pores called stomata!"
+
+# ========================================================
+# PART 4: SUGAR & OXYGEN OUT! (0s..13s)
+# ========================================================
+part 13s celebration
+
+# Title Badge
+rect badge4 20,20 230x34 r=17 fill=#1e293b stroke=#38bdf8 width=1.5
+text btext4 135,42 "STEP 4: SWEET RECIPE!" size=13 weight=700 anchor=middle fill=#38bdf8 in=badge4
+fade badge4 0s..0.4s
+move badge4 0s..0.5s from=-40,0
+
+# The Plant Kitchen Card
+rect card 60,70 520,225 r=20 fill=#0f172a stroke=#334155 width=2
+fade card 0s..0.4s
+
+# Inputs side (Sun + H2O + CO2)
+rect in_sun 90,105 60x60 r=12 fill=#fef08a stroke=#eab308 width=1.5
+text txt_sun 120,140 "☀️" size=26 anchor=middle in=in_sun
+text lbl_sun 120,180 "Light" size=11 weight=700 anchor=middle fill=#fde047
+
+rect in_h2o 165,105 60x60 r=12 fill=#bae6fd stroke=#0284c7 width=1.5
+text txt_h2o 195,140 "💧" size=26 anchor=middle in=in_h2o
+text lbl_h2o 195,180 "Water" size=11 weight=700 anchor=middle fill=#38bdf8
+
+rect in_co2 240,105 60x60 r=12 fill=#cbd5e1 stroke=#64748b width=1.5
+text txt_co2 270,140 "💨" size=26 anchor=middle in=in_co2
+text lbl_co2 270,180 "CO₂" size=11 weight=700 anchor=middle fill=#94a3b8
+
+scale in_sun 0.4s..0.8s 0..1 ease=back
+scale in_h2o 0.7s..1.1s 0..1 ease=back
+scale in_co2 1.0s..1.4s 0..1 ease=back
+
+# Arrow to outputs
+text arrow 325,145 "➜" size=34 fill=#4ade80 anchor=middle
+move arrow 1.4s..2s from=-15,0
+fade arrow 1.4s..1.8s
+
+# Output: Sugar (Glucose)
+rect out_sugar 365,100 95x105 r=16 fill=#1e293b stroke=#fbbf24 width=2
+text icon_sugar 412,142 "🍬" size=32 anchor=middle in=out_sugar
+text title_sugar 412,175 "GLUCOSE" size=11 weight=800 anchor=middle fill=#fbbf24 in=out_sugar
+text sub_sugar 412,192 "Plant Food!" size=9 anchor=middle fill=#fde68a in=out_sugar
+scale out_sugar 5.8s..6.6s 0..1 ease=back
+
+# Output: Oxygen for us
+rect out_o2 475,100 85x105 r=16 fill=#1e293b stroke=#38bdf8 width=2
+text icon_o2 517,142 "🫁" size=32 anchor=middle in=out_o2
+text title_o2 517,175 "OXYGEN" size=11 weight=800 anchor=middle fill=#38bdf8 in=out_o2
+text sub_o2 517,192 "We Breathe!" size=9 anchor=middle fill=#bae6fd in=out_o2
+scale out_o2 6.4s..7.2s 0..1 ease=back
+
+# Celebration Sparkles
+circle sp1 412,85 4 fill=#facc15
+circle sp2 517,85 4 fill=#38bdf8
+circle sp3 360,80 3 fill=#4ade80
+circle sp4 565,80 3 fill=#f43f5e
+pulse sp1 6.8s..12s period=0.8 min=0.2
+pulse sp2 7.0s..12s period=0.8 min=0.2
+pulse sp3 7.2s..12s period=0.8 min=0.2
+pulse sp4 7.4s..12s period=0.8 min=0.2
+
+# Audio & Narration
+sfx 0.4s chime
+say 0.5s "Inside the leaf kitchen, solar energy blends water and carbon together."
+sfx 6s success
+notes 6.2s C5,E5,G5,C6 0.25 wave=sine
+say 5.8s "It creates sweet sugar for food, and clean oxygen for us to breathe!"
+```

@@ -14,9 +14,9 @@ Regenerate with `node tools/eval.mjs --write`.
 | deepseek--deepseek-v4.1-flash | 20/20 | 19 | 13 | 506 | 0.7 | $0.035 |
 | deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
 | deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
-| google--gemini-3.8-flash | 20/20 | 19 | 14 | 629 | 0.65 | $0.336 |
+| google--gemini-3.8-flash | 20/20 | 20 | 15 | 629 | 0.65 | $0.336 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 13 | 690 | 0.55 | $0.286 |
-| google--gemini-3.8-flash@v3 | 20/20 | 19 | 13 | 678 | 0.5 | $0.319 |
+| google--gemini-3.8-flash@v3 | 20/20 | 20 | 14 | 678 | 0.5 | $0.319 |
 | meta-llama--llama-4-maverick | 20/20 | 18 | 14 | 220 | 0.45 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.95 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.8 | $0.011 |
@@ -25,6 +25,15 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
+
+## Long videos in parts
+
+3 briefs of 30–60 s in evals/prompts-long.jsonl (`--set long`), answers in evals/responses-long/.
+
+| model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| google--gemini-3.8-flash | 3/3 | 3 | 3 | 2928 | 0 | $0.098 |
+| qwen--qwen3.8-flash | 3/3 | 1 | 1 | 615 | 0 | $0.021 |
 
 ## Runs
 
@@ -36,6 +45,9 @@ Regenerate with `node tools/eval.mjs --write`.
 - **v3** (`@v3`, phase-4/01): the four models that missed answers, same prompt as today's ai/SYSTEM_PROMPT.md (hash in usage.json),
   `--max-tokens 16000` so thinking models finish. Since phase-4/01 the compiler also accepts `color id 1s #b` (from the shape's
   own fill), `sfx click 1s` (swapped) and `say 1s en="…"`.
+
+### Long videos in parts (phase-5/01)
+Three 30–45 s briefs (evals/prompts-long.jsonl), two cheap models, $0.12. Gemini 3.8 Flash wrote `reel … auto` with 3–4 parts in all three and all three compile clean (one after accepting `rect … 520,220` and `circle … r=8`, which the compiler now reads). Qwen 3.8 Flash: one of three; one answer ran out of its 16,000 tokens while thinking, one wrote `ellipse … 34x17` (ambiguous, still an error).
 
 ## First problem per answer
 
@@ -73,7 +85,6 @@ Regenerate with `node tools/eval.mjs --write`.
 - google--gemini-3.8-flash/countdown: line 8: a second color on "spinring" overrides line 7 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash/pie-less: line 40: voice starts at 4.00s while line 38 speaks until 4.50s; move it to 4.7s or later
 - google--gemini-3.8-flash/request: line 44: a second color on "card_db" overrides line 43 for the whole timeline; use one color per object and property (or pulse/show/hide)
-- google--gemini-3.8-flash/code: line 4: expected a WxH size, got "440,165"
 - google--gemini-3.8-flash/steps: line 30: voice starts at 2.80s while line 17 speaks until 3.06s; move it to 3.3s or later
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later
 - google--gemini-3.8-flash@v2/bars: line 72: voice starts at 3.20s while line 71 speaks until 3.58s; move it to 3.8s or later
@@ -87,7 +98,6 @@ Regenerate with `node tools/eval.mjs --write`.
 - google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v3/request: line 92: voice starts at 3.50s while line 91 speaks until 3.78s; move it to 4.0s or later
 - google--gemini-3.8-flash@v3/code: line 30: voice ends at 8.46s, after the reel (8s)
-- google--gemini-3.8-flash@v3/weather: line 4: expected a WxH size, got "280,160"
 - google--gemini-3.8-flash@v3/steps: line 38: voice starts at 3.00s while line 33 speaks until 3.42s; move it to 3.6s or later
 - google--gemini-3.8-flash@v3/compare: line 53: voice starts at 3.00s while line 51 speaks until 3.42s; move it to 3.6s or later
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
@@ -127,3 +137,5 @@ Regenerate with `node tools/eval.mjs --write`.
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
+- long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
+- long: qwen--qwen3.8-flash/launch: no reel line in the answer

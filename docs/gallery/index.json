@@ -176,6 +176,17 @@
   "sourceBytes": 1588
  },
  {
+  "name": "passwords",
+  "title": "Parts: a 36-second explainer written as four parts whose times all start at 0.",
+  "bytes": 204441,
+  "visualBytes": 22736,
+  "audioBytes": 174148,
+  "runtimeBytes": 7321,
+  "tracks": 16,
+  "duration": 36,
+  "sourceBytes": 3469
+ },
+ {
   "name": "request-flow",
   "title": "Icons: a request travels from a phone to the database and back, in 40 lines.",
   "bytes": 61663,

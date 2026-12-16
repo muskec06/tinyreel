@@ -43,4 +43,5 @@ test('eval: the system prompt stays under 1,300 tokens and states how long speec
   const p = (await import('node:fs')).readFileSync(new URL('../ai/SYSTEM_PROMPT.md', import.meta.url), 'utf8');
   assert.ok(getEncoding('o200k_base').encode(p).length < 1300);
   assert.match(p, /0\.4 s per word/);
+  assert.match(p, /part 8s name/);
 });

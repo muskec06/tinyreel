@@ -1,0 +1,114 @@
+```reel
+reel 640x360 auto bg=#141110
+
+part 13s heating
+rect h_badge 36,24 116x24 r=12 fill=#27201c stroke=#f97316 width=1.5
+text h_badget 94,40 "STEP 1: HEATING" size=10 weight=700 fill=#f97316 anchor=middle
+
+rect h_tank 60,76 84x140 r=8 fill=#1c2434 stroke=#334155 width=2
+text h_tanklbl 102,100 "RESERVOIR" size=10 weight=700 fill=#94a3b8 anchor=middle
+rect h_coldwater 64,116 76x96 r=4 fill=#0284c7 op=0.75
+text h_coldlbl 102,170 "Cold Water" size=10 weight=600 fill=#e0f2fe anchor=middle
+
+path h_pipe "M144 165 L232 165" stroke=#38bdf8 width=8 cap=round
+path h_flow "M152 165 L224 165" stroke=#bae6fd width=2 cap=round dash=6,6
+pulse h_flow 1s..5s period=0.6 min=0.3
+
+rect h_boiler 232,84 176x148 r=14 fill=#1c1917 stroke=#78716c width=2.5
+text h_blbl 320,110 "BOILER / THERMOBLOCK" size=10 weight=700 fill=#d6d3d1 anchor=middle
+
+rect h_water 238,124 164x102 r=8 fill=#0284c7 op=0.3
+color h_water 3.5s..7s #0284c7>#ea580c
+
+path h_coil "M260 175 L280 150 L300 200 L320 150 L340 200 L360 150 L380 175" stroke=#57534e width=6 cap=round join=round
+color h_coil 3s..6.5s #57534e>#ef4444 prop=stroke
+
+rect h_disp 448,96 132x100 r=10 fill=#231c18 stroke=#443831 width=2
+text h_dtitle 514,122 "WATER TEMP" size=10 weight=700 fill=#a8a29e anchor=middle
+text h_temp1 514,166 "20 °C" size=26 weight=800 fill=#38bdf8 anchor=middle
+text h_temp2 514,166 "93 °C" size=26 weight=800 fill=#f97316 anchor=middle op=0
+text h_target 514,184 "OPTIMAL BREW" size=8 weight=700 fill=#ea580c anchor=middle op=0
+
+fade h_temp1 4.2s..5.2s 0
+fade h_temp2 4.2s..5.2s 1
+fade h_target 5s..6s 1
+
+say 0.5s "First, fresh cold water flows from the reservoir into the boiler chamber."
+sfx 2.5s whoosh
+say 5.2s "Electric heating coils rapidly heat the water to ninety-three degrees Celsius, just below boiling."
+tone 4.8s C5 0.2 wave=sine
+tone 5.2s E5 0.3 wave=sine
+
+part 14s pressure
+rect p_badge 36,24 140x24 r=12 fill=#27201c stroke=#38bdf8 width=1.5
+text p_badget 106,40 "STEP 2: 9 BAR PUMP" size=10 weight=700 fill=#38bdf8 anchor=middle
+
+circle p_gbg 490,110 44 fill=#1c1917 stroke=#78716c width=2.5
+text p_gt 490,92 "PRESSURE" size=9 weight=700 fill=#a8a29e anchor=middle
+text p_gval 490,132 "9 BAR" size=15 weight=800 fill=#38bdf8 anchor=middle
+line p_needle 490,110 490,78 stroke=#ef4444 width=3 cap=round
+spin p_needle 1s..3.5s 115 origin=490,110 ease=out
+
+rect p_group 190,68 180x36 r=4 fill=#292524 stroke=#78716c width=2
+text p_groupt 280,90 "GROUP HEAD" size=11 weight=700 fill=#f5f5f4 anchor=middle
+rect p_waterin 202,96 156x10 fill=#ea580c op=0.8
+
+line p_screen 202,108 358,108 stroke=#d6d3d1 width=2 dash=4,3
+
+path p_basket "M200 110 L200 185 Q200 200 220 200 L340 200 Q360 200 360 185 L360 110 Z" fill=#1c1917 stroke=#a8a29e width=2.5
+rect p_handle 360,128 88x18 r=4 fill=#292524 stroke=#57534e width=2
+
+rect p_puck 206,128 148x62 r=2 fill=#451a03
+text p_puckt 280,162 "COMPACT COFFEE PUCK" size=10 weight=700 fill=#fde68a anchor=middle
+color p_puck 3s..6.5s #451a03>#230d02
+
+path p_arr1 230,98 "M0 0 L0 22" stroke=#38bdf8 width=3 cap=round
+path p_arr2 280,98 "M0 0 L0 22" stroke=#38bdf8 width=3 cap=round
+path p_arr3 330,98 "M0 0 L0 22" stroke=#38bdf8 width=3 cap=round
+move p_arr1 2s..4.5s from=0,-12 to=0,4
+move p_arr2 2.2s..4.7s from=0,-12 to=0,4
+move p_arr3 2.4s..4.9s from=0,-12 to=0,4
+
+say 0.5s "Next, an electric pump ramps up to nine bars of pressure—nine times atmospheric force."
+sfx 1.2s pop
+say 6.0s "This immense force pushes the hot water evenly through a tightly tamped bed of fine coffee."
+sfx 6.8s whoosh
+
+part 13s extraction
+rect e_badge 36,24 152x24 r=12 fill=#27201c stroke=#d97706 width=1.5
+text e_badget 112,40 "STEP 3: EXTRACTION" size=10 weight=700 fill=#d97706 anchor=middle
+
+path e_spout "M266 52 L266 84 L274 98 M314 52 L314 84 L306 98" stroke=#a8a29e width=5 cap=round join=round fill=none
+
+line e_flow1 274,98 276,190 stroke=#78350f width=3 cap=round
+line e_flow2 306,98 304,190 stroke=#92400e width=3 cap=round
+pulse e_flow1 0.2s..6s period=0.35 min=0.5
+pulse e_flow2 0.2s..6s period=0.35 min=0.5
+
+ellipse e_saucer 290,266 76,10 fill=#e2e8f0 stroke=#cbd5e1 width=1.5
+path e_handle 344,192 "M0 0 C24 2 24 38 0 42" stroke=#f8fafc width=7 fill=none cap=round
+path e_cup "M236 172 Q236 250 262 254 L318 254 Q344 250 344 172 Z" fill=#f8fafc stroke=#cbd5e1 width=2
+
+rect e_espresso 248,220 84x30 r=3 fill=#271306
+scale e_espresso 0.8s..5.5s 0.1..1 origin=290,252 axis=y
+
+rect e_crema 246,212 88x12 r=3 fill=#d97706
+scale e_crema 2.2s..5.8s 0..1 origin=290,218
+
+text e_crematxt 416,182 "GOLDEN CREMA" size=11 weight=800 fill=#f59e0b
+path e_cremaptr "M404 184 L340 216" stroke=#d97706 width=1.5 dash=3,3 cap=round
+fade e_crematxt 2.8s..3.8s
+fade e_cremaptr 2.8s..3.8s
+
+path e_steam1 274,152 "M0 0 Q-6 -18 0 -34" stroke=#ffffff width=2 op=0 cap=round fill=none
+path e_steam2 306,152 "M0 0 Q6 -18 0 -34" stroke=#ffffff width=2 op=0 cap=round fill=none
+fade e_steam1 4s..5s 0.35
+fade e_steam2 4.5s..5.5s 0.35
+move e_steam1 4s..10s from=0,15 to=0,-20
+move e_steam2 4.5s..10.5s from=0,15 to=0,-20
+
+say 0.5s "In twenty-five to thirty seconds, soluble flavors and rich oils dissolve into a velvety stream."
+say 6.2s "It crowns the cup with aromatic golden crema, delivering the ultimate espresso."
+notes 10.2s C5,E5,G5,C6 0.2 wave=bell
+sfx 11.2s chime
+```

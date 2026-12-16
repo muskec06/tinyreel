@@ -1,0 +1,25 @@
+reel 640x360 auto bg=#f5fbff poster=3 sub=dark audio=speech
+rect ground 0,280 640x80 fill=#86d37a
+line root1 320,285 280,315 stroke=#8b5e3c width=6 cap=round
+line root2 320,285 360,315 stroke=#8b5e3c width=6 cap=round
+line root3 320,285 320,318 stroke=#8b5e3c width=6 cap=round
+rect stem 316,170 8x115 r=4 fill=#3b8f44
+ellipse leafL 286,200 34x17 fill=#58c76f stroke=#3b8f44 width=2
+ellipse leafR 354,200 34x17 fill=#58c76f stroke=#3b8f44 width=2
+ellipse leafL2 296,238 28x14 fill=#6bd07f stroke=#3b8f44 width=2
+ellipse leafR2 344,238 28x14 fill=#6bd07f stroke=#3b8f44 width=2
+
+part 11s sunlight
+text title1 320,45 "Sunlight" size=30 weight=700 anchor=middle fill=#f59e0b
+fade title1 0s..0.6s
+move title1 0s..0.6s from=0,-20
+circle sun 80,70 28 fill=#ffd54a stroke=#f59e0b width=3
+scale sun 0s..0.8s 0..1 ease=back
+pulse sun 1s..10s period=1.5 min=0.75
+line ray1 80,70 130,40 stroke=#ffd54a width=4 cap=round
+line ray2 80,70 135,70 stroke=#ffd54a width=4 cap=round
+line ray3 80,70 130,100 stroke=#ffd54a width=4 cap=round
+draw ray1 0.4s..1.2s
+draw ray2 0.6s..1.4s
+draw ray3 0.8s..1.6s
+ellipse glow 320,200 110x45 fill=#ffe066 op=0

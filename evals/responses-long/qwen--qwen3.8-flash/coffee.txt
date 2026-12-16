@@ -1,0 +1,66 @@
+reel 640x360 auto bg=#0e1726 poster=3 sub=light audio=speech
+rect body 180,70 280x210 r=16 fill=#1d2b4a stroke=#4a6fa5 width=3
+text title 320,42 "How Espresso Works" size=20 weight=700 anchor=middle fill=#e6edf3
+
+part 13s heats
+rect boiler 230,110 110x80 r=10 fill=#12314f stroke=#4a6fa5 width=3
+text boilerLabel 285,205 "Boiler" size=14 anchor=middle fill=#9fb3d1
+circle water 230,150 r=8 fill=#58a6ff op=0
+move water 0.2s..1.2s from=-70,0 to=0,0
+fade water 0s..0.3s 1
+circle glow 285,150 r=48 fill=#ff7b72 op=0.12
+pulse glow 0.8s..4s period=0.8 min=0.04
+rect tube 365,105 14x85 r=7 fill=#0e1726 stroke=#4a6fa5 width=2
+rect mercury 368,180 8x10 fill=#ff7b72
+scale mercury 0.8s..3.5s 0..1 axis=y origin=372,190
+path heat "M255 195 q8 -12 16 0 q8 12 16 0" stroke=#ff7b72 width=3 fill=none
+draw heat 1.5s..3s
+text heatLabel 285,230 "Heat" size=14 anchor=middle fill=#ff7b72 op=0
+fade heatLabel 1.5s..2.5s 1
+sfx 0.2s pop vol=0.4
+tone 1.4s C4 0.6 wave=sine vol=0.35
+tone 2.2s E4 0.6 wave=sine vol=0.35
+tone 3.0s G4 0.8 wave=sine vol=0.35
+say 1.2s "Water enters the boiler and heats up."
+
+part 13s pressure
+rect pump 205,95 110x40 r=8 fill=#12314f stroke=#4a6fa5 width=3
+text pumpLabel 260,140 "Pump" size=14 anchor=middle fill=#9fb3d1
+rect piston 212,102 28x26 r=4 fill=#58a6ff
+move piston 0.6s..2.2s from=-35,0 to=20,0 ease=inout
+icon arrow 350,115 arrow-right size=34 stroke=#ff7b72 op=0
+fade arrow 0.8s..1.3s 1
+rect coffee 385,95 60x40 r=8 fill=#6b4f3a stroke=#9c6f4a width=3
+text coffeeLabel 415,140 "Coffee" size=14 anchor=middle fill=#9fb3d1
+circle gauge 200,205 r=30 fill=#12314f stroke=#4a6fa5 width=3
+line needle 200,205 200,182 stroke=#ff7b72 width=3 cap=round
+spin needle 0.8s..3.2s 120 origin=200,205
+text pressure 320,235 "Pressure" size=16 anchor=middle fill=#ff7b72 op=0
+fade pressure 1.2s..2.2s 1
+sfx 0.5s whoosh vol=0.5
+tone 1.0s A4 0.5 wave=square vol=0.25
+tone 1.7s A4 0.5 wave=square vol=0.25
+tone 2.4s B4 0.6 wave=square vol=0.25
+say 1.2s "Pressure forces hot water through the coffee."
+
+part 14s cup
+rect portafilter 250,115 140x28 r=8 fill=#4a6fa5 stroke=#7aa2d6 width=3
+text portLabel 320,150 "Portafilter" size=14 anchor=middle fill=#e6edf3
+line spout1 290,143 290,175 stroke=#7aa2d6 width=4 cap=round
+line spout2 350,143 350,175 stroke=#7aa2d6 width=4 cap=round
+path stream "M320 175 L320 205" stroke=#6b4f3a width=5 cap=round
+draw stream 0.8s..1.8s
+rect cup 275,205 90x75 r=12 fill=#12314f stroke=#4a6fa5 width=3
+rect handle 365,225 20x12 r=6 fill=#12314f stroke=#4a6fa5 width=3
+rect level 282,272 76x6 r=3 fill=#6b4f3a
+scale level 1.6s..5.5s 0..1 axis=y origin=320,278
+circle crema 320,258 r=18 fill=#8a5a3b op=0
+fade crema 4.5s..5.5s 0.7
+text done 320,295 "Espresso!" size=18 weight=700 anchor=middle fill=#f0c674 op=0
+fade done 5.5s..6.5s 1
+sfx 1.0s chime vol=0.4
+tone 1.2s D5 0.2 wave=sine vol=0.3
+tone 1.5s D5 0.2 wave=sine vol=0.3
+tone 1.8s C5 0.4 wave=sine vol=0.3
+sfx 5.8s success vol=0.5
+say 1.2s "The cup fills with fresh espresso."

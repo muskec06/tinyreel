@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `part 8s name` and `reel … auto`: longer videos in parts whose times start at 0; shapes made in a part show only in it.
+- `rect … 40,20` and `circle … r=8` compile. Eval set for long videos (`--set long`).
+
 ## 0.5.0 — 2026-12-16 (Reach)
 - Compiler accepts more forms models write: `color id 1s #f00` (from the shape's own fill), `sfx click 1s`, `say 1s en="…"`.
 - Eval v3 (`--max-tokens`): Qwen 3.8 Flash 20/20; four weaker models 69 → 73 of 80.

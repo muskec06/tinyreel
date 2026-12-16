@@ -12,3 +12,6 @@
 
 ## Out of scope
 Forced alignment models.
+
+## Note from 01
+Long voice lines give one subtitle wider than the frame (seen in evals/responses-long/google--gemini-3.8-flash/coffee.txt at 20 s): wrap or split subtitles here too.

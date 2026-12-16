@@ -8,3 +8,8 @@
 ### phase-4/03-playground-3d-and-langs — done (1b5eb5c)
 - What exists: `langsOf`/`syncLangs` + #lang select (hidden unless langs=), per-language voice caches from docs/gallery/<n>.<lang>.svg, shot loader for examples/, help lists icon image shot drums
 - Verified with Playwright: greeting en/tr/de switches (Merhaba shown), atom-3d plays its shot, no page errors
+
+### phase-4/04-transients — done (bd0ea42)
+- What exists: `encodeTrack(pcm, { knot })` (noise-band knot spacing, default 4), compile uses knot 1 for sfx/drums, tools/quality.mjs rows with extra encoder options, spec note, gallery rebuilt
+- Numbers (music preset): drums 6.9 → 2.2 dB at 6.0 → 8.0 KB/s; whoosh 6.0 → 2.7 dB; voices unchanged
+- Decision: D-024

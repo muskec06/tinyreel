@@ -1,0 +1,24 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "prompt": "4f04ee589dfa",
+ "answers": {
+  "coffee": {
+   "prompt": 1431,
+   "completion": 8057,
+   "cost": 0.031287,
+   "finish": "stop"
+  },
+  "photosynthesis": {
+   "prompt": 1432,
+   "completion": 7952,
+   "cost": 0.030894,
+   "finish": "stop"
+  },
+  "launch": {
+   "prompt": 1435,
+   "completion": 9185,
+   "cost": 0.03552,
+   "finish": "stop"
+  }
+ }
+}
