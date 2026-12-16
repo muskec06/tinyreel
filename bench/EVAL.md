@@ -73,6 +73,12 @@ Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 2
 ### Re-scored with the frame checks (phase-10/03)
 No new answers. Two checks came from the judge's findings (phase-9/03). Text past an edge: 23 of 523 compiling answers had it (99 texts, mostly titles at x = 24–92 left centred); every one fits when anchored at that side, so the compiler now does that with a note, and none is left as a warning. Empty poster frame: 10 answers (Qwen 7, Gemini 2, Haiku 1) and one agent run with no shapes; these are new warnings. Short briefs: clean 404 → 395 of 474 valid; long briefs: 30 → 30. tools/warning-counts.mjs counts each kind.
 
+### Late voices lengthen the reel (phase-11/01)
+Voices past the end in saved answers (estimated lengths): 49 answers; overshoot ≤ 0.25 s in 15, ≤ 0.5 s in 25, ≤ 1 s in 41, ≤ 1.5 s in 45; the rest 1.6–4.9 s. The compiler now lengthens the reel for up to 1.5 s. Short briefs without warnings: 395 → 409 of 474 valid; long: 30 → 30.
+
+### Voice overlaps by size (phase-11/02)
+80 overlaps over 0.5 s in 52 saved answers (estimated lengths): 25 up to 0.75 s, 43 up to 1 s, 61 up to 1.5 s, 19 larger. Read in context, the 0.5–0.8 s cases are mostly voices timed to the picture (one bar per second with a pop on each, a step per card): moving one by 0.6 s would push every later line too and lose the sync, so the compiler keeps the 0.5 s limit and warns above it (D-043).
+
 
 ## First problem per answer
 

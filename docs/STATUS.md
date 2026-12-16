@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-11/02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-11/03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10
 
 ## Phases
@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | 8a2cc85 |
-| [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | pending | |
+| [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | HASH |
 | [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | pending | |
 | [04-warnings-table](steps/phase-11/04-warnings-table.md) | pending | |
 | [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | pending | |
@@ -47,9 +47,15 @@ States: pending · partial · done · skipped · deferred
 ## Tried and rejected
 
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
+- Voice nudge above 0.5 s: would cascade through voices timed to motions (D-043).
 - Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
 
 ## Handoff notes (last 3)
+
+### phase-11/02-overlap-sizes — done, limit kept (HASH)
+- Measured: `node tools/warning-counts.mjs --sizes`: 80 overlaps > 0.5 s (25 ≤ 0.75, 43 ≤ 1, 61 ≤ 1.5); five 0.55–0.8 s cases read in context
+- Decision: D-043, keep 0.5 s (cascade would break voice-to-motion sync); "Tried and rejected" updated; no compiler change
+- Next: phase-11/03 agent eval v3 (cap $1)
 
 ### phase-11/01-voice-past-end — done (8a2cc85)
 - What exists: `compile()` wraps `compileOnce()`; a late voice (≤ LATE_VOICE = 1.5 s) rewrites the reel/last part length and compiles again with voiceCache reuse; note on the voice line; tests in voice/compile tests (D-042)
@@ -59,8 +65,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-10/05-phase10-gate — done (2f4b601)
 - What exists: docs/reports/2026-12-16-phase-10.md, CHANGELOG/package/CITATION 0.11.0, PROJECT §5 phase 11, docs/steps/phase-11/01..05; release step lists v0.2.0 … v0.11.0
 - Decision: phase 11 goes after the two largest warning kinds left (voice past the end 49, overlaps 52); release stays with the owner, last
-
-### phase-10/04-package-check — done (e7ef70a)
-- What exists: package.json `files` trimmed (D-041): 38 files, 81.7 kB; tarball installed in an empty folder: check/build/share and tinyreel-mcp (5 tools) work
-- Found: there is one package; MCP via npx needs `npx -y -p tinyreel tinyreel-mcp` — written into phase-5/04 (owner, last), which now lists v0.2.0 … v0.10.0
-- Next: phase-10/05 gate

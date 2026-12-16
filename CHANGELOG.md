@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/warning-counts.mjs `--sizes`: voice overlaps and late voices by size. Overlaps over 0.5 s stay warnings (D-043).
 - A voice that ends up to 1.5 s after the reel lengthens it to the voice end + 0.3 s (the last part in an `auto` reel), with a note; the scene is compiled again with the same voices. 45 of 49 saved answers with that warning were within 1.5 s; short answers without warnings 395 → 409. app-tap was 0.08 s short with the Piper voice and is now 7.4 s.
 
 ## 0.11.0 — 2026-12-16 (Catch what frames catch)

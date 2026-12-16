@@ -5,6 +5,7 @@
 // How often does each kind of compiler warning fire on the answers models wrote (saved eval answers and the last scene
 // of each agent run)? Run it before and after adding a warning to see how many answers it touches.
 //   node tools/warning-counts.mjs [--show kind]   (kind: a word from the table, e.g. off-frame, to list those answers)
+//   node tools/warning-counts.mjs --sizes         also: how large voice overlaps and late voices are (seconds)
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from '../src/index.js';
@@ -37,6 +38,7 @@ if (process.argv[1] && process.argv[1].endsWith('warning-counts.mjs')) {
   const a = process.argv.slice(2), show = a.includes('--show') ? a[a.indexOf('--show') + 1] : null;
   const count = Object.fromEntries(KINDS.map(([k]) => [k, 0])), listed = [];
   let valid = 0, n = 0;
+  const sizes = { 'voice-overlap': [], 'voice-late': [] };
   for (const { where, src } of answers()) {
     n++;
     let r;
@@ -45,8 +47,21 @@ if (process.argv[1] && process.argv[1].endsWith('warning-counts.mjs')) {
     const kinds = new Set(r.warnings.filter((w) => !/no voice engine/.test(w)).map(kindOf));
     for (const k of kinds) count[k]++;
     if (show) for (const w of r.warnings) if (kindOf(w) === show) listed.push(`${where}: ${w}`);
+    for (const w of r.warnings) {
+      const o = /voice starts at ([\d.]+)s while line \d+ speaks until ([\d.]+)s/.exec(w), l = /voice ends at ([\d.]+)s, after the reel \(([\d.]+)s\)/.exec(w);
+      if (o) sizes['voice-overlap'].push(o[2] - o[1]);
+      if (l) sizes['voice-late'].push(l[1] - l[2]);
+    }
   }
   console.log(`${valid} of ${n} saved answers compile. Answers with at least one warning of each kind:`);
   console.log(['| kind | answers |', '| --- | ---: |', ...KINDS.map(([k]) => `| ${k} | ${count[k]} |`)].join('\n'));
+  if (a.includes('--sizes')) {
+    const edges = [0.5, 0.75, 1, 1.5, 2, 3, Infinity];
+    for (const [k, v] of Object.entries(sizes)) {
+      let lo = 0;
+      console.log(`\n${k}: ${v.length} warnings, by size`);
+      for (const hi of edges) { console.log(`  ${lo}–${hi === Infinity ? '…' : hi} s: ${v.filter((x) => x > lo && x <= hi).length}`); lo = hi; }
+    }
+  }
   if (show) console.log(listed.join('\n'));
 }

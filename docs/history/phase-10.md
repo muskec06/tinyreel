@@ -14,3 +14,8 @@
 - Found: off-frame text hit 99 texts in 23 answers, nearly all long videos (titles at x≈40 left centred; rendered GPT tutorial: "01 Edit a file" cut off)
 - Changed: offFrame() anchors such texts (anchor=start/end + note) when they then fit; gallery unchanged; tests updated (D-040)
 - Re-scored, no spend: short clean 404 → 395 (empty posters), long 30 → 30; EVAL.md, AGENT.md, NOTES, README rewritten · Next: phase-10/04 package check
+
+### phase-10/04-package-check — done (e7ef70a)
+- What exists: package.json `files` trimmed (D-041): 38 files, 81.7 kB; tarball installed in an empty folder: check/build/share and tinyreel-mcp (5 tools) work
+- Found: there is one package; MCP via npx needs `npx -y -p tinyreel tinyreel-mcp` — written into phase-5/04 (owner, last), which now lists v0.2.0 … v0.10.0
+- Next: phase-10/05 gate
