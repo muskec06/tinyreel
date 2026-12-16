@@ -24,7 +24,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-npm-package](steps/phase-4/02-npm-package.md) | done (publish → 5/04) | f1448c7 |
 | [03-playground-3d-and-langs](steps/phase-4/03-playground-3d-and-langs.md) | done | 1b5eb5c |
 | [04-transients](steps/phase-4/04-transients.md) | done | bd0ea42 |
-| [05-phase4-gate](steps/phase-4/05-phase4-gate.md) | done | (gate) |
+| [05-phase4-gate](steps/phase-4/05-phase4-gate.md) | done | de215c5 |
 
 ## Phase 5 — Longer videos
 
@@ -44,7 +44,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-4/05-phase4-gate — done
+### phase-4/05-phase4-gate — done (de215c5)
 - What exists: docs/reports/2026-12-16-phase-4.md, CHANGELOG/package/CITATION 0.5.0, PROJECT §5 phase 5, docs/steps/phase-5/01..05
 - Decision: owner wants npm publish last → phase-5/04 release (with tags and launch posts)
 
