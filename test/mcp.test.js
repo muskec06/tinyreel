@@ -39,7 +39,7 @@ test('mcp: initialize, list tools, check, build a file', async () => {
       { id: 5, method: 'tools/call', params: { name: 'tinyreel_build', arguments: { reel, name: 'demo', voice: 'none' } } },
     ], { TINYREEL_OUT: dir });
     assert.equal(init.result.serverInfo.name, 'tinyreel');
-    assert.deepEqual(list.result.tools.map((t) => t.name), ['tinyreel_build', 'tinyreel_still', 'tinyreel_check', 'tinyreel_guide']);
+    assert.deepEqual(list.result.tools.map((t) => t.name), ['tinyreel_build', 'tinyreel_still', 'tinyreel_render', 'tinyreel_check', 'tinyreel_guide']);
     assert.match(check.result.content[0].text, /^ok \(1 objects, 1 motions, 1 sounds\)/);
     assert.equal(bad.result.isError, true);
     assert.match(bad.result.content[0].text, /line 2/);
@@ -80,5 +80,22 @@ test('mcp: still opens a copy at t without controls and returns a PNG', async ()
     assert.ok(existsSync(join(dir, 'demo.1.5s.png')));
     assert.match(readFileSync(join(dir, 'demo.svg'), 'utf8'), /data-poster="0\.5"/); // the scene itself is unchanged
     assert.equal((await callTool('tinyreel_still', { name: 'demo', t: 'x' }, env, io)).isError, true);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('mcp: render writes an MP4 next to the SVG, or says what is missing', async () => {
+  const { callTool } = await import('../bin/tinyreel-mcp.js');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-'));
+  try {
+    const env = { TINYREEL_OUT: dir };
+    let got = null;
+    const io = { render: async (svg, mp4, fps) => { got = { svg, mp4, fps }; writeFileSync(mp4, Buffer.alloc(2048)); } };
+    assert.match((await callTool('tinyreel_render', { name: 'v' }, env, io)).content[0].text, /build it first/);
+    await callTool('tinyreel_build', { reel: 'reel 100x100 1s\nrect a 0,0 9x9', name: 'v', voice: 'none' }, env);
+    const r = await callTool('tinyreel_render', { name: 'v', fps: 500 }, env, io);
+    assert.match(r.content[0].text, /wrote .*v\.mp4 \(0\.00 MB, 60 fps\)/);
+    assert.deepEqual([got.svg, got.mp4], [join(dir, 'v.svg'), join(dir, 'v.mp4')]);
+    const no = await callTool('tinyreel_render', { name: 'v' }, env, { render: async () => { throw new Error('ffmpeg not found: install it'); } });
+    assert.equal(no.isError, true);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

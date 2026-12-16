@@ -3,12 +3,12 @@
 // Copyright (c) 2026 Mustafa Keceli
 //
 // tinyreel as an MCP server (stdio, newline-delimited JSON-RPC 2.0, no SDK).
-//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_still (a frame as PNG), tinyreel_check, tinyreel_guide
+//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_still (a frame as PNG), tinyreel_render (MP4), tinyreel_check, tinyreel_guide
 //   prompts: tinyreel (the language guide as a system prompt)
 // Files are written under TINYREEL_OUT (default: ./tinyreel-out). Voice: Piper or espeak-ng when present.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { execFile } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
@@ -49,6 +49,18 @@ const TOOLS = [
     },
   },
   {
+    name: 'tinyreel_render',
+    description: 'Render a scene built with tinyreel_build to an MP4 next to the SVG (frame-exact, with sound). Needs Chrome, ffmpeg and the playwright-core package on this machine; says what is missing otherwise. Takes about as long as the video.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'The name given to tinyreel_build (default "scene").' },
+        lang: { type: 'string', description: 'The translation, if it was built with lang.' },
+        fps: { type: 'number', description: 'Frames per second (default 30).' },
+      },
+    },
+  },
+  {
     name: 'tinyreel_check',
     description: 'Parse and validate a tinyreel scene without writing a file. Returns "ok" with counts, or the first error with its line number, plus warnings.',
     inputSchema: { type: 'object', properties: { reel: { type: 'string' } }, required: ['reel'] },
@@ -72,10 +84,17 @@ function chromeStill(svgFile, pngFile, w, h, env) {
   return new Promise((ok, no) => execFile(chrome, args, { timeout: 30000 }, (e) => (e || !existsSync(pngFile) ? no(e || new Error('Chrome wrote no PNG')) : ok())));
 }
 
+/** MP4 through tools/render.mjs (playwright-core drives Chrome; one CLI screenshot per frame would take minutes). */
+function renderMp4(svgFile, mp4File, fps, env) {
+  if (spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status !== 0) return Promise.reject(new Error('ffmpeg not found: install it (e.g. apt install ffmpeg, brew install ffmpeg)'));
+  return new Promise((ok, no) => execFile(process.execPath, [join(ROOT, 'tools/render.mjs'), svgFile, '-o', mp4File, '--fps', String(fps)], { env, timeout: 15 * 60000, maxBuffer: 1 << 20 },
+    (e, out, err) => (e ? no(new Error(/playwright-core/.test(`${out}${err}`) ? 'MP4 needs the playwright-core package: npm i -g playwright-core (or add it to this project), and Chrome' : `render failed: ${String(err || e.message).trim().split('\n').slice(-3).join(' ')}`)) : ok(out.trim()))));
+}
+
 const text = (t, isError = false) => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError: true } : {}) });
 const safeName = (s) => (String(s || 'scene').replace(/[^\w.-]+/g, '-').replace(/^[.-]+/, '') || 'scene').slice(0, 80);
 
-export async function callTool(name, args = {}, env = process.env, io = { still: chromeStill }) {
+export async function callTool(name, args = {}, env = process.env, io = { still: chromeStill, render: renderMp4 }) {
   const outDir = resolve(env.TINYREEL_OUT || 'tinyreel-out');
   const image = async (f) => {
     const p = resolve(outDir, f);
@@ -88,6 +107,15 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
     return readWav(readFileSync(p));
   };
   if (name === 'tinyreel_guide') return text(GUIDE());
+  if (name === 'tinyreel_render') {
+    const base = `${safeName(args.name)}${args.lang ? `.${safeName(args.lang)}` : ''}`, file = join(outDir, `${base}.svg`), mp4 = join(outDir, `${base}.mp4`);
+    const fps = Math.max(1, Math.min(60, Math.round(Number(args.fps) || 30)));
+    if (!existsSync(file)) return text(`no ${file}: build it first with tinyreel_build (name "${base}")`, true);
+    try {
+      await io.render(file, mp4, fps, env);
+      return text(`wrote ${mp4} (${(readFileSync(mp4).length / 1048576).toFixed(2)} MB, ${fps} fps)`);
+    } catch (e) { return text(String(e.message), true); }
+  }
   if (name === 'tinyreel_still') {
     const base = `${safeName(args.name)}${args.lang ? `.${safeName(args.lang)}` : ''}`, file = join(outDir, `${base}.svg`), t = Number(args.t);
     if (!existsSync(file)) return text(`no ${file}: build it first with tinyreel_build (name "${base}")`, true);

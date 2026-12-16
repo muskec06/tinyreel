@@ -20,3 +20,7 @@
 - What exists: 6 long briefs (evals/prompts-long.jsonl), answers of 6 models in evals/responses-long/; bench/EVAL.md "Long videos in parts"
 - Result: Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol, Gemini 3.8 Flash 30/30 valid, 27 clean; Qwen 1/6 (thinking runs out). $1.20; total spend $5.13
 - Compiler: an id may be reused in a later part (D-031) · Open: voice overlaps of 0.1 s are the remaining warnings
+
+### phase-6/05-phase6-gate — done (19ff113)
+- What exists: docs/reports/2026-12-16-phase-6.md, CHANGELOG/package/CITATION 0.7.0, PROJECT §5 phase 7, docs/steps/phase-7/01..05
+- Decision: release (phase-5/04) still waits for the owner and stays last

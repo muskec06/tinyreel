@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-7/03-mcp-render](steps/phase-7/03-mcp-render.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-7/04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6
 
 ## Phases
@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | done | 1473ee4 |
 | [02-playground-new](steps/phase-7/02-playground-new.md) | done | 9ce8834 |
-| [03-mcp-render](steps/phase-7/03-mcp-render.md) | pending | |
+| [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | (this) |
 | [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | pending | |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 
@@ -46,6 +46,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-7/03-mcp-render — done (this)
+- What exists: MCP `tinyreel_render` {name, lang, fps} → `<name>.mp4` via tools/render.mjs; errors name ffmpeg / playwright-core when missing; tests use a fake `io.render`
+- Measured: Chrome CLI 0.58 s a frame (too slow); render.mjs: 8 s scene → MP4 in 14 s here (h264 + aac)
+- Decision: D-033
+
 ### phase-7/02-playground-new — done (9ce8834)
 - What exists: "Copy prompt" (fetches ai/SYSTEM_PROMPT.md from the same site, like the examples: simpler than bundling), help names `part … in=`, `sub=words`; tools/playground-still.mjs (local server + screenshot, fails on errors) in CI
 - Found and fixed: the playground did not reuse the gallery's Piper voices (default voice name mismatch); now builtVoice() per language → hello 4.0 → 47.5 KB of sound
@@ -55,8 +60,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: compile() moves a voice ≤ 0.5 s early to 0.15 s after the previous one and returns `notes`; CLI prints `file:N: note:`, MCP "notes (fixed for you)"
 - Re-scored all saved answers: clean 360 → 367; long set 29/30 clean. Full gallery SVGs unchanged; three silent previews (estimated voice lengths) moved a subtitle
 - Decision: D-032
-
-### phase-6/05-phase6-gate — done (19ff113)
-- What exists: docs/reports/2026-12-16-phase-6.md, CHANGELOG/package/CITATION 0.7.0, PROJECT §5 phase 7, docs/steps/phase-7/01..05
-- Decision: release (phase-5/04) still waits for the owner and stays last
 
