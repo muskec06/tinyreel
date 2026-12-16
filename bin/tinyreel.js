@@ -14,7 +14,8 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
   tinyreel stats <out.svg>                size of picture, sound and player parts
   tinyreel audio <in.wav> [-o track.xml]  encode a WAV file as a codeaudio track
   tinyreel wav <in.svg> [-o out.wav]      decode the sound of a compiled SVG
-  tinyreel tokens <file>...               token count (o200k_base if js-tiktoken is installed)`;
+  tinyreel tokens <file>...               token count (o200k_base if js-tiktoken is installed)
+  tinyreel share <scene.reel>             playground link that carries the scene (nothing is uploaded)`;
 
 const argv = process.argv.slice(2), cmd = argv.shift();
 const flag = (f) => { const i = argv.indexOf(f); if (i < 0) return false; argv.splice(i, 1); return true; };
@@ -78,6 +79,9 @@ async function main() {
   } else if (cmd === 'tokens') {
     const t = await tokenizer();
     for (const f of argv) { const s = readFileSync(f, 'utf8'); console.log(`${f}: ${t.count(s)} tokens, ${s.split('\n').length} lines [${t.name}]`); }
+  } else if (cmd === 'share') {
+    const { shareLink } = await import('../tools/share.mjs');
+    for (const f of argv) console.log(shareLink(readFileSync(f, 'utf8')));
   } else {
     console.log(HELP);
     process.exitCode = cmd && cmd !== 'help' && cmd !== '--help' ? 1 : 0;

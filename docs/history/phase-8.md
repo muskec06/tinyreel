@@ -7,4 +7,12 @@
 - Example: request-flow 577 → 514 tokens, SVG byte-identical; bench total 6,367 (5.0×) · Decision: D-034
 - Next: phase-8/02 pill-and-subs
 
+### phase-8/03-eval-v5 — done (8b12a3e)
+- What exists: evals/responses/*@v5 (Haiku, GPT-6.2 Sol, Gemini 3.8 Flash, Qwen 3.8 Flash; 20 briefs), notes in evals/NOTES.md, bench/EVAL.md rewritten
+- Result: mean .reel tokens 450 → 423 (−6 %); Haiku 300 tokens, 20/20 clean; Gemini 13 clean (voice overlaps, one size error); stagger in 6 answers, chart in 1
+- Spend $0.46 (total $6.27) · Run: `node tools/eval.mjs` · Open: Gemini overlaps > 0.5 s are still warnings
 
+### phase-8/02-pill-and-subs — done (ceed943)
+- What exists: src/runtime.js pill+label in a `knob` group: opacity 0 after 0.8 s of play, back on pause or pointermove (1.5 s); gallery rebuilt (+0.6 KB a file)
+- Checked: Playwright stills of passwords paused (pill shown) / playing (hidden, subtitle clear) / pointer moved (shown); visual refs unchanged (UI hidden there)
+- Decision: D-035 · Next: phase-8/03 eval-v5

@@ -12,4 +12,4 @@ When a user asks you to "use tinyreel" to make a video, explainer, demo or jingl
 5. **Look before you render:** `node tools/render.mjs out/<name>.svg -o out/<name>.png --still 3`, open the PNG, fix overlaps (subtitles use the bottom 40 px).
    3D moment: write a [tinythree](https://github.com/muskec06/tinythree) scene `out/<name>.t3`, run `node tools/shot3d.mjs out/<name>.t3 -o out/<name>.shot.svg` (WebGL frames, about 40 KB a second), then place it with `shot id x,y WxH "<name>.shot.svg" [at=1s] [loop]`.
 6. **Render (if asked for a video):** `node tools/render.mjs out/<name>.svg -o out/<name>.mp4`
-7. **Report:** give the SVG (plays in any browser, click to start) and the MP4; mention `node bin/tinyreel.js tokens out/<name>.reel`.
+7. **Report:** give the SVG (plays in any browser, click to start) and the MP4; mention `node bin/tinyreel.js tokens out/<name>.reel`; `node bin/tinyreel.js share out/<name>.reel` gives a playground link to it.

@@ -6,11 +6,19 @@
 // <out>/<name>.png, where <name> is the alt text of the ![name](…) image right after the block. Built in Pages CI
 // (media/lang/), never committed. A block with no image after it is only compiled.
 //   node tools/language-stills.mjs [--out media/lang] [--check]   (--check: compile only, no browser)
+//   node tools/language-stills.mjs --links   (add or refresh the "Open in the playground" link under each still)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { compile } from '../src/index.js';
+import { shareLink } from './share.mjs';
+
+/** The page with an "Open in the playground" link (the scene in the URL) after each block's still. */
+export function withLinks(md) {
+  return md.replace(/```reel\n([\s\S]*?)```\n(!\[[\w-]+\]\([^)]*\)\n)(?:\[Open in the playground\]\([^)]*\)\n)?/g,
+    (_, src, img) => `\`\`\`reel\n${src}\`\`\`\n${img}[Open in the playground](${shareLink(src)})\n`);
+}
 
 /** The reel code blocks of a Markdown page, each with the still name that follows it (or null). */
 export function blocks(md) {
@@ -21,6 +29,11 @@ export function blocks(md) {
 
 if (process.argv[1] && process.argv[1].endsWith('language-stills.mjs')) {
   const a = process.argv.slice(2), oi = a.indexOf('--out'), out = oi >= 0 ? a[oi + 1] : 'media/lang', check = a.includes('--check');
+  if (a.includes('--links')) {
+    const md = readFileSync('docs/LANGUAGE.md', 'utf8'), next = withLinks(md);
+    if (next !== md) writeFileSync('docs/LANGUAGE.md', next);
+    console.log(`language: links ${next === md ? 'already current' : 'updated'}`); process.exit(0);
+  }
   const list = blocks(readFileSync('docs/LANGUAGE.md', 'utf8')), bad = [];
   const built = [];
   for (const b of list) {

@@ -21,6 +21,7 @@ text t 160,80 "Light background" size=22 fill=#333 anchor=middle
 sub 0.2s..1.8s "Dark subtitles on light"
 ```
 ![reel](https://muskec06.github.io/tinyreel/media/lang/reel.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FcxNCoMwEAbQvaf4iNsS8gPiJrsue4mkGTWYmpIZQXr64jvA60QV3pnLzgaOkdYwLnmZyOPbWKgHCz5TyLHvg9AlENjJPGYD9SrrJkjxva-9nUdW4PKj4ByWUmsYvfeIx3trPXxKzpUGPhOMdqy11TNDPWPf716KVGK0A_U-1fAH)
 
 ## Shapes: `kind id geometry [options]`
 
@@ -35,6 +36,7 @@ rect a 40,50 100x80 fill=#38bdf8
 rect b 180,50 100x80 r=16 fill=none stroke=#f472b6 width=4 dash=8,6
 ```
 ![rect](https://muskec06.github.io/tinyreel/media/lang/rect.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=TcpBDoMgEAXQvaf4iVvTDIg4mzmMlKGaEmmApB6_Czd961dVM2ZLl2GCaQgvGUnNaj0-pXWtQo9lqPrs2OBoWgiG6GJCOnKWceYQE98hwPD_qGL83c5yKlqv5a0yJrfa4PE9Yt_FIW5tF5788AM)
 
 ### circle, ellipse, line
 `circle id cx,cy r`, `ellipse id cx,cy rx,ry`, `line id x1,y1 x2,y2`.
@@ -46,6 +48,7 @@ ellipse e 170,90 50,30 fill=#34d399
 line l 240,40 290,140 stroke=#f472b6 width=6 cap=round
 ```
 ![circle](https://muskec06.github.io/tinyreel/media/lang/circle.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=NcpNDoMgEAbQPaf4ErakGX7UsuAwimNLOhEDmvb4XTR969eYBd7Rx94JtmN5JE1sJzfiqP3klug2qFxaFkbGRCYSAmErIklvc852UCxSjs5g2F8YyPj_8WH1MSopO0PgAplAcJGMDYR-tvripLcwuWXEu6znM43I85FavfZVfQE)
 
 ### path, poly
 `path id "SVG path data"`, `poly id "x,y x,y …"`.
@@ -56,6 +59,7 @@ path wave "M30 120 C80 40 120 40 160 90 S240 140 290 60" fill=none stroke=#38bdf
 poly tri "200,140 250,140 225,100" fill=#f97316
 ```
 ![path](https://muskec06.github.io/tinyreel/media/lang/path.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=NYy9DoMgAAZ3n-KLrqb5AEEdmDp36hNoxGpKxCCp7ds39me6W-6icx5K8ikaQmzob7agE7U0WMOWXLQ86Wzt0oS9ezjkF0UISZwbovrqAUO0xFUeXhGyJQxzjLP3dgmLw5ZiuDtbqKYfxgb7PKTJ6mwN_oUUZ-SSLD-p_lHqUvD_KMa2VsJkbw)
 
 ### text
 `text id x,y "text"` with `size= weight= anchor=start|middle|end font=mono`. `x,y` is the middle of the
@@ -67,6 +71,7 @@ text h 160,80 "Big title" size=32 weight=700 anchor=middle fill=#fff
 text m 160,115 "monospace, smaller" size=14 font=mono anchor=middle fill=#94a3b8
 ```
 ![text](https://muskec06.github.io/tinyreel/media/lang/text.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcw5DoMwEAXQPqf4ghZFM-wp3OQmBsZgycbIthSU00dZyvRPL4o4NDWdPBI4YVpVScJD3eMIKUtUdO0uWc6MDdxTNRKKu12RbXZSINmnqKbGQ-y6ZTUQQe_zFqLydlmcwFjnVGmM-Sb-kzB3KHzYQzr0LBWS185J_HXcwoQ9qzf4u91a3Uzj5QU)
 
 ### code
 `code id x,y "line\nline"`: monospace lines, `size=14 lh=1.5`.
@@ -77,6 +82,7 @@ rect box 30,40 260x100 r=10 fill=#1d2b4a
 code c 50,75 "const a = 1;\nconsole.log(a + 1);" size=14 fill=#e2e8f0
 ```
 ![code](https://muskec06.github.io/tinyreel/media/lang/code.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=LcxBCoMwEAXQfU7x0U1LRWZiooLkJt1oHEUIRpIspKcvhS7f5iWRgE7TzSOBM5bd1SQ86B5XzEWSo9aqJL5giTc6agxB93QzEZJjwnaE4Gpe9WJm5eMq8LDUDBaVj2cumOHA0_v8KQZpQ9wfM17g51QhHx9xbP6LaBk3Ul8)
 
 ### icon
 `icon id cx,cy name size=48`, drawn with `stroke=`. Names: check x plus minus arrow-right arrow-left arrow-up
@@ -90,6 +96,7 @@ icon a 160,90 arrow-right size=40 stroke=#94a3b8
 icon s 250,90 server size=56 stroke=#34d399
 ```
 ![icon](https://muskec06.github.io/tinyreel/media/lang/icon.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcw9DsIwDEDhvaew1BWQ89tmyGESakoEIshOAXF6pBYxsb_vMdEVjMaXGhGUQJ5jj6QG7eFepRFHPLiuHOsNFhhwFxAWIQYpb4rOgzSuF4q9GfN0GrcwgfJrmZjrc89lPrcNWPyBYJPJXyCg3QqE-PFvbicTQvcB)
 
 ### image
 `image id x,y WxH "a.png"` places a small picture (embedded in the SVG). No still here: it needs a file.
@@ -104,6 +111,7 @@ chart q 40,30 240x120 bars 3,5,2,6 labels=Q1,Q2,Q3,Q4 fill=#38bdf8
 scale q-1,q-2,q-3,q-4 0s..0.5s 0..1 stagger=0.3
 ```
 ![chart](https://muskec06.github.io/tinyreel/media/lang/chart.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcFBDoMgEAXQvaf4iduBDANau-AQHAEs2iYkLYwLj9_3Rq0NXvh2G0MU5YwzV_eQFb-vXnVEZ5_T_s7jQkdg8gwJfDthlDwUnhYSWtFyqU1jcpSEkqcUcHxai7PfyuvYJt1zq-jGUTdC3XjqJoDVWraLgq110CufZx2RrZ_-)
 
 ### in= (groups)
 `in=parent` nests a shape in an earlier one: it moves, fades and scales with it.
@@ -115,6 +123,7 @@ text t 160,97 "inside" size=20 anchor=middle fill=#fff in=card
 move card 0s..1s from=0,60
 ```
 ![in](https://muskec06.github.io/tinyreel/media/lang/in.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=Lc1bCoMwEEbh96ziR19FZlKvD7MYNZM2ELUkoUhXX0q7gPOdpBpxs3TxRLAZ611qUh7tgOeZiybhtjdJt4JtSQ4zNT2BO7omQhK28CFGqdnZtVtM0auggAdq5hFVOHJwWiGHt4olLMf2OJPswbmo_9J7j3DIVzf7-dLfh3LbcoZP5y7UDGQ-)
 
 ## Motion: `kind id time [args] [options]`
 
@@ -131,6 +140,7 @@ circle a 160,90 24 fill=#38bdf8
 move a 0s..1s from=-120,0 ease=back
 ```
 ![move](https://muskec06.github.io/tinyreel/media/lang/move.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FclBCsMgEAXQvaf4kG0q4ySkdjGHUTOWUIPFKaXHL3nbN1QbFqZfiAQ25KdMpOHOG97dPjqE_OrKMUpTJISN5geBV9SjNZmWmPca3dm_15J5Hwx19FNugWkmaDKVnMrL_QE)
 
 ### fade
 `fade id 0s..1s [from..to]`; one number fades to it.
@@ -144,6 +154,7 @@ fade b 0s..1s 1..0
 fade c 0s..1s 0.2
 ```
 ![fade](https://muskec06.github.io/tinyreel/media/lang/fade.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=fcoxCsMwEETR3qcYcBuW0cpR1OgwlrwyAUGC5MLHT2FSJu37v5s1eOXpIqEDeU8zzT004P0ah_VEuU_dyoEVC2-BCDwDUZ-tpdnHvNV49Qzn_w4Fqr-Gum6GDA4RN-BEeFH5EkWnDw)
 
 ### scale
 `scale id 0s..1s 0..1 [axis=x|y] [origin=x,y]`, from the centre by default.
@@ -156,6 +167,7 @@ scale a 0s..0.8s 0..1 ease=back
 scale bar 0s..0.8s 0..1 axis=x origin=180,90
 ```
 ![scale](https://muskec06.github.io/tinyreel/media/lang/scale.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=Vc3BDoIwEIThe59iEq6m2VKscOjDLHUhjY2YLoc-PkE96Pn_MlNFCnxPzY2EXjGvsSNxtz7gtekuNZIdTJW0gxHoEgiBWiAsuZTYLZySu376zBVufBNHP8YPdz9NRhMXAYPUWrKjgqx1EFaJM6fHt58j_4Jb1tiw1bzmZzwPJjIH)
 
 ### spin
 `spin id 0s..2s 360 [origin=x,y]`, in degrees.
@@ -166,6 +178,7 @@ icon g 160,90 gear size=80 stroke=#94a3b8
 spin g 0s..2s 360
 ```
 ![spin](https://muskec06.github.io/tinyreel/media/lang/spin.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FcpBCsMgEAXQvaf4kG2QrwZrFh7GlEEkoYqTRenpQ9_6TZELwfPrEuEVR80Lxb18xOh6y8y0wbR3_6DCRa47UaVMaPtJToTes5-Sl30r4UhGR_tPqrVeESLNAw)
 
 ### color
 `color id 1s #a>#b` (instant) or `1s..2s` (blend); `prop=stroke` changes the stroke.
@@ -178,6 +191,7 @@ color a 0.5s..1s #38bdf8>#f472b6
 color b 0.5s..1s #38bdf8>#facc15 prop=stroke
 ```
 ![color](https://muskec06.github.io/tinyreel/media/lang/color.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcyxDsIgFEbhvU_xJ6yGXKgFHPBdCr1VIikEmujjO2gHE-fz5TTmjFHTSzmC7gg3L4iV1Qa19J2bJ2mnIaYWM2OGUnS6EEaDNeXsxejCsrqjB-jfvpWN0fdWHnxYPNOy370ZYsmlYQbJqUupOr7gKtaz1eEA4R-YY1QTaivVf-7DGw)
 
 ### pulse
 `pulse id 1s..5s period=1 min=0.2`: blinks between full and `min` opacity.
@@ -189,6 +203,7 @@ text t 160,96 "REC" size=18 weight=700 anchor=start fill=#fff
 pulse dot 0s..3s period=1 min=0.2
 ```
 ![pulse](https://muskec06.github.io/tinyreel/media/lang/pulse.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=LcxLDoIwEADQfU8xgS1ppqXyWczKeAFvgDCFJpWSdozE07vQd4CXmSO0Fk8zILQFHivVyKa3HRypCGdCfVFzyHNkWJKAcdiMCMaCDzFSzd4555TwKSBgOmzGDqr77VpBCR8mM8Cbw7oJ9Ygw7fOWMhWZsvwD7706XrH8eixatwUOziEtZOAZdkJt1Rc)
 
 ### draw
 `draw id 0s..1s`: the stroke draws itself.
@@ -199,6 +214,7 @@ path p "M30 130 L110 60 L190 110 L290 40" fill=none stroke=#34d399 width=5 cap=r
 draw p 0s..1s
 ```
 ![draw](https://muskec06.github.io/tinyreel/media/lang/draw.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JcZBDsIgFAXAPad4affkAxVlwQ3qIVDQogQIYOrxTeNqpoWQoCR9xYUgO25PO1MQZ6lRSx-hWeKaVTc2VExXRRCKsApB0IeGcHyVhrDQhEdMyeaSA_po5R3srBavjMEe_djsCXdXbSuf7PEqMf_LfHM7KqhzLjr7AQ)
 
 ### show, hide
 `show id 2s` and `hide id 2s` switch instantly.
@@ -211,6 +227,7 @@ hide a 1s
 show b 1s
 ```
 ![show](https://muskec06.github.io/tinyreel/media/lang/show.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=fc1BDsIgEEDRPaeY0K0xA20qLjgMyCCTYDEMiY2nN9W9B3j_d6IKs8XdOAQrEO9-QjIXu8KzyaDuzdmqQfuAAGbFk0PQmbsMDcJv8naBsN1K6_7BKVWCzLX66bqEObofjF9oLIIehTYYheW_zjmrwomOpygp7XVERH0A)
 
 ### type
 `type id 1s..3s cursor`: text appears letter by letter, once per id.
@@ -221,6 +238,7 @@ code c 40,95 "npm install tinyreel" size=16 fill=#e2e8f0
 type c 0s..2s cursor
 ```
 ![type](https://muskec06.github.io/tinyreel/media/lang/type.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FctBDsIgEAXQPaf4abeGDFRru-AwFqeGZATCYGI9venbv8YsmDx93UKYFNsrjMTu7mfUop1bcNabWJ6MiCtd1huGXN9IWftDBD3lozHLAE0_Dm7GnkTCyJ6XnUw_6hlJrfWK-GlamvkD)
 
 ### Many shapes, one line: stagger
 Give several ids with commas; `stagger=` starts each next one that much later.
@@ -234,6 +252,7 @@ fade a,b,c 0s..0.4s
 move a,b,c 0s..0.6s from=0,40 stagger=0.25
 ```
 ![stagger](https://muskec06.github.io/tinyreel/media/lang/stagger.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=fc6xCsMgFEbh3af4IavI1VhrBx9GjUrAYPGG0scvFDoUStfzLWeW0rEaempPMIzUwkJFX43DffBZZiDlRN5n7gURnuSNYAh17z0sq09b9R9O0O6fZxj702vcCqJMMoNYKVKWxTEe380x6hxHIGkJfMbW3nPmIl4)
 
 ## Sound: `kind start args [vol=0..1]`
 
@@ -249,6 +268,7 @@ icon m 160,70 chat size=56 stroke=#38bdf8
 say 0.3s "Every line you write is spoken."
 ```
 ![say](https://muskec06.github.io/tinyreel/media/lang/say.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcFBDoMgEAXQPaf40W1DQCq6YelBRKct0YJhsJaevu9loh2mU189KtwZ_ulaRXroLI7EhbLTsgef3l0pryzCkiLe0FbdBoXlNRdw-JHrLbjktJFrzejXxyh4rlDSMJrpQ7liD5FQ04krh0IIDD7SRlE24g8)
 
 ### sub
 `sub 1s..3s "text"`: a subtitle without a voice.
@@ -258,6 +278,7 @@ reel 320x180 3s bg=#0e1726 poster=1.5
 sub 0.5s..2.5s "A quiet caption"
 ```
 ![sub](https://muskec06.github.io/tinyreel/media/lang/sub.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=K0pNzVEwNjKoMLQwUDAuVkhKt1U2SDU0NzJTKMgvLkktsjXUM-UqLk1SMNAzLdbTM9IzLVZQclQoLM1MLVFITiwoyczPU-ICAA)
 
 ### sfx, tone, notes, drums
 - `sfx 1s chime`: `chime beep pop click whoosh success error`
@@ -275,6 +296,7 @@ notes 0.5s C5,E5,G5,-,C6 0.2 wave=bell
 drums 1.5s..4s "k.h.s.h." bpm=120 vol=0.5
 ```
 ![sfx](https://muskec06.github.io/tinyreel/media/lang/sfx.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FcxNDoIwEAbQfU_xBbd1MkWLbLoyxnMADkL4acMAEk9vfAd4i8iIS86HKxlXRf0OJxZ3ywukqKsswaHaXn0M06Z9Y_omzpjhCrYlo5ZxhPZfCb6ArkscJJzaqmmcN9oeYEWKycxxFQWTV9y9fXj79PZs7wWYcnyqXcI_Mq9lmxSOvBJdFdlAHSl1lKFOU3A5Y49jYPLmBw)
 
 ## Languages
 `langs=tr,de` on `reel`, then `tr="…" de="…"` on `say`, `sub`, `text` and `code`. One file holds every language;
@@ -286,6 +308,7 @@ text t 160,80 "Hello" tr="Merhaba" size=30 anchor=middle fill=#fff
 sub 0.5s..2.5s "One file, many languages" tr="Tek dosya, birçok dil"
 ```
 ![langs](https://muskec06.github.io/tinyreel/media/lang/langs.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=Jc0xCoMwGIbh3VN8xFVComhdsncpXXqBWH81GE3JH0F7oR6kFyvY-YXnjUQeVal23SpUjG40uSJ9KRu8AieKRssa3q4jmxSzRHtCgm5U0SqIK3kfBFI04kZxsp0VYPcmUynY9TmFaBbX954wOO9NPgxDxlsHJWuWspQ1Q9zXs1KBxa7HudrsSPxnHzSjD3zYAp2L30-Y0Tsvsh8)
 
 ## Long videos: parts
 Over about 15 s, write `reel … auto` and split it into `part Ns name [in=fade|slide|wipe]`. Inside a part, times
@@ -301,3 +324,4 @@ part 2s two in=slide
 text h 160,95 "Part two" size=26 anchor=middle fill=#38bdf8
 ```
 ![parts](https://muskec06.github.io/tinyreel/media/lang/parts.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=fcxBDsIgEEDRfU8xabeNKVCRLriDCy9AZbAkCA2MaePpTWN1ZVz_n5cRAwjerUx1YB6UYLzppkN24hLmVAiz5gdREa4E5CkgMNlyCfVlSTCbTKWG4p-oWQ8mXqeUdSGTCZwPQTdDb8Soqm0EXiBFfFMTMNm1wxHq85ZSxJ3h8sPcvbUBd8c590VoSeCjLsHb3xot6b8m1Gidql4)
