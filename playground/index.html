@@ -39,6 +39,7 @@
   <span class="tag">picture · motion · subtitles · sound — one SVG</span>
   <span class="sp"></span>
   <select id="ex" aria-label="Example"></select>
+  <select id="lang" aria-label="Language" title="Scene language (langs= on the reel line)" hidden></select>
   <button id="run" class="primary" title="Ctrl+Enter">Build ▶</button>
   <button id="dl" title="Download the self-contained SVG">Download SVG</button>
   <button id="share" title="Copy a link to this scene">Share</button>
@@ -53,7 +54,7 @@
   </div>
   <div class="right">
     <div id="stage"></div>
-    <div id="help">Click the picture or press <code>Space</code> to play. Shapes: <code>rect circle ellipse line path poly text code</code> · motion: <code>move fade scale spin color pulse draw show hide type</code> · sound: <code>say sfx tone notes clip</code> · <a href="https://github.com/muskec06/tinyreel/blob/main/ai/SYSTEM_PROMPT.md">language guide</a></div>
+    <div id="help">Click the picture or press <code>Space</code> to play. Shapes: <code>rect circle ellipse line path poly text code icon image shot</code> · motion: <code>move fade scale spin color pulse draw show hide type</code> · sound: <code>say sfx tone notes drums clip</code> · <a href="https://github.com/muskec06/tinyreel/blob/main/ai/SYSTEM_PROMPT.md">language guide</a></div>
   </div>
 </main>
 <footer>
@@ -81,15 +82,28 @@ async function loadExample(n) {
   media.then((list) => { const m = list.find((e) => e.name === n); $('mp4').hidden = !m; if (m) { $('mp4').href = `../media/${n}.mp4`; $('mp4').textContent = `Download MP4 (${(m.mp4 / 1048576).toFixed(1)} MB)`; } });
   const [reel, svg] = await Promise.all([fetch(`../examples/${n}.reel`).then((r) => r.text()), fetch(`../docs/gallery/${n}.svg`).then((r) => (r.ok ? r.text() : ''))]);
   for (const [k, v] of voiceCache(svg)) cache.set(k, v);
+  for (const l of langsOf(reel).slice(1)) await fetch(`../docs/gallery/${n}.${l}.svg`).then((r) => (r.ok ? r.text() : '')).then((t) => voiceCache(t).forEach((v, k) => cache.set(k, v)));
   src.value = reel;
   build();
+}
+
+// Languages of a scene: the reel's lang= (default en) first, then its langs= translations.
+function langsOf(text) {
+  const m = /^\s*reel\b[^\n]*/m.exec(text) || [''], base = (/\blang=([\w-]+)/.exec(m[0]) || [, 'en'])[1];
+  return [base, ...((/\blangs=([\w,-]+)/.exec(m[0]) || [, ''])[1].split(',').filter((l) => l && l !== base))];
+}
+function syncLangs() {
+  const ls = langsOf(src.value), sel = $('lang'), keep = sel.value;
+  if (sel.dataset.list !== ls.join()) { sel.replaceChildren(...ls.map((l) => new Option(l, l))); sel.dataset.list = ls.join(); sel.value = ls.includes(keep) ? keep : ls[0]; }
+  sel.hidden = ls.length < 2;
+  return sel.value === ls[0] ? undefined : sel.value;
 }
 
 async function build() {
   const t0 = performance.now();
   try {
     const r = await compile(src.value, {
-      reuse: cache, voice: null,
+      reuse: cache, voice: null, lang: syncLangs(),
       clip: async (name) => { const c = clips.get(name); if (!c) throw new Error(`clip "${name}": drop that audio file on the editor first`); return c; },
       shot: async (name) => { const r = await fetch(`../examples/${name}`); if (!r.ok) throw new Error(`shot "${name}": only files in examples/ can be loaded here`); return r.text(); },
     });
@@ -110,6 +124,7 @@ async function build() {
 src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(build, 450); });
 src.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); build(); } });
 $('run').onclick = build;
+$('lang').onchange = build;
 $('ex').onchange = () => { history.replaceState(null, '', location.pathname); loadExample($('ex').value); };
 $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastSvg], { type: 'image/svg+xml' })); a.download = 'scene.svg'; a.click(); };
 
