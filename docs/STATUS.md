@@ -38,7 +38,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | done | c87d6a2 |
 | [02-empty-frame](steps/phase-10/02-empty-frame.md) | done | 147b0b9 |
 | [03-rescore](steps/phase-10/03-rescore.md) | done | 7e84a4d |
-| [04-package-check](steps/phase-10/04-package-check.md) | done | HASH |
+| [04-package-check](steps/phase-10/04-package-check.md) | done | e7ef70a |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -50,7 +50,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-10/04-package-check — done (HASH)
+### phase-10/04-package-check — done (e7ef70a)
 - What exists: package.json `files` trimmed (D-041): 38 files, 81.7 kB; tarball installed in an empty folder: check/build/share and tinyreel-mcp (5 tools) work
 - Found: there is one package; MCP via npx needs `npx -y -p tinyreel tinyreel-mcp` — written into phase-5/04 (owner, last), which now lists v0.2.0 … v0.10.0
 - Next: phase-10/05 gate
