@@ -8,5 +8,5 @@
 | empty-poster | 10 | 1.9 % |
 | voice-overlap | 54 | 10.0 % |
 | voice-late | 4 | 0.7 % |
-| second-color | 6 | 1.1 % |
+| second-color | 0 | 0.0 % |
 | other | 0 | 0.0 % |

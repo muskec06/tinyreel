@@ -203,6 +203,30 @@ function motionCss(m, name, D, obj = {}) {
   }
 }
 
+/** Points of several `color` motions on one id and property: each starts from the color before it unless it names one. */
+function colorChain(list, obj, warnings) {
+  const prop = list[0].kw.prop === 'stroke' ? 'stroke' : 'fill', pts = [];
+  let prev = obj && obj.kw ? obj.kw[prop] : undefined, end = -Infinity, endLn = 0;
+  for (const m of [...list].sort((a, b) => num(String(a.args[0]).split('..')[0], a.ln, 'time') - num(String(b.args[0]).split('..')[0], b.ln, 'time'))) {
+    const { args: a, ln } = m, t = String(a[0]).includes('..') ? span(a[0], ln) : [num(a[0], ln, 'time'), num(a[0], ln, 'time') + 0.2];
+    const c = String(a[1] ?? '').includes('>') || !prev ? String(a[1] ?? '').split('>') : [prev, String(a[1])];
+    if (c.length !== 2 || !c[1]) throw new Error(`line ${ln}: color needs "#from>#to"${prev ? '' : ` (or give "${m.id}" a ${prop}= to start from)`}`);
+    const ease = EASE[m.kw.ease ?? 'linear'];
+    if (!ease) throw new Error(`line ${ln}: unknown ease "${m.kw.ease}" (${Object.keys(EASE).join(', ')})`);
+    if (t[0] < end - 1e-6) warnings.push(`line ${ln}: this color starts at ${t[0]}s while line ${endLn} is still changing "${m.id}" until ${end}s; start it later`);
+    pts.push([Math.max(t[0], end), c[0], ease], [Math.max(t[1], end), c[1]]);
+    prev = c[1]; end = Math.max(t[1], end); endLn = ln;
+  }
+  return { prop, pts };
+}
+
+/** Keyframes through several points; a point with an ease eases the segment that starts there. */
+function chainCss(name, prop, pts, D) {
+  const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`;
+  const rows = [`0%{${prop}:${pts[0][1]}}`, ...pts.map(([t, v, e]) => `${pct(t)}{${prop}:${v}${e && e !== 'linear' ? `;animation-timing-function:${e}` : ''}}`), `100%{${prop}:${pts[pts.length - 1][1]}}`];
+  return `@keyframes ${name}{${rows.join('')}}`;
+}
+
 /** Split subtitle words into lines that fit `max` px (about 0.47 em a character), balanced in length. */
 function wrapWords(words, fs, max) {
   const len = (ws) => ws.join(' ').length * fs * 0.47, n = Math.max(1, Math.ceil(len(words) / max));
@@ -333,10 +357,12 @@ async function compileOnce(src, opts = {}) {
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, colored = {};
-  for (const m of ast.motions) if (m.kind === 'color') {
-    const k = `${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`;
-    if (colored[k]) warnings.push(`line ${m.ln}: a second color on "${m.id}" overrides line ${colored[k]} for the whole timeline; use one color per object and property (or pulse/show/hide)`);
-    else colored[k] = m.ln;
+  // several colors on one id and property become one animation, in time order (D-044)
+  for (const m of ast.motions) if (m.kind === 'color') (colored[`${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`] ||= []).push(m);
+  const chained = new Map();
+  for (const list of Object.values(colored)) if (list.length > 1) {
+    const segs = colorChain(list, byId[list[0].id], warnings);
+    list.forEach((m, i) => chained.set(m, i === 0 ? segs : null));
   }
   const notes = [];
   offFrame(ast, S, warnings, notes);
@@ -347,6 +373,11 @@ async function compileOnce(src, opts = {}) {
       if (typed[m.id]) throw new Error(`line ${m.ln}: "${m.id}" is already typed by line ${typed[m.id].ln}`);
       typed[m.id] = typeMotion(m, byId[m.id], name, D);
       css.push(...typed[m.id].css);
+      return;
+    }
+    if (chained.has(m)) {
+      const segs = chained.get(m);
+      if (segs) (shapeAnims[m.id] ||= []).push(name), css.push(chainCss(name, segs.prop, segs.pts, D));
       return;
     }
     const r = motionCss(m, name, D, byId[m.id]);

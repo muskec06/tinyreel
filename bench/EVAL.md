@@ -11,14 +11,14 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-opus-5.5 | 20/20 | 20 | 15 | 699 | 0.3 | $0.758 |
 | anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 17 | 530 | 0.2 | $0.366 |
-| anthropic--claude-sonnet-5.5@v2 | 20/20 | 20 | 19 | 543 | 0.05 | $0.383 |
+| anthropic--claude-sonnet-5.5@v2 | 20/20 | 20 | 20 | 543 | 0 | $0.383 |
 | deepseek--deepseek-v4.1-flash | 20/20 | 19 | 15 | 506 | 0.3 | $0.035 |
 | deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
 | deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
-| google--gemini-3.8-flash | 20/20 | 20 | 15 | 629 | 0.45 | $0.336 |
-| google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
-| google--gemini-3.8-flash@v3 | 20/20 | 20 | 16 | 678 | 0.25 | $0.319 |
-| google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.35 | $0.285 |
+| google--gemini-3.8-flash | 20/20 | 20 | 16 | 629 | 0.3 | $0.336 |
+| google--gemini-3.8-flash@v2 | 20/20 | 20 | 17 | 690 | 0.2 | $0.286 |
+| google--gemini-3.8-flash@v3 | 20/20 | 20 | 17 | 678 | 0.15 | $0.319 |
+| google--gemini-3.8-flash@v5 | 20/20 | 19 | 15 | 709 | 0.2 | $0.285 |
 | meta-llama--llama-4-maverick | 20/20 | 18 | 15 | 220 | 0.3 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.8 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
@@ -96,7 +96,6 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - anthropic--claude-sonnet-5.5/bars: line 49: voice starts at 2.40s while line 48 speaks until 3.06s; move it to 3.3s or later
 - anthropic--claude-sonnet-5.5/request: line 57: voice starts at 3.60s while line 56 speaks until 4.59s; move it to 4.8s or later
 - anthropic--claude-sonnet-5.5/compare: line 39: voice starts at 5.20s while line 38 speaks until 6.10s; move it to 6.3s or later
-- anthropic--claude-sonnet-5.5@v2/login: line 28: a second color on "btn" overrides line 27 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - deepseek--deepseek-v4.1-flash/ohm: no reel line in the answer
 - deepseek--deepseek-v4.1-flash/request: line 55: voice starts at 3.60s while line 54 speaks until 4.65s; move it to 4.8s or later
 - deepseek--deepseek-v4.1-flash/steps: line 55: voice starts at 1.80s while line 54 speaks until 3.06s; move it to 3.3s or later
@@ -107,20 +106,16 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - deepseek--deepseek-v4.1-flash@v2/request: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v3/bars: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v3/ohm: no reel line in the answer
-- google--gemini-3.8-flash/countdown: line 8: a second color on "spinring" overrides line 7 for the whole timeline; use one color per object and property (or pulse/show/hide)
-- google--gemini-3.8-flash/request: line 44: a second color on "card_db" overrides line 43 for the whole timeline; use one color per object and property (or pulse/show/hide)
+- google--gemini-3.8-flash/request: line 37: voice starts at 2.60s while line 30 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash/steps: line 43: voice starts at 5.00s while line 30 speaks until 5.67s; move it to 5.9s or later
 - google--gemini-3.8-flash/jingle: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later
-- google--gemini-3.8-flash@v2/login: line 41: a second color on "btn" overrides line 40 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later
 - google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later
-- google--gemini-3.8-flash@v3/countdown: line 32: a second color on "ring" overrides line 24 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v3/steps: line 43: voice starts at 5.40s while line 38 speaks until 6.03s; move it to 6.2s or later
 - google--gemini-3.8-flash@v3/jingle: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
-- google--gemini-3.8-flash@v5/countdown: line 28: a second color on "ring" overrides line 18 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later
 - google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later
 - google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"

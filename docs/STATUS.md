@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-12/01-color-chain](steps/phase-12/01-color-chain.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-12/02-poster-pick](steps/phase-12/02-poster-pick.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11
 
 ## Phases
@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-color-chain](steps/phase-12/01-color-chain.md) | pending | |
+| [01-color-chain](steps/phase-12/01-color-chain.md) | done | HASH |
 | [02-poster-pick](steps/phase-12/02-poster-pick.md) | pending | |
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | pending | |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
@@ -53,6 +53,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-12/01-color-chain — done (HASH)
+- What exists: `color` lines on one id+property chain into one keyframe animation (D-044); overlap warning "still changing"; prompt line shortened (1,299 tokens).
+- Next step will use: bench/WARNINGS.md (second-color 6 → 0). Run: `node tools/warning-counts.mjs --show second-color`.
+- Open: none. Left: none.
+
 ### phase-11/05-phase11-gate — done (2a984c4)
 - What exists: docs/reports/2026-12-16-phase-11.md, CHANGELOG/package/CITATION 0.12.0, PROJECT §5 phase 12, docs/steps/phase-12/01..05; release step lists v0.2.0 … v0.12.0
 - Decision: phase 12 goes after the warnings left in bench/WARNINGS.md; release stays with the owner, last
@@ -61,8 +66,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: bench/WARNINGS.md (`warning-counts --write`), `--check` in check.sh and CI (2 s with `lint: true`); README links it
 - Now: 540 of 552 answers compile; voice overlaps 10 %, empty poster 1.9 %, second color 1.1 %, late voice 0.7 %, off-frame 0
 - Run after any compiler change: `node tools/warning-counts.mjs --write` · Next: phase-11/05 gate
-
-### phase-11/03-agent-eval-v3 — done (56830f6)
-- What exists: evals/agent-v3 (18 runs, judged), bench/AGENT.md third table, evals/AGENT-V3-NOTES.md; `lint: true` compile option (no MDCT) used by warning-counts (49 s → 2 s)
-- Result: build-only 4.38 vs frames 4.04 (noise: no anchor fix fired); phase-9 GPT cut-off scenes re-judged with today's compiler 2.67 → 4.56 (= frames)
-- Spend $0.66 (total $7.65) · check.sh already calls warning-counts --check; bench/WARNINGS.md written here so check stays green (step 04 finishes it)

@@ -82,10 +82,15 @@ test('languages: --lang swaps say, sub, text and code, and picks the voice', asy
   await assert.rejects(compile(src, { lang: 'de' }), /line 1: language "de" is not in langs=tr/);
 });
 
-test('icons render from the built-in set; a second color on one object is warned about', async () => {
-  const r = await compile('reel 100x100 2s\nicon a 50,50 check size=24 stroke=#0f0\ncolor a 0s #0f0>#fff prop=stroke\ncolor a 1s #fff>#0f0 prop=stroke', { voice: null });
+test('icons render from the built-in set; several colors on one object chain in time order', async () => {
+  const r = await compile('reel 100x100 2s\nicon a 50,50 check size=24 stroke=#0f0\ncolor a 1s #fff>#0f0 prop=stroke\ncolor a 0s #0f0>#fff prop=stroke', { voice: null });
   assert.match(r.svg, /<g transform="translate\(38,38\) scale\(1\)"><path d="M5 12l5 5L19 7" fill="none" stroke="#0f0"/);
-  assert.match(r.warnings[0], /^line 4: a second color on "a" overrides line 3/);
+  assert.match(r.svg, /@keyframes k\d+\{0%\{stroke:#0f0\}0\.000%\{stroke:#0f0\}10\.000%\{stroke:#fff\}50\.000%\{stroke:#fff\}60\.000%\{stroke:#0f0\}100%\{stroke:#0f0\}\}/);
+  assert.deepEqual(r.warnings, []);
+  const one = await compile('reel 100x100 3s\nrect b 0,0 10x10 fill=#000\ncolor b 0s..1s #00f\ncolor b 2s..3s #f00', { voice: null });
+  assert.match(one.svg, /\{fill:#000\}33\.333%\{fill:#00f\}66\.667%\{fill:#00f\}100\.000%\{fill:#f00\}/);
+  const lap = await compile('reel 100x100 3s\nrect b 0,0 10x10 fill=#000\ncolor b 0s..2s #00f\ncolor b 1s..3s #f00', { voice: null });
+  assert.match(lap.warnings[0], /^line 4: this color starts at 1s while line 3 is still changing "b" until 2s/);
   await assert.rejects(compile('reel 100x100 2s\nicon a 0,0 unicorn'), /line 2: unknown icon "unicorn"/);
   const img = await compile('reel 100x100 2s\nimage p 0,0 10x10 "a.png"', { image: async () => 'data:image/png;base64,AA==' });
   assert.match(img.svg, /<image x="0" y="0" width="10" height="10" href="data:image\/png;base64,AA=="/);

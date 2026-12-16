@@ -128,7 +128,7 @@ move card 0s..1s from=0,60
 ## Motion: `kind id time [args] [options]`
 
 A motion holds its first value before its span and its last after it (`fade id 1s..2s` hides until 1 s).
-Motions on one id combine; one `color` per id and property. Easing: `ease=linear|in|out|inout|back`
+Motions on one id combine; `color` lines chain in time order. Easing: `ease=linear|in|out|inout|back`
 (move and scale default to `out`, the rest to `linear`).
 
 ### move
