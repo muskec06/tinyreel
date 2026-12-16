@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-16 (Reach)
+- Compiler accepts more forms models write: `color id 1s #f00` (from the shape's own fill), `sfx click 1s`, `say 1s en="…"`.
+- Eval v3 (`--max-tokens`): Qwen 3.8 Flash 20/20; four weaker models 69 → 73 of 80.
+- Playground: language picker for `langs=` scenes, 3D shots from examples/.
+- Effects and drums keep a noise level per frame: drums 6.9 → 2.2 dB band error (format unchanged).
+- npm-ready package (76 kB); `tinyreel-mcp` now starts through npx. Not published yet (owner, last).
+
 ## 0.4.0 — 2026-12-16 (Integrations)
 - MCP server `bin/tinyreel-mcp.js` (tinyreel_guide, tinyreel_check, tinyreel_build; stdio, no dependencies); tools/mcp-demo.mjs.
 - 3D shots: tools/shot3d.mjs renders a tinythree scene to WebGL frames (or SVG paths); new shape `shot … [at=] [loop]`; example atom-3d.
