@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-7/05-phase7-gate](steps/phase-7/05-phase7-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6
+**Next step:** [phase-8/01-stagger](steps/phase-8/01-stagger.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7
 
 ## Phases
 
@@ -16,17 +16,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 4 | Reach | 5 | done |
 | 5 | Longer videos | 5 | done (04 owner) |
 | 6 | Agent loop | 5 | done |
-| 7 | Fewer round trips | 5 | active |
-
-## Phase 6 — Agent loop
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | 0cd31d2 |
-| [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | 899aa5f |
-| [03-visual-ci](steps/phase-6/03-visual-ci.md) | done | f774099 |
-| [04-long-eval](steps/phase-6/04-long-eval.md) | done | 29baa98 |
-| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | 19ff113 |
+| 7 | Fewer round trips | 5 | done |
+| 8 | Even fewer tokens | 5 | active |
 
 ## Phase 7 — Fewer round trips
 
@@ -36,7 +27,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-playground-new](steps/phase-7/02-playground-new.md) | done | 9ce8834 |
 | [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | 182f0cb |
 | [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | done | b42a619 |
-| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
+| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | (gate) |
+
+## Phase 8 — Even fewer tokens
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-stagger](steps/phase-8/01-stagger.md) | pending | |
+| [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | pending | |
+| [03-eval-v5](steps/phase-8/03-eval-v5.md) | pending | |
+| [04-reference-page](steps/phase-8/04-reference-page.md) | pending | |
+| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -45,6 +46,10 @@ States: pending · partial · done · skipped · deferred
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 
 ## Handoff notes (last 3)
+
+### phase-7/05-phase7-gate — done (gate)
+- What exists: docs/reports/2026-12-16-phase-7.md, CHANGELOG/package/CITATION 0.8.0, PROJECT §5 phase 8, docs/steps/phase-8/01..05
+- Decision: release (phase-5/04) still waits for the owner and stays last
 
 ### phase-7/04-agent-loop-eval — done (b42a619)
 - What exists: tools/agent-eval.mjs (OpenRouter tool calling over the MCP server; runs in evals/agent/, table bench/AGENT.md, notes evals/AGENT-NOTES.md)
@@ -55,9 +60,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: MCP `tinyreel_render` {name, lang, fps} → `<name>.mp4` via tools/render.mjs; errors name ffmpeg / playwright-core when missing; tests use a fake `io.render`
 - Measured: Chrome CLI 0.58 s a frame (too slow); render.mjs: 8 s scene → MP4 in 14 s here (h264 + aac)
 - Decision: D-033
-
-### phase-7/02-playground-new — done (9ce8834)
-- What exists: "Copy prompt" (fetches ai/SYSTEM_PROMPT.md from the same site, like the examples: simpler than bundling), help names `part … in=`, `sub=words`; tools/playground-still.mjs (local server + screenshot, fails on errors) in CI
-- Found and fixed: the playground did not reuse the gallery's Piper voices (default voice name mismatch); now builtVoice() per language → hello 4.0 → 47.5 KB of sound
-- Open: the player's time pill can cover the left end of a long subtitle
 

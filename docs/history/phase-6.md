@@ -24,3 +24,14 @@
 ### phase-6/05-phase6-gate — done (19ff113)
 - What exists: docs/reports/2026-12-16-phase-6.md, CHANGELOG/package/CITATION 0.7.0, PROJECT §5 phase 7, docs/steps/phase-7/01..05
 - Decision: release (phase-5/04) still waits for the owner and stays last
+
+## Phase 6 — Agent loop
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | 0cd31d2 |
+| [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | 899aa5f |
+| [03-visual-ci](steps/phase-6/03-visual-ci.md) | done | f774099 |
+| [04-long-eval](steps/phase-6/04-long-eval.md) | done | 29baa98 |
+| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | 19ff113 |
+

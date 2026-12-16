@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-16 (Fewer round trips)
 - tools/agent-eval.mjs and bench/AGENT.md: agent runs over MCP with and without frames. MCP treats `null` tool arguments as none (a Gemini run crashed on it).
 - MCP `tinyreel_render`: MP4 through tools/render.mjs; clear messages when ffmpeg or playwright-core is missing.
 - Playground: "Copy prompt" button, help names `part … in=`, `sub=words`; it now reuses the gallery's Piper voices (it had fallen back to silent tracks); tools/playground-still.mjs checks it in CI.
