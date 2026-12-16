@@ -38,7 +38,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-color-chain](steps/phase-12/01-color-chain.md) | done | 4b8dd5f |
-| [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | HASH |
+| [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | 733a9d8 |
 | [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | pending | |
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | pending | |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-12/02-poster-pick — done (HASH)
+### phase-12/02-poster-pick — done (733a9d8)
 - What exists: emptyPoster picks the poster when none is set (D-045), names a better time when poster= is set, and warns "nothing is visible at any time".
 - Found: 45 of 485 answers write `hide x 0s … show x 1s` on one id; show/hide multiply (one opacity wrapper each), so x never shows. New step 02b makes them a state.
 - Run: `node tools/warning-counts.mjs --show empty-poster` · Left: none.
