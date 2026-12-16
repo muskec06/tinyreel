@@ -30,7 +30,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-parts](steps/phase-5/01-parts.md) | done | (this) |
+| [01-parts](steps/phase-5/01-parts.md) | done | 2993858 |
 | [02-chart](steps/phase-5/02-chart.md) | pending | |
 | [03-word-highlight](steps/phase-5/03-word-highlight.md) | pending | |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
@@ -44,7 +44,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-5/01-parts — done (this)
+### phase-5/01-parts — done (2993858)
 - What exists: `part 8s name` + `reel … auto` in src/parse.js (times shifted, part shapes get show/hide), warnings name the part; examples/passwords.reel (36 s, 4 parts); eval `--set long` (evals/prompts-long.jsonl)
 - Also: `rect … 40,20` and `circle … r=8` now compile (D-023 style). Prompt 1,298 tokens; old gallery SVGs byte-identical
 - Eval: Gemini 3.8 Flash 3/3 clean with parts, Qwen 3.8 Flash 1/3 ($0.12; total spend $3.86)
