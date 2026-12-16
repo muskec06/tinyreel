@@ -159,13 +159,13 @@ Other Piper voices: `say 1s "Hi." voice=piper:en_GB-alan-low` loads `en_GB-alan-
 
 Give your model [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) and ask for a scene. Coding agents (Claude Code, Codex, Cursor) can follow [`AGENTS.md`](AGENTS.md): write, `check`, build, look at a still, render. To change a video, ask for the change: the agent edits the lines, rebuilds with `--reuse`, and only new voice lines are synthesised.
 
-**MCP server.** `bin/tinyreel-mcp.js` gives any MCP client three tools: `tinyreel_guide` (the language), `tinyreel_check` and `tinyreel_build` (scene text → SVG file in `TINYREEL_OUT`, default `./tinyreel-out`; rebuilding the same name reuses unchanged voice lines). No dependencies, stdio. For Claude Code:
+**MCP server.** `bin/tinyreel-mcp.js` gives any MCP client four tools: `tinyreel_guide` (the language), `tinyreel_check`, `tinyreel_build` (scene text → SVG file in `TINYREEL_OUT`, default `./tinyreel-out`; rebuilding the same name reuses unchanged voice lines) and `tinyreel_still` (one frame as a PNG, through the local Chrome's own `--screenshot`, so the model can look at what it made). No dependencies, stdio. For Claude Code:
 
 ```bash
 claude mcp add tinyreel -- node /path/to/tinyreel/bin/tinyreel-mcp.js
 ```
 
-For Claude Desktop and other clients, add `"tinyreel": { "command": "node", "args": ["/path/to/tinyreel/bin/tinyreel-mcp.js"] }` under `mcpServers`. `tools/mcp-demo.mjs` runs a model against the server: Claude Haiku 5.5 read the guide, wrote and built a 6-second narrated "what is a CPU cache" video in one build call, for $0.002.
+For Claude Desktop and other clients, add `"tinyreel": { "command": "node", "args": ["/path/to/tinyreel/bin/tinyreel-mcp.js"] }` under `mcpServers`. `tools/mcp-demo.mjs` runs a model against the server: Claude Haiku 5.5 read the guide, wrote and built a 6-second narrated "what is a CPU cache" video in one build call, for $0.002. With `tinyreel_still` it then looked at two frames, moved a dot onto its connector and labels out of its path, and rebuilt: 6 turns, $0.007.
 
 ## Honest limits
 

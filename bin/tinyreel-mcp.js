@@ -3,10 +3,12 @@
 // Copyright (c) 2026 Mustafa Keceli
 //
 // tinyreel as an MCP server (stdio, newline-delimited JSON-RPC 2.0, no SDK).
-//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_check, tinyreel_guide (the language guide)
+//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_still (a frame as PNG), tinyreel_check, tinyreel_guide
 //   prompts: tinyreel (the language guide as a system prompt)
 // Files are written under TINYREEL_OUT (default: ./tinyreel-out). Voice: Piper or espeak-ng when present.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { execFile } from 'node:child_process';
 import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
@@ -34,6 +36,19 @@ const TOOLS = [
     },
   },
   {
+    name: 'tinyreel_still',
+    description: 'Look at one frame of a scene built with tinyreel_build: returns a PNG (also saved next to the SVG). Use it to find overlaps, text off the frame or things that never appear, then fix the scene and build again.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'The name given to tinyreel_build (default "scene").' },
+        t: { type: 'number', description: 'Time in seconds.' },
+        lang: { type: 'string', description: 'The translation, if it was built with lang.' },
+      },
+      required: ['t'],
+    },
+  },
+  {
     name: 'tinyreel_check',
     description: 'Parse and validate a tinyreel scene without writing a file. Returns "ok" with counts, or the first error with its line number, plus warnings.',
     inputSchema: { type: 'object', properties: { reel: { type: 'string' } }, required: ['reel'] },
@@ -45,10 +60,22 @@ const TOOLS = [
   },
 ];
 
+const CHROMES = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/opt/pw-browsers/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
+
+/** Screenshot an SVG file with headless Chrome's own --screenshot (no extra packages). */
+function chromeStill(svgFile, pngFile, w, h, env) {
+  const chrome = [env.CHROME_PATH, ...CHROMES].find((p) => p && existsSync(p));
+  if (!chrome) return Promise.reject(new Error('no Chrome found: set CHROME_PATH to a Chrome or Chromium binary'));
+  const args = ['--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+    `--window-size=${w},${h}`, '--virtual-time-budget=1500', `--screenshot=${pngFile}`, `file://${svgFile}`];
+  return new Promise((ok, no) => execFile(chrome, args, { timeout: 30000 }, (e) => (e || !existsSync(pngFile) ? no(e || new Error('Chrome wrote no PNG')) : ok())));
+}
+
 const text = (t, isError = false) => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError: true } : {}) });
 const safeName = (s) => (String(s || 'scene').replace(/[^\w.-]+/g, '-').replace(/^[.-]+/, '') || 'scene').slice(0, 80);
 
-export async function callTool(name, args = {}, env = process.env) {
+export async function callTool(name, args = {}, env = process.env, io = { still: chromeStill }) {
   const outDir = resolve(env.TINYREEL_OUT || 'tinyreel-out');
   const image = async (f) => {
     const p = resolve(outDir, f);
@@ -61,6 +88,22 @@ export async function callTool(name, args = {}, env = process.env) {
     return readWav(readFileSync(p));
   };
   if (name === 'tinyreel_guide') return text(GUIDE());
+  if (name === 'tinyreel_still') {
+    const base = `${safeName(args.name)}${args.lang ? `.${safeName(args.lang)}` : ''}`, file = join(outDir, `${base}.svg`), t = Number(args.t);
+    if (!existsSync(file)) return text(`no ${file}: build it first with tinyreel_build (name "${base}")`, true);
+    if (!Number.isFinite(t) || t < 0) return text('"t" must be a time in seconds, e.g. 2.5', true);
+    // a copy that opens at t with the player's controls hidden; the scene itself is not changed
+    const svg = readFileSync(file, 'utf8').replace(/<svg\b([^>]*?) data-poster="[^"]*"/, '<svg$1').replace('<svg ', `<svg data-poster="${t}" `).replace('<style>', '<style>[data-ui]{display:none}');
+    const [, w, h] = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg) || [0, 640, 360];
+    const tmp = mkdtempSync(join(tmpdir(), 'tinyreel-still-')), png = join(outDir, `${base}.${t}s.png`);
+    try {
+      writeFileSync(join(tmp, 'still.svg'), svg);
+      await io.still(join(tmp, 'still.svg'), join(tmp, 'still.png'), Math.round(+w), Math.round(+h), env);
+      const data = readFileSync(join(tmp, 'still.png'));
+      writeFileSync(png, data);
+      return { content: [{ type: 'image', data: data.toString('base64'), mimeType: 'image/png' }, { type: 'text', text: `frame at ${t} s of ${file} (saved as ${png})` }] };
+    } catch (e) { return text(String(e.message), true); } finally { rmSync(tmp, { recursive: true, force: true }); }
+  }
   if (typeof args.reel !== 'string' || !args.reel.trim()) return text('missing "reel": the scene text', true);
   if (name === 'tinyreel_check') {
     try {
@@ -103,7 +146,7 @@ export async function handle(msg, env = process.env) {
         protocolVersion: params.protocolVersion || '2025-06-18',
         capabilities: { tools: {}, prompts: {} },
         serverInfo: { name: 'tinyreel', version: VERSION },
-        instructions: 'Write a .reel scene (call tinyreel_guide for the language), then tinyreel_build. Fix warnings and rebuild with the same name.',
+        instructions: 'Write a .reel scene (call tinyreel_guide for the language), then tinyreel_build. Look at a few frames with tinyreel_still, fix warnings and what looks wrong, and rebuild with the same name.',
       });
     case 'ping': return ok({});
     case 'tools/list': return ok({ tools: TOOLS });

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,7 +39,7 @@ test('mcp: initialize, list tools, check, build a file', async () => {
       { id: 5, method: 'tools/call', params: { name: 'tinyreel_build', arguments: { reel, name: 'demo', voice: 'none' } } },
     ], { TINYREEL_OUT: dir });
     assert.equal(init.result.serverInfo.name, 'tinyreel');
-    assert.deepEqual(list.result.tools.map((t) => t.name), ['tinyreel_build', 'tinyreel_check', 'tinyreel_guide']);
+    assert.deepEqual(list.result.tools.map((t) => t.name), ['tinyreel_build', 'tinyreel_still', 'tinyreel_check', 'tinyreel_guide']);
     assert.match(check.result.content[0].text, /^ok \(1 objects, 1 motions, 1 sounds\)/);
     assert.equal(bad.result.isError, true);
     assert.match(bad.result.content[0].text, /line 2/);
@@ -57,4 +57,28 @@ test('mcp: guide prompt, unknown method, path escape refused', async () => {
   const r = await callTool('tinyreel_build', { reel: 'reel 100x100 1s\nimage p 0,0 10x10 "../../etc/passwd"', voice: 'none' }, { TINYREEL_OUT: tmpdir() });
   assert.equal(r.isError, true);
   assert.match(r.content[0].text, /must be inside/);
+});
+
+test('mcp: still opens a copy at t without controls and returns a PNG', async () => {
+  const { callTool } = await import('../bin/tinyreel-mcp.js');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-'));
+  try {
+    const env = { TINYREEL_OUT: dir };
+    let seen = null;
+    const io = { still: async (svg, png, w, h) => { seen = { svg: readFileSync(svg, 'utf8'), w, h }; writeFileSync(png, Buffer.from('fakepng')); } };
+    const miss = await callTool('tinyreel_still', { name: 'demo', t: 1 }, env, io);
+    assert.equal(miss.isError, true);
+    assert.match(miss.content[0].text, /build it first/);
+    await callTool('tinyreel_build', { reel: 'reel 200x100 2s poster=0.5\nrect a 10,10 20x20', name: 'demo', voice: 'none' }, env);
+    const r = await callTool('tinyreel_still', { name: 'demo', t: 1.5 }, env, io);
+    assert.equal(r.content[0].type, 'image');
+    assert.equal(Buffer.from(r.content[0].data, 'base64').toString(), 'fakepng');
+    assert.deepEqual([seen.w, seen.h], [200, 100]);
+    assert.match(seen.svg, /^<svg data-poster="1\.5" /);
+    assert.equal((seen.svg.match(/data-poster=/g) || []).length, 1);
+    assert.match(seen.svg, /<style>\[data-ui\]\{display:none\}/);
+    assert.ok(existsSync(join(dir, 'demo.1.5s.png')));
+    assert.match(readFileSync(join(dir, 'demo.svg'), 'utf8'), /data-poster="0\.5"/); // the scene itself is unchanged
+    assert.equal((await callTool('tinyreel_still', { name: 'demo', t: 'x' }, env, io)).isError, true);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

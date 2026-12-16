@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- MCP `tinyreel_still`: a frame as PNG via headless Chrome `--screenshot` (no extra packages); tools/mcp-demo.mjs passes frames to the model.
+
 ## 0.6.0 — 2026-12-16 (Longer videos)
 - `part 8s name` and `reel … auto`: longer videos in parts whose times start at 0; shapes made in a part show only in it.
 - `chart id x,y WxH bars|line 12,18,9 labels=…`: parts `id-1…`, `id-l1…`, `id-v1…`, `id-axis`; bars grow from their base. data-story 651 → 407 tokens.

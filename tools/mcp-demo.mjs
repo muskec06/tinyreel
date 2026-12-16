@@ -13,8 +13,8 @@ await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clien
 server.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
 const { result: { tools } } = await rpc('tools/list', {});
 const otools = tools.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.inputSchema } }));
-const messages = [{ role: 'user', content: process.argv[4] || 'Make a 6-second narrated video that explains what a CPU cache is. Use the tinyreel tools; name it "cache". Fix any warnings.' }];
-for (let turn = 0; turn < 8; turn++) {
+const messages = [{ role: 'user', content: process.argv[4] || 'Make a 6-second narrated video that explains what a CPU cache is. Use the tinyreel tools; name it "cache". Fix any warnings, then look at two frames with tinyreel_still and fix what looks wrong.' }];
+for (let turn = 0; turn < 12; turn++) {
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY || 'proxy-injected'}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model: process.argv[3] || 'anthropic/claude-haiku-5.5', messages, tools: otools, max_tokens: 6000, usage: { include: true } }) });
   const j = await res.json(), msg = j.choices[0].message;
@@ -23,9 +23,11 @@ for (let turn = 0; turn < 8; turn++) {
   if (!msg.tool_calls?.length) { console.log(msg.content); break; }
   for (const c of msg.tool_calls) {
     const r = await rpc('tools/call', { name: c.function.name, arguments: JSON.parse(c.function.arguments || '{}') });
-    const out = r.result.content[0].text;
+    const img = r.result.content.find((x) => x.type === 'image'), out = r.result.content.filter((x) => x.type === 'text').map((x) => x.text).join('\n');
     if (c.function.name !== 'tinyreel_guide') console.log('  ->', out.split('\n').slice(0, 4).join(' | '));
-    messages.push({ role: 'tool', tool_call_id: c.id, content: out });
+    messages.push({ role: 'tool', tool_call_id: c.id, content: out + (img ? '\n(the frame follows as an image)' : '') });
+    // chat-completions tool results are text only, so a frame goes in as a user image
+    if (img) messages.push({ role: 'user', content: [{ type: 'image_url', image_url: { url: `data:${img.mimeType};base64,${img.data}` } }] });
   }
 }
 server.kill();
