@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-color-chain](steps/phase-12/01-color-chain.md) | done | HASH |
+| [01-color-chain](steps/phase-12/01-color-chain.md) | done | 4b8dd5f |
 | [02-poster-pick](steps/phase-12/02-poster-pick.md) | pending | |
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | pending | |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-12/01-color-chain — done (HASH)
+### phase-12/01-color-chain — done (4b8dd5f)
 - What exists: `color` lines on one id+property chain into one keyframe animation (D-044); overlap warning "still changing"; prompt line shortened (1,299 tokens).
 - Next step will use: bench/WARNINGS.md (second-color 6 → 0). Run: `node tools/warning-counts.mjs --show second-color`.
 - Open: none. Left: none.
