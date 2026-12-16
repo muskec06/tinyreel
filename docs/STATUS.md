@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-2/03-icons-and-images](steps/phase-2/03-icons-and-images.md)
+**Next step:** [phase-2/04-llm-eval](steps/phase-2/04-llm-eval.md) — needs the owner: API/models and a spend limit
 **Finished phases:** 0, 1
 
 ## Phases
@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-encoder-presets](steps/phase-2/01-encoder-presets.md) | done | 335de72 |
 | [02-multilingual](steps/phase-2/02-multilingual.md) | done | fc43f94 |
-| [03-icons-and-images](steps/phase-2/03-icons-and-images.md) | pending | |
+| [03-icons-and-images](steps/phase-2/03-icons-and-images.md) | done | de7372b |
 | [04-llm-eval](steps/phase-2/04-llm-eval.md) | pending | |
 | [05-phase2-gate](steps/phase-2/05-phase2-gate.md) | pending | |
 
@@ -43,6 +43,12 @@ States: pending · partial · done · skipped · deferred
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 
 ## Handoff notes (last 3)
+
+### phase-2/03-icons-and-images — done (de7372b)
+- What exists: src/icons.js (44 own line icons), shapes `icon id cx,cy name size=` and `image id x,y WxH "file"` (data URI, fit cover, >50 KB warns), examples/request-flow.reel, warning for a second `color` on one id/prop
+- Run: `node bin/tinyreel.js build examples/request-flow.reel`; images resolve next to the .reel
+- Decision: D-017; SYSTEM_PROMPT is 1,299 tokens (at the limit: trim before adding syntax)
+- Open: playground cannot load images (no file access); icon list in the prompt is abbreviated
 
 ### phase-2/02-multilingual — done (fc43f94)
 - What exists: compile `opts.lang`, `opts.voiceFor`, `localize()`; scene `lang=`/`langs=`; CLI `--lang`; selectVoice().voiceFor (Piper `<lang>_*.onnx` in the model folder, else espeak); gallery + media build `<name>.<lang>`
@@ -56,7 +62,3 @@ States: pending · partial · done · skipped · deferred
 - Decision: D-015 presets are encoder-only (no format change); transient handling skipped: whoosh error barely moves with presets (6.8 → 6.0 dB), so a gain-grouping change is not justified yet
 - Next step will use: `selectVoice` + `voice=` per line for languages
 
-### phase-1/06-phase1-gate — done (4cb6be5)
-- What exists: docs/launch/*.md (4 texts, <200 words, bench numbers), CHANGELOG 0.2.0, docs/reports/2026-12-16-phase-1.md, docs/steps/phase-2/*
-- Owner: push the tag (proxy refuses tag pushes): `git tag -a v0.2.0 4cb6be5 -m 0.2.0 && git push origin v0.2.0`; post the launch texts; upload the social preview; decide on npm publish; phase-2/04 needs API + spend limit
-- Next step will use: `encodeTrack(pcm, opts)` (kMax, relDb) and `decodeModel` for the quality metric
