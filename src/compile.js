@@ -146,6 +146,27 @@ function motionCss(m, name, D, obj = {}) {
   }
 }
 
+/** Split subtitle words into lines that fit `max` px (about 0.47 em a character), balanced in length. */
+function wrapWords(words, fs, max) {
+  const len = (ws) => ws.join(' ').length * fs * 0.47, n = Math.max(1, Math.ceil(len(words) / max));
+  if (n === 1) return [words];
+  const lines = [], per = words.join(' ').length / n;
+  let cur = [];
+  for (const w of words) {
+    if (cur.length && lines.length < n - 1 && (cur.join(' ').length + 1 + w.length / 2) > per) { lines.push(cur); cur = []; }
+    cur.push(w);
+  }
+  return [...lines, cur];
+}
+
+/** Start time of each word (and the end), spreading t0..t1 by syllables plus a little per word and after punctuation. */
+function wordTimes(words, t0, t1) {
+  const wt = words.map((w) => Math.max(1, (w.toLowerCase().match(/[aeiouyäöüıéèàáíóú]+/g) || []).length) + 0.4 + (/[,.;:!?]$/.test(w) ? 0.6 : 0));
+  const sum = wt.reduce((a, b) => a + b, 0), out = [t0];
+  wt.forEach((v) => out.push(out.at(-1) + ((t1 - t0) * v) / sum));
+  return out;
+}
+
 /** Browser speech language for a voice name: "piper:en_US-x" -> "en-US". */
 const langOf = (v) => (v.startsWith('piper:') ? (v.slice(6).split('-')[0] || 'en').replace('_', '-') : v);
 
@@ -337,9 +358,29 @@ export async function compile(src, opts = {}) {
     return `<g id="${o.id}">${inner}</g>`;
   };
   const body = ast.objects.filter((o) => !o.kw.in).map(render);
+  // a subtitle that would still show when the next one starts ends there (overlapping voices are warned about above)
+  const order = subs.map((s, i) => i).sort((a, b) => subs[a].t0 - subs[b].t0 || a - b);
+  order.forEach((k, n) => { const nx = subs[order[n + 1]]; if (nx && nx.t0 > subs[k].t0 && subs[k].t1 > nx.t0 - 0.15) subs[k] = { ...subs[k], t1: Math.max(subs[k].t0 + 0.2, nx.t0 - 0.15) }; });
+  if (S.words && subs.length) css.push('.w{animation-timing-function:step-end}');
+  const fs = Math.round(S.h / 20), ink = S.sub === 'dark' ? '#11151c' : '#fff', lit = S.sub === 'dark' ? '#c2410c' : '#ffd166';
   subs.forEach((s, i) => {
     css.push(kf(`u${i}`, 'opacity', [[s.t0, 0], [s.t0 + 0.12, 1], [s.t1, 1], [s.t1 + 0.15, 0]], D));
-    body.push(`<g class="a sub" style="animation-name:u${i}"><text x="${S.w / 2}" y="${S.h - 22}" text-anchor="middle" font-size="${Math.round(S.h / 20)}" fill="${S.sub === 'dark' ? '#11151c' : '#fff'}" stroke="${S.sub === 'dark' ? '#fff' : '#000'}" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="${s.t0.toFixed(2)}..${s.t1.toFixed(2)}">${esc(s.text)}</text></g>`);
+    const words = String(s.text).split(/\s+/).filter(Boolean), lines = wrapWords(words, fs, S.w - 16);
+    let inner = esc(s.text);
+    if (S.words || lines.length > 1) {
+      // sub=words: each word lights up for its share of the line, by syllables (no aligner)
+      const at = S.words ? wordTimes(words, s.t0, s.t1) : null;
+      let k = 0;
+      inner = lines.map((ln, li) => `<tspan x="${S.w / 2}"${li ? ' dy="1.2em"' : ''}>${ln.map((w) => {
+        const j = k++;
+        if (!at) return esc(w);
+        const p = (t) => `${+Math.max(0, Math.min(100, (100 * t) / D)).toFixed(2)}%`;
+        css.push(`@keyframes u${i}w${j}{0%,${p(at[j + 1])}{fill:${ink}}${p(at[j])}{fill:${lit}}}`); // held by .w (step-end)
+        return `<tspan class="a w" style="animation-name:u${i}w${j}">${esc(w)}</tspan>`;
+      }).join(' ')}</tspan>`).join('');
+    }
+    const y = +(S.h - 22 - (lines.length - 1) * fs * 1.2).toFixed(1);
+    body.push(`<g class="a sub" style="animation-name:u${i}"><text x="${S.w / 2}" y="${y}" text-anchor="middle" font-size="${fs}" fill="${ink}" stroke="${S.sub === 'dark' ? '#fff' : '#000'}" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="${s.t0.toFixed(2)}..${s.t1.toFixed(2)}">${inner}</text></g>`);
   });
 
   const base = opts.preview

@@ -1,0 +1,16 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+rect card 50,50 540x220 r=14 fill=#151f36 stroke=#2a3a60 width=1
+text title 75,80 "Python" size=14 fill=#8aa0c8
+code py1 75,110 "name = 'Ada'" size=20 fill=#9fe6b8
+code py2 75,142 "greeting = f'Hello, {name}!'" size=20 fill=#9fe6b8
+code py3 75,174 "print(greeting)" size=20 fill=#9fe6b8
+text out 75,215 "Output: Hello, Ada!" size=20 fill=#fde68a
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20 ease=out
+type py1 0.5s..1.5s cursor
+type py2 1.5s..2.9s cursor
+type py3 2.9s..3.9s cursor
+fade out 4.0s..4.4s
+move out 4.0s..4.4s from=0,10 ease=out
+sfx 4.0s pop vol=0.3
+say 4.1s "This code prints Hello, Ada!"

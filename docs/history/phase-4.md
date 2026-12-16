@@ -18,3 +18,7 @@
 - What exists: tarball 76 kB / 42 files (examples/*.reel, *.t3 only); smoke test from the tarball: `npx tinyreel check|build`, `npx tinyreel-mcp` answers initialize (fixed: server did not start through the .bin symlink)
 - Owner: names `tinyreel` and `tinyreel-mcp` were free on 2026-12-16; publish with `npm publish` from main (needs your npm account), then README can show `npx -y tinyreel-mcp`
 - Left: publish (owner); 05 gate
+
+### phase-4/05-phase4-gate — done (de215c5)
+- What exists: docs/reports/2026-12-16-phase-4.md, CHANGELOG/package/CITATION 0.5.0, PROJECT §5 phase 5, docs/steps/phase-5/01..05
+- Decision: owner wants npm publish last → phase-5/04 release (with tags and launch posts)

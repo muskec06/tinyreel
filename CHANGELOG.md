@@ -3,6 +3,7 @@
 ## Unreleased
 - `part 8s name` and `reel … auto`: longer videos in parts whose times start at 0; shapes made in a part show only in it.
 - `chart id x,y WxH bars|line 12,18,9 labels=…`: parts `id-1…`, `id-l1…`, `id-v1…`, `id-axis`; bars grow from their base. data-story 651 → 407 tokens.
+- `sub=words` (also `sub=dark,words`): karaoke-style word highlight from syllable timing. Subtitles too wide for the frame wrap; a subtitle ends when the next starts.
 - `rect … 40,20` and `circle … r=8` compile. Eval set for long videos (`--set long`).
 
 ## 0.5.0 — 2026-12-16 (Reach)

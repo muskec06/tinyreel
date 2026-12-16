@@ -1,0 +1,39 @@
+reel 640x360 8s bg=#0e1726 poster=6 sub=dark,words
+rect panel 60,40 520x260 r=16 fill=#16223a stroke=#263654 width=1
+text title 80,70 "Monthly Results" size=22 weight=700 fill=#dbe7ff
+line axis 90,270 550,270 stroke=#2b3d5f width=2
+rect bar1 100,190 70x80 r=6 fill=#4f8cff
+rect bar2 210,150 70x120 r=6 fill=#4f8cff
+rect bar3 320,210 70x60 r=6 fill=#4f8cff
+rect bar4 430,110 70x160 r=6 fill=#ffd166
+text month1 135,290 "Jan" size=14 fill=#9fb3d1 anchor=middle
+text month2 245,290 "Feb" size=14 fill=#9fb3d1 anchor=middle
+text month3 355,290 "Mar" size=14 fill=#9fb3d1 anchor=middle
+text month4 465,290 "Apr" size=14 weight=700 fill=#dbe7ff anchor=middle
+text val1 135,178 "12" size=15 weight=700 fill=#dbe7ff anchor=middle
+text val2 245,138 "18" size=15 weight=700 fill=#dbe7ff anchor=middle
+text val3 355,198 "9" size=15 weight=700 fill=#dbe7ff anchor=middle
+text val4 465,98 "24" size=15 weight=700 fill=#dbe7ff anchor=middle
+move panel 0s..0.8s from=0,20
+fade panel 0s..0.6s
+fade title 0.2s..0.7s
+draw axis 0.8s..1.3s
+fade month1 1.2s..1.5s
+fade month2 1.2s..1.5s
+fade month3 1.2s..1.5s
+fade month4 1.2s..1.5s
+say 0.8s "Four months."
+sfx 1.6s pop
+scale bar1 1.6s..2.4s 0..1 axis=y origin=135,270 ease=out
+fade val1 2.1s..2.5s
+sfx 2.6s pop
+scale bar2 2.6s..3.4s 0..1 axis=y origin=245,270 ease=out
+fade val2 3.1s..3.5s
+sfx 3.6s pop
+scale bar3 3.6s..4.4s 0..1 axis=y origin=355,270 ease=out
+fade val3 4.1s..4.5s
+sfx 4.6s pop
+scale bar4 4.6s..5.4s 0..1 axis=y origin=465,270 ease=out
+fade val4 5.1s..5.5s
+pulse bar4 5.6s..7.4s period=1.2 min=0.72
+say 5.6s "April was the best month."

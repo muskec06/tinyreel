@@ -1,0 +1,25 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+
+text title 320,45 "Compare Plans" size=28 weight=700 anchor=middle fill=#e6edf3
+rect cardA 40,90 250x180 r=12 fill=#17233b stroke=#2d3f63 width=2
+text planA 165,125 "Plan A" size=26 weight=700 anchor=middle fill=#c9d7f5 in=cardA
+text a1 70,170 "Basic features" size=18 fill=#9fb0d0 in=cardA
+text a2 70,205 "Standard support" size=18 fill=#9fb0d0 in=cardA
+text a3 70,240 "Higher cost" size=18 fill=#9fb0d0 in=cardA
+rect cardB 350,90 250x180 r=12 fill=#1d2b4a stroke=#58a6ff width=3
+text planB 475,125 "Plan B" size=26 weight=700 anchor=middle fill=#ffffff in=cardB
+text b1 380,170 "Better features" size=18 fill=#cfe3ff in=cardB
+text b2 380,205 "Priority support" size=18 fill=#cfe3ff in=cardB
+text b3 380,240 "Lower cost" size=18 fill=#cfe3ff in=cardB
+rect ringB 344,84 262x192 r=16 fill=none stroke=#ffd166 width=4
+
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-20 ease=out
+fade cardA 0.2s..0.7s
+move cardA 0.2s..0.7s from=0,30 ease=out
+fade cardB 0.5s..1.0s
+move cardB 0.5s..1.0s from=0,30 ease=out
+fade ringB 1.2s..1.6s
+pulse ringB 1.6s..6.4s period=1 min=0.25
+sfx 1.2s chime
+say 1.5s "Plan B is highlighted because it has better features and lower cost."

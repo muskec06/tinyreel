@@ -1,0 +1,27 @@
+reel 640x360 8s bg=#0e1726 poster=3
+text title 320,80 "2020 - 2024" size=28 weight=700 anchor=middle fill=#f8fafc
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,-10
+line axis 100,200 540,200 stroke=#3b5278 width=4 cap=round
+draw axis 0s..1s
+circle d1 160,200 r=8 fill=#4cc9f0
+scale d1 1.2s..1.6s 0..1 ease=back
+text y1 160,160 "2020" size=22 weight=700 anchor=middle fill=#e5e7eb
+fade y1 1.5s..1.9s
+text l1 160,232 "Start" size=14 anchor=middle fill=#94a3b8
+fade l1 1.7s..2.1s
+say 1.7s "2020 start."
+circle d2 320,200 r=8 fill=#f72585
+scale d2 2.6s..3.0s 0..1 ease=back
+text y2 320,160 "2022" size=22 weight=700 anchor=middle fill=#e5e7eb
+fade y2 2.9s..3.3s
+text l2 320,232 "Growth" size=14 anchor=middle fill=#94a3b8
+fade l2 3.1s..3.5s
+say 3.1s "2022 growth."
+circle d3 480,200 r=8 fill=#ffd166
+scale d3 4.0s..4.4s 0..1 ease=back
+text y3 480,160 "2024" size=22 weight=700 anchor=middle fill=#e5e7eb
+fade y3 4.3s..4.7s
+text l3 480,232 "Launch" size=14 anchor=middle fill=#94a3b8
+fade l3 4.5s..4.9s
+say 4.5s "2024 launch."

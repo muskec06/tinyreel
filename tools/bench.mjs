@@ -28,6 +28,12 @@ const md = [
   ...rows.map(line),
   `| **total** | **${sum('reel')}** | **${sum('svg')}** | **${(sum('svg') / sum('reel')).toFixed(1)}×** | |`,
 ].join('\n');
-const doc = `# Token benchmark\n\nTokenizer: o200k_base (js-tiktoken). Comment lines are not counted.\nRegenerate with \`npm run bench\`.\n\n${md}\n`;
+// sub=words: extra CSS bytes per second of subtitled speech, hello.reel with and without it
+const hello = readFileSync('examples/hello.reel', 'utf8'), pic = async (src) => (await compile(src, { voice: null })).svg.split('\n<audio-code')[0];
+const lit = await pic(hello.replace(/^(reel .*)$/m, '$1 sub=words')), plainPic = await pic(hello);
+const speech = [...lit.matchAll(/data-t="([\d.]+)\.\.([\d.]+)"/g)].reduce((s, m) => s + (m[2] - m[1]), 0);
+const words = `sub=words on hello.reel: +${lit.length - plainPic.length} bytes of CSS and markup for ${speech.toFixed(1)} s of speech (${Math.round((lit.length - plainPic.length) / speech)} B/s).`;
+const doc = `# Token benchmark\n\nTokenizer: o200k_base (js-tiktoken). Comment lines are not counted.\nRegenerate with \`npm run bench\`.\n\n${md}\n\n${words}\n`;
 if (process.argv.includes('--write')) writeFileSync('bench/RESULTS.md', doc);
 console.log(md);
+console.log(words);

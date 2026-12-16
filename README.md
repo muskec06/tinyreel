@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.6× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **4.8× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -55,7 +55,7 @@ type  src   0.2s..3s cursor           # code typed letter by letter
 
 ### Words
 
-`say` speaks a line and shows it as a subtitle timed to the real voice; `sub` adds a subtitle without voice. The compiler warns when two lines talk over each other and says where to move them.
+`say` speaks a line and shows it as a subtitle timed to the real voice; `sub` adds a subtitle without voice. The compiler warns when two lines talk over each other and says where to move them. `reel … sub=words` lights each word as it is spoken (timed by syllables, about 300 bytes of CSS per second of speech, `npm run bench`); long lines wrap onto two rows.
 
 ```
 say 0.4s "Hello. This little scene is a single SVG file."
@@ -118,13 +118,13 @@ What a model has to write for the same scene. The right column is the compiler's
 | hello | 579 | 2,063 | 3.6× | 59.9 KB |
 | jingle | 679 | 2,248 | 3.3× | 54.1 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.8 KB |
-| passwords (36 s, parts) | 1,524 | 8,507 | 5.6× | 199.6 KB |
+| passwords (36 s, parts, `sub=words`) | 1,527 | 12,235 | 8.0× | 207.9 KB |
 | request-flow | 577 | 2,461 | 4.3× | 60.2 KB |
-| **total** | **6,418** | **26,887** | **4.2×** | |
+| **total** | **6,421** | **30,615** | **4.8×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
-**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. Long videos: Gemini 3.8 Flash wrote three 30–45 s briefs in `part`s, all three clean. All runs: $3.86 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
+**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. Long videos: Gemini 3.8 Flash wrote three 30–45 s briefs in `part`s, all three clean. All runs: $3.92 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,300 tokens and is read once per conversation. Reproduce: `npm run bench`.
 

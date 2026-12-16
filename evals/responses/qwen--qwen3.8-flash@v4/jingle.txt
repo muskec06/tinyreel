@@ -1,0 +1,10 @@
+reel 640x360 4s bg=#0e1726 poster=3
+circle halo 320,180 80 fill=#1d2b4a
+path check "M280 185 L315 220 L380 140" stroke=#7CFFB2 width=12 cap=round join=round fill=none
+scale halo 0s..0.7s 0 ease=back
+fade halo 0s..0.5s
+hide check 0s
+show check 2.8s
+draw check 2.8s..3.8s
+notes 0.2s C4,E4,G4,C5,E5,G5,C6 0.4 wave=bell
+sfx 3.8 success

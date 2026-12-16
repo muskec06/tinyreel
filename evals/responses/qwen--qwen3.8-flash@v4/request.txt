@@ -1,0 +1,69 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+icon user 80,170 user size=56 stroke=#4cc9f0
+icon server 320,170 server size=56 stroke=#f72585
+icon database 560,170 database size=56 stroke=#ffd60a
+text userLabel 80,250 "User" size=16 weight=600 anchor=middle fill=#e0e1dd
+text serverLabel 320,250 "Server" size=16 weight=600 anchor=middle fill=#e0e1dd
+text dbLabel 560,250 "Database" size=16 weight=600 anchor=middle fill=#e0e1dd
+
+line req1 110,120 290,120 stroke=#4cc9f0 width=4 cap=round
+path arrow1 "M290 120 L278 112 L278 128 Z" fill=#4cc9f0
+line req2 350,120 530,120 stroke=#4cc9f0 width=4 cap=round
+path arrow2 "M530 120 L518 112 L518 128 Z" fill=#4cc9f0
+line res1 530,220 350,220 stroke=#80ed99 width=4 cap=round
+path arrow3 "M350 220 L362 212 L362 228 Z" fill=#80ed99
+line res2 290,220 110,220 stroke=#80ed99 width=4 cap=round
+path arrow4 "M110 220 L122 212 L122 228 Z" fill=#80ed99
+
+text reqLabel 200,103 "Request" size=13 anchor=middle fill=#8d99ae
+text queryLabel 440,103 "Query" size=13 anchor=middle fill=#8d99ae
+text resultLabel 440,238 "Result" size=13 anchor=middle fill=#8d99ae
+text doneLabel 200,238 "Done" size=13 anchor=middle fill=#8d99ae
+icon check 80,90 check size=22 stroke=#80ed99
+
+fade user 0s..0.6s
+move user 0s..0.6s from=0,20 ease=back
+fade userLabel 0.1s..0.7s
+move userLabel 0.1s..0.7s from=0,20
+fade server 0.7s..1.2s
+move server 0.7s..1.2s from=0,20 ease=back
+fade serverLabel 0.8s..1.3s
+fade database 1.2s..1.7s
+move database 1.2s..1.7s from=0,20 ease=back
+fade dbLabel 1.3s..1.8s
+
+fade req1 1.2s..1.8s
+draw req1 1.2s..1.8s ease=linear
+fade arrow1 1.6s..1.9s
+fade reqLabel 1.3s..1.7s
+pulse server 1.8s..2.6s period=0.4 min=0.2
+sfx 1.2s whoosh
+
+fade req2 2.6s..3.2s
+draw req2 2.6s..3.2s ease=linear
+fade arrow2 3.0s..3.3s
+fade queryLabel 2.7s..3.1s
+pulse database 3.3s..4.1s period=0.4 min=0.2
+sfx 2.6s whoosh
+
+fade res1 3.9s..4.5s
+draw res1 3.9s..4.5s ease=linear
+fade arrow3 4.3s..4.6s
+fade resultLabel 4.0s..4.4s
+sfx 3.9s pop
+
+fade res2 5.8s..6.4s
+draw res2 5.8s..6.4s ease=linear
+fade arrow4 6.2s..6.5s
+fade doneLabel 5.9s..6.3s
+pulse user 6.5s..7.3s period=0.4 min=0.2
+fade check 6.8s..7.2s
+move check 6.8s..7.2s from=0,-10 ease=back
+sfx 6.1s whoosh
+sfx 7.2s success
+
+say 0.4s "A user's request goes to a server." voice=en-us rate=170
+say 2.6s "It queries the database." voice=en-us rate=170
+say 3.9s "The result returns to the server." voice=en-us rate=170
+say 6.1s "And back to the user." voice=en-us rate=170

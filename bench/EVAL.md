@@ -25,6 +25,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
+| qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.2 | $0.063 |
 
 ## Long videos in parts
 
@@ -48,6 +49,9 @@ Regenerate with `node tools/eval.mjs --write`.
 
 ### Long videos in parts (phase-5/01)
 Three 30–45 s briefs (evals/prompts-long.jsonl), two cheap models, $0.12. Gemini 3.8 Flash wrote `reel … auto` with 3–4 parts in all three and all three compile clean (one after accepting `rect … 520,220` and `circle … r=8`, which the compiler now reads). Qwen 3.8 Flash: one of three; one answer ran out of its 16,000 tokens while thinking, one wrote `ellipse … 34x17` (ambiguous, still an error).
+
+### v4 prompt check (phase-5/03)
+The prompt gained `part`, `chart` and `sub=words` and was trimmed to stay under 1,300 tokens (the `clip` row went). Qwen 3.8 Flash, same settings as v3: 19 of 20 compile, 18 clean ($0.06). The one miss ran out of its 16,000 tokens while thinking; the warning is a voice overlap. v3 was 20/20.
 
 ## First problem per answer
 
@@ -137,5 +141,7 @@ Three 30–45 s briefs (evals/prompts-long.jsonl), two cheap models, $0.12. Gemi
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
+- qwen--qwen3.8-flash@v4/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v4/request: line 67: voice starts at 2.60s while line 66 speaks until 3.22s; move it to 3.4s or later
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer

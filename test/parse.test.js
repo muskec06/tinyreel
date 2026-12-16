@@ -84,3 +84,26 @@ test('chart: bars and line become plain shapes with ids, bars grow from the base
   assert.throws(() => parse('reel 1x1 1s\nchart c 0,0 9x9 pie 1,2'), /"bars" or "line"/);
   assert.throws(() => parse('reel 1x1 1s\nrect c-1 0,0 1x1\nchart c 0,0 9x9 bars 1'), /duplicate id "c-1"/);
 });
+
+test('sub=words lights each word in turn; long subtitles wrap; short default ones stay plain', async () => {
+  const { compile } = await import('../src/index.js');
+  assert.equal(parse('reel 9x9 1s sub=dark,words').scene.sub, 'dark');
+  assert.equal(parse('reel 9x9 1s sub=dark,words').scene.words, true);
+  const r = await compile('reel 640x360 4s sub=words\nsub 1s..3s "Hello brave world."', { tts: null });
+  assert.equal((r.svg.match(/<tspan class="a w"/g) || []).length, 3);
+  assert.match(r.svg, /\.w\{animation-timing-function:step-end\}/);
+  assert.match(r.svg, /@keyframes u0w0\{0%,[\d.]+%\{fill:#fff\}25%\{fill:#ffd166\}\}/);
+  const plain = await compile('reel 640x360 4s\nsub 1s..3s "Hello brave world."', { tts: null });
+  assert.match(plain.svg, />Hello brave world\.<\/text>/);
+  const long = 'This line is far too long to fit on one subtitle row of a small six hundred forty pixel frame.';
+  const w = await compile(`reel 640x360 4s\nsub 1s..3s "${long}"`, { tts: null });
+  assert.equal((w.svg.match(/<tspan x="320"/g) || []).length, 2);
+  assert.match(w.svg, /dy="1\.2em"/);
+});
+
+test('a subtitle ends when the next one starts', async () => {
+  const { compile } = await import('../src/index.js');
+  const r = await compile('reel 640x360 6s\nsub 1s..4s "one"\nsub 3s..5s "two"', { tts: null });
+  assert.match(r.svg, /data-t="1\.00\.\.2\.85">one/);
+  assert.match(r.svg, /data-t="3\.00\.\.5\.00">two/);
+});
