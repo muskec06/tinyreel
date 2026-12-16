@@ -36,7 +36,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | HASH |
+| [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | 8a2cc85 |
 | [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | pending | |
 | [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | pending | |
 | [04-warnings-table](steps/phase-11/04-warnings-table.md) | pending | |
@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-11/01-voice-past-end — done (HASH)
+### phase-11/01-voice-past-end — done (8a2cc85)
 - What exists: `compile()` wraps `compileOnce()`; a late voice (≤ LATE_VOICE = 1.5 s) rewrites the reel/last part length and compiles again with voiceCache reuse; note on the voice line; tests in voice/compile tests (D-042)
 - Measured: overshoots 15 ≤ 0.25 s, 41 ≤ 1 s, 45 ≤ 1.5 s of 49; short clean 395 → 409
 - Gallery: app-tap's Piper voice ended 0.08 s late → example now 7.4 s, rebuilt; stills refs updated · Next: phase-11/02 overlaps
