@@ -1,0 +1,15 @@
+# Permanent decisions
+
+Every session reads this. One line: `D-NNN | date | step | decision | reason`.
+
+| No | Date | Step | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| D-001 | 2026-12-16 | planning | License MIT, copyright Mustafa Keceli | Showcase repo: widest adoption, same as tinythree |
+| D-002 | 2026-12-16 | planning | Independent implementation inspired by the Qwen-SVG report; never use "Qwen" in names, credit it in README and spec | Trademark hygiene, honest credit |
+| D-003 | 2026-12-16 | planning | One zero-dependency JavaScript (ESM) code base for CLI, playground and embedded player | No drift between Node and browser; tiny files |
+| D-004 | 2026-12-16 | planning | Sound at 16 kHz, MDCT M=512 (64 ms window, 32 ms hop), q9 coefficients, 11 noise bands | Matches the published CodeAudio description; speech quality is enough |
+| D-005 | 2026-12-16 | planning | One sound event = one track with `at`; voice tracks keep text, voice and rate | Moving a line is a one-attribute edit; voices can be reused by text |
+| D-006 | 2026-12-16 | planning | Audio is the master clock; CSS animations stay paused and are seeked every frame | No drift, same code path for playback and frame-exact rendering |
+| D-007 | 2026-12-16 | planning | Voice without an engine: frames="0" track + estimated subtitle timing; player uses speechSynthesis | Builds never fail for lack of a TTS |
+| D-008 | 2026-12-16 | planning | Benchmark counts .reel tokens vs the compiler's picture+motion SVG/CSS; sound excluded | Lower-bound, reproducible claim |
+| D-009 | 2026-12-16 | planning | Generated gallery SVGs are committed (small); MP4/WAV only as CI artifacts | README images work; repo stays small |

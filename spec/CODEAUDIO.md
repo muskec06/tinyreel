@@ -1,0 +1,48 @@
+# codeaudio format (v0.1)
+
+Sound stored as readable XML inside an SVG. One `<audio-code>` element holds every track of a scene.
+
+```xml
+<audio-code sr="16000" hop="512" samples="105600">
+<track id="s1" kind="voice" at="0.400s" text="Hello." voice="en-us" rate="150" frames="88">
+<g at="0.000s" gainDb="29">
+<cosine at="0.096s" gainOffsetDb="-1" bins="21:5,0,-9,-8 36:-6,-6"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-5 0.128s:-3 0.640s:-90"/>
+</track>
+</audio-code>
+```
+
+## Elements
+
+| element | attributes |
+|---|---|
+| `audio-code` | `sr` sample rate (16000), `hop` M = coefficients per frame (512), `samples` length of the mix |
+| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, clip), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang`. `frames="0"` with `text` = voice not encoded; players may speak it |
+| `g` | group of up to 16 frames: `at` (first frame), `gainDb` (integer) |
+| `cosine` | one frame: `at`, `gainOffsetDb` (integer), `bins` = runs `start:q,q,…` separated by spaces |
+| `band` | noise envelope for bins `lo..hi`: `knots` = `time:dB` pairs, linear in dB between knots, −90 = silence |
+
+Times are `frame × hop / sr` seconds with three decimals; frame index = round(t × sr / hop).
+
+## Decoding
+
+1. Frame reference amplitude `A = 10^((gainDb + gainOffsetDb) / 20)`.
+2. Coefficient for bin `b`: `c = sign(q) · A · (|q| / 9)²`. These bins are "main".
+3. For every band and frame, level `d` (dB) interpolated from knots. If `d > −89`, each non-main bin gets
+   `c += u · 1.7320508 · 10^(d/20) · 0.7`, where `u = 2·rnd() − 1` and `rnd` is mulberry32 seeded with 1 at
+   the start of every track, drawn once per bin in band order, frame order, bin order (main bins draw too).
+4. Inverse MDCT per frame with the sine window `w[n] = sin(π(n + 0.5) / 2M)`:
+   `y[n] = (2/M) · w[n] · Σ_k c[k] · cos(π/M · (n + 0.5 + M/2) · (k + 0.5))`, n = 0..2M−1,
+   overlap-added at frame × M; the first M samples of the result are dropped.
+5. Each track is scaled by `vol` and added to the mix at `at`. If the mix peak exceeds 0.98 it is scaled to 0.98.
+
+## Encoding (reference encoder, `src/codeaudio.js`)
+
+- Input padded with M zeros in front. Frames whose peak is below −60 dB are skipped.
+- Per frame: the 28 largest coefficients that are within 32 dB of the frame peak become `q = sign · min(9, round(9·√(|c|/A)))`; zeros are dropped. Bins closer than 3 apart share a run (gaps written as 0).
+- Residual (coefficient minus its quantised value) energy per band, averaged over 4 frames, rounded to whole dB; a knot is written only when the level changes.
+
+Other encoders may choose coefficients differently; any file that follows the decoding rules is valid.
+
+Credit: the frame-wise cosine representation follows the description of "CodeAudio" in the Qwen-SVG technical report (arXiv:2612.15631). This document and the code are an independent implementation.
