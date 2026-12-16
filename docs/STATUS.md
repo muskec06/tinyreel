@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | done | 1473ee4 |
 | [02-playground-new](steps/phase-7/02-playground-new.md) | done | 9ce8834 |
 | [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | 182f0cb |
-| [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | done | (this) |
+| [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | done | b42a619 |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -46,7 +46,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-7/04-agent-loop-eval — done (this)
+### phase-7/04-agent-loop-eval — done (b42a619)
 - What exists: tools/agent-eval.mjs (OpenRouter tool calling over the MCP server; runs in evals/agent/, table bench/AGENT.md, notes evals/AGENT-NOTES.md)
 - Result: 18 runs all built; with frames Haiku/GPT rebuilt in 5 of 6 (builds 6 → 14), 2.3–2.7× cost; Gemini loops to the turn limit. $0.68; total spend $5.81
 - Fixed: MCP crashed on `arguments: null` (Gemini); test added · Open: quality with vs without frames is not scored
