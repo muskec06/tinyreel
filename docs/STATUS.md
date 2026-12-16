@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | done | HASH |
+| [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | done | c87d6a2 |
 | [02-empty-frame](steps/phase-10/02-empty-frame.md) | pending | |
 | [03-rescore](steps/phase-10/03-rescore.md) | pending | |
 | [04-package-check](steps/phase-10/04-package-check.md) | pending | |
@@ -50,7 +50,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-10/01-off-frame-text — done (HASH)
+### phase-10/01-off-frame-text — done (c87d6a2)
 - What exists: `offFrame()` in src/compile.js (uses textLines; left/right/top/bottom, anchor hint); test in test/compile.test.js; tools/warning-counts.mjs (warning kinds over saved answers + agent runs, `--show kind`)
 - Measured: 23 of 523 compiling answers warn (mostly GPT titles at x≈30–90); gallery and LANGUAGE.md: none · Decision: D-038
 - Next: phase-10/02 empty poster (warning-counts already has the `empty-poster` kind)
