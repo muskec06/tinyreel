@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | 0cd31d2 |
-| [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | (this) |
+| [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | 899aa5f |
 | [03-visual-ci](steps/phase-6/03-visual-ci.md) | pending | |
 | [04-long-eval](steps/phase-6/04-long-eval.md) | pending | |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
@@ -45,7 +45,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-6/02-part-transitions — done (this)
+### phase-6/02-part-transitions — done (899aa5f)
 - What exists: `part 9s name in=fade|slide|wipe` (src/parse.js closePart): fade/slide on the part's top-level shapes, wipe = cover `_partN_wipe` in the bg colour; passwords.reel uses all three
 - Prompt 1,299 tokens (trimmed the audio note and the voice-length line); bench 5.0× (passwords now 8.9×, mostly word-highlight CSS)
 - Decision: D-029
