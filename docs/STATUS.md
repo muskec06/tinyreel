@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-7/01-voice-nudge](steps/phase-7/01-voice-nudge.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md)
+**Next step:** [phase-7/01-voice-nudge](steps/phase-7/01-voice-nudge.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6
 
 ## Phases
