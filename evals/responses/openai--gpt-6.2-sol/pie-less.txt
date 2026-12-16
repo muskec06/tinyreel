@@ -1,0 +1,8 @@
+reel 640x360 5s bg=#0e1726 poster=3.5
+text title 320,102 "Where does our water go?" size=30 weight=700 anchor=middle fill=#f1f5ff
+rect track 70,143 500x36 r=10 fill=#263750
+rect water 70,143 350x36 r=10 fill=#42d9c8
+scale water 0.7s..3.4s 0..1 axis=x origin=70,161 ease=linear
+text share 420,223 "70% for farming" size=25 weight=700 anchor=end fill=#42d9c8
+fade share 3.15s..3.45s 0..1
+say 0.5s "Farming accounts for about seventy percent of global freshwater withdrawals." rate=160

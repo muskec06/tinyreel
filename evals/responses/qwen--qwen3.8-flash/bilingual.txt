@@ -1,0 +1,15 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=light langs=tr,de font="Inter, sans-serif"
+rect card 130,105 380x150 r=18 fill=#1d2b4a
+circle dot 165,135 10 fill=#3cff9a in=card
+text title 320,155 "Hello!" tr="Merhaba!" de="Hallo!" size=36 weight=700 anchor=middle in=card
+text lineTr 320,200 "Merhaba" size=18 anchor=middle in=card
+text lineDe 320,225 "Hallo" size=18 anchor=middle in=card
+move card 0s..0.8s from=0,45 ease=out
+fade card 0s..0.5s
+fade title 0.35s..0.85s
+fade lineTr 0.9s..1.2s
+fade lineDe 1.2s..1.5s
+pulse dot 1s..6s period=1 min=0.2
+say 0.6s "Hello!" tr="Merhaba!" de="Hallo!"
+sfx 1.6s chime
+notes 2.2s C5,E5,G5,-,C6 0.2 wave=tri

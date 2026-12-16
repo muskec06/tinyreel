@@ -1,0 +1,40 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+icon user 100,180 user size=40
+icon server 320,180 server size=40
+icon database 540,180 database size=40
+line arrow1 140,180 280,180 stroke=#fff width=2
+line arrow2 360,180 500,180 stroke=#fff width=2
+line arrow3 500,180 540,180 stroke=#fff width=2
+line arrow4 540,180 500,180 stroke=#fff width=2
+line arrow5 280,180 140,180 stroke=#fff width=2
+
+move user 0s..0.5s from=-20,0
+fade user 0s..0.5s
+sfx 0.5s whoosh
+move arrow1 0.5s..1.5s
+draw arrow1 0.5s..1.5s
+say 0.7s "A user makes a request."
+
+move server 1.5s..2s from=-20,0
+fade server 1.5s..2s
+sfx 2s whoosh
+move arrow2 2s..3s
+draw arrow2 2s..3s
+say 2.2s "It goes to the server."
+
+move database 3s..3.5s from=-20,0
+fade database 3s..3.5s
+sfx 3.5s whoosh
+move arrow3 3.5s..4s
+draw arrow3 3.5s..4s
+say 3.7s "Then to the database."
+
+move arrow4 4s..5s
+draw arrow4 4s..5s
+say 4.2s "The database processes it."
+
+move arrow5 5s..6s
+draw arrow5 5s..6s
+say 5.2s "And the result comes back to the user."
+```

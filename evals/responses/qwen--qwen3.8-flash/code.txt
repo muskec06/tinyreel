@@ -1,0 +1,11 @@
+reel 640x360 7s bg=#0e1726 poster=3 sub=light
+rect card 40,50 560x220 r=16 fill=#16233c stroke=#2a3f66 width=2
+text title 70,35 "Python" size=18 weight=700 fill=#7dd3fc in=card
+code py 70,90 "name = 'Ada'\ngreeting = f'Hi, {name}'\nprint(greeting)" size=22 lh=1.45 in=card
+text out 70,235 "Hi, Ada" size=24 weight=700 fill=#3cff9a in=card
+move card 0s..0.5s from=0,20 ease=out
+fade card 0s..0.4s
+type py 0.7s..3.4s cursor
+fade out 5.0s..5.4s
+move out 5.0s..5.4s from=0,10 ease=out
+say 3.8s "The code prints Hi, Ada."

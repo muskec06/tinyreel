@@ -1,0 +1,60 @@
+```reel
+reel 640x360 6s bg=#0b1120 poster=2 font="Inter, sans-serif"
+
+# Card container
+rect card 185,62 270x232 r=16 fill=#161f36 stroke=#263556 width=1
+icon user_ico 320,98 user size=26 stroke=#818cf8 in=card
+text card_title 320,126 "Sign in to Acme" size=15 weight=600 anchor=middle fill=#f8fafc in=card
+
+# Mock input fields
+rect inp1 205,142 230x32 r=8 fill=#0f172a stroke=#334155 width=1 in=card
+text inp1_t 218,162 "alex@example.com" size=12 fill=#94a3b8 in=card
+
+rect inp2 205,182 230x32 r=8 fill=#0f172a stroke=#334155 width=1 in=card
+text inp2_t 218,203 "••••••••••••" size=14 fill=#94a3b8 in=card
+
+# Action button
+rect btn 205,226 230x36 r=8 fill=#4f46e5 in=card
+text btn_t 320,249 "Sign in" size=13 weight=600 anchor=middle fill=#ffffff in=btn
+
+# Tap ripple
+circle ripple 320,244 6 fill=#818cf8 op=0
+
+# Cursor
+poly cursor "0,0 0,16 4.5,12 8,19 10.5,18 7,11 12.5,11" fill=#ffffff stroke=#0b1120 width=1.5 op=0
+
+# Toast notification
+rect toast 200,16 240x40 r=20 fill=#0f172a stroke=#10b981 width=1.5 op=0
+icon toast_chk 222,36 check size=18 stroke=#10b981 in=toast
+text toast_msg 244,40 "Welcome back!" size=13 weight=600 fill=#f8fafc in=toast
+
+# Card entrance
+fade card 0s..0.5s
+move card 0s..0.8s from=0,35 ease=out
+
+# Cursor moves to button and taps
+fade cursor 0.9s..1.1s
+move cursor 1.0s..1.8s from=440,300 to=320,244 ease=out
+scale cursor 1.95s..2.1s 1..0.85 origin=320,244
+scale cursor 2.1s..2.25s 0.85..1 origin=320,244
+fade cursor 2.8s..3.2s 1..0
+
+# Button click reaction & ripple
+scale btn 2.0s..2.15s 1..0.96 origin=320,244
+scale btn 2.15s..2.35s 0.96..1 origin=320,244
+color btn 2.0s..2.4s #4f46e5>#4338ca
+
+fade ripple 2.0s..2.1s 0..0.45
+scale ripple 2.0s..2.6s 1..7 origin=320,244
+fade ripple 2.2s..2.6s 0.45..0
+
+# Toast entrance
+fade toast 2.3s..2.5s
+move toast 2.3s..2.8s from=0,-45 ease=back
+
+# Audio & Voice
+say 0.4s "Tapping sign in."
+sfx 2.0s click
+sfx 2.4s chime
+say 2.7s "Welcome back to your workspace."
+```

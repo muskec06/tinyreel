@@ -1,0 +1,16 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 langs=tr,de
+circle dot 320,80 10 fill=#3cff9a
+pulse dot 0.5s..6s period=1.2 min=0.3
+text hello 320,160 "Hello!" tr="Merhaba!" de="Hallo!" size=44 weight=700 anchor=middle fill=#ffffff
+text sub 320,205 "Welcome to tinyreel" tr="tinyreel'e hoş geldiniz" de="Willkommen bei tinyreel" size=20 anchor=middle fill=#9fb3d1
+fade dot 0s..0.4s
+scale dot 0s..0.6s 0..1 ease=back
+fade hello 0.3s..0.9s
+move hello 0.3s..0.9s from=0,20
+fade sub 1.2s..1.8s
+move sub 1.2s..1.8s from=0,10
+sfx 0.3s chime
+say 0.4s "Hello! Welcome to tinyreel." tr="Merhaba! tinyreel'e hoş geldiniz." de="Hallo! Willkommen bei tinyreel." voice=en-us
+say 3.2s "Have a great day." tr="İyi günler." de="Schönen Tag noch." voice=en-us
+```

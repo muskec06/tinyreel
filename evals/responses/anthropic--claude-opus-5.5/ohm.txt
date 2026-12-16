@@ -1,0 +1,122 @@
+```
+reel 640x360 18s bg=#0e1726 poster=8 font="Inter, sans-serif"
+
+# --- circuit wire (clockwise loop) ---
+path wire "M160 90 L480 90 L480 270 L160 270 Z" fill=none stroke=#8fa3c7 width=4 join=round
+
+# --- battery on the left side ---
+rect bgap 140,160 40x30 fill=#0e1726
+line bpos 140,165 180,165 stroke=#ffd24a width=4 cap=round
+line bneg 150,185 170,185 stroke=#ffd24a width=8 cap=round
+text bplus 124,160 "+" size=20 weight=700 fill=#ffd24a anchor=middle
+text bminus 124,196 "−" size=20 weight=700 fill=#ffd24a anchor=middle
+text blabel 110,232 "V" size=24 weight=700 fill=#ffd24a anchor=middle
+
+# --- resistor on the right side ---
+rect rgap 460,138 40x84 fill=#0e1726
+path res "M480 138 L480 144 L496 152 L464 164 L496 176 L464 188 L496 200 L464 212 L480 216 L480 222" fill=none stroke=#ff7a59 width=4 join=round cap=round
+text rlab 520,188 "R" size=24 weight=700 fill=#ff7a59 anchor=middle
+text rlab2 524,188 "2R" size=24 weight=700 fill=#ff4040 anchor=middle
+
+# --- current label ---
+text ilab 320,76 "I →" size=20 weight=700 fill=#3cff9a anchor=middle
+
+# --- current dots (start at the four corners) ---
+circle d1 160,90 6 fill=#3cff9a
+circle d2 480,90 6 fill=#3cff9a
+circle d3 480,270 6 fill=#3cff9a
+circle d4 160,270 6 fill=#3cff9a
+
+# --- equation ---
+text eq 320,175 "V = I × R" size=40 weight=700 fill=#ffffff anchor=middle
+text eqv 250,210 "voltage" size=14 fill=#ffd24a anchor=middle
+text eqi 320,210 "current" size=14 fill=#3cff9a anchor=middle
+text eqr 390,210 "resistance" size=14 fill=#ff7a59 anchor=middle
+text eq2 320,240 "I = V / R" size=26 weight=700 fill=#3cff9a anchor=middle
+
+# ===== motion =====
+draw wire 0s..1.2s
+
+fade bgap 1.5s..1.6s
+fade bpos 1.5s..1.9s
+fade bneg 1.5s..1.9s
+scale bpos 1.5s..1.9s 0..1 ease=back
+scale bneg 1.5s..1.9s 0..1 ease=back
+fade bplus 1.7s..2s
+fade bminus 1.7s..2s
+fade blabel 1.9s..2.3s
+move blabel 1.9s..2.3s from=0,20
+
+fade rgap 3s..3.1s
+fade res 3s..3.1s
+draw res 3s..3.8s
+fade rlab 3.6s..4s
+move rlab 3.6s..4s from=0,20
+
+fade ilab 4.5s..4.9s
+fade d1 4.3s..4.5s
+fade d2 4.3s..4.5s
+fade d3 4.3s..4.5s
+fade d4 4.3s..4.5s
+
+# phase 1: 200 px/s
+move d1 4.5s..6.1s from=0,0 to=320,0 ease=linear
+move d1 6.1s..7s from=0,0 to=0,180 ease=linear
+move d1 7s..8.6s from=0,0 to=-320,0 ease=linear
+move d1 8.6s..9.5s from=0,0 to=0,-180 ease=linear
+move d2 4.5s..5.4s from=0,0 to=0,180 ease=linear
+move d2 5.4s..7s from=0,0 to=-320,0 ease=linear
+move d2 7s..7.9s from=0,0 to=0,-180 ease=linear
+move d2 7.9s..9.5s from=0,0 to=320,0 ease=linear
+move d3 4.5s..6.1s from=0,0 to=-320,0 ease=linear
+move d3 6.1s..7s from=0,0 to=0,-180 ease=linear
+move d3 7s..8.6s from=0,0 to=320,0 ease=linear
+move d3 8.6s..9.5s from=0,0 to=0,180 ease=linear
+move d4 4.5s..5.4s from=0,0 to=0,-180 ease=linear
+move d4 5.4s..7s from=0,0 to=320,0 ease=linear
+move d4 7s..7.9s from=0,0 to=0,180 ease=linear
+move d4 7.9s..9.5s from=0,0 to=-320,0 ease=linear
+
+# phase 2: resistance doubled, 100 px/s
+move d1 9.5s..12.7s from=0,0 to=320,0 ease=linear
+move d1 12.7s..14.5s from=0,0 to=0,180 ease=linear
+move d2 9.5s..11.3s from=0,0 to=0,180 ease=linear
+move d2 11.3s..14.5s from=0,0 to=-320,0 ease=linear
+move d3 9.5s..12.7s from=0,0 to=-320,0 ease=linear
+move d3 12.7s..14.5s from=0,0 to=0,-180 ease=linear
+move d4 9.5s..11.3s from=0,0 to=0,-180 ease=linear
+move d4 11.3s..14.5s from=0,0 to=320,0 ease=linear
+
+# equation
+fade eq 7s..7.5s
+scale eq 7s..7.5s 0..1 ease=back
+fade eqv 7.9s..8.2s
+fade eqi 8.2s..8.5s
+fade eqr 8.5s..8.8s
+
+# resistance doubles
+color res 9.5s..10s #ff7a59>#ff4040 prop=stroke
+hide rlab 9.5s
+fade rlab2 9.5s..9.8s
+scale rlab2 9.5s..9.9s 0..1 ease=back
+pulse res 9.5s..11.5s period=0.5 min=0.4
+
+# final rearranged form
+fade eq2 14.8s..15.3s
+move eq2 14.8s..15.3s from=0,20
+pulse eq2 15.5s..18s period=1 min=0.5
+
+# ===== sound =====
+sfx 0.2s whoosh
+sfx 1.6s pop
+sfx 3.2s pop
+sfx 7s chime
+sfx 9.5s click
+sfx 14.8s success
+
+say 0.3s "Here is a simple circuit: a battery, a wire, and a resistor."
+say 4.6s "The battery's voltage pushes current through the wire."
+say 7.9s "Ohm's law: V equals I times R."
+say 10.4s "Double the resistance, and the same voltage drives only half the current."
+say 14.9s "So current equals voltage divided by resistance."
+```

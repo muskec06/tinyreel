@@ -1,0 +1,14 @@
+```reel
+reel 640x360 7s bg=#0b0f17 poster=1
+
+# Pole & housing
+rect pole 312,286 16x74 fill=#181f2a
+rect shield 254,26 132x264 r=28 fill=#121722 stroke=#1f2838 width=2
+rect housing 266,38 108x240 r=20 fill=#19202c stroke=#2c374b width=3
+
+# Visors
+path visor_r "M 292 78 C 292 56 348 56 348 78" fill=none stroke=#2c374b width=4 cap=round
+path visor_y "M 292 148 C 292 126 348 126 348 148" fill=none stroke=#2c374b width=4 cap=round
+path visor_g "M 292 218 C 292 196 348 196 348 218" fill=none stroke=#2c374b width=4 cap=round
+
+# Off

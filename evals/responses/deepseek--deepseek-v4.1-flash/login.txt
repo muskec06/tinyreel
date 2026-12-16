@@ -1,0 +1,62 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# --- login card ---
+rect card 200,64 240x236 r=16 fill=#1d2b4a
+text title 320,100 "Sign in" size=20 weight=700 anchor=middle fill=#e6eefc in=card
+rect f1 220,120 200x34 r=8 fill=#16233d in=card
+rect f2 220,164 200x34 r=8 fill=#16233d in=card
+
+# --- ripple rings (behind the button) ---
+circle ring1 320,236 26 fill=none stroke=#60a5fa width=1.5
+circle ring2 320,236 26 fill=none stroke=#60a5fa width=1.5
+
+# --- button ---
+rect btn 220,214 200x44 r=10 fill=#3b82f6 in=card
+text lbl 320,241 "Log in" size=17 weight=600 anchor=middle fill=#ffffff in=btn
+text lbl2 320,241 "Logged in" size=17 weight=600 anchor=middle fill=#ffffff in=btn
+hide lbl2 0s
+
+# --- tap dot ---
+circle tap 320,236 16 fill=#ffffff op=0.35
+
+# --- toast ---
+rect toast 190,14 260x46 r=12 fill=#0f2b22 stroke=#2ee6a8 width=1.5
+icon tick 222,37 check size=20 stroke=#2ee6a8 in=toast
+text tmsg 244,43 "Welcome back" size=16 weight=600 fill=#d9ffee anchor=start in=toast
+
+# --- entrance ---
+fade card 0s..0.6s
+move card 0s..0.8s from=0,26
+fade title 0.25s..0.6s
+fade f1 0.35s..0.7s
+fade f2 0.45s..0.8s
+fade btn 0.55s..0.9s
+scale btn 0.55s..1s 0.9..1 ease=back
+
+# --- the tap ---
+scale tap 2.2s..2.32s 0..1 ease=out
+fade tap 2.32s..2.6s 1..0
+scale ring1 2.25s..3.05s 0..2.4 ease=out
+fade ring1 2.25s..3.05s 0.9..0
+scale ring2 2.45s..3.25s 0..2.4 ease=out
+fade ring2 2.45s..3.25s 0.9..0
+move btn 2.2s..2.34s to=0,2
+move btn 2.34s..2.5s from=0,2 to=0,0
+color btn 2.3s..2.7s #3b82f6>#22c55e
+hide lbl 2.5s
+show lbl2 2.5s
+
+# --- toast in ---
+fade toast 2.9s..3.3s
+move toast 2.9s..3.5s from=0,-40 ease=back
+draw tick 3.1s..3.5s
+
+# --- sound ---
+sfx 0.2s whoosh
+say 0.5s "Tap the login button."
+sfx 2.2s click
+sfx 2.3s whoosh
+sfx 2.95s success
+say 3.2s "Welcome back!"
+```

@@ -1,0 +1,79 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 font="Inter, sans-serif"
+
+# Card
+rect card 100,110 440x130 r=14 fill=#1d2b4a
+text label 130,160 "Uploading" size=20 weight=600 fill=#e6edf7 in=card
+circle dot1 232,156 2.5 fill=#e6edf7 in=card
+circle dot2 241,156 2.5 fill=#e6edf7 in=card
+circle dot3 250,156 2.5 fill=#e6edf7 in=card
+text done 130,160 "Upload complete" size=20 weight=600 fill=#3cff9a in=card
+icon ok 312,154 check size=22 stroke=#3cff9a in=card
+
+# Bar
+rect track 130,180 380x22 r=11 fill=#0e1726 in=card
+rect bar 130,180 380x22 r=11 fill=#3c8cff in=card
+
+# Percentages (one per 10%)
+text p0 510,160 "0%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p10 510,160 "10%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p20 510,160 "20%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p30 510,160 "30%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p40 510,160 "40%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p50 510,160 "50%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p60 510,160 "60%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p70 510,160 "70%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p80 510,160 "80%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p90 510,160 "90%" size=20 weight=700 anchor=end fill=#9fb3d1 in=card
+text p100 510,160 "100%" size=20 weight=700 anchor=end fill=#3cff9a in=card
+
+# Card entrance
+fade card 0s..0.5s
+move card 0s..0.7s from=0,30
+
+# Fill 0 → 100% over 5 s
+scale bar 1s..6s 0..1 axis=x origin=130,191 ease=linear
+color bar 6s #3c8cff>#3cff9a
+
+# Loading dots
+pulse dot1 1s..6s period=0.9 min=0.15
+pulse dot2 1.3s..6s period=0.9 min=0.15
+pulse dot3 1.6s..6s period=0.9 min=0.15
+hide dot1 6s
+hide dot2 6s
+hide dot3 6s
+
+# Swap label at the end
+hide label 6s
+show done 6s
+show ok 6s
+scale ok 6s..6.4s 0..1 ease=back
+
+# Percentage steps
+hide p0 1.5s
+show p10 1.5s
+hide p10 2s
+show p20 2s
+hide p20 2.5s
+show p30 2.5s
+hide p30 3s
+show p40 3s
+hide p40 3.5s
+show p50 3.5s
+hide p50 4s
+show p60 4s
+hide p60 4.5s
+show p70 4.5s
+hide p70 5s
+show p80 5s
+hide p80 5.5s
+show p90 5.5s
+hide p90 6s
+show p100 6s
+scale p100 6s..6.3s 0.8..1 ease=back
+
+# Sound
+say 0.5s "Uploading your file."
+sfx 6s success
+say 6.4s "Upload complete."
+```

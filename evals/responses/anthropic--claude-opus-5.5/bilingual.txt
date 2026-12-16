@@ -1,0 +1,28 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 langs=tr,de
+
+# Card with icon and greeting
+rect card 170,80 300x170 r=16 fill=#1d2b4a
+icon face 320,128 user size=44 stroke=#3cff9a in=card
+text hello 320,196 "Hello!" size=38 weight=700 fill=#ffffff anchor=middle in=card tr="Merhaba!" de="Hallo!"
+text welcome 320,228 "Nice to meet you" size=16 fill=#9fb3d9 anchor=middle in=card tr="Tanıştığımıza memnun oldum" de="Schön, dich kennenzulernen"
+circle dot 446,104 7 fill=#3cff9a in=card
+
+# Card slides in
+fade card 0s..0.5s
+move card 0s..0.8s from=0,40
+
+# Icon pops, then words appear
+scale face 0.4s..0.9s 0..1 ease=back
+fade hello 0.7s..1.1s
+move hello 0.7s..1.1s from=0,20
+fade welcome 2.2s..2.6s
+move welcome 2.2s..2.6s from=0,15
+pulse dot 1s..7s period=1 min=0.3
+
+# Sound and voice
+sfx 0.4s pop
+say 0.8s "Hello!" tr="Merhaba!" de="Hallo!"
+say 2.3s "Nice to meet you. Welcome!" tr="Tanıştığımıza memnun oldum. Hoş geldiniz!" de="Schön, dich kennenzulernen. Willkommen!"
+notes 5.2s C5,E5,G5,C6 0.18 wave=bell vol=0.5
+```

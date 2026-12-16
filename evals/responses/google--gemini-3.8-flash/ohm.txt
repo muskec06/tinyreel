@@ -1,0 +1,43 @@
+```reel
+reel 640x360 8.5s bg=#0b1120 poster=2 font="Inter, sans-serif"
+
+# Top formula card: V = I × R
+rect f_bg 190,18 260x52 r=12 fill=#1e293b stroke=#334155 width=1.5
+text f_v 235,53 "V" size=30 weight=800 fill=#38bdf8 anchor=middle in=f_bg
+text f_eq 268,52 "=" size=24 weight=600 fill=#64748b anchor=middle in=f_bg
+text f_i 298,53 "I" size=30 weight=800 fill=#facc15 anchor=middle in=f_bg
+text f_mul 328,52 "×" size=22 weight=600 fill=#64748b anchor=middle in=f_bg
+text f_r 358,53 "R" size=30 weight=800 fill=#f87171 anchor=middle in=f_bg
+move f_bg 0s..0.6s from=0,-60
+fade f_bg 0s..0.5s
+
+# Circuit wire track
+rect wire 150,110 340x160 r=20 fill=none stroke=#334155 width=6
+draw wire 0.2s..1.2s
+
+# Battery (Voltage source) on the left
+rect batt 132,165 36x50 r=6 fill=#1e293b stroke=#38bdf8 width=3
+rect batt_cap 142,157 16x8 r=3 fill=#38bdf8
+text batt_p 150,186 "+" size=18 weight=800 fill=#38bdf8 anchor=middle in=batt
+text batt_m 150,205 "−" size=18 weight=800 fill=#64748b anchor=middle in=batt
+text lbl_v 102,192 "V" size=24 weight=800 fill=#38bdf8 anchor=middle
+text lbl_v_sub 102,210 "Voltage" size=11 weight=600 fill=#94a3b8 anchor=middle
+fade batt 0.5s..0.9s
+fade lbl_v 0.6s..1.0s
+fade lbl_v_sub 0.6s..1.0s
+
+# Resistor (Resistance) on top wire
+rect res 270,98 100x24 r=12 fill=#1e293b stroke=#f87171 width=3
+rect b1 292,99 8x22 fill=#f87171 in=res
+rect b2 312,99 8x22 fill=#fb923c in=res
+rect b3 332,99 8x22 fill=#facc15 in=res
+rect b4 350,99 8x22 fill=#e2e8f0 in=res
+text lbl_r 320,84 "Resistance (R)" size=13 weight=700 fill=#f87171 anchor=middle
+fade res 0.7s..1.1s
+fade lbl_r 0.8s..1.2s
+
+# Current label on bottom wire
+text lbl_i 320,298 "Current (I)  ▶▶" size=13 weight=700 fill=#facc15 anchor=middle
+fade lbl_i 1.0s..1.4s
+
+# Flowing current charges (yellow

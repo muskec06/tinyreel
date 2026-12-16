@@ -1,0 +1,22 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2 sub=light
+
+text title 320,118 "Thanks for watching" size=36 weight=700 fill=#eaf2ff anchor=middle
+rect btn 220,186 200x58 r=29 fill=#ff2d55
+text btnt 320,221 "SUBSCRIBE" size=20 weight=700 fill=#ffffff anchor=middle in=btn
+icon bell 320,282 bell size=26 stroke=#7f8ea8
+
+fade title 0s..0.5s
+move title 0s..0.6s from=0,16
+fade btn 0.6s..1s
+move btn 0.6s..1s from=0,24
+scale btn 0.6s..1s 0.85..1 ease=back
+fade bell 1s..1.4s
+move bell 1s..1.4s from=0,10
+
+move btn 1.5s..2s from=0,0 to=0,-18 ease=back
+sfx 1.5s whoosh
+
+say 0.3s "Thanks for watching!"
+say 2.1s "Hit subscribe for more."
+```

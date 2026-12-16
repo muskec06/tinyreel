@@ -1,0 +1,52 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3 font="Inter, sans-serif"
+
+# Card container
+rect card 120,75 400x200 r=16 fill=#0f172a stroke=#1e293b width=1.5
+move card 0s..0.7s from=0,30 ease=out
+fade card 0s..0.5s
+
+# Status icon badge
+circle badge 320,122 24 fill=#1e293b
+icon ico_cloud 320,122 cloud size=24 stroke=#60a5fa width=2
+icon ico_done 320,122 check size=24 stroke=#10b981 width=2.5
+hide ico_cloud 6s
+fade ico_done 6s..6.2s
+
+# Status title
+text title_up 150,185 "Uploading..." size=14 weight=600 fill=#f8fafc
+text title_ok 150,185 "Upload complete" size=14 weight=600 fill=#34d399
+hide title_up 6s
+fade title_ok 6s..6.05s
+
+# Percentage numbers (stepping across 5 seconds)
+text p0 490,185 "0%" size=13 weight=600 fill=#94a3b8 anchor=end
+text p20 490,185 "20%" size=13 weight=600 fill=#94a3b8 anchor=end
+text p40 490,185 "40%" size=13 weight=600 fill=#94a3b8 anchor=end
+text p60 490,185 "60%" size=13 weight=600 fill=#94a3b8 anchor=end
+text p80 490,185 "80%" size=13 weight=600 fill=#94a3b8 anchor=end
+text p100 490,185 "100%" size=13 weight=600 fill=#34d399 anchor=end
+
+hide p0 2s
+fade p20 2s..2.01s
+hide p20 3s
+fade p40 3s..3.01s
+hide p40 4s
+fade p60 4s..4.01s
+hide p60 5s
+fade p80 5s..5.01s
+hide p80 6s
+fade p100 6s..6.01s
+
+# Progress track and bar (fills 1s to 6s = 5s duration)
+rect track 150,205 340x8 r=4 fill=#1e293b
+rect bar 150,205 340x8 r=4 fill=#3b82f6
+scale bar 1s..6s 0..1 axis=x origin=150,209 ease=linear
+color bar 6s #3b82f6>#10b981
+
+# Audio & Voice
+sfx 1s pop
+say 0.8s "Uploading file, please wait."
+sfx 6s success
+say 6s "Upload complete!"
+```

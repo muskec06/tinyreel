@@ -1,0 +1,19 @@
+```
+reel 640x360 6s bg=#0e1726 poster=1
+rect pole 310,270 20x70 fill=#2a3550
+rect box 260,30 120x240 r=18 fill=#1d2b4a stroke=#3a4a70 width=3
+circle r0 320,90 28 fill=#3a1a1f in=box
+circle y0 320,150 28 fill=#3a3317 in=box
+circle g0 320,210 28 fill=#16301f in=box
+circle rl 320,90 28 fill=#ff4d4d in=box
+circle yl 320,150 28 fill=#ffd84d in=box
+circle gl 320,210 28 fill=#3cff9a in=box
+hide rl 2s
+show yl 2s
+hide yl 4s
+show gl 4s
+fade box 0s..0.5s
+move box 0s..0.6s from=0,-20
+sfx 2s click
+sfx 4s click
+```

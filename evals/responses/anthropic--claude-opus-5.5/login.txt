@@ -1,0 +1,66 @@
+```
+reel 640x360 7s bg=#0e1726 poster=4.5 font="Inter, sans-serif"
+
+# Phone screen
+rect screen 200,24 240x292 r=22 fill=#16213a stroke=#2b3d63 width=2
+text title 320,100 "Sign in" size=22 weight=700 fill=#e8eefc anchor=middle in=screen
+
+# Form fields
+rect email 230,118 180x34 r=8 fill=#0e1726 stroke=#2b3d63 width=1.5 in=screen
+text emailt 242,140 "ana@example.com" size=12 fill=#8a9bc2 in=email
+rect pass 230,162 180x34 r=8 fill=#0e1726 stroke=#2b3d63 width=1.5 in=screen
+text passt 242,184 "••••••••" size=14 fill=#8a9bc2 in=pass
+
+# Login button
+rect btn 230,214 180x44 r=10 fill=#4f7cff in=screen
+text btnt 320,241 "Log in" size=16 weight=700 fill=#ffffff anchor=middle in=btn
+icon chk 320,236 check size=24 stroke=#ffffff in=btn
+
+# Ripple ring
+circle ripple 320,236 10 fill=none stroke=#ffffff width=3
+
+# Fingertip
+circle finger 334,244 14 fill=#ffd9b3 stroke=#e0a878 width=2 op=0.95
+
+# Toast
+rect toast 222,36 196x44 r=12 fill=#1f2d4f stroke=#3cff9a width=1.5
+icon ticon 246,58 check size=20 stroke=#3cff9a in=toast
+text tt 264,64 "Welcome back" size=15 weight=600 fill=#e8eefc in=toast
+
+# Screen appears
+fade screen 0s..0.5s
+move screen 0s..0.7s from=0,30
+
+# Finger comes in and taps
+fade finger 1.1s..1.4s
+move finger 1.1s..1.9s from=90,90 ease=out
+scale finger 1.95s..2.15s 1..0.8
+fade finger 2.6s..3s 1..0
+move finger 2.6s..3s to=40,40
+
+# Ripple spreads
+fade ripple 2s..2.7s 0.9..0
+scale ripple 2s..2.7s 0.2..8 ease=out
+
+# Button confirms
+scale btn 1.95s..2.2s 1..0.96
+color btn 2.2s..2.5s #4f7cff>#2ecc71
+hide btnt 2.3s
+hide chk 0s
+show chk 2.3s
+scale chk 2.3s..2.6s 0..1 ease=back
+
+# Toast slides down
+fade toast 3.1s..3.4s
+move toast 3.1s..3.7s from=0,-70 ease=back
+scale ticon 3.5s..3.8s 0..1 ease=back
+
+# Sound
+say 0.3s "Here's the new sign-in screen."
+say 2.1s "One tap on Log in."
+sfx 2s click
+sfx 2.05s pop vol=0.5
+sfx 3.1s whoosh vol=0.4
+sfx 3.4s success
+say 3.6s "And you're welcomed right back."
+```

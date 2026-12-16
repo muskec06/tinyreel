@@ -1,0 +1,42 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 sub=light
+
+rect card 180,50 280x240 r=18 fill=#16213a
+text title 320,92 "Sign in" size=22 weight=700 anchor=middle fill=#ffffff in=card
+rect in1 220,110 200x36 r=8 fill=#0e1726 stroke=#2a3b60 width=1 in=card
+text in1t 232,133 "you@mail.com" size=14 fill=#8ea0c4 in=card
+rect in2 220,160 200x36 r=8 fill=#0e1726 stroke=#2a3b60 width=1 in=card
+text in2t 232,183 "••••••••" size=14 fill=#8ea0c4 in=card
+
+rect btn 220,218 200x44 r=10 fill=#3b82f6
+text btnt 320,246 "Log in" size=16 weight=700 anchor=middle fill=#ffffff in=btn
+
+circle ripple 320,240 50 fill=#ffffff op=0.5
+circle finger 320,240 11 fill=#ffffff stroke=#3b82f6 width=3 op=0.85
+
+rect toast 180,10 280x32 r=16 fill=#22c55e
+icon toasticon 202,26 check size=18 stroke=#ffffff in=toast
+text toastt 224,32 "Welcome back" size=15 weight=700 fill=#ffffff in=toast
+
+fade card 0s..0.6s
+move card 0s..0.7s from=0,30
+
+fade finger 1s..1.4s 0..0.85
+move finger 1s..2s from=70,60 ease=inout
+
+scale btn 2s..2.15s 1..0.96
+scale btn 2.15s..2.5s 0.96..1 ease=back
+scale ripple 2.15s..2.9s 0..1 ease=out
+fade ripple 2.15s..2.9s 0.5..0
+fade finger 2.4s..2.8s 0.85..0
+color btn 2.6s..3s #3b82f6>#22c55e
+
+fade toast 3.4s..3.7s
+move toast 3.4s..3.9s from=0,-60 ease=back
+fade toast 6.5s..7s 1..0
+
+sfx 2.15s click
+sfx 3.4s success
+say 0.4s "Tap Log in."
+say 3.6s "And a friendly welcome appears."
+```

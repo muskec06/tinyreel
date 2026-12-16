@@ -1,0 +1,18 @@
+```
+reel 640x360 4s bg=#0e1726 poster=0
+text num 320,180 "3" size=120 weight=700 fill=#fff anchor=middle
+sfx 0s beep vol=0.5
+scale num 0s..0.2s 1.5..1 ease=out
+fade num 0.2s..0.5s
+text num 320,180 "2" size=120 weight=700 fill=#fff anchor=middle in=0s
+sfx 0.7s beep vol=0.5
+scale num 0.7s..0.9s 1.5..1 ease=out
+fade num 0.9s..1.2s
+text num 320,180 "1" size=120 weight=700 fill=#fff anchor=middle in=1.4s
+sfx 1.4s beep vol=0.5
+scale num 1.4s..1.6s 1.5..1 ease=out
+fade num 1.6s..1.9s
+text go 320,180 "Go!" size=80 weight=700 fill=#3cff9a anchor=middle
+scale go 2s..2.2s 0..1 ease=back
+fade go 2s..2.2s
+```

@@ -1,0 +1,46 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3.5
+
+# progress rings, one per number, each draws over its second
+circle ring3 320,175 95 fill=none stroke=#3a8dff width=8 cap=round
+circle ring2 320,175 95 fill=none stroke=#ffb23a width=8 cap=round
+circle ring1 320,175 95 fill=none stroke=#ff4d6d width=8 cap=round
+
+text n3 320,215 "3" size=120 weight=800 anchor=middle fill=#ffffff
+text n2 320,215 "2" size=120 weight=800 anchor=middle fill=#ffffff
+text n1 320,215 "1" size=120 weight=800 anchor=middle fill=#ffffff
+text go 320,215 "Go!" size=130 weight=900 anchor=middle fill=#3cff9a
+
+# 3
+fade n3 0s..0.15s
+scale n3 0s..0.35s 0..1 ease=back
+draw ring3 0s..1s
+hide n3 0.95s
+hide ring3 1s
+tone 0s A4 0.15 wave=square vol=0.5
+
+# 2
+fade n2 1s..1.15s
+scale n2 1s..1.35s 0..1 ease=back
+draw ring2 1s..2s
+hide n2 1.95s
+hide ring2 2s
+tone 1s A4 0.15 wave=square vol=0.5
+
+# 1
+fade n1 2s..2.15s
+scale n1 2s..2.35s 0..1 ease=back
+draw ring1 2s..3s
+hide n1 2.95s
+hide ring1 3s
+tone 2s A4 0.15 wave=square vol=0.5
+
+# Go!
+fade go 3s..3.1s
+scale go 3s..3.5s 0..1 ease=back
+color go 3.5s..4.5s #3cff9a>#b8ffd6
+tone 3s A5 0.45 wave=square vol=0.6
+sfx 3.05s pop
+sfx 3.2s success vol=0.6
+sub 3s..4.8s "Go!"
+```

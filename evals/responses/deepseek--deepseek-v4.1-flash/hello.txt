@@ -1,0 +1,10 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2 sub=light font="Inter, sans-serif"
+text title 320,170 "Hello" size=64 weight=700 fill=#ffffff anchor=middle
+line rule 240,205 400,205 stroke=#3cff9a width=3 cap=round
+fade title 0.3s..1.3s
+move title 0.3s..1.3s from=0,18
+fade rule 0.9s..1.6s
+draw rule 0.9s..1.6s
+say 0.5s "Hello!"
+```

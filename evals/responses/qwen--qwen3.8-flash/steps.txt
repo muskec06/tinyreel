@@ -1,0 +1,42 @@
+reel 640x360 10s bg=#0b1220 poster=3 sub=light font="Inter, sans-serif"
+
+text heading 320,62 "Get started" size=26 weight=800 anchor=middle fill=#e8f0ff
+fade heading 0.1s..0.7s
+move heading 0.1s..0.9s from=0,18 ease=out
+
+rect card1 65,115 150x140 r=16 fill=#16233c stroke=#2b3f66 width=2
+circle badge1 140,150 20 fill=#0f2b26 stroke=#3cff9a width=2 in=card1
+text num1 140,158 "1" size=22 weight=800 anchor=middle fill=#3cff9a in=card1
+text title1 140,192 "Create" size=18 weight=700 anchor=middle fill=#e8f0ff in=card1
+text desc1 140,216 "Account" size=12 anchor=middle fill=#9fb3d1 in=card1
+
+rect card2 245,115 150x140 r=16 fill=#16233c stroke=#2b3f66 width=2
+circle badge2 320,150 20 fill=#0f2438 stroke=#59a7ff width=2 in=card2
+text num2 320,158 "2" size=22 weight=800 anchor=middle fill=#59a7ff in=card2
+text title2 320,192 "Connect" size=18 weight=700 anchor=middle fill=#e8f0ff in=card2
+text desc2 320,216 "Tools" size=12 anchor=middle fill=#9fb3d1 in=card2
+
+rect card3 425,115 150x140 r=16 fill=#16233c stroke=#2b3f66 width=2
+circle badge3 500,150 20 fill=#311522 stroke=#ff6b9a width=2 in=card3
+text num3 500,158 "3" size=22 weight=800 anchor=middle fill=#ff6b9a in=card3
+text title3 500,192 "Invite" size=18 weight=700 anchor=middle fill=#e8f0ff in=card3
+text desc3 500,216 "Team" size=12 anchor=middle fill=#9fb3d1 in=card3
+
+move card1 0.5s..1.3s from=0,35 ease=out
+fade card1 0.5s..1.1s
+move card2 2.3s..3.1s from=0,35 ease=out
+fade card2 2.3s..2.9s
+move card3 4.1s..4.9s from=0,35 ease=out
+fade card3 4.1s..4.7s
+
+pulse badge1 1.5s..2.3s period=0.8 min=0.55
+pulse badge2 3.3s..4.1s period=0.8 min=0.55
+pulse badge3 5.1s..5.9s period=0.8 min=0.55
+
+sfx 0.5s pop
+sfx 2.3s pop
+sfx 4.1s pop
+
+say 1.0s "Step 1: Create account."
+say 2.8s "Step 2: Connect tools."
+say 4.6s "Step 3: Invite team."

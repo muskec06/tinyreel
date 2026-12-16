@@ -1,0 +1,21 @@
+reel 640x360 4.4s bg=#0e1726 poster=0.3
+circle ring 320,172 102 fill=#18253b stroke=#344862 width=3
+text three 320,216 "3" size=124 weight=800 anchor=middle fill=#ffffff
+text two 320,216 "2" size=124 weight=800 anchor=middle fill=#ffffff
+text one 320,216 "1" size=124 weight=800 anchor=middle fill=#ffffff
+text go 320,206 "Go!" size=92 weight=800 anchor=middle fill=#56f3a6
+scale three 0s..0.22s 0.76..1 ease=back origin=320,172
+hide three 1s
+show two 1s
+scale two 1s..1.22s 0.76..1 ease=back origin=320,172
+hide two 2s
+show one 2s
+scale one 2s..2.22s 0.76..1 ease=back origin=320,172
+hide one 3s
+show go 3s
+scale go 3s..3.32s 0..1 ease=back origin=320,172
+color ring 3s..3.25s #344862>#56f3a6 prop=stroke
+sfx 0s beep
+sfx 1s beep
+sfx 2s beep
+sfx 3s pop

@@ -1,0 +1,68 @@
+```
+reel 640x360 13s bg=#0e1726 poster=12
+rect card 60,30 520x130 r=12 fill=#16233f
+text title 80,55 "main.py" size=13 font=mono fill=#7f93b8 in=card
+code src 90,85 "for i in range(3):\n    print(\"Hi\", i)\nprint(\"Done\")" size=20 lh=1.5 in=card
+rect out 60,180 520x125 r=12 fill=#0a111f stroke=#2a3b60
+text outl 80,203 "output" size=13 font=mono fill=#7f93b8 in=out
+text o1 90,232 "Hi 0" size=18 font=mono fill=#3cff9a in=out
+text o2 90,257 "Hi 1" size=18 font=mono fill=#3cff9a in=out
+text o3 90,282 "Hi 2" size=18 font=mono fill=#3cff9a in=out
+text o4 200,232 "Done" size=18 font=mono fill=#ffd166 in=out
+
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20
+fade out 3.5s..4s
+type src 0.5s..3.5s cursor
+sfx 0.5s click vol=0.4
+
+fade o1 0s..0.01s 0..0
+hide o1 0s
+hide o2 0s
+hide o3 0s
+hide o4 0s
+show o1 5.2s
+show o2 6.4s
+show o3 7.6s
+show o4 11s
+sfx 5.2s pop
+sfx 6.4s pop
+sfx 7.6s pop
+sfx 11s chime
+
+say 4s "The loop runs three times, so print says Hi, with zero, one, and two."
+say 10s "Finally, it prints Done."
+```
+
+Wait, I should correct that: the `fade o1 0s..0.01s 0..0` line is unnecessary, and `hide`/`show` on the same id works on its own. Here is the clean version:
+
+```
+reel 640x360 13s bg=#0e1726 poster=12
+rect card 60,30 520x130 r=12 fill=#16233f
+text title 80,55 "main.py" size=13 font=mono fill=#7f93b8 in=card
+code src 90,85 "for i in range(3):\n    print(\"Hi\", i)\nprint(\"Done\")" size=20 lh=1.5 in=card
+rect out 60,180 520x125 r=12 fill=#0a111f stroke=#2a3b60
+text outl 80,203 "output" size=13 font=mono fill=#7f93b8 in=out
+text o1 90,232 "Hi 0" size=18 font=mono fill=#3cff9a in=out
+text o2 90,257 "Hi 1" size=18 font=mono fill=#3cff9a in=out
+text o3 90,282 "Hi 2" size=18 font=mono fill=#3cff9a in=out
+text o4 200,232 "Done" size=18 font=mono fill=#ffd166 in=out
+
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20
+fade out 3.5s..4s
+type src 0.5s..3.5s cursor
+sfx 0.5s click vol=0.4
+
+fade o1 5.2s..5.4s
+fade o2 6.4s..6.6s
+fade o3 7.6s..7.8s
+fade o4 11s..11.2s
+sfx 5.2s pop
+sfx 6.4s pop
+sfx 7.6s pop
+sfx 11s chime
+
+say 4s "The loop runs three times, so print says Hi, with zero, one, and two."
+say 10s "Finally, it prints Done."
+```

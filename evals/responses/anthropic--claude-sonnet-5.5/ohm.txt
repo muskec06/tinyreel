@@ -1,0 +1,95 @@
+```
+reel 640x360 21s bg=#0e1726 poster=17 sub=light
+
+text eq 320,62 "V = I × R" size=38 weight=700 anchor=middle fill=#ffffff
+fade eq 0.5s..1.2s
+move eq 0.5s..1.2s from=0,-15
+sfx 0.5s pop
+say 0.6s "Ohm's law links voltage, current and resistance."
+
+path wireTop "M140 150 L140 110 L500 110 L500 150" stroke=#9fb4d6 width=4 fill=none cap=round join=round
+path wireBot "M500 210 L500 250 L140 250 L140 210" stroke=#9fb4d6 width=4 fill=none cap=round join=round
+draw wireTop 1.5s..3s
+draw wireBot 1.5s..3s
+
+line batLong 122,165 158,165 stroke=#3cff9a width=5 cap=round
+line batShort 130,195 150,195 stroke=#ff6b6b width=8 cap=round
+line batWireA 140,150 140,165 stroke=#9fb4d6 width=4
+line batWireB 140,195 140,210 stroke=#9fb4d6 width=4
+text plus 168,160 "+" size=22 weight=700 fill=#3cff9a
+text minus 168,206 "−" size=22 weight=700 fill=#ff6b6b
+text vlab 100,186 "V" size=26 weight=700 anchor=end fill=#3cff9a
+fade batLong 3.5s..4s
+fade batShort 3.5s..4s
+fade batWireA 3.5s..4s
+fade batWireB 3.5s..4s
+fade plus 3.8s..4.3s
+fade minus 3.8s..4.3s
+fade vlab 4.2s..4.8s
+scale batLong 3.5s..4.2s 0..1 ease=back
+sfx 4s chime
+say 4s "The battery pushes with a voltage, V."
+
+path res "M500 150 L488 160 L512 172 L488 184 L512 196 L500 206 L500 210" stroke=#9fb4d6 width=4 fill=none cap=round join=round
+text rlab 540,186 "R" size=26 weight=700 fill=#ff8a3c
+fade res 12.4s..12.8s
+fade rlab 12.8s..13.3s
+color res 12.8s #9fb4d6>#ff8a3c prop=stroke
+
+text ilab 320,96 "I →" size=24 weight=700 anchor=middle fill=#ffd23c
+fade ilab 7s..7.6s
+
+say 7s "That push makes charge flow around the wire. The flow is the current, I."
+
+circle d1 140,140 6 fill=#ffd23c
+fade d1 7.2s..7.3s
+move d1 7.2s..7.35s from=0,0 to=0,-30 ease=linear
+move d1 7.35s..9.15s from=0,0 to=360,0 ease=linear
+move d1 9.15s..9.85s from=0,0 to=0,140 ease=linear
+move d1 9.85s..11.65s from=0,0 to=-360,0 ease=linear
+move d1 11.65s..12.2s from=0,0 to=0,-110 ease=linear
+hide d1 12.2s
+
+circle d2 140,140 6 fill=#ffd23c
+fade d2 8s..8.1s
+move d2 8s..8.15s from=0,0 to=0,-30 ease=linear
+move d2 8.15s..9.95s from=0,0 to=360,0 ease=linear
+move d2 9.95s..10.65s from=0,0 to=0,140 ease=linear
+move d2 10.65s..12.45s from=0,0 to=-360,0 ease=linear
+move d2 12.45s..13s from=0,0 to=0,-110 ease=linear
+hide d2 13s
+
+circle d3 140,140 6 fill=#ffd23c
+fade d3 8.8s..8.9s
+move d3 8.8s..8.95s from=0,0 to=0,-30 ease=linear
+move d3 8.95s..10.75s from=0,0 to=360,0 ease=linear
+move d3 10.75s..11.45s from=0,0 to=0,140 ease=linear
+move d3 11.45s..13.25s from=0,0 to=-360,0 ease=linear
+move d3 13.25s..13.8s from=0,0 to=0,-110 ease=linear
+hide d3 13.8s
+
+circle d4 140,140 6 fill=#ffd23c
+fade d4 9.6s..9.7s
+move d4 9.6s..9.75s from=0,0 to=0,-30 ease=linear
+move d4 9.75s..11.55s from=0,0 to=360,0 ease=linear
+move d4 11.55s..12.25s from=0,0 to=0,140 ease=linear
+move d4 12.25s..14.05s from=0,0 to=-360,0 ease=linear
+move d4 14.05s..14.6s from=0,0 to=0,-110 ease=linear
+hide d4 14.6s
+
+circle d5 140,140 6 fill=#ffd23c
+fade d5 10.4s..10.5s
+move d5 10.4s..10.55s from=0,0 to=0,-30 ease=linear
+move d5 10.55s..12.35s from=0,0 to=360,0 ease=linear
+move d5 12.35s..13.05s from=0,0 to=0,140 ease=linear
+move d5 13.05s..14.85s from=0,0 to=-360,0 ease=linear
+move d5 14.85s..15.4s from=0,0 to=0,-110 ease=linear
+hide d5 15.4s
+
+say 12.4s "The resistor, R, resists that flow."
+
+text ex 320,292 "9 V = 3 A × 3 Ω" size=26 weight=700 anchor=middle fill=#ffd23c
+type ex 16s..17.5s
+sfx 15.8s success
+say 15.6s "So voltage equals current times resistance. Nine volts across three ohms gives three amps."
+```

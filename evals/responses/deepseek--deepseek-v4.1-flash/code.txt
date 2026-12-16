@@ -1,0 +1,26 @@
+```
+reel 640x360 8s bg=#0e1726 poster=2 sub=light font="Inter, sans-serif"
+
+rect card 80,60 480x170 r=14 fill=#1d2b4a
+circle d1 104,76 4 fill=#ff6b6b in=card
+circle d2 120,76 4 fill=#ffd166 in=card
+circle d3 136,76 4 fill=#3cff9a in=card
+line sep 80,96 560,96 stroke=#2b3d63 width=1 in=card
+code py 112,124 "x = [1, 2, 3]\ntotal = sum(x)\nprint(total)" size=18 lh=1.7 in=card
+
+icon ok 290,290 check size=30 stroke=#3cff9a
+text out 312,302 "6" size=36 weight=700 fill=#3cff9a
+
+fade card 0s..0.4s
+move card 0s..0.6s from=0,24
+type py 0.7s..4.1s cursor
+
+fade ok 4.5s..4.9s
+scale ok 4.5s..5.1s 0..1 ease=back
+fade out 4.5s..4.9s
+scale out 4.5s..5.1s 0..1 ease=back
+
+sfx 0.3s pop
+sfx 4.5s chime
+say 4.7s "It prints six — the sum of the list."
+```

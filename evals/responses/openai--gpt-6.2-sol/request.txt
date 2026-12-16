@@ -1,0 +1,48 @@
+reel 640x360 8s bg=#0e1726 poster=2.3 sub=light font="Inter, sans-serif"
+text title 320,67 "The round trip" size=32 weight=700 anchor=middle fill=#f1f5ff
+line linkA 144,174 278,174 stroke=#405573 width=3 cap=round
+line linkB 362,174 496,174 stroke=#405573 width=3 cap=round
+circle userDisc 108,174 36 fill=#1b2c45
+circle serverDisc 320,174 42 fill=#1b2c45
+circle dbDisc 532,174 36 fill=#1b2c45
+icon userIcon 108,174 user size=32 stroke=#c8d8f0 in=userDisc
+icon serverIcon 320,174 server size=36 stroke=#c8d8f0 in=serverDisc
+icon dbIcon 532,174 database size=32 stroke=#c8d8f0 in=dbDisc
+text userLabel 108,243 "User" size=17 anchor=middle fill=#c8d8f0
+text serverLabel 320,243 "Server" size=17 anchor=middle fill=#c8d8f0
+text dbLabel 532,243 "Database" size=17 anchor=middle fill=#c8d8f0
+text requestLabel 320,293 "REQUEST →" size=15 weight=700 anchor=middle fill=#68dbff
+text returnLabel 320,293 "← RESPONSE" size=15 weight=700 anchor=middle fill=#81f5b1
+fade title 0s..0.4s
+draw linkA 0.15s..0.65s
+draw linkB 0.35s..0.85s
+fade userDisc 0s..0.3s
+fade serverDisc 0.2s..0.5s
+fade dbDisc 0.4s..0.7s
+fade requestLabel 0.65s..0.9s
+fade requestLabel 3.85s..4.05s 1..0
+fade returnLabel 4.1s..4.35s
+circle packet 144,174 6 fill=#68dbff stroke=#0e1726 width=2
+fade packet 0.7s..0.85s
+move packet 0.85s..1.95s from=0,0 to=134,0 ease=inout
+hide packet 1.95s
+circle query 362,174 6 fill=#68dbff stroke=#0e1726 width=2
+fade query 2.4s..2.55s
+move query 2.55s..3.75s from=0,0 to=134,0 ease=inout
+hide query 3.75s
+circle result 496,174 6 fill=#81f5b1 stroke=#0e1726 width=2
+fade result 4.15s..4.3s
+move result 4.3s..5.25s from=0,0 to=-134,0 ease=inout
+hide result 5.25s
+circle reply 278,174 6 fill=#81f5b1 stroke=#0e1726 width=2
+fade reply 6s..6.15s
+move reply 6.15s..7.4s from=0,0 to=-134,0 ease=inout
+hide reply 7.4s
+color userDisc 7.4s..7.7s #1b2c45>#20523f
+say 0.4s "The user sends a request."
+say 2.25s "The server queries the database."
+say 4.2s "The data comes back."
+say 5.85s "The server replies to the user."
+sfx 1.95s click vol=0.14
+sfx 3.75s click vol=0.14
+sfx 7.4s chime vol=0.22

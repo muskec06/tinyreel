@@ -1,0 +1,50 @@
+```
+reel 640x360 6s bg=#0e1726 poster=5
+
+text title 320,130 "Uploading" size=28 weight=700 anchor=middle fill=#e6edf7
+rect track 120,170 400x20 r=10 fill=#1d2b4a
+rect bar 120,170 400x20 r=10 fill=#3c9aff
+
+text p0 320,240 "0%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p1 320,240 "10%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p2 320,240 "20%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p3 320,240 "30%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p4 320,240 "40%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p5 320,240 "50%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p6 320,240 "60%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p7 320,240 "70%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p8 320,240 "80%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p9 320,240 "90%" size=32 weight=700 anchor=middle fill=#e6edf7
+text p10 320,240 "100%" size=32 weight=700 anchor=middle fill=#3cff9a
+
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-15
+fade track 0s..0.5s
+scale bar 0s..5s 0..1 axis=x origin=120,180 ease=linear
+pulse title 0.5s..5s period=1.2 min=0.5
+
+hide p0 0.5s
+show p1 0.5s
+hide p1 1s
+show p2 1s
+hide p2 1.5s
+show p3 1.5s
+hide p3 2s
+show p4 2s
+hide p4 2.5s
+show p5 2.5s
+hide p5 3s
+show p6 3s
+hide p6 3.5s
+show p7 3.5s
+hide p7 4s
+show p8 4s
+hide p8 4.5s
+show p9 4.5s
+hide p9 5s
+show p10 5s
+
+color bar 5s #3c9aff>#3cff9a
+sfx 0s click
+sfx 5s success
+```

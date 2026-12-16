@@ -1,0 +1,59 @@
+```
+reel 640x360 11.5s bg=#0e1726 poster=6 font="Inter, sans-serif"
+
+# Title
+text title 320,42 "Which plan fits you?" size=26 weight=700 fill=#ffffff anchor=middle
+
+# Plan A card
+rect cardA 80,70 220x220 r=14 fill=#1d2b4a stroke=#33476e width=2
+text aName 190,110 "Plan A" size=24 weight=700 fill=#ffffff anchor=middle in=cardA
+text aPrice 190,148 "$9 / month" size=18 fill=#9fb3d9 anchor=middle in=cardA
+icon aI1 110,188 check size=20 stroke=#3cff9a in=cardA
+text aF1 130,194 "10 GB storage" size=16 fill=#dfe7f5 in=cardA
+icon aI2 110,222 x size=20 stroke=#ff6b6b in=cardA
+text aF2 130,228 "Daily backups" size=16 fill=#7c8aa8 in=cardA
+icon aI3 110,256 x size=20 stroke=#ff6b6b in=cardA
+text aF3 130,262 "Priority support" size=16 fill=#7c8aa8 in=cardA
+
+# Plan B card (glow ring and badge are parts of it)
+rect cardB 340,70 220x220 r=14 fill=#1d2b4a stroke=#33476e width=2
+rect glow 334,64 232x232 r=18 fill=none stroke=#3cff9a width=3 in=cardB
+text bName 450,110 "Plan B" size=24 weight=700 fill=#ffffff anchor=middle in=cardB
+text bPrice 450,148 "$15 / month" size=18 fill=#9fb3d9 anchor=middle in=cardB
+icon bI1 370,188 check size=20 stroke=#3cff9a in=cardB
+text bF1 390,194 "100 GB storage" size=16 fill=#dfe7f5 in=cardB
+icon bI2 370,222 check size=20 stroke=#3cff9a in=cardB
+text bF2 390,228 "Daily backups" size=16 fill=#dfe7f5 in=cardB
+icon bI3 370,256 check size=20 stroke=#3cff9a in=cardB
+text bF3 390,262 "Priority support" size=16 fill=#dfe7f5 in=cardB
+rect badge 390,57 120x26 r=13 fill=#3cff9a in=cardB
+text badgeT 450,75 "Recommended" size=13 weight=700 fill=#0e1726 anchor=middle in=badge
+
+# Intro
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+fade cardA 0.4s..0.9s
+move cardA 0.4s..0.9s from=0,20
+fade cardB 0.7s..1.2s
+move cardB 0.7s..1.2s from=0,20
+sfx 0.4s pop
+sfx 0.7s pop
+say 0.5s "Here are two options side by side: Plan A and Plan B."
+
+# Highlight Plan B
+hide glow 0s
+hide badge 0s
+show glow 3.6s
+pulse glow 3.6s..11.5s period=1 min=0.25
+scale cardB 3.6s..4.1s 1..1.05 ease=back
+color cardB 3.6s..4.1s #33476e>#3cff9a prop=stroke
+show badge 3.8s
+scale badge 3.8s..4.2s 0..1 ease=back
+sfx 3.6s chime
+say 3.7s "Plan B costs a little more, but it adds daily backups, ten times the storage, and priority support."
+
+# Verdict
+color aName 8.6s..9.1s #ffffff>#7c8aa8
+sfx 8.6s success
+say 8.9s "For most teams, Plan B is the better choice."
+```

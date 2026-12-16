@@ -1,0 +1,42 @@
+```
+reel 640x360 11s bg=#0e1726 poster=9
+text head 320,50 "Get started in 3 steps" size=26 weight=700 anchor=middle fill=#ffffff
+fade head 0s..0.5s
+move head 0s..0.5s from=0,-12
+
+# Card 1
+rect c1 20,85 180x170 r=14 fill=#1d2b4a
+circle n1 50,115 16 fill=#3cff9a in=c1
+text n1t 50,121 "1" size=18 weight=700 anchor=middle fill=#0e1726 in=c1
+icon i1 110,170 user size=52 stroke=#8fb4ff in=c1
+text l1 110,235 "Create account" size=17 weight=700 anchor=middle fill=#ffffff in=c1
+fade c1 0.6s..1.1s
+move c1 0.6s..1.3s from=0,30
+sfx 0.6s pop
+say 0.8s "First, create your free account."
+
+# Card 2
+rect c2 220,85 180x170 r=14 fill=#1d2b4a
+circle n2 250,115 16 fill=#3cff9a in=c2
+text n2t 250,121 "2" size=18 weight=700 anchor=middle fill=#0e1726 in=c2
+icon i2 310,170 gear size=52 stroke=#8fb4ff in=c2
+text l2 310,235 "Connect tools" size=17 weight=700 anchor=middle fill=#ffffff in=c2
+fade c2 3.8s..4.3s
+move c2 3.8s..4.5s from=0,30
+sfx 3.8s pop
+say 4s "Next, connect the tools you already use."
+spin i2 4.3s..8s 90
+
+# Card 3
+rect c3 420,85 180x170 r=14 fill=#1d2b4a
+circle n3 450,115 16 fill=#3cff9a in=c3
+text n3t 450,121 "3" size=18 weight=700 anchor=middle fill=#0e1726 in=c3
+icon i3 510,170 check size=52 stroke=#3cff9a in=c3
+text l3 510,235 "Launch" size=17 weight=700 anchor=middle fill=#ffffff in=c3
+fade c3 7s..7.5s
+scale c3 7s..7.7s 0.85..1 ease=back
+sfx 7s pop
+say 7.2s "Finally, launch and you are ready to go."
+draw i3 7.5s..8.5s
+sfx 8.6s success
+```

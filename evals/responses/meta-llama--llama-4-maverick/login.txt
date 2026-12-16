@@ -1,0 +1,16 @@
+```
+reel 360x640 4s bg=#f0f0f0 poster=1
+rect button 180,300 100x40 r=8 fill=#3b82f6
+text btn-txt 180,320 "Log in" size=16 weight=500 fill=#fff in=button
+circle ripple 180,320 4 fill=#fff in=button op=0.4
+move button 0.5s..0.7s y=310..300 ease=out
+move button 0.7s..0.9s y=300..310 ease=in
+sfx 0.6s click
+scale ripple 0.6s..1.2s 1..40 ease=out
+fade ripple 0.6s..1.2s
+rect toast 180,500 160x40 r=8 fill=#333 op=0.8
+text toast-txt 180,520 "Welcome back" size=16 fill=#fff in=toast
+fade toast 1.2s..1.5s
+fade toast-txt 1.2s..1.5s
+say 1.4s "Welcome back."
+```

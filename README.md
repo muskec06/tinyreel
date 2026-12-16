@@ -117,7 +117,9 @@ What a model has to write for the same scene. The right column is the compiler's
 | request-flow | 577 | 2,461 | 4.3× | 56.8 KB |
 | **total** | **5,130** | **18,299** | **3.6×** | |
 
-Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,200 tokens and is read once per conversation. Reproduce: `npm run bench`.
+**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 151 of 160 answers compile, all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol; most warnings are a voice line that starts before the last one ends. Whole run: $1.66 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
+
+Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,300 tokens and is read once per conversation. Reproduce: `npm run bench`.
 
 ## Quick start
 

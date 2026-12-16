@@ -1,0 +1,14 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2
+text title 320,170 "Hello" size=56 weight=700 anchor=middle fill=#ffffff
+text tag 320,215 "Welcome aboard" size=20 anchor=middle fill=#8fb3ff
+line rule 260,190 380,190 stroke=#3cff9a width=3 cap=round
+fade title 0.3s..1.2s
+move title 0.3s..1.2s from=0,20
+draw rule 1s..1.6s
+fade tag 1.4s..2s
+move tag 1.4s..2s from=0,12
+sfx 0.3s whoosh vol=0.5
+say 0.6s "Hello!"
+say 1.6s "Welcome aboard."
+```

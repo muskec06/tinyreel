@@ -1,0 +1,53 @@
+```
+reel 640x360 12s bg=#0e1726 poster=11 font="Inter, sans-serif"
+
+# Editor window
+rect win 60,40 520x260 r=12 fill=#16213a stroke=#2a3a60 width=1
+rect bar 60,40 520x30 r=12 fill=#1f2d4d in=win
+circle d1 82,55 5 fill=#ff5f57 in=win
+circle d2 100,55 5 fill=#febc2e in=win
+circle d3 118,55 5 fill=#28c840 in=win
+text fname 320,60 "greet.py" size=13 anchor=middle fill=#8aa0c8 in=win
+
+# The code
+code src 90,100 "names = ['Ada', 'Linus', 'Grace']\nfor n in names:\n    print(f'Hi, {n}!')" size=18 lh=1.6 lang=none fill=#e6edf7 in=win
+
+# Output panel
+line sep 80,200 560,200 stroke=#2a3a60 width=1 in=win
+text outlabel 90,225 "Output" size=13 weight=700 fill=#8aa0c8 in=win
+text o1 90,255 "Hi, Ada!" size=17 font=mono fill=#3cff9a in=win
+text o2 230,255 "Hi, Linus!" size=17 font=mono fill=#3cff9a in=win
+text o3 390,255 "Hi, Grace!" size=17 font=mono fill=#3cff9a in=win
+
+# Window enters
+fade win 0s..0.5s
+move win 0s..0.7s from=0,20
+
+# Typing the three lines
+type src 0.8s..3.8s cursor
+sfx 0.9s click vol=0.4
+sfx 1.5s click vol=0.4
+sfx 2.2s click vol=0.4
+sfx 2.9s click vol=0.4
+sfx 3.6s click vol=0.4
+
+# Output section appears
+fade sep 4s..4.4s
+draw sep 4s..4.6s
+fade outlabel 4.2s..4.6s
+
+# Voice explains
+say 4.3s "This loop walks through the list of names."
+say 7.2s "For each one, it prints a greeting: Hi Ada, Hi Linus, Hi Grace."
+
+# Printed lines pop in as they're named
+fade o1 9.2s..9.5s
+move o1 9.2s..9.6s from=0,12
+sfx 9.2s pop vol=0.5
+fade o2 9.9s..10.2s
+move o2 9.9s..10.3s from=0,12
+sfx 9.9s pop vol=0.5
+fade o3 10.6s..10.9s
+move o3 10.6s..11s from=0,12
+sfx 10.6s pop vol=0.5
+```

@@ -1,0 +1,6 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 font="JetBrains Mono, monospace"
+code c 120,100 "a = 1\nb = 2\nprint(a + b)" size=20 lh=1.5
+type c 0.5s..2.5s cursor
+say 3s "This code prints the sum of a and b, which is 3."
+```

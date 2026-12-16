@@ -1,0 +1,30 @@
+```
+reel 640x360 8s bg=#0b1f2e poster=6 sub=light
+text title 320,60 "Where does our water go?" size=26 weight=700 anchor=middle fill=#e8f4ff
+rect track 60,150 520x50 r=25 fill=#173247
+rect bar 60,150 364x50 r=25 fill=#2fb6ff
+icon drop 90,110 cloud size=0 stroke=#2fb6ff
+text pct 320,250 "70%" size=48 weight=700 anchor=middle fill=#3cff9a
+text lbl 320,285 "used for farming" size=20 anchor=middle fill=#9fc3d9
+text z 60,135 "0%" size=14 anchor=start fill=#9fc3d9
+text h 580,135 "100%" size=14 anchor=end fill=#9fc3d9
+
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-20
+fade track 0.4s..1s
+fade z 0.4s..1s
+fade h 0.4s..1s
+
+scale bar 2s..5s 0..1 axis=x origin=60,175 ease=inout
+fade bar 2s..2.1s
+fade pct 4.6s..5.4s
+scale pct 4.6s..5.4s 0..1 ease=back
+fade lbl 5.2s..6s
+move lbl 5.2s..6s from=0,15
+color bar 4.9s #2fb6ff>#3cff9a
+
+sfx 0.4s pop
+notes 2s C4,E4,G4,C5,E5,G5 0.45 wave=tri vol=0.3
+sfx 5s success
+say 1.2s "Around seventy percent of the world's fresh water is used for farming."
+```

@@ -1,0 +1,27 @@
+```
+reel 640x360 6s bg=#0e1726 poster=4
+
+# Logo mark: a ring that draws itself, with a dot popping in at its center
+circle ring 230,160 52 fill=none stroke=#6ea8ff width=6 cap=round
+circle core 230,160 14 fill=#3cff9a
+
+# The name, to the right of the mark
+text name 304,180 "Nova" size=64 weight=800 fill=#ffffff anchor=start
+
+# 1. The ring draws itself
+draw ring 0.2s..1.6s ease=inout
+sfx 0.2s whoosh vol=0.5
+
+# 2. The core pops in once the ring closes
+scale core 1.5s..1.9s 0..1 ease=back
+sfx 1.5s pop
+
+# 3. The name slides in from the left
+fade name 2s..2.6s
+move name 2s..2.8s from=-80,0
+sfx 2s whoosh vol=0.4
+sfx 2.7s chime vol=0.6
+
+# 4. Ring color settles into the brand color
+color ring 3s..3.8s #6ea8ff>#3cff9a prop=stroke
+```

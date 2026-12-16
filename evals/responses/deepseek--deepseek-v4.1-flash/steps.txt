@@ -1,0 +1,60 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 sub=light
+
+text head 320,50 "Get started in 3 steps" size=22 weight=700 anchor=middle fill=#e8eefc
+fade head 0s..0.6s
+move head 0s..0.6s from=0,-14
+
+# --- Step 1 ---
+rect c1 40,90 170x150 r=14 fill=#1d2b4a
+circle b1 74,124 18 fill=#3cff9a in=c1
+text n1 74,124 "1" size=20 weight=700 anchor=middle fill=#0e1726 in=c1
+text t1 56,172 "Sign up" size=17 weight=700 fill=#e8eefc in=c1
+text s1 56,198 "Create your account" size=12 fill=#8fa3c8 in=c1
+move c1 0.3s..1s from=0,40
+fade c1 0.3s..0.8s
+fade b1 0.3s..0.8s
+fade n1 0.3s..0.8s
+fade t1 0.3s..0.8s
+fade s1 0.3s..0.8s
+sfx 0.3s pop
+
+# --- Step 2 ---
+rect c2 235,90 170x150 r=14 fill=#1d2b4a
+circle b2 269,124 18 fill=#5aa9ff in=c2
+text n2 269,124 "2" size=20 weight=700 anchor=middle fill=#0e1726 in=c2
+text t2 251,172 "Connect" size=17 weight=700 fill=#e8eefc in=c2
+text s2 251,198 "Link your data" size=12 fill=#8fa3c8 in=c2
+move c2 1.5s..2.2s from=0,40
+fade c2 1.5s..2s
+fade b2 1.5s..2s
+fade n2 1.5s..2s
+fade t2 1.5s..2s
+fade s2 1.5s..2s
+sfx 1.5s pop
+
+# --- Step 3 ---
+rect c3 430,90 170x150 r=14 fill=#1d2b4a
+circle b3 464,124 18 fill=#ffb454 in=c3
+text n3 464,124 "3" size=20 weight=700 anchor=middle fill=#0e1726 in=c3
+text t3 446,172 "Invite team" size=17 weight=700 fill=#e8eefc in=c3
+text s3 446,198 "Add your teammates" size=12 fill=#8fa3c8 in=c3
+move c3 2.7s..3.4s from=0,40
+fade c3 2.7s..3.2s
+fade b3 2.7s..3.2s
+fade n3 2.7s..3.2s
+fade t3 2.7s..3.2s
+fade s3 2.7s..3.2s
+sfx 2.7s pop
+
+# --- settle ---
+pulse b1 5s..8s period=1.2 min=0.6
+pulse b2 5s..8s period=1.2 min=0.6
+pulse b3 5s..8s period=1.2 min=0.6
+
+say 0.6s "Step one: sign up in seconds."
+say 1.8s "Step two: connect your data."
+say 3.0s "Step three: invite your team."
+say 4.6s "That's it — you're ready to go."
+sfx 4.6s chime
+```

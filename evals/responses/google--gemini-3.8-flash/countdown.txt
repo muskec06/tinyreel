@@ -1,0 +1,51 @@
+```reel
+reel 640x360 4.5s bg=#090d16 poster=0
+
+# Backdrop dial
+circle base 320,165 80 fill=#0e1726 stroke=#1e293b width=4
+circle spinring 320,165 80 fill=none stroke=#fbbf24 width=4 dash=16,10
+spin spinring 0s..4.5s 240
+color spinring 1s #fbbf24>#fb923c prop=stroke
+color spinring 2s #fb923c>#f87171 prop=stroke
+color spinring 3s #f87171>#4ade80 prop=stroke
+
+# Expanding burst on GO!
+circle burst 320,165 80 fill=none stroke=#4ade80 width=6
+hide burst 0s
+show burst 3s
+scale burst 3s..3.7s 1..2 ease=out
+fade burst 3.1s..3.7s 1..0 ease=out
+
+# Countdown numbers & GO
+text n3 320,198 "3" size=96 weight=900 fill=#fbbf24 anchor=middle
+fade n3 0s..0.15s
+scale n3 0s..0.35s 0..1 ease=back
+hide n3 0.95s
+
+text n2 320,198 "2" size=96 weight=900 fill=#fb923c anchor=middle
+fade n2 1s..1.15s
+scale n2 1s..1.35s 0..1 ease=back
+hide n2 1.95s
+
+text n1 320,198 "1" size=96 weight=900 fill=#f87171 anchor=middle
+fade n1 2s..2.15s
+scale n1 2s..2.35s 0..1 ease=back
+hide n1 2.95s
+
+text go 320,200 "GO!" size=104 weight=900 fill=#4ade80 anchor=middle
+fade go 3s..3.15s
+scale go 3s..3.45s 0..1 ease=back
+
+# Sound effects & subtitles
+sfx 0s beep
+sub 0s..1s "3..."
+
+sfx 1s beep
+sub 1s..2s "2..."
+
+sfx 2s beep
+sub 2s..3s "1..."
+
+sfx 3s success
+sub 3s..4.5s "GO!"
+```

@@ -1,0 +1,42 @@
+```
+reel 640x360 14s bg=#0e1726 poster=7 sub=light
+text title 320,45 "Which plan fits?" size=28 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+
+rect planA 60,75 240x205 r=14 fill=#1d2b4a
+text aName 180,112 "Plan A" size=24 weight=700 anchor=middle fill=#ffffff in=planA
+text aPrice 180,160 "$10/mo" size=32 weight=700 anchor=middle fill=#8fb4ff in=planA
+text aF1 180,205 "Up to 5 users" size=17 anchor=middle fill=#c9d6ee in=planA
+text aF2 180,238 "Email support" size=17 anchor=middle fill=#c9d6ee in=planA
+
+rect planB 340,75 240x205 r=14 fill=#1d2b4a
+text bName 460,112 "Plan B" size=24 weight=700 anchor=middle fill=#ffffff in=planB
+text bPrice 460,160 "$25/mo" size=32 weight=700 anchor=middle fill=#3cff9a in=planB
+text bF1 460,205 "Unlimited users" size=17 anchor=middle fill=#c9d6ee in=planB
+text bF2 460,238 "24/7 support" size=17 anchor=middle fill=#c9d6ee in=planB
+
+rect glowB 340,75 240x205 r=14 fill=none stroke=#3cff9a width=4
+hide glowB 0s
+show glowB 5s
+pulse glowB 5s..14s period=1 min=0.25
+
+rect badge 405,62 110x26 r=13 fill=#3cff9a
+text badgeT 460,80 "Best value" size=14 weight=700 anchor=middle fill=#0e1726 in=badge
+scale badge 5s..5.6s 0..1 ease=back
+fade badge 5s..5.3s
+
+fade planA 0.6s..1.2s
+move planA 0.6s..1.2s from=-50,0
+fade planB 1s..1.6s
+move planB 1s..1.6s from=50,0
+
+sfx 0.6s pop
+sfx 1s pop
+sfx 5s chime
+
+say 0.4s "Let's compare two plans."
+say 2.2s "Plan A is cheap, and fine for a small team."
+say 5.2s "Plan B costs more, but it gives you unlimited users and round the clock support."
+say 10.6s "If your team is growing, B is worth it."
+```

@@ -1,0 +1,30 @@
+reel 640x360 6s bg=#0e1726 poster=4
+text title 320,45 "Four Months at a Glance" size=26 weight=700 anchor=middle fill=#f2f6ff
+line grid1 110,178 550,178 stroke=#263750 width=1
+line grid2 110,94 550,94 stroke=#263750 width=1
+line baseline 110,262 550,262 stroke=#61728e width=2
+rect jan 138,178 64x84 r=5 fill=#66a8ff
+rect feb 248,136 64x126 r=5 fill=#66a8ff
+rect mar 358,199 64x63 r=5 fill=#66a8ff
+rect apr 468,94 64x168 r=5 fill=#52e6aa
+text janLabel 170,289 "Jan" size=17 anchor=middle fill=#c7d4e8
+text febLabel 280,289 "Feb" size=17 anchor=middle fill=#c7d4e8
+text marLabel 390,289 "Mar" size=17 anchor=middle fill=#c7d4e8
+text aprLabel 500,289 "Apr" size=17 anchor=middle fill=#c7d4e8
+text janValue 170,166 "12" size=20 weight=700 anchor=middle fill=#f2f6ff
+text febValue 280,124 "18" size=20 weight=700 anchor=middle fill=#f2f6ff
+text marValue 390,187 "9" size=20 weight=700 anchor=middle fill=#f2f6ff
+text aprValue 500,82 "24" size=22 weight=700 anchor=middle fill=#52e6aa
+scale jan 0.4s..0.95s 0..1 axis=y origin=170,262
+scale feb 1s..1.55s 0..1 axis=y origin=280,262
+scale mar 1.6s..2.15s 0..1 axis=y origin=390,262
+scale apr 2.2s..2.85s 0..1 axis=y origin=500,262
+fade janValue 0.85s..1s
+fade febValue 1.45s..1.6s
+fade marValue 2.05s..2.2s
+fade aprValue 2.75s..2.95s
+sfx 0.95s pop vol=0.2
+sfx 1.55s pop vol=0.2
+sfx 2.15s pop vol=0.2
+sfx 2.85s chime vol=0.25
+say 3.2s "April was the best month, with twenty-four."

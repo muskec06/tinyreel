@@ -1,0 +1,28 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2.5
+
+# Card with cloud icon, temperature and label
+rect card 190,80 260x170 r=16 fill=#1d2b4a stroke=#2e4470 width=2
+text city 320,115 "Today" size=16 weight=600 anchor=middle fill=#8fa6cc in=card
+icon cloud 265,180 cloud size=72 stroke=#cfe0ff width=3 in=card
+text temp 385,195 "18°C" size=44 weight=700 anchor=middle fill=#ffffff in=card
+text cond 385,225 "Mild · Cloudy" size=14 anchor=middle fill=#8fa6cc in=card
+
+# Card slides up and fades in
+move card 0s..0.8s from=0,40
+fade card 0s..0.5s
+
+# Cloud pops in, then drifts gently
+scale cloud 0.4s..0.9s 0..1 ease=back
+move cloud 1s..5s from=-4,0 to=4,0 ease=inout
+
+# Temperature and label stagger in
+fade temp 0.7s..1.1s
+move temp 0.7s..1.1s from=0,15
+fade cond 1s..1.4s
+move cond 1s..1.4s from=0,10
+
+sfx 0.4s whoosh vol=0.4
+sfx 0.7s pop vol=0.6
+say 0.8s "Mild and cloudy today."
+```

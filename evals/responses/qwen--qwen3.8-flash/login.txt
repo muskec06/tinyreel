@@ -1,0 +1,36 @@
+reel 640x360 6s bg=#0e1726 poster=4 sub=light font="Inter, sans-serif"
+
+rect screen 40,30 560x280 r=18 fill=#101d33
+rect btn 260,150 120x48 r=12 fill=#3b82f6
+text btnLabel 320,182 "Log in" size=18 weight=700 fill=#ffffff anchor=middle in=btn
+
+circle tapDot 320,174 12 fill=#ffffff op=0.95
+circle ripple 320,174 70 fill=#ffffff op=0.28
+
+rect toast 170,250 300x56 r=14 fill=#16a34a
+icon toastIcon 200,278 check size=28 stroke=#ffffff in=toast
+text toastText 340,285 "Welcome back" size=20 weight=700 fill=#ffffff anchor=middle in=toast
+
+move screen 0s..0.7s from=0,20
+fade screen 0s..0.7s
+
+move btn 0.4s..1.0s from=0,20
+fade btn 0.4s..1.0s
+fade btnLabel 0.4s..1.0s
+
+scale tapDot 1.9s..2.1s 0..1 origin=320,174 ease=out
+hide tapDot 2.25s
+
+scale ripple 2.0s..2.8s 0..1 origin=320,174 ease=out
+hide ripple 2.85s
+
+color btn 2.0s..2.2s #3b82f6>#2563eb
+
+move toast 3.0s..3.5s from=0,30 to=0,0 ease=out
+fade toast 3.0s..3.5s
+fade toastText 3.0s..3.5s
+fade toastIcon 3.0s..3.5s
+
+sfx 2.0s click
+sfx 3.0s success
+say 3.2s "Welcome back." nosub voice=en-us rate=160

@@ -1,0 +1,24 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+rect card 140,100 360x150 r=14 fill=#1d2b4a stroke=#2f4470 width=2
+icon ic 200,175 x size=44 stroke=#ffffff in=card
+text title 250,170 "Login failed" size=26 weight=700 fill=#ffffff in=card
+text msg 250,200 "Incorrect password" size=16 fill=#cfd8ee in=card
+
+move card 0s..0.7s from=0,40
+fade card 0s..0.5s
+
+# shake (offsets add up to zero)
+move card 1.2s..1.3s to=12,0 ease=linear
+move card 1.3s..1.4s to=-24,0 ease=linear
+move card 1.4s..1.5s to=24,0 ease=linear
+move card 1.5s..1.6s to=-24,0 ease=linear
+move card 1.6s..1.7s to=12,0 ease=linear
+
+color card 1.2s..1.5s #1d2b4a>#c62839
+color card 1.2s..1.5s #2f4470>#ff6b78 prop=stroke
+pulse ic 2.2s..6s period=1 min=0.5
+
+sfx 1.2s error
+say 1.8s "Check your password."
+```

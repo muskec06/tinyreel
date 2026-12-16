@@ -1,0 +1,58 @@
+```reel
+reel 640x360 8s bg=#0e1726 font="Inter, sans-serif"
+
+text title 320,48 "Request & Response Flow" size=18 weight=700 anchor=middle fill=#f8fafc
+fade title 0s..0.6s
+
+line wire1 170,160 270,160 stroke=#223152 width=4 dash=6,6 cap=round
+draw wire1 0.3s..0.9s
+
+line wire2 370,160 470,160 stroke=#223152 width=4 dash=6,6 cap=round
+draw wire2 0.6s..1.2s
+
+rect card_user 70,105 100x110 r=16 fill=#18233c stroke=#2e3f68 width=2
+fade card_user 0.1s..0.5s
+scale card_user 0.1s..0.5s 0..1 ease=back
+icon ico_user 120,145 user size=36 stroke=#60a5fa width=2 in=card_user
+text txt_user 120,192 "Client" size=13 weight=600 anchor=middle fill=#94a3b8 in=card_user
+
+rect card_server 270,105 100x110 r=16 fill=#18233c stroke=#2e3f68 width=2
+fade card_server 0.3s..0.7s
+scale card_server 0.3s..0.7s 0..1 ease=back
+icon ico_server 320,145 server size=36 stroke=#a78bfa width=2 in=card_server
+text txt_server 320,192 "Server" size=13 weight=600 anchor=middle fill=#94a3b8 in=card_server
+
+rect card_db 470,105 100x110 r=16 fill=#18233c stroke=#2e3f68 width=2
+fade card_db 0.5s..0.9s
+scale card_db 0.5s..0.9s 0..1 ease=back
+icon ico_db 520,145 database size=36 stroke=#34d399 width=2 in=card_db
+text txt_db 520,192 "Database" size=13 weight=600 anchor=middle fill=#94a3b8 in=card_db
+
+say 0.4s "A client sends a request across the network."
+circle req 120,160 8 fill=#38bdf8
+fade req 1.0s..1.2s
+move req 1.2s..2.1s from=0,0 to=200,0 ease=inout
+sfx 1.2s whoosh
+sfx 2.1s beep
+
+say 2.6s "The server handles it and queries the database."
+move req 2.6s..3.5s from=0,0 to=200,0 ease=inout
+sfx 2.6s whoosh
+sfx 3.5s chime
+fade req 3.6s..3.8s 1..0
+
+color card_db 3.5s..3.8s #18233c>#13332e
+color card_db 4.2s..4.6s #13332e>#18233c
+
+say 4.8s "Data is fetched, and sent right back to the user."
+circle res 520,160 8 fill=#34d399
+fade res 4.4s..4.6s
+move res 4.6s..5.5s from=0,0 to=-200,0 ease=inout
+sfx 4.6s whoosh
+sfx 5.5s beep
+
+move res 5.8s..6.7s from=0,0 to=-200,0 ease=inout
+sfx 5.8s whoosh
+sfx 6.7s success
+fade res 7.2s..7.6s 1..0
+```

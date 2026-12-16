@@ -1,0 +1,33 @@
+```
+reel 640x360 8s bg=#0e1726 poster=7
+
+line axis 100,180 540,180 stroke=#3b4a6b width=3 cap=round
+draw axis 0s..1s
+
+circle d1 120,180 10 fill=#3cff9a
+text y1 120,145 "2020" size=20 weight=700 anchor=middle fill=#ffffff
+text l1 120,215 "Idea" size=16 anchor=middle fill=#9fb3d1
+scale d1 1s..1.5s 0..1 ease=back
+fade y1 1s..1.5s 0..1
+fade l1 1.2s..1.7s 0..1
+move l1 1.2s..1.7s from=0,10
+sfx 1s pop
+
+circle d2 320,180 10 fill=#3cff9a
+text y2 320,145 "2022" size=20 weight=700 anchor=middle fill=#ffffff
+text l2 320,215 "Launch" size=16 anchor=middle fill=#9fb3d1
+scale d2 3s..3.5s 0..1 ease=back
+fade y2 3s..3.5s 0..1
+fade l2 3.2s..3.7s 0..1
+move l2 3.2s..3.7s from=0,10
+sfx 3s pop
+
+circle d3 520,180 10 fill=#3cff9a
+text y3 520,145 "2024" size=20 weight=700 anchor=middle fill=#ffffff
+text l3 520,215 "Scale" size=16 anchor=middle fill=#9fb3d1
+scale d3 5s..5.5s 0..1 ease=back
+fade y3 5s..5.5s 0..1
+fade l3 5.2s..5.7s 0..1
+move l3 5.2s..5.7s from=0,10
+sfx 5s pop
+```

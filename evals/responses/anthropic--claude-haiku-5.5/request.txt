@@ -1,0 +1,54 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+icon user_i 100,140 user size=56 stroke=#cfe3ff
+icon srv 320,140 server size=56 stroke=#cfe3ff
+icon db 540,140 database size=56 stroke=#cfe3ff
+text l1 100,200 "You" size=14 anchor=middle fill=#9fb3d1
+text l2 320,200 "Server" size=14 anchor=middle fill=#9fb3d1
+text l3 540,200 "Database" size=14 anchor=middle fill=#9fb3d1
+
+fade user_i 0.2s..0.8s
+move user_i 0.2s..0.8s from=0,20
+fade srv 0.6s..1.2s
+move srv 0.6s..1.2s from=0,20
+fade db 1.0s..1.6s
+move db 1.0s..1.6s from=0,20
+fade l1 0.4s..1.0s
+fade l2 0.8s..1.4s
+fade l3 1.2s..1.8s
+
+line a1 130,150 290,150 stroke=#5b7bb0 width=3
+line a2 350,150 510,150 stroke=#5b7bb0 width=3
+draw a1 1.8s..2.2s
+draw a2 3.4s..3.8s
+
+circle q1 130,150 6 fill=#3cff9a
+show q1 2.1s
+move q1 2.2s..3.0s to=160,0
+hide q1 3.1s
+
+circle q2 350,150 6 fill=#3cff9a
+show q2 3.5s
+move q2 3.6s..4.4s to=160,0
+hide q2 4.5s
+
+circle r1 510,150 6 fill=#ffb84d
+show r1 5.0s
+move r1 5.0s..5.8s to=-160,0
+hide r1 5.9s
+
+circle r2 350,150 6 fill=#ffb84d
+show r2 6.0s
+move r2 6.0s..6.8s to=-220,0
+hide r2 6.9s
+
+sfx 2.2s whoosh
+sfx 3.6s whoosh
+sfx 5.0s whoosh
+
+say 0.4s "Every request starts with a user."
+say 2.6s "It travels to the server."
+say 4.2s "The server asks the database."
+say 6.4s "The answer travels back."
+```

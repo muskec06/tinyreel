@@ -1,0 +1,20 @@
+```reel
+reel 640x360 5s bg=#0b1329 poster=2
+
+# Weather Card
+rect card 200,68 240x164 r=18 fill=#131f37 stroke=#223559 width=1.5
+text city 320,98 "TODAY" size=11 weight=600 fill=#64748b anchor=middle in=card
+icon wcloud 262,142 cloud size=50 stroke=#93c5fd width=2.5 in=card
+text temp 362,148 "18°C" size=38 weight=700 fill=#f8fafc anchor=middle in=card
+text cond 320,198 "Mild & Cloudy" size=14 weight=500 fill=#94a3b8 anchor=middle in=card
+
+# Animations
+move card 0.2s..0.9s from=0,30 ease=back
+fade card 0.2s..0.6s
+move wcloud 1.2s..2.4s from=0,0 to=0,-5 ease=inout
+move wcloud 2.4s..3.6s from=0,-5 to=0,0 ease=inout
+
+# Sound & Voice
+sfx 0.3s chime
+say 0.8s "Mild and cloudy today."
+```

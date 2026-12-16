@@ -1,0 +1,17 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light
+rect win 60,50 520x240 r=10 fill=#1d2b4a
+rect bar 60,50 520x26 r=10 fill=#2a3b5f
+code src 90,92 "name = \"tinyreel\"\nfor i in range(3):\n    print(i, name)" size=16 lh=1.6 fill=#e6edf7
+fade win 0s..0.4s
+move win 0s..0.6s from=0,20
+type src 0.6s..3s cursor
+text o1 90,200 "0 tinyreel" font=mono size=16 fill=#3cff9a
+text o2 90,224 "1 tinyreel" font=mono size=16 fill=#3cff9a
+text o3 90,248 "2 tinyreel" font=mono size=16 fill=#3cff9a
+fade o1 3.2s..3.5s
+fade o2 3.5s..3.8s
+fade o3 3.8s..4.1s
+sfx 3.2s click
+say 4.4s "The loop runs three times, once for each number from zero to two, and prints the number next to the name."
+```

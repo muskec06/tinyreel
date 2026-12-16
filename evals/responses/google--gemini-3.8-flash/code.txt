@@ -1,0 +1,29 @@
+```reel
+reel 640x360 8s bg=#0b0f19 poster=3
+
+# Code Editor Window
+rect win 100,45 440,165 r=10 fill=#1e293b stroke=#334155 width=1
+circle d1 122,62 5 fill=#ef4444 in=win
+circle d2 136,62 5 fill=#f59e0b in=win
+circle d3 150,62 5 fill=#10b981 in=win
+text wtitle 320,66 "main.py" size=12 fill=#94a3b8 anchor=middle font=mono in=win
+
+code py 122,98 "numbers = [1, 2, 3]\ntotal = sum(numbers)\nprint(f'Sum: {total}')" size=14 lh=1.6 fill=#f8fafc in=win
+
+# Console Output Card
+rect term 100,225 440,65 r=8 fill=#090d16 stroke=#38bdf8 width=1
+text prompt 122,250 "$ python main.py" size=12 fill=#64748b font=mono in=term
+text output 122,274 "Sum: 6" size=14 weight=700 fill=#38bdf8 font=mono in=term
+
+# Animations
+fade win 0s..0.4s
+move win 0s..0.5s from=0,-20
+type py 0.6s..3.2s cursor
+
+fade term 3.4s..3.7s
+move term 3.4s..3.7s from=0,15 ease=back
+sfx 3.4s pop
+
+# Voiceover
+say 3.8s "The sum function calculates the total, printing out Sum: 6."
+```

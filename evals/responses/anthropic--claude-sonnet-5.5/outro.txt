@@ -1,0 +1,17 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3
+text title 320,150 "Thanks for watching" size=36 weight=700 anchor=middle fill=#ffffff
+rect btn 230,190 180x52 r=26 fill=#ff3b3b
+poly play "262,205 262,227 280,216" fill=#ffffff in=btn
+text label 345,224 "Subscribe" size=20 weight=700 anchor=middle fill=#ffffff in=btn
+
+fade title 0.2s..0.9s
+move title 0.2s..0.9s from=0,20
+scale btn 1s..1.5s 0..1 ease=back
+move btn 2s..2.25s from=0,0 to=0,-24 ease=out
+move btn 2.25s..2.6s from=0,0 to=0,24 ease=in
+
+say 0.3s "Thanks for watching!"
+sfx 1s whoosh
+sfx 2.6s pop
+```

@@ -1,0 +1,66 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=2 font="Inter, sans-serif"
+
+# Title
+text title 320,40 "Monthly Performance" size=18 weight=700 fill=#f8fafc anchor=middle
+
+# Grid & Axis
+line grid2 130,110 510,110 stroke=#1e293b width=1 dash=4,4
+line grid1 130,185 510,185 stroke=#1e293b width=1 dash=4,4
+line axis 130,260 510,260 stroke=#334155 width=2
+
+text y2 120,114 "20" size=11 weight=600 fill=#64748b anchor=end
+text y1 120,189 "10" size=11 weight=600 fill=#64748b anchor=end
+text y0 120,264 "0" size=11 weight=600 fill=#64748b anchor=end
+
+# Month labels
+text m1 185,284 "Jan" size=13 weight=600 fill=#94a3b8 anchor=middle
+text m2 275,284 "Feb" size=13 weight=600 fill=#94a3b8 anchor=middle
+text m3 365,284 "Mar" size=13 weight=600 fill=#94a3b8 anchor=middle
+text m4 455,284 "Apr" size=13 weight=700 fill=#f8fafc anchor=middle
+
+# Bars (12, 18, 9, 24)
+rect b1 161,170 48x90 r=6 fill=#38bdf8
+rect b2 251,125 48x135 r=6 fill=#38bdf8
+rect b3 341,192 48x68 r=6 fill=#38bdf8
+rect b4 431,80 48x180 r=6 fill=#38bdf8
+
+# Value badges above bars
+text v1 185,156 "12" size=13 weight=700 fill=#f8fafc anchor=middle
+text v2 275,111 "18" size=13 weight=700 fill=#f8fafc anchor=middle
+text v3 365,178 "9" size=13 weight=700 fill=#f8fafc anchor=middle
+text v4 455,66 "24" size=15 weight=800 fill=#f8fafc anchor=middle
+
+# Best month pill badge
+rect badge 425,24 60x22 r=11 fill=#10b981
+text badge_txt 455,39 "BEST" size=10 weight=800 fill=#ffffff anchor=middle in=badge
+
+# Animations - Bar 1 (Jan)
+scale b1 0.4s..0.9s 0..1 axis=y origin=185,260 ease=back
+fade v1 0.7s..1.0s
+sfx 0.4s pop
+
+# Animations - Bar 2 (Feb)
+scale b2 1.0s..1.5s 0..1 axis=y origin=275,260 ease=back
+fade v2 1.3s..1.6s
+sfx 1.0s pop
+
+# Animations - Bar 3 (Mar)
+scale b3 1.6s..2.1s 0..1 axis=y origin=365,260 ease=back
+fade v3 1.9s..2.2s
+sfx 1.6s pop
+
+# Animations - Bar 4 (Apr)
+scale b4 2.2s..2.8s 0..1 axis=y origin=455,260 ease=back
+fade v4 2.5s..2.8s
+sfx 2.2s chime
+
+# Highlight April as the best month
+color b4 3.0s..3.5s #38bdf8>#10b981
+scale badge 3.1s..3.6s 0..1 origin=455,35 ease=back
+fade badge 3.1s..3.3s
+sfx 3.2s success
+
+# Voiceover
+say 3.0s "April was our best month yet, surging to twenty-four."
+```

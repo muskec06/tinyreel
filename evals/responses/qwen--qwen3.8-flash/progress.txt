@@ -1,0 +1,38 @@
+reel 640x360 6s bg=#0e1726 poster=3 font="Inter, sans-serif"
+
+rect card 100,120 440x120 r=16 fill=#1d2b4a
+text title 320,155 "Uploading" size=22 weight=700 anchor=middle fill=#e6edf7 in=card
+
+rect track 120,180 400x16 r=8 fill=#273653 in=card
+rect fill 120,180 400x16 r=8 fill=#3cff9a in=card
+scale fill 0s..5s 0..1 axis=x origin=120,188 ease=linear
+
+text pct0 320,215 "0%" size=18 anchor=middle fill=#9fb0c9 in=card
+text pct20 320,215 "20%" size=18 anchor=middle fill=#9fb0c9 in=card
+text pct40 320,215 "40%" size=18 anchor=middle fill=#9fb0c9 in=card
+text pct60 320,215 "60%" size=18 anchor=middle fill=#9fb0c9 in=card
+text pct80 320,215 "80%" size=18 anchor=middle fill=#9fb0c9 in=card
+text pct100 320,215 "100%" size=18 anchor=middle fill=#3cff9a in=card
+
+hide pct0 1s
+
+hide pct20 0s
+show pct20 1s
+hide pct20 2s
+
+hide pct40 0s
+show pct40 2s
+hide pct40 3s
+
+hide pct60 0s
+show pct60 3s
+hide pct60 4s
+
+hide pct80 0s
+show pct80 4s
+hide pct80 5s
+
+hide pct100 0s
+show pct100 5s
+
+sfx 5s success

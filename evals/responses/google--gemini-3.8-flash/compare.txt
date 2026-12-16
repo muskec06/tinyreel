@@ -1,0 +1,49 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3.5 sub=light font="Inter, sans-serif"
+
+# Heading
+text head 320,44 "Compare Your Options" size=18 weight=700 fill=#94a3b8 anchor=middle
+fade head 0.1s..0.5s
+
+# Plan A (Standard)
+rect cardA 65,80 230x196 r=16 fill=#111827 stroke=#1f2937 width=2
+text txtPlanA 180,120 "Plan A" size=20 weight=700 fill=#94a3b8 anchor=middle in=cardA
+text priceA 180,144 "$19 / month" size=13 fill=#64748b anchor=middle in=cardA
+line divA 95,162 265,162 stroke=#1f2937 width=1 in=cardA
+icon icA1 106,192 check size=14 stroke=#64748b in=cardA
+text txA1 124,196 "Standard Speed" size=13 fill=#94a3b8 in=cardA
+icon icA2 106,228 check size=14 stroke=#64748b in=cardA
+text txA2 124,232 "Basic Support" size=13 fill=#94a3b8 in=cardA
+
+move cardA 0.4s..0.9s from=0,35 ease=out
+fade cardA 0.4s..0.8s
+sfx 0.4s pop
+
+# Plan B (Recommended)
+rect cardB 345,80 230x196 r=16 fill=#0f213d stroke=#2563eb width=2
+rect badgeB 410,68 100x24 r=12 fill=#2563eb in=cardB
+text badgeTxtB 460,84 "POPULAR" size=10 weight=700 fill=#ffffff anchor=middle in=cardB
+text txtPlanB 460,120 "Plan B" size=20 weight=700 fill=#60a5fa anchor=middle in=cardB
+text priceB 460,144 "$49 / month" size=13 fill=#93c5fd anchor=middle in=cardB
+line divB 375,162 545,162 stroke=#1e3a6a width=1 in=cardB
+icon icB1 386,192 check size=14 stroke=#38bdf8 in=cardB
+text txB1 404,196 "10x Ultra Speed" size=13 weight=600 fill=#f8fafc in=cardB
+icon icB2 386,228 check size=14 stroke=#38bdf8 in=cardB
+text txB2 404,232 "Unlimited Scale" size=13 weight=600 fill=#f8fafc in=cardB
+
+move cardB 0.7s..1.2s from=0,35 ease=out
+fade cardB 0.7s..1.1s
+sfx 0.7s pop
+
+# Highlight and Pulse on Plan B
+rect glowB 340,75 240x206 r=20 fill=none stroke=#38bdf8 width=3 in=cardB
+fade glowB 0s..0.1s 0
+fade glowB 2.8s..3.2s 0..1
+pulse glowB 3.2s..7.5s period=1 min=0.25
+scale cardB 2.9s..3.3s 1..1.03 origin=460,178 ease=back
+
+# Voiceover
+say 0.5s "While Plan A covers the basics..."
+sfx 2.9s chime
+say 3.0s "Plan B gives you ten times the speed and unlimited scale."
+```

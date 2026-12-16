@@ -1,0 +1,24 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+rect card1 100,100 200x120 r=12 fill=#1d2b4a
+text num1 120,120 "1" size=24 weight=700 in=card1
+text t1 200,120 "Step one" size=20 in=card1
+sub 1s..2s "Get started with our app"
+
+rect card2 320,100 200x120 r=12 fill=#1d2b4a in=card1
+text num2 340,120 "2" size=24 weight=700 in=card2
+text t2 420,120 "Step two" size=20 in=card2
+move card2 2s..2.5s from=0,20
+fade card2 2s..2.5s
+sub 2.5s..3.5s "Explore our features"
+
+rect card3 540,100 200x120 r=12 fill=#1d2b4a in=card1
+text num3 560,120 "3" size=24 weight=700 in=card3
+text t3 620,120 "Step three" size=20 in=card3
+move card3 3.5s..4s from=0,20
+fade card3 3.5s..4s
+sub 4s..5s "Start achieving your goals"
+
+move card1 0s..1s from=0,60
+fade card1 0s..0.8s
+```

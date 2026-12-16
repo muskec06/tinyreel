@@ -1,0 +1,52 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 font="Inter, sans-serif"
+
+# Header
+text title 320,46 "Get started in 3 steps" size=24 weight=700 fill=#ffffff anchor=middle
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-15
+
+# Step 1
+rect card1 40,78 170x180 r=14 fill=#1d2b4a stroke=#2f4470 width=2
+circle badge1 125,110 18 fill=#4f8cff in=card1
+text num1 125,117 "1" size=18 weight=700 fill=#ffffff anchor=middle in=badge1
+icon ic1 125,168 user size=44 stroke=#9fc0ff in=card1
+text t1 125,228 "Create account" size=16 weight=600 fill=#e6eeff anchor=middle in=card1
+fade card1 0.5s..1s
+move card1 0.5s..1.2s from=0,30
+scale badge1 0.8s..1.3s 0..1 ease=back
+color badge1 3s..3.4s #4f8cff>#3cff9a
+
+# Step 2
+rect card2 235,78 170x180 r=14 fill=#1d2b4a stroke=#2f4470 width=2
+circle badge2 320,110 18 fill=#4f8cff in=card2
+text num2 320,117 "2" size=18 weight=700 fill=#ffffff anchor=middle in=badge2
+icon ic2 320,168 gear size=44 stroke=#9fc0ff in=card2
+text t2 320,228 "Set preferences" size=16 weight=600 fill=#e6eeff anchor=middle in=card2
+fade card2 3s..3.5s
+move card2 3s..3.7s from=0,30
+scale badge2 3.3s..3.8s 0..1 ease=back
+color badge2 5.5s..5.9s #4f8cff>#3cff9a
+
+# Step 3
+rect card3 430,78 170x180 r=14 fill=#1d2b4a stroke=#2f4470 width=2
+circle badge3 515,110 18 fill=#4f8cff in=card3
+text num3 515,117 "3" size=18 weight=700 fill=#ffffff anchor=middle in=badge3
+icon ic3 515,168 code size=44 stroke=#9fc0ff in=card3
+text t3 515,228 "Start building" size=16 weight=600 fill=#e6eeff anchor=middle in=card3
+fade card3 5.5s..6s
+move card3 5.5s..6.2s from=0,30
+scale badge3 5.8s..6.3s 0..1 ease=back
+color badge3 7.8s..8.2s #4f8cff>#3cff9a
+
+# Sounds
+sfx 0.8s pop
+sfx 3.3s pop
+sfx 5.8s pop
+sfx 7.8s success vol=0.6
+
+# Subtitles
+sub 0.6s..2.8s "Step 1: Sign up with your email."
+sub 3.1s..5.3s "Step 2: Pick your settings."
+sub 5.6s..8.8s "Step 3: Jump in and start building!"
+```

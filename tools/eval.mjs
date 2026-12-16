@@ -5,9 +5,11 @@
 // How well do models write tinyreel? Scores saved model answers to the briefs in evals/prompts.jsonl.
 //   node tools/eval.mjs [--write]          score evals/responses/<model>/<id>.txt (or .reel); --write -> bench/EVAL.md
 //   node tools/eval.mjs --brief <id>       print the system prompt + brief to send to a model by hand
+//   node tools/eval.mjs --live --model a/b,c/d [--max-usd 5]
+//       ask models through OpenRouter (key in OPENROUTER_API_KEY), save answers + usage, stop at the spend limit.
+//       Existing answers are kept (delete one to ask again). Node 22 behind a proxy: NODE_USE_ENV_PROXY=1.
 // An answer is "valid" when it parses and compiles, "clean" when it also has no warnings.
-// Live API calls are not part of this file yet: they need the owner's choice of API, models and spend limit.
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getEncoding } from 'js-tiktoken';
@@ -56,6 +58,49 @@ export async function scoreModel(dir, briefs) {
   };
 }
 
+/** Folder name for a model id: "openai/gpt-x" -> "openai--gpt-x". */
+export const modelDir = (id) => id.replace(/[^\w.-]+/g, '--');
+
+/** Ask each model for each brief once, one request at a time so the spend limit holds; returns dollars spent. */
+async function live(models, briefs, maxUsd) {
+  const system = readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
+  const key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
+  let spent = 0;
+  for (const model of models) {
+    const dir = join(ROOT, 'evals/responses', modelDir(model)), uf = join(dir, 'usage.json');
+    mkdirSync(dir, { recursive: true });
+    const usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model, answers: {} };
+    for (const b of briefs) {
+      if (existsSync(join(dir, `${b.id}.txt`))) continue;
+      if (spent >= maxUsd) { console.error(`spend limit $${maxUsd} reached`); return spent; }
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, temperature: 0, max_tokens: 8000, usage: { include: true },
+          messages: [{ role: 'system', content: system }, { role: 'user', content: b.brief }] }),
+      });
+      const j = await res.json().catch(() => ({}));
+      const c = j.choices?.[0], text = c?.message?.content || ''; // empty answer (e.g. thinking ran out of tokens) scores as a failure
+      if (!res.ok || !c) { console.error(`${model}/${b.id}: ${res.status} ${JSON.stringify(j.error || j).slice(0, 200)}`); continue; }
+      const u = j.usage || {}, cost = +(u.cost || 0);
+      spent += cost;
+      writeFileSync(join(dir, `${b.id}.txt`), text.trimEnd() + '\n');
+      usage.answers[b.id] = { prompt: u.prompt_tokens, completion: u.completion_tokens, cost: +cost.toFixed(6), finish: c.finish_reason };
+      writeFileSync(uf, JSON.stringify(usage, null, 1) + '\n');
+      console.error(`${model}/${b.id}: ${u.completion_tokens} tokens, $${cost.toFixed(4)} (total $${spent.toFixed(3)})`);
+    }
+  }
+  return spent;
+}
+
+/** Dollars spent on a model's saved answers (from usage.json), or '' when they came from elsewhere. */
+function cost(dir) {
+  const f = join(dir, 'usage.json');
+  if (!existsSync(f)) return '';
+  const usd = Object.values(JSON.parse(readFileSync(f, 'utf8')).answers).reduce((a, x) => a + (x.cost || 0), 0);
+  return '$' + usd.toFixed(3);
+}
+
 async function main() {
   const args = process.argv.slice(2), briefs = loadBriefs();
   const bi = args.indexOf('--brief');
@@ -65,21 +110,26 @@ async function main() {
     console.log(`${readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8')}\n---\n${b.brief}`);
     return;
   }
+  if (args.includes('--live')) {
+    const mi = args.indexOf('--model'), ui = args.indexOf('--max-usd');
+    if (mi < 0) throw new Error('--live needs --model <openrouter id>[,<id>...]');
+    console.error(`spent $${(await live(args[mi + 1].split(','), briefs, ui >= 0 ? +args[ui + 1] : 5)).toFixed(3)}`);
+  }
   const base = join(ROOT, 'evals/responses');
   const models = existsSync(base) ? readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : [];
-  const lines = ['| model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer |', '| --- | ---: | ---: | ---: | ---: | ---: |'];
+  const lines = ['| model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |'];
   const notes = [];
   for (const m of models) {
     const s = await scoreModel(join(base, m), briefs);
-    lines.push(`| ${m} | ${s.answered}/${briefs.length} | ${s.valid} | ${s.clean} | ${s.tokens} | ${s.warnings} |`);
+    lines.push(`| ${m} | ${s.answered}/${briefs.length} | ${s.valid} | ${s.clean} | ${s.tokens} | ${s.warnings} | ${cost(join(base, m))} |`);
     for (const r of s.rows) if (!r.missing && !r.clean) notes.push(`- ${m}/${r.id}: ${r.error || r.warnings[0]}`);
   }
-  if (!models.length) lines.push('| (no saved answers yet) | | | | | |');
+  if (!models.length) lines.push('| (no saved answers yet) | | | | | | |');
   const md = lines.join('\n');
   console.log(md);
   if (notes.length) console.log(`\n${notes.length} answers with errors or warnings`);
   if (args.includes('--write')) {
-    writeFileSync(join(ROOT, 'bench/EVAL.md'), `# Model eval\n\n${briefs.length} briefs in evals/prompts.jsonl; answers in evals/responses/<model>/. Valid = compiles; clean = no warnings. Tokenizer: o200k_base.\nRegenerate with \`node tools/eval.mjs --write\`.\n\n${md}\n${notes.length ? `\n## First problem per answer\n\n${notes.join('\n')}\n` : ''}`);
+    writeFileSync(join(ROOT, 'bench/EVAL.md'), `# Model eval\n\n${briefs.length} briefs in evals/prompts.jsonl; answers in evals/responses/<model>/. Valid = compiles; clean = no warnings (voice lengths estimated at 0.36 s a word, no voice engine). Tokenizer: o200k_base. Live answers: OpenRouter, temperature 0, ai/SYSTEM_PROMPT.md as the system message, one pass.\nRegenerate with \`node tools/eval.mjs --write\`.\n\n${md}\n${notes.length ? `\n## First problem per answer\n\n${notes.join('\n')}\n` : ''}`);
   }
 }
 

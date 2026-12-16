@@ -1,0 +1,46 @@
+```
+reel 640x360 6.5s bg=#0e1726 poster=3 sub=light
+
+rect track 120,200 400x16 r=8 fill=#1d2b4a
+rect fill 120,200 400x16 r=8 fill=#3cff9a
+circle dot 520,208 6 fill=#eafff4
+
+text label 120,178 "Uploading" size=18 weight=600 fill=#8fa3c8 anchor=start
+text done 120,178 "Complete" size=18 weight=600 fill=#3cff9a anchor=start
+text p0 520,178 "0%" size=26 weight=700 fill=#3cff9a anchor=end
+text p25 520,178 "25%" size=26 weight=700 fill=#3cff9a anchor=end
+text p50 520,178 "50%" size=26 weight=700 fill=#3cff9a anchor=end
+text p75 520,178 "75%" size=26 weight=700 fill=#3cff9a anchor=end
+text p100 520,178 "100%" size=26 weight=700 fill=#3cff9a anchor=end
+
+fade track 0s..0.4s
+fade dot 0s..0.4s
+fade label 0s..0.4s
+scale fill 0.3s..5.3s 0..1 axis=x origin=120,208 ease=linear
+move dot 0.3s..5.3s from=-400,0 to=0,0 ease=linear
+
+hide done 0s
+hide p0 0s
+hide p25 0s
+hide p50 0s
+hide p75 0s
+hide p100 0s
+show p0 0.3s
+hide p0 1.55s
+show p25 1.55s
+hide p25 2.8s
+show p50 2.8s
+hide p50 4.05s
+show p75 4.05s
+hide p75 5.3s
+show p100 5.3s
+hide label 5.3s
+show done 5.3s
+
+sfx click 1.55s
+sfx click 2.8s
+sfx click 4.05s
+sfx success 5.3s
+say 0.4s "Uploading your file."
+say 5.5s "Upload complete."
+```

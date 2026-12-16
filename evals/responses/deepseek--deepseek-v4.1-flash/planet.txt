@@ -1,0 +1,59 @@
+```
+reel 640x360 8s bg=#0a0f1e poster=2 sub=light audio=music
+
+# starfield
+circle st1 70,54 1.6 fill=#9fb6e0
+circle st2 150,110 1.2 fill=#7f96c4
+circle st3 520,70 1.8 fill=#9fb6e0
+circle st4 580,150 1.2 fill=#7f96c4
+circle st5 100,270 1.4 fill=#8fa8d8
+circle st6 560,290 1.6 fill=#8fa8d8
+circle st7 250,40 1.2 fill=#7f96c4
+circle st8 400,318 1.3 fill=#7f96c4
+
+# sun
+circle glow 320,180 62 fill=#ff9d3c op=0.10
+circle glow2 320,180 46 fill=#ffb347 op=0.18
+circle sun 320,180 30 fill=#ffd76a
+
+# orbit path
+circle orbit 320,180 110 fill=none stroke=#24365c width=1 dash=3,7
+
+# pivot the planet rides on
+circle pivot 320,180 0.5 fill=none
+
+# planet + its little moon
+circle planet 430,180 9 fill=#5ac8fa in=pivot
+circle moonpivot 430,180 0.5 fill=none in=pivot
+circle moon 448,180 3 fill=#c9d6ee in=moonpivot
+
+# caption
+text cap 320,44 "one orbit · 8 seconds" size=13 fill=#6b7fa8 anchor=middle
+
+# motion
+pulse glow 0s..8s period=2.5 min=0.35
+pulse glow2 0s..8s period=2.5 min=0.5
+scale sun 0s..0.7s 0..1 ease=back
+draw orbit 0.3s..1.3s
+fade planet 0.9s..1.5s
+fade moon 1.1s..1.6s
+fade cap 1.6s..2.6s
+spin pivot 0s..8s 360
+spin moonpivot 0s..8s 360
+
+fade st1 0.2s..1s
+fade st2 0.4s..1.2s
+fade st3 0.3s..1.1s
+fade st4 0.5s..1.3s
+fade st5 0.6s..1.4s
+fade st6 0.7s..1.5s
+fade st7 0.8s..1.6s
+fade st8 0.9s..1.7s
+pulse st1 1.5s..8s period=1.8 min=0.25
+pulse st3 1.5s..8s period=2.2 min=0.25
+pulse st6 1.5s..8s period=2.0 min=0.25
+
+# soft music
+notes 0.4s C5,E5,G5,C6,E6,C6,G5,E5 0.45 wave=tri vol=0.3
+notes 4.0s C5,E5,G5,C6,G5,E5,C5,- 0.45 wave=tri vol=0.3
+```

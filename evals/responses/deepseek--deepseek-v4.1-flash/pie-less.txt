@@ -1,0 +1,20 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 sub=light
+text title 80,110 "Where does our water go?" size=22 weight=600 fill=#8fa3c8
+rect track 80,170 480x44 r=22 fill=#1d2b4a
+rect fill 80,170 480x44 r=22 fill=#3cff9a
+text pct 416,146 "70%" size=36 weight=700 fill=#3cff9a anchor=middle
+text lbl 416,246 "farming" size=20 weight=600 fill=#8fa3c8 anchor=middle
+move title 0s..0.6s from=0,-12
+fade title 0s..0.5s
+move track 0.2s..0.8s from=0,20
+fade track 0.2s..0.7s
+scale fill 0.6s..2.4s 0..0.7 origin=80,192 ease=out
+move pct 2.0s..2.6s from=0,10
+fade pct 2.0s..2.5s
+move lbl 2.2s..2.8s from=0,10
+fade lbl 2.2s..2.7s
+sfx 2.4s chime
+say 0.6s "70% of our fresh water goes to farming."
+say 4.8s "Most of it."
+```

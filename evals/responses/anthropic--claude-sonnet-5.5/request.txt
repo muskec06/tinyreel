@@ -1,0 +1,61 @@
+```
+reel 640x360 8.5s bg=#0e1726 poster=7 sub=light
+text title 320,60 "What happens on a request" size=24 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.5s
+
+icon user 100,150 user size=64 stroke=#cfe3ff
+text ul 100,215 "User" size=16 anchor=middle fill=#9db4d8 in=user
+icon server 320,150 server size=64 stroke=#cfe3ff
+text sl 320,215 "Server" size=16 anchor=middle fill=#9db4d8 in=server
+icon db 540,150 database size=64 stroke=#cfe3ff
+text dl 540,215 "Database" size=16 anchor=middle fill=#9db4d8 in=db
+
+fade user 0.2s..0.6s
+scale user 0.2s..0.7s 0..1 ease=back
+fade server 0.5s..0.9s
+scale server 0.5s..1s 0..1 ease=back
+fade db 0.8s..1.2s
+scale db 0.8s..1.3s 0..1 ease=back
+
+line l1 140,150 280,150 stroke=#2c3f66 width=3 dash=4,6
+line l2 360,150 500,150 stroke=#2c3f66 width=3 dash=4,6
+draw l1 1.3s..1.8s
+draw l2 1.5s..2s
+
+circle p1 140,150 8 fill=#5ab0ff
+fade p1 2s..2.05s
+move p1 2s..3s to=140,0 ease=inout
+hide p1 3.05s
+
+circle p2 360,150 8 fill=#5ab0ff
+fade p2 3.5s..3.55s
+move p2 3.5s..4.5s to=140,0 ease=inout
+hide p2 4.55s
+
+circle p3 500,150 8 fill=#3cff9a
+fade p3 5.3s..5.35s
+move p3 5.3s..6.3s to=-140,0 ease=inout
+hide p3 6.35s
+
+circle p4 280,150 8 fill=#3cff9a
+fade p4 6.6s..6.65s
+move p4 6.6s..7.6s to=-140,0 ease=inout
+hide p4 7.65s
+
+pulse user 7.6s..8.5s period=0.6 min=0.5
+
+sfx 0.2s pop
+sfx 0.5s pop
+sfx 0.8s pop
+sfx 2s whoosh vol=0.5
+sfx 3.5s whoosh vol=0.5
+sfx 5.3s whoosh vol=0.5
+sfx 6.6s whoosh vol=0.5
+sfx 7.6s success
+
+say 0.6s "A user makes a request."
+say 2.2s "It reaches the server."
+say 3.6s "The server asks the database."
+say 5.4s "The data comes back."
+say 6.7s "And the user sees the page."
+```

@@ -1,0 +1,15 @@
+```
+reel 640x360 8s bg=#0b1020 poster=2 audio=music
+circle glow 320,180 70 fill=#ffb347 op=0.15
+circle sun 320,180 40 fill=#ffcc33
+circle orbit 320,180 100 stroke=#2a3757 width=1 fill=none dash=4,6
+circle planet 320,80 12 fill=#4fc3f7
+circle moon 320,80 4 fill=#e1f5fe op=0.8 in=planet
+fade glow 0s..1s
+fade sun 0s..1s
+fade orbit 0.3s..1.2s
+fade planet 0.3s..1.2s
+pulse glow 1s..8s period=2 min=0.1
+spin planet 0s..8s 360 origin=320,180 ease=linear
+notes 0s C4,E4,G4,C5,-,G4,E4,C4 1 wave=tri vol=0.25
+```

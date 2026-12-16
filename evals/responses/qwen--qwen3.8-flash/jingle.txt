@@ -1,0 +1,11 @@
+reel 640x360 4s bg=#0e1726 poster=0 audio=music
+circle glow 320,180 72 fill=#101f36 stroke=#203a5f width=4
+scale glow 0s..0.7s 0..1 ease=back
+fade glow 0s..0.5s
+notes 0.2s C5,E5,G5,C6 0.2 wave=bell vol=0.85
+path check "M275 180 L305 210 L365 150" fill=none stroke=#3cff9a width=10 cap=round join=round
+hide check 0s
+show check 2.55s
+draw check 2.6s..3.7s
+tone 3.7s C6 0.25 wave=bell vol=0.8
+color glow 3.7s #101f36>#173550

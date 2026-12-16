@@ -1,0 +1,21 @@
+reel 640x360 7s bg=#0e1726 poster=4 font="Inter, sans-serif"
+text title 320,69 "Two plans, one choice" size=30 weight=700 anchor=middle fill=#f4f7ff
+rect cardA 56,108 248x180 r=16 fill=#1b2940 stroke=#53647d width=2
+text labelA 80,150 "Plan A" size=26 weight=700 fill=#f4f7ff in=cardA
+text stepsA 80,198 "4 steps" size=32 weight=700 fill=#f4f7ff in=cardA
+text detailA 80,238 "Same result" size=17 fill=#b7c4d8 in=cardA
+rect cardB 336,108 248x180 r=16 fill=#15352f stroke=#367a67 width=2
+rect highlight 336,108 248x180 r=16 fill=none stroke=#65f2b7 width=3 in=cardB
+text labelB 360,150 "Plan B" size=26 weight=700 fill=#f4f7ff in=cardB
+icon checkB 549,140 check size=25 stroke=#65f2b7 in=cardB
+text stepsB 360,198 "2 steps" size=32 weight=700 fill=#65f2b7 in=cardB
+text detailB 360,238 "Same result" size=17 fill=#c6ded6 in=cardB
+fade title 0s..0.35s
+fade cardA 0.2s..0.6s
+move cardA 0.2s..0.65s from=0,18
+fade cardB 0.45s..0.85s
+move cardB 0.45s..0.9s from=0,18
+show highlight 1s
+pulse highlight 1s..7s period=1.3 min=0.25
+sfx 1s chime vol=0.25
+say 1.3s "Go with Plan B. It gets the same result in two steps instead of four." rate=155

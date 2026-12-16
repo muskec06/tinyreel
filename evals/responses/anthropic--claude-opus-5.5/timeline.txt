@@ -1,0 +1,54 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 font="Inter, sans-serif"
+
+# Title
+text title 320,60 "Our Journey" size=26 weight=700 fill=#e8eefc anchor=middle
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+
+# Timeline axis
+line axis 100,180 540,180 stroke=#3a4d75 width=4 cap=round
+draw axis 0.4s..1.4s ease=inout
+
+# 2020
+circle d1 140,180 11 fill=#3cff9a stroke=#0e1726 width=3
+text y1 140,150 "2020" size=20 weight=700 fill=#3cff9a anchor=middle
+text l1 140,218 "The idea" size=15 fill=#b8c4e0 anchor=middle
+scale d1 1.2s..1.6s 0..1 ease=back
+fade y1 1.4s..1.8s
+move y1 1.4s..1.8s from=0,12
+fade l1 1.6s..2s
+move l1 1.6s..2s from=0,12
+sfx 1.2s pop
+
+# 2022
+circle d2 320,180 11 fill=#5ab8ff stroke=#0e1726 width=3
+text y2 320,150 "2022" size=20 weight=700 fill=#5ab8ff anchor=middle
+text l2 320,218 "First launch" size=15 fill=#b8c4e0 anchor=middle
+scale d2 3.6s..4s 0..1 ease=back
+fade y2 3.8s..4.2s
+move y2 3.8s..4.2s from=0,12
+fade l2 4s..4.4s
+move l2 4s..4.4s from=0,12
+sfx 3.6s pop
+
+# 2024
+circle d3 500,180 11 fill=#ffb84d stroke=#0e1726 width=3
+text y3 500,150 "2024" size=20 weight=700 fill=#ffb84d anchor=middle
+text l3 500,218 "Growing fast" size=15 fill=#b8c4e0 anchor=middle
+scale d3 6s..6.4s 0..1 ease=back
+fade y3 6.2s..6.6s
+move y3 6.2s..6.6s from=0,12
+fade l3 6.4s..6.8s
+move l3 6.4s..6.8s from=0,12
+sfx 6s pop
+
+# Highlight the latest point
+pulse d3 7s..9s period=1 min=0.4
+
+# Voice
+say 1.2s "In 2020, it all started with an idea."
+say 3.6s "In 2022, we had our first launch."
+say 6s "And by 2024, we were growing fast."
+notes 7.8s C5,E5,G5 0.15 wave=bell vol=0.4
+```

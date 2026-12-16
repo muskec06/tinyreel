@@ -1,0 +1,13 @@
+reel 640x360 8s bg=#0e1726 poster=4
+text title 92,72 "Python in three lines" size=27 weight=700 fill=#eef5ff
+rect editor 92,96 456x140 r=14 fill=#192740 stroke=#344766 width=1
+code script 116,134 "name = \"Ada\"\ngreeting = f\"Hello, {name}!\"\nprint(greeting)" size=19 lh=1.6 lang=none fill=#d6eaff
+type script 0.3s..3.5s cursor
+rect output 92,250 456x48 r=10 fill=#13332f
+text label 112,280 "OUTPUT" size=13 weight=700 fill=#83c9b4
+text result 195,281 "Hello, Ada!" size=20 font=mono fill=#dcfff0
+fade output 3.7s..4s
+fade label 3.7s..4s
+fade result 3.7s..4s
+sfx 3.7s pop vol=0.2
+say 4s "It prints Hello, Ada! The f-string puts the name into the greeting." rate=165

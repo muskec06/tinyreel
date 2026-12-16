@@ -1,0 +1,52 @@
+```
+reel 640x360 7.2s bg=#0b1220 poster=2 sub=light font="Inter, sans-serif"
+
+# traffic light body
+rect housing 270,20 100x270 r=22 fill=#161e2e stroke=#2b3a55 width=3
+rect pole 310,285 20x35 r=4 fill=#1a2233 in=housing
+
+# unlit lamps
+circle rbase 320,70 30 fill=#2a1a1c in=housing
+circle ybase 320,155 30 fill=#2a2410 in=housing
+circle gbase 320,240 30 fill=#12261a in=housing
+
+# glow behind each lamp
+circle rglow 320,70 42 fill=#ff3b30 in=housing
+circle yglow 320,155 42 fill=#ffcc00 in=housing
+circle gglow 320,240 42 fill=#2ecc71 in=housing
+
+# lit lamps
+circle rlit 320,70 30 fill=#ff3b30 in=housing
+circle ylit 320,155 30 fill=#ffcc00 in=housing
+circle glit 320,240 30 fill=#2ecc71 in=housing
+
+move housing 0s..0.7s from=0,50 ease=out
+fade housing 0s..0.5s
+
+# red: 0.8s -> 2.8s
+fade rglow 0.8s..1.0s 0..0.35
+hide rglow 2.8s
+fade rlit 0.8s..1.0s 0..1
+hide rlit 2.8s
+scale rlit 0.8s..1.0s 0.8..1 ease=back
+
+# yellow: 2.8s -> 4.8s
+fade yglow 2.8s..3.0s 0..0.35
+hide yglow 4.8s
+fade ylit 2.8s..3.0s 0..1
+hide ylit 4.8s
+scale ylit 2.8s..3.0s 0.8..1 ease=back
+
+# green: 4.8s -> on
+fade gglow 4.8s..5.0s 0..0.35
+fade glit 4.8s..5.0s 0..1
+scale glit 4.8s..5.0s 0.8..1 ease=back
+
+sfx 0.8s click
+sfx 2.8s click
+sfx 4.8s click
+
+say 0.9s "Red light. Stop."
+say 2.9s "Yellow. Get ready."
+say 4.9s "Green. Go!"
+```

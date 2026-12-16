@@ -1,0 +1,14 @@
+```reel
+reel 200x400 8s bg=#333
+rect pole 100,50 20x300 fill=#666
+circle red 100,100 20 fill=#666
+circle yellow 100,200 20 fill=#666
+circle green 100,300 20 fill=#666
+
+color red 0s..2s #666>#f00
+sfx 2s click
+color yellow 2s..4s #666>#ff0
+sfx 4s click
+color green 4s..6s #666>#0f0
+sfx 6s click
+```

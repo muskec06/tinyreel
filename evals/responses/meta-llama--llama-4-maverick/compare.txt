@@ -1,0 +1,13 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+rect box1 120,120 200x120 r=12 fill=#1d2b4a
+text t1 200,180 "Plan A" size=24 weight=600 in=box1
+rect box2 360,120 200x120 r=12 fill=#1d2b4a
+text t2 440,180 "Plan B" size=24 weight=600 in=box2
+move box1 0s..0.8s from=-40,0
+move box2 0s..0.8s from=40,0
+fade box1 0s..0.5s
+fade box2 0s..0.5s
+pulse box2 1s..6s period=1.5 min=0.7
+say 1.2s "Let's compare the two plans. Plan B stands out because it offers more flexibility."
+```

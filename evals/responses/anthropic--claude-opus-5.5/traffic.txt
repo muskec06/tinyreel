@@ -1,0 +1,40 @@
+```
+reel 640x360 6.5s bg=#0e1726 poster=1
+rect pole 310,300 20x60 fill=#2a3550
+rect housing 270,40 100x260 r=18 fill=#1b2233 stroke=#3a4560 width=3
+circle redoff 320,95 32 fill=#3a1512 in=housing
+circle yeloff 320,170 32 fill=#3a2e0e in=housing
+circle grnoff 320,245 32 fill=#0f3320 in=housing
+circle redglow 320,95 44 fill=#ff3b30 op=0.25 in=housing
+circle redon 320,95 32 fill=#ff3b30 in=housing
+circle yelglow 320,170 44 fill=#ffcc00 op=0.25 in=housing
+circle yelon 320,170 32 fill=#ffcc00 in=housing
+circle grnglow 320,245 44 fill=#34e07a op=0.25 in=housing
+circle grnon 320,245 32 fill=#34e07a in=housing
+
+# red lit 0s..2s
+hide redon 2s
+hide redglow 2s
+
+# yellow lit 2s..4s
+fade yelon 0s..0.01s 0..0
+fade yelglow 0s..0.01s 0..0
+show yelon 2s
+show yelglow 2s
+hide yelon 4s
+hide yelglow 4s
+
+# green lit 4s..6s
+fade grnon 0s..0.01s 0..0
+fade grnglow 0s..0.01s 0..0
+show grnon 4s
+show grnglow 4s
+
+# clicks on each change
+sfx 2s click
+sfx 4s click
+
+sub 0.2s..1.9s "Red: stop"
+sub 2.1s..3.9s "Yellow: get ready"
+sub 4.1s..6.3s "Green: go"
+```

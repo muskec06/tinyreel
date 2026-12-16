@@ -1,0 +1,120 @@
+{
+ "model": "qwen/qwen3.8-flash",
+ "answers": {
+  "hello": {
+   "prompt": 1466,
+   "completion": 584,
+   "cost": 0.000494
+  },
+  "logo": {
+   "prompt": 1475,
+   "completion": 1108,
+   "cost": 0.000742
+  },
+  "countdown": {
+   "prompt": 1471,
+   "completion": 4339,
+   "cost": 0.00226
+  },
+  "bars": {
+   "prompt": 1480,
+   "completion": 4868,
+   "cost": 0.00251
+  },
+  "pie-less": {
+   "prompt": 1476,
+   "completion": 3222,
+   "cost": 0.001736
+  },
+  "traffic": {
+   "prompt": 1473,
+   "completion": 2340,
+   "cost": 0.001321,
+   "finish": "stop"
+  },
+  "ohm": {
+   "prompt": 1475,
+   "completion": 8000,
+   "cost": 0.003981,
+   "finish": "length"
+  },
+  "login": {
+   "prompt": 1468,
+   "completion": 7699,
+   "cost": 0.003839,
+   "finish": "stop"
+  },
+  "request": {
+   "prompt": 1474,
+   "completion": 8000,
+   "cost": 0.003981,
+   "finish": "length"
+  },
+  "code": {
+   "prompt": 1464,
+   "completion": 2744,
+   "cost": 0.001509,
+   "finish": "stop"
+  },
+  "planet": {
+   "prompt": 1463,
+   "completion": 3048,
+   "cost": 0.001652,
+   "finish": "stop"
+  },
+  "weather": {
+   "prompt": 1471,
+   "completion": 2184,
+   "cost": 0.001247,
+   "finish": "stop"
+  },
+  "steps": {
+   "prompt": 1465,
+   "completion": 6629,
+   "cost": 0.003335,
+   "finish": "stop"
+  },
+  "jingle": {
+   "prompt": 1468,
+   "completion": 4003,
+   "cost": 0.002102,
+   "finish": "stop"
+  },
+  "bilingual": {
+   "prompt": 1463,
+   "completion": 2983,
+   "cost": 0.001621,
+   "finish": "stop"
+  },
+  "progress": {
+   "prompt": 1473,
+   "completion": 3424,
+   "cost": 0.00183,
+   "finish": "stop"
+  },
+  "compare": {
+   "prompt": 1475,
+   "completion": 7888,
+   "cost": 0.003929,
+   "finish": "stop"
+  },
+  "timeline": {
+   "prompt": 1479,
+   "completion": 2241,
+   "cost": 0.001275,
+   "finish": "stop"
+  },
+  "error": {
+   "prompt": 1464,
+   "completion": 7910,
+   "cost": 0.003937,
+   "finish": "stop"
+  },
+  "outro": {
+   "prompt": 1472,
+   "completion": 2249,
+   "cost": 0.001278,
+   "finish": "stop"
+  }
+ }
+}

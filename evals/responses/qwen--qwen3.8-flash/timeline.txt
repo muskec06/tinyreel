@@ -1,0 +1,32 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+line tl 80,180 560,180 stroke=#2a3b5c width=4 cap=round
+
+circle d1 120,180 10 fill=#3cff9a
+text y1 120,150 "2020" size=18 weight=700 anchor=middle fill=#e8f1ff
+text l1 120,215 "Start" size=14 anchor=middle fill=#8fa3c7
+
+circle d2 320,180 10 fill=#3cff9a
+text y2 320,150 "2022" size=18 weight=700 anchor=middle fill=#e8f1ff
+text l2 320,215 "Growth" size=14 anchor=middle fill=#8fa3c7
+
+circle d3 520,180 10 fill=#3cff9a
+text y3 520,150 "2024" size=18 weight=700 anchor=middle fill=#e8f1ff
+text l3 520,215 "Launch" size=14 anchor=middle fill=#8fa3c7
+
+draw tl 0s..1s
+
+scale d1 1s..1.4s 0..1 ease=back
+fade y1 1.1s..1.5s
+fade l1 1.2s..1.6s
+sfx 1s pop
+
+scale d2 2.2s..2.6s 0..1 ease=back
+fade y2 2.3s..2.7s
+fade l2 2.4s..2.8s
+sfx 2.2s pop
+
+scale d3 3.4s..3.8s 0..1 ease=back
+fade y3 3.5s..3.9s
+fade l3 3.6s..4.0s
+sfx 3.4s pop

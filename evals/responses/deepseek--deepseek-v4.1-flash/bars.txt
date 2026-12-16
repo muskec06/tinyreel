@@ -1,0 +1,65 @@
+```
+reel 640x360 9s bg=#0e1726 poster=5 sub=light font="Inter, sans-serif"
+
+text title 320,50 "Monthly sales" size=24 weight=700 fill=#e8eefc anchor=middle
+text cap 320,74 "units sold" size=13 fill=#7d90ad anchor=middle
+
+line axis 120,280 520,280 stroke=#2c3e5e width=2 cap=round
+
+rect b1 140,200 60x80 r=6 fill=#2f6fed
+rect b2 240,160 60x120 r=6 fill=#2f6fed
+rect b3 340,220 60x60 r=6 fill=#2f6fed
+rect b4 440,120 60x160 r=6 fill=#2f6fed
+
+text m1 170,302 "Jan" size=14 fill=#8fa3c0 anchor=middle
+text m2 270,302 "Feb" size=14 fill=#8fa3c0 anchor=middle
+text m3 370,302 "Mar" size=14 fill=#8fa3c0 anchor=middle
+text m4 470,302 "Apr" size=14 fill=#8fa3c0 anchor=middle
+
+text v1 170,190 "12" size=16 weight=700 fill=#e8eefc anchor=middle
+text v2 270,150 "18" size=16 weight=700 fill=#e8eefc anchor=middle
+text v3 370,210 "9" size=16 weight=700 fill=#e8eefc anchor=middle
+text v4 470,110 "24" size=16 weight=700 fill=#e8eefc anchor=middle
+
+icon ok 470,86 check size=22 stroke=#3cff9a
+
+fade title 0s..0.4s
+fade cap 0s..0.4s
+draw axis 0s..0.5s
+
+scale b1 0.3s..0.9s 0..1 axis=y origin=170,280 ease=out
+fade b1 0.3s..0.5s
+fade m1 0.5s..0.8s
+fade v1 0.9s..1.2s
+
+scale b2 1.2s..1.8s 0..1 axis=y origin=270,280 ease=out
+fade b2 1.2s..1.4s
+fade m2 1.4s..1.7s
+fade v2 1.8s..2.1s
+
+scale b3 2.1s..2.7s 0..1 axis=y origin=370,280 ease=out
+fade b3 2.1s..2.3s
+fade m3 2.3s..2.6s
+fade v3 2.7s..3.0s
+
+scale b4 3.0s..3.6s 0..1 axis=y origin=470,280 ease=out
+fade b4 3.0s..3.2s
+fade m4 3.2s..3.5s
+fade v4 3.6s..3.9s
+
+color b4 4.2s #2f6fed>#3cff9a
+color v4 4.2s #e8eefc>#3cff9a
+fade ok 4.4s..4.8s
+scale ok 4.4s..4.9s 0..1 ease=back
+
+sfx 0.3s pop
+sfx 1.2s pop
+sfx 2.1s pop
+sfx 3.0s pop
+sfx 4.2s chime
+
+say 0.3s "Four months of numbers."
+say 1.7s "January twelve, February eighteen, March nine."
+say 4.4s "And April, twenty-four."
+say 6.2s "April is the best month."
+```

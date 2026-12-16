@@ -1,0 +1,45 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+text title 320,50 "Two plans, one choice" size=24 weight=700 fill=#eaf2ff anchor=middle
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-16
+
+# --- Plan A ---
+rect cardA 60,90 220x180 r=14 fill=#1d2b4a stroke=#2a3b5e width=1.5
+text nameA 84,132 "Plan A" size=22 weight=700 fill=#eaf2ff in=cardA
+text a1 84,172 "Cheap today" size=15 fill=#8fa3c8 in=cardA
+text a2 84,200 "Slow to ship" size=15 fill=#8fa3c8 in=cardA
+text a3 84,228 "Manual work" size=15 fill=#8fa3c8 in=cardA
+fade cardA 0.3s..0.9s
+move cardA 0.3s..0.9s from=-40,0
+
+# --- Plan B (highlighted) ---
+rect glow 352,82 236x196 r=18 fill=#3cff9a op=0.10
+rect ring 352,82 236x196 r=18 fill=none stroke=#3cff9a width=6
+rect cardB 360,90 220x180 r=14 fill=#1d2b4a stroke=#3cff9a width=2
+rect badge 384,104 104x22 r=11 fill=#3cff9a in=cardB
+text badgeT 436,119 "Recommended" size=11 weight=700 fill=#0e1726 anchor=middle in=badge
+text nameB 384,152 "Plan B" size=22 weight=700 fill=#3cff9a in=cardB
+text b1 384,188 "A bit more cost" size=15 fill=#cfe0ff in=cardB
+text b2 384,214 "Ships in days" size=15 fill=#cfe0ff in=cardB
+text b3 384,240 "Runs itself" size=15 fill=#cfe0ff in=cardB
+icon check 540,120 check size=26 stroke=#3cff9a in=cardB
+fade cardB 0.5s..1.1s
+move cardB 0.5s..1.1s from=40,0
+fade glow 0.5s..1.1s
+move glow 0.5s..1.1s from=40,0
+fade ring 0.5s..1.1s
+move ring 0.5s..1.1s from=40,0
+pulse ring 1.6s..10s period=1.2 min=0.15
+fade check 7.0s..7.5s
+scale check 7.0s..7.5s 0..1 ease=back
+
+sfx 0.3s whoosh
+sfx 0.5s pop
+sfx 7.0s success
+say 0.4s "Two plans, one choice."
+say 2.0s "Plan A is cheap, but slow and manual."
+say 4.6s "Plan B costs more, but ships in days and runs itself."
+say 7.8s "So we're choosing Plan B."
+```

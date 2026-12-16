@@ -1,0 +1,108 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "answers": {
+  "hello": {
+   "prompt": 1387,
+   "completion": 168,
+   "cost": 0.000242
+  },
+  "logo": {
+   "prompt": 1396,
+   "completion": 1295,
+   "cost": 0.000691
+  },
+  "countdown": {
+   "prompt": 1393,
+   "completion": 7242,
+   "cost": 0.001524
+  },
+  "bars": {
+   "prompt": 1397,
+   "completion": 5311,
+   "cost": 0.001272
+  },
+  "pie-less": {
+   "prompt": 1393,
+   "completion": 4289,
+   "cost": 0.001067
+  },
+  "traffic": {
+   "prompt": 1393,
+   "completion": 6679,
+   "cost": 0.001545
+  },
+  "login": {
+   "prompt": 1388,
+   "completion": 7524,
+   "cost": 0.005236
+  },
+  "code": {
+   "prompt": 1359,
+   "completion": 2871,
+   "cost": 0.001863
+  },
+  "planet": {
+   "prompt": 1383,
+   "completion": 4765,
+   "cost": 0.001027
+  },
+  "weather": {
+   "prompt": 1391,
+   "completion": 1573,
+   "cost": 0.001143
+  },
+  "steps": {
+   "prompt": 1384,
+   "completion": 5518,
+   "cost": 0.001311
+  },
+  "jingle": {
+   "prompt": 1388,
+   "completion": 1561,
+   "cost": 0.001055
+  },
+  "bilingual": {
+   "prompt": 1384,
+   "completion": 5775,
+   "cost": 0.003587
+  },
+  "compare": {
+   "prompt": 1395,
+   "completion": 5441,
+   "cost": 0.001297
+  },
+  "timeline": {
+   "prompt": 1393,
+   "completion": 1874,
+   "cost": 0.001067
+  },
+  "error": {
+   "prompt": 1384,
+   "completion": 5308,
+   "cost": 0.001136
+  },
+  "outro": {
+   "prompt": 1392,
+   "completion": 1651,
+   "cost": 0.000406
+  },
+  "ohm": {
+   "prompt": 1368,
+   "completion": 8000,
+   "cost": 0.004819,
+   "finish": "length"
+  },
+  "request": {
+   "prompt": 1393,
+   "completion": 5537,
+   "cost": 0.00368,
+   "finish": "stop"
+  },
+  "progress": {
+   "prompt": 1391,
+   "completion": 4457,
+   "cost": 0.000967,
+   "finish": "stop"
+  }
+ }
+}

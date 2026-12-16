@@ -1,0 +1,30 @@
+reel 640x360 7s bg=#0e1726 poster=5 font="Inter, sans-serif"
+text title 40,62 "Get started" size=34 weight=700 fill=#f8fafc
+
+rect card1 40,112 176x168 r=16 fill=#1d2b43 stroke=#344863 width=1
+circle badge1 70,144 16 fill=#9df0d3 in=card1
+text number1 70,150 "1" size=16 weight=700 anchor=middle fill=#0e1726 in=card1
+text heading1 56,198 "Sign up" size=22 weight=700 fill=#f8fafc in=card1
+text caption1 56,227 "Create your account." size=14 fill=#c0cee0 in=card1
+
+rect card2 232,112 176x168 r=16 fill=#1d2b43 stroke=#344863 width=1
+circle badge2 262,144 16 fill=#9df0d3 in=card2
+text number2 262,150 "2" size=16 weight=700 anchor=middle fill=#0e1726 in=card2
+text heading2 248,198 "Set up" size=22 weight=700 fill=#f8fafc in=card2
+text caption2 248,227 "Pick your preferences." size=14 fill=#c0cee0 in=card2
+
+rect card3 424,112 176x168 r=16 fill=#1d2b43 stroke=#344863 width=1
+circle badge3 454,144 16 fill=#9df0d3 in=card3
+text number3 454,150 "3" size=16 weight=700 anchor=middle fill=#0e1726 in=card3
+text heading3 440,198 "Explore" size=22 weight=700 fill=#f8fafc in=card3
+text caption3 440,227 "Take a quick tour." size=14 fill=#c0cee0 in=card3
+
+fade card1 0.5s..0.85s 0..1
+move card1 0.5s..0.95s from=0,20
+sfx 0.55s pop vol=0.3
+fade card2 1.9s..2.25s 0..1
+move card2 1.9s..2.35s from=0,20
+sfx 1.95s pop vol=0.3
+fade card3 3.3s..3.65s 0..1
+move card3 3.3s..3.75s from=0,20
+sfx 3.35s pop vol=0.3

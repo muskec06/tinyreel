@@ -1,0 +1,48 @@
+```reel
+reel 640x360 4.5s bg=#0b0f19 poster=1
+
+# Header
+text title 320,80 "Account Login" anchor=middle size=14 weight=600 fill=#64748b
+move title 0s..0.4s from=0,-10
+fade title 0s..0.4s
+
+# Password input
+rect input 170,105 300x46 r=8 fill=#141b2d stroke=#334155 width=1.5
+icon lock_ico 192,128 lock size=18 stroke=#64748b in=input
+text dots 212,134 "••••••••••••••" size=18 fill=#cbd5e1 in=input
+move input 0s..0.5s from=0,15
+fade input 0s..0.4s
+
+# Error message card
+rect err 170,165 300x44 r=8 fill=#141b2d stroke=#26334d width=1.5
+icon err_icon 192,187 x size=16 stroke=#64748b in=err
+text err_msg 212,192 "Invalid password. Try again." size=13 weight=600 fill=#94a3b8 in=err
+move err 0.15s..0.6s from=0,15
+fade err 0.15s..0.5s
+
+# Turn red at 1.2s
+color input 1.2s..1.35s #334155>#ef4444 prop=stroke
+color err 1.2s..1.35s #141b2d>#2a1215
+color err 1.2s..1.35s #26334d>#ef4444 prop=stroke
+color err_icon 1.2s..1.35s #64748b>#f87171 prop=stroke
+color err_msg 1.2s..1.35s #94a3b8>#fca5a5
+
+# Shake input and error message
+move input 1.2s..1.28s from=0,0 to=-12,0 ease=linear
+move input 1.28s..1.36s from=0,0 to=22,0 ease=linear
+move input 1.36s..1.44s from=0,0 to=-18,0 ease=linear
+move input 1.44s..1.52s from=0,0 to=14,0 ease=linear
+move input 1.52s..1.60s from=0,0 to=-9,0 ease=linear
+move input 1.60s..1.68s from=0,0 to=3,0 ease=linear
+
+move err 1.2s..1.28s from=0,0 to=-12,0 ease=linear
+move err 1.28s..1.36s from=0,0 to=22,0 ease=linear
+move err 1.36s..1.44s from=0,0 to=-18,0 ease=linear
+move err 1.44s..1.52s from=0,0 to=14,0 ease=linear
+move err 1.52s..1.60s from=0,0 to=-9,0 ease=linear
+move err 1.60s..1.68s from=0,0 to=3,0 ease=linear
+
+# Sound effects & voice
+sfx 1.2s error
+say 1.4s "Check your password."
+```

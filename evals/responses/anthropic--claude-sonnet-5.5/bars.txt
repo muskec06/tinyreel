@@ -1,0 +1,55 @@
+```
+reel 640x360 10s bg=#0e1726 poster=9
+text title 320,44 "Sales per month" size=26 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.5s
+line base 70,290 570,290 stroke=#3a4a6a width=2
+
+rect jan 98,194 70x96 r=6 fill=#4da3ff
+rect feb 223,146 70x144 r=6 fill=#4da3ff
+rect mar 348,218 70x72 r=6 fill=#4da3ff
+rect apr 473,98 70x192 r=6 fill=#4da3ff
+
+text mj 133,314 "Jan" size=16 anchor=middle fill=#9fb0cf
+text mf 258,314 "Feb" size=16 anchor=middle fill=#9fb0cf
+text mm 383,314 "Mar" size=16 anchor=middle fill=#9fb0cf
+text ma 508,314 "Apr" size=16 anchor=middle fill=#9fb0cf
+
+text vj 133,184 "12" size=20 weight=700 anchor=middle fill=#ffffff
+text vf 258,136 "18" size=20 weight=700 anchor=middle fill=#ffffff
+text vm 383,208 "9" size=20 weight=700 anchor=middle fill=#ffffff
+text va 508,88 "24" size=20 weight=700 anchor=middle fill=#ffffff
+text best 508,66 "Best!" size=18 weight=700 anchor=middle fill=#ffd24a
+
+fade mj 0.3s..0.8s
+fade mf 0.3s..0.8s
+fade mm 0.3s..0.8s
+fade ma 0.3s..0.8s
+
+scale jan 2.4s..3.2s 0..1 axis=y origin=133,290
+scale feb 3.4s..4.2s 0..1 axis=y origin=258,290
+scale mar 4.4s..5.2s 0..1 axis=y origin=383,290
+scale apr 5.4s..6.2s 0..1 axis=y origin=508,290
+
+fade vj 3s..3.4s
+fade vf 4s..4.4s
+fade vm 5s..5.4s
+fade va 6s..6.4s
+
+fade best 7s..7.4s
+move best 7s..7.5s from=0,10 ease=back
+color apr 7s #4da3ff>#ffd24a
+color va 7s #ffffff>#ffd24a
+
+sfx 2.4s pop
+sfx 3.4s pop
+sfx 4.4s pop
+sfx 5.4s pop
+sfx 7s success
+
+say 0.6s "Here are four months of sales."
+say 2.4s "January, twelve."
+say 3.4s "February, eighteen."
+say 4.4s "March, nine."
+say 5.4s "April, twenty-four."
+say 7s "April is the best month."
+```

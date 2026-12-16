@@ -1,0 +1,39 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.6 audio=music
+
+circle d0 130,250 12 fill=#5ac8fa
+circle d1 185,232 12 fill=#5ac8fa
+circle d2 240,214 12 fill=#6fd3f0
+circle d3 295,196 12 fill=#6fd3f0
+circle d4 350,178 12 fill=#82e0d8
+circle d5 405,160 12 fill=#82e0d8
+circle d6 460,142 12 fill=#a0f0c0
+circle d7 515,124 12 fill=#3cff9a
+
+circle ring 320,170 85 stroke=#3cff9a width=6 fill=none
+path tick "M278 172 L308 202 L366 134" stroke=#3cff9a width=12 cap=round join=round fill=none
+
+notes 0.4s C5,D5,E5,F5,G5,A5,B5,C6 0.3 wave=bell vol=0.8
+
+scale d0 0.4s..0.7s 0..1 ease=back
+scale d1 0.7s..1.0s 0..1 ease=back
+scale d2 1.0s..1.3s 0..1 ease=back
+scale d3 1.3s..1.6s 0..1 ease=back
+scale d4 1.6s..1.9s 0..1 ease=back
+scale d5 1.9s..2.2s 0..1 ease=back
+scale d6 2.2s..2.5s 0..1 ease=back
+scale d7 2.5s..2.8s 0..1 ease=back
+
+fade d0 2.8s..3.1s 1..0
+fade d1 2.8s..3.1s 1..0
+fade d2 2.8s..3.1s 1..0
+fade d3 2.8s..3.1s 1..0
+fade d4 2.8s..3.1s 1..0
+fade d5 2.8s..3.1s 1..0
+fade d6 2.8s..3.1s 1..0
+fade d7 2.8s..3.1s 1..0
+
+draw ring 2.9s..3.3s
+draw tick 3.2s..3.6s ease=out
+sfx 3.2s success
+```

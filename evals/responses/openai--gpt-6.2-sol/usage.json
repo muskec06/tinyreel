@@ -1,0 +1,105 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "answers": {
+  "hello": {
+   "prompt": 1328,
+   "completion": 69,
+   "cost": 0.004008
+  },
+  "logo": {
+   "prompt": 1337,
+   "completion": 116,
+   "cost": 0.001376
+  },
+  "countdown": {
+   "prompt": 1333,
+   "completion": 324,
+   "cost": 0.003446
+  },
+  "bars": {
+   "prompt": 1339,
+   "completion": 620,
+   "cost": 0.006421
+  },
+  "pie-less": {
+   "prompt": 1335,
+   "completion": 188,
+   "cost": 0.002091
+  },
+  "traffic": {
+   "prompt": 1335,
+   "completion": 176,
+   "cost": 0.001971
+  },
+  "ohm": {
+   "prompt": 1336,
+   "completion": 983,
+   "cost": 0.010044
+  },
+  "login": {
+   "prompt": 1330,
+   "completion": 497,
+   "cost": 0.005169
+  },
+  "request": {
+   "prompt": 1334,
+   "completion": 881,
+   "cost": 0.009019
+  },
+  "code": {
+   "prompt": 1326,
+   "completion": 268,
+   "cost": 0.002869
+  },
+  "planet": {
+   "prompt": 1326,
+   "completion": 434,
+   "cost": 0.004529
+  },
+  "weather": {
+   "prompt": 1332,
+   "completion": 197,
+   "cost": 0.002174
+  },
+  "steps": {
+   "prompt": 1326,
+   "completion": 606,
+   "cost": 0.006249
+  },
+  "jingle": {
+   "prompt": 1330,
+   "completion": 206,
+   "cost": 0.002259
+  },
+  "bilingual": {
+   "prompt": 1324,
+   "completion": 229,
+   "cost": 0.002474
+  },
+  "progress": {
+   "prompt": 1332,
+   "completion": 530,
+   "cost": 0.005504
+  },
+  "compare": {
+   "prompt": 1337,
+   "completion": 480,
+   "cost": 0.005016
+  },
+  "timeline": {
+   "prompt": 1335,
+   "completion": 474,
+   "cost": 0.004951
+  },
+  "error": {
+   "prompt": 1326,
+   "completion": 378,
+   "cost": 0.003969
+  },
+  "outro": {
+   "prompt": 1334,
+   "completion": 244,
+   "cost": 0.002649
+  }
+ }
+}

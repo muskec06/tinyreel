@@ -1,0 +1,51 @@
+```reel
+reel 640x360 7s bg=#0b101b langs=tr,de poster=3 font="Inter, sans-serif"
+
+# Ambient backdrop glow
+circle glow 320,165 170 fill=#1d2d50 op=0.3
+fade glow 0s..1.2s 0..0.35
+pulse glow 1.5s..7s period=2.5 min=0.2
+
+# Main greeting container
+rect card 110,45 420x240 r=20 fill=#111827 stroke=#1e293b width=1.5
+move card 0s..0.8s from=0,35 ease=out
+fade card 0s..0.5s
+
+# Avatar badge
+circle badge 320,95 24 fill=#1e293b stroke=#38bdf8 width=1.5 in=card
+icon avatar 320,95 user size=24 stroke=#38bdf8 in=card
+scale badge 0.1s..0.7s 0..1 ease=back
+fade avatar 0.3s..0.7s
+
+# Localized greeting headers
+text title 320,148 "Hello & Welcome!" tr="Merhaba ve Hoş Geldiniz!" de="Hallo & Herzlich Willkommen!" anchor=middle size=24 weight=700 fill=#f8fafc in=card
+fade title 0.3s..0.7s
+move title 0.3s..0.8s from=0,10 ease=out
+
+text subtitle 320,180 "We are delighted to have you here." tr="Burada olmanızdan mutluluk duyuyoruz." de="Wir freuen uns sehr, dass du hier bist." anchor=middle size=14 fill=#94a3b8 in=card
+fade subtitle 0.5s..0.9s
+
+# Language selector pills
+rect p1 138,216 104x34 r=17 fill=#172554 stroke=#2563eb width=1.5 in=card
+text t1 190,238 "English" anchor=middle size=13 weight=600 fill=#93c5fd in=card
+scale p1 0.7s..1.1s 0..1 ease=back
+fade t1 0.7s..1.0s
+
+rect p2 268,216 104x34 r=17 fill=#450a0a stroke=#dc2626 width=1.5 in=card
+text t2 320,238 "Türkçe" anchor=middle size=13 weight=600 fill=#fca5a5 in=card
+scale p2 0.85s..1.25s 0..1 ease=back
+fade t2 0.85s..1.15s
+
+rect p3 398,216 104x34 r=17 fill=#422006 stroke=#d97706 width=1.5 in=card
+text t3 450,238 "Deutsch" anchor=middle size=13 weight=600 fill=#fde047 in=card
+scale p3 1.0s..1.4s 0..1 ease=back
+fade t3 1.0s..1.3s
+
+# Audio effects and localized speech
+sfx 0.1s chime
+sfx 0.7s pop
+sfx 0.85s pop
+sfx 1.0s pop
+
+say 0.6s "Hello and welcome! We are delighted to have you here." tr="Merhaba ve hoş geldiniz! Burada olmanızdan mutluluk duyuyoruz." de="Hallo und herzlich willkommen! Wir freuen uns sehr, dass du hier bist."
+```

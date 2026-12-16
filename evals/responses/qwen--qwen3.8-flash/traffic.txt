@@ -1,0 +1,27 @@
+```reel
+reel 640x360 6s bg=#0e1726 poster=3
+
+rect housing 260,40 120x280 r=16 fill=#1d2b4a stroke=#334155 width=2
+rect pole 310,320 20x40 fill=#334155
+
+circle red_off 320,100 28 fill=#4a1d20 stroke=#6b2226 width=2
+circle yellow_off 320,180 28 fill=#4a3f1d stroke=#6b5a22 width=2
+circle green_off 320,260 28 fill=#1d4a2a stroke=#226b3a width=2
+
+circle red_lit 320,100 28 fill=#ff3b30
+circle yellow_lit 320,180 28 fill=#ffd60a
+circle green_lit 320,260 28 fill=#34c759
+
+hide yellow_lit 0s
+hide green_lit 0s
+
+hide red_lit 2s
+show yellow_lit 2s
+
+hide yellow_lit 4s
+show green_lit 4s
+
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

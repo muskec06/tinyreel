@@ -1,0 +1,31 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+
+# Soft glow behind the badge
+circle glow 320,160 78 fill=#3cff9a op=0.15
+# Ring and check mark (both draw themselves)
+circle ring 320,160 62 fill=none stroke=#3cff9a width=8 cap=round
+path check "M290 162 L312 186 L352 138" fill=none stroke=#3cff9a width=10 cap=round join=round in=ring
+text label 320,272 "Done!" size=30 weight=700 fill=#e8f0ff anchor=middle
+
+# Ascending melody
+notes 0.2s C5,D5,E5,G5,A5,C6 0.25 wave=tri vol=0.7
+tone 0.2s C3 1.5 wave=sine vol=0.4
+tone 1.7s G3 0.8 wave=sine vol=0.4
+
+# Ring draws as the melody climbs to the top
+draw ring 0.4s..1.9s ease=inout
+# Check draws at the end, with a final chord
+draw check 2.2s..2.7s ease=out
+tone 2.7s C6 1.0 wave=bell vol=0.6
+tone 2.7s E5 1.0 wave=bell vol=0.4
+tone 2.7s C4 1.0 wave=sine vol=0.4
+sfx 2.7s success vol=0.5
+
+# Glow and label
+fade glow 0s..2.6s 0..0
+fade glow 2.7s..3.1s 0..1
+scale glow 2.7s..3.2s 0.6..1 ease=back
+fade label 2.9s..3.3s
+move label 2.9s..3.3s from=0,16
+```

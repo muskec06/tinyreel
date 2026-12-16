@@ -1,0 +1,49 @@
+```
+reel 640x360 12s bg=#0e1726 poster=11 font="Inter, sans-serif"
+
+text title 320,60 "V = I × R" size=34 weight=700 anchor=middle fill=#ffffff
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,15
+
+poly wire "160,110 480,110 480,270 160,270 160,110" fill=none stroke=#9fb3c8 width=4 join=round
+draw wire 0.5s..1.5s
+
+rect battery 146,168 28x44 r=3 fill=#1d2b4a stroke=#ffd166 width=2
+text plus 132,160 "+" size=20 weight=700 anchor=middle fill=#ffd166
+text vbat 128,196 "9 V" size=16 weight=700 anchor=end fill=#ffd166
+fade battery 1.0s..1.5s
+fade plus 1.0s..1.5s
+fade vbat 1.0s..1.5s
+
+rect resistor 466,160 28x60 r=4 fill=#1d2b4a stroke=#ff7aa2 width=2
+text rlabel 506,196 "R = 100 Ω" size=16 weight=700 anchor=start fill=#ff7aa2
+fade resistor 1.5s..2.0s
+fade rlabel 1.5s..2.0s
+
+text ilabel 320,150 "current I" size=16 anchor=middle fill=#3cff9a
+fade ilabel 2.0s..2.5s
+
+circle d1 200,110 5 fill=#3cff9a
+circle d2 200,110 5 fill=#3cff9a
+hide d1 0s
+hide d2 0s
+show d1 4.0s
+show d2 5.2s
+
+move d1 4.0s..5.75s from=0,0 to=280,0
+move d1 5.75s..6.75s from=0,0 to=0,160
+move d1 6.75s..8.75s from=0,0 to=-320,0
+move d1 8.75s..9.75s from=0,0 to=0,-160
+
+move d2 5.2s..6.95s from=0,0 to=280,0
+move d2 6.95s..7.95s from=0,0 to=0,160
+move d2 7.95s..9.95s from=0,0 to=-320,0
+move d2 9.95s..10.95s from=0,0 to=0,-160
+
+text ieq 320,330 "I = V ÷ R" size=24 weight=700 anchor=middle fill=#ffffff
+fade ieq 9.8s..10.5s
+
+say 0.8s "Ohm's law: voltage equals current times resistance."
+say 4.0s "The battery pushes current around the loop."
+say 7.6s "For the same voltage, more resistance means less current."
+```

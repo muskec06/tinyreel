@@ -1,0 +1,43 @@
+reel 640x360 13s bg=#0e1726 poster=9.5 font="Inter, sans-serif"
+text title 320,42 "Ohm’s law" size=28 weight=700 anchor=middle fill=#f1f5ff
+path wire "M120 142 V108 H264 M384 108 H520 V222 H120 V174" fill=none stroke=#7890b7 width=4 cap=round join=round
+path resistor "M264 108 L274 93 L294 123 L314 93 L334 123 L354 93 L374 123 L384 108" fill=none stroke=#ffcb70 width=4 cap=round join=round
+line batteryPlus 97,142 143,142 stroke=#79e4ff width=5 cap=round
+line batteryMinus 107,174 133,174 stroke=#79e4ff width=5 cap=round
+text plus 155,148 "+" size=19 weight=700 fill=#79e4ff
+text minus 155,180 "−" size=19 weight=700 fill=#79e4ff
+text batteryLabel 88,163 "Battery" size=16 anchor=end fill=#b9cbe4
+text resistorLabel 324,79 "Resistor" size=16 anchor=middle fill=#ffcb70
+text wireLabel 511,247 "Wire" size=15 anchor=end fill=#b9cbe4
+text currentLabel 327,199 "← Conventional current" size=16 anchor=middle fill=#69f4b5
+fade currentLabel 3.2s..3.6s
+circle a 404,108 5 fill=#69f4b5
+move a 3.2s..3.94s to=116,0 ease=linear
+move a 3.94s..4.67s to=0,114 ease=linear
+move a 4.67s..7.23s to=-400,0 ease=linear
+move a 7.23s..7.54s to=0,-48 ease=linear
+show a 3.2s
+hide a 7.54s
+circle b 404,108 5 fill=#69f4b5
+move b 4s..4.74s to=116,0 ease=linear
+move b 4.74s..5.47s to=0,114 ease=linear
+move b 5.47s..8.03s to=-400,0 ease=linear
+move b 8.03s..8.34s to=0,-48 ease=linear
+show b 4s
+hide b 8.34s
+circle c 404,108 5 fill=#69f4b5
+move c 4.8s..5.54s to=116,0 ease=linear
+move c 5.54s..6.27s to=0,114 ease=linear
+move c 6.27s..8.83s to=-400,0 ease=linear
+move c 8.83s..9.14s to=0,-48 ease=linear
+show c 4.8s
+hide c 9.14s
+text formula 320,283 "V = I × R" size=34 weight=700 anchor=middle fill=#f1f5ff
+fade formula 6.4s..6.8s
+move formula 6.4s..6.8s from=0,9
+text example 320,312 "6 volts = 2 amps × 3 ohms" size=18 anchor=middle fill=#b9cbe4
+fade example 9.4s..9.8s
+say 0.3s "The battery provides a voltage across the resistor." rate=165
+say 3.2s "In this closed loop, current flows. The resistor limits that current." rate=165
+say 6.8s "Voltage equals current times resistance." rate=155
+say 9.5s "Six volts across three ohms gives two amps." rate=155

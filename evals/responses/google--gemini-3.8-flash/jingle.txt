@@ -1,0 +1,60 @@
+```
+reel 640x360 4s bg=#0b1120 audio=music
+
+# Ascending melody bars
+rect bar1 263,175 18x35 r=9 fill=#38bdf8 op=0
+rect bar2 295,150 18x60 r=9 fill=#818cf8 op=0
+rect bar3 327,125 18x85 r=9 fill=#c084fc op=0
+rect bar4 359,100 18x110 r=9 fill=#f472b6 op=0
+
+fade bar1 0.3s..0.4s 0..1
+scale bar1 0.3s..0.6s 0..1 axis=y origin=272,210 ease=back
+
+fade bar2 0.6s..0.7s 0..1
+scale bar2 0.6s..0.9s 0..1 axis=y origin=304,210 ease=back
+
+fade bar3 0.9s..1.0s 0..1
+scale bar3 0.9s..1.2s 0..1 axis=y origin=336,210 ease=back
+
+fade bar4 1.2s..1.3s 0..1
+scale bar4 1.2s..1.5s 0..1 axis=y origin=368,210 ease=back
+
+# Bars collapse at the peak
+fade bar1 1.5s..1.7s 1..0
+fade bar2 1.5s..1.7s 1..0
+fade bar3 1.5s..1.7s 1..0
+fade bar4 1.5s..1.7s 1..0
+scale bar1 1.5s..1.7s 1..0
+scale bar2 1.5s..1.7s 1..0
+scale bar3 1.5s..1.7s 1..0
+scale bar4 1.5s..1.7s 1..0
+
+# Badge and checkmark reveal
+circle circle_bg 320,150 54 fill=#064e3b stroke=#10b981 width=3 op=0
+fade circle_bg 1.6s..1.8s 0..1
+scale circle_bg 1.6s..2.0s 0..1 ease=back
+
+path check "M298 151 L313 166 L343 136" fill=none stroke=#34d399 width=7 cap=round join=round op=0
+fade check 1.8s..1.85s 0..1
+draw check 1.85s..2.35s ease=out
+
+# Success ripple & text
+circle ripple 320,150 54 fill=none stroke=#34d399 width=3 op=0
+show ripple 2.3s
+fade ripple 2.3s..2.8s 1..0
+scale ripple 2.3s..2.8s 1..1.45 ease=out
+
+text label 320,245 "COMPLETE" size=18 weight=700 anchor=middle fill=#e2e8f0 op=0
+fade label 2.3s..2.7s 0..1
+move label 2.3s..2.7s from=0,12
+
+# Audio: Ascending chime jingle
+tone 0.3s C5 0.25 wave=bell
+tone 0.6s E5 0.25 wave=bell
+tone 0.9s G5 0.25 wave=bell
+tone 1.2s B5 0.25 wave=bell
+tone 1.6s C6 0.9 wave=bell
+tone 1.6s G5 0.9 wave=sine vol=0.4
+sfx 1.85s whoosh
+sfx 2.3s success
+```

@@ -1,0 +1,105 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "answers": {
+  "hello": {
+   "prompt": 1797,
+   "completion": 126,
+   "cost": 0.004854
+  },
+  "logo": {
+   "prompt": 1812,
+   "completion": 373,
+   "cost": 0.007354
+  },
+  "countdown": {
+   "prompt": 1802,
+   "completion": 1201,
+   "cost": 0.015614
+  },
+  "bars": {
+   "prompt": 1805,
+   "completion": 1801,
+   "cost": 0.02162
+  },
+  "pie-less": {
+   "prompt": 1802,
+   "completion": 581,
+   "cost": 0.009414
+  },
+  "traffic": {
+   "prompt": 1804,
+   "completion": 967,
+   "cost": 0.013278
+  },
+  "ohm": {
+   "prompt": 1808,
+   "completion": 5159,
+   "cost": 0.055206
+  },
+  "login": {
+   "prompt": 1804,
+   "completion": 2392,
+   "cost": 0.027528
+  },
+  "request": {
+   "prompt": 1803,
+   "completion": 2386,
+   "cost": 0.027466
+  },
+  "code": {
+   "prompt": 1794,
+   "completion": 1815,
+   "cost": 0.021738
+  },
+  "planet": {
+   "prompt": 1795,
+   "completion": 1302,
+   "cost": 0.01661
+  },
+  "weather": {
+   "prompt": 1806,
+   "completion": 350,
+   "cost": 0.007112
+  },
+  "steps": {
+   "prompt": 1799,
+   "completion": 1602,
+   "cost": 0.019618
+  },
+  "jingle": {
+   "prompt": 1799,
+   "completion": 1630,
+   "cost": 0.019898
+  },
+  "bilingual": {
+   "prompt": 1794,
+   "completion": 1013,
+   "cost": 0.013718
+  },
+  "progress": {
+   "prompt": 1808,
+   "completion": 1414,
+   "cost": 0.017756
+  },
+  "compare": {
+   "prompt": 1814,
+   "completion": 1758,
+   "cost": 0.021208
+  },
+  "timeline": {
+   "prompt": 1802,
+   "completion": 1274,
+   "cost": 0.016344
+  },
+  "error": {
+   "prompt": 1794,
+   "completion": 1161,
+   "cost": 0.015198
+  },
+  "outro": {
+   "prompt": 1808,
+   "completion": 1052,
+   "cost": 0.014136
+  }
+ }
+}

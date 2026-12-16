@@ -1,0 +1,28 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 font="Inter, sans-serif"
+
+rect axis 60,280 520x2 fill=#667
+
+rect jan 80,272 40x0 fill=#3cff9a
+rect feb 160,272 40x0 fill=#3cff9a
+rect mar 240,272 40x0 fill=#3cff9a
+rect apr 320,272 40x0 fill=#3cff9a
+
+text janl 80,300 "Jan" size=14 anchor=middle
+text febl 160,300 "Feb" size=14 anchor=middle
+text marl 240,300 "Mar" size=14 anchor=middle
+text aprl 320,300 "Apr" size=14 anchor=middle
+
+scale jan 0.5s..1s 0..216 axis=y origin=80,272
+scale feb 1s..1.5s 0..144 axis=y origin=160,272
+scale mar 1.5s..2s 0..72 axis=y origin=240,272
+scale apr 2s..2.5s 0..192 axis=y origin=320,272
+
+fade janl 0.5s..0.7s
+fade febl 1s..1.2s
+fade marl 1.5s..1.7s
+fade aprl 2s..2.2s
+
+say 0.5s "Let's look at the sales figures for the first four months."
+say 2.6s "April is the clear winner, with the highest sales."
+```

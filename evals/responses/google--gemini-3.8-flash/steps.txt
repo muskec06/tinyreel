@@ -1,0 +1,45 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 sub=light font="Inter, sans-serif"
+
+text header 320,44 "Get started in three simple steps" size=18 weight=600 fill=#94a3b8 anchor=middle
+fade header 0s..0.6s
+
+# --- Card 1 ---
+rect card1 60,75 160x190 r=16 fill=#131d35 stroke=#223258 width=1.5
+circle num1 140,110 16 fill=#3b82f6 in=card1
+text n1 140,115 "1" size=14 weight=700 fill=#ffffff anchor=middle in=card1
+icon ico1 140,162 user size=36 stroke=#60a5fa width=2 in=card1
+text t1 140,210 "Sign Up" size=16 weight=700 fill=#f8fafc anchor=middle in=card1
+text d1 140,230 "Create free profile" size=12 weight=400 fill=#64748b anchor=middle in=card1
+
+fade card1 0.4s..0.8s
+move card1 0.4s..1.0s from=0,40 ease=back
+sfx 0.5s pop
+say 0.6s "Step one: create your free account."
+
+# --- Card 2 ---
+rect card2 240,75 160x190 r=16 fill=#131d35 stroke=#223258 width=1.5
+circle num2 320,110 16 fill=#6366f1 in=card2
+text n2 320,115 "2" size=14 weight=700 fill=#ffffff anchor=middle in=card2
+icon ico2 320,162 gear size=36 stroke=#818cf8 width=2 in=card2
+text t2 320,210 "Configure" size=16 weight=700 fill=#f8fafc anchor=middle in=card2
+text d2 320,230 "Tailor workspace" size=12 weight=400 fill=#64748b anchor=middle in=card2
+
+fade card2 2.6s..3.0s
+move card2 2.6s..3.2s from=0,40 ease=back
+sfx 2.7s pop
+say 2.8s "Step two: set up your workspace."
+
+# --- Card 3 ---
+rect card3 420,75 160x190 r=16 fill=#131d35 stroke=#223258 width=1.5
+circle num3 500,110 16 fill=#10b981 in=card3
+text n3 500,115 "3" size=14 weight=700 fill=#ffffff anchor=middle in=card3
+icon ico3 500,162 check size=36 stroke=#34d399 width=2 in=card3
+text t3 500,210 "Ready" size=16 weight=700 fill=#f8fafc anchor=middle in=card3
+text d3 500,230 "Launch & explore" size=12 weight=400 fill=#64748b anchor=middle in=card3
+
+fade card3 4.8s..5.2s
+move card3 4.8s..5.4s from=0,40 ease=back
+sfx 4.9s chime
+say 5.0s "Step three: you are ready to launch!"
+```

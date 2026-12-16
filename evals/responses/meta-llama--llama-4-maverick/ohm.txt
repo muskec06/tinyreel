@@ -1,0 +1,56 @@
+```
+reel 640x360 12s bg=#0e1726 poster=4 sub=light font="Inter, sans-serif"
+
+# Circuit parts
+rect battery 80,160 80x40 fill=#3c91e6
+text bat+ 100,145 "+" size=24 weight=700 fill=#fff in=battery
+text bat- 100,195 "-" size=24 weight=700 fill=#fff in=battery
+rect resistor 280,160 80x40 fill=#ff8c00
+text r 320,180 "R" size=24 weight=700 fill=#fff in=resistor
+line wire1 160,180 280,180 stroke=#fff width=4 cap=round
+line wire2 360,180 440,180 stroke=#fff width=4 cap=round
+
+# Current dots
+circle dot1 160,180 4 fill=#3cff9a
+circle dot2 200,180 4 fill=#3cff9a
+circle dot3 240,180 4 fill=#3cff9a
+circle dot4 320,180 4 fill=#3cff9a
+circle dot5 360,180 4 fill=#3cff9a
+circle dot6 400,180 4 fill=#3cff9a
+
+# Initial state
+fade battery 0s..0.5s
+fade resistor 0s..0.5s
+fade wire1 0s..0.5s
+fade wire2 0s..0.5s
+move battery 0s..0.5s from=0,20 ease=back
+move resistor 0s..0.5s from=0,20 ease=back
+move wire1 0s..0.5s from=0,20 ease=back
+move wire2 0s..0.5s from=0,20 ease=back
+
+# Current flow
+move dot1 1s..3s from=160,180 to=280,180 ease=linear
+move dot2 1.2s..3.2s from=200,180 to=280,180 ease=linear
+move dot3 1.4s..3.4s from=240,180 to=280,180 ease=linear
+move dot4 3s..5s from=320,180 to=360,180 ease=linear
+move dot5 3.2s..5.2s from=320,180 to=400,180 ease=linear
+move dot6 3.4s..5.4s from=320,180 to=440,180 ease=linear
+
+# Labels
+text v 200,120 "V" size=24 weight=700 fill=#fff
+text i 240,210 "I" size=24 weight=700 fill=#3cff9a
+text ohm 320,120 "V = I × R" size=24 weight=700 fill=#fff
+fade v 4s..4.5s
+fade i 4s..4.5s
+fade ohm 4s..4.5s
+
+# Voiceover
+say 0.6s "Let's explore Ohm's law, which relates voltage, current, and resistance in a circuit."
+say 2.5s "Here we have a simple circuit with a battery, a resistor, and a wire."
+say 4.5s "The battery provides a voltage, or electric potential difference, that drives the current through the circuit."
+say 6s "The current, represented by these green dots, flows from the positive terminal of the battery, through the wire and resistor, and back to the negative terminal."
+say 8s "The resistor opposes the flow of current, and the amount of opposition depends on its resistance."
+say 9.5s "Ohm's law states that the voltage across a conductor is equal to the current flowing through it, multiplied by its resistance."
+say 11s "Mathematically, this is expressed as V = I × R, where V is voltage, I is current, and R is resistance."
+
+```

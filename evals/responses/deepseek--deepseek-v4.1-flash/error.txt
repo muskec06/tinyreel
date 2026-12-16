@@ -1,0 +1,21 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2
+rect card 150,110 340x120 r=14 fill=#1d2b4a stroke=#2c3f66 width=2
+icon ic 205,170 lock size=44 stroke=#ffb020 in=card
+text msg 240,163 "Incorrect password" size=20 weight=700 fill=#e8eefc anchor=start in=card
+text hint 240,190 "Try again" size=14 fill=#8fa3c8 anchor=start in=card
+fade card 0s..0.5s
+move card 0s..0.7s from=0,30
+move card 1.0s..1.15s from=0,0 to=-10,0
+move card 1.15s..1.3s from=0,0 to=10,0
+move card 1.3s..1.45s from=0,0 to=10,0
+move card 1.45s..1.6s from=0,0 to=-10,0
+color card 1.3s..1.7s #1d2b4a>#3a1218
+color card 1.3s..1.7s #2c3f66>#ff4d5e prop=stroke
+color msg 1.3s..1.7s #e8eefc>#ff8a95
+color hint 1.3s..1.7s #8fa3c8>#ff8a95
+color ic 1.3s..1.7s #ffb020>#ff4d5e prop=stroke
+pulse ic 2.4s..5s period=1 min=0.35
+sfx 1.0s error
+say 1.7s "Check your password."
+```

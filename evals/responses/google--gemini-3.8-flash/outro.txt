@@ -1,0 +1,28 @@
+```reel
+reel 640x360 5s bg=#0b1120 poster=2.5
+
+# Background glow
+circle glow 320,180 150 fill=#ef4444 op=0.08
+scale glow 0s..5s 0.8..1.2 ease=inout
+
+# Heading
+text title 320,126 "Thanks for watching" size=36 weight=800 anchor=middle fill=#f8fafc
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,20
+
+text sub 320,162 "Subscribe for more videos" size=15 weight=500 anchor=middle fill=#94a3b8 op=0.9
+fade sub 0.4s..0.9s
+move sub 0.4s..0.9s from=0,15
+
+# Subscribe button
+rect btn 220,196 200x50 r=25 fill=#e11d48
+text label 320,227 "SUBSCRIBE" size=16 weight=800 anchor=middle fill=#ffffff in=btn
+
+# Bounce animation + sound
+say 0.3s "Thanks for watching!"
+sfx 1.0s whoosh
+fade btn 1.0s..1.3s
+scale btn 1.0s..1.7s 0..1 ease=back
+move btn 1.0s..1.7s from=0,70 ease=back
+sfx 1.7s pop
+```

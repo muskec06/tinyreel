@@ -1,0 +1,88 @@
+```
+reel 640x360 8s bg=#0e1726 poster=5 font="Inter, sans-serif"
+
+# Title
+text title 320,52 "How a request travels" size=24 weight=700 fill=#e6edf7 anchor=middle
+
+# The three actors
+icon user 120,150 user size=56 stroke=#7cc4ff
+text userL 120,205 "User" size=16 fill=#b8c4d8 anchor=middle
+icon server 320,150 server size=56 stroke=#ffd36e
+text serverL 320,205 "Server" size=16 fill=#b8c4d8 anchor=middle
+icon db 520,150 database size=56 stroke=#3cff9a
+text dbL 520,205 "Database" size=16 fill=#b8c4d8 anchor=middle
+
+# Request paths (top) and response paths (bottom, dashed)
+line l1 160,142 280,142 stroke=#7cc4ff width=2 cap=round
+line l2 360,142 480,142 stroke=#7cc4ff width=2 cap=round
+line r2 480,166 360,166 stroke=#3cff9a width=2 dash=4,6 cap=round
+line r1 280,166 160,166 stroke=#3cff9a width=2 dash=4,6 cap=round
+
+# Packets
+circle req1 160,142 7 fill=#7cc4ff
+circle req2 360,142 7 fill=#7cc4ff
+circle res2 480,166 7 fill=#3cff9a
+circle res1 280,166 7 fill=#3cff9a
+
+# Success mark near the user
+icon ok 120,250 check size=32 stroke=#3cff9a
+
+# --- Intro ---
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-15
+fade user 0.2s..0.6s
+scale user 0.2s..0.7s 0..1 ease=back
+fade userL 0.4s..0.8s
+fade server 0.5s..0.9s
+scale server 0.5s..1s 0..1 ease=back
+fade serverL 0.7s..1.1s
+fade db 0.8s..1.2s
+scale db 0.8s..1.3s 0..1 ease=back
+fade dbL 1s..1.4s
+sfx 0.2s pop vol=0.5
+sfx 0.5s pop vol=0.5
+sfx 0.8s pop vol=0.5
+
+say 0.3s "A user sends a request."
+
+# --- Request: user to server ---
+draw l1 1.3s..1.7s
+fade req1 1.7s..1.8s
+move req1 1.7s..2.5s to=120,0 ease=inout
+hide req1 2.6s
+sfx 1.7s whoosh vol=0.6
+color server 2.5s #ffd36e>#ffffff prop=stroke
+color serverL 2.5s #b8c4d8>#ffd36e
+
+say 2.3s "The server receives it and asks the database."
+
+# --- Query: server to database ---
+draw l2 2.9s..3.3s
+fade req2 3.3s..3.4s
+move req2 3.3s..4.1s to=120,0 ease=inout
+hide req2 4.2s
+sfx 3.3s whoosh vol=0.6
+scale db 4.1s..4.4s 1.15..1 ease=back
+color dbL 4.1s #b8c4d8>#3cff9a
+sfx 4.1s click
+
+# --- Response: database to server to user ---
+fade r2 4.3s..4.6s
+fade res2 4.5s..4.6s
+move res2 4.5s..5.3s to=-120,0 ease=inout
+hide res2 5.4s
+fade r1 5.2s..5.5s
+fade res1 5.4s..5.5s
+move res1 5.4s..6.2s to=-120,0 ease=inout
+hide res1 6.3s
+sfx 4.5s whoosh vol=0.5
+sfx 5.4s whoosh vol=0.5
+color userL 6.2s #b8c4d8>#7cc4ff
+
+say 5s "Then the data travels back to the user."
+
+# --- Done ---
+fade ok 6.3s..6.6s
+scale ok 6.3s..6.8s 0..1 ease=back
+sfx 6.3s success
+```

@@ -1,0 +1,24 @@
+```
+reel 640x360 6s bg=#0b1020 poster=4 audio=music
+
+circle ring 240,170 50 stroke=#4de1ff width=6 fill=none cap=round
+circle core 240,170 20 fill=#4de1ff
+text name 310,184 "Nova" size=56 weight=700 fill=#ffffff
+text tag 312,214 "light, redefined" size=16 fill=#8aa0c8
+
+draw ring 0.4s..1.8s ease=inout
+fade core 1.6s..2.1s
+scale core 1.6s..2.2s 0..1 ease=back
+
+fade name 2.2s..2.9s
+move name 2.2s..3s from=-80,0
+fade tag 3.2s..3.9s
+move tag 3.2s..3.9s from=0,10
+
+pulse core 4.2s..6s period=1.5 min=0.5
+
+tone 0.4s C4 1.2 wave=sine vol=0.3
+sfx 1.7s pop
+sfx 2.2s whoosh
+notes 3s E5,G5,C6 0.25 wave=bell vol=0.5
+```

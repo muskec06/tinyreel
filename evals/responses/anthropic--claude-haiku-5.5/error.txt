@@ -1,0 +1,15 @@
+```
+reel 640x360 4s bg=#0e1726 poster=2
+rect card 170,130 300x90 r=12 fill=#1d2b4a
+text msg 320,185 "Check your password" size=22 weight=600 anchor=middle fill=#ffffff in=card
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20
+color card 1s..1.4s #1d2b4a>#8b1e2e
+move card 1s..1.08s from=0,0 to=10,0
+move card 1.08s..1.16s from=0,0 to=-20,0
+move card 1.16s..1.24s from=0,0 to=20,0
+move card 1.24s..1.32s from=0,0 to=-20,0
+move card 1.32s..1.4s from=0,0 to=10,0
+sfx 1s error
+say 1s "Check your password."
+```

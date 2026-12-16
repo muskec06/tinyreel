@@ -1,0 +1,24 @@
+```
+reel 640x120 4s bg=#f0f0f0 font="Inter, sans-serif"
+
+line axis 50,60 590,60 stroke=#ccc width=2
+
+circle dot1 100,60 8 fill=#3cff9a
+text label1 100,80 "2020" size=16 anchor=middle
+circle dot2 320,60 8 fill=#3cff9a
+text label2 320,80 "2022" size=16 anchor=middle
+circle dot3 540,60 8 fill=#3cff9a
+text label3 540,80 "2024" size=16 anchor=middle
+
+fade dot1 0s..0.5s
+fade label1 0s..0.5s
+sfx 0.3s pop
+
+fade dot2 1s..1.5s
+fade label2 1s..1.5s
+sfx 1.3s pop
+
+fade dot3 2s..2.5s
+fade label3 2s..2.5s
+sfx 2.3s pop
+```

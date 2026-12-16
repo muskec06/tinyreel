@@ -1,0 +1,40 @@
+```reel
+reel 640x360 8s bg=#060813 audio=music font="Inter, sans-serif"
+
+# Distant stars
+circle s1 80,60 1.5 fill=#ffffff op=0.4
+circle s2 540,55 1 fill=#ffffff op=0.3
+circle s3 110,290 1.5 fill=#ffffff op=0.3
+circle s4 520,285 2 fill=#93c5fd op=0.5
+circle s5 230,45 1 fill=#ffffff op=0.5
+circle s6 430,315 1.2 fill=#ffffff op=0.35
+circle s7 65,180 1 fill=#ffffff op=0.4
+circle s8 580,175 1.5 fill=#ffffff op=0.4
+pulse s1 0s..8s period=2.4 min=0.1
+pulse s4 0s..8s period=3.2 min=0.2
+
+# Orbit track
+circle orbit 320,180 130 fill=none stroke=#1e293b width=1.5 dash=3,6
+
+# Sun & atmospheric glow
+circle sun_outer 320,180 64 fill=#f59e0b op=0.12
+circle sun_glow 320,180 44 fill=#fbbf24 op=0.28
+circle sun 320,180 26 fill=#fde047
+circle sun_core 316,176 10 fill=#ffffff op=0.85
+pulse sun_glow 0s..8s period=2.6 min=0.18
+pulse sun_outer 0s..8s period=3.6 min=0.06
+
+# Orbiting planet & atmosphere
+circle planet_glow 450,180 12 fill=#38bdf8 op=0.25
+circle planet 450,180 8 fill=#38bdf8
+circle planet_light 448,178 3 fill=#bae6fd op=0.8
+spin planet_glow 0s..8s 360 origin=320,180 ease=linear
+spin planet 0s..8s 360 origin=320,180 ease=linear
+spin planet_light 0s..8s 360 origin=320,180 ease=linear
+
+# Soft music notes
+notes 0.5s C5,E5,G5,B5 0.5 wave=bell vol=0.5
+notes 2.5s D5,F5,A5,C6 0.5 wave=bell vol=0.5
+notes 4.5s E5,G5,B5,D6 0.5 wave=bell vol=0.5
+notes 6.5s C5,G4,E4,C4 0.5 wave=bell vol=0.45
+```

@@ -1,0 +1,9 @@
+reel 640x360 4s bg=#101a2b poster=3.8 audio=music
+circle badge 320,168 64 fill=#172c3a stroke=#315266 width=2
+scale badge 0s..0.5s 0..1 ease=back
+path check "M287 168 L310 191 L355 145" fill=none stroke=#63f5b0 width=11 cap=round join=round
+draw check 3s..3.65s
+color badge 3s..3.65s #315266>#63f5b0 prop=stroke
+notes 0.35s C4,E4,G4,C5,E5 0.48 wave=tri vol=0.45
+tone 3s G5 0.36 wave=tri vol=0.4
+tone 3.65s C6 0.35 wave=bell vol=0.45
