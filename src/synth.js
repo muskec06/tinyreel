@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
 // Procedural sounds: named effects and musical notes, rendered at 16 kHz.

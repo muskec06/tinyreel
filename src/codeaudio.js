@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
 // codeaudio: sound as editable text. Each track is a list of MDCT frames

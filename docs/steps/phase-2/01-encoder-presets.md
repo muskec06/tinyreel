@@ -1,4 +1,4 @@
-# phase-1/02 — Encoder presets and a quality metric
+# phase-2/01 — Encoder presets and a quality metric
 
 ## Goal
 Choose size vs quality per sound, with a number that says how good it is.

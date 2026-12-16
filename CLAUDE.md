@@ -12,8 +12,8 @@ Agents that USE tinyreel follow AGENTS.md; this file is for developing it.
 - Format changes: update spec/CODEAUDIO.md in the same commit; old files must still decode.
 - Language changes: update ai/SYSTEM_PROMPT.md (keep it under 1,300 tokens) and add a test.
 - Honest claims only: README numbers come from `npm run bench` or a script in tools/.
-- No copied code. New devDependencies must be MIT/BSD/Apache-2.0/ISC. No large binaries in git (MP4, WAV: CI artifacts only).
-- Every source file starts with `// SPDX-License-Identifier: MIT` and `// Copyright (c) 2026 Mustafa Keceli`.
+- No copied code. New devDependencies must be MIT/BSD/Apache-2.0/ISC (no GPL: the player is embedded in user files). No large binaries in git (MP4, WAV: CI artifacts only).
+- Every source file starts with `// SPDX-License-Identifier: Apache-2.0` and `// Copyright (c) 2026 Mustafa Keceli`.
 - Commits are authored as Mustafa Keceli <52907382+muskec06@users.noreply.github.com>.
 
 ## Commands

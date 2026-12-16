@@ -14,4 +14,4 @@ Natural-sounding `say` lines, offline, while espeak-ng stays the zero-setup fall
 - A/B note in the handoff: bytes per second of a voice track for espeak vs Piper.
 
 ## Out of scope
-Cloud TTS services (they need accounts: ask first). Encoder changes (step 02).
+Cloud TTS services (they need accounts: ask first). Encoder changes (phase 2).

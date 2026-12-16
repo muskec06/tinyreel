@@ -6,7 +6,7 @@
 A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.2× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![dependencies](https://img.shields.io/badge/runtime_dependencies-0-brightgreen.svg)](package.json)
 [![Playground](https://img.shields.io/badge/try_it-playground-3cff9a.svg)](https://muskec06.github.io/tinyreel/)
 
@@ -135,4 +135,4 @@ The idea of keeping sound as frame-wise cosine coefficients next to SVG drawings
 
 ## License
 
-[MIT](LICENSE) © 2026 Mustafa Keceli
+[Apache-2.0](LICENSE) © 2026 Mustafa Keceli. **What you make is yours:** SVG and video files produced by tinyreel, including the player embedded in them, can be used under any terms, without attribution (output exception in [NOTICE](NOTICE)).

@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "exports": { ".": "./src/index.js", "./node": "./src/node.js" },
   "bin": { "tinyreel": "bin/tinyreel.js" },
-  "files": ["src", "bin", "tools", "ai", "spec", "examples"],
+  "files": ["src", "bin", "tools", "ai", "spec", "examples", "NOTICE"],
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
@@ -15,7 +15,7 @@
   },
   "keywords": ["svg", "video", "audio", "codec", "mdct", "dsl", "llm", "ai", "tokens", "animation", "subtitles", "text-to-video"],
   "author": "Mustafa Keceli",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/muskec06/tinyreel.git" },
   "homepage": "https://muskec06.github.io/tinyreel/",
   "devDependencies": {

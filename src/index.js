@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 export { parse } from './parse.js';
 export { compile, voiceCache, estimateSpeech } from './compile.js';

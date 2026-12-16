@@ -1,0 +1,14 @@
+tinyreel
+Copyright 2026 Mustafa Keceli
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Output exception: files produced by tinyreel (SVG, MP4, PNG, WAV and similar),
+including the player and decoder code that tinyreel embeds into them, are not
+covered by the license terms that apply to the tinyreel source. You may use,
+copy, modify and distribute such output under any terms, with or without
+attribution. This exception does not apply to tinyreel's source code itself.
+
+The codeaudio representation follows the CodeAudio description in the
+Qwen-SVG technical report (Qwen team, 2026, arXiv:2612.15631). tinyreel is an
+independent implementation; no code from that project is included.

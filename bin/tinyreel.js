@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';

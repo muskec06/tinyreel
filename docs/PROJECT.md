@@ -20,11 +20,11 @@ editable, diffable text file (SVG). Public showcase for the owner: stars, talks,
 | scenario | value | effort | phase |
 |---|---|---|---|
 | Better voice (neural local TTS) | high | mid | 1 |
-| Encoder quality presets + transient handling | mid | mid | 1 |
-| CI renders every example to MP4; README hero video | high | low | 1 |
+| Encoder quality presets + transient handling | mid | mid | 2 |
+| Showcase: banner, code→video split, codec explainers, MP4/WebP on Pages | very high | mid | 1 |
 | Launch kit (HN / Reddit / LinkedIn texts, social image) | high | low | 1 |
 | Multilingual: voice + subtitles per language | high | mid | 2 |
-| Code typing / terminal scenes (`type` command) | high | low | 2 |
+| Code typing / terminal scenes (`type` command) | high | low | 1 |
 | Icons and small images | mid | mid | 2 |
 | LLM eval: models write scenes from prompts (errors, tokens) | high | mid | 2 |
 | MCP server: `tinyreel_build` tool for Claude and others | high | mid | 3 |
@@ -32,7 +32,7 @@ editable, diffable text file (SVG). Public showcase for the owner: stars, talks,
 | Music: chords, drums, simple mixer | mid | mid | 3 |
 
 ## 5. Phases
-- Phase 0 — Foundation (done): compiler, codec, player, CLI, renderer, 5 scenes, playground, CI, Pages.
-- Phase 1 — Launch quality: 01 neural voice backend · 02 encoder presets and quality metric · 03 CI MP4 gallery and hero video · 04 gate: launch kit, v0.2.0.
-- Phase 2 — Scenarios: 01 multilingual voice and subtitles · 02 `type` command for code/terminal scenes · 03 icons and images · 04 LLM eval harness · 05 gate.
+- Phase 0 — Foundation (done): compiler, codec, player, CLI, renderer, 5 scenes, playground, CI.
+- Phase 1 — Showcase (Qwen-SVG-level presentation): 01 neural voice · 02 `type` + code panels (code → video split scenes) · 03 media pipeline on Pages (MP4, WebP, posters) · 04 codec explainer animations made with tinyreel · 05 animated banner + README showcase, CITATION.cff · 06 gate: launch kit, v0.2.0.
+- Phase 2 — Scenarios: 01 encoder presets + quality metric · 02 multilingual voice and subtitles · 03 icons and images · 04 LLM eval harness · 05 gate.
 - Phase 3 — Integrations: 01 MCP server · 02 tinythree 3D shots · 03 music upgrades · 04 gate.

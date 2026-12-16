@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
 // Render a compiled tinyreel SVG to MP4 (or a PNG still) with headless Chrome + ffmpeg.

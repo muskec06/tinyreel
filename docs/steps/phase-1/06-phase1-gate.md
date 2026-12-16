@@ -1,4 +1,4 @@
-# phase-1/04 — Phase 1 gate: launch kit
+# phase-1/06 — Phase 1 gate: launch kit
 
 ## Do
 - docs/launch/: Show HN title + first comment, r/LocalLLaMA and r/webdev posts, LinkedIn post (owner's voice, first person, no hype words), each under 200 words, with the benchmark numbers from bench/RESULTS.md.
