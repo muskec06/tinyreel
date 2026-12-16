@@ -15,11 +15,7 @@ text lbl 320,268 "about 120 ms" size=14 fill=#8fa3bf
 
 fade title 0s..0.5s
 fade lane 0.2s..0.6s
-scale phone 0.4s..0.8s 0..1 ease=back
-scale app 0.6s..1s 0..1 ease=back
-scale net 0.8s..1.2s 0..1 ease=back
-scale api 1s..1.4s 0..1 ease=back
-scale db 1.2s..1.6s 0..1 ease=back
+scale phone,app,net,api,db 0.4s..0.8s 0..1 ease=back stagger=0.2
 fade pkt 1.8s..1.9s
 move pkt 1.9s..3.9s to=390,0 ease=inout
 fade glow 3.9s..4s

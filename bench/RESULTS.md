@@ -13,7 +13,7 @@ Regenerate with `npm run bench`.
 | jingle.reel | 679 | 2248 | 3.3× | 54.1 KB |
 | ohms-law.reel | 746 | 2652 | 3.6× | 54.8 KB |
 | passwords.reel | 1536 | 13642 | 8.9× | 211.8 KB |
-| request-flow.reel | 577 | 2461 | 4.3× | 60.2 KB |
-| **total** | **6430** | **32022** | **5.0×** | |
+| request-flow.reel | 514 | 2461 | 4.8× | 60.2 KB |
+| **total** | **6367** | **32022** | **5.0×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

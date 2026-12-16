@@ -131,3 +131,13 @@ test('an id from an earlier part can name a new shape in a later part', () => {
   const c = parse('reel 9x9 auto\npart 1s a\nchart c 0,0 9x9 bars 1\npart 1s b\nchart c 0,0 9x9 bars 2\nscale c-1 0s..1s 0..1');
   assert.equal(c.motions[0].id, 'c__2-1');
 });
+
+test('kind a,b,c time stagger=s: one line becomes one motion per id, each s later', () => {
+  const a = parse('reel 320x180 4s\nrect a 0,0 10x10\nrect b 0,0 10x10\nrect c 0,0 10x10\nfade a,b,c 0s..0.5s stagger=0.2\nshow a,b 1s');
+  const fades = a.motions.filter((m) => m.kind === 'fade');
+  assert.deepEqual(fades.map((m) => [m.id, m.args[0]]), [['a', '0s..0.5s'], ['b', '0.2s..0.7s'], ['c', '0.4s..0.9s']]);
+  assert.ok(!('stagger' in fades[1].kw));
+  assert.deepEqual(a.motions.filter((m) => m.kind === 'show').map((m) => [m.id, m.args[0]]), [['a', '1s'], ['b', '1s']]);
+  const p = parse('reel 320x180 auto\npart 2s one\npart 2s two\nrect a 0,0 10x10\nrect b 0,0 10x10\nscale a,b 0s..0.4s 0..1 stagger=0.1');
+  assert.deepEqual(p.motions.filter((m) => m.kind === 'scale').map((m) => m.args[0]), ['2s..2.4s', '2.1s..2.5s']);
+});

@@ -142,8 +142,15 @@ export function parse(src) {
       }
     } else if (MOTIONS.includes(cmd)) {
       need(2, 'an id and a time');
-      if (part) pos[1] = shift(pos[1], ln);
-      motions.push({ kind: cmd, id: alias.get(pos[0]) ?? pos[0], args: pos.slice(1), kw, ln });
+      // `fade a,b,c 0s..0.5s stagger=0.2`: one line for many ids, each next one later by stagger
+      const list = String(pos[0]).split(','), st = kw.stagger !== undefined ? num(kw.stagger, ln, 'stagger') : 0;
+      if (kw.stagger !== undefined) delete kw.stagger;
+      list.forEach((u, k) => {
+        let t = pos[1];
+        if (k && st) t = String(t).includes('..') ? span(t, ln).map((v) => `${r6(v + k * st)}s`).join('..') : `${r6(num(t, ln, 'time') + k * st)}s`;
+        if (part) t = shift(t, ln);
+        motions.push({ kind: cmd, id: alias.get(u) ?? u, args: [t, ...pos.slice(2)], kw: list.length > 1 ? { ...kw } : kw, ln });
+      });
     } else if (SOUNDS.includes(cmd)) {
       if (/^\d/.test(String(pos[1] ?? '')) && !/^\d/.test(String(pos[0] ?? '')) && cmd !== 'say') pos.splice(0, 2, pos[1], pos[0]); // "sfx click 1s" -> "sfx 1s click"
       if (cmd === 'say' && pos.length === 1 && typeof kw[scene?.lang ?? 'en'] === 'string') pos.push(kw[scene?.lang ?? 'en']); // say 1s en="…"

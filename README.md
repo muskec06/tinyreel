@@ -119,8 +119,8 @@ What a model has to write for the same scene. The right column is the compiler's
 | jingle | 679 | 2,248 | 3.3× | 54.1 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.8 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,642 | 8.9× | 211.8 KB |
-| request-flow | 577 | 2,461 | 4.3× | 60.2 KB |
-| **total** | **6,430** | **32,022** | **5.0×** | |
+| request-flow | 514 | 2,461 | 4.8× | 60.2 KB |
+| **total** | **6,367** | **32,022** | **5.0×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

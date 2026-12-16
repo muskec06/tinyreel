@@ -33,7 +33,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-stagger](steps/phase-8/01-stagger.md) | pending | |
+| [01-stagger](steps/phase-8/01-stagger.md) | done | HASH |
 | [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | pending | |
 | [03-eval-v5](steps/phase-8/03-eval-v5.md) | pending | |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | pending | |
@@ -47,6 +47,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-8/01-stagger — done (HASH)
+- What exists: `kind a,b,c time … stagger=s` expands in src/parse.js (one motion per id; also inside parts and with aliases); test in test/parse.test.js
+- Measured: tools/stagger-savings.mjs — 439 saved answers, 175 with repeated lines, 825 lines / 8,080 tokens (3.3 %) saveable
+- Prompt: one example in "Style that works" (1,299 tokens; trimmed "Start the next after it", easing default wording)
+- Example: request-flow 577 → 514 tokens, SVG byte-identical; bench total 6,367 (5.0×) · Decision: D-034
+- Next: phase-8/02 pill-and-subs
+
 ### phase-7/05-phase7-gate — done (ba01bc2)
 - What exists: docs/reports/2026-12-16-phase-7.md, CHANGELOG/package/CITATION 0.8.0, PROJECT §5 phase 8, docs/steps/phase-8/01..05
 - Decision: release (phase-5/04) still waits for the owner and stays last
@@ -55,9 +62,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/agent-eval.mjs (OpenRouter tool calling over the MCP server; runs in evals/agent/, table bench/AGENT.md, notes evals/AGENT-NOTES.md)
 - Result: 18 runs all built; with frames Haiku/GPT rebuilt in 5 of 6 (builds 6 → 14), 2.3–2.7× cost; Gemini loops to the turn limit. $0.68; total spend $5.81
 - Fixed: MCP crashed on `arguments: null` (Gemini); test added · Open: quality with vs without frames is not scored
-
-### phase-7/03-mcp-render — done (182f0cb)
-- What exists: MCP `tinyreel_render` {name, lang, fps} → `<name>.mp4` via tools/render.mjs; errors name ffmpeg / playwright-core when missing; tests use a fake `io.render`
-- Measured: Chrome CLI 0.58 s a frame (too slow); render.mjs: 8 s scene → MP4 in 14 s here (h264 + aac)
-- Decision: D-033
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- One motion line for many shapes: `fade a,b,c 0s..0.5s stagger=0.2` (each next id 0.2 s later). tools/stagger-savings.mjs: in 439 saved eval answers it would save 825 lines, 8,080 tokens (3.3 %). request-flow uses it (577 → 514 tokens).
+
 ## 0.8.0 — 2026-12-16 (Fewer round trips)
 - tools/agent-eval.mjs and bench/AGENT.md: agent runs over MCP with and without frames. MCP treats `null` tool arguments as none (a Gemini run crashed on it).
 - MCP `tinyreel_render`: MP4 through tools/render.mjs; clear messages when ffmpeg or playwright-core is missing.
