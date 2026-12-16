@@ -1,0 +1,22 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+text title 320,40 "Choose a plan" size=24 weight=700 anchor=middle fill=#e8f1ff
+rect cardA 70,100 210x170 r=14 fill=#1d2b4a
+text planA 175,135 "Plan A" size=26 weight=700 anchor=middle in=cardA fill=#e8f1ff
+text a1 175,180 "Basic features" size=16 anchor=middle in=cardA fill=#9fb3d1
+text a2 175,210 "Standard support" size=16 anchor=middle in=cardA fill=#9fb3d1
+rect cardB 360,100 210x170 r=14 fill=#223a5e stroke=#3cff9a width=3
+text planB 465,135 "Plan B" size=26 weight=700 anchor=middle in=cardB fill=#e8f1ff
+text b1 465,180 "Faster scaling" size=16 anchor=middle in=cardB fill=#d9f6e8
+text b2 465,210 "Lower cost" size=16 anchor=middle in=cardB fill=#d9f6e8
+rect ringB 352,92 226x186 r=18 fill=none stroke=#3cff9a width=4
+fade title 0.1s..0.7s 1
+fade cardA 0.2s..0.8s 1
+move cardA 0.2s..0.9s from=-40,0 ease=out
+fade cardB 1.1s..1.7s 1
+move cardB 1.1s..1.8s from=40,0 ease=out
+fade ringB 1.2s..1.8s 1
+move ringB 1.1s..1.8s from=40,0 ease=out
+pulse ringB 2.2s..8s period=0.8 min=0.15
+sfx 1.1s pop
+sfx 2.2s chime
+say 2.4s "Plan B is highlighted because it scales faster and costs less."

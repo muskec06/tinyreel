@@ -1,0 +1,57 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=2 font="Inter, sans-serif"
+
+# Card container
+rect card 150,96 340x148 r=16 fill=#131d33 stroke=#223254 width=1
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20
+
+# Header status and icons
+icon ic_upload 182,132 cloud size=20 stroke=#38bdf8 width=2 in=card
+icon ic_done 182,132 check size=20 stroke=#34d399 width=2 in=card
+hide ic_done 0s
+show ic_done 6s
+hide ic_upload 6s
+
+text txt_upload 202,138 "Uploading..." size=14 weight=600 fill=#f1f5f9 in=card
+text txt_done 202,138 "Upload Complete" size=14 weight=600 fill=#34d399 in=card
+hide txt_done 0s
+show txt_done 6s
+hide txt_upload 6s
+
+# Stepped percentage text (anchored to right)
+text p0 468,138 "0%" size=14 weight=600 fill=#38bdf8 anchor=end in=card
+text p24 468,138 "24%" size=14 weight=600 fill=#38bdf8 anchor=end in=card
+text p51 468,138 "51%" size=14 weight=600 fill=#38bdf8 anchor=end in=card
+text p79 468,138 "79%" size=14 weight=600 fill=#38bdf8 anchor=end in=card
+text p100 468,138 "100%" size=14 weight=700 fill=#34d399 anchor=end in=card
+
+hide p24 0s
+hide p51 0s
+hide p79 0s
+hide p100 0s
+
+show p24 2.2s
+hide p0 2.2s
+show p51 3.5s
+hide p24 3.5s
+show p79 4.8s
+hide p51 4.8s
+show p100 6s
+hide p79 6s
+
+# Progress track & filling bar
+rect track 172,166 296x12 r=6 fill=#1e2b48 in=card
+rect bar 172,166 296x12 r=6 fill=#38bdf8 in=card
+
+scale bar 1s..6s 0..1 axis=x origin=172,172 ease=linear
+color bar 5.6s..6s #38bdf8>#34d399
+
+# File details
+text meta 172,204 "package_v2.4.zip  •  48.2 MB" size=12 fill=#64748b in=card
+
+# Audio cues
+say 0.6s "Uploading files, please wait."
+sfx 1s click
+sfx 6s success
+```

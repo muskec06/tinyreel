@@ -1,0 +1,38 @@
+```reel
+reel 640x360 8s bg=#080a14 poster=3 audio=music font="Inter, sans-serif"
+
+# Distant stars
+circle s1 120,70 1.5 fill=#ffffff op=0.4
+circle s2 520,90 1.2 fill=#ffffff op=0.3
+circle s3 210,290 1.8 fill=#ffffff op=0.5
+circle s4 490,260 1 fill=#ffffff op=0.3
+circle s5 80,210 1.2 fill=#ffffff op=0.4
+circle s6 380,45 1.5 fill=#ffffff op=0.35
+pulse s1 0s..8s period=2.5 min=0.1
+pulse s3 0.5s..8s period=3 min=0.2
+pulse s6 1s..8s period=2 min=0.15
+
+# Orbit trail
+circle orbit 320,180 115 fill=none stroke=#4f6999 width=1.5 op=0.25 dash=4,6
+
+# Sun glow and core
+circle glow2 320,180 52 fill=#ffb347 op=0.12
+circle glow1 320,180 38 fill=#ffa126 op=0.25
+circle sun 320,180 24 fill=#ffe57f
+pulse glow2 0s..8s period=3 min=0.08
+pulse glow1 0s..8s period=2 min=0.18
+
+# Planet and tiny atmosphere
+circle planet_glow 435,180 12 fill=#6ee7b7 op=0.25
+circle planet 435,180 8 fill=#34d399
+
+# Planet orbit motion around central sun (320, 180)
+spin planet_glow 0s..8s 360 origin=320,180 ease=linear
+spin planet 0s..8s 360 origin=320,180 ease=linear
+
+# Ambient soft melody
+notes 0.5s C5,E5,G5,B5,A5,G5,E5,D5 0.4 wave=bell vol=0.35
+notes 4.0s C5,E5,A5,B5,G5,E5,D5,C5 0.4 wave=bell vol=0.35
+
+sub 1s..7s "A quiet journey around the sun."
+```

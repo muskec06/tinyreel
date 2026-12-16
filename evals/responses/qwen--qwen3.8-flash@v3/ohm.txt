@@ -1,0 +1,170 @@
+reel 640x360 12s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+text title 320,40 "Ohm's Law" size=24 weight=700 anchor=middle fill=#e6f0ff
+text formula 320,78 "V = I × R" size=30 weight=800 anchor=middle fill=#3cff9a
+text iLabel 320,102 "I" size=20 weight=700 anchor=middle fill=#3cff9a
+
+line topWire 180,130 460,130 stroke=#8aa0c8 width=4 cap=round
+line bottomWire 180,210 460,210 stroke=#8aa0c8 width=4 cap=round
+
+rect battery 100,130 80x80 r=10 fill=#1d2b4a stroke=#8aa0c8 width=2
+line batPos 118,155 162,155 stroke=#3cff9a width=5 cap=round
+line batNeg 128,175 152,175 stroke=#ff6b6b width=3 cap=round
+text batLabel 140,235 "Battery" size=14 anchor=middle fill=#8aa0c8
+text vLabel 140,115 "V" size=22 weight=700 anchor=middle fill=#3cff9a
+
+path resistor "M460 130 L460 145 L474 158 L446 172 L474 186 L446 200 L460 210" stroke=#ff9f43 width=5 fill=none cap=round join=round
+text rLabel 505,170 "R" size=24 weight=700 anchor=start fill=#ff9f43
+text resLabel 460,235 "Resistor" size=14 anchor=middle fill=#8aa0c8
+
+path arrowTop "M306 130 L330 130 M325 125 L332 130 L325 135" stroke=#3cff9a width=3 fill=none cap=round join=round
+path arrowBottom "M334 210 L310 210 M315 205 L308 210 L315 215" stroke=#3cff9a width=3 fill=none cap=round join=round
+
+circle t1 180,130 5 fill=#3cff9a
+circle t2 180,130 5 fill=#3cff9a
+circle t3 180,130 5 fill=#3cff9a
+circle t4 180,130 5 fill=#3cff9a
+circle t5 180,130 5 fill=#3cff9a
+circle t6 180,130 5 fill=#3cff9a
+circle t7 180,130 5 fill=#3cff9a
+circle t8 180,130 5 fill=#3cff9a
+circle t9 180,130 5 fill=#3cff9a
+circle t10 180,130 5 fill=#3cff9a
+
+circle b1 460,210 5 fill=#3cff9a
+circle b2 460,210 5 fill=#3cff9a
+circle b3 460,210 5 fill=#3cff9a
+circle b4 460,210 5 fill=#3cff9a
+circle b5 460,210 5 fill=#3cff9a
+circle b6 460,210 5 fill=#3cff9a
+circle b7 460,210 5 fill=#3cff9a
+circle b8 460,210 5 fill=#3cff9a
+circle b9 460,210 5 fill=#3cff9a
+circle b10 460,210 5 fill=#3cff9a
+
+fade title 0s..0.6s
+move title 0s..0.8s from=0,-20 to=0,0 ease=out
+scale formula 0.4s..1.0s 0..1 ease=back
+pulse formula 1.2s..11s period=1.5 min=0.7
+
+draw topWire 0.5s..1.1s
+draw bottomWire 0.5s..1.1s
+fade battery 0.2s..0.8s
+move battery 0.2s..0.9s from=-30,0 to=0,0 ease=out
+draw resistor 0.7s..1.4s
+fade batLabel 0.8s..1.3s
+fade resLabel 1.2s..1.7s
+fade vLabel 1.0s..1.5s
+fade rLabel 1.2s..1.7s
+fade iLabel 1.5s..2.0s
+draw arrowTop 1.5s..2.0s
+draw arrowBottom 1.5s..2.0s
+
+hide t1 0s
+hide t2 0s
+hide t3 0s
+hide t4 0s
+hide t5 0s
+hide t6 0s
+hide t7 0s
+hide t8 0s
+hide t9 0s
+hide t10 0s
+hide b1 0s
+hide b2 0s
+hide b3 0s
+hide b4 0s
+hide b5 0s
+hide b6 0s
+hide b7 0s
+hide b8 0s
+hide b9 0s
+hide b10 0s
+
+show t1 1.8s
+move t1 1.8s..4.0s from=-20,0 to=280,0 ease=linear
+hide t1 4.0s
+
+show t2 2.4s
+move t2 2.4s..4.6s from=-20,0 to=280,0 ease=linear
+hide t2 4.6s
+
+show t3 3.0s
+move t3 3.0s..5.2s from=-20,0 to=280,0 ease=linear
+hide t3 5.2s
+
+show t4 3.6s
+move t4 3.6s..5.8s from=-20,0 to=280,0 ease=linear
+hide t4 5.8s
+
+show t5 4.2s
+move t5 4.2s..6.4s from=-20,0 to=280,0 ease=linear
+hide t5 6.4s
+
+show t6 4.8s
+move t6 4.8s..7.0s from=-20,0 to=280,0 ease=linear
+hide t6 7.0s
+
+show t7 5.4s
+move t7 5.4s..7.6s from=-20,0 to=280,0 ease=linear
+hide t7 7.6s
+
+show t8 6.0s
+move t8 6.0s..8.2s from=-20,0 to=280,0 ease=linear
+hide t8 8.2s
+
+show t9 6.6s
+move t9 6.6s..8.8s from=-20,0 to=280,0 ease=linear
+hide t9 8.8s
+
+show t10 7.2s
+move t10 7.2s..9.4s from=-20,0 to=280,0 ease=linear
+hide t10 9.4s
+
+show b1 2.1s
+move b1 2.1s..4.3s from=20,0 to=-280,0 ease=linear
+hide b1 4.3s
+
+show b2 2.7s
+move b2 2.7s..4.9s from=20,0 to=-280,0 ease=linear
+hide b2 4.9s
+
+show b3 3.3s
+move b3 3.3s..5.5s from=20,0 to=-280,0 ease=linear
+hide b3 5.5s
+
+show b4 3.9s
+move b4 3.9s..6.1s from=20,0 to=-280,0 ease=linear
+hide b4 6.1s
+
+show b5 4.5s
+move b5 4.5s..6.7s from=20,0 to=-280,0 ease=linear
+hide b5 6.7s
+
+show b6 5.1s
+move b6 5.1s..7.3s from=20,0 to=-280,0 ease=linear
+hide b6 7.3s
+
+show b7 5.7s
+move b7 5.7s..7.9s from=20,0 to=-280,0 ease=linear
+hide b7 7.9s
+
+show b8 6.3s
+move b8 6.3s..8.5s from=20,0 to=-280,0 ease=linear
+hide b8 8.5s
+
+show b9 6.9s
+move b9 6.9s..9.1s from=20,0 to=-280,0 ease=linear
+hide b9 9.1s
+
+show b10 7.5s
+move b10 7.5s..9.7s from=20,0 to=-280,0 ease=linear
+hide b10 9.7s
+
+sfx 0.2s pop
+sfx 0.8s chime
+say 1.0s "Ohm's law: voltage equals current times resistance."
+say 4.2s "More voltage pushes more current."
+say 6.5s "More resistance reduces current."
+say 8.5s "V equals I times R."
+sfx 9.0s success

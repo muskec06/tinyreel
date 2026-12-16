@@ -1,0 +1,74 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# ---- login card ----
+rect card 200,70 240x250 r=18 fill=#16233c stroke=#24365a width=1.5
+text title 320,112 "Sign in" size=20 weight=700 fill=#e8f0ff anchor=middle in=card
+rect f1 228,134 184x34 r=8 fill=#0f1a2e stroke=#24365a in=card
+text e1 244,156 "you@mail.com" size=12 fill=#5b7290 anchor=start in=card
+rect f2 228,180 184x34 r=8 fill=#0f1a2e stroke=#24365a in=card
+text e2 244,202 "••••••••" size=12 fill=#5b7290 anchor=start in=card
+
+# ---- button ----
+rect btn 228,234 184x44 r=10 fill=#3b82f6
+text btnlabel 320,261 "Log in" size=15 weight=600 fill=#ffffff anchor=middle in=btn
+icon btncheck 320,256 check size=22 stroke=#ffffff
+
+# ---- tap + ripples ----
+circle tap 320,256 18 fill=#93c5fd
+circle rip1 320,256 24 fill=none stroke=#60a5fa width=2
+circle rip2 320,256 24 fill=none stroke=#60a5fa width=2
+
+# ---- toast ----
+rect toast 190,16 260x46 r=12 fill=#14301f stroke=#22c55e width=1.5
+icon tcheck 214,39 check size=18 stroke=#3cff9a in=toast
+text ttext 238,44 "Welcome back" size=14 weight=600 fill=#d7ffe9 anchor=start in=toast
+
+# ---- entrance ----
+move card 0s..0.7s from=0,24 ease=out
+fade card 0s..0.5s
+fade title 0.2s..0.6s
+fade f1 0.3s..0.7s
+fade e1 0.3s..0.7s
+fade f2 0.4s..0.8s
+fade e2 0.4s..0.8s
+fade btn 0.5s..0.9s
+scale btn 0.5s..0.9s 0.9..1 ease=back
+fade btnlabel 0.6s..1s
+
+# ---- tap ----
+hide tap 0s
+show tap 1.05s
+scale tap 1.05s..1.3s 1.6..0.4 ease=out
+fade tap 1.05s..1.45s 0
+
+# ---- ripples ----
+hide rip1 0s
+show rip1 1.15s
+scale rip1 1.15s..2.1s 0.3..2.6 ease=out
+fade rip1 1.15s..2.1s 0
+color rip1 1.3s #60a5fa>#3cff9a prop=stroke
+
+hide rip2 0s
+show rip2 1.35s
+scale rip2 1.35s..2.3s 0.3..2.6 ease=out
+fade rip2 1.35s..2.3s 0
+color rip2 1.3s #60a5fa>#3cff9a prop=stroke
+
+# ---- success state ----
+color btn 1.3s #3b82f6>#22c55e
+hide btnlabel 1.35s
+hide btncheck 0s
+show btncheck 1.4s
+scale btncheck 1.4s..1.75s 0..1 ease=back
+
+# ---- toast in ----
+move toast 2.2s..2.8s from=0,-70 ease=out
+fade toast 2.2s..2.6s
+
+# ---- sound ----
+sfx 1.05s click
+sfx 1.3s success
+sfx 2.2s pop
+say 2.5s "Welcome back! You're signed in."
+```

@@ -1,0 +1,32 @@
+reel 640x360 4s bg=#0e1726 poster=3 sub=light
+rect card 180,100 280x160 r=16 fill=#16233c
+text title 320,128 "Jingle" size=18 weight=700 anchor=middle fill=#9fb3d9 in=card
+circle n1 220,220 7 fill=#3cff9a in=card
+circle n2 250,205 7 fill=#3cff9a in=card
+circle n3 280,190 7 fill=#3cff9a in=card
+circle n4 310,175 7 fill=#3cff9a in=card
+circle n5 340,160 7 fill=#3cff9a in=card
+circle n6 370,145 7 fill=#3cff9a in=card
+circle n7 400,130 7 fill=#3cff9a in=card
+path check "M280 180 L310 210 L380 140" stroke=#3cff9a width=10 cap=round join=round fill=none in=card
+move card 0s..0.8s from=0,40 ease=out
+fade card 0s..0.5s
+fade n1 0.2s..0.5s
+fade n2 0.55s..0.85s
+fade n3 0.9s..1.2s
+fade n4 1.25s..1.55s
+fade n5 1.6s..1.9s
+fade n6 1.95s..2.25s
+fade n7 2.8s..3.1s
+move n1 0.2s..0.8s from=0,20 to=0,0 ease=out
+move n2 0.55s..1.15s from=0,20 to=0,0 ease=out
+move n3 0.9s..1.5s from=0,20 to=0,0 ease=out
+move n4 1.25s..1.85s from=0,20 to=0,0 ease=out
+move n5 1.6s..2.2s from=0,20 to=0,0 ease=out
+move n6 1.95s..2.55s from=0,20 to=0,0 ease=out
+move n7 2.8s..3.4s from=0,20 to=0,0 ease=out
+hide check 0s
+show check 2.8s
+draw check 2.8s..3.8s
+notes 0.2s C4,E4,G4,C5,E5,G5 0.35 wave=bell vol=0.8
+tone 2.8s C6 0.8 wave=bell vol=0.8

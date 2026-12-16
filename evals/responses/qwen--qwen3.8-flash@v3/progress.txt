@@ -1,0 +1,10 @@
+reel 640x360 5s bg=#0e1726 poster=1 sub=light
+rect track 80,170 480x24 r=12 fill=#1d2b4a stroke=#2a3c63 width=2
+rect bar 80,170 480x24 r=12 fill=#3cff9a
+text status 320,130 "Uploading" size=28 weight=700 anchor=middle fill=#e6f0ff
+text left 80,210 "0%" size=16 anchor=start fill=#9fb3d9
+text right 560,210 "100%" size=16 anchor=end fill=#9fb3d9
+scale bar 0s..5s 0..1 axis=x origin=80,182 ease=linear
+move status 0s..0.6s from=0,10
+fade status 0s..0.6s
+sfx 4.95s success

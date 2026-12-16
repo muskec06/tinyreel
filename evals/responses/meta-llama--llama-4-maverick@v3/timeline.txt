@@ -1,0 +1,19 @@
+```
+reel 640x120 6s bg=#f0f0f0
+line axis 40,60 600,60 stroke=#ccc width=2
+text label1 80,50 "2020" size=16
+text label2 320,50 "2022" size=16
+text label3 560,50 "2024" size=16
+circle dot1 80,60 8 fill=#3cff9a
+circle dot2 320,60 8 fill=#3cff9a
+circle dot3 560,60 8 fill=#3cff9a
+fade dot1 0s..0.5s
+say 0.4s "Let's start with 2020."
+fade label1 0.5s..1s
+fade dot2 1.5s..2s
+say 1.6s "Then 2022."
+fade label2 2s..2.5s
+fade dot3 3.5s..4s
+say 3.6s "And now 2024."
+fade label3 4s..4.5s
+```

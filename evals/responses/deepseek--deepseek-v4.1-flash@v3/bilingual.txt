@@ -1,0 +1,22 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 langs=tr,de sub=light
+rect card 140,50 360x230 r=18 fill=#1d2b4a
+icon globe 320,112 globe size=46 stroke=#3cff9a in=card
+text hi 320,182 "Hello!" size=38 weight=700 fill=#ffffff in=card
+text tr 320,224 "Merhaba" size=22 fill=#8fb3ff in=card
+text de 320,258 "Hallo" size=22 fill=#8fb3ff in=card
+move card 0s..0.8s from=0,50
+fade card 0s..0.5s
+scale globe 0.4s..0.9s 0..1 ease=back
+fade globe 0.4s..0.7s
+fade hi 0.8s..1.2s
+move hi 0.8s..1.2s from=0,16
+fade tr 1.2s..1.5s
+move tr 1.2s..1.5s from=0,12
+fade de 1.5s..1.8s
+move de 1.5s..1.8s from=0,12
+sfx 0.4s chime
+say 0.7s "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen."
+say 2.4s "Nice to meet you." tr="Tanıştığımıza memnun oldum." de="Schön, dich kennenzulernen."
+say 4.8s "See you soon!" tr="Görüşürüz!" de="Bis bald!"
+```

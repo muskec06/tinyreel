@@ -1,0 +1,26 @@
+```
+reel 640x360 11s bg=#0e1726 poster=5 font="Inter, sans-serif"
+rect panel 30,50 580x170 r=14 fill=#16233c stroke=#2a3d63 width=1
+circle d1 52,72 5 fill=#ff5f57
+circle d2 70,72 5 fill=#febc2e
+circle d3 88,72 5 fill=#28c840
+code c 50,112 "nums = [1, 2, 3]\ntotal = sum(nums)\nprint(total * 2)" size=18 lh=1.7 fill=#e6edf7
+rect out 30,236 190x64 r=10 fill=#0b1220 stroke=#2a3d63 width=1
+text lbl 46,260 "output" size=12 fill=#7d8fb3
+text val 46,292 "12" size=26 weight=700 fill=#3cff9a
+move panel 0s..0.6s from=0,-30 ease=out
+fade panel 0s..0.4s
+scale d1 0.3s..0.6s 0..1 ease=back
+scale d2 0.4s..0.7s 0..1 ease=back
+scale d3 0.5s..0.8s 0..1 ease=back
+type c 0.6s..3.6s cursor
+fade out 3.8s..4.3s
+move out 3.8s..4.4s from=0,20 ease=out
+fade lbl 3.9s..4.4s
+fade val 4.0s..4.5s
+move val 4.0s..4.5s from=0,10 ease=out
+pulse val 8.5s..11s period=0.8 min=0.4
+sfx 0.1s whoosh vol=0.3
+sfx 4.0s chime vol=0.4
+say 4.3s "It adds the numbers, then doubles the total. So it prints twelve."
+```

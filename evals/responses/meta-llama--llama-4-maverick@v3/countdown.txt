@@ -1,0 +1,14 @@
+```
+reel 640x360 4s bg=#0e1726 poster=2
+text count 320,180 "3" size=120 weight=700 anchor=middle font=mono
+sfx 0s beep vol=0.5
+move count 0s..0.5s scale=1..0.8 ease=out
+text count 0.5s "2" 
+sfx 0.5s beep vol=0.5
+move count 0.5s..1s scale=1..0.8 ease=out
+text count 1s "1" 
+sfx 1s beep vol=0.5
+move count 1s..1.5s scale=1..0.8 ease=out
+text go 320,180 "Go!" size=80 weight=700 anchor=middle
+scale go 1.5s..2s 0..1 ease=back
+```

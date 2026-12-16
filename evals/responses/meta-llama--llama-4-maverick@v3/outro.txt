@@ -1,0 +1,12 @@
+```
+reel 640x360 5s bg=#0e1726
+text thanks 320, 240 "Thanks for watching" size=30 weight=700
+rect button 260,280 120x40 r=6 fill=#3cff9a
+text sub 320,300 "Subscribe" size=18 weight=600 in=button
+move thanks 0s..0.5s from=0,20 ease=out
+move button 0s..0.5s from=0,20 ease=out delay=0.2s
+scale button 2s..2.2s 1..1.1 ease=inout
+scale button 2.2s..2.4s 1.1..1 ease=inout
+sfx 2s whoosh
+say 0.5s "Thanks for watching. Don't forget to subscribe!"
+```

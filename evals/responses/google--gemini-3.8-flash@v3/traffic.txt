@@ -1,0 +1,54 @@
+```reel
+reel 640x360 6s bg=#0b0f19 poster=1
+
+# Post and housing
+rect pole 312,280 16x80 fill=#1e2638 r=4
+rect housing 270,40 100x240 r=24 fill=#151c27 stroke=#263449 width=4
+
+# Visors
+path visor_r "M 286,76 C 286,46 354,46 354,76" stroke=#263449 width=5 cap=round fill=none
+path visor_y "M 286,156 C 286,126 354,126 354,156" stroke=#263449 width=5 cap=round fill=none
+path visor_g "M 286,236 C 286,206 354,206 354,236" stroke=#263449 width=5 cap=round fill=none
+
+# Off-state lamp bases
+circle base_r 320,80 26 fill=#281014 stroke=#111722 width=3
+circle base_y 320,160 26 fill=#29220d stroke=#111722 width=3
+circle base_g 320,240 26 fill=#0e2518 stroke=#111722 width=3
+
+# Red light (0s - 2s)
+circle red_glow 320,80 48 fill=#ff3b30 op=0.25
+circle red_lit 320,80 26 fill=#ff3b30
+circle red_core 320,80 12 fill=#ffa19b
+hide red_glow 2s
+hide red_lit 2s
+hide red_core 2s
+
+# Yellow light (2s - 4s)
+circle yel_glow 320,160 48 fill=#ffcc00 op=0.25
+circle yel_lit 320,160 26 fill=#ffcc00
+circle yel_core 320,160 12 fill=#fff2a6
+show yel_glow 2s
+show yel_lit 2s
+show yel_core 2s
+hide yel_glow 4s
+hide yel_lit 4s
+hide yel_core 4s
+
+# Green light (4s - 6s)
+circle grn_glow 320,240 48 fill=#34c759 op=0.25
+circle grn_lit 320,240 26 fill=#34c759
+circle grn_core 320,240 12 fill=#a8f5be
+show grn_glow 4s
+show grn_lit 4s
+show grn_core 4s
+
+# Audio clicks on each change
+sfx 0s click
+sfx 2s click
+sfx 4s click
+
+# Subtitles
+sub 0s..2s "Red"
+sub 2s..4s "Yellow"
+sub 4s..6s "Green"
+```

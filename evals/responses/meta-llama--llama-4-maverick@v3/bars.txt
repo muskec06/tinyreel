@@ -1,0 +1,23 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 sub=light font="Inter, sans-serif"
+
+rect bg 0,280 640x80 fill=#1d2b4a
+text dec 40,340 "Dec" size=16 weight=600 fill=#fff
+text jan 160,340 "Jan" size=16 weight=600 fill=#fff
+text feb 280,340 "Feb" size=16 weight=600 fill=#fff
+text mar 400,340 "Mar" size=16 weight=600 fill=#fff
+
+rect dec-bar 40,280 40x0 fill=#3cff9a
+rect jan-bar 160,280 40x0 fill=#3cff9a
+rect feb-bar 280,280 40x0 fill=#3cff9a
+rect mar-bar 400,280 40x0 fill=#3cff9a
+
+scale dec-bar 0.5s..1.5s 0..12 axis=y origin=40,280 ease=out
+say 1s "Let's look at December."
+scale jan-bar 1.5s..2.5s 0..18 axis=y origin=160,280 ease=out
+say 2s "January is even better."
+scale feb-bar 2.5s..3.5s 0..9 axis=y origin=280,280 ease=out
+say 3s "But February is a bit low."
+scale mar-bar 3.5s..4.5s 0..24 axis=y origin=400,280 ease=out
+say 4s "And March is the best!"
+```

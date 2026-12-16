@@ -71,6 +71,8 @@ export function parse(src) {
       need(2, 'an id and a time');
       motions.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
     } else if (SOUNDS.includes(cmd)) {
+      if (/^\d/.test(String(pos[1] ?? '')) && !/^\d/.test(String(pos[0] ?? '')) && cmd !== 'say') pos.splice(0, 2, pos[1], pos[0]); // "sfx click 1s" -> "sfx 1s click"
+      if (cmd === 'say' && pos.length === 1 && typeof kw[scene?.lang ?? 'en'] === 'string') pos.push(kw[scene?.lang ?? 'en']); // say 1s en="…"
       need(2, 'a start time and an argument');
       const [at, until] = cmd === 'drums' && String(pos[0]).includes('..') ? span(pos[0], ln) : [num(pos[0], ln, 'time'), null];
       sounds.push({ kind: cmd, at, until, args: pos.slice(1), kw, ln });

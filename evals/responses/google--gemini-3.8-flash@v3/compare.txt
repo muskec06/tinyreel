@@ -1,0 +1,55 @@
+```reel
+reel 640x360 8s bg=#0f172a poster=3 sub=light font="Inter, sans-serif"
+
+text header 320,42 "COMPARE OPTIONS" size=14 weight=700 fill=#94a3b8 anchor=middle
+fade header 0s..0.4s
+
+# Plan A Card
+rect cardA 70,68 230x228 r=14 fill=#1e293b stroke=#334155 width=1
+text titleA 92,102 "Plan A" size=20 weight=700 fill=#f8fafc in=cardA
+text priceA 92,132 "$19" size=28 weight=800 fill=#cbd5e1 in=cardA
+text termA 148,132 "/mo" size=13 weight=500 fill=#64748b in=cardA
+line divA 92,152 278,152 stroke=#334155 width=1 in=cardA
+
+icon chkA1 102,176 check size=14 stroke=#94a3b8 width=2 in=cardA
+text featA1 122,180 "Standard Speed" size=12 weight=500 fill=#94a3b8 in=cardA
+icon chkA2 102,208 check size=14 stroke=#94a3b8 width=2 in=cardA
+text featA2 122,212 "10 GB Cloud Storage" size=12 weight=500 fill=#94a3b8 in=cardA
+icon chkA3 102,240 check size=14 stroke=#94a3b8 width=2 in=cardA
+text featA3 122,244 "Basic Email Support" size=12 weight=500 fill=#94a3b8 in=cardA
+
+move cardA 0.2s..0.8s from=0,40 ease=out
+fade cardA 0.2s..0.6s
+
+# Plan B Glow & Card
+rect glowB 336,64 238x236 r=18 fill=#6366f1 op=0.25
+fade glowB 0s
+show glowB 2.8s
+pulse glowB 2.8s..8s period=1.2 min=0.15
+
+rect cardB 340,68 230x228 r=14 fill=#1e293b stroke=#6366f1 width=2
+rect badgeB 472,82 86x22 r=11 fill=#6366f1 in=cardB
+text badgeText 515,97 "BEST VALUE" size=9 weight=700 fill=#ffffff anchor=middle in=cardB
+
+text titleB 362,102 "Plan B" size=20 weight=700 fill=#ffffff in=cardB
+text priceB 362,132 "$29" size=28 weight=800 fill=#818cf8 in=cardB
+text termB 418,132 "/mo" size=13 weight=500 fill=#64748b in=cardB
+line divB 362,152 548,152 stroke=#334155 width=1 in=cardB
+
+icon chkB1 372,176 check size=14 stroke=#38bdf8 width=2 in=cardB
+text featB1 392,180 "10x Ultra Speed" size=12 weight=600 fill=#f8fafc in=cardB
+icon chkB2 372,208 check size=14 stroke=#38bdf8 width=2 in=cardB
+text featB2 392,212 "Unlimited Cloud Storage" size=12 weight=600 fill=#f8fafc in=cardB
+icon chkB3 372,240 check size=14 stroke=#38bdf8 width=2 in=cardB
+text featB3 392,244 "24/7 Dedicated Support" size=12 weight=600 fill=#f8fafc in=cardB
+
+move cardB 0.4s..1s from=0,40 ease=out
+fade cardB 0.4s..0.8s
+
+# Sounds and Voiceover
+sfx 0.3s whoosh
+sfx 0.5s pop
+say 0.6s "While Plan A covers the essential basics..."
+sfx 2.8s chime
+say 3.0s "Plan B delivers ten times the speed and unlimited storage, making it the clear winner."
+```

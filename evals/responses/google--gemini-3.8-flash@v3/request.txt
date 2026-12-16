@@ -1,0 +1,94 @@
+```reel
+reel 640x360 8s bg=#0a0f1d poster=3 font="Inter, sans-serif"
+
+text title 320,44 "REQUEST & RESPONSE CYCLE" size=12 weight=700 anchor=middle fill=#475569
+fade title 0s..0.5s
+
+# Connection lines
+line trk1 170,132 270,132 stroke=#1e293b width=2 dash=4,4
+line trk2 370,132 470,132 stroke=#1e293b width=2 dash=4,4
+line trk3 470,158 370,158 stroke=#1e293b width=2 dash=4,4
+line trk4 270,158 170,158 stroke=#1e293b width=2 dash=4,4
+fade trk1 0.3s..0.8s
+fade trk2 0.5s..1s
+fade trk3 0.5s..1s
+fade trk4 0.3s..0.8s
+
+# Labels for data flow
+text lbl1 220,120 "Request" size=11 weight=600 anchor=middle fill=#64748b
+text lbl2 420,120 "Query" size=11 weight=600 anchor=middle fill=#64748b
+text lbl3 420,178 "Data" size=11 weight=600 anchor=middle fill=#64748b
+text lbl4 220,178 "Response" size=11 weight=600 anchor=middle fill=#64748b
+fade lbl1 0.6s..1s
+fade lbl2 1.8s..2.2s
+fade lbl3 3.8s..4.2s
+fade lbl4 5.2s..5.6s
+
+# Client node
+rect cu 70,85 100x120 r=14 fill=#111827 stroke=#1f293d width=1.5
+icon iu 120,130 user size=36 stroke=#38bdf8 in=cu
+text tu 120,180 "Client" size=13 weight=600 anchor=middle fill=#94a3b8 in=cu
+move cu 0s..0.6s from=0,24
+fade cu 0s..0.4s
+
+# Server node
+rect cs 270,85 100x120 r=14 fill=#111827 stroke=#1f293d width=1.5
+icon is 320,130 server size=36 stroke=#a855f7 in=cs
+text ts 320,180 "Server" size=13 weight=600 anchor=middle fill=#94a3b8 in=cs
+move cs 0.15s..0.75s from=0,24
+fade cs 0.15s..0.55s
+
+# Database node
+rect cd 470,85 100x120 r=14 fill=#111827 stroke=#1f293d width=1.5
+icon idb 520,130 database size=36 stroke=#22c55e in=cd
+text td 520,180 "Database" size=13 weight=600 anchor=middle fill=#94a3b8 in=cd
+move cd 0.3s..0.9s from=0,24
+fade cd 0.3s..0.7s
+
+# Packet 1: Client to Server
+circle p1 170,132 6 fill=#38bdf8 op=0
+fade p1 0.8s 1
+move p1 0.8s..1.8s to=100,0 ease=inout
+hide p1 1.8s
+
+# Packet 2: Server to Database
+circle p2 370,132 6 fill=#a855f7 op=0
+fade p2 2.2s 1
+move p2 2.2s..3.2s to=100,0 ease=inout
+hide p2 3.2s
+
+# Packet 3: Database to Server
+circle p3 470,158 6 fill=#22c55e op=0
+fade p3 4.2s 1
+move p3 4.2s..5.2s to=-100,0 ease=inout
+hide p3 5.2s
+
+# Packet 4: Server to Client
+circle p4 270,158 6 fill=#38bdf8 op=0
+fade p4 5.6s 1
+move p4 5.6s..6.6s to=-100,0 ease=inout
+hide p4 6.6s
+
+# Node interactions
+scale cs 1.8s..2.05s 1.06 ease=back
+scale cs 2.05s..2.3s 1 ease=out
+scale cd 3.2s..3.45s 1.06 ease=back
+scale cd 3.45s..3.7s 1 ease=out
+scale cs 5.2s..5.45s 1.06 ease=back
+scale cs 5.45s..5.7s 1 ease=out
+scale cu 6.6s..6.85s 1.08 ease=back
+scale cu 6.85s..7.1s 1 ease=out
+
+# Audio & Narration
+sfx 0.8s whoosh
+sfx 1.8s pop
+sfx 2.2s whoosh
+sfx 3.2s chime
+sfx 4.2s whoosh
+sfx 5.2s pop
+sfx 5.6s whoosh
+sfx 6.6s success
+
+say 0.6s "The client sends a request to the server."
+say 3.5s "The server queries the database and returns the response."
+```

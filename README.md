@@ -118,7 +118,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | request-flow | 577 | 2,461 | 4.3× | 56.8 KB |
 | **total** | **5,138** | **18,299** | **3.6×** | |
 
-**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 152 of 160 answers compile, all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. Both runs: $3.30 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
+**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. All runs: $3.74 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,300 tokens and is read once per conversation. Reproduce: `npm run bench`.
 

@@ -1,0 +1,45 @@
+```reel
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+icon user 120,180 user size=48 fill=#3cff9a
+text label1 120,240 "User" size=16 weight=600
+move user 0s..0.5s from=0,20 ease=out
+move label1 0s..0.5s from=0,20 ease=out
+fade user 0s..0.5s
+fade label1 0s..0.5s
+
+icon server 320,180 server size=48 fill=#3cff9a
+text label2 320,240 "Server" size=16 weight=600
+move server 0.5s..1s from=0,20 ease=out
+move label2 0.5s..1s from=0,20 ease=out
+fade server 0.5s..1s
+fade label2 0.5s..1s
+
+icon database 520,180 database size=48 fill=#3cff9a
+text label3 520,240 "Database" size=16 weight=600
+move database 1s..1.5s from=0,20 ease=out
+move label3 1s..1.5s from=0,20 ease=out
+fade database 1s..1.5s
+fade label3 1s..1.5s
+
+line arrow1 120,200 320,200 stroke=#3cff9a width=2
+draw arrow1 1.5s..2.5s
+sfx 2s whoosh
+
+line arrow2 320,200 520,200 stroke=#3cff9a width=2
+draw arrow2 2.5s..3.5s
+sfx 3s whoosh
+
+line arrow3 520,200 320,200 stroke=#3cff9a width=2
+draw arrow3 3.5s..4.5s
+sfx 4s whoosh
+
+line arrow4 320,200 120,200 stroke=#3cff9a width=2
+draw arrow4 4.5s..5.5s
+sfx 5s whoosh
+
+say 0.6s "A user makes a request."
+say 2.1s "It goes to the server."
+say 3.1s "Then to the database."
+say 5.1s "The response comes back to the user."
+```

@@ -1,0 +1,41 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=light audio=speech font="Inter, sans-serif"
+
+rect panel 120,90 400x180 r=18 fill=#131f33 stroke=#22344f width=2
+text title 320,125 "Account" size=18 anchor=middle fill=#8fa3bf in=panel
+
+rect btn 240,160 160x56 r=14 fill=#3b82f6 stroke=#60a5fa width=2
+text btnText 320,197 "Log in" size=22 weight=700 anchor=middle fill=#ffffff in=btn
+
+rect press 240,160 160x56 r=14 fill=#ffffff op=0.22
+circle ripple 320,188 12 fill=#93c5fd op=0.65
+
+rect toast 180,42 280x60 r=14 fill=#102a43 stroke=#3cff9a width=2
+icon check 210,72 check size=26 stroke=#3cff9a in=toast
+text toastText 320,80 "Welcome back" size=22 weight=700 anchor=middle fill=#e6f4ff in=toast
+
+move panel 0s..0.7s from=0,30 to=0,0 ease=out
+fade panel 0s..0.5s
+fade title 0s..0.5s
+
+move btn 0.2s..0.8s from=0,18 to=0,0 ease=out
+fade btn 0.2s..0.6s
+fade btnText 0.2s..0.6s
+
+hide press 0s
+show press 1.0s
+hide press 1.2s
+
+hide ripple 0s
+show ripple 1.0s
+scale ripple 1.0s..1.6s 0..5 ease=out
+fade ripple 1.0s..1.6s 0
+hide ripple 1.6s
+
+move toast 1.8s..2.4s from=0,-24 to=0,0 ease=out
+fade toast 1.8s..2.4s
+fade check 1.8s..2.4s
+fade toastText 1.8s..2.4s
+
+sfx 1.0s click
+sfx 1.8s success
+say 2.0s "Welcome back." voice=en-us rate=150

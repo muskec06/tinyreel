@@ -1,0 +1,67 @@
+```
+reel 640x360 7s bg=#0e1726 poster=1.5
+
+# pole + housing
+rect pole 312,290 16x70 fill=#1a2438
+rect body 270,25 100x270 r=18 fill=#1c2436 stroke=#2e3a52 width=2
+
+# unlit lamps
+circle rdim 320,70 34 fill=#4a1a1a
+circle ydim 320,160 34 fill=#4a3f14
+circle gdim 320,250 34 fill=#14401f
+
+# lit lamps with halos
+circle rglow 320,70 44 fill=#ff3b30 op=0.3
+circle rlit 320,70 34 fill=#ff3b30
+circle yglow 320,160 44 fill=#ffcc00 op=0.3
+circle ylit 320,160 34 fill=#ffcc00
+circle gglow 320,250 44 fill=#34c759 op=0.3
+circle glit 320,250 34 fill=#34c759
+
+# entrance
+fade pole 0s..0.4s
+fade body 0s..0.4s
+fade rdim 0s..0.4s
+fade ydim 0s..0.4s
+fade gdim 0s..0.4s
+move pole 0s..0.5s from=0,25 ease=out
+move body 0s..0.5s from=0,25 ease=out
+move rdim 0s..0.5s from=0,25 ease=out
+move ydim 0s..0.5s from=0,25 ease=out
+move gdim 0s..0.5s from=0,25 ease=out
+
+# all lamps off at the start
+hide rlit 0s
+hide rglow 0s
+hide ylit 0s
+hide yglow 0s
+hide glit 0s
+hide gglow 0s
+
+# red: 0.5s - 2.5s
+show rlit 0.5s
+show rglow 0.5s
+scale rlit 0.5s..0.7s 0.8..1 ease=back
+scale rglow 0.5s..0.7s 0.8..1 ease=back
+hide rlit 2.5s
+hide rglow 2.5s
+
+# yellow: 2.5s - 4.5s
+show ylit 2.5s
+show yglow 2.5s
+scale ylit 2.5s..2.7s 0.8..1 ease=back
+scale yglow 2.5s..2.7s 0.8..1 ease=back
+hide ylit 4.5s
+hide yglow 4.5s
+
+# green: 4.5s - 6.5s
+show glit 4.5s
+show gglow 4.5s
+scale glit 4.5s..4.7s 0.8..1 ease=back
+scale gglow 4.5s..4.7s 0.8..1 ease=back
+
+# a click on every change
+sfx 0.5s click
+sfx 2.5s click
+sfx 4.5s click
+```

@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726
+icon check 320,180 check size=48 stroke=#3cff9a
+notes 0s C4,E4,G4,C5 0.4 wave=sine
+draw check 3s..4s
+sfx 3.2s pop
+```

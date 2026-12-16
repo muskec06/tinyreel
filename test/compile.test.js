@@ -121,3 +121,11 @@ test('shot: frames from a shot file play as a strip on the timeline, loop repeat
   assert.match(r.svg, /45\.000%\{transform:translate\(0px,0px\)/, 'loop starts again at 0.9 s');
   await assert.rejects(compile('reel 200x100 2s\nshot s 0,0 10x10 "x"', { shot: async () => '<svg/>' }), /not a shot file/);
 });
+
+test('forms models write: one color from the shape own fill, swapped sfx args, say with en="…"', async () => {
+  const r = await compile('reel 200x100 2s\nrect a 0,0 9x9 fill=#112233\ncolor a 1s #ff0000\nsfx click 0.5s\nsay 0.2s en="Hi." tr="Merhaba."', { voice: null });
+  assert.match(r.svg, /fill:#112233[^@]*fill:#ff0000/, 'color goes from the own fill');
+  assert.match(r.svg, /kind="sfx" at="0\.500s"/);
+  assert.match(r.svg, /text="Hi\."/);
+  await assert.rejects(compile('reel 200x100 2s\nrect a 0,0 9x9\ncolor a 1s #f00'), /give "a" a fill= to start from/);
+});

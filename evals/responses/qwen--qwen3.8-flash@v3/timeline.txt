@@ -1,0 +1,37 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+line base 100,180 540,180 stroke=#334155 width=4 cap=round
+draw base 0s..1s ease=out
+
+circle d1 100,180 11 fill=#3cff9a
+text year1 100,135 "2020" size=26 weight=700 anchor=middle fill=#f8fafc
+text label1 100,215 "Begin" size=16 anchor=middle fill=#94a3b8
+scale d1 0.9s..1.2s 0..1 ease=back
+fade d1 0.9s..1.1s
+fade year1 1.1s..1.4s
+move year1 1.1s..1.4s from=0,12 to=0,0
+fade label1 1.2s..1.5s
+move label1 1.2s..1.5s from=0,12 to=0,0
+sfx 0.9s pop
+
+circle d2 320,180 11 fill=#60a5fa
+text year2 320,135 "2022" size=26 weight=700 anchor=middle fill=#f8fafc
+text label2 320,215 "Grow" size=16 anchor=middle fill=#94a3b8
+scale d2 2.0s..2.3s 0..1 ease=back
+fade d2 2.0s..2.2s
+fade year2 2.2s..2.5s
+move year2 2.2s..2.5s from=0,12 to=0,0
+fade label2 2.3s..2.6s
+move label2 2.3s..2.6s from=0,12 to=0,0
+sfx 2.0s pop
+
+circle d3 540,180 11 fill=#f472b6
+text year3 540,135 "2024" size=26 weight=700 anchor=middle fill=#f8fafc
+text label3 540,215 "Now" size=16 anchor=middle fill=#94a3b8
+scale d3 3.1s..3.4s 0..1 ease=back
+fade d3 3.1s..3.3s
+fade year3 3.3s..3.6s
+move year3 3.3s..3.6s from=0,12 to=0,0
+fade label3 3.4s..3.7s
+move label3 3.4s..3.7s from=0,12 to=0,0
+sfx 3.1s pop

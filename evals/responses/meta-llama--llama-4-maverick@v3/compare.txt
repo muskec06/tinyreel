@@ -1,0 +1,14 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+rect a 120,140 200x120 r=12 fill=#1d2b4a
+text ta 200,185 "Plan A" size=24 weight=600 in=a
+rect b 320,140 200x120 r=12 fill=#1d2b4a
+text tb 400,185 "Plan B" size=24 weight=600 in=b
+move a 0s..0.8s from=-40,0
+move b 0s..0.8s from=40,0
+fade a 0s..0.8s
+fade b 0s..0.8s
+pulse b 1.2s..6s period=1.5 min=0.8
+say 1s "Let's compare the two plans."
+say 2.5s "Plan B is more efficient."
+```

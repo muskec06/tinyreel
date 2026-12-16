@@ -11,16 +11,20 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 16 | 530 | 0.5 | $0.366 |
 | anthropic--claude-sonnet-5.5@v2 | 20/20 | 20 | 18 | 543 | 0.2 | $0.383 |
-| deepseek--deepseek-v4.1-flash | 20/20 | 18 | 12 | 506 | 0.7 | $0.035 |
+| deepseek--deepseek-v4.1-flash | 20/20 | 19 | 13 | 506 | 0.7 | $0.035 |
 | deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
+| deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
 | google--gemini-3.8-flash | 20/20 | 19 | 14 | 629 | 0.65 | $0.336 |
-| google--gemini-3.8-flash@v2 | 20/20 | 19 | 12 | 690 | 0.55 | $0.286 |
-| meta-llama--llama-4-maverick | 20/20 | 17 | 13 | 220 | 0.45 | $0.010 |
-| meta-llama--llama-4-maverick@v2 | 20/20 | 16 | 11 | 209 | 0.95 | $0.009 |
+| google--gemini-3.8-flash@v2 | 20/20 | 20 | 13 | 690 | 0.55 | $0.286 |
+| google--gemini-3.8-flash@v3 | 20/20 | 19 | 13 | 678 | 0.5 | $0.319 |
+| meta-llama--llama-4-maverick | 20/20 | 18 | 14 | 220 | 0.45 | $0.010 |
+| meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.95 | $0.009 |
+| meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.8 | $0.011 |
 | openai--gpt-6.2-sol | 20/20 | 20 | 17 | 387 | 0.35 | $0.086 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 18 | 416 | 0.2 | $0.094 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
+| qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 
 ## Runs
 
@@ -28,7 +32,10 @@ Regenerate with `node tools/eval.mjs --write`.
 - **v2** (`@v2`): adds "a voice line lasts about 0.4 s per word" (`evals/system-prompts/v2.md`, 95e4e70ce996).
 - Both are scored with today's compiler, which since phase-3/01 also accepts `fade id 1s 0` and `scale id 0s..1s 1.2`
   (one time = instant, one value = from 1 to it): models wrote these forms often.
-- Empty answers (thinking used all 8,000 tokens) count as failures: v1 3, v2 7 (DeepSeek and Qwen).
+- Empty answers (thinking used all its tokens) count as failures: v1 3, v2 7 (DeepSeek and Qwen, 8,000 tokens).
+- **v3** (`@v3`, phase-4/01): the four models that missed answers, same prompt as today's ai/SYSTEM_PROMPT.md (hash in usage.json),
+  `--max-tokens 16000` so thinking models finish. Since phase-4/01 the compiler also accepts `color id 1s #b` (from the shape's
+  own fill), `sfx click 1s` (swapped) and `say 1s en="…"`.
 
 ## First problem per answer
 
@@ -56,12 +63,13 @@ Regenerate with `node tools/eval.mjs --write`.
 - deepseek--deepseek-v4.1-flash/request: line 54: voice starts at 1.90s while line 53 speaks until 2.40s; move it to 2.6s or later
 - deepseek--deepseek-v4.1-flash/code: line 24: voice ends at 8.24s, after the reel (8s)
 - deepseek--deepseek-v4.1-flash/steps: line 55: voice starts at 1.80s while line 54 speaks until 3.06s; move it to 3.3s or later
-- deepseek--deepseek-v4.1-flash/progress: line 39: bad time "click"
 - deepseek--deepseek-v4.1-flash/compare: line 41: voice starts at 2.00s while line 40 speaks until 2.14s; move it to 2.3s or later
 - deepseek--deepseek-v4.1-flash/timeline: line 52: voice starts at 2.20s while line 51 speaks until 3.10s; move it to 3.3s or later
 - deepseek--deepseek-v4.1-flash@v2/traffic: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v2/ohm: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v2/request: no reel line in the answer
+- deepseek--deepseek-v4.1-flash@v3/bars: no reel line in the answer
+- deepseek--deepseek-v4.1-flash@v3/ohm: no reel line in the answer
 - google--gemini-3.8-flash/countdown: line 8: a second color on "spinring" overrides line 7 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash/pie-less: line 40: voice starts at 4.00s while line 38 speaks until 4.50s; move it to 4.7s or later
 - google--gemini-3.8-flash/request: line 44: a second color on "card_db" overrides line 43 for the whole timeline; use one color per object and property (or pulse/show/hide)
@@ -73,25 +81,39 @@ Regenerate with `node tools/eval.mjs --write`.
 - google--gemini-3.8-flash@v2/login: line 41: a second color on "btn" overrides line 40 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v2/steps: line 32: voice starts at 2.50s while line 19 speaks until 2.70s; move it to 2.9s or later
-- google--gemini-3.8-flash@v2/jingle: line 38: color needs "#from>#to"
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later
 - google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later
+- google--gemini-3.8-flash@v3/countdown: line 32: a second color on "ring" overrides line 24 for the whole timeline; use one color per object and property (or pulse/show/hide)
+- google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later
+- google--gemini-3.8-flash@v3/request: line 92: voice starts at 3.50s while line 91 speaks until 3.78s; move it to 4.0s or later
+- google--gemini-3.8-flash@v3/code: line 30: voice ends at 8.46s, after the reel (8s)
+- google--gemini-3.8-flash@v3/weather: line 4: expected a WxH size, got "280,160"
+- google--gemini-3.8-flash@v3/steps: line 38: voice starts at 3.00s while line 33 speaks until 3.42s; move it to 3.6s or later
+- google--gemini-3.8-flash@v3/compare: line 53: voice starts at 3.00s while line 51 speaks until 3.42s; move it to 3.6s or later
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
 - meta-llama--llama-4-maverick/request: line 23: voice starts at 2.20s while line 16 speaks until 2.80s; move it to 3.0s or later
 - meta-llama--llama-4-maverick/code: line 4: voice ends at 7.62s, after the reel (6s)
-- meta-llama--llama-4-maverick/bilingual: line 9: say needs a start time and an argument
 - meta-llama--llama-4-maverick/compare: line 11: voice ends at 6.54s, after the reel (6s)
 - meta-llama--llama-4-maverick@v2/countdown: line 4: duplicate id "count"
 - meta-llama--llama-4-maverick@v2/bars: line 20: voice starts at 1.60s while line 19 speaks until 3.68s; move it to 3.9s or later
-- meta-llama--llama-4-maverick@v2/traffic: line 6: color needs "#from>#to"
 - meta-llama--llama-4-maverick@v2/ohm: line 51: voice starts at 2.50s while line 50 speaks until 4.02s; move it to 4.2s or later
 - meta-llama--llama-4-maverick@v2/request: line 21: voice starts at 2.00s while line 17 speaks until 3.10s; move it to 3.3s or later
 - meta-llama--llama-4-maverick@v2/code: line 4: "c" is already typed by line 3
 - meta-llama--llama-4-maverick@v2/steps: line 25: voice starts at 1.30s while line 24 speaks until 3.32s; move it to 3.5s or later
 - meta-llama--llama-4-maverick@v2/compare: line 3: duplicate id "a"
 - meta-llama--llama-4-maverick@v2/timeline: line 17: voice starts at 1.80s while line 12 speaks until 2.40s; move it to 2.6s or later
+- meta-llama--llama-4-maverick@v3/countdown: line 5: duplicate id "count"
+- meta-llama--llama-4-maverick@v3/bars: line 17: voice starts at 2.00s while line 15 speaks until 2.74s; move it to 2.9s or later
+- meta-llama--llama-4-maverick@v3/ohm: line 87: voice starts at 2.00s while line 86 speaks until 4.50s; move it to 4.7s or later
+- meta-llama--llama-4-maverick@v3/request: line 41: voice starts at 2.10s while line 40 speaks until 2.70s; move it to 2.9s or later
+- meta-llama--llama-4-maverick@v3/code: line 4: "c" is already typed by line 3
+- meta-llama--llama-4-maverick@v3/steps: line 28: voice starts at 2.40s while line 27 speaks until 2.74s; move it to 2.9s or later
+- meta-llama--llama-4-maverick@v3/bilingual: line 4: unknown command "Merhaba"
+- meta-llama--llama-4-maverick@v3/compare: line 12: voice starts at 2.50s while line 11 speaks until 3.10s; move it to 3.3s or later
+- meta-llama--llama-4-maverick@v3/timeline: line 13: voice starts at 1.60s while line 10 speaks until 2.14s; move it to 2.3s or later
+- meta-llama--llama-4-maverick@v3/outro: line 2: bad number ""
 - openai--gpt-6.2-sol/ohm: line 41: voice starts at 3.20s while line 40 speaks until 3.48s; move it to 3.7s or later
 - openai--gpt-6.2-sol/request: line 43: voice starts at 2.25s while line 42 speaks until 2.50s; move it to 2.7s or later
 - openai--gpt-6.2-sol/code: line 13: voice ends at 8.62s, after the reel (8s)

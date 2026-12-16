@@ -1,0 +1,101 @@
+```reel
+reel 640x360 9s bg=#0f172a poster=3 font="Inter, sans-serif"
+
+# Top formula card
+rect card 230,16 180x52 r=10 fill=#1e293b stroke=#334155 width=1
+text f_v 270,49 "V" size=26 weight=800 fill=#38bdf8 anchor=middle in=card
+text f_eq 294,48 "=" size=22 weight=600 fill=#94a3b8 anchor=middle in=card
+text f_i 318,49 "I" size=26 weight=800 fill=#fbbf24 anchor=middle in=card
+text f_mul 340,48 "×" size=18 weight=600 fill=#94a3b8 anchor=middle in=card
+text f_r 364,49 "R" size=26 weight=800 fill=#f43f5e anchor=middle in=card
+
+move card 0s..0.6s from=0,-40 ease=out
+fade card 0s..0.5s
+
+# Circuit wire loop
+rect wire 160,115 320x150 r=12 fill=none stroke=#334155 width=4
+fade wire 0.4s..1s
+
+# Battery component (left wire)
+rect bat_bg 146,165 28x50 fill=#0f172a
+line bat_pos 144,178 176,178 stroke=#38bdf8 width=4 cap=round
+line bat_neg 152,202 168,202 stroke=#64748b width=3 cap=round
+text bat_p 184,182 "+" size=14 weight=800 fill=#38bdf8 anchor=start
+text bat_m 184,205 "−" size=14 weight=800 fill=#64748b anchor=start
+text bat_txt 132,194 "V (Voltage)" size=13 weight=700 fill=#38bdf8 anchor=end
+
+fade bat_bg 0.6s..1s
+fade bat_pos 0.6s..1s
+fade bat_neg 0.6s..1s
+fade bat_p 0.6s..1s
+fade bat_m 0.6s..1s
+fade bat_txt 0.6s..1s
+
+# Resistor component (top wire)
+rect res_bg 274,103 92x24 fill=#0f172a
+path res "M274 115 L283 105 L292 125 L301 105 L310 125 L319 105 L328 125 L337 105 L346 125 L355 105 L364 115" fill=none stroke=#f43f5e width=3.5 cap=round join=round
+text res_txt 320,94 "R (Resistance)" size=13 weight=700 fill=#f43f5e anchor=middle
+
+fade res_bg 0.8s..1.2s
+fade res 0.8s..1.2s
+fade res_txt 0.8s..1.2s
+
+# Current indicator label (right wire)
+text cur_txt 498,194 "I (Current)" size=13 weight=700 fill=#fbbf24 anchor=start
+fade cur_txt 1.5s..2s
+
+# Current dots flowing clockwise along the wire loop
+# Top wire (x: 160 -> 480 at y=115)
+circle dt1 170,115 4 fill=#fbbf24
+move dt1 1.8s..4.8s to=290,0 ease=linear
+fade dt1 1.8s..2.1s
+fade dt1 4.5s..4.8s 0
+
+circle dt2 170,115 4 fill=#fbbf24
+move dt2 4.5s..7.5s to=290,0 ease=linear
+fade dt2 4.5s..4.8s
+fade dt2 7.2s..7.5s 0
+
+# Right wire (y: 115 -> 265 at x=480)
+circle dr1 480,125 4 fill=#fbbf24
+move dr1 2.4s..5.4s to=0,130 ease=linear
+fade dr1 2.4s..2.7s
+fade dr1 5.1s..5.4s 0
+
+circle dr2 480,125 4 fill=#fbbf24
+move dr2 5.1s..8.1s to=0,130 ease=linear
+fade dr2 5.1s..5.4s
+fade dr2 7.8s..8.1s 0
+
+# Bottom wire (x: 480 -> 160 at y=265)
+circle db1 470,265 4 fill=#fbbf24
+move db1 3s..6s to=-290,0 ease=linear
+fade db1 3s..3.3s
+fade db1 5.7s..6s 0
+
+circle db2 470,265 4 fill=#fbbf24
+move db2 5.7s..8.7s to=-290,0 ease=linear
+fade db2 5.7s..6s
+fade db2 8.4s..8.7s 0
+
+# Left wire (y: 265 -> 115 at x=160)
+circle dl1 160,255 4 fill=#fbbf24
+move dl1 3.6s..6.6s to=0,-130 ease=linear
+fade dl1 3.6s..3.9s
+fade dl1 6.3s..6.6s 0
+
+circle dl2 160,255 4 fill=#fbbf24
+move dl2 6.3s..9s to=0,-130 ease=linear
+fade dl2 6.3s..6.6s
+fade dl2 8.8s..9s 0
+
+# Emphasis animations
+pulse bat_pos 4.2s..6s period=0.8 min=0.4
+pulse res 5.8s..7.6s period=0.6 min=0.4
+
+# Audio & Speech
+sfx 0.2s pop
+say 0.5s "Ohm's law states that voltage equals current times resistance."
+sfx 1.8s chime
+say 4.2s "Voltage pushes the charge, while resistance opposes the flow of current."
+```

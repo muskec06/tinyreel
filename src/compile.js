@@ -109,7 +109,7 @@ function kf(name, prop, pts, D, ease) {
 const when = (s, ln) => (String(s).includes('..') ? span(s, ln) : ((t) => [t, t + 0.001])(num(s, ln, 'time')));
 const level = (s, ln) => (s === undefined ? [0, 1] : String(s).includes('..') ? span(s, ln) : [1, num(s, ln)]);
 
-function motionCss(m, name, D) {
+function motionCss(m, name, D, obj = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
   if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}" (${Object.keys(EASE).join(', ')})`);
   const at = () => num(a[0], ln, 'time');
@@ -127,9 +127,10 @@ function motionCss(m, name, D) {
     case 'spin': { const [t0, t1] = span(a[0], ln), deg = num(a[1] ?? 360, ln); return { wrap: true, origin: kw.origin, css: kf(name, 'transform', [[t0, 'rotate(0deg)'], [t1, `rotate(${deg}deg)`]], D, ease) }; }
     case 'color': {
       const t = String(a[0]).includes('..') ? span(a[0], ln) : [at(), at() + 0.2];
-      const c = String(a[1] ?? '').split('>');
-      if (c.length !== 2) throw new Error(`line ${ln}: color needs "#from>#to"`);
-      return { wrap: false, css: kf(name, kw.prop === 'stroke' ? 'stroke' : 'fill', [[t[0], c[0]], [t[1], c[1]]], D, ease) };
+      const prop = kw.prop === 'stroke' ? 'stroke' : 'fill', own = obj.kw && obj.kw[prop];
+      const c = String(a[1] ?? '').includes('>') || !own ? String(a[1] ?? '').split('>') : [own, String(a[1])]; // one color: from the shape's own
+      if (c.length !== 2 || !c[1]) throw new Error(`line ${ln}: color needs "#from>#to"${own ? '' : ` (or give "${m.id}" a ${prop}= to start from)`}`);
+      return { wrap: false, css: kf(name, prop, [[t[0], c[0]], [t[1], c[1]]], D, ease) };
     }
     case 'pulse': {
       const [t0, t1] = span(a[0], ln), p = num(kw.period ?? 1, ln), lo = kw.min ?? 0.2, pts = [];
@@ -243,7 +244,7 @@ export async function compile(src, opts = {}) {
       css.push(...typed[m.id].css);
       return;
     }
-    const r = motionCss(m, name, D);
+    const r = motionCss(m, name, D, byId[m.id]);
     css.push(r.css);
     if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin });
     else (shapeAnims[m.id] ||= []).push(name);

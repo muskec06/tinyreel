@@ -1,0 +1,18 @@
+```
+reel 200x400 8s bg=#333
+rect red 80,50 40x120 fill=#600
+rect yellow 80,200 40x120 fill=#660
+rect green 80,350 40x120 fill=#060
+circle red-lit 100,80 20 fill=#f00 op=0
+circle yellow-lit 100,230 20 fill=#ff0 op=0
+circle green-lit 100,380 20 fill=#0f0 op=0
+fade red-lit 0s..0.5s 1
+sfx 0.5s click
+fade yellow-lit 2s..2.5s 1
+color red-lit 2s..2.5s 1>#600
+sfx 2.5s click
+fade green-lit 4s..4.5s 1
+color yellow-lit 4s..4.5s 1>#660
+sfx 4.5s click
+color green-lit 6s #0f0
+```

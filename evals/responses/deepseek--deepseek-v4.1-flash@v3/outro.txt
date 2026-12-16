@@ -1,0 +1,18 @@
+```
+reel 640x360 5s bg=#0e1726 poster=1 sub=light font="Inter, sans-serif"
+
+text title 320,150 "Thanks for watching" size=34 weight=700 fill=#e8eef8 anchor=middle
+rect btn 230,200 180x56 r=28 fill=#ff3b3b
+text btext 320,235 "SUBSCRIBE" size=20 weight=700 fill=#ffffff anchor=middle in=btn
+
+fade title 0s..0.5s
+move title 0s..0.7s from=0,18
+
+fade btn 0.8s..1.1s
+scale btn 0.8s..1.4s 0..1 ease=back
+fade btext 1.0s..1.3s
+
+sfx 0.8s whoosh
+say 0.3s "Thanks for watching!"
+say 2s "Subscribe for more."
+```

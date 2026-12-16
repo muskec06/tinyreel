@@ -5,7 +5,7 @@
 // How well do models write tinyreel? Scores saved model answers to the briefs in evals/prompts.jsonl.
 //   node tools/eval.mjs [--write]          score evals/responses/<model>/<id>.txt (or .reel); --write -> bench/EVAL.md
 //   node tools/eval.mjs --brief <id>       print the system prompt + brief to send to a model by hand
-//   node tools/eval.mjs --live --model a/b,c/d [--max-usd 5] [--tag v2]   (--tag: answers go to <model>@v2/)
+//   node tools/eval.mjs --live --model a/b,c/d [--max-usd 5] [--tag v2] [--max-tokens 8000]   (--tag: answers go to <model>@v2/)
 //       ask models through OpenRouter (key in OPENROUTER_API_KEY), save answers + usage, stop at the spend limit.
 //       Existing answers are kept (delete one to ask again). Node 22 behind a proxy: NODE_USE_ENV_PROXY=1.
 // An answer is "valid" when it parses and compiles, "clean" when it also has no warnings.
@@ -63,7 +63,7 @@ export async function scoreModel(dir, briefs) {
 export const modelDir = (id) => id.replace(/[^\w.-]+/g, '--');
 
 /** Ask each model for each brief once, one request at a time so the spend limit holds; returns dollars spent. */
-async function live(models, briefs, maxUsd, tag = '') {
+async function live(models, briefs, maxUsd, tag = '', maxTokens = 8000) {
   const system = readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
   const key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
   let spent = 0;
@@ -77,7 +77,7 @@ async function live(models, briefs, maxUsd, tag = '') {
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0, max_tokens: 8000, usage: { include: true },
+        body: JSON.stringify({ model, temperature: 0, max_tokens: maxTokens, usage: { include: true },
           messages: [{ role: 'system', content: system }, { role: 'user', content: b.brief }] }),
       });
       const j = await res.json().catch(() => ({}));
@@ -114,7 +114,7 @@ async function main() {
   if (args.includes('--live')) {
     const mi = args.indexOf('--model'), ui = args.indexOf('--max-usd'), ti = args.indexOf('--tag');
     if (mi < 0) throw new Error('--live needs --model <openrouter id>[,<id>...]');
-    const spent = await live(args[mi + 1].split(','), briefs, ui >= 0 ? +args[ui + 1] : 5, ti >= 0 ? args[ti + 1] : '');
+    const spent = await live(args[mi + 1].split(','), briefs, ui >= 0 ? +args[ui + 1] : 5, ti >= 0 ? args[ti + 1] : '', args.includes('--max-tokens') ? +args[args.indexOf('--max-tokens') + 1] : 8000);
     console.error(`spent $${spent.toFixed(3)}`);
   }
   const base = join(ROOT, 'evals/responses');

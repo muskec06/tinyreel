@@ -1,0 +1,46 @@
+reel 640x360 7s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+text title 320,55 "Monthly Results" size=24 weight=700 anchor=middle fill=#e6f0ff
+move title 0s..0.6s from=0,-20 to=0,0
+fade title 0s..0.6s
+line axis 90,280 550,280 stroke=#3b557a width=2
+draw axis 0.2s..0.9s
+rect b1 120,208 60x72 fill=#4f8cff r=6
+rect b2 220,172 60x108 fill=#4f8cff r=6
+rect b3 320,226 60x54 fill=#4f8cff r=6
+rect b4 420,136 60x144 fill=#4f8cff r=6
+scale b1 0.6s..1.2s 0..1 axis=y origin=150,280 ease=out
+scale b2 1.4s..2.0s 0..1 axis=y origin=250,280 ease=out
+scale b3 2.2s..2.8s 0..1 axis=y origin=350,280 ease=out
+scale b4 3.0s..3.6s 0..1 axis=y origin=450,280 ease=out
+text m1 150,300 "Jan" size=14 anchor=middle fill=#b7c7e6
+text m2 250,300 "Feb" size=14 anchor=middle fill=#b7c7e6
+text m3 350,300 "Mar" size=14 anchor=middle fill=#b7c7e6
+text m4 450,300 "Apr" size=14 anchor=middle fill=#b7c7e6
+move m1 0.8s..1.2s from=0,12 to=0,0
+move m2 1.6s..2.0s from=0,12 to=0,0
+move m3 2.4s..2.8s from=0,12 to=0,0
+move m4 3.2s..3.6s from=0,12 to=0,0
+fade m1 0.8s..1.2s
+fade m2 1.6s..2.0s
+fade m3 2.4s..2.8s
+fade m4 3.2s..3.6s
+text v1 150,196 "12" size=16 weight=700 anchor=middle fill=#ffffff
+text v2 250,160 "18" size=16 weight=700 anchor=middle fill=#ffffff
+text v3 350,214 "9" size=16 weight=700 anchor=middle fill=#ffffff
+text v4 450,124 "24" size=16 weight=700 anchor=middle fill=#ffffff
+move v1 1.0s..1.4s from=0,10 to=0,0
+move v2 1.8s..2.2s from=0,10 to=0,0
+move v3 2.6s..3.0s from=0,10 to=0,0
+move v4 3.4s..3.8s from=0,10 to=0,0
+fade v1 1.0s..1.4s
+fade v2 1.8s..2.2s
+fade v3 2.6s..3.0s
+fade v4 3.4s..3.8s
+color b4 3.7s #4f8cff>#3cff9a
+pulse b4 3.9s..6.9s period=0.8 min=0.7
+tone 0.6s C4 0.12 wave=sine
+tone 1.4s E4 0.12 wave=sine
+tone 2.2s G4 0.12 wave=sine
+tone 3.0s C5 0.18 wave=sine
+sfx 3.7s chime
+say 3.8s "April is the best month." voice=en-us rate=150

@@ -1,0 +1,46 @@
+```reel
+reel 640x360 4.5s bg=#0f172a poster=0 audio=music
+
+circle ring_bg 320,180 84 fill=#1e293b stroke=#334155 width=8
+circle ring 320,180 84 fill=none stroke=#ef4444 width=8
+
+text n3 320,215 "3" size=100 weight=900 anchor=middle fill=#ef4444
+text n2 320,215 "2" size=100 weight=900 anchor=middle fill=#f59e0b
+text n1 320,215 "1" size=100 weight=900 anchor=middle fill=#eab308
+text ngo 320,212 "GO!" size=88 weight=900 anchor=middle fill=#22c55e
+
+hide n2 0s
+hide n1 0s
+hide ngo 0s
+
+# 3
+sfx 0s beep
+scale n3 0s..0.25s 0..1 ease=back
+hide n3 1s
+sub 0s..1s "3"
+
+# 2
+show n2 1s
+sfx 1s beep
+color ring 1s #f59e0b prop=stroke
+scale n2 1s..1.25s 0..1 ease=back
+hide n2 2s
+sub 1s..2s "2"
+
+# 1
+show n1 2s
+sfx 2s beep
+color ring 2s #eab308 prop=stroke
+scale n1 2s..2.25s 0..1 ease=back
+hide n1 3s
+sub 2s..3s "1"
+
+# GO!
+show ngo 3s
+sfx 3s success
+color ring 3s #22c55e prop=stroke
+scale ring_bg 3s..3.3s 1..1.15 ease=back
+scale ring 3s..3.3s 1..1.15 ease=back
+scale ngo 3s..3.3s 0..1.2 ease=back
+sub 3s..4.5s "Go!"
+```

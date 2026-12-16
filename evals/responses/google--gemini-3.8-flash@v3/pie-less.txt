@@ -1,0 +1,40 @@
+```reel
+reel 640x360 6.5s bg=#0a1322 poster=2
+
+# Header
+text tag 320,72 "GLOBAL FRESHWATER WITHDRAWAL" size=12 weight=700 anchor=middle fill=#38bdf8
+move tag 0.2s..0.7s from=0,-12
+fade tag 0.2s..0.6s
+
+text title 320,104 "Where does the world's water go?" size=20 weight=700 anchor=middle fill=#ffffff
+move title 0.4s..0.9s from=0,-10
+fade title 0.4s..0.8s
+
+# Progress track (480px total width)
+rect track 80,164 480x32 r=16 fill=#142036 stroke=#1e3052 width=1.5
+fade track 0.5s..0.9s
+
+# Fill bar: 70% of 480px = 336px
+rect bar 80,164 336x32 r=16 fill=#38bdf8
+scale bar 1s..4.2s 0..1 axis=x origin=80,180 ease=out
+
+# 70% milestone marker
+line tick 416,152 416,208 stroke=#38bdf8 width=2
+fade tick 3.8s..4.2s
+
+text pct 416,138 "70%" size=22 weight=800 anchor=middle fill=#38bdf8
+fade pct 3.8s..4.1s
+scale pct 3.8s..4.2s 0..1 ease=back
+
+# Category labels
+text lbl_farm 248,224 "Farming & Agriculture" size=14 weight=600 anchor=middle fill=#e2e8f0
+fade lbl_farm 1.6s..2.2s
+
+text lbl_other 488,224 "30% Other" size=13 weight=500 anchor=middle fill=#64748b
+fade lbl_other 4.2s..4.8s
+
+# Audio & Voice
+say 0.6s "Roughly seventy percent of all freshwater is used just for farming."
+sfx 1s whoosh vol=0.4
+sfx 4.2s chime vol=0.7
+```

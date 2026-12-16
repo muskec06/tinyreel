@@ -1,0 +1,32 @@
+```reel
+reel 640x360 8s bg=#0d1117 poster=2 sub=light font="Inter, sans-serif"
+
+# Editor Window
+rect editor 120,40 400x165 r=10 fill=#161b22 stroke=#30363d
+circle d1 142,60 5 fill=#ff5f56 in=editor
+circle d2 158,60 5 fill=#ffbd2e in=editor
+circle d3 174,60 5 fill=#27c93f in=editor
+text fname 320,62 "main.py" size=12 fill=#8b949e anchor=middle in=editor
+line sep 120,78 520,78 stroke=#30363d in=editor
+
+# Python Code
+code py 140,102 "words = ['code', 'create', 'ship']\nresult = ' -> '.join(words)\nprint(result)" size=14 fill=#e6edf3 font=mono in=editor
+
+# Terminal Output Card
+rect console 120,220 400x55 r=8 fill=#161b22 stroke=#30363d
+icon prompt 138,247 arrow-right size=12 stroke=#58a6ff in=console
+text out 154,251 "code -> create -> ship" size=14 weight=600 fill=#3fb950 font=mono in=console
+
+# Editor Animations
+fade editor 0s..0.4s
+move editor 0s..0.6s from=0,20 ease=out
+type py 0.8s..3.6s cursor
+
+# Console Reveal
+fade console 4.0s..4.4s
+move console 4.0s..4.5s from=0,15 ease=out
+sfx 4.0s pop
+
+# Voice Explanation
+say 4.2s "This code joins the list with arrows, printing code, create, ship."
+```

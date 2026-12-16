@@ -1,0 +1,92 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# Circuit components
+rect battery 100,160 80x40 r=8 fill=#3c91e6
+text v 140,180 "V" size=24 weight=700 fill=#fff in=battery
+line wire 180,180 300,180 stroke=#aaa width=4
+rect resistor 280,140 40x80 r=4 fill=#ff8c00
+text r 300,180 "R" size=24 weight=700 fill=#fff in=resistor
+line wire2 340,180 460,180 stroke=#aaa width=4
+
+# Current dots
+circle dot1 180,180 4 fill=#3cff9a
+circle dot2 200,180 4 fill=#3cff9a
+circle dot3 220,180 4 fill=#3cff9a
+circle dot4 240,180 4 fill=#3cff9a
+circle dot5 260,180 4 fill=#3cff9a
+circle dot6 300,180 4 fill=#3cff9a
+circle dot7 320,180 4 fill=#3cff9a
+circle dot8 340,180 4 fill=#3cff9a
+circle dot9 360,180 4 fill=#3cff9a
+circle dot10 380,180 4 fill=#3cff9a
+circle dot11 400,180 4 fill=#3cff9a
+circle dot12 420,180 4 fill=#3cff9a
+circle dot13 440,180 4 fill=#3cff9a
+circle dot14 460,180 4 fill=#3cff9a
+
+# Initial state
+move dot1 0s..1s from=-20,0
+move dot2 0.2s..1.2s from=-20,0
+move dot3 0.4s..1.4s from=-20,0
+move dot4 0.6s..1.6s from=-20,0
+move dot5 0.8s..1.8s from=-20,0
+move dot6 1s..2s from=-20,0
+move dot7 1.2s..2.2s from=-20,0
+move dot8 1.4s..2.2s from=-20,0
+move dot9 1.6s..2.4s from=-20,0
+move dot10 1.8s..2.6s from=-20,0
+move dot11 2s..3s from=-20,0
+move dot12 2.2s..3.2s from=-20,0
+move dot13 2.4s..3.4s from=-20,0
+move dot14 2.6s..3.6s from=-20,0
+
+# Continuous flow
+pulse dot1 1s..8s period=1.4 min=0.2
+pulse dot2 1.2s..8s period=1.4 min=0.2
+pulse dot3 1.4s..8s period=1.4 min=0.2
+pulse dot4 1.6s..8s period=1.4 min=0.2
+pulse dot5 1.8s..8s period=1.4 min=0.2
+pulse dot6 2s..8s period=1.4 min=0.2
+pulse dot7 2.2s..8s period=1.4 min=0.2
+pulse dot8 2.4s..8s period=1.4 min=0.2
+pulse dot9 2.6s..8s period=1.4 min=0.2
+pulse dot10 2.8s..8s period=1.4 min=0.2
+pulse dot11 3s..8s period=1.4 min=0.2
+pulse dot12 3.2s..8s period=1.4 min=0.2
+pulse dot13 3.4s..8s period=1.4 min=0.2
+pulse dot14 3.6s..8s period=1.4 min=0.2
+
+# Animate dots along the wire
+move dot1 1s..8s from=0,0 to=280,0
+move dot2 1.2s..8s from=0,0 to=280,0
+move dot3 1.4s..8s from=0,0 to=280,0
+move dot4 1.6s..8s from=0,0 to=280,0
+move dot5 1.8s..8s from=0,0 to=280,0
+move dot6 2s..8s from=0,0 to=40,0
+move dot7 2.2s..8s from=0,0 to=40,0
+move dot8 2.4s..8s from=0,0 to=120,0
+move dot9 2.6s..8s from=0,0 to=120,0
+move dot10 2.8s..8s from=0,0 to=120,0
+move dot11 3s..8s from=0,0 to=120,0
+move dot12 3.2s..8s from=0,0 to=120,0
+move dot13 3.4s..8s from=0,0 to=120,0
+move dot14 3.6s..8s from=0,0 to=120,0
+
+# Labels and explanation
+text ohm 320,280 "V = I × R" size=24 weight=700 fill=#fff
+fade ohm 2s..3s
+text volt 140,120 "Voltage (V)" size=16 fill=#ccc in=battery
+fade volt 3s..4s
+text current 320,120 "Current (I)" size=16 fill=#ccc
+fade current 3.5s..4.5s
+text resist 300,100 "Resistance (R)" size=16 fill=#ccc in=resistor
+fade resist 4s..5s
+
+# Voiceover
+say 0.6s "Ohm's law relates voltage, current, and resistance in a circuit."
+say 2s "Here, we have a battery, a resistor, and a wire."
+say 3.5s "The voltage from the battery drives the current through the wire and resistor."
+say 5s "The current flows from the positive terminal of the battery, through the wire and resistor, and back to the negative terminal."
+say 6.5s "Ohm's law states that voltage equals current times resistance."
+```

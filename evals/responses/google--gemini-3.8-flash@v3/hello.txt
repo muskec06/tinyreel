@@ -1,0 +1,17 @@
+```reel
+reel 640x360 5s bg=#0b1120 poster=2 sub=light font="Inter, sans-serif"
+
+circle glow 320,160 100 fill=#38bdf8 op=0.12
+scale glow 0.2s..1.2s 0..1 ease=out
+
+text title 320,170 "Hello" size=64 weight=800 fill=#f8fafc anchor=middle
+fade title 0.4s..1.2s
+move title 0.4s..1.2s from=0,20 ease=out
+
+rect bar 280,198 80x4 r=2 fill=#38bdf8
+fade bar 0.7s..1.3s
+scale bar 0.7s..1.3s 0..1 axis=x origin=320,200 ease=out
+
+sfx 0.4s chime
+say 1s "Hello."
+```

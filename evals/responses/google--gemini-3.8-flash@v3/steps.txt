@@ -1,0 +1,45 @@
+```reel
+reel 640x360 8s bg=#090d16 poster=4 sub=light font="Inter, sans-serif"
+
+text hdr 320,38 "THREE SIMPLE STEPS" size=11 weight=700 anchor=middle fill=#64748b
+
+# Card 1
+rect c1 45,60 170x190 r=14 fill=#131d31 stroke=#1e293b width=1
+circle b1 130,95 16 fill=#0284c7 in=c1
+text n1 130,100 "1" size=14 weight=700 anchor=middle fill=#ffffff in=c1
+icon i1 130,140 user size=32 stroke=#38bdf8 width=2 in=c1
+text t1 130,185 "Create Account" size=14 weight=700 anchor=middle fill=#f8fafc in=c1
+text d1 130,205 "Sign up in seconds" size=11 weight=400 anchor=middle fill=#94a3b8 in=c1
+
+# Card 2
+rect c2 235,60 170x190 r=14 fill=#131d31 stroke=#1e293b width=1
+circle b2 320,95 16 fill=#4f46e5 in=c2
+text n2 320,100 "2" size=14 weight=700 anchor=middle fill=#ffffff in=c2
+icon i2 320,140 gear size=32 stroke=#818cf8 width=2 in=c2
+text t2 320,185 "Customize" size=14 weight=700 anchor=middle fill=#f8fafc in=c2
+text d2 320,205 "Set your preferences" size=11 weight=400 anchor=middle fill=#94a3b8 in=c2
+
+# Card 3
+rect c3 425,60 170x190 r=14 fill=#131d31 stroke=#1e293b width=1
+circle b3 510,95 16 fill=#059669 in=c3
+text n3 510,100 "3" size=14 weight=700 anchor=middle fill=#ffffff in=c3
+icon i3 510,140 check size=32 stroke=#34d399 width=2 in=c3
+text t3 510,185 "Start Building" size=14 weight=700 anchor=middle fill=#f8fafc in=c3
+text d3 510,205 "Launch your project" size=11 weight=400 anchor=middle fill=#94a3b8 in=c3
+
+# Animations
+fade c1 0.4s..0.8s
+move c1 0.4s..0.9s from=0,35 ease=back
+sfx 0.5s pop
+say 0.6s "Step one: create your account in seconds."
+
+fade c2 2.8s..3.2s
+move c2 2.8s..3.3s from=0,35 ease=back
+sfx 2.9s pop
+say 3.0s "Step two: customize your workspace preferences."
+
+fade c3 5.2s..5.6s
+move c3 5.2s..5.7s from=0,35 ease=back
+sfx 5.3s chime
+say 5.4s "Step three: launch your project and start building!"
+```

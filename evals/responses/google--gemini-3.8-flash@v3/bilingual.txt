@@ -1,0 +1,52 @@
+```reel
+reel 640x360 6.5s bg=#0b1120 poster=2 langs=tr,de sub=light font="Inter, sans-serif"
+
+rect pill 250,35 140x26 r=13 fill=#1e293b stroke=#334155
+circle dot 266,48 4 fill=#38bdf8 in=pill
+pulse dot 0.8s..6s period=1.2 min=0.3
+text pill_txt 328,52 "MULTILINGUAL" size=11 weight=700 fill=#94a3b8 anchor=middle in=pill
+
+text hero 320,105 "Welcome!" tr="Hoş Geldiniz!" de="Willkommen!" size=36 weight=800 fill=#f8fafc anchor=middle
+text subhero 320,138 "Say hello in three languages" tr="Üç dilde merhaba deyin" de="Sag Hallo in drei Sprachen" size=15 fill=#64748b anchor=middle
+
+rect c_en 40,175 160x100 r=14 fill=#131f37 stroke=#2563eb width=1.5
+rect b_en 55,190 32x20 r=6 fill=#1e3a8a in=c_en
+text t_en_tag 71,204 "EN" size=11 weight=700 fill=#93c5fd anchor=middle in=c_en
+text t_en_name 125,204 "English" size=13 fill=#94a3b8 weight=500 in=c_en
+text t_en_word 120,246 "Hello!" size=22 weight=700 fill=#ffffff anchor=middle in=c_en
+
+rect c_tr 240,175 160x100 r=14 fill=#241620 stroke=#dc2626 width=1.5
+rect b_tr 255,190 32x20 r=6 fill=#7f1d1d in=c_tr
+text t_tr_tag 271,204 "TR" size=11 weight=700 fill=#fca5a5 anchor=middle in=c_tr
+text t_tr_name 325,204 "Türkçe" size=13 fill=#94a3b8 weight=500 in=c_tr
+text t_tr_word 320,246 "Merhaba!" size=22 weight=700 fill=#ffffff anchor=middle in=c_tr
+
+rect c_de 440,175 160x100 r=14 fill=#242116 stroke=#ca8a04 width=1.5
+rect b_de 455,190 32x20 r=6 fill=#713f12 in=c_de
+text t_de_tag 471,204 "DE" size=11 weight=700 fill=#fde047 anchor=middle in=c_de
+text t_de_name 525,204 "Deutsch" size=13 fill=#94a3b8 weight=500 in=c_de
+text t_de_word 520,246 "Hallo!" size=22 weight=700 fill=#ffffff anchor=middle in=c_de
+
+move pill 0.2s..0.8s from=0,-20
+fade pill 0.2s..0.6s
+
+move hero 0.4s..1s from=0,20
+fade hero 0.4s..0.8s
+
+move subhero 0.6s..1.2s from=0,15
+fade subhero 0.6s..1s
+
+move c_en 1.0s..1.6s from=0,35
+fade c_en 1.0s..1.4s
+sfx 1.0s pop
+
+move c_tr 1.5s..2.1s from=0,35
+fade c_tr 1.5s..1.9s
+sfx 1.5s pop
+
+move c_de 2.0s..2.6s from=0,35
+fade c_de 2.0s..2.4s
+sfx 2.0s chime
+
+say 0.6s "Welcome! Say hello in English, Turkish, and German." tr="Hoş geldiniz! İngilizce, Türkçe ve Almanca merhaba deyin." de="Willkommen! Sag Hallo auf Englisch, Türkisch und Deutsch."
+```

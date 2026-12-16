@@ -1,0 +1,28 @@
+```reel
+reel 640x360 4.5s bg=#0b1120 poster=2 font="Inter, sans-serif"
+
+circle glow 320,170 120 fill=#ef4444 op=0
+rect card 160,115 320x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon lock_icon 200,170 lock size=28 stroke=#94a3b8 in=card
+text title 232,162 "Access Denied" size=17 weight=700 fill=#f1f5f9 in=card
+text desc 232,185 "Incorrect password" size=13 fill=#94a3b8 in=card
+
+fade card 0.2s..0.6s
+scale card 0.2s..0.6s 0.85..1 ease=back
+
+sfx 1.0s error
+fade glow 1.0s..1.3s 0.18
+color card 1.0s..1.2s #1e293b>#2a1215
+color card 1.0s..1.2s #334155>#ef4444 prop=stroke
+color lock_icon 1.0s..1.2s #94a3b8>#ef4444 prop=stroke
+color title 1.0s..1.2s #f1f5f9>#fca5a5
+color desc 1.0s..1.2s #94a3b8>#f87171
+
+move card 1.0s..1.08s from=0,0 to=-12,0 ease=linear
+move card 1.08s..1.16s from=0,0 to=24,0 ease=linear
+move card 1.16s..1.24s from=0,0 to=-20,0 ease=linear
+move card 1.24s..1.32s from=0,0 to=14,0 ease=linear
+move card 1.32s..1.40s from=0,0 to=-6,0 ease=linear
+
+say 1.2s "Check your password."
+```

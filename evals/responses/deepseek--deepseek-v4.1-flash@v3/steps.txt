@@ -1,0 +1,78 @@
+```
+reel 640x360 10s bg=#0e1726 poster=1 font="Inter, sans-serif"
+
+# ---- title ----
+text head 320,46 "Three steps to get started" size=22 weight=700 anchor=middle fill=#eaf2ff
+
+# ---- step 1 ----
+rect card1 45,80 170x160 r=14 fill=#1b2a4a stroke=#2c4270
+circle dot1 130,125 26 fill=#3cff9a
+text num1 130,134 "1" size=26 weight=700 anchor=middle fill=#0e1726
+text title1 130,192 "Create account" size=17 weight=600 anchor=middle fill=#eaf2ff
+text sub1 130,262 "Sign up in seconds" size=13 anchor=middle fill=#8fa3c8
+
+# ---- step 2 ----
+rect card2 235,80 170x160 r=14 fill=#1b2a4a stroke=#2c4270
+circle dot2 320,125 26 fill=#57b8ff
+text num2 320,134 "2" size=26 weight=700 anchor=middle fill=#0e1726
+text title2 320,192 "Add your data" size=17 weight=600 anchor=middle fill=#eaf2ff
+text sub2 320,262 "Import or sync" size=13 anchor=middle fill=#8fa3c8
+
+# ---- step 3 ----
+rect card3 425,80 170x160 r=14 fill=#1b2a4a stroke=#2c4270
+circle dot3 510,125 26 fill=#ffb454
+text num3 510,134 "3" size=26 weight=700 anchor=middle fill=#0e1726
+text title3 510,192 "See insights" size=17 weight=600 anchor=middle fill=#eaf2ff
+text sub3 510,262 "Track and grow" size=13 anchor=middle fill=#8fa3c8
+
+# ---- entrance: title ----
+move head 0s..0.6s from=0,-16 ease=out
+fade head 0s..0.5s
+
+# ---- entrance: step 1 ----
+move card1 0.2s..0.9s from=0,30 ease=out
+fade card1 0.2s..0.6s
+move dot1 0.2s..0.9s from=0,30 ease=out
+fade dot1 0.2s..0.5s
+scale dot1 0.4s..0.85s 0..1 ease=back
+move num1 0.2s..0.9s from=0,30 ease=out
+fade num1 0.6s..0.9s
+move title1 0.2s..0.9s from=0,30 ease=out
+fade title1 0.2s..0.6s
+move sub1 0.2s..0.9s from=0,30 ease=out
+fade sub1 0.2s..0.6s
+
+# ---- entrance: step 2 ----
+move card2 2.8s..3.5s from=0,30 ease=out
+fade card2 2.8s..3.2s
+move dot2 2.8s..3.5s from=0,30 ease=out
+fade dot2 2.8s..3.1s
+scale dot2 3s..3.45s 0..1 ease=back
+move num2 2.8s..3.5s from=0,30 ease=out
+fade num2 3.2s..3.5s
+move title2 2.8s..3.5s from=0,30 ease=out
+fade title2 2.8s..3.2s
+move sub2 2.8s..3.5s from=0,30 ease=out
+fade sub2 2.8s..3.2s
+
+# ---- entrance: step 3 ----
+move card3 5.4s..6.1s from=0,30 ease=out
+fade card3 5.4s..5.8s
+move dot3 5.4s..6.1s from=0,30 ease=out
+fade dot3 5.4s..5.7s
+scale dot3 5.6s..6.05s 0..1 ease=back
+move num3 5.4s..6.1s from=0,30 ease=out
+fade num3 5.8s..6.1s
+move title3 5.4s..6.1s from=0,30 ease=out
+fade title3 5.4s..5.8s
+move sub3 5.4s..6.1s from=0,30 ease=out
+fade sub3 5.4s..5.8s
+
+# ---- sound ----
+sfx 0.85s pop
+sfx 3.45s pop
+sfx 6.05s pop
+say 0.9s "Step one. Create your account."
+say 3.6s "Step two. Add your data."
+say 6.2s "Step three. Track your progress."
+```

@@ -1,0 +1,18 @@
+```
+reel 640x360 6s bg=#0b1220 poster=2 sub=dark
+
+circle ring 240,150 48 fill=none stroke=#3cff9a width=4 cap=round
+draw ring 0s..1.2s ease=out
+
+circle glow 240,150 48 fill=none stroke=#3cff9a width=4 op=0.4
+scale glow 1.2s..2.6s 1..1.7 ease=out
+fade glow 1.2s..2.6s 0.4..0
+
+text name 316,168 "Nova" size=48 weight=700 anchor=start fill=#eaf2ff
+move name 1.4s..2.2s from=-200,0 ease=out
+fade name 1.4s..1.9s
+
+sfx 0.1s whoosh vol=0.35
+sfx 2.2s chime vol=0.6
+pulse ring 2.6s..6s period=1.6 min=0.55
+```

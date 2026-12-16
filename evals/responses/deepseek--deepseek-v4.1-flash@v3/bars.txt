@@ -1,0 +1,60 @@
+```reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# Title
+text title 320,48 "Monthly sales" size=22 weight=700 anchor=middle fill=#e8eefc
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-12
+
+# Baseline
+line axis 120,270 520,270 stroke=#33415c width=2
+fade axis 0s..0.5s
+
+# Bars (scale 7px per unit, baseline y=270)
+rect bar1 140,186 60x84 r=4 fill=#2f6fed
+rect bar2 240,144 60x126 r=4 fill=#2f6fed
+rect bar3 340,207 60x63 r=4 fill=#2f6fed
+rect bar4 440,102 60x168 r=4 fill=#2f6fed
+
+fade bar1 0.4s..0.6s
+scale bar1 0.5s..1.0s 0..1 axis=y origin=170,270 ease=out
+fade bar2 0.9s..1.1s
+scale bar2 1.0s..1.5s 0..1 axis=y origin=270,270 ease=out
+fade bar3 1.4s..1.6s
+scale bar3 1.5s..2.0s 0..1 axis=y origin=370,270 ease=out
+fade bar4 1.9s..2.1s
+scale bar4 2.0s..2.5s 0..1 axis=y origin=470,270 ease=out
+
+# Month labels
+text m1 170,290 "Jan" size=14 anchor=middle fill=#8fa3c8
+text m2 270,290 "Feb" size=14 anchor=middle fill=#8fa3c8
+text m3 370,290 "Mar" size=14 anchor=middle fill=#8fa3c8
+text m4 470,290 "Apr" size=14 anchor=middle fill=#8fa3c8
+fade m1 0.5s..0.8s
+fade m2 1.0s..1.3s
+fade m3 1.5s..1.8s
+fade m4 2.0s..2.3s
+
+# Value labels
+text v1 170,176 "12" size=16 weight=700 anchor=middle fill=#cfe0ff
+text v2 270,134 "18" size=16 weight=700 anchor=middle fill=#cfe0ff
+text v3 370,197 "9" size=16 weight=700 anchor=middle fill=#cfe0ff
+text v4 470,92 "24" size=16 weight=700 anchor=middle fill=#cfe0ff
+fade v1 0.9s..1.2s
+fade v2 1.4s..1.7s
+fade v3 1.9s..2.2s
+fade v4 2.4s..2.7s
+
+# Highlight the winner
+color bar4 3.0s..3.6s #2f6fed>#3cff9a
+color v4 3.0s..3.6s #cfe0ff>#3cff9a
+pulse bar4 3.6s..6.2s period=1.2 min=0.78
+text best 470,76 "best" size=12 weight=700 anchor=middle fill=#3cff9a
+fade best 3.2s..3.6s
+move best 3.2s..3.6s from=0,8
+
+# Sound
+notes 0.5s C4,E4,G4,C5 0.5 wave=tri vol=0.22
+sfx 3.2s success vol=0.35
+say 0.4s "Here are four months of sales."
+say 3.0s "April was the best month, with twenty-four."
+```

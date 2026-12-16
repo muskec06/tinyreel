@@ -1,0 +1,33 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2
+rect card 180,110 280x130 r=14 fill=#1d2b4a stroke=#2c3f66 width=2
+circle badge 232,175 24 fill=#24365c stroke=#4a6ea8 width=2 in=card
+icon xmark 232,175 x size=26 stroke=#8fa3c8 in=card
+text msg 272,168 "Wrong password" size=22 weight=700 fill=#e8eefc anchor=start in=card
+text hint 272,196 "Check your password" size=14 fill=#8fa3c8 anchor=start in=card
+
+move card 0s..0.7s from=0,50
+fade card 0s..0.5s
+fade badge 0.25s..0.55s
+fade xmark 0.3s..0.6s
+fade msg 0.35s..0.65s
+fade hint 0.45s..0.75s
+
+move card 1.2s..1.3s from=0,0 to=-9,0
+move card 1.3s..1.4s from=0,0 to=18,0
+move card 1.4s..1.5s from=0,0 to=-18,0
+move card 1.5s..1.6s from=0,0 to=9,0
+
+color card 1.2s..1.5s #1d2b4a>#3a1420
+color card 1.2s..1.5s #2c3f66>#ff5a5a prop=stroke
+color badge 1.2s..1.5s #24365c>#4a0f1a
+color badge 1.2s..1.5s #4a6ea8>#ff5a5a prop=stroke
+color xmark 1.2s..1.5s #8fa3c8>#ff5a5a prop=stroke
+color msg 1.2s..1.5s #e8eefc>#ff9a9a
+color hint 1.2s..1.5s #8fa3c8>#ff5a5a
+
+pulse badge 2.9s..5s period=1.2 min=0.45
+
+sfx 1.2s error
+say 1.5s "Check your password."
+```

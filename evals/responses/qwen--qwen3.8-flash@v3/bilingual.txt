@@ -1,0 +1,15 @@
+reel 640x360 7s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif" langs=tr,de
+rect card 120,105 400x150 r=18 fill=#1d2b4a
+circle dot 150,135 6 fill=#3cff9a in=card
+text en 320,150 "Hello! Welcome." size=30 weight=700 anchor=middle fill=#ffffff in=card
+text tr 320,195 "Merhaba! Hoş geldiniz." size=18 anchor=middle fill=#7dd3fc in=card
+text de 320,225 "Hallo! Willkommen." size=18 anchor=middle fill=#fbbf24 in=card
+move card 0s..0.7s from=0,40
+fade card 0s..0.5s
+fade dot 0.3s..0.8s
+fade en 0.5s..1.0s
+fade tr 1.0s..1.5s
+fade de 1.5s..2.0s
+pulse dot 1s..7s period=1.2 min=0.35
+sfx 0.2s pop
+say 0.8s "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen." voice=en-us rate=150

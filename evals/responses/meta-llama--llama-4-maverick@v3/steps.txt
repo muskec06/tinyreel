@@ -1,0 +1,31 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+rect card1 100,100 200x120 r=12 fill=#1d2b4a
+text num1 120,120 "1" size=24 weight=700 in=card1
+text t1 200,120 "Step one" size=18 in=card1
+sub 1s..2s "Get started with your account"
+
+rect card2 340,100 200x120 r=12 fill=#1d2b4a
+text num2 360,120 "2" size=24 weight=700 in=card2
+text t2 440,120 "Step two" size=18 in=card2
+sub 2.4s..3.4s "Explore our features"
+
+rect card3 100,240 200x120 r=12 fill=#1d2b4a
+text num3 120,260 "3" size=24 weight=700 in=card3
+text t3 200,260 "Step three" size=18 in=card3
+sub 3.8s..4.8s "Start using the app"
+
+fade card1 0s..0.5s
+move card1 0s..0.8s from=0,20 ease=back
+
+fade card2 1.8s..2.3s
+move card2 1.8s..2.6s from=0,20 ease=back
+
+fade card3 3.2s..3.7s
+move card3 3.2s..4s from=0,20 ease=back
+
+say 1s "Let's get you started."
+say 2.4s "First, set up your account."
+say 3.8s "Then, explore what we offer."
+```
