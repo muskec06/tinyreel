@@ -70,7 +70,7 @@ function offFrame(ast, S, warnings, notes) {
  * Warn when no shape can be seen at the poster frame (the still people see first, and the frame agents and judges look
  * at). Opacity and scale motions multiply as they do in the player; `type` text is empty before it starts.
  */
-function emptyPoster(ast, S, warnings) {
+function emptyPoster(ast, S, warnings, notes) {
   const T = S.poster ?? S.dur * 0.5, byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
   if (!ast.objects.length) { warnings.push(`line ${S.ln}: the scene has no shapes, only sound and subtitles; add the picture the voice talks about`); return; }
   const visible = (t) => {
@@ -84,11 +84,21 @@ function emptyPoster(ast, S, warnings) {
       } catch { /* the motion's own error is reported elsewhere */ }
       if (v !== null) level[m.id] = (level[m.id] ?? 1) * Math.abs(v);
     }
-    const seen = (o, depth = 0) => (o.kw.op === undefined || +o.kw.op > 0.02) && (level[o.id] ?? 1) > 0.02 && (!o.kw.in || depth > 20 || !byId[o.kw.in] || seen(byId[o.kw.in], depth + 1));
-    return ast.objects.some((o) => seen(o));
+    // how much of a shape shows: its own op= and motion level times its parent's; under 0.02 counts as gone
+    const seen = (o, depth = 0) => { const v = Math.min(1, o.kw.op === undefined ? 1 : +o.kw.op) * Math.min(1, level[o.id] ?? 1); return v <= 0.02 ? 0 : !o.kw.in || depth > 20 || !byId[o.kw.in] ? v : v * seen(byId[o.kw.in], depth + 1); };
+    return ast.objects.reduce((sum, o) => sum + seen(o), 0);
   };
   // also just before the poster: a poster on a part boundary still shows the part that is ending
-  if (!visible(T) && !visible(Math.max(0, T - 0.05))) warnings.push(`line ${S.ln}: nothing is visible at the poster frame (${+T.toFixed(2)}s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen`);
+  if (visible(T) || visible(Math.max(0, T - 0.05))) return;
+  // the frame where the most shows (sum of shape levels) on a 0.1 s grid, ties nearest the middle (D-045)
+  let best = null, most = 0;
+  for (let i = 0; i <= Math.round(S.dur * 10); i++) {
+    const t = i / 10, n = visible(t);
+    if (n > most + 1e-9 || (Math.abs(n - most) <= 1e-9 && n && Math.abs(t - S.dur / 2) < Math.abs(best - S.dur / 2))) best = t, most = n;
+  }
+  if (best === null) warnings.push(`line ${S.ln}: nothing is visible at any time: every shape is faded, hidden or scaled to 0 for the whole reel`);
+  else if (S.poster === null) { S.poster = best; notes.push(`line ${S.ln}: nothing is visible at the middle frame (${+T.toFixed(2)}s), so the poster is ${best}s, when the most shapes are on screen (set poster= to choose)`); }
+  else warnings.push(`line ${S.ln}: nothing is visible at the poster frame (${+T.toFixed(2)}s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at ${best}s (poster=${best})`);
 }
 
 /** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
@@ -366,7 +376,7 @@ async function compileOnce(src, opts = {}) {
   }
   const notes = [];
   offFrame(ast, S, warnings, notes);
-  emptyPoster(ast, S, warnings);
+  emptyPoster(ast, S, warnings, notes);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
     if (m.kind === 'type') {

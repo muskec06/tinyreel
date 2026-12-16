@@ -166,7 +166,13 @@ test('a centred text past an edge is anchored at that side (note); one that cann
 
 test('an empty poster frame is a warning; a poster on a part boundary is not', async () => {
   const w = async (src) => (await compile(src, { voice: null })).warnings.filter((x) => /poster frame|no shapes/.test(x));
-  assert.match((await w('reel 320x180 4s poster=1\nrect a 0,0 10x10\nfade a 2s..3s'))[0], /line 1: nothing is visible at the poster frame \(1s\)/);
+  assert.match((await w('reel 320x180 4s poster=1\nrect a 0,0 10x10\nfade a 2s..3s'))[0], /line 1: nothing is visible at the poster frame \(1s\).*most shapes are on screen at 3s \(poster=3\)/);
+  // no poster= and an empty middle: the frame where the most shows becomes the poster (ties nearest the middle)
+  const pick = await compile('reel 320x180 4s\nrect a 0,0 10x10\nrect b 0,0 10x10\nfade a 1s..1.5s 1..0\nfade b 0s..0.3s 0..1\nfade b 0.8s..1s 1..0', { voice: null });
+  assert.match(pick.svg, /data-poster="0.8"/);
+  assert.deepEqual(pick.warnings, []);
+  assert.match(pick.notes[0], /^line 1: nothing is visible at the middle frame \(2s\), so the poster is 0.8s/);
+  assert.match((await compile('reel 320x180 2s\nrect a 0,0 10x10\nhide a 0s', { voice: null })).warnings[0], /nothing is visible at any time/);
   assert.match((await w('reel 320x180 4s\nsay 0.5s "Only a voice."'))[0], /no shapes, only sound and subtitles/);
   assert.deepEqual(await w('reel 320x180 4s poster=3\nrect a 0,0 10x10\nfade a 2s..3s'), []);
   assert.deepEqual(await w('reel 320x180 auto poster=2\npart 2s one\nrect a 0,0 10x10\npart 2s two in=fade\nrect b 0,0 10x10'), []);

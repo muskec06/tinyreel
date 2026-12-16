@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- No `poster=` and nothing visible at the middle frame: the poster is the frame where the most shows (ties nearest the middle), with a note. With `poster=` the warning names that time. "Nothing is visible at any time" is its own warning (4 saved answers, all hide-then-show traps).
 - Several `color` lines on one shape and property chain in time order (green → amber → red), holding between them; a one-colour form starts from the colour before it. Overlapping spans are warned about. The 6 saved answers with "a second color" warnings now compile clean; single-colour files are byte-identical.
 
 ## 0.12.0 — 2026-12-16 (Voices that fit)

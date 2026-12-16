@@ -13,7 +13,7 @@ import { compile } from '../src/index.js';
 import { extractReel } from './eval.mjs';
 
 export const KINDS = [
-  ['off-frame', /" runs (off|above|below) /], ['empty-poster', /nothing is visible at the poster|has no shapes/], ['voice-overlap', /voice starts at .* while line/],
+  ['off-frame', /" runs (off|above|below) /], ['empty-poster', /nothing is visible at (the poster|any time)|has no shapes/], ['voice-overlap', /voice starts at .* while line/],
   ['voice-late', /after the reel/], ['second-color', /a second color|still changing/], ['other', /./],
 ];
 export const kindOf = (w) => KINDS.find(([, re]) => re.test(w))[0];

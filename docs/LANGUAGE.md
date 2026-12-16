@@ -12,7 +12,7 @@ Build any block: save it as `a.reel`, then `node bin/tinyreel.js build a.reel` (
 ## Scene
 
 ### reel
-The first line: size, length, background. `poster=` is the still frame; `sub=dark` for light backgrounds,
+The first line: size, length, background. `poster=` is the still frame (default: the middle, or the fullest frame when the middle is empty); `sub=dark` for light backgrounds,
 `sub=words` lights the spoken word; `audio=small|speech|music`.
 
 ```reel

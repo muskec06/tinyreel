@@ -5,7 +5,7 @@
 | kind | answers | share of compiling answers |
 | --- | ---: | ---: |
 | off-frame | 0 | 0.0 % |
-| empty-poster | 10 | 1.9 % |
+| empty-poster | 9 | 1.7 % |
 | voice-overlap | 54 | 10.0 % |
 | voice-late | 4 | 0.7 % |
 | second-color | 0 | 0.0 % |
