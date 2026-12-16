@@ -6,8 +6,8 @@
 //   tools:   tinyreel_build (scene text -> SVG file), tinyreel_check, tinyreel_guide (the language guide)
 //   prompts: tinyreel (the language guide as a system prompt)
 // Files are written under TINYREEL_OUT (default: ./tinyreel-out). Voice: Piper or espeak-ng when present.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join, resolve, dirname, basename, sep } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from 'node:fs';
+import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { compile, voiceCache, parse } from '../src/index.js';
@@ -118,7 +118,7 @@ export async function handle(msg, env = process.env) {
   }
 }
 
-if (process.argv[1] && basename(process.argv[1]) === basename(fileURLToPath(import.meta.url))) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const rl = createInterface({ input: process.stdin });
   let queue = Promise.resolve();
   rl.on('line', (line) => {

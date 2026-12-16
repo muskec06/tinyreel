@@ -18,7 +18,8 @@
     "tools",
     "ai",
     "spec",
-    "examples",
+    "examples/*.reel",
+    "examples/*.t3",
     "NOTICE"
   ],
   "engines": {
