@@ -1,8 +1,8 @@
 # Changelog
 
 ## Unreleased
-- Warning when a `text` or `code` runs past the frame where it rests, with the fix (`text is centred on x: use anchor=start`). It fires on 23 of 523 saved answers that compile; the ones checked were all real cut-offs. tools/warning-counts.mjs counts each warning kind over saved answers and agent runs.
-- Warning when nothing can be seen at the poster frame (every shape faded, hidden or scaled to 0), or when a scene has no shapes at all. 10 saved answers and 1 agent run get it; the frames checked were empty.
+- A centred `text` that runs past an edge but fits when anchored at that side is anchored there, with a note (99 texts in 23 saved answers, mostly titles at a left margin); other texts past the frame are warnings with the fix. tools/warning-counts.mjs counts each warning kind over saved answers and agent runs.
+- Warning when nothing can be seen at the poster frame (every shape faded, hidden or scaled to 0), or when a scene has no shapes at all. 10 saved answers and 1 agent run get it; the frames checked were empty. Saved short answers without warnings: 404 → 395.
 
 ## 0.10.0 — 2026-12-16 (Share and check)
 - `tinyreel share scene.reel`: a playground link that carries the scene (deflate + base64url in the hash, same as the Share button; tools/share.mjs). Gallery scenes: 665–1,985 characters. docs/LANGUAGE.md: an "Open in the playground" link under every still.

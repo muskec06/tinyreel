@@ -19,3 +19,7 @@
 - Found: phase-7 runs kept no scene, so 18 runs were repeated into evals/agent-v2 (agent-eval keeps `reel`, `--dir`); tools/agent-judge.mjs (Sonnet 5.5, 2 frames, rubric) → `judge` in each run; bench/AGENT.md has both tables
 - Result: judge mean 3.56 → 4.22 with frames; GPT 2.67 → 4.56 (titles cut off at the left without frames: `text` centres on x); Gemini 4.11 → 3.78 (one empty run)
 - Spend $0.72 (total $6.99) · Decision: D-037 · Open: warn when text runs off the frame (good phase-10 step)
+
+### phase-9/05-phase9-gate — done (9140848)
+- What exists: docs/reports/2026-12-16-phase-9.md, CHANGELOG/package/CITATION 0.10.0, PROJECT §5 phase 10, docs/steps/phase-10/01..05
+- Decision: phase 10 turns the judge's findings into compiler warnings (text off the frame, empty poster); release (phase-5/04) stays with the owner, last

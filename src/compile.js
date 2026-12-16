@@ -36,11 +36,12 @@ function textLines(o) {
 }
 
 /**
- * Warn when a text or code block runs past the frame at its own place (where it rests unless a move sends it elsewhere).
+ * Warn when a text or code block runs past the frame at its own place (where it rests unless a move sends it elsewhere);
+ * a centred text that fits when anchored at that side is anchored there instead, with a note (D-040).
  * Widths use a low estimate (0.5 em a character, 0.6 for mono) so only clear cases warn: models often place a
  * left-aligned title at x=40 and forget that text centres on x.
  */
-function offFrame(ast, S, warnings) {
+function offFrame(ast, S, warnings, notes) {
   const moved = new Set(ast.motions.filter((m) => m.kind === 'move' && m.kw.to && m.kw.to !== '0,0').map((m) => m.id));
   for (const o of ast.objects) {
     if ((o.kind !== 'text' && o.kind !== 'code') || moved.has(o.id) || o.kw.in) continue;
@@ -48,6 +49,15 @@ function offFrame(ast, S, warnings) {
     const anchor = o.kind === 'code' ? 'start' : o.kw.anchor ?? 'middle', shift = { start: 0, middle: 0.5, end: 1 }[anchor] ?? 0.5;
     const X = L.x[0] + L.w[0] * shift, w = L.w.map((v) => v * k), left = Math.min(...w.map((v) => X - v * shift)), right = Math.max(...w.map((v) => X + v * (1 - shift)));
     const top = L.y[0] - L.size * 0.75, bottom = L.y[L.y.length - 1] + L.size * 0.2, tol = L.size * 0.25, out = [];
+    // A centred text past one edge that fits when anchored at that side: the model meant a margin (`text title 40,60`).
+    if (o.kind === 'text' && o.kw.anchor === undefined && (left < -tol || right > S.w + tol)) {
+      const wide = Math.max(...w), side = left < -tol ? 'start' : 'end';
+      if (side === 'start' ? X + wide <= S.w + tol : X - wide >= -tol) {
+        o.kw.anchor = side;
+        notes.push(`line ${o.ln}: text "${o.id}" ran off the ${side === 'start' ? 'left' : 'right'} edge (text is centred on x), so it is anchored at its ${side} (anchor=${side})`);
+        continue;
+      }
+    }
     if (left < -tol) out.push(`off the left edge by ~${Math.round(-left)} px${anchor === 'middle' ? ' (text is centred on x: use anchor=start or a larger x)' : ''}`);
     if (right > S.w + tol) out.push(`off the right edge by ~${Math.round(right - S.w)} px${anchor === 'middle' ? ' (text is centred on x: use anchor=end, a smaller x or size)' : ''}`);
     if (top < -tol) out.push(`above the top edge by ~${Math.round(-top)} px`);
@@ -305,7 +315,8 @@ export async function compile(src, opts = {}) {
     if (colored[k]) warnings.push(`line ${m.ln}: a second color on "${m.id}" overrides line ${colored[k]} for the whole timeline; use one color per object and property (or pulse/show/hide)`);
     else colored[k] = m.ln;
   }
-  offFrame(ast, S, warnings);
+  const notes = [];
+  offFrame(ast, S, warnings, notes);
   emptyPoster(ast, S, warnings);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
@@ -360,7 +371,6 @@ export async function compile(src, opts = {}) {
 
   // voices must not talk over each other or past the end
   // a voice that starts up to 0.5 s early is moved to just after the one before it (a note, not a warning)
-  const notes = [];
   voices.sort((a, b) => a.t0 - b.t0).forEach((v, i) => {
     const p = voices[i - 1];
     if (p && v.t0 < p.t1 - 0.05 && p.t1 - v.t0 <= 0.5) {

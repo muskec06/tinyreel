@@ -143,14 +143,20 @@ test('a voice up to 0.5 s early is moved after the one before (note); a later on
   assert.match(far.warnings.join('\n'), /line 3: voice starts at 1\.00s/);
 });
 
-test('a text that runs off the frame at its resting place is a warning; anchored, moved away or inside is not', async () => {
-  const w = async (body) => (await compile(`reel 320x180 2s\n${body}`, { voice: null })).warnings.filter((x) => / runs (off|above|below) /.test(x));
-  assert.match((await w('text t 30,40 "A long title that is centred"'))[0], /line 2: text "t" runs off the left edge by ~\d+ px \(text is centred on x: use anchor=start/);
-  assert.match((await w('text t 300,40 "Ends far right" anchor=start size=20'))[0], /off the right edge/);
-  assert.match((await w('text t 160,6 "Too high" size=24'))[0], /above the top edge/);
-  assert.deepEqual(await w('text t 30,40 "A long title that is anchored" anchor=start'), []);
-  assert.deepEqual(await w('text t 160,90 "Centred in the frame"'), []);
-  assert.deepEqual(await w('text t 30,40 "A long title that is centred"\nmove t 0s..1s to=100,0'), []);
+test('a centred text past an edge is anchored at that side (note); one that cannot fit stays a warning', async () => {
+  const run = async (body) => { const r = await compile(`reel 320x180 2s\n${body}`, { voice: null }); return { w: r.warnings.filter((x) => / runs (off|above|below) /.test(x)), n: r.notes, svg: r.svg }; };
+  let r = await run('text t 30,40 "A long title that is centred"');
+  assert.deepEqual(r.w, []);
+  assert.match(r.n[0], /line 2: text "t" ran off the left edge \(text is centred on x\), so it is anchored at its start \(anchor=start\)/);
+  assert.match(r.svg, /<text x="30" y="40" text-anchor="start"/);
+  r = await run('text t 300,40 "Ends far to the right"');
+  assert.match(r.n[0], /right edge .*\(anchor=end\)/);
+  r = await run('text t 160,40 "A title far too long to fit into this small frame at all" size=20');
+  assert.match(r.w[0], /line 2: text "t" runs off the left edge by ~\d+ px \(text is centred on x: use anchor=start or a larger x\) and off the right edge/);
+  assert.match((await run('text t 300,40 "Ends far right" anchor=start size=20')).w[0], /off the right edge/);
+  assert.match((await run('text t 160,6 "Too high" size=24')).w[0], /above the top edge/);
+  assert.deepEqual((await run('text t 160,90 "Centred in the frame"')).n, []);
+  assert.deepEqual((await run('text t 30,40 "A long title that is centred"\nmove t 0s..1s to=100,0')).n, []);
 });
 
 test('an empty poster frame is a warning; a poster on a part boundary is not', async () => {
