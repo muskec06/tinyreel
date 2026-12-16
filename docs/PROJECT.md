@@ -38,4 +38,5 @@ editable, diffable text file (SVG). Public showcase for the owner: stars, talks,
 - Phase 3 — Integrations (done): 01 prompt timing hint + re-eval · 02 MCP server · 03 3D shots (tinythree) · 04 music upgrades · 05 gate.
 - Phase 4 — Reach (done): 01 errors weaker models make · 02 npm package (ready; publish moved to 5/04) · 03 playground languages + 3D · 04 crisper drums · 05 gate.
 - Phase 5 — Longer videos (done; 04 release waits for the owner, last): 01 parts (relative times) · 02 chart shape · 03 word highlight in subtitles · 04 release (owner, last) · 05 gate.
-- Phase 6 — Agent loop: 01 MCP still (the agent looks) · 02 part transitions · 03 visual checks in CI · 04 long-video eval, wider · 05 gate.
+- Phase 6 — Agent loop (done): 01 MCP still (the agent looks) · 02 part transitions · 03 visual checks in CI · 04 long-video eval, wider · 05 gate.
+- Phase 7 — Fewer round trips: 01 small voice overlaps fixed by the compiler · 02 playground shows the new language · 03 MCP render MP4 · 04 agent loop eval · 05 gate. (Release, phase-5/04, stays with the owner and last.)

@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-6/05-phase6-gate](steps/phase-6/05-phase6-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner)
+**Next step:** [phase-7/01-voice-nudge](steps/phase-7/01-voice-nudge.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6
 
 ## Phases
 
@@ -15,17 +15,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 3 | Integrations | 5 | done |
 | 4 | Reach | 5 | done |
 | 5 | Longer videos | 5 | done (04 owner) |
-| 6 | Agent loop | 5 | active |
-
-## Phase 5 — Longer videos
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-parts](steps/phase-5/01-parts.md) | done | 2993858 |
-| [02-chart](steps/phase-5/02-chart.md) | done | 5c3667f |
-| [03-word-highlight](steps/phase-5/03-word-highlight.md) | done | 8e66f83 |
-| [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
-| [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | done | 01a7615 |
+| 6 | Agent loop | 5 | done |
+| 7 | Fewer round trips | 5 | active |
 
 ## Phase 6 — Agent loop
 
@@ -35,7 +26,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | 899aa5f |
 | [03-visual-ci](steps/phase-6/03-visual-ci.md) | done | f774099 |
 | [04-long-eval](steps/phase-6/04-long-eval.md) | done | 29baa98 |
-| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
+| [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | done | (gate) |
+
+## Phase 7 — Fewer round trips
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | pending | |
+| [02-playground-new](steps/phase-7/02-playground-new.md) | pending | |
+| [03-mcp-render](steps/phase-7/03-mcp-render.md) | pending | |
+| [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | pending | |
+| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -44,6 +45,10 @@ States: pending · partial · done · skipped · deferred
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 
 ## Handoff notes (last 3)
+
+### phase-6/05-phase6-gate — done (gate)
+- What exists: docs/reports/2026-12-16-phase-6.md, CHANGELOG/package/CITATION 0.7.0, PROJECT §5 phase 7, docs/steps/phase-7/01..05
+- Decision: release (phase-5/04) still waits for the owner and stays last
 
 ### phase-6/04-long-eval — done (29baa98)
 - What exists: 6 long briefs (evals/prompts-long.jsonl), answers of 6 models in evals/responses-long/; bench/EVAL.md "Long videos in parts"
@@ -54,9 +59,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/stills-check.mjs (2 frames per gallery scene → 32x18 luma cells, bench/stills.json); CI render job and check.sh (when Chrome exists) run it; `--update` after a wanted change
 - Caught the old data-story vs the chart version (mean 12.1, worst 189); same machine: 0
 - Decision: D-030 · First CI run (b4d6bc6): fonts differ by mean ≤ 2.1, cell ≤ 105 → tolerance mean 4, cell 160
-
-### phase-6/02-part-transitions — done (899aa5f)
-- What exists: `part 9s name in=fade|slide|wipe` (src/parse.js closePart): fade/slide on the part's top-level shapes, wipe = cover `_partN_wipe` in the bg colour; passwords.reel uses all three
-- Prompt 1,299 tokens (trimmed the audio note and the voice-length line); bench 5.0× (passwords now 8.9×, mostly word-highlight CSS)
-- Decision: D-029
 
