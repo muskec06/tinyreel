@@ -19,7 +19,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-neural-voice](steps/phase-1/01-neural-voice.md) | done | 1f18e74 |
-| [02a-type-and-code-panel](steps/phase-1/02a-type-and-code-panel.md) | done | HASH |
+| [02a-type-and-code-panel](steps/phase-1/02a-type-and-code-panel.md) | done | 058bcd0 |
 | [02b-split-tool](steps/phase-1/02b-split-tool.md) | pending | |
 | [03-media-pipeline](steps/phase-1/03-media-pipeline.md) | pending | |
 | [04-codec-explainers](steps/phase-1/04-codec-explainers.md) | pending | |
@@ -33,6 +33,13 @@ States: pending · partial · done · skipped · deferred
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 
 ## Handoff notes (last 3)
+
+### phase-1/02a-type-and-code-panel — done (058bcd0)
+- What exists: `code` shape (compile.js `textLines`, `highlight`), `type id t0..t1 [cursor]` (`typeMotion`: clipPath rects, CSS steps), examples/agent-edit.reel (owner's "agent edits are easy" idea), playground lists it
+- Next step will use: `code` + `type` from tools/split.mjs; `textLines(o)` gives per-line x/y/width (mono char = 0.6 em)
+- Run: `node tools/render.mjs out/x.svg -o out/x.png --still 5` to check typing
+- Decision: step 02 split into 02a/02b; README bench table refreshed (3.5× with agent-edit); proportional `text` typing uses a 0.55 em estimate
+- Open: README gallery tile for agent-edit → step 05
 
 ### phase-1/01-neural-voice — done (1f18e74)
 - What exists: src/node.js `piperVoice`, `selectVoice`, `tidyVoice`; compile `opts.defaultVoice`, `builtVoice(svg)`; CLI `build --voice espeak|piper|none`; gallery `TINYREEL_VOICE`
