@@ -30,7 +30,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-empty-frame](steps/phase-10/02-empty-frame.md) | done | 147b0b9 |
 | [03-rescore](steps/phase-10/03-rescore.md) | done | 7e84a4d |
 | [04-package-check](steps/phase-10/04-package-check.md) | done | e7ef70a |
-| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | done | HASH |
+| [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | done | 2f4b601 |
 
 ## Phase 11 — Voices that fit
 
@@ -51,7 +51,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-10/05-phase10-gate — done (HASH)
+### phase-10/05-phase10-gate — done (2f4b601)
 - What exists: docs/reports/2026-12-16-phase-10.md, CHANGELOG/package/CITATION 0.11.0, PROJECT §5 phase 11, docs/steps/phase-11/01..05; release step lists v0.2.0 … v0.11.0
 - Decision: phase 11 goes after the two largest warning kinds left (voice past the end 49, overlaps 52); release stays with the owner, last
 
