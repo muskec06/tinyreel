@@ -99,3 +99,10 @@ test('mcp: render writes an MP4 next to the SVG, or says what is missing', async
     assert.equal(no.isError, true);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('mcp: null arguments are treated as none', async () => {
+  const { handle } = await import('../bin/tinyreel-mcp.js');
+  const r = await handle({ id: 9, method: 'tools/call', params: { name: 'tinyreel_check', arguments: null } });
+  assert.equal(r.result.isError, true);
+  assert.match(r.result.content[0].text, /missing "reel"/);
+});

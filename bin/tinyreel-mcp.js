@@ -95,6 +95,7 @@ const text = (t, isError = false) => ({ content: [{ type: 'text', text: t }], ..
 const safeName = (s) => (String(s || 'scene').replace(/[^\w.-]+/g, '-').replace(/^[.-]+/, '') || 'scene').slice(0, 80);
 
 export async function callTool(name, args = {}, env = process.env, io = { still: chromeStill, render: renderMp4 }) {
+  args = args && typeof args === 'object' ? args : {};
   const outDir = resolve(env.TINYREEL_OUT || 'tinyreel-out');
   const image = async (f) => {
     const p = resolve(outDir, f);
@@ -179,7 +180,7 @@ export async function handle(msg, env = process.env) {
       });
     case 'ping': return ok({});
     case 'tools/list': return ok({ tools: TOOLS });
-    case 'tools/call': return ok(await callTool(params.name, params.arguments, env));
+    case 'tools/call': return ok(await callTool(params.name, params.arguments ?? {}, env)); // some clients send null
     case 'prompts/list': return ok({ prompts: [{ name: 'tinyreel', description: 'The tinyreel language guide as a system prompt' }] });
     case 'prompts/get':
       if (params.name !== 'tinyreel') return { jsonrpc: '2.0', id, error: { code: -32602, message: `unknown prompt "${params.name}"` } };

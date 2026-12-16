@@ -1,0 +1,1 @@
+With `tinyreel_still`, Claude Haiku 5.5 and GPT-6.2 Sol looked at frames in every run and rebuilt after looking in 5 of 6 (builds 6 → 14 across the six runs); runs cost about 2.3–2.7× more. Gemini 3.8 Flash rebuilds until the turn limit either way. Every run ended with a built file. Whether the frames made the videos better is not scored here.

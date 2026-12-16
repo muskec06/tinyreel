@@ -1,0 +1,12 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "timeline",
+ "still": false,
+ "turns": 7,
+ "cost": 0.05839,
+ "builds": 4,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null
+}

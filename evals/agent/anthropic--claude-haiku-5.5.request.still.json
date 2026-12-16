@@ -1,0 +1,12 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": true,
+ "turns": 8,
+ "cost": 0.01441,
+ "builds": 5,
+ "stills": 10,
+ "warnings": 0,
+ "built": true,
+ "error": null
+}
