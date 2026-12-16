@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-4/04-transients](steps/phase-4/04-transients.md) (02 npm waits for the owner)
+**Next step:** [phase-4/02-npm-package](steps/phase-4/02-npm-package.md) — waiting for the owner (npm name/account); then 05 gate
 **Finished phases:** 0, 1, 2, 3
 
 ## Phases
@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-weak-model-errors](steps/phase-4/01-weak-model-errors.md) | done | 36fd6a0 |
 | [02-npm-package](steps/phase-4/02-npm-package.md) | pending (owner) | |
 | [03-playground-3d-and-langs](steps/phase-4/03-playground-3d-and-langs.md) | done | 1b5eb5c |
-| [04-transients](steps/phase-4/04-transients.md) | pending | |
+| [04-transients](steps/phase-4/04-transients.md) | done | bd0ea42 |
 | [05-phase4-gate](steps/phase-4/05-phase4-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -43,6 +43,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-4/04-transients — done (bd0ea42)
+- What exists: `encodeTrack(pcm, { knot })` (noise-band knot spacing, default 4), compile uses knot 1 for sfx/drums, tools/quality.mjs rows with extra encoder options, spec note, gallery rebuilt
+- Numbers (music preset): drums 6.9 → 2.2 dB at 6.0 → 8.0 KB/s; whoosh 6.0 → 2.7 dB; voices unchanged
+- Decision: D-024
+
 ### phase-4/03-playground-3d-and-langs — done (1b5eb5c)
 - What exists: `langsOf`/`syncLangs` + #lang select (hidden unless langs=), per-language voice caches from docs/gallery/<n>.<lang>.svg, shot loader for examples/, help lists icon image shot drums
 - Verified with Playwright: greeting en/tr/de switches (Merhaba shown), atom-3d plays its shot, no page errors
@@ -51,8 +56,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: one-color `color`, swapped sound args, `say t en="…"`; eval `--max-tokens`; v3 run of DeepSeek/Gemini Flash/Llama/Qwen ($0.44)
 - Numbers: those four 69 → 73 of 80 valid (Qwen 3.8 Flash 15 → 20); v1 answers re-scored 152 → 154 of 160; all evals $3.74
 - Decision: D-023 · Open: Llama 4 Maverick still 16/20 (duplicate ids, bad ids)
-
-### phase-3/05-phase3-gate — done (8c574b1)
-- What exists: docs/reports/2026-12-16-phase-3.md, CHANGELOG/package/CITATION 0.4.0, PROJECT §5 phase 4, docs/steps/phase-4/01..05
-- Owner: `git tag -a v0.4.0 8c574b1 -m 0.4.0 && git push origin v0.4.0` (and v0.2.0 4cb6be5, v0.3.0 54e1bcf); npm publish decision (phase-4/02)
 

@@ -23,3 +23,7 @@
 - Numbers: raster (WebP 0.6–0.7) 33–48 KB/s at 12 fps; vector 8 KB/s for a cube but 208–530 KB/s for the atom
 - Decision: D-022 (owner said tinythree may be used; devDeps three + tinythree from GitHub, both MIT)
 - Open: shot files are made locally (not in CI); `shot` is not in SYSTEM_PROMPT (agents: AGENTS.md)
+
+### phase-3/05-phase3-gate — done (8c574b1)
+- What exists: docs/reports/2026-12-16-phase-3.md, CHANGELOG/package/CITATION 0.4.0, PROJECT §5 phase 4, docs/steps/phase-4/01..05
+- Owner: `git tag -a v0.4.0 8c574b1 -m 0.4.0 && git push origin v0.4.0` (and v0.2.0 4cb6be5, v0.3.0 54e1bcf); npm publish decision (phase-4/02)
