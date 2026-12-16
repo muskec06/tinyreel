@@ -28,5 +28,7 @@ jobs:
           node tools/render.mjs out/hello.svg -o out/hello.png --still 4.2
       - name: Visual check (two frames per gallery scene vs bench/stills.json)
         run: node tools/stills-check.mjs --verbose
+      - name: Playground builds an example without errors
+        run: node tools/playground-still.mjs passwords -o out/playground.png
       - uses: actions/upload-artifact@v4
         with: { name: hello-video, path: "out/hello.*" }

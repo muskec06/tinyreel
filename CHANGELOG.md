@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Playground: "Copy prompt" button, help names `part … in=`, `sub=words`; it now reuses the gallery's Piper voices (it had fallen back to silent tracks); tools/playground-still.mjs checks it in CI.
 - A voice up to 0.5 s early is moved after the previous one (`notes` in the result, `note:` in the CLI, "notes (fixed for you)" over MCP); bigger overlaps stay warnings. Saved eval answers: 360 → 367 clean.
 
 ## 0.7.0 — 2026-12-16 (Agent loop)

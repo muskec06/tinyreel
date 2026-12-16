@@ -43,6 +43,7 @@
   <button id="run" class="primary" title="Ctrl+Enter">Build ▶</button>
   <button id="dl" title="Download the self-contained SVG">Download SVG</button>
   <button id="share" title="Copy a link to this scene">Share</button>
+  <button id="prompt" title="Copy the language guide (about 1,300 tokens) to paste into any model as its system prompt">Copy prompt</button>
   <a href="https://github.com/muskec06/tinyreel" title="Source on GitHub">GitHub</a>
 </header>
 <main>
@@ -54,7 +55,7 @@
   </div>
   <div class="right">
     <div id="stage"></div>
-    <div id="help">Click the picture or press <code>Space</code> to play. Shapes: <code>rect circle ellipse line path poly text code icon image shot chart</code> · <code>part 8s</code> · motion: <code>move fade scale spin color pulse draw show hide type</code> · sound: <code>say sfx tone notes drums clip</code> · <a href="https://github.com/muskec06/tinyreel/blob/main/ai/SYSTEM_PROMPT.md">language guide</a></div>
+    <div id="help">Click the picture or press <code>Space</code> to play. Shapes: <code>rect circle ellipse line path poly text code icon image shot chart</code> · <code>part 8s in=fade|slide|wipe</code> · <code>reel … sub=words</code> · motion: <code>move fade scale spin color pulse draw show hide type</code> · sound: <code>say sfx tone notes drums clip</code> · <a href="https://github.com/muskec06/tinyreel/blob/main/ai/SYSTEM_PROMPT.md">language guide</a></div>
   </div>
 </main>
 <footer>
@@ -67,7 +68,7 @@
   <span id="s-time"></span>
 </footer>
 <script type="module">
-import { compile, voiceCache, attachPlayer, decodeModel, domToModel, SR } from '../src/index.js';
+import { compile, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel, SR } from '../src/index.js';
 
 const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'jingle', 'request-flow', 'passwords', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
 const $ = (id) => document.getElementById(id), src = $('src'), stage = $('stage');
@@ -78,11 +79,14 @@ const kb = (n) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
 for (const n of EXAMPLES) $('ex').add(new Option(n, n));
 // MP4s are built in CI (tools/media.mjs) and served from Pages under /media/; absent locally.
 const media = fetch('../media/index.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+const voices = {}; // language -> voice name used in the gallery
 async function loadExample(n) {
   media.then((list) => { const m = list.find((e) => e.name === n); $('mp4').hidden = !m; if (m) { $('mp4').href = `../media/${n}.mp4`; $('mp4').textContent = `Download MP4 (${(m.mp4 / 1048576).toFixed(1)} MB)`; } });
   const [reel, svg] = await Promise.all([fetch(`../examples/${n}.reel`).then((r) => r.text()), fetch(`../docs/gallery/${n}.svg`).then((r) => (r.ok ? r.text() : ''))]);
   for (const [k, v] of voiceCache(svg)) cache.set(k, v);
-  for (const l of langsOf(reel).slice(1)) await fetch(`../docs/gallery/${n}.${l}.svg`).then((r) => (r.ok ? r.text() : '')).then((t) => voiceCache(t).forEach((v, k) => cache.set(k, v)));
+  // the gallery was built with these voices (Piper where available): name them so cached tracks match
+  voices[langsOf(reel)[0]] = builtVoice(svg) || voices[langsOf(reel)[0]];
+  for (const l of langsOf(reel).slice(1)) await fetch(`../docs/gallery/${n}.${l}.svg`).then((r) => (r.ok ? r.text() : '')).then((t) => { voiceCache(t).forEach((v, k) => cache.set(k, v)); voices[l] = builtVoice(t) || voices[l]; });
   src.value = reel;
   build();
 }
@@ -103,7 +107,7 @@ async function build() {
   const t0 = performance.now();
   try {
     const r = await compile(src.value, {
-      reuse: cache, voice: null, lang: syncLangs(),
+      reuse: cache, voice: null, lang: syncLangs(), defaultVoice: voices[langsOf(src.value)[0]], voiceFor: (l) => voices[l] ?? l,
       clip: async (name) => { const c = clips.get(name); if (!c) throw new Error(`clip "${name}": drop that audio file on the editor first`); return c; },
       shot: async (name) => { const r = await fetch(`../examples/${name}`); if (!r.ok) throw new Error(`shot "${name}": only files in examples/ can be loaded here`); return r.text(); },
     });
@@ -130,6 +134,11 @@ $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.cr
 
 const b64 = { enc: (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), dec: (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)) };
 const pipe = async (data, stream) => new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer());
+$('prompt').onclick = async () => {
+  const t = await fetch('../ai/SYSTEM_PROMPT.md').then((r) => r.text());
+  await navigator.clipboard?.writeText(t).catch(() => {});
+  $('prompt').textContent = 'Prompt copied'; setTimeout(() => ($('prompt').textContent = 'Copy prompt'), 1500);
+};
 $('share').onclick = async () => {
   location.hash = 'z=' + b64.enc(await pipe(new TextEncoder().encode(src.value), new CompressionStream('deflate-raw')));
   await navigator.clipboard?.writeText(location.href).catch(() => {});
