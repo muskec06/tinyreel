@@ -1,0 +1,122 @@
+```
+reel 640x360 22s bg=#0e1726 poster=18 sub=light
+
+# --- circuit wires (loop: x 100..440, y 90..240) ---
+line wTopL 100,90 230,90 stroke=#8aa4c8 width=4 cap=round
+line wTopR 310,90 440,90 stroke=#8aa4c8 width=4 cap=round
+line wRight 440,90 440,240 stroke=#8aa4c8 width=4 cap=round
+line wBottom 440,240 100,240 stroke=#8aa4c8 width=4 cap=round
+line wLeftB 100,240 100,165 stroke=#8aa4c8 width=4 cap=round
+line wLeftT 100,150 100,90 stroke=#8aa4c8 width=4 cap=round
+
+# --- battery (long plate = +) ---
+line plateP 80,150 120,150 stroke=#ffb347 width=5 cap=round
+line plateN 90,165 110,165 stroke=#ffb347 width=8 cap=round
+text plus 128,146 "+" size=16 fill=#ffb347 weight=700
+text vLab 58,164 "V" size=26 weight=700 fill=#ffb347 anchor=middle
+
+# --- resistor ---
+path res "M230 90 L240 78 L255 102 L270 78 L285 102 L300 78 L310 90" stroke=#ff6b8b width=4 fill=none join=round cap=round
+text rLab 270,62 "R" size=26 weight=700 fill=#ff6b8b anchor=middle
+
+# --- current label ---
+text iLab 270,272 "← I" size=24 weight=700 fill=#3cff9a anchor=middle
+
+# --- equation ---
+text eq 545,170 "V = I × R" size=30 weight=700 fill=#ffffff anchor=middle
+text eqSub 545,200 "volts = amps × ohms" size=14 fill=#8aa4c8 anchor=middle
+
+# --- current dots (start at top-left corner, flow clockwise) ---
+circle d1 100,90 6 fill=#3cff9a
+circle d2 100,90 6 fill=#3cff9a
+circle d3 100,90 6 fill=#3cff9a
+circle d4 100,90 6 fill=#3cff9a
+
+# ===== build the circuit =====
+draw wTopL 0s..0.6s
+draw wTopR 0.3s..0.9s
+draw wRight 0.6s..1.2s
+draw wBottom 0.9s..1.5s
+draw wLeftB 1.2s..1.8s
+draw wLeftT 1.5s..2s
+fade plateP 0.5s..1s
+fade plateN 0.5s..1s
+fade plus 0.8s..1.2s
+draw res 1.5s..2.3s
+sfx 0.2s whoosh vol=0.4
+say 0.5s "Here is a simple circuit: a battery, a resistor, and a wire."
+
+# ===== dots flow: lap = 6 s (right 2.1, down 0.9, left 2.1, up 0.9) =====
+fade d1 3s..3.2s
+move d1 3s..5.1s from=0,0 to=340,0 ease=linear
+move d1 5.1s..6s from=0,0 to=0,150 ease=linear
+move d1 6s..8.1s from=0,0 to=-340,0 ease=linear
+move d1 8.1s..9s from=0,0 to=0,-150 ease=linear
+move d1 9s..11.1s from=0,0 to=340,0 ease=linear
+move d1 11.1s..12s from=0,0 to=0,150 ease=linear
+move d1 12s..14.1s from=0,0 to=-340,0 ease=linear
+move d1 14.1s..15s from=0,0 to=0,-150 ease=linear
+
+fade d2 4.5s..4.7s
+move d2 4.5s..6.6s from=0,0 to=340,0 ease=linear
+move d2 6.6s..7.5s from=0,0 to=0,150 ease=linear
+move d2 7.5s..9.6s from=0,0 to=-340,0 ease=linear
+move d2 9.6s..10.5s from=0,0 to=0,-150 ease=linear
+move d2 10.5s..12.6s from=0,0 to=340,0 ease=linear
+move d2 12.6s..13.5s from=0,0 to=0,150 ease=linear
+move d2 13.5s..15.6s from=0,0 to=-340,0 ease=linear
+move d2 15.6s..16.5s from=0,0 to=0,-150 ease=linear
+
+fade d3 6s..6.2s
+move d3 6s..8.1s from=0,0 to=340,0 ease=linear
+move d3 8.1s..9s from=0,0 to=0,150 ease=linear
+move d3 9s..11.1s from=0,0 to=-340,0 ease=linear
+move d3 11.1s..12s from=0,0 to=0,-150 ease=linear
+move d3 12s..14.1s from=0,0 to=340,0 ease=linear
+move d3 14.1s..15s from=0,0 to=0,150 ease=linear
+move d3 15s..17.1s from=0,0 to=-340,0 ease=linear
+move d3 17.1s..18s from=0,0 to=0,-150 ease=linear
+
+fade d4 7.5s..7.7s
+move d4 7.5s..9.6s from=0,0 to=340,0 ease=linear
+move d4 9.6s..10.5s from=0,0 to=0,150 ease=linear
+move d4 10.5s..12.6s from=0,0 to=-340,0 ease=linear
+move d4 12.6s..13.5s from=0,0 to=0,-150 ease=linear
+move d4 13.5s..15.6s from=0,0 to=340,0 ease=linear
+move d4 15.6s..16.5s from=0,0 to=0,150 ease=linear
+move d4 16.5s..18.6s from=0,0 to=-340,0 ease=linear
+move d4 18.6s..19.5s from=0,0 to=0,-150 ease=linear
+
+fade d1 19.6s..20.2s 1..0
+fade d2 19.6s..20.2s 1..0
+fade d3 19.6s..20.2s 1..0
+fade d4 19.6s..20.2s 1..0
+
+# ===== voltage =====
+fade vLab 5.2s..5.6s
+scale vLab 5.2s..5.7s 0..1 ease=back
+pulse plateP 5.6s..8.4s period=0.7 min=0.4
+sfx 5.2s pop
+say 5.2s "The battery pushes charge with a voltage, V."
+
+# ===== current =====
+fade iLab 8.6s..9s
+move iLab 8.6s..9.2s from=20,0
+sfx 8.6s pop
+say 8.6s "That push makes a current, I, flow around the loop."
+
+# ===== resistance =====
+fade rLab 12.8s..13.2s
+scale rLab 12.8s..13.3s 0..1 ease=back
+color res 12.8s..13.6s #ff6b8b>#ffd24a prop=stroke
+sfx 12.8s pop
+say 12.8s "The resistor holds the current back with resistance R."
+
+# ===== the law =====
+fade eq 16.6s..17.1s
+scale eq 16.6s..17.2s 0..1 ease=back
+fade eqSub 17.4s..17.9s
+move eqSub 17.4s..17.9s from=0,15
+sfx 16.6s success
+say 16.6s "So voltage equals current times resistance: V equals I times R."
+```

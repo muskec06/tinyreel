@@ -1,0 +1,26 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2 sub=light
+rect card 160,110 320x130 r=14 fill=#2a3347 stroke=#3a4560 width=2
+icon err 215,175 x size=48 stroke=#ffffff width=4 in=card
+text title 262,170 "Login failed" size=26 weight=700 in=card fill=#ffffff
+text hint 262,202 "Wrong password" size=18 in=card fill=#ffd6d2 op=0.85
+
+move card 0s..0.6s from=0,30
+fade card 0s..0.5s
+
+color card 1s #2a3347>#c0392b
+color card 1s #3a4560>#ff6b5e prop=stroke
+scale err 1s..1.4s 0.6..1 ease=back
+
+move card 1s..1.07s from=0,0 to=12,0 ease=linear
+move card 1.07s..1.14s from=0,0 to=-24,0 ease=linear
+move card 1.14s..1.21s from=0,0 to=24,0 ease=linear
+move card 1.21s..1.28s from=0,0 to=-24,0 ease=linear
+move card 1.28s..1.35s from=0,0 to=24,0 ease=linear
+move card 1.35s..1.42s from=0,0 to=-12,0 ease=linear
+
+pulse err 1.6s..4.5s period=1 min=0.5
+
+sfx 1s error
+say 1.2s "Check your password."
+```

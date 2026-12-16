@@ -1,0 +1,35 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+text heading 320,70 "Get started in 3 steps" size=22 weight=700 anchor=middle fill=#ffffff
+fade heading 0s..0.5s
+move heading 0s..0.5s from=0,-10
+
+rect card1 40,110 170x120 r=14 fill=#1d2b4a
+circle badge1 70,140 16 fill=#3cff9a in=card1
+text num1 70,147 "1" size=18 weight=700 anchor=middle fill=#0e1726 in=card1
+text title1 98,147 "Create account" size=16 weight=700 fill=#ffffff in=card1
+text sub1 55,185 "Sign up in seconds" size=12 fill=#a6b7d1 in=card1
+move card1 0.2s..0.8s from=0,20
+fade card1 0.2s..0.8s
+sub 1.0s..2.6s "Create your account"
+sfx 0.8s pop
+
+rect card2 235,110 170x120 r=14 fill=#1d2b4a
+circle badge2 265,140 16 fill=#5cc8ff in=card2
+text num2 265,147 "2" size=18 weight=700 anchor=middle fill=#0e1726 in=card2
+text title2 293,147 "Connect tools" size=16 weight=700 fill=#ffffff in=card2
+text sub2 250,185 "Link your stack" size=12 fill=#a6b7d1 in=card2
+move card2 1.8s..2.4s from=0,20
+fade card2 1.8s..2.4s
+sub 2.6s..4.2s "Connect your tools"
+sfx 2.4s pop
+
+rect card3 430,110 170x120 r=14 fill=#1d2b4a
+circle badge3 460,140 16 fill=#ff6b9a in=card3
+text num3 460,147 "3" size=18 weight=700 anchor=middle fill=#0e1726 in=card3
+text title3 488,147 "Invite team" size=16 weight=700 fill=#ffffff in=card3
+text sub3 445,185 "Collaborate faster" size=12 fill=#a6b7d1 in=card3
+move card3 3.4s..4.0s from=0,20
+fade card3 3.4s..4.0s
+sub 4.4s..6.0s "Invite your team"
+sfx 4.0s pop

@@ -1,0 +1,46 @@
+```
+reel 640x360 13s bg=#0e1726 poster=7 sub=light font="Inter, sans-serif"
+
+# Editor window
+rect win 60,40 520x170 r=12 fill=#16223a stroke=#2c3d63 width=1
+circle d1 82,60 5 fill=#ff5f57 in=win
+circle d2 100,60 5 fill=#febc2e in=win
+circle d3 118,60 5 fill=#28c840 in=win
+text fname 320,65 "names.py" size=13 anchor=middle fill=#8aa0c8 font=mono in=win
+code src 88,105 "names = ['Ada', 'Linus', 'Grace']\nfor n in names:\n    print(n.upper())" size=18 lh=1.6 lang=none fill=#e6edf7 in=win
+
+# Output panel
+rect out 60,225 520x80 r=12 fill=#0a121f stroke=#3cff9a width=1 op=0.9
+text olabel 80,250 "Output" size=12 fill=#3cff9a font=mono in=out
+text o1 80,285 "ADA" size=22 weight=700 fill=#e6edf7 font=mono in=out
+text o2 180,285 "LINUS" size=22 weight=700 fill=#e6edf7 font=mono in=out
+text o3 320,285 "GRACE" size=22 weight=700 fill=#e6edf7 font=mono in=out
+icon ok 545,265 check size=28 stroke=#3cff9a in=out
+
+# Window enters, code is typed
+fade win 0s..0.5s
+move win 0s..0.6s from=0,20
+type src 0.8s..4.2s cursor
+sfx 0.8s click vol=0.4
+
+# Output appears, line by line
+fade out 4.5s..4.9s
+move out 4.5s..4.9s from=0,20
+sfx 4.6s whoosh vol=0.4
+fade o1 4.9s..5.2s
+move o1 4.9s..5.2s from=0,10
+sfx 4.9s pop vol=0.5
+fade o2 5.6s..5.9s
+move o2 5.6s..5.9s from=0,10
+sfx 5.6s pop vol=0.5
+fade o3 6.3s..6.6s
+move o3 6.3s..6.6s from=0,10
+sfx 6.3s pop vol=0.5
+fade ok 7s..7.2s
+scale ok 7s..7.4s 0..1 ease=back
+sfx 7s success vol=0.5
+
+# Explanation
+say 4.6s "This loop prints each name in capitals: Ada, Linus, Grace."
+say 9.3s "The upper method turns every letter into a capital."
+```

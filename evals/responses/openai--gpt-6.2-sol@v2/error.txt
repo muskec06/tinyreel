@@ -1,0 +1,17 @@
+reel 640x360 4s bg=#0e1726 poster=1.5
+rect card 120,120 400x96 r=16 fill=#263449 stroke=#60728c width=2
+circle badge 158,168 14 fill=#a9b8cc in=card
+text mark 158,174 "!" size=18 weight=800 anchor=middle fill=#0e1726 in=card
+text message 186,177 "Incorrect password" size=27 weight=700 fill=#edf2fa in=card
+fade card 0s..0.3s
+move card 0.55s..0.62s from=0,0 to=-10,0 ease=linear
+move card 0.62s..0.71s from=0,0 to=20,0 ease=linear
+move card 0.71s..0.8s from=0,0 to=-17,0 ease=linear
+move card 0.8s..0.88s from=0,0 to=12,0 ease=linear
+move card 0.88s..0.96s from=0,0 to=-5,0 ease=linear
+color card 0.55s..0.96s #263449>#401d29
+color card 0.55s..0.96s #60728c>#ff5c70 prop=stroke
+color badge 0.55s..0.96s #a9b8cc>#ff5c70
+color message 0.55s..0.96s #edf2fa>#ff8795
+sfx 0.55s error vol=0.35
+say 1s "Check your password."

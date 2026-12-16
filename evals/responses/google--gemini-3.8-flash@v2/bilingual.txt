@@ -1,0 +1,38 @@
+```reel
+reel 640x360 5s bg=#0b1329 poster=2 langs=tr,de
+
+rect card 150,55 340x175 r=16 fill=#131d36 stroke=#24355a width=1.5
+circle halo 320,105 26 fill=#1e3a8a op=0.5 in=card
+circle ring 320,105 18 fill=none stroke=#38bdf8 width=2 in=card
+circle dot 320,105 6 fill=#60a5fa in=card
+
+text greeting 320,158 "Hello, World!" tr="Merhaba, Dünya!" de="Hallo, Welt!" size=26 weight=700 anchor=middle fill=#f8fafc in=card
+text desc 320,188 "Welcome to our community" tr="Topluluğumuza hoş geldiniz" de="Willkommen in unserer Gemeinschaft" size=13 weight=400 anchor=middle fill=#94a3b8 in=card
+
+rect badge1 205,250 64x26 r=13 fill=#1e293b stroke=#334155 width=1
+text txt1 237,267 "EN" size=11 weight=700 anchor=middle fill=#38bdf8 in=badge1
+
+rect badge2 288,250 64x26 r=13 fill=#1e293b stroke=#334155 width=1
+text txt2 320,267 "TR" size=11 weight=700 anchor=middle fill=#f43f5e in=badge2
+
+rect badge3 371,250 64x26 r=13 fill=#1e293b stroke=#334155 width=1
+text txt3 403,267 "DE" size=11 weight=700 anchor=middle fill=#facc15 in=badge3
+
+fade card 0s..0.6s
+scale card 0s..0.6s 0.85..1 ease=back
+pulse dot 0.8s..5s period=1.2 min=0.3
+
+fade badge1 0.4s..0.8s
+move badge1 0.4s..0.8s from=0,10 ease=out
+
+fade badge2 0.5s..0.9s
+move badge2 0.5s..0.9s from=0,10 ease=out
+
+fade badge3 0.6s..1.0s
+move badge3 0.6s..1.0s from=0,10 ease=out
+
+sfx 0.2s pop
+sfx 0.7s chime
+
+say 0.6s "Hello! Welcome to our multilingual community." tr="Merhaba! Çok dilli topluluğumuza hoş geldiniz." de="Hallo! Willkommen in unserer mehrsprachigen Gemeinschaft."
+```

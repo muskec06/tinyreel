@@ -1,0 +1,27 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+text title 320,100 "Sign in" size=24 weight=600 anchor=middle fill=#e6edf7
+rect btn 240,150 160x52 r=26 fill=#3cff9a
+text btnlabel 320,182 "Log in" size=20 weight=600 anchor=middle fill=#0e1726 in=btn
+fade title 0s..0.5s
+fade btn 0s..0.5s
+move btn 0s..0.5s from=0,20
+circle tap 320,176 10 fill=#ffffff op=0.8
+fade tap 1s..1.3s
+move tap 1s..1.4s from=40,30
+scale tap 1.4s..1.6s 1..0.6
+hide tap 1.8s
+color btn 1.6s #3cff9a>#7dffc0
+hide ripple 0s
+circle ripple 320,176 10 stroke=#3cff9a width=3 fill=none
+show ripple 1.6s
+scale ripple 1.6s..2.6s 1..6
+fade ripple 1.6s..2.6s 1..0
+rect toast 190,262 260x48 r=24 fill=#1d2b4a
+text toast_label 320,292 "Welcome back" size=18 weight=600 anchor=middle fill=#3cff9a in=toast
+fade toast 2.6s..3.1s
+move toast 2.6s..3.1s from=0,30
+sfx 1.6s click
+sfx 2.6s success
+say 3s "Welcome back."
+```

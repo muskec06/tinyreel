@@ -1,0 +1,26 @@
+reel 640x360 5s bg=#0e1726 poster=3
+rect card 150,55 340x245 r=24 fill=#17243a stroke=#30415e width=1
+text title 320,116 "Sign in" size=30 weight=700 anchor=middle fill=#f4f7ff in=card
+text hint 320,147 "Good to see you again" size=15 anchor=middle fill=#a7b6d0 in=card
+rect button 214,194 212x54 r=14 fill=#4355df in=card
+circle ripple 320,221 24 fill=none stroke=#c6ceff width=2 in=card
+text label 320,228 "Log in" size=18 weight=700 anchor=middle fill=#ffffff in=button
+circle tap 320,221 7 fill=#ffffff in=card
+rect toast 360,72 218x52 r=14 fill=#173b34 stroke=#32705c width=1
+icon checkmark 385,98 check size=18 stroke=#80efbc in=toast
+text welcome 405,104 "Welcome back" size=16 weight=700 fill=#eafff4 in=toast
+fade card 0s..0.5s
+move card 0s..0.55s from=0,16
+fade tap 0.95s..1.25s
+move tap 0.95s..1.35s from=32,38
+scale tap 1.35s..1.48s 1..0.65
+hide tap 1.48s
+scale button 1.35s..1.46s 1..0.97
+scale button 1.46s..1.65s 0.97..1
+show ripple 1.35s
+scale ripple 1.35s..2.05s 0.15..2.45 ease=out
+fade ripple 1.35s..2.05s 0.95..0
+fade toast 1.85s..2.15s
+move toast 1.85s..2.2s from=0,-12
+sfx 1.38s click vol=0.35
+sfx 1.95s chime vol=0.4

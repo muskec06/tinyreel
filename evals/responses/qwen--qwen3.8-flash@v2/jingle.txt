@@ -1,0 +1,5 @@
+reel 640x360 4s bg=#0e1726 poster=1 audio=music
+path check "M190 185 L260 255 L420 105" stroke=#3cff9a width=18 cap=round join=round fill=none
+draw check 2.5s..3.5s
+notes 0s C4,E4,G4,C5,D5,G5,C6 0.35 wave=bell
+sfx 3.5s success vol=0.3

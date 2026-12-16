@@ -1,0 +1,43 @@
+```
+reel 640x360 10s bg=#0e1726 poster=9
+text title 320,70 "Our timeline" size=28 weight=700 anchor=middle fill=#ffffff
+line base 80,170 560,170 stroke=#3a4a6e width=4 cap=round
+circle d1 120,170 10 fill=#3cff9a
+circle d2 320,170 10 fill=#4da3ff
+circle d3 520,170 10 fill=#ffb84d
+text y1 120,135 "2020" size=26 weight=700 anchor=middle fill=#ffffff
+text y2 320,135 "2022" size=26 weight=700 anchor=middle fill=#ffffff
+text y3 520,135 "2024" size=26 weight=700 anchor=middle fill=#ffffff
+text l1 120,215 "The idea" size=18 anchor=middle fill=#9fb3d1
+text l2 320,215 "Launch" size=18 anchor=middle fill=#9fb3d1
+text l3 520,215 "Growth" size=18 anchor=middle fill=#9fb3d1
+
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+draw base 0.3s..1.3s
+
+scale d1 1.5s..1.9s 0..1 ease=back
+fade y1 1.5s..2s
+move y1 1.5s..2s from=0,15
+fade l1 1.8s..2.3s
+move l1 1.8s..2.3s from=0,15
+sfx 1.5s pop
+say 1.5s "In 2020, the idea was born."
+
+scale d2 4.2s..4.6s 0..1 ease=back
+fade y2 4.2s..4.7s
+move y2 4.2s..4.7s from=0,15
+fade l2 4.5s..5s
+move l2 4.5s..5s from=0,15
+sfx 4.2s pop
+say 4.2s "In 2022, we launched."
+
+scale d3 6.7s..7.1s 0..1 ease=back
+fade y3 6.7s..7.2s
+move y3 6.7s..7.2s from=0,15
+fade l3 7s..7.5s
+move l3 7s..7.5s from=0,15
+sfx 6.7s pop
+say 6.7s "By 2024, we were growing fast."
+pulse d3 7.5s..10s period=1.2 min=0.5
+```

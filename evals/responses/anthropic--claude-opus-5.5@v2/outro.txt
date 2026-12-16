@@ -1,0 +1,29 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3 sub=light
+
+# Title
+text title 320,140 "Thanks for watching" size=40 weight=700 anchor=middle fill=#ffffff
+text tag 320,172 "See you in the next one" size=16 anchor=middle fill=#8fa3c7
+
+# Subscribe button (label nested so it moves with the button)
+rect btn 240,200 160x50 r=25 fill=#ff3355
+text lbl 320,232 "SUBSCRIBE" size=18 weight=700 anchor=middle fill=#ffffff in=btn
+
+# Title slides in with a whoosh
+fade title 0.2s..0.8s
+move title 0.2s..0.9s from=-80,0
+sfx 0.2s whoosh
+fade tag 0.7s..1.2s
+move tag 0.7s..1.2s from=0,20
+
+# Button pops in
+fade btn 1.2s..1.5s
+scale btn 1.2s..1.7s 0..1 ease=back
+
+# One bounce: up, then back down
+move btn 2.4s..2.7s to=0,-18 ease=out
+move btn 2.7s..3.0s from=0,0 to=0,18 ease=in
+sfx 3.0s pop
+
+say 0.4s "Thanks for watching!"
+```

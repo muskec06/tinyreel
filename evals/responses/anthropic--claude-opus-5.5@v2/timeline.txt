@@ -1,0 +1,60 @@
+```
+reel 640x360 7s bg=#0e1726 poster=6 sub=light font="Inter, sans-serif"
+
+# title
+text title 320,70 "Our Journey" size=26 weight=700 fill=#ffffff anchor=middle
+
+# timeline axis
+line axis 100,180 540,180 stroke=#3a4a6b width=4 cap=round
+
+# 2020
+circle d1 140,180 11 fill=#3cff9a stroke=#0e1726 width=3
+text y1 140,150 "2020" size=20 weight=700 fill=#3cff9a anchor=middle
+text l1 140,218 "Started" size=15 fill=#c9d4e8 anchor=middle
+
+# 2022
+circle d2 320,180 11 fill=#4fc3ff stroke=#0e1726 width=3
+text y2 320,150 "2022" size=20 weight=700 fill=#4fc3ff anchor=middle
+text l2 320,218 "Grew the team" size=15 fill=#c9d4e8 anchor=middle
+
+# 2024
+circle d3 500,180 11 fill=#ffb84f stroke=#0e1726 width=3
+text y3 500,150 "2024" size=20 weight=700 fill=#ffb84f anchor=middle
+text l3 500,218 "Launched" size=15 fill=#c9d4e8 anchor=middle
+
+# intro
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-15
+draw axis 0.2s..1.2s
+
+# 2020 appears
+scale d1 1.2s..1.6s 0..1 ease=back
+fade y1 1.3s..1.7s
+move y1 1.3s..1.7s from=0,10
+fade l1 1.4s..1.8s
+move l1 1.4s..1.8s from=0,-10
+sfx 1.2s pop
+say 1.2s "In 2020, we started."
+
+# 2022 appears
+scale d2 2.9s..3.3s 0..1 ease=back
+fade y2 3s..3.4s
+move y2 3s..3.4s from=0,10
+fade l2 3.1s..3.5s
+move l2 3.1s..3.5s from=0,-10
+sfx 2.9s pop
+say 2.9s "In 2022, we grew the team."
+
+# 2024 appears
+scale d3 4.7s..5.1s 0..1 ease=back
+fade y3 4.8s..5.2s
+move y3 4.8s..5.2s from=0,10
+fade l3 4.9s..5.3s
+move l3 4.9s..5.3s from=0,-10
+sfx 4.7s pop
+say 4.7s "In 2024, we launched."
+
+# highlight the latest milestone
+pulse d3 5.6s..7s period=0.8 min=0.4
+sfx 5.6s chime vol=0.5
+```

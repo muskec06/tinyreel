@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726 poster=2
+rect bar 100,180 440x20 fill=#33475f
+rect fill-bar 100,180 0x20 fill=#3bc7f4 in=bar
+move fill-bar 0.5s..2.5s to=308,0
+say 0.5s "70% of the world's freshwater is used for agriculture."
+```

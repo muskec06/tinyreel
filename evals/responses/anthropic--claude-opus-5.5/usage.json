@@ -1,5 +1,6 @@
 {
  "model": "anthropic/claude-opus-5.5",
+ "prompt": "d0f643e17a57",
  "answers": {
   "hello": {
    "prompt": 1797,

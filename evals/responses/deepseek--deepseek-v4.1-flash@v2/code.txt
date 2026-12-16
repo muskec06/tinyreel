@@ -1,0 +1,29 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+rect panel 40,50 560x260 r=16 fill=#131f38 stroke=#22314f width=1
+code c 70,90 "nums = [1, 2, 3, 4]\ntotal = sum(nums)\nprint(total * 2)" size=18 lh=1.8 fill=#e6edf7
+
+rect out 400,180 170x90 r=12 fill=#16233d stroke=#2a3d63 width=1
+text lbl 485,208 "output" size=13 fill=#7f8ea8 anchor=middle
+text q 485,248 "?" size=36 weight=700 fill=#4a5b7a anchor=middle
+text val 485,248 "20" size=36 weight=700 fill=#3cff9a anchor=middle
+
+fade panel 0s..0.4s
+move panel 0s..0.5s from=0,20
+fade c 0.2s..0.5s
+move c 0s..0.5s from=0,20
+type c 0.5s..3.5s cursor
+
+fade out 3.6s..4.1s
+scale out 3.6s..4.1s 0.85..1 ease=back
+fade lbl 3.8s..4.3s
+fade q 3.8s..4.3s
+hide q 7.8s
+fade val 7.8s..8.3s
+scale val 7.8s..8.3s 0.6..1 ease=back
+
+sfx 3.6s pop
+sfx 7.8s success
+say 3.6s "It adds one through four, then doubles the total. It prints twenty."
+```

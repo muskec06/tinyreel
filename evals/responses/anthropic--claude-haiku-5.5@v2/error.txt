@@ -1,0 +1,17 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3
+rect box 170,120 300x110 r=12 fill=#1d2b4a stroke=#3a4d75 width=2
+fade box 0s..0.4s
+move box 0s..0.4s from=0,20
+text err 320,185 "Error: wrong password" size=22 weight=600 anchor=middle fill=#ffffff in=box
+fade err 0s..0.4s
+move box 1s..1.06s from=0,0 to=6,0 ease=linear
+move box 1.06s..1.12s from=0,0 to=-12,0 ease=linear
+move box 1.12s..1.18s from=0,0 to=12,0 ease=linear
+move box 1.18s..1.24s from=0,0 to=-12,0 ease=linear
+move box 1.24s..1.30s from=0,0 to=6,0 ease=linear
+color box 1s..1.4s #3a4d75>#ff5c5c prop=stroke
+color err 1s..1.4s #ffffff>#ff5c5c
+sfx 1s error
+say 1.3s "Check your password."
+```

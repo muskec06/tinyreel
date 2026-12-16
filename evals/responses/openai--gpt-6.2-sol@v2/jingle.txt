@@ -1,0 +1,7 @@
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+circle ring 320,166 74 fill=#172740 stroke=#2c4260 width=2
+path tick "M282 166 L308 192 L360 140" fill=none stroke=#5cffb0 width=12 cap=round join=round
+draw tick 2.5s..3.4s
+notes 0.5s C5,D5,E5,F5,G5 0.4 wave=tri vol=0.35
+tone 2.5s C6 0.4 wave=tri vol=0.35
+tone 3.4s E6 0.45 wave=bell vol=0.4

@@ -1,0 +1,54 @@
+```
+reel 640x360 11s bg=#0e1726 poster=7
+text title 320,42 "Which plan should we pick?" size=22 weight=700 anchor=middle fill=#e8eefc
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+rect glow 336,66 248x208 r=18 stroke=#3cff9a width=3 fill=none
+fade glow 5.9s..6.2s
+pulse glow 6.2s..11s period=1 min=0.3
+
+rect cardA 60,70 240x200 r=14 fill=#1d2b4a
+text aName 180,115 "Plan A" size=28 weight=700 anchor=middle fill=#e8eefc in=cardA
+text aPrice 180,165 "$20 / month" size=20 anchor=middle fill=#9fb3d9 in=cardA
+text aSetup 180,205 "Setup: 5 days" size=16 anchor=middle fill=#9fb3d9 in=cardA
+text aSup 180,235 "Email support" size=16 anchor=middle fill=#9fb3d9 in=cardA
+
+rect cardB 340,70 240x200 r=14 fill=#1d2b4a
+text bName 460,115 "Plan B" size=28 weight=700 anchor=middle fill=#e8eefc in=cardB
+text bPrice 460,165 "$12 / month" size=20 anchor=middle fill=#9fb3d9 in=cardB
+text bSetup 460,205 "Setup: 1 day" size=16 anchor=middle fill=#9fb3d9 in=cardB
+text bSup 460,235 "24/7 support" size=16 anchor=middle fill=#9fb3d9 in=cardB
+
+rect badge 410,56 100x26 r=13 fill=#3cff9a
+text badgeT 460,74 "BEST VALUE" size=13 weight=700 anchor=middle fill=#0e1726 in=badge
+scale badge 6.2s..6.7s 0..1 ease=back
+ 
+fade cardA 0.6s..1.1s
+move cardA 0.6s..1.1s from=-40,0
+fade cardB 1s..1.5s
+move cardB 1s..1.5s from=40,0
+
+fade aPrice 3s..3.4s
+fade aSetup 3.6s..4s
+fade aSup 4.2s..4.6s
+fade bPrice 6.4s..6.8s
+fade bSetup 7s..7.4s
+fade bSup 7.6s..8s
+
+color aPrice 3.2s #9fb3d9>#ff8a8a
+color aSetup 3.8s #9fb3d9>#ff8a8a
+color bPrice 6.6s #9fb3d9>#3cff9a
+color bSetup 7.2s #9fb3d9>#3cff9a
+color bSup 7.8s #9fb3d9>#3cff9a
+color cardB 6s #1d2b4a>#17403a
+scale cardB 6s..6.6s 1..1
+
+sfx 0.6s pop
+sfx 1s pop
+sfx 6.2s chime
+
+say 0.5s "Let's compare two plans."
+say 2.6s "Plan A is simple, but slow and pricey."
+say 6s "Plan B is faster and cheaper, so it wins."
+```

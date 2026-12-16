@@ -37,3 +37,10 @@ test('eval: saved answers re-score offline', async () => {
     assert.ok(s.answered > 0, `${d.name} has answers`);
   }
 });
+
+test('eval: the system prompt stays under 1,300 tokens and states how long speech takes', async () => {
+  const { getEncoding } = await import('js-tiktoken');
+  const p = (await import('node:fs')).readFileSync(new URL('../ai/SYSTEM_PROMPT.md', import.meta.url), 'utf8');
+  assert.ok(getEncoding('o200k_base').encode(p).length < 1300);
+  assert.match(p, /0\.4 s per word/);
+});

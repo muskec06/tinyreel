@@ -1,0 +1,10 @@
+reel 640x360 8s bg=#0e1726 poster=1 sub=light
+circle glow 320,180 64 fill=#ffd166 op=0.12
+circle orbit 320,180 120 fill=none stroke=#2a3f66 width=2 dash=4,6 op=0.55
+circle sun 320,180 40 fill=#ffd166
+circle planet 440,180 10 fill=#6ec6ff in=sun
+spin sun 0s..8s 360 origin=320,180 ease=linear
+fade glow 0s..0.8s
+fade orbit 0s..0.8s
+fade planet 0s..0.6s
+notes 0s C5,E5,G5,C6,G5,E5,C5,- 0.9 wave=sine vol=0.16

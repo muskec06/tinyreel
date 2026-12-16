@@ -1,0 +1,29 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+rect card1 100,100 200x120 r=12 fill=#1d2b4a
+text t1 150,120 "1" size=24 weight=700 in=card1
+text st1 150,180 "Create a project" size=18 in=card1
+move card1 0s..0.5s from=-20,0 ease=out
+fade card1 0s..0.5s
+sub 0.5s..2s "Create a new project to get started"
+
+rect card2 320,100 200x120 r=12 fill=#1d2b4a
+text t2 370,120 "2" size=24 weight=700 in=card2
+text st2 370,180 "Invite your team" size=18 in=card2
+move card2 0.8s..1.3s from=-20,0 ease=out
+fade card2 0.8s..1.3s
+sub 1.3s..3s "Invite your team members to collaborate"
+
+rect card3 540,100 200x120 r=12 fill=#1d2b4a
+text t3 590,120 "3" size=24 weight=700 in=card3
+text st3 590,180 "Start working" size=18 in=card3
+move card3 1.6s..2.1s from=-20,0 ease=out
+fade card3 1.6s..2.1s
+sub 2.1s..4s "Start working on your project together"
+
+say 0.5s "Let's get started with three simple steps."
+say 1.3s "First, create a new project."
+say 2.1s "Then, invite your team members to collaborate."
+say 3s "Finally, start working on your project together."
+```

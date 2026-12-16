@@ -1,0 +1,16 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+text title 40,55 "Global water use" size=24 weight=700 fill=#e6f0ff
+move title 0s..0.7s from=0,20
+fade title 0s..0.5s
+text sub 40,90 "Farming is the biggest user" size=16 fill=#9fb3d1
+move sub 0.2s..0.9s from=0,20
+fade sub 0.2s..0.7s
+rect track 40,170 560x44 r=10 fill=#1d2b4a
+rect barFill 40,170 560x44 r=10 fill=#3cff9a
+scale barFill 0.5s..3.5s 0..0.7 axis=x origin=40,192 ease=linear
+text pct 40,140 "70%" size=36 weight=800 fill=#3cff9a
+fade pct 0.5s..1.2s
+text farm 40,245 "of all freshwater goes to farming" size=18 fill=#cfe0ff
+fade farm 1.2s..1.8s
+sfx 0.5s whoosh
+say 0.5s "Seventy percent of water is used for farming."

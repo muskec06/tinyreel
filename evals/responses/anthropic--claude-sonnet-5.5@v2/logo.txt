@@ -1,0 +1,26 @@
+```reel
+reel 640x360 6s bg=#0e1726 poster=4 audio=music
+circle ring 240,170 56 stroke=#3cff9a width=6 fill=none cap=round
+circle core 240,170 20 fill=#3cff9a
+text name 310,184 "Nova" size=56 weight=700 fill=#ffffff
+text tag 312,216 "Light up your ideas" size=16 fill=#8fa3c7
+line rule 312,198 540,198 stroke=#3cff9a width=2
+
+draw ring 0.3s..1.8s ease=inout
+scale core 1.6s..2.2s 0..1 ease=back
+spin ring 1.8s..3s 360 ease=inout
+
+fade name 2.2s..3s
+move name 2.2s..3s from=-80,0
+fade rule 2.8s..3.2s
+draw rule 2.8s..3.4s
+fade tag 3.3s..4s
+move tag 3.3s..4s from=0,12
+
+pulse core 4.2s..6s period=1.2 min=0.5
+
+tone 0.3s C4 1.4 wave=sine vol=0.2
+sfx 1.7s pop
+sfx 2.2s whoosh
+notes 3.2s C5,E5,G5,C6 0.2 wave=bell vol=0.4
+```

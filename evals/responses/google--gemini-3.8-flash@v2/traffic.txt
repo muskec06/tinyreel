@@ -1,0 +1,48 @@
+```reel
+reel 640x360 6.5s bg=#0b0f19 poster=1 font="Inter, sans-serif"
+
+# Traffic light mount and body
+rect pole 314,255 12x55 fill=#1c2433
+rect base 295,306 50x6 r=3 fill=#232c3d
+rect housing 270,45 100x210 r=24 fill=#141923 stroke=#232c3d width=3
+
+# Light bezels
+circle r_socket 320,80 26 fill=#0d121c stroke=#1e2636 width=2
+circle y_socket 320,150 26 fill=#0d121c stroke=#1e2636 width=2
+circle g_socket 320,220 26 fill=#0d121c stroke=#1e2636 width=2
+
+# Inactive lamp bases
+circle r_dim 320,80 22 fill=#361013
+circle y_dim 320,150 22 fill=#332608
+circle g_dim 320,220 22 fill=#092c1a
+
+# Red light (0s - 2s)
+circle r_glow 320,80 34 fill=#ff3344 op=0.35
+circle r_lit 320,80 22 fill=#ff3344
+scale r_glow 1.95s..2s 1..0
+scale r_lit 1.95s..2s 1..0
+
+# Yellow light (2s - 4s)
+circle y_glow 320,150 34 fill=#ffaa00 op=0.35
+circle y_lit 320,150 22 fill=#ffaa00
+fade y_glow 1.95s..2s 0..0.35
+fade y_lit 1.95s..2s 0..1
+scale y_glow 3.95s..4s 1..0
+scale y_lit 3.95s..4s 1..0
+
+# Green light (4s - 6s)
+circle g_glow 320,220 34 fill=#00e676 op=0.35
+circle g_lit 320,220 22 fill=#00e676
+fade g_glow 3.95s..4s 0..0.35
+fade g_lit 3.95s..4s 0..1
+
+# Audio & subtitles
+sfx 0s click
+sub 0s..2s "Red — Stop"
+
+sfx 2s click
+sub 2s..4s "Yellow — Ready"
+
+sfx 4s click
+sub 4s..6s "Green — Go"
+```

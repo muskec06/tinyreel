@@ -1,0 +1,49 @@
+```
+reel 640x360 6s bg=#0e1726 poster=5
+text label 320,130 "Uploading" size=22 weight=600 anchor=middle fill=#9fb3d1
+rect track 120,170 400x16 r=8 fill=#1d2b4a
+rect bar 120,170 400x16 r=8 fill=#3cff9a
+scale bar 0s..5s 0..1 axis=x origin=120,178 ease=linear
+text p0 320,230 "0%" size=36 weight=700 anchor=middle
+hide p0 0.5s
+text p1 320,230 "10%" size=36 weight=700 anchor=middle
+hide p1 0s
+show p1 0.5s
+hide p1 1s
+text p2 320,230 "20%" size=36 weight=700 anchor=middle
+hide p2 0s
+show p2 1s
+hide p2 1.5s
+text p3 320,230 "30%" size=36 weight=700 anchor=middle
+hide p3 0s
+show p3 1.5s
+hide p3 2s
+text p4 320,230 "40%" size=36 weight=700 anchor=middle
+hide p4 0s
+show p4 2s
+hide p4 2.5s
+text p5 320,230 "50%" size=36 weight=700 anchor=middle
+hide p5 0s
+show p5 2.5s
+hide p5 3s
+text p6 320,230 "60%" size=36 weight=700 anchor=middle
+hide p6 0s
+show p6 3s
+hide p6 3.5s
+text p7 320,230 "70%" size=36 weight=700 anchor=middle
+hide p7 0s
+show p7 3.5s
+hide p7 4s
+text p8 320,230 "80%" size=36 weight=700 anchor=middle
+hide p8 0s
+show p8 4s
+hide p8 4.5s
+text p9 320,230 "90%" size=36 weight=700 anchor=middle
+hide p9 0s
+show p9 4.5s
+hide p9 5s
+text p10 320,230 "100%" size=36 weight=700 anchor=middle
+hide p10 0s
+show p10 5s
+sfx 5s success
+```

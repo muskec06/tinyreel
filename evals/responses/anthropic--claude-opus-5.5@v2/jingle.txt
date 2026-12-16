@@ -1,0 +1,40 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.5 audio=music
+
+# ascending bars, one per note
+rect b1 222,210 28x40 r=6 fill=#3c8cff
+rect b2 266,190 28x60 r=6 fill=#4aa3ff
+rect b3 310,170 28x80 r=6 fill=#4fc3f7
+rect b4 354,150 28x100 r=6 fill=#3ce0c8
+rect b5 398,130 28x120 r=6 fill=#3cff9a
+
+scale b1 0.3s..0.5s 0..1 axis=y origin=236,250 ease=back
+scale b2 0.55s..0.75s 0..1 axis=y origin=280,250 ease=back
+scale b3 0.8s..1s 0..1 axis=y origin=324,250 ease=back
+scale b4 1.05s..1.25s 0..1 axis=y origin=368,250 ease=back
+scale b5 1.3s..1.5s 0..1 axis=y origin=412,250 ease=back
+
+fade b1 1.8s..2.1s 1..0
+fade b2 1.85s..2.15s 1..0
+fade b3 1.9s..2.2s 1..0
+fade b4 1.95s..2.25s 1..0
+fade b5 2s..2.3s 1..0
+
+# badge with self-drawing check
+circle ring 320,170 62 fill=#13233f stroke=#3cff9a width=6
+path check "M290 172 L312 194 L352 150" fill=none stroke=#3cff9a width=11 cap=round join=round
+
+fade ring 2.1s..2.4s
+scale ring 2.1s..2.5s 0..1 ease=back
+fade check 2.45s..2.5s
+draw check 2.45s..3s
+
+# melody, rising with the bars
+notes 0.3s C5,D5,E5,G5,C6 0.25 wave=tri vol=0.6
+
+# final chord as the check draws
+tone 2.45s C5 1.2 wave=bell vol=0.4
+tone 2.45s E5 1.2 wave=bell vol=0.4
+tone 2.45s G5 1.2 wave=bell vol=0.4
+tone 2.6s C6 1.1 wave=bell vol=0.5
+```

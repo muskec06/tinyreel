@@ -1,0 +1,25 @@
+```reel
+reel 640x360 6s bg=#0e1726 poster=3 font="Inter, sans-serif"
+rect axis 60,280 520x2 fill=#fff
+text jan 80,300 "Jan" size=14
+text feb 200,300 "Feb" size=14
+text mar 320,300 "Mar" size=14
+text apr 440,300 "Apr" size=14
+rect jan-bar 80,280 40x0 fill=#3cff9a
+rect feb-bar 200,280 40x0 fill=#3cff9a
+rect mar-bar 320,280 40x0 fill=#3cff9a
+rect apr-bar 440,280 40x0 fill=#3cff9a
+scale jan-bar 0.5s..1s 1 axis=y origin=bottom
+scale feb-bar 1.5s..2s 1 axis=y origin=bottom
+scale mar-bar 2.5s..3s 1 axis=y origin=bottom
+scale apr-bar 3.5s..4s 1 axis=y origin=bottom
+move jan-bar 0.5s..1s from=0,12
+move feb-bar 1.5s..2s from=0,18
+move mar-bar 2.5s..3s from=0,9
+move apr-bar 3.5s..4s from=0,24
+say 0.5s "Let's look at the sales over four months."
+say 1.6s "February was quite good."
+say 2.6s "But March was a bit of a dip."
+say 3.6s "And then April really took off."
+say 4.6s "April was the best month, with the highest sales."
+```

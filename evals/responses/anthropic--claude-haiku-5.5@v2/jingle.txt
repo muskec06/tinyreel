@@ -1,0 +1,10 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+circle ring 320,180 70 fill=none stroke=#3cff9a width=6 op=0.9
+path check "M278 182 L308 212 L366 150" fill=none stroke=#3cff9a width=14 cap=round join=round
+notes 0.2s C4,E4,G4,C5,E5,G5 0.3 wave=tri
+fade ring 2.2s..2.6s
+scale ring 2.2s..2.7s 0.6..1 ease=back
+sfx 2.2s chime
+draw check 2.4s..3.2s
+```

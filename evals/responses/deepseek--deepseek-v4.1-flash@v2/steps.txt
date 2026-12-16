@@ -1,0 +1,44 @@
+```
+reel 640x360 9s bg=#0e1726 poster=2 sub=light font="Inter, sans-serif"
+
+# ── heading ────────────────────────────────────────────
+text head 320,48 "Get started in three steps" size=22 weight=700 anchor=middle fill=#e8f0ff
+move head 0s..0.6s from=0,-16
+fade head 0s..0.5s
+
+# ── step 1 ─────────────────────────────────────────────
+rect c1 45,75 170x170 r=14 fill=#16233c stroke=#2b3f66 width=1.5
+circle n1 130,125 22 fill=#3cff9a in=c1
+text n1t 130,133 "1" size=24 weight=700 anchor=middle fill=#0e1726 in=c1
+text t1 130,188 "Create account" size=16 weight=700 anchor=middle fill=#e8f0ff in=c1
+text s1 130,213 "Sign up in seconds" size=12 anchor=middle fill=#8fa6c9 in=c1
+move c1 0.4s..1.1s from=0,44
+fade c1 0.4s..0.9s
+
+# ── step 2 ─────────────────────────────────────────────
+rect c2 235,75 170x170 r=14 fill=#16233c stroke=#2b3f66 width=1.5
+circle n2 320,125 22 fill=#3cff9a in=c2
+text n2t 320,133 "2" size=24 weight=700 anchor=middle fill=#0e1726 in=c2
+text t2 320,188 "Invite your team" size=16 weight=700 anchor=middle fill=#e8f0ff in=c2
+text s2 320,213 "Add teammates" size=12 anchor=middle fill=#8fa6c9 in=c2
+move c2 2.8s..3.5s from=0,44
+fade c2 2.8s..3.3s
+
+# ── step 3 ─────────────────────────────────────────────
+rect c3 425,75 170x170 r=14 fill=#16233c stroke=#2b3f66 width=1.5
+circle n3 510,125 22 fill=#3cff9a in=c3
+text n3t 510,133 "3" size=24 weight=700 anchor=middle fill=#0e1726 in=c3
+text t3 510,188 "Ship a project" size=16 weight=700 anchor=middle fill=#e8f0ff in=c3
+text s3 510,213 "Go live today" size=12 anchor=middle fill=#8fa6c9 in=c3
+move c3 5.2s..5.9s from=0,44
+fade c3 5.2s..5.7s
+
+# ── sound ──────────────────────────────────────────────
+sfx 0.5s pop vol=0.6
+say 0.6s "Step one. Create your account."
+sfx 2.9s pop vol=0.6
+say 3.0s "Step two. Invite your team."
+sfx 5.3s pop vol=0.6
+say 5.4s "Step three. Ship your first project."
+sfx 7.9s chime vol=0.4
+```

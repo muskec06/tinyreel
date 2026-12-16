@@ -1,0 +1,52 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# --- sign-in card ---
+rect card 200,70 240x220 r=16 fill=#1d2b4a stroke=#2b3f66 width=1
+icon ic_lock 320,125 lock size=30 stroke=#7f9bc4 in=card
+text title 320,180 "Sign in" size=24 weight=700 anchor=middle fill=#e8f0ff in=card
+rect btn 240,205 160x44 r=22 fill=#3cff9a in=card
+text btnt 320,233 "Log in" size=17 weight=700 anchor=middle fill=#0e1726 in=btn
+
+# --- tap ripples ---
+circle rip1 320,227 10 fill=none stroke=#3cff9a width=2
+circle rip2 320,227 10 fill=none stroke=#3cff9a width=2
+
+# --- toast ---
+rect toast 190,18 260x46 r=12 fill=#12203a stroke=#3cff9a width=1.5
+icon ic_chk 222,41 check size=20 stroke=#3cff9a in=toast
+text tw 244,47 "Welcome back" size=16 weight=600 anchor=start fill=#e8f0ff in=toast
+
+# --- entrance ---
+move card 0s..0.7s from=0,40
+fade card 0s..0.5s
+fade ic_lock 0.5s..0.9s
+scale ic_lock 0.5s..0.9s 0..1 ease=back
+fade title 0.7s..1.1s
+move title 0.7s..1.1s from=0,12
+fade btn 0.9s..1.2s
+scale btn 0.9s..1.3s 0..1 ease=back
+fade btnt 0.9s..1.2s
+
+# --- the tap ---
+color btn 1.6s..1.8s #3cff9a>#2fd07e
+show rip1 1.6s
+scale rip1 1.6s..2.4s 0.2..4.5
+fade rip1 1.6s..2.4s 1..0
+hide rip1 2.4s
+show rip2 1.75s
+scale rip2 1.75s..2.55s 0.2..4.5
+fade rip2 1.75s..2.55s 1..0
+hide rip2 2.55s
+
+# --- toast in ---
+move toast 2.2s..2.8s from=0,-70
+fade toast 2.2s..2.6s
+fade ic_chk 2.2s..2.6s
+fade tw 2.2s..2.6s
+
+# --- sound ---
+sfx 1.6s click
+sfx 2.2s success
+say 2.4s "Welcome back! You're signed in."
+```

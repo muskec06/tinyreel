@@ -1,0 +1,6 @@
+```
+reel 640x360 5s bg=#0e1726
+text title 320,180 "Hello" size=48 weight=700 fill=#fff anchor=middle
+fade title 0s..0.5s
+say 0.5s "Hello."
+```

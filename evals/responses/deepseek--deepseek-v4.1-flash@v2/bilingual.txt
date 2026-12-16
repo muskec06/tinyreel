@@ -1,0 +1,22 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif" langs=tr,de
+rect card 160,70 320x200 r=18 fill=#1d2b4a stroke=#2f4470 width=1
+text hello 320,140 "Hello" size=44 weight=700 fill=#ffffff anchor=middle in=card
+line rule 200,170 440,170 stroke=#2f4470 width=2 in=card
+text tr 320,208 "Merhaba" size=24 weight=600 fill=#3cff9a anchor=middle in=card
+text de 320,244 "Hallo" size=24 weight=600 fill=#7fb2ff anchor=middle in=card
+move card 0s..0.8s from=0,40
+fade card 0s..0.4s
+move hello 0.4s..1s from=0,20
+fade hello 0.4s..0.8s
+draw rule 0.9s..1.5s
+move tr 1.1s..1.7s from=0,15
+fade tr 1.1s..1.5s
+move de 1.4s..2s from=0,15
+fade de 1.4s..1.8s
+sfx 0.2s chime
+sfx 1.1s pop
+sfx 1.4s pop
+say 1s "Hello!" tr="Merhaba!" de="Hallo!"
+say 1.9s "Welcome to tinyreel." tr="tinyreel'e hoş geldiniz." de="Willkommen bei tinyreel."
+```

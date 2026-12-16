@@ -6,13 +6,29 @@ Regenerate with `node tools/eval.mjs --write`.
 | model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic--claude-haiku-5.5 | 20/20 | 20 | 16 | 371 | 0.4 | $0.021 |
+| anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 18 | 359 | 0.1 | $0.023 |
 | anthropic--claude-opus-5.5 | 20/20 | 20 | 14 | 699 | 0.75 | $0.758 |
+| anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 16 | 530 | 0.5 | $0.366 |
+| anthropic--claude-sonnet-5.5@v2 | 20/20 | 20 | 18 | 543 | 0.2 | $0.383 |
 | deepseek--deepseek-v4.1-flash | 20/20 | 18 | 12 | 506 | 0.7 | $0.035 |
-| google--gemini-3.8-flash | 20/20 | 18 | 13 | 629 | 0.65 | $0.336 |
+| deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
+| google--gemini-3.8-flash | 20/20 | 19 | 14 | 629 | 0.65 | $0.336 |
+| google--gemini-3.8-flash@v2 | 20/20 | 19 | 12 | 690 | 0.55 | $0.286 |
 | meta-llama--llama-4-maverick | 20/20 | 17 | 13 | 220 | 0.45 | $0.010 |
+| meta-llama--llama-4-maverick@v2 | 20/20 | 16 | 11 | 209 | 0.95 | $0.009 |
 | openai--gpt-6.2-sol | 20/20 | 20 | 17 | 387 | 0.35 | $0.086 |
+| openai--gpt-6.2-sol@v2 | 20/20 | 20 | 18 | 416 | 0.2 | $0.094 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
+| qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
+
+## Runs
+
+- **v1** (no suffix): ai/SYSTEM_PROMPT.md as of phase 2 (`evals/system-prompts/v1.md`, sha256 d0f643e17a57).
+- **v2** (`@v2`): adds "a voice line lasts about 0.4 s per word" (`evals/system-prompts/v2.md`, 95e4e70ce996).
+- Both are scored with today's compiler, which since phase-3/01 also accepts `fade id 1s 0` and `scale id 0s..1s 1.2`
+  (one time = instant, one value = from 1 to it): models wrote these forms often.
+- Empty answers (thinking used all 8,000 tokens) count as failures: v1 3, v2 7 (DeepSeek and Qwen).
 
 ## First problem per answer
 
@@ -20,16 +36,21 @@ Regenerate with `node tools/eval.mjs --write`.
 - anthropic--claude-haiku-5.5/code: line 15: voice ends at 12.26s, after the reel (8s)
 - anthropic--claude-haiku-5.5/steps: line 37: voice starts at 2.40s while line 36 speaks until 3.26s; move it to 3.5s or later
 - anthropic--claude-haiku-5.5/compare: line 38: voice starts at 6.40s while line 37 speaks until 8.66s; move it to 8.9s or later
+- anthropic--claude-haiku-5.5@v2/ohm: line 45: voice starts at 6.00s while line 44 speaks until 6.22s; move it to 6.4s or later
+- anthropic--claude-haiku-5.5@v2/request: line 58: voice starts at 5.60s while line 57 speaks until 5.80s; move it to 6.0s or later
 - anthropic--claude-opus-5.5/ohm: line 117: voice starts at 4.60s while line 116 speaks until 4.92s; move it to 5.1s or later
 - anthropic--claude-opus-5.5/login: line 59: voice starts at 2.10s while line 58 speaks until 2.40s; move it to 2.6s or later
 - anthropic--claude-opus-5.5/request: line 56: voice starts at 2.30s while line 45 speaks until 2.40s; move it to 2.6s or later
 - anthropic--claude-opus-5.5/code: line 40: voice starts at 7.20s while line 39 speaks until 7.48s; move it to 7.7s or later
 - anthropic--claude-opus-5.5/compare: line 52: voice starts at 3.70s while line 40 speaks until 5.12s; move it to 5.3s or later
 - anthropic--claude-opus-5.5/timeline: line 50: voice starts at 3.60s while line 49 speaks until 4.38s; move it to 4.6s or later
+- anthropic--claude-opus-5.5@v2/timeline: line 54: voice starts at 4.70s while line 45 speaks until 5.36s; move it to 5.6s or later
 - anthropic--claude-sonnet-5.5/bars: line 49: voice starts at 2.40s while line 48 speaks until 3.06s; move it to 3.3s or later
 - anthropic--claude-sonnet-5.5/request: line 56: voice starts at 2.20s while line 55 speaks until 2.70s; move it to 2.9s or later
 - anthropic--claude-sonnet-5.5/compare: line 39: voice starts at 5.20s while line 38 speaks until 6.10s; move it to 6.3s or later
 - anthropic--claude-sonnet-5.5/timeline: line 45: voice starts at 6.10s while line 44 speaks until 6.26s; move it to 6.5s or later
+- anthropic--claude-sonnet-5.5@v2/login: line 28: a second color on "btn" overrides line 27 for the whole timeline; use one color per object and property (or pulse/show/hide)
+- anthropic--claude-sonnet-5.5@v2/request: line 59: voice starts at 2.30s while line 58 speaks until 2.40s; move it to 2.6s or later
 - deepseek--deepseek-v4.1-flash/bars: line 61: voice starts at 1.70s while line 60 speaks until 2.04s; move it to 2.2s or later
 - deepseek--deepseek-v4.1-flash/ohm: no reel line in the answer
 - deepseek--deepseek-v4.1-flash/request: line 54: voice starts at 1.90s while line 53 speaks until 2.40s; move it to 2.6s or later
@@ -38,13 +59,23 @@ Regenerate with `node tools/eval.mjs --write`.
 - deepseek--deepseek-v4.1-flash/progress: line 39: bad time "click"
 - deepseek--deepseek-v4.1-flash/compare: line 41: voice starts at 2.00s while line 40 speaks until 2.14s; move it to 2.3s or later
 - deepseek--deepseek-v4.1-flash/timeline: line 52: voice starts at 2.20s while line 51 speaks until 3.10s; move it to 3.3s or later
+- deepseek--deepseek-v4.1-flash@v2/traffic: no reel line in the answer
+- deepseek--deepseek-v4.1-flash@v2/ohm: no reel line in the answer
+- deepseek--deepseek-v4.1-flash@v2/request: no reel line in the answer
 - google--gemini-3.8-flash/countdown: line 8: a second color on "spinring" overrides line 7 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash/pie-less: line 40: voice starts at 4.00s while line 38 speaks until 4.50s; move it to 4.7s or later
 - google--gemini-3.8-flash/request: line 44: a second color on "card_db" overrides line 43 for the whole timeline; use one color per object and property (or pulse/show/hide)
 - google--gemini-3.8-flash/code: line 4: expected a WxH size, got "440,165"
 - google--gemini-3.8-flash/steps: line 30: voice starts at 2.80s while line 17 speaks until 3.06s; move it to 3.3s or later
-- google--gemini-3.8-flash/compare: line 39: expected a time span like 1s..2.5s, got "0"
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later
+- google--gemini-3.8-flash@v2/bars: line 72: voice starts at 3.20s while line 71 speaks until 3.58s; move it to 3.8s or later
+- google--gemini-3.8-flash@v2/ohm: line 93: voice ends at 9.48s, after the reel (9s)
+- google--gemini-3.8-flash@v2/login: line 41: a second color on "btn" overrides line 40 for the whole timeline; use one color per object and property (or pulse/show/hide)
+- google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later
+- google--gemini-3.8-flash@v2/steps: line 32: voice starts at 2.50s while line 19 speaks until 2.70s; move it to 2.9s or later
+- google--gemini-3.8-flash@v2/jingle: line 38: color needs "#from>#to"
+- google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later
+- google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
@@ -52,9 +83,25 @@ Regenerate with `node tools/eval.mjs --write`.
 - meta-llama--llama-4-maverick/code: line 4: voice ends at 7.62s, after the reel (6s)
 - meta-llama--llama-4-maverick/bilingual: line 9: say needs a start time and an argument
 - meta-llama--llama-4-maverick/compare: line 11: voice ends at 6.54s, after the reel (6s)
+- meta-llama--llama-4-maverick@v2/countdown: line 4: duplicate id "count"
+- meta-llama--llama-4-maverick@v2/bars: line 20: voice starts at 1.60s while line 19 speaks until 3.68s; move it to 3.9s or later
+- meta-llama--llama-4-maverick@v2/traffic: line 6: color needs "#from>#to"
+- meta-llama--llama-4-maverick@v2/ohm: line 51: voice starts at 2.50s while line 50 speaks until 4.02s; move it to 4.2s or later
+- meta-llama--llama-4-maverick@v2/request: line 21: voice starts at 2.00s while line 17 speaks until 3.10s; move it to 3.3s or later
+- meta-llama--llama-4-maverick@v2/code: line 4: "c" is already typed by line 3
+- meta-llama--llama-4-maverick@v2/steps: line 25: voice starts at 1.30s while line 24 speaks until 3.32s; move it to 3.5s or later
+- meta-llama--llama-4-maverick@v2/compare: line 3: duplicate id "a"
+- meta-llama--llama-4-maverick@v2/timeline: line 17: voice starts at 1.80s while line 12 speaks until 2.40s; move it to 2.6s or later
 - openai--gpt-6.2-sol/ohm: line 41: voice starts at 3.20s while line 40 speaks until 3.48s; move it to 3.7s or later
 - openai--gpt-6.2-sol/request: line 43: voice starts at 2.25s while line 42 speaks until 2.50s; move it to 2.7s or later
 - openai--gpt-6.2-sol/code: line 13: voice ends at 8.62s, after the reel (8s)
+- openai--gpt-6.2-sol@v2/request: line 32: voice starts at 2.60s while line 31 speaks until 2.86s; move it to 3.1s or later
+- openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
 - qwen--qwen3.8-flash/compare: line 32: voice starts at 2.10s while line 31 speaks until 2.18s; move it to 2.4s or later
+- qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
+- qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v2/request: no reel line in the answer
+- qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
+- qwen--qwen3.8-flash@v2/error: no reel line in the answer

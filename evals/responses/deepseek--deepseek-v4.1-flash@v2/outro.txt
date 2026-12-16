@@ -1,0 +1,23 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2 sub=light font="Inter, sans-serif"
+
+text title 320,130 "Thanks for watching" size=36 weight=700 fill=#ffffff anchor=middle
+text sub 320,170 "New videos every week" size=16 fill=#8fa3c8 anchor=middle
+
+rect btn 220,214 200x56 r=28 fill=#ff2d55
+icon bell 258,242 bell size=22 stroke=#ffffff in=btn
+text btnt 336,249 "SUBSCRIBE" size=18 weight=700 fill=#ffffff anchor=middle in=btn
+
+move title 0s..0.7s from=0,20
+fade title 0s..0.5s
+move sub 0.3s..1s from=0,20
+fade sub 0.3s..0.8s
+
+scale btn 1.6s..2.2s 0..1 ease=back
+move btn 1.6s..2.2s from=0,30 ease=back
+fade btn 1.6s..1.8s
+
+sfx 1.6s whoosh
+say 0.4s "Thanks for watching!"
+say 1.9s "Hit subscribe for more."
+```

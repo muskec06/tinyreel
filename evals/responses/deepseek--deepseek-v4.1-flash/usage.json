@@ -1,5 +1,6 @@
 {
  "model": "deepseek/deepseek-v4.1-flash",
+ "prompt": "d0f643e17a57",
  "answers": {
   "hello": {
    "prompt": 1387,

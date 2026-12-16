@@ -1,0 +1,112 @@
+```
+reel 640x360 24s bg=#0e1726 poster=20
+text title 320,44 "Ohm's Law" size=28 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+
+# wires
+line w1 140,100 140,152 stroke=#8aa0c8 width=3 cap=round
+line w2 140,164 140,240 stroke=#8aa0c8 width=3 cap=round
+line w3 140,240 500,240 stroke=#8aa0c8 width=3 cap=round
+line w4 500,100 500,240 stroke=#8aa0c8 width=3 cap=round
+line w5 140,100 270,100 stroke=#8aa0c8 width=3 cap=round
+line w6 370,100 500,100 stroke=#8aa0c8 width=3 cap=round
+draw w1 0.8s..1.4s
+draw w5 1.2s..1.9s
+draw w6 1.2s..1.9s
+draw w4 1.6s..2.3s
+draw w3 2.0s..2.9s
+draw w2 2.6s..3.2s
+
+# battery
+line bp 120,152 160,152 stroke=#8aa0c8 width=4 cap=round
+line bn 128,164 152,164 stroke=#8aa0c8 width=4 cap=round
+text plus 172,150 "+" size=20 weight=700 fill=#8aa0c8
+text vl 90,166 "V" size=28 weight=700 fill=#ffd166
+fade bp 3.3s..3.7s
+fade bn 3.3s..3.7s
+fade plus 3.3s..3.7s
+color bp 3.6s #8aa0c8>#ffd166 prop=stroke
+color bn 3.6s #8aa0c8>#ffd166 prop=stroke
+fade vl 3.6s..4.2s
+scale vl 3.6s..4.2s 0..1 ease=back
+sfx 3.5s pop
+
+# resistor
+rect res 270,88 100x24 r=4 fill=none stroke=#8aa0c8 width=3
+fade res 1.2s..1.9s
+
+# current dots
+circle d0 140,100 5 fill=#4cc9f0
+circle d1 140,100 5 fill=#4cc9f0
+circle d2 140,100 5 fill=#4cc9f0
+fade d0 8.8s..9s
+fade d1 10.1s..10.3s
+fade d2 11.4s..11.6s
+
+move d0 8.8s..10.24s to=360,0 ease=linear
+move d0 10.24s..10.8s to=0,140 ease=linear
+move d0 10.8s..12.24s to=-360,0 ease=linear
+move d0 12.24s..12.8s to=0,-140 ease=linear
+move d0 12.8s..14.24s to=360,0 ease=linear
+move d0 14.24s..14.8s to=0,140 ease=linear
+move d0 14.8s..16.24s to=-360,0 ease=linear
+move d0 16.24s..16.8s to=0,-140 ease=linear
+move d0 16.8s..18.24s to=360,0 ease=linear
+move d0 18.24s..18.8s to=0,140 ease=linear
+move d0 18.8s..20.24s to=-360,0 ease=linear
+move d0 20.24s..20.8s to=0,-140 ease=linear
+hide d0 20.8s
+
+move d1 10.1s..11.54s to=360,0 ease=linear
+move d1 11.54s..12.1s to=0,140 ease=linear
+move d1 12.1s..13.54s to=-360,0 ease=linear
+move d1 13.54s..14.1s to=0,-140 ease=linear
+move d1 14.1s..15.54s to=360,0 ease=linear
+move d1 15.54s..16.1s to=0,140 ease=linear
+move d1 16.1s..17.54s to=-360,0 ease=linear
+move d1 17.54s..18.1s to=0,-140 ease=linear
+move d1 18.1s..19.54s to=360,0 ease=linear
+move d1 19.54s..20.1s to=0,140 ease=linear
+move d1 20.1s..21.54s to=-360,0 ease=linear
+move d1 21.54s..22.1s to=0,-140 ease=linear
+hide d1 22.1s
+
+move d2 11.4s..12.84s to=360,0 ease=linear
+move d2 12.84s..13.4s to=0,140 ease=linear
+move d2 13.4s..14.84s to=-360,0 ease=linear
+move d2 14.84s..15.4s to=0,-140 ease=linear
+move d2 15.4s..16.84s to=360,0 ease=linear
+move d2 16.84s..17.4s to=0,140 ease=linear
+move d2 17.4s..18.84s to=-360,0 ease=linear
+move d2 18.84s..19.4s to=0,-140 ease=linear
+move d2 19.4s..20.84s to=360,0 ease=linear
+move d2 20.84s..21.4s to=0,140 ease=linear
+move d2 21.4s..22.84s to=-360,0 ease=linear
+move d2 22.84s..23.4s to=0,-140 ease=linear
+hide d2 23.4s
+
+# labels
+text il 520,176 "I" size=28 weight=700 fill=#4cc9f0
+fade il 8.8s..9.4s
+move il 8.8s..9.4s from=10,0
+
+text rl 320,76 "R" size=28 weight=700 anchor=middle fill=#ff8a5c
+fade rl 12.6s..13.2s
+move rl 12.6s..13.2s from=0,10
+color res 12.6s #8aa0c8>#ff8a5c prop=stroke
+pulse res 12.8s..16.2s period=1 min=0.5
+
+# formula
+text formula 320,302 "V = I × R" size=30 weight=700 anchor=middle fill=#ffffff
+fade formula 16.4s..17.2s
+scale formula 16.4s..17.2s 0..1 ease=back
+sfx 16.4s chime
+
+# narration
+say 0.5s "Ohm's law connects voltage, current and resistance."
+say 3.5s "The battery pushes charge around the circuit. That push is the voltage, V."
+say 8.8s "Charges flowing along the wire make the current, I."
+say 12.6s "The resistor resists the flow. Its resistance is R."
+say 16.4s "So voltage equals current times resistance. Double the resistance, and the current halves."
+```

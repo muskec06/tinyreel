@@ -1,0 +1,61 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# Circuit components
+rect battery 80,160 60x40 fill=#3c91e6
+text battery-label 110,180 "+ -" size=16 weight=600
+rect resistor 280,160 60x40 fill=#ff9900
+text resistor-label 310,180 "R" size=24 weight=600
+line wire1 140,180 260,180 stroke=#fff width=4
+line wire2 340,180 460,180 stroke=#fff width=4
+
+# Current dots
+circle dot1 140,180 4 fill=#fff
+circle dot2 180,180 4 fill=#fff
+circle dot3 220,180 4 fill=#fff
+circle dot4 260,180 4 fill=#fff
+circle dot5 340,180 4 fill=#fff
+circle dot6 380,180 4 fill=#fff
+circle dot7 420,180 4 fill=#fff
+circle dot8 460,180 4 fill=#fff
+
+# Initial state
+fade dot1 0s..0.5s
+fade dot2 0s..0.6s
+fade dot3 0s..0.7s
+fade dot4 0s..0.8s
+fade dot5 0s..0.8s
+fade dot6 0s..0.9s
+fade dot7 0s..1s
+fade dot8 0s..1.1s
+
+# Motion of current dots
+move dot1 0.5s..1.5s from=0,0 to=120,0
+move dot2 0.6s..1.6s from=0,0 to=120,0
+move dot3 0.7s..1.7s from=0,0 to=120,0
+move dot4 0.8s..1.8s from=0,0 to=120,0
+move dot5 0.8s..1.8s from=0,0 to=120,0
+move dot6 0.9s..1.9s from=0,0 to=120,0
+move dot7 1s..2s from=0,0 to=120,0
+move dot8 1.1s..2.1s from=0,0 to=120,0
+
+# Labels for V, I, R
+text V-label 60,140 "V" size=24 weight=600
+text I-label 220,140 "I" size=24 weight=600
+
+# Explanation text
+text ohm-law 320,80 "V = I × R" size=36 weight=700
+type ohm-law 1s..3s cursor
+
+# Voiceover
+say 1.2s "Ohm's law relates voltage, current, and resistance."
+say 2.5s "Voltage, or V, is the force driving electric current."
+say 4s "Current, or I, is the flow of electrons, like these dots."
+say 5.5s "Resistance, or R, opposes the flow of current."
+
+# Subtitles for reinforcement
+sub 1.2s..2s "Ohm's Law: V = I × R"
+sub 2.5s..3.5s "Voltage (V) drives current"
+sub 4s..5s "Current (I) is the flow of electrons"
+sub 5.5s..6.5s "Resistance (R) opposes current flow"
+```

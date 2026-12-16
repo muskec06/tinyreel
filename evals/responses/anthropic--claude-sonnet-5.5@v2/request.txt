@@ -1,0 +1,62 @@
+```
+reel 640x360 8s bg=#0e1726 poster=7 sub=light
+
+text title 320,50 "What happens when you load a page" size=22 weight=700 anchor=middle fill=#e8efff
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-12
+
+icon user 100,160 user size=64 stroke=#7fb2ff
+icon server 320,160 server size=64 stroke=#3cff9a
+icon db 540,160 database size=64 stroke=#ffc857
+text lu 100,225 "User" size=16 anchor=middle fill=#c9d6f2
+text ls 320,225 "Server" size=16 anchor=middle fill=#c9d6f2
+text ld 540,225 "Database" size=16 anchor=middle fill=#c9d6f2
+
+line a1 160,160 260,160 stroke=#3a4d75 width=2 dash=4,6
+line a2 380,160 480,160 stroke=#3a4d75 width=2 dash=4,6
+
+scale user 0s..0.5s 0..1 ease=back
+scale server 0.2s..0.7s 0..1 ease=back
+scale db 0.4s..0.9s 0..1 ease=back
+fade lu 0s..0.5s
+fade ls 0.2s..0.7s
+fade ld 0.4s..0.9s
+draw a1 0.5s..1s
+draw a2 0.7s..1.2s
+fade a1 0.5s..0.8s
+fade a2 0.7s..1s
+
+circle req1 160,160 8 fill=#7fb2ff
+fade req1 0.8s..0.9s
+move req1 0.9s..2s to=100,0 ease=inout
+hide req1 2.05s
+
+circle req2 380,160 8 fill=#7fb2ff
+fade req2 2.4s..2.5s
+move req2 2.5s..3.7s to=100,0 ease=inout
+hide req2 3.75s
+
+circle res1 480,160 8 fill=#ffc857
+fade res1 4.8s..4.9s
+move res1 4.9s..5.9s to=-100,0 ease=inout
+hide res1 5.95s
+
+circle res2 260,160 8 fill=#ffc857
+fade res2 5.95s..6.05s
+move res2 6.05s..7s to=-100,0 ease=inout
+hide res2 7.05s
+
+color ls 2.1s #c9d6f2>#3cff9a
+color ld 3.8s #c9d6f2>#ffc857
+color lu 7s #c9d6f2>#7fb2ff
+pulse db 3.8s..4.6s period=0.4 min=0.4
+
+sfx 0.9s pop
+sfx 2.4s click
+sfx 4.8s whoosh
+sfx 7s success
+
+say 0.3s "A user sends a request."
+say 2.3s "The server asks the database."
+say 4.6s "The answer comes back."
+```

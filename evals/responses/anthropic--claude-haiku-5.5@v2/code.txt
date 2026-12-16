@@ -1,0 +1,16 @@
+```
+reel 640x360 10s bg=#0e1726 poster=4
+rect panel 40,50 560x220 r=10 fill=#15223b
+code src 60,80 "name = 'tinyreel'\nfor i in range(3):\n    print(name, i)" size=16 lh=1.6 fill=#e6edf7
+type src 0.5s..3s cursor
+text o1 60,200 "tinyreel 0" size=16 font=mono fill=#3cff9a
+text o2 60,225 "tinyreel 1" size=16 font=mono fill=#3cff9a
+text o3 60,250 "tinyreel 2" size=16 font=mono fill=#3cff9a
+fade o1 3.2s..3.5s
+fade o2 3.5s..3.8s
+fade o3 3.8s..4.1s
+sfx 3.2s pop
+sfx 3.5s pop
+sfx 3.8s pop
+say 4.5s "It prints the name three times, with 0, 1 and 2."
+```

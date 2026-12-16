@@ -1,0 +1,22 @@
+reel 640x360 10s bg=#0e1726 poster=3 audio=speech sub=light font="Inter, sans-serif"
+
+rect card 100,90 440x150 r=14 fill=#101827 stroke=#253655 width=2
+circle dot1 120,110 6 fill=#ff5f56 in=card
+circle dot2 140,110 6 fill=#ffbd2e in=card
+circle dot3 160,110 6 fill=#28c840 in=card
+
+text title 120,60 "Python" size=24 weight=700 fill=#3cff9a
+code py 130,145 "x = 5\ny = 3\nprint(x + y)" size=20 lang=python in=card
+text out 130,225 "8" size=20 fill=#3cff9a in=card
+
+move card 0s..0.8s from=0,40 ease=out
+fade card 0s..0.6s
+move title 0s..0.7s from=0,-20
+fade title 0s..0.5s
+hide out 0s
+
+type py 0.9s..4.1s cursor
+sfx 0.9 pop
+show out 4.3s
+sfx 4.3 pop
+say 5.0s "The code prints eight because five plus three equals eight." voice=en-us rate=150

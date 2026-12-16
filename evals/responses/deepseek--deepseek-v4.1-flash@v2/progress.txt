@@ -1,0 +1,11 @@
+```
+reel 640x360 6.5s bg=#0e1726 poster=3
+
+text title 320,118 "Uploading" size=30 weight=700 anchor=middle fill=#e8f0ff
+rect track 120,176 400x20 r=10 fill=#1d2b4a
+rect fill 120,176 400x20 r=10 fill=#3cff9a
+text p0 320,234 "0%" size=28 weight=700 anchor=middle fill=#3cff9a
+text p1 320,234 "20%" size=28 weight=700 anchor=middle fill=#3cff9a
+text p2 320,234 "40%" size=28 weight=700 anchor=middle fill=#3cff9a
+text p3 320,234 "60%" size=28 weight=700 anchor=middle fill=#3cff9a
+text p4 320,234 "80%" size=28 weight=700 anchor=middle fill=#3c

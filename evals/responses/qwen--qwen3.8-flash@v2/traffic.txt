@@ -1,0 +1,26 @@
+```reel
+reel 640x360 6s bg=#0e1726 poster=3 sub=light
+
+rect housing 280,50 80x210 r=18 fill=#182338 stroke=#2f4266 width=3
+rect pole 312,260 16x90 r=4 fill=#182338 stroke=#2f4266 width=3
+
+circle red 320,100 24 fill=#4a1d1d
+circle yellow 320,155 24 fill=#4a3a1d
+circle green 320,210 24 fill=#1d4a2d
+
+circle redlit 320,100 24 fill=#ff3b30 op=0
+circle yellowlit 320,155 24 fill=#ffd60a op=0
+circle greenlit 320,210 24 fill=#3cff9a op=0
+
+fade redlit 0s..0.05s 1 ease=linear
+hide redlit 2s
+
+fade yellowlit 2s..2.05s 1 ease=linear
+hide yellowlit 4s
+
+fade greenlit 4s..4.05s 1 ease=linear
+
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

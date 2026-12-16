@@ -1,0 +1,74 @@
+```reel
+reel 640x360 7.5s bg=#0e1726 poster=3 font="Inter, sans-serif"
+
+# Header
+text title 320,52 "ROADMAP" size=12 weight=700 fill=#38bdf8 anchor=middle
+text heading 320,78 "Milestones & Growth" size=20 weight=700 fill=#f8fafc anchor=middle
+fade title 0.2s..0.6s
+fade heading 0.2s..0.6s
+move heading 0.2s..0.6s from=0,-10
+
+# Base timeline track
+line track 130,155 510,155 stroke=#1e293b width=6 cap=round
+draw track 0.3s..0.8s
+
+# Connecting active lines
+line seg1 160,155 320,155 stroke=#38bdf8 width=4 cap=round
+line seg2 320,155 480,155 stroke=#818cf8 width=4 cap=round
+draw seg1 1.9s..2.4s
+draw seg2 3.8s..4.3s
+
+# 2020 - Milestone 1
+text yr1 160,122 "2020" size=18 weight=700 fill=#38bdf8 anchor=middle
+circle ring1 160,155 13 stroke=#38bdf8 width=3 fill=#0e1726
+circle dot1 160,155 5 fill=#38bdf8
+rect card1 105,182 110x62 r=8 fill=#131f37 stroke=#1e293b width=1
+text lbl1 160,208 "Inception" size=14 weight=600 fill=#f8fafc anchor=middle in=card1
+text sub1 160,227 "First prototype" size=11 fill=#94a3b8 anchor=middle in=card1
+
+fade yr1 0.7s..1.0s
+move yr1 0.7s..1.0s from=0,-8
+scale ring1 0.7s..1.1s 0..1 ease=back
+scale dot1 0.7s..1.1s 0..1 ease=back
+fade card1 0.8s..1.2s
+move card1 0.8s..1.2s from=0,15
+sfx 0.7s pop
+
+# 2022 - Milestone 2
+text yr2 320,122 "2022" size=18 weight=700 fill=#818cf8 anchor=middle
+circle ring2 320,155 13 stroke=#818cf8 width=3 fill=#0e1726
+circle dot2 320,155 5 fill=#818cf8
+rect card2 265,182 110x62 r=8 fill=#131f37 stroke=#1e293b width=1
+text lbl2 320,208 "Growth" size=14 weight=600 fill=#f8fafc anchor=middle in=card2
+text sub2 320,227 "Public launch" size=11 fill=#94a3b8 anchor=middle in=card2
+
+fade yr2 2.4s..2.7s
+move yr2 2.4s..2.7s from=0,-8
+scale ring2 2.4s..2.8s 0..1 ease=back
+scale dot2 2.4s..2.8s 0..1 ease=back
+fade card2 2.5s..2.9s
+move card2 2.5s..2.9s from=0,15
+sfx 2.4s pop
+
+# 2024 - Milestone 3
+text yr3 480,122 "2024" size=18 weight=700 fill=#34d399 anchor=middle
+circle ring3 480,155 13 stroke=#34d399 width=3 fill=#0e1726
+circle dot3 480,155 5 fill=#34d399
+rect card3 425,182 110x62 r=8 fill=#131f37 stroke=#1e293b width=1
+text lbl3 480,208 "Scale" size=14 weight=600 fill=#f8fafc anchor=middle in=card3
+text sub3 480,227 "Global reach" size=11 fill=#94a3b8 anchor=middle in=card3
+
+fade yr3 4.3s..4.6s
+move yr3 4.3s..4.6s from=0,-8
+scale ring3 4.3s..4.7s 0..1 ease=back
+scale dot3 4.3s..4.7s 0..1 ease=back
+fade card3 4.4s..4.8s
+move card3 4.4s..4.8s from=0,15
+sfx 4.3s pop
+sfx 5.8s chime
+
+# Voiceovers
+say 0.7s "In 2020, we built our first prototype."
+say 2.5s "By 2022, our platform launched to rapid growth."
+say 4.4s "And in 2024, we expanded to global scale."
+```

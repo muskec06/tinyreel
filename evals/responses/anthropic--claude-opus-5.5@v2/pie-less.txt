@@ -1,0 +1,43 @@
+```
+reel 640x360 10s bg=#0e1726 poster=6 sub=light font="Inter, sans-serif"
+
+# Title
+text title 320,80 "Where does our fresh water go?" size=26 weight=700 anchor=middle fill=#e8eefc
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+
+# Bar track (100%)
+rect track 80,160 480x48 r=10 fill=#1d2b4a stroke=#2e4370 width=2
+fade track 0.4s..0.9s
+
+# Fill to 70% (336 of 480 px), grows from the left edge
+rect fillbar 80,160 336x48 r=10 fill=#3cb4ff
+scale fillbar 1s..5s 0..1 axis=x origin=80,184 ease=inout
+
+# 70% marker
+line mark 416,148 416,220 stroke=#ffd166 width=2 dash=4,4
+fade mark 4.8s..5.2s
+
+# Labels
+text pct 248,193 "70%" size=26 weight=800 anchor=middle fill=#0e1726
+fade pct 5s..5.4s
+scale pct 5s..5.5s 0..1 ease=back
+
+text farmlabel 248,250 "Farming" size=18 weight=600 anchor=middle fill=#3cb4ff
+icon farmicon 248,290 chart size=28 stroke=#3cb4ff
+fade farmlabel 5.2s..5.7s
+move farmlabel 5.2s..5.7s from=0,15
+fade farmicon 5.4s..5.9s
+
+text restpct 488,193 "30%" size=20 weight=700 anchor=middle fill=#9fb2d6
+text restlabel 488,250 "Industry & homes" size=16 weight=600 anchor=middle fill=#9fb2d6
+fade restpct 6.2s..6.7s
+fade restlabel 6.4s..6.9s
+move restlabel 6.4s..6.9s from=0,15
+
+# Sound
+sfx 1s whoosh vol=0.4
+sfx 5s success vol=0.5
+say 1s "About seventy percent of the fresh water we use goes to farming."
+say 6.2s "The rest is shared by industry and homes."
+```

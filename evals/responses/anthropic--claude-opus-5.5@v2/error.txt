@@ -1,0 +1,37 @@
+```
+reel 640x360 5s bg=#0e1726 poster=1.6 sub=light
+
+# Error card: a darker panel with an icon and two lines of text
+rect card 170,105 300x120 r=14 fill=#1d2b4a stroke=#33456b width=2
+circle badge 225,165 24 fill=#2a3a5e in=card
+icon ic 225,165 x size=28 stroke=#8a96ad in=card
+text title 262,158 "Incorrect password" size=20 weight=700 fill=#e6ecf5 in=card
+text hint 262,184 "Please try again." size=14 fill=#9aa6bd in=card
+
+# Card fades and slides in
+fade card 0s..0.4s
+move card 0s..0.5s from=0,20
+
+# Turns red when the error hits
+color card 1s..1.2s #1d2b4a>#4a1820
+color card 1s..1.2s #33456b>#ff4d5e prop=stroke
+color badge 1s..1.2s #2a3a5e>#7a1f2b
+color ic 1s..1.2s #8a96ad>#ff6b78 prop=stroke
+color title 1s..1.2s #e6ecf5>#ffd6da
+color hint 1s..1.2s #9aa6bd>#ff9aa4
+
+# Shake: each step adds an offset, and the steps sum to zero
+move card 1.00s..1.07s to=-12,0 ease=linear
+move card 1.07s..1.14s to=24,0 ease=linear
+move card 1.14s..1.21s to=-24,0 ease=linear
+move card 1.21s..1.28s to=20,0 ease=linear
+move card 1.28s..1.35s to=-14,0 ease=linear
+move card 1.35s..1.42s to=6,0 ease=linear
+
+# Icon scales up a little with a bounce
+scale ic 1s..1.4s 0.6..1 ease=back
+
+# Sound and voice
+sfx 1s error
+say 1.3s "Check your password."
+```

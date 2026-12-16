@@ -1,0 +1,30 @@
+```reel
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+icon user 120,180 user size=48 fill=#fff
+icon server 320,180 server size=48 fill=#fff
+icon database 520,180 database size=48 fill=#fff
+
+line arrow1 140,180 300,180 stroke=#fff width=2
+line arrow2 340,180 500,180 stroke=#fff width=2
+line arrow3 540,180 300,180 stroke=#fff width=2 dash=4,6
+
+move user 0s..0.5s from=-20,0 ease=out
+move server 0.4s..0.9s from=-20,0 ease=out
+move database 0.8s..1.3s from=-20,0 ease=out
+
+draw arrow1 1s..1.5s
+sfx 1.2s whoosh
+say 1s "A user makes a request."
+
+draw arrow2 2s..2.5s
+sfx 2.2s whoosh
+say 2s "It goes to the server, then to the database."
+
+draw arrow3 3.5s..4.5s
+sfx 3.7s whoosh
+say 3.5s "The data comes back to the server, and then to the user."
+
+pulse user 5s..8s period=1.5 min=0.5
+say 5s "The user gets their answer."
+```

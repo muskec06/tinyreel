@@ -91,3 +91,11 @@ test('icons render from the built-in set; a second color on one object is warned
   assert.match(img.svg, /<image x="0" y="0" width="10" height="10" href="data:image\/png;base64,AA=="/);
   await assert.rejects(compile('reel 100x100 2s\nimage p 0,0 10x10 "a.png"'), /line 2: image needs a file loader/);
 });
+
+test('lenient fade/scale: one value goes from 1 to it, one time is an instant', async () => {
+  const { svg } = await compile('reel 200x100 2s\nrect a 0,0 9x9\nrect b 20,0 9x9\nfade a 0s..1s 0\nscale b 1s 1.5', { voice: null });
+  assert.match(svg, /\{0%\{opacity:1\}0\.000%\{opacity:1\}50\.000%\{opacity:0\}/, 'fade to 0 starts from 1');
+  assert.match(svg, /50\.000%\{transform:scale\(1\)[^}]*\}50\.050%\{transform:scale\(1\.5\)\}/, 'one time = instant');
+  const { svg: old } = await compile('reel 200x100 2s\nrect a 0,0 9x9\nfade a 0s..1s', { voice: null });
+  assert.match(old, /\{0%\{opacity:0\}/, 'no value keeps 0..1');
+});

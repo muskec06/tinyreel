@@ -1,0 +1,14 @@
+```reel
+reel 400x400 8s bg=#0e1726 poster=4 audio=music
+circle sun 200,200 40 fill=#ffd700
+circle planet 280,200 16 fill=#3cff9a
+move planet 0s..8s from=280,200 to=280,200 spin=360 origin=200,200 ease=inout
+notes 0s C4 0.5
+notes 1s E4 0.5
+notes 2s G4 0.5
+notes 3s C5 0.5
+notes 4s G4 0.5
+notes 5s E4 0.5
+notes 6s C4 0.5
+notes 7s C5 0.5
+```

@@ -1,0 +1,33 @@
+```
+reel 640x360 6s bg=#0b1020 poster=4 audio=music
+
+# Logo mark: ring with a core dot
+circle ring 230,170 50 fill=none stroke=#7cc4ff width=6 cap=round
+circle core 230,170 16 fill=#7cc4ff
+
+# Wordmark
+text name 300,192 "Nova" size=64 weight=700 fill=#ffffff
+line rule 302,212 452,212 stroke=#7cc4ff width=3 cap=round op=0.8
+
+# 1. Ring draws itself
+draw ring 0.3s..1.6s ease=inout
+sfx 0.3s whoosh vol=0.4
+
+# 2. Core pops in
+scale core 1.5s..1.9s 0..1 ease=back
+fade core 1.5s..1.7s
+sfx 1.5s pop vol=0.6
+
+# 3. Name slides in from the left
+move name 2.0s..2.8s from=-60,0
+fade name 2.0s..2.6s
+sfx 2.0s whoosh vol=0.5
+
+# 4. Underline sweeps in
+scale rule 2.7s..3.3s 0..1 axis=x origin=302,212
+fade rule 2.7s..2.9s 0..0.8
+
+# 5. Finish: chime and a gentle glow on the core
+sfx 3.3s chime vol=0.6
+pulse core 3.6s..6s period=1.2 min=0.6
+```

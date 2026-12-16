@@ -1,0 +1,47 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 sub=light
+text title 320,40 "Ohm's law" size=24 weight=700 anchor=middle fill=#e8eefc
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-10
+path wire1 "M120 180 L120 110 L520 110 L520 150" stroke=#9fb3d1 width=3 fill=none
+path wire2 "M520 210 L520 250 L120 250 L120 200" stroke=#9fb3d1 width=3 fill=none
+draw wire1 0.3s..1s
+draw wire2 1s..1.6s
+line bat1 104,186 136,186 stroke=#ffd166 width=3
+line bat2 112,194 128,194 stroke=#ffd166 width=3
+fade bat1 0.2s..0.6s
+fade bat2 0.2s..0.6s
+text vlab 88,190 "9 V" size=16 anchor=end fill=#ffd166
+fade vlab 0.4s..0.9s
+text blab 80,224 "battery" size=12 anchor=end fill=#9fb3d1
+fade blab 0.4s..0.9s
+poly res "520,150 512,158 528,166 512,174 528,182 512,190 528,198 520,206 520,210" stroke=#ff7a7a width=3 fill=none
+draw res 1.6s..2.4s
+text rlab 548,190 "R" size=16 fill=#ff7a7a
+fade rlab 2.4s..2.8s
+text rname 548,224 "resistor" size=12 anchor=start fill=#ff7a7a
+fade rname 2.4s..2.8s
+text wlab 320,132 "wire" size=12 anchor=middle fill=#9fb3d1
+fade wlab 1.6s..2s
+text ilab 320,98 "current I" size=14 anchor=middle fill=#3cff9a
+fade ilab 3s..3.4s
+circle a1 120,110 5 fill=#3cff9a
+circle b1 120,110 5 fill=#3cff9a
+fade a1 0.8s..0.9s 0..1
+fade b1 3.4s..3.5s 0..1
+move a1 0.8s..2.8s from=0,0 to=400,0 ease=linear
+move a1 2.8s..3.5s from=0,0 to=0,140 ease=linear
+move a1 3.5s..5.5s from=0,0 to=-400,0 ease=linear
+move a1 5.5s..6.2s from=0,0 to=0,-140 ease=linear
+move b1 3.4s..5.4s from=0,0 to=400,0 ease=linear
+move b1 5.4s..6.1s from=0,0 to=0,140 ease=linear
+move b1 6.1s..8.1s from=0,0 to=-400,0 ease=linear
+move b1 8.1s..8.8s from=0,0 to=0,-140 ease=linear
+text formula 320,300 "V = I × R" size=28 weight=700 anchor=middle fill=#ffd166
+fade formula 6s..6.6s
+move formula 6s..6.6s from=0,10
+sfx 6s chime
+say 0.4s "A battery pushes current around the loop."
+say 3.4s "The resistor makes it harder to flow."
+say 6.0s "Ohm's law: V equals I times R."
+```

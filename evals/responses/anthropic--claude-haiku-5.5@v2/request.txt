@@ -1,0 +1,60 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 audio=speech
+
+icon user 100,150 user size=56 stroke=#e6edf7
+icon server 320,150 server size=56 stroke=#e6edf7
+icon database 540,150 database size=56 stroke=#e6edf7
+text lu 100,230 "User" size=16 anchor=middle fill=#e6edf7
+text ls 320,230 "Server" size=16 anchor=middle fill=#e6edf7
+text ld 540,230 "Database" size=16 anchor=middle fill=#e6edf7
+
+line c1 150,150 290,150 stroke=#3a4a6b width=2 dash=4,6
+line c2 350,150 510,150 stroke=#3a4a6b width=2 dash=4,6
+
+circle p1 140,150 6 fill=#3cff9a
+circle p2 340,150 6 fill=#3cff9a
+circle p3 500,150 6 fill=#3cff9a
+circle p4 300,150 6 fill=#ffb84d
+
+text ok 320,290 "200 OK" size=20 weight=700 anchor=middle fill=#3cff9a
+
+fade user 0s..0.6s
+move user 0s..0.6s from=0,20
+fade server 0.3s..0.9s
+move server 0.3s..0.9s from=0,20
+fade database 0.6s..1.2s
+move database 0.6s..1.2s from=0,20
+fade lu 0.2s..0.8s
+fade ls 0.5s..1.1s
+fade ld 0.8s..1.4s
+fade c1 1s..1.5s
+fade c2 1.4s..1.9s
+
+fade p1 2.7s..2.9s
+move p1 2.8s..3.6s from=0,0 to=160,0
+hide p1 3.6s
+
+fade p2 4.1s..4.3s
+move p2 4.2s..5s from=0,0 to=160,0
+hide p2 5s
+
+fade p3 5.3s..5.5s
+move p3 5.4s..6.2s from=0,0 to=-160,0
+hide p3 6.2s
+
+fade p4 6.3s..6.5s
+move p4 6.4s..7.2s from=0,0 to=-180,0
+hide p4 7.2s
+
+fade ok 7.3s..7.8s
+
+sfx 2.8s whoosh vol=0.5
+sfx 4.2s whoosh vol=0.5
+sfx 5.4s whoosh vol=0.5
+sfx 6.4s whoosh vol=0.5
+sfx 7.3s success vol=0.6
+
+say 0.4s "A request goes to the server."
+say 3.7s "The server asks the database."
+say 5.6s "The answer comes back."
+```

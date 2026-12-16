@@ -1,5 +1,6 @@
 {
  "model": "openai/gpt-6.2-sol",
+ "prompt": "d0f643e17a57",
  "answers": {
   "hello": {
    "prompt": 1328,

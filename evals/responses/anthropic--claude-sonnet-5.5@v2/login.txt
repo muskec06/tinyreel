@@ -1,0 +1,41 @@
+```
+reel 640x360 8s bg=#0e1726 poster=5 sub=light
+rect card 190,25 260x240 r=16 fill=#1d2b4a
+text title 320,70 "Sign in" size=24 weight=700 anchor=middle fill=#ffffff in=card
+rect f1 215,92 210x36 r=8 fill=#0e1726 stroke=#35507f width=1 in=card
+text l1 228,116 "maria@example.com" size=14 fill=#8fa6cc in=card
+rect f2 215,140 210x36 r=8 fill=#0e1726 stroke=#35507f width=1 in=card
+text l2 228,164 "••••••••" size=14 fill=#8fa6cc in=card
+rect btn 215,195 210x44 r=22 fill=#3b82f6 in=card
+text btnl 320,223 "Log in" size=16 weight=700 anchor=middle fill=#ffffff in=card
+ellipse ripple 320,217 100,22 fill=#ffffff op=0.5
+circle finger 320,217 14 fill=#ffffff op=0.7 stroke=#3b82f6 width=2
+rect toast 220,272 200x42 r=21 fill=#16a34a
+icon tick 244,293 check size=20 stroke=#ffffff in=toast
+text toastt 335,299 "Welcome back" size=16 weight=700 anchor=middle fill=#ffffff in=toast
+
+move card 0s..0.8s from=0,40
+fade card 0s..0.6s
+fade f1 0.4s..0.9s
+fade f2 0.6s..1.1s
+fade btn 0.8s..1.3s
+fade btnl 0.8s..1.3s
+
+fade finger 2.2s..2.5s
+move finger 2.2s..3.2s from=140,90
+scale ripple 3.3s..4.1s 0..1 ease=out
+fade ripple 3.3s..4.1s 0.6..0
+color btn 3.3s #3b82f6>#2563eb
+color btn 4.3s #2563eb>#3b82f6
+hide finger 3.9s
+
+fade toast 4.4s..4.8s
+move toast 4.4s..5s from=0,30 ease=back
+fade title 0s..0.01s
+
+sfx 3.3s click
+sfx 4.4s success
+say 0.6s "Here is a simple login screen."
+say 3.0s "One tap, and a ripple answers."
+say 5.3s "Then a toast welcomes you back."
+```

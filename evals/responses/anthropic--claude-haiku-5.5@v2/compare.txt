@@ -1,0 +1,25 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 audio=speech
+text title 320,52 "Compare the plans" size=22 weight=700 anchor=middle
+rect cardA 70,90 220x190 r=14 fill=#1d2b4a
+text ha 180,130 "Plan A" size=24 weight=700 anchor=middle in=cardA
+text a1 100,170 "• Lower scope" size=15 in=cardA
+text a2 100,198 "• Ships in 6 weeks" size=15 in=cardA
+text a3 100,226 "• Higher upfront cost" size=15 in=cardA
+rect cardB 350,90 220x190 r=14 fill=#1d2b4a
+text hb 460,130 "Plan B" size=24 weight=700 anchor=middle fill=#3cff9a in=cardB
+text b1 380,170 "• Full scope" size=15 in=cardB
+text b2 380,198 "• Ships in 2 weeks" size=15 in=cardB
+text b3 380,226 "• Lower upfront cost" size=15 in=cardB
+rect hl 344,84 232x202 r=18 fill=none stroke=#3cff9a width=3
+hide hl 0s
+move cardA 0s..0.8s from=-40,0
+move cardB 0s..0.8s from=40,0
+fade cardA 0s..0.6s
+fade cardB 0s..0.6s
+fade title 0s..0.6s
+show hl 2.6s
+sfx 2.6s chime
+pulse hl 3s..8.5s period=1 min=0.4
+say 2.8s "Plan B wins: it has a lower upfront cost and ships in two weeks."
+```

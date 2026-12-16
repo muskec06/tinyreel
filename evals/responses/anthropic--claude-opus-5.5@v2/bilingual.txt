@@ -1,0 +1,38 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=light langs=tr,de
+
+# Card with a greeting
+rect card 170,70 300x200 r=16 fill=#1d2b4a stroke=#2e4470 width=2
+circle halo 320,125 34 fill=#25406e in=card
+icon face 320,125 user size=40 stroke=#3cff9a width=3 in=card
+text hello 320,200 "Hello!" size=40 weight=700 anchor=middle fill=#ffffff tr="Merhaba!" de="Hallo!" in=card
+text welcome 320,238 "Welcome, friend" size=18 anchor=middle fill=#9fb3d9 tr="Hoş geldin, dostum" de="Willkommen, Freund" in=card
+
+# Small accent dots
+circle d1 200,95 5 fill=#3cff9a in=card
+circle d2 440,95 5 fill=#ffcc4d in=card
+
+# Card enters
+fade card 0s..0.5s
+move card 0s..0.8s from=0,40
+
+# Parts appear in a stagger
+scale halo 0.4s..0.9s 0..1 ease=back
+fade face 0.5s..0.9s
+fade hello 0.7s..1.1s
+move hello 0.7s..1.1s from=0,20
+fade welcome 2.8s..3.2s
+move welcome 2.8s..3.2s from=0,20
+
+# Gentle life
+pulse d1 1.2s..8s period=1.2 min=0.3
+pulse d2 1.5s..8s period=1.2 min=0.3
+color hello 3s..4s #ffffff>#3cff9a
+
+# Sound
+sfx 0.4s pop
+notes 0.7s C5,E5,G5 0.15 wave=bell vol=0.4
+say 0.8s "Hello there!" tr="Merhaba!" de="Hallo!"
+say 3s "Welcome, friend. We are glad you are here." tr="Hoş geldin, dostum. Burada olduğuna sevindik." de="Willkommen, Freund. Schön, dass du hier bist."
+sfx 6.6s chime vol=0.5
+```

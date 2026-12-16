@@ -1,0 +1,7 @@
+```
+reel 400x100 5s bg=#fff
+rect bar 20,40 360x20 fill=#ddd
+rect fill 20,40 0x20 fill=#3cff9a in=bar
+scale fill 0s..5s 0..1 axis=x origin=20,40
+text t 200,65 "Uploading" size=16
+```

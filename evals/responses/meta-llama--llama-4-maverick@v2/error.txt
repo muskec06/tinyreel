@@ -1,0 +1,8 @@
+```
+reel 640x360 3s bg=#0e1726 poster=1
+rect error 220,160 200x40 r=6 fill=#fff stroke=#ddd width=2
+text t 320,180 "Error" size=16 weight=600 anchor=middle fill=#333 in=error
+move error 0.5s..0.7s from=-10,0 to=10,0 ease=inout
+color error 0.5s #fff>#ff3737 prop=fill
+say 0.5s "Check your password." voice=en-us rate=150
+```

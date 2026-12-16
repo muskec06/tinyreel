@@ -1,5 +1,6 @@
 {
  "model": "qwen/qwen3.8-flash",
+ "prompt": "d0f643e17a57",
  "answers": {
   "hello": {
    "prompt": 1466,

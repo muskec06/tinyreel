@@ -1,0 +1,49 @@
+```reel
+reel 640x360 8s bg=#060913 poster=3 audio=music
+
+# Distant stars
+circle s1 75,60 1.5 fill=#ffffff op=0.6
+circle s2 140,240 1 fill=#ffffff op=0.4
+circle s3 190,80 1.5 fill=#82b1ff op=0.7
+circle s4 260,290 1.2 fill=#ffffff op=0.5
+circle s5 380,45 1.5 fill=#ffffff op=0.6
+circle s6 480,95 1 fill=#ffe082 op=0.5
+circle s7 540,260 1.5 fill=#ffffff op=0.7
+circle s8 580,140 1.2 fill=#82b1ff op=0.4
+circle s9 105,170 1.2 fill=#ffffff op=0.3
+circle s10 460,220 1.5 fill=#ffffff op=0.5
+
+pulse s1 0s..8s period=2.4 min=0.2
+pulse s3 0s..8s period=3.1 min=0.3
+pulse s7 0s..8s period=2.8 min=0.2
+
+# Orbit trajectory
+circle orbit 320,165 105 fill=none stroke=#37474f width=1.5 dash=4,6 op=0.5
+
+# Central Sun
+circle sun_aura 320,165 44 fill=#ff9800 op=0.18
+circle sun_glow 320,165 28 fill=#ffb74d op=0.35
+circle sun 320,165 18 fill=#fff3e0
+pulse sun_aura 0s..8s period=2.6 min=0.1
+pulse sun_glow 0s..8s period=2.6 min=0.2
+
+# Orbiting Planet
+circle planet_glow 320,60 13 fill=#00e5ff op=0.25
+circle planet 320,60 7.5 fill=#4fc3f7
+circle planet_core 318,58 3.5 fill=#e0f7fa
+
+# Smooth 8-second 360-degree orbit around the sun
+spin planet_glow 0s..8s 360 origin=320,165 ease=linear
+spin planet 0s..8s 360 origin=320,165 ease=linear
+spin planet_core 0s..8s 360 origin=320,165 ease=linear
+
+# Ambient soft melody
+tone 0.4s C3 3.4 wave=sine vol=0.25
+tone 3.8s G2 3.8 wave=sine vol=0.22
+
+notes 0.4s C4,E4,G4,B4,C5,G4,E4,B4 0.42 wave=sine vol=0.32
+notes 3.8s A4,C5,E5,G5,E5,C5,G4,C4 0.42 wave=sine vol=0.3
+
+# Subtitle
+sub 0.8s..7.2s "A quiet journey around the sun"
+```

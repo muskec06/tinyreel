@@ -1,0 +1,50 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=2 sub=light font="Inter, sans-serif"
+
+# Header
+text title 320,44 "Get Started in 3 Steps" size=18 weight=700 anchor=middle fill=#f8fafc
+fade title 0.1s..0.5s
+move title 0.1s..0.5s from=0,-12
+
+# Step 1 Card
+rect card1 40,75 170x190 r=12 fill=#1e293b stroke=#334155 width=1
+circle num1_bg 125,118 20 fill=#2563eb in=card1
+text num1 125,124 "1" size=16 weight=700 anchor=middle fill=#ffffff in=card1
+text t1_title 125,168 "Create Profile" size=14 weight=600 anchor=middle fill=#f1f5f9 in=card1
+text t1_desc 125,192 "Sign up in seconds" size=11 anchor=middle fill=#94a3b8 in=card1
+icon ic1 125,226 user size=22 stroke=#60a5fa in=card1
+
+fade card1 0.5s..0.8s
+move card1 0.5s..1.0s from=0,35 ease=back
+sfx 0.5s pop
+say 0.6s "Step one: create your profile."
+
+# Step 2 Card
+rect card2 235,75 170x190 r=12 fill=#1e293b stroke=#334155 width=1
+circle num2_bg 320,118 20 fill=#7c3aed in=card2
+text num2 320,124 "2" size=16 weight=700 anchor=middle fill=#ffffff in=card2
+text t2_title 320,168 "Connect Data" size=14 weight=600 anchor=middle fill=#f1f5f9 in=card2
+text t2_desc 320,192 "Link your workspace" size=11 anchor=middle fill=#94a3b8 in=card2
+icon ic2 320,226 cloud size=22 stroke=#c084fc in=card2
+
+fade card2 2.4s..2.7s
+move card2 2.4s..2.9s from=0,35 ease=back
+sfx 2.4s pop
+say 2.5s "Step two: connect your workspace."
+
+# Step 3 Card
+rect card3 430,75 170x190 r=12 fill=#1e293b stroke=#334155 width=1
+circle num3_bg 515,118 20 fill=#059669 in=card3
+text num3 515,124 "3" size=16 weight=700 anchor=middle fill=#ffffff in=card3
+text t3_title 515,168 "Ready to Launch" size=14 weight=600 anchor=middle fill=#f1f5f9 in=card3
+text t3_desc 515,192 "Explore live results" size=11 anchor=middle fill=#94a3b8 in=card3
+icon ic3 515,226 check size=22 stroke=#34d399 in=card3
+
+fade card3 4.4s..4.7s
+move card3 4.4s..4.9s from=0,35 ease=back
+sfx 4.4s pop
+say 4.5s "Step three: launch and see results."
+
+# Completion fanfare
+sfx 6.3s success
+```

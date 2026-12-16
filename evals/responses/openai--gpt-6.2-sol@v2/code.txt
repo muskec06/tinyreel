@@ -1,0 +1,11 @@
+reel 640x360 8s bg=#0e1726 poster=4 font="Inter, sans-serif"
+text title 72,60 "Three lines of Python" size=26 weight=700 fill=#f1f5ff
+rect editor 72,82 496x156 r=14 fill=#17253d
+code snippet 96,119 "numbers = [2, 4, 6]\ntotal = sum(numbers)\nprint(total)" size=21 lh=1.65 lang=python
+type snippet 0.4s..3.5s cursor
+rect output 72,252 496x48 r=10 fill=#123a36
+text label 96,282 "OUTPUT" size=13 weight=700 fill=#8de5ce in=output
+text value 178,284 "12" size=25 weight=700 font=mono fill=#e0fff6 in=output
+fade output 3.6s..3.9s
+move output 3.6s..3.9s from=0,10
+say 3.95s "This prints twelve: the sum of two, four, and six."

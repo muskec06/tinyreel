@@ -1,0 +1,41 @@
+```
+reel 640x360 10s bg=#0e1726 poster=9
+text head 320,60 "Get started in 3 steps" size=26 weight=700 anchor=middle fill=#ffffff
+fade head 0s..0.6s
+move head 0s..0.6s from=0,-15
+
+rect c1 30,100 180x150 r=14 fill=#1d2b4a
+circle n1 60,128 16 fill=#3cff9a in=c1
+text n1t 60,134 "1" size=18 weight=700 anchor=middle fill=#0e1726 in=c1
+icon i1 120,270 user size=48 stroke=#ffffff in=c1
+text t1 120,230 "Sign up" size=20 weight=600 anchor=middle fill=#ffffff in=c1
+move i1 0s..0.01s from=0,-100
+fade c1 1s..1.5s
+move c1 1s..1.5s from=0,30
+sfx 1s pop
+say 1.2s "Step one: create your account."
+
+rect c2 230,100 180x150 r=14 fill=#1d2b4a
+circle n2 260,128 16 fill=#3cff9a in=c2
+text n2t 260,134 "2" size=18 weight=700 anchor=middle fill=#0e1726 in=c2
+icon i2 320,270 mail size=48 stroke=#ffffff in=c2
+text t2 320,230 "Invite team" size=20 weight=600 anchor=middle fill=#ffffff in=c2
+move i2 0s..0.01s from=0,-100
+fade c2 3.6s..4.1s
+move c2 3.6s..4.1s from=0,30
+sfx 3.6s pop
+say 3.8s "Step two: invite your team."
+
+rect c3 430,100 180x150 r=14 fill=#1d2b4a
+circle n3 460,128 16 fill=#3cff9a in=c3
+text n3t 460,134 "3" size=18 weight=700 anchor=middle fill=#0e1726 in=c3
+icon i3 520,270 chart size=48 stroke=#ffffff in=c3
+text t3 520,230 "Launch" size=20 weight=600 anchor=middle fill=#ffffff in=c3
+move i3 0s..0.01s from=0,-100
+fade c3 6.2s..6.7s
+move c3 6.2s..6.7s from=0,30
+sfx 6.2s pop
+say 6.4s "Step three: launch your first project."
+
+sfx 8.9s success
+```

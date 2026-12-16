@@ -1,0 +1,28 @@
+```
+reel 640x360 8s bg=#0b1020 poster=2 audio=music
+circle s1 60,50 2 fill=#fff op=0.7
+circle s2 150,300 1.5 fill=#fff op=0.5
+circle s3 560,70 2 fill=#fff op=0.8
+circle s4 590,280 1.5 fill=#fff op=0.6
+circle s5 90,190 1.5 fill=#fff op=0.4
+circle s6 500,180 1 fill=#fff op=0.5
+pulse s1 0s..8s period=2 min=0.3
+pulse s3 0s..8s period=3 min=0.3
+pulse s5 0s..8s period=2.5 min=0.2
+circle orbit 320,170 120 stroke=#3a4a78 width=1 dash=4,6
+circle glow 320,170 52 fill=#ffb703 op=0.2
+circle sun 320,170 30 fill=#ffc83d
+circle planet 440,170 11 fill=#4cc9f0
+circle crater 444,166 3 fill=#2a8fb3 in=planet
+fade orbit 0s..1s
+scale sun 0s..1s 0..1 ease=back
+fade glow 0s..1s
+pulse glow 1s..8s period=2 min=0.4
+fade planet 0.5s..1.2s
+spin planet 0s..8s 360 origin=320,170 ease=linear
+notes 0s C5,E5,G5,E5,A4,C5,E5,C5,F4,A4,C5,A4,G4,B4,D5,- 0.5 wave=sine vol=0.35
+tone 0s C3 4 wave=sine vol=0.15
+tone 4s F3 2 wave=sine vol=0.15
+tone 6s G3 2 wave=sine vol=0.15
+sub 0.5s..7.5s "One orbit every 8 seconds"
+```

@@ -1,0 +1,91 @@
+reel 640x360 16s bg=#0e1726 poster=5 sub=light font="Inter, sans-serif"
+text title 320,44 "Ohm’s law" anchor=middle size=30 weight=700 fill=#f2f7ff
+text formula 320,85 "V = I × R" anchor=middle size=32 weight=700 fill=#8eeaff
+
+path wire "M172 160 V126 H468 V145 M468 207 V230 H172 V184" fill=none stroke=#8295b0 width=4 cap=round join=round
+line positivePlate 149,160 195,160 stroke=#ffcc75 width=5 cap=round
+line negativePlate 158,184 186,184 stroke=#ffcc75 width=5 cap=round
+text plus 134,166 "+" size=18 anchor=middle fill=#ffcc75
+text minus 134,189 "−" size=18 anchor=middle fill=#ffcc75
+text batteryLabel 111,217 "Battery" size=15 anchor=middle fill=#ffcc75
+path resistor "M468 145 L457 152 L479 161 L457 171 L479 181 L457 191 L479 200 L468 207" fill=none stroke=#ffcc75 width=4 cap=round join=round
+text resistorLabel 494,181 "Resistor" size=15 fill=#ffcc75
+
+text current 320,171 "I  •  Current" anchor=middle size=19 weight=700 fill=#67e8b7
+text direction 320,194 "Conventional flow: + to −" anchor=middle size=13 fill=#c0cce0
+fade current 3.8s..4.2s
+fade direction 3.8s..4.2s
+
+text key 320,263 "V  Voltage (volts)    •    I  Current (amps)    •    R  Resistance (ohms)" anchor=middle size=14 fill=#c0cce0
+text example 320,302 "6 V ÷ 3 Ω = 2 A" anchor=middle size=23 weight=700 fill=#8eeaff
+fade example 10.7s..11.2s
+move example 10.7s..11.2s from=0,10
+
+circle topA 172,126 5 fill=#67e8b7
+circle bottomA 468,230 5 fill=#67e8b7
+move topA 3.8s..6.2s to=296,0 ease=linear
+move bottomA 3.8s..6.2s to=-296,0 ease=linear
+fade topA 3.8s..4s
+fade bottomA 3.8s..4s
+hide topA 6.2s
+hide bottomA 6.2s
+
+circle topB 172,126 5 fill=#67e8b7
+circle bottomB 468,230 5 fill=#67e8b7
+move topB 5.4s..7.8s to=296,0 ease=linear
+move bottomB 5.4s..7.8s to=-296,0 ease=linear
+fade topB 5.4s..5.6s
+fade bottomB 5.4s..5.6s
+hide topB 7.8s
+hide bottomB 7.8s
+
+circle topC 172,126 5 fill=#67e8b7
+circle bottomC 468,230 5 fill=#67e8b7
+move topC 7s..9.4s to=296,0 ease=linear
+move bottomC 7s..9.4s to=-296,0 ease=linear
+fade topC 7s..7.2s
+fade bottomC 7s..7.2s
+hide topC 9.4s
+hide bottomC 9.4s
+
+circle topD 172,126 5 fill=#67e8b7
+circle bottomD 468,230 5 fill=#67e8b7
+move topD 8.6s..11s to=296,0 ease=linear
+move bottomD 8.6s..11s to=-296,0 ease=linear
+fade topD 8.6s..8.8s
+fade bottomD 8.6s..8.8s
+hide topD 11s
+hide bottomD 11s
+
+circle topE 172,126 5 fill=#67e8b7
+circle bottomE 468,230 5 fill=#67e8b7
+move topE 10.2s..12.6s to=296,0 ease=linear
+move bottomE 10.2s..12.6s to=-296,0 ease=linear
+fade topE 10.2s..10.4s
+fade bottomE 10.2s..10.4s
+hide topE 12.6s
+hide bottomE 12.6s
+
+circle topF 172,126 5 fill=#67e8b7
+circle bottomF 468,230 5 fill=#67e8b7
+move topF 11.8s..14.2s to=296,0 ease=linear
+move bottomF 11.8s..14.2s to=-296,0 ease=linear
+fade topF 11.8s..12s
+fade bottomF 11.8s..12s
+hide topF 14.2s
+hide bottomF 14.2s
+
+circle topG 172,126 5 fill=#67e8b7
+circle bottomG 468,230 5 fill=#67e8b7
+move topG 13.4s..15.8s to=296,0 ease=linear
+move bottomG 13.4s..15.8s to=-296,0 ease=linear
+fade topG 13.4s..13.6s
+fade bottomG 13.4s..13.6s
+hide topG 15.8s
+hide bottomG 15.8s
+
+say 0.3s "The battery supplies voltage across the resistor." rate=155
+say 3.8s "The green dots show current flowing around the loop." rate=155
+say 7.5s "Voltage equals current times resistance." rate=150
+sfx 10.8s chime vol=0.2
+say 11.1s "Six volts divided by three ohms gives two amps." rate=150

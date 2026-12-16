@@ -1,0 +1,12 @@
+reel 640x360 8s bg=#0e1726 poster=6 sub=light font="Inter, sans-serif"
+
+text title 320,52 "Monthly Values" size=24 weight=700 anchor=middle fill=#e2e8f0
+move title 0s..0.8s from=0,-20 ease=out
+fade title 0s..0.6s
+
+line yaxis 80,70 80,280 stroke=#334155 width=2
+draw yaxis 0s..0.5s
+line base 80,280 560,280 stroke=#334155 width=2
+draw base 0s..0.5s
+
+line g1

@@ -1,0 +1,46 @@
+```
+reel 640x360 8.5s bg=#0e1726 poster=3 sub=light
+
+# timeline rail
+line tl 80,180 560,180 stroke=#2a3b5c width=3 cap=round
+draw tl 0s..0.8s
+
+text title 320,58 "Our journey" size=20 weight=700 anchor=middle fill=#e8f0ff
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,-10
+
+# 2020
+rect g1 100,120 80x120 fill=none
+circle d1 140,180 10 fill=#3cff9a in=g1
+text y1 140,145 "2020" size=22 weight=700 anchor=middle fill=#e8f0ff in=g1
+text l1 140,212 "First launch" size=14 anchor=middle fill=#8fa3c8 in=g1
+fade g1 0.8s..1.2s
+move g1 0.8s..1.3s from=0,14
+scale d1 0.8s..1.3s 0..1 ease=back
+
+# 2022
+rect g2 280,120 80x120 fill=none
+circle d2 320,180 10 fill=#4aa8ff in=g2
+text y2 320,145 "2022" size=22 weight=700 anchor=middle fill=#e8f0ff in=g2
+text l2 320,212 "Ten thousand users" size=14 anchor=middle fill=#8fa3c8 in=g2
+fade g2 3.2s..3.6s
+move g2 3.2s..3.7s from=0,14
+scale d2 3.2s..3.7s 0..1 ease=back
+
+# 2024
+rect g3 460,120 80x120 fill=none
+circle d3 500,180 10 fill=#ffb347 in=g3
+text y3 500,145 "2024" size=22 weight=700 anchor=middle fill=#e8f0ff in=g3
+text l3 500,212 "Going global" size=14 anchor=middle fill=#8fa3c8 in=g3
+fade g3 5.5s..5.9s
+move g3 5.5s..6.0s from=0,14
+scale d3 5.5s..6.0s 0..1 ease=back
+
+sfx 0.8s pop
+sfx 3.2s pop
+sfx 5.5s pop
+
+say 0.9s "In 2020, we started small."
+say 3.3s "By 2022, ten thousand users."
+say 5.6s "And in 2024, we went global."
+```

@@ -1,0 +1,48 @@
+```reel
+reel 640x360 4s bg=#0b1120 poster=2 audio=music font="Inter, sans-serif"
+
+# Audio: ascending arpeggio resolving to a bright chord & success chime
+notes 0.4s C5,E5,G5,B5 0.3 wave=tri vol=0.6
+tone 1.6s C6 1.5 wave=sine vol=0.7
+sfx 1.6s success
+
+# Background ripple rings for each ascending note
+circle glow 320,150 50 fill=#10b981 op=0
+circle r1 320,150 50 fill=none stroke=#38bdf8 width=3 op=0
+circle r2 320,150 50 fill=none stroke=#60a5fa width=3 op=0
+circle r3 320,150 50 fill=none stroke=#818cf8 width=3 op=0
+circle r4 320,150 50 fill=none stroke=#a78bfa width=3 op=0
+
+# Central badge and check mark
+circle frame 320,150 50 fill=#131d31 stroke=#334155 width=4
+path check "M302 151 L315 164 L342 136" fill=none stroke=#34d399 width=6 cap=round join=round
+text label 320,238 "Complete" size=22 weight=700 fill=#f1f5f9 anchor=middle op=0
+
+# Intro badge animation
+fade frame 0s..0.4s
+scale frame 0s..0.5s 0.6..1 ease=back
+
+# Visual pulses timed to the rising melody steps
+fade r1 0.4s..0.7s 0.8..0
+scale r1 0.4s..0.8s 1..1.4
+
+fade r2 0.7s..1.0s 0.8..0
+scale r2 0.7s..1.1s 1..1.4
+
+fade r3 1.0s..1.3s 0.8..0
+scale r3 1.0s..1.4s 1..1.4
+
+fade r4 1.3s..1.6s 0.8..0
+scale r4 1.3s..1.7s 1..1.4
+
+# Resolution: glow burst, frame turns green, check mark draws
+color frame 1.6s..1.9s #10b981 prop=stroke
+fade glow 1.6s..2.0s 0.3..0
+scale glow 1.6s..2.2s 1..1.6
+
+draw check 1.6s..2.3s
+scale check 1.6s..2.1s 0.8..1 ease=back
+
+fade label 1.8s..2.2s
+move label 1.8s..2.3s from=0,15
+```

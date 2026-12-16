@@ -1,0 +1,45 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3
+
+# Housing and pole
+rect pole 308,300 24x20 fill=#2a3550
+rect box 260,18 120x290 r=22 fill=#1b2233 stroke=#3a4766 width=3
+rect visor 250,18 140x8 r=4 fill=#3a4766
+
+# Unlit lamps
+circle redOff 320,68 38 fill=#3a1414
+circle yelOff 320,163 38 fill=#3a3110
+circle grnOff 320,258 38 fill=#0f3320
+
+# Lit lamps with glow (hidden until switched on)
+circle redGlow 320,68 52 fill=#ff3b3b op=0.25
+circle redOn 320,68 38 fill=#ff3b3b in=redGlow
+circle yelGlow 320,163 52 fill=#ffc93b op=0.25
+circle yelOn 320,163 38 fill=#ffc93b in=yelGlow
+circle grnGlow 320,258 52 fill=#3cff7a op=0.25
+circle grnOn 320,258 38 fill=#3cff7a in=grnGlow
+
+# Housing slides in
+fade box 0s..0.4s
+fade visor 0s..0.4s
+
+# Red: 0.5s to 2.5s
+show redGlow 0.5s
+hide redGlow 2.5s
+sfx 0.5s click
+
+# Yellow: 2.5s to 4.5s
+show yelGlow 2.5s
+hide yelGlow 4.5s
+sfx 2.5s click
+
+# Green: 4.5s to 6.5s
+show grnGlow 4.5s
+hide grnGlow 6.5s
+sfx 4.5s click
+
+# Captions
+sub 0.5s..2.5s "Red: stop"
+sub 2.5s..4.5s "Yellow: get ready"
+sub 4.5s..6.5s "Green: go"
+```

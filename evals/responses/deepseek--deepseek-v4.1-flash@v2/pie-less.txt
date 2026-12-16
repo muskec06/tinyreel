@@ -1,0 +1,23 @@
+```
+reel 640x360 9s bg=#0e1726 poster=3
+text title 320,68 "Where does our water go?" size=26 weight=700 fill=#eaf2ff anchor=middle
+rect track 80,160 480x56 r=10 fill=#1d2b4a
+rect fillbar 80,160 336x56 r=10 fill=#38bdf8
+text lbl 100,194 "FARMING" size=18 weight=700 fill=#0e1726
+line mark 416,148 416,228 stroke=#eaf2ff width=2 dash=5,6 op=0.6
+text pct 416,140 "70%" size=34 weight=700 fill=#7dd3fc anchor=middle
+
+move title 0s..0.6s from=0,16
+fade title 0s..0.6s
+fade track 0.3s..0.9s
+scale fillbar 0.8s..3s 0..1 axis=x origin=80,188 ease=out
+fade lbl 1s..1.6s
+fade mark 2.6s..3.2s
+move pct 2.6s..3.2s from=0,10
+fade pct 2.6s..3.2s
+
+sfx 0.8s whoosh vol=0.4
+sfx 2.9s chime vol=0.5
+say 0.8s "Seventy percent of the world's water is used to grow food."
+say 5.6s "The rest covers homes, industry and energy."
+```

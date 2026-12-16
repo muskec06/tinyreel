@@ -1,0 +1,57 @@
+```
+reel 640x360 9s bg=#0e1726 poster=7.5 sub=light font="Inter, sans-serif"
+
+# Header
+text title 320,60 "Get started in 3 steps" size=26 weight=700 fill=#ffffff anchor=middle
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-15
+
+# Connectors between cards
+line link1 210,185 235,185 stroke=#3a4d75 width=3 cap=round dash=4,4
+line link2 405,185 430,185 stroke=#3a4d75 width=3 cap=round dash=4,4
+draw link1 2.5s..2.9s
+draw link2 4.7s..5.1s
+
+# Card 1
+rect card1 40,100 170x170 r=14 fill=#1d2b4a stroke=#2f4470 width=1.5
+circle num1 125,150 22 fill=#3c8cff in=card1
+text n1 125,158 "1" size=22 weight=700 fill=#ffffff anchor=middle in=card1
+text h1 125,208 "Create account" size=17 weight=700 fill=#ffffff anchor=middle in=card1
+text d1 125,234 "Sign up with email" size=13 fill=#9fb0d0 anchor=middle in=card1
+fade card1 0.6s..1.1s
+move card1 0.6s..1.3s from=0,20
+scale num1 0.9s..1.4s 0..1 ease=back
+sfx 0.7s pop
+sub 0.8s..2.6s "Step 1: Create your account."
+
+# Card 2
+rect card2 235,100 170x170 r=14 fill=#1d2b4a stroke=#2f4470 width=1.5
+circle num2 320,150 22 fill=#a05cff in=card2
+text n2 320,158 "2" size=22 weight=700 fill=#ffffff anchor=middle in=card2
+text h2 320,208 "Set up profile" size=17 weight=700 fill=#ffffff anchor=middle in=card2
+text d2 320,234 "Add name and photo" size=13 fill=#9fb0d0 anchor=middle in=card2
+fade card2 2.8s..3.3s
+move card2 2.8s..3.5s from=0,20
+scale num2 3.1s..3.6s 0..1 ease=back
+sfx 2.9s pop
+sub 3.0s..4.8s "Step 2: Set up your profile."
+
+# Card 3
+rect card3 430,100 170x170 r=14 fill=#1d2b4a stroke=#2f4470 width=1.5
+circle num3 515,150 22 fill=#3cff9a in=card3
+text n3 515,158 "3" size=22 weight=700 fill=#0e1726 anchor=middle in=card3
+text h3 515,208 "Invite team" size=17 weight=700 fill=#ffffff anchor=middle in=card3
+text d3 515,234 "Work together" size=13 fill=#9fb0d0 anchor=middle in=card3
+fade card3 5.0s..5.5s
+move card3 5.0s..5.7s from=0,20
+scale num3 5.3s..5.8s 0..1 ease=back
+sfx 5.1s pop
+sub 5.2s..7.0s "Step 3: Invite your team."
+
+# Finish
+icon done 320,300 check size=28 stroke=#3cff9a
+fade done 7.2s..7.6s
+scale done 7.2s..7.7s 0..1 ease=back
+sfx 7.2s success vol=0.6
+sub 7.4s..8.8s "You're all set!"
+```

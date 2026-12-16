@@ -1,0 +1,28 @@
+```
+reel 640x360 16s bg=#0e1726 poster=5 sub=light
+rect panel 40,30 560x130 r=12 fill=#16213a
+code py 70,70 "names = ['Ada', 'Linus', 'Grace']\nfor n in names:\n    print('Hi', n)" size=20 lh=1.5 lang=python
+rect out 40,190 560x110 r=12 fill=#0a1020 stroke=#2a3a5e width=1
+text lbl 64,212 "output" size=12 weight=700 fill=#6f84b3 in=out
+text o1 70,242 "Hi Ada" size=20 font=mono fill=#3cff9a in=out
+text o2 70,266 "Hi Linus" size=20 font=mono fill=#3cff9a in=out
+text o3 70,290 "Hi Grace" size=20 font=mono fill=#3cff9a in=out
+
+fade panel 0s..0.5s
+move panel 0s..0.6s from=0,-20
+type py 0.6s..4s cursor
+sfx 0.5s click
+
+fade out 7.6s..8.2s
+move out 7.6s..8.2s from=0,20
+fade o1 11.6s..11.8s
+fade o2 12.6s..12.8s
+fade o3 13.6s..13.8s
+sfx 11.6s pop
+sfx 12.6s pop
+sfx 13.6s pop
+
+say 4.2s "This loop walks through the list of names."
+say 7.6s "For each name, print shows a greeting."
+say 10.4s "So the output is three lines: Hi Ada, Hi Linus, and Hi Grace."
+```

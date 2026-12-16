@@ -1,0 +1,52 @@
+```
+reel 640x360 7.5s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+
+# Card holding the progress UI
+rect card 100,100 440x150 r=14 fill=#1d2b4a
+icon up 140,140 cloud size=36 stroke=#6cb6ff in=card
+text label 170,148 "Uploading" size=22 weight=700 fill=#ffffff in=card
+text done 170,148 "Complete" size=22 weight=700 fill=#3cff9a in=card
+
+# Bar track and fill
+rect track 120,185 400x24 r=12 fill=#0e1726 in=card
+rect bar 120,185 400x24 r=12 fill=#3cff9a in=card
+
+# Percentage readouts (one per step)
+text p0 520,148 "0%" size=22 weight=700 anchor=end fill=#ffffff in=card
+text p20 520,148 "20%" size=22 weight=700 anchor=end fill=#ffffff in=card
+text p40 520,148 "40%" size=22 weight=700 anchor=end fill=#ffffff in=card
+text p60 520,148 "60%" size=22 weight=700 anchor=end fill=#ffffff in=card
+text p80 520,148 "80%" size=22 weight=700 anchor=end fill=#ffffff in=card
+text p100 520,148 "100%" size=22 weight=700 anchor=end fill=#3cff9a in=card
+
+# Card entrance
+fade card 0s..0.4s
+move card 0s..0.5s from=0,20
+
+# Bar fills from the left edge over 5 s
+scale bar 0.5s..5.5s 0..1 axis=x origin=120,197 ease=linear
+
+# Step the percentage text in sync with the bar
+hide p0 1.5s
+show p20 1.5s
+hide p20 2.5s
+show p40 2.5s
+hide p40 3.5s
+show p60 3.5s
+hide p60 4.5s
+show p80 4.5s
+hide p80 5.5s
+show p100 5.5s
+
+# Label blinks while uploading, then swaps to Complete
+pulse label 0.5s..5.5s period=1 min=0.4
+hide label 5.5s
+show done 5.5s
+scale done 5.5s..5.9s 0.6..1 ease=back
+
+# Sound
+sfx 0.5s whoosh vol=0.5
+sfx 5.5s success
+say 0.4s "Uploading your file."
+say 5.8s "Upload complete."
+```

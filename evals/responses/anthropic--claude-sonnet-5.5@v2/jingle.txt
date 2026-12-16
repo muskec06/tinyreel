@@ -1,0 +1,18 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.5 audio=music
+circle badge 320,160 70 fill=#1d2b4a stroke=#3cff9a width=4
+icon check 320,160 check size=80 stroke=#3cff9a width=6 in=badge
+text title 320,280 "All done!" size=28 weight=700 anchor=middle fill=#ffffff
+
+fade title 2.6s..3.2s
+move title 2.6s..3.2s from=0,15
+scale badge 2.2s..2.9s 0..1 ease=back
+draw check 2.6s..3.4s ease=out
+
+notes 0.2s C5,E5,G5,-,C6 0.4 wave=tri vol=0.7
+notes 0.2s C4,-,G4,-,C5 0.4 wave=sine vol=0.4
+tone 2.6s C6 0.2 wave=bell vol=0.5
+tone 2.8s E6 0.2 wave=bell vol=0.5
+tone 3s G6 0.8 wave=bell vol=0.5
+sfx 2.6s success vol=0.4
+```

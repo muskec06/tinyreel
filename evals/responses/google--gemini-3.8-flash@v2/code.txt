@@ -1,0 +1,26 @@
+```reel
+reel 640x360 7.5s bg=#0d1117 font="Inter, sans-serif"
+
+rect win 110,35 420x210 r=10 fill=#161b22 stroke=#30363d width=1
+circle dot_r 130,52 4 fill=#ff5f56 in=win
+circle dot_y 144,52 4 fill=#ffbd2e in=win
+circle dot_g 158,52 4 fill=#27c93f in=win
+text tab 320,56 "script.py" size=11 fill=#8b949e anchor=middle in=win
+
+code py 130,80 "numbers = [1, 2, 3]\ndoubled = [n * 2 for n in numbers]\nprint(doubled)" size=13 lh=1.6 in=win
+
+rect out 130,190 380x36 r=6 fill=#090d13 stroke=#238636 width=1
+icon out_icon 148,208 check size=14 stroke=#3fb950 in=out
+text out_val 166,213 "[2, 4, 6]" size=13 fill=#3fb950 font=mono weight=600 in=out
+
+move win 0s..0.6s from=0,30 ease=out
+fade win 0s..0.4s
+
+type py 0.6s..3.2s cursor
+
+fade out 3.6s..3.9s
+move out 3.6s..3.9s from=0,8 ease=out
+sfx 3.6s pop
+
+say 3.5s "This list comprehension doubles each number, printing two, four, six."
+```

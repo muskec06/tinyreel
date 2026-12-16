@@ -1,0 +1,64 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 font="Inter, sans-serif"
+
+# title + baseline
+text title 320,44 "Monthly sales" size=22 weight=700 fill=#e8eefc anchor=middle
+line axis 120,290 520,290 stroke=#2a3b5c width=2
+
+# bars (grow from the baseline)
+rect b1 140,190 60x100 r=6 fill=#3b6ea8
+rect b2 240,140 60x150 r=6 fill=#3b6ea8
+rect b3 340,215 60x75  r=6 fill=#3b6ea8
+rect b4 440,90  60x200 r=6 fill=#3b6ea8
+
+# month labels
+text m1 170,310 "Jan" size=14 fill=#8fa3c8 anchor=middle
+text m2 270,310 "Feb" size=14 fill=#8fa3c8 anchor=middle
+text m3 370,310 "Mar" size=14 fill=#8fa3c8 anchor=middle
+text m4 470,310 "Apr" size=14 fill=#8fa3c8 anchor=middle
+
+# value labels
+text v1 170,180 "12" size=16 weight=700 fill=#cfe0ff anchor=middle
+text v2 270,130 "18" size=16 weight=700 fill=#cfe0ff anchor=middle
+text v3 370,205 "9"  size=16 weight=700 fill=#cfe0ff anchor=middle
+text v4 470,80  "24" size=16 weight=700 fill=#cfe0ff anchor=middle
+
+# entrance
+fade title 0.1s..0.5s
+move title 0.1s..0.6s from=0,-12
+fade axis 0.2s..0.6s
+fade m1 0.3s..0.7s
+fade m2 0.3s..0.7s
+fade m3 0.3s..0.7s
+fade m4 0.3s..0.7s
+
+# bars grow one after another
+scale b1 0.5s..1.0s 0..1 axis=y origin=170,290
+scale b2 1.0s..1.5s 0..1 axis=y origin=270,290
+scale b3 1.5s..2.0s 0..1 axis=y origin=370,290
+scale b4 2.0s..2.5s 0..1 axis=y origin=470,290
+
+# values pop in as each bar lands
+fade v1 1.0s..1.3s
+move v1 1.0s..1.3s from=0,8
+fade v2 1.5s..1.8s
+move v2 1.5s..1.8s from=0,8
+fade v3 2.0s..2.3s
+move v3 2.0s..2.3s from=0,8
+fade v4 2.5s..2.8s
+move v4 2.5s..2.8s from=0,8
+
+# April wins
+color b4 2.6s #3b6ea8>#3cff9a
+color v4 2.6s #cfe0ff>#3cff9a
+pulse v4 2.8s..7s period=1 min=0.6
+
+# sound
+sfx 1.0s pop
+sfx 1.5s pop
+sfx 2.0s pop
+sfx 2.5s pop
+sfx 2.6s success
+say 0.3s "Here are four months of sales."
+say 2.9s "April was the best month, with 24."
+```

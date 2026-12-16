@@ -1,0 +1,54 @@
+```reel
+reel 640x360 5.5s bg=#0b1120 poster=2 font="Inter, sans-serif"
+
+# Card container
+rect card 200,76 240x192 r=16 fill=#1e293b stroke=#334155 width=1
+circle av 320,104 16 fill=#334155 in=card
+icon user_ic 320,104 user size=18 stroke=#94a3b8 in=card
+
+# Inputs
+rect in1 224,130 192x28 r=6 fill=#0f172a stroke=#334155 width=1 in=card
+text in1_t 236,148 "alex@example.com" size=11 fill=#94a3b8 in=card
+
+rect in2 224,166 192x28 r=6 fill=#0f172a stroke=#334155 width=1 in=card
+text in2_t 236,186 "••••••••••••" size=14 fill=#64748b in=card
+
+# Login button
+rect btn 224,204 192x36 r=8 fill=#3b82f6 in=card
+text btn_t 320,227 "Sign In" size=13 weight=600 anchor=middle fill=#ffffff in=card
+
+# Card entrance
+fade card 0s..0.5s
+move card 0s..0.6s from=0,25 ease=out
+
+# Ripple on button tap
+circle rip 320,222 6 fill=#93c5fd op=0
+scale rip 1.3s..1.8s 8 ease=out
+fade rip 1.3s..1.35s 0.45
+fade rip 1.45s..1.8s 0
+
+# Cursor
+path cur 390,300 "M0,0 L0,16 L4,12 L7,18 L9.5,17 L6.5,11 L12,11 Z" fill=#ffffff stroke=#0f172a width=1.5
+move cur 0.4s..1.2s to=-70,-78 ease=out
+scale cur 1.25s..1.35s 0.85
+scale cur 1.35s..1.45s 1.0 ease=back
+move cur 1.55s..2.2s to=-40,60 ease=in
+fade cur 1.7s..2.2s 0
+
+# Button tap feedback
+scale btn 1.28s..1.36s 0.96
+scale btn 1.36s..1.55s 1.0 ease=back
+color btn 1.28s..1.38s #3b82f6>#2563eb
+color btn 1.55s..1.75s #2563eb>#3b82f6
+sfx 1.3s click
+
+# Toast notification
+rect toast 200,18 240x42 r=21 fill=#0f172a stroke=#22c55e width=1.5
+icon chk 224,39 check size=18 stroke=#22c55e width=2.5 in=toast
+text toast_t 244,44 "Welcome back, Alex!" size=13 weight=600 fill=#f8fafc in=toast
+
+move toast 1.9s..2.4s from=0,-45 ease=back
+fade toast 1.9s..2.2s
+sfx 1.95s success
+say 2.0s "Welcome back, Alex!"
+```

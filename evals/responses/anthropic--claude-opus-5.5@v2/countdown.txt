@@ -1,0 +1,41 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3.8
+
+# Ring behind the numbers
+circle ring 320,165 90 fill=none stroke=#2c3e66 width=6
+fade ring 0s..0.4s
+
+# Countdown numbers, each pops in, then disappears
+text n3 320,205 "3" size=120 weight=800 anchor=middle fill=#ffffff
+text n2 320,205 "2" size=120 weight=800 anchor=middle fill=#ffffff
+text n1 320,205 "1" size=120 weight=800 anchor=middle fill=#ffffff
+
+scale n3 0.5s..0.8s 0..1 ease=back
+hide n3 1.45s
+scale n2 1.5s..1.8s 0..1 ease=back
+hide n2 2.45s
+scale n1 2.5s..2.8s 0..1 ease=back
+hide n1 3.45s
+
+# Ring flashes with each beat
+color ring 0.5s..1.4s #ffcc33>#2c3e66 prop=stroke
+
+# Go!
+text go 320,200 "Go!" size=110 weight=900 anchor=middle fill=#3cff9a
+scale go 3.5s..3.9s 0..1 ease=back
+scale ring 3.5s..3.9s 1..1.25 ease=back
+fade ring 3.5s..3.9s 1..0
+
+# Sounds
+sfx 0.5s beep
+sfx 1.5s beep
+sfx 2.5s beep
+tone 3.5s C6 0.5 wave=square vol=0.6
+sfx 3.55s success
+
+# Voice
+say 0.55s "Three."
+say 1.55s "Two."
+say 2.55s "One."
+say 3.6s "Go!"
+```

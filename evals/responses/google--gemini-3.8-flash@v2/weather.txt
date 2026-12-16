@@ -1,0 +1,19 @@
+```reel
+reel 640x360 4.5s bg=#0b132b poster=1
+
+rect card 200,90 240x145 r=18 fill=#131f37 stroke=#223558 width=1.5
+text header 320,120 "TODAY'S WEATHER" size=11 weight=700 fill=#64748b anchor=middle in=card
+icon cld 260,165 cloud size=44 stroke=#38bdf8 width=2 in=card
+text temp 340,177 "18°C" size=40 weight=700 fill=#f8fafc anchor=middle in=card
+text cond 320,212 "Mild & Cloudy" size=13 weight=500 fill=#94a3b8 anchor=middle in=card
+
+fade card 0s..0.5s
+move card 0s..0.7s from=0,30 ease=back
+draw cld 0.2s..0.9s
+fade temp 0.3s..0.7s
+move temp 0.3s..0.7s from=12,0
+fade cond 0.5s..0.9s
+
+sfx 0.2s pop
+say 0.5s "Mild and cloudy today."
+```

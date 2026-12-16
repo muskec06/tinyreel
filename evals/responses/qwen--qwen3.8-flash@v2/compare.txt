@@ -1,0 +1,21 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=light font="Inter, sans-serif"
+text title 320,46 "Compare Plans" size=28 weight=700 anchor=middle
+rect a 70,95 220x170 r=14 fill=#1d2b4a stroke=#2a3b5f width=2
+rect b 350,95 220x170 r=14 fill=#163227 stroke=#3cff9a width=3
+text aTitle 180,135 "Plan A" size=24 weight=700 anchor=middle in=a
+text a1 180,172 "Lower cost" size=16 anchor=middle in=a
+text a2 180,202 "Basic features" size=16 anchor=middle in=a
+text a3 180,232 "Standard support" size=16 anchor=middle in=a
+icon aMark 180,252 x size=22 stroke=#8aa0c8 in=a
+text bTitle 460,135 "Plan B" size=24 weight=700 anchor=middle in=b
+text b1 460,172 "Faster delivery" size=16 anchor=middle in=b
+text b2 460,202 "More features" size=16 anchor=middle in=b
+text b3 460,232 "Priority support" size=16 anchor=middle in=b
+icon bMark 460,252 check size=22 stroke=#3cff9a in=b
+fade title 0s..0.5s
+scale a 0s..0.8s 0..1 origin=180,180 ease=back
+scale b 0.2s..1s 0..1 origin=460,180 ease=back
+pulse b 2s..8s period=0.7 min=0.82
+sfx 1.2s pop
+say 1.4s "Plan B is highlighted because it delivers more value."
+sfx 2s success

@@ -1,0 +1,21 @@
+```
+reel 360x360 6s bg=#0e1726 poster=0 audio=small
+rect housing 120,30 120x290 r=24 fill=#1d2b4a
+rect pole 170,320 20x20 fill=#1d2b4a
+circle red_off 180,85 36 fill=#3a1518
+circle yellow_off 180,175 36 fill=#3a3415
+circle green_off 180,265 36 fill=#143a22
+circle red_on 180,85 36 fill=#ff4d4d
+circle yellow_on 180,175 36 fill=#ffd23f
+circle green_on 180,265 36 fill=#3cff9a
+hide yellow_on 0s
+hide green_on 0s
+hide red_on 2s
+show yellow_on 2s
+hide yellow_on 4s
+show green_on 4s
+fade housing 0s..0.5s
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

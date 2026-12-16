@@ -99,6 +99,10 @@ function kf(name, prop, pts, D, ease) {
   return `@keyframes ${name}{${rows.join('')}}`;
 }
 
+// Lenient forms models often write (phase-3/01 eval): one time = an instant change; one value = from 1 (normal) to it.
+const when = (s, ln) => (String(s).includes('..') ? span(s, ln) : ((t) => [t, t + 0.001])(num(s, ln, 'time')));
+const level = (s, ln) => (s === undefined ? [0, 1] : String(s).includes('..') ? span(s, ln) : [1, num(s, ln)]);
+
 function motionCss(m, name, D) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
   if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}" (${Object.keys(EASE).join(', ')})`);
@@ -108,9 +112,9 @@ function motionCss(m, name, D) {
       const [t0, t1] = span(a[0], ln), [fx, fy] = pair(kw.from ?? '0,0', ln), [tx, ty] = pair(kw.to ?? '0,0', ln);
       return { wrap: true, css: kf(name, 'transform', [[t0, `translate(${fx}px,${fy}px)`], [t1, `translate(${tx}px,${ty}px)`]], D, ease) };
     }
-    case 'fade': { const [t0, t1] = span(a[0], ln), [o0, o1] = span(a[1] ?? '0..1', ln); return { wrap: true, css: kf(name, 'opacity', [[t0, o0], [t1, o1]], D, ease) }; }
+    case 'fade': { const [t0, t1] = when(a[0], ln), [o0, o1] = level(a[1], ln); return { wrap: true, css: kf(name, 'opacity', [[t0, o0], [t1, o1]], D, ease) }; }
     case 'scale': {
-      const [t0, t1] = span(a[0], ln), [s0, s1] = span(a[1] ?? '0..1', ln);
+      const [t0, t1] = when(a[0], ln), [s0, s1] = level(a[1], ln);
       const f = (s) => (kw.axis === 'x' ? `scale(${s},1)` : kw.axis === 'y' ? `scale(1,${s})` : `scale(${s})`);
       return { wrap: true, origin: kw.origin, css: kf(name, 'transform', [[t0, f(s0)], [t1, f(s1)]], D, ease) };
     }

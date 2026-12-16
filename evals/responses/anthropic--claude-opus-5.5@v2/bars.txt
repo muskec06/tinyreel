@@ -1,0 +1,71 @@
+```
+reel 640x360 9s bg=#0e1726 poster=6 sub=light font="Inter, sans-serif"
+
+# Title and axis
+text title 320,52 "Monthly Sales" size=26 weight=700 anchor=middle fill=#e8eefc
+line axis 120,290 530,290 stroke=#4a5a7a width=2 cap=round
+
+# Bars (8 px per unit, baseline y=290)
+rect b1 140,194 70x96 r=6 fill=#4a8cff
+rect b2 240,146 70x144 r=6 fill=#4a8cff
+rect b3 340,218 70x72 r=6 fill=#4a8cff
+rect b4 440,98 70x192 r=6 fill=#4a8cff
+
+# Value labels
+text v1 175,184 "12" size=18 weight=700 anchor=middle fill=#e8eefc
+text v2 275,136 "18" size=18 weight=700 anchor=middle fill=#e8eefc
+text v3 375,208 "9" size=18 weight=700 anchor=middle fill=#e8eefc
+text v4 475,88 "24" size=18 weight=700 anchor=middle fill=#e8eefc
+
+# Month labels
+text m1 175,312 "Jan" size=15 anchor=middle fill=#9fb0d0
+text m2 275,312 "Feb" size=15 anchor=middle fill=#9fb0d0
+text m3 375,312 "Mar" size=15 anchor=middle fill=#9fb0d0
+text m4 475,312 "Apr" size=15 anchor=middle fill=#9fb0d0
+
+# Crown icon for the winner
+icon star 475,62 check size=28 stroke=#ffcc4a
+
+# Intro
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+draw axis 0.4s..1s
+
+# Bars grow one after another
+scale b1 1s..1.6s 0..1 axis=y origin=175,290
+fade m1 1s..1.4s
+fade v1 1.5s..1.8s
+move v1 1.5s..1.8s from=0,10
+tone 1s C5 0.2 wave=bell vol=0.5
+
+scale b2 1.6s..2.2s 0..1 axis=y origin=275,290
+fade m2 1.6s..2s
+fade v2 2.1s..2.4s
+move v2 2.1s..2.4s from=0,10
+tone 1.6s E5 0.2 wave=bell vol=0.5
+
+scale b3 2.2s..2.8s 0..1 axis=y origin=375,290
+fade m3 2.2s..2.6s
+fade v3 2.7s..3s
+move v3 2.7s..3s from=0,10
+tone 2.2s D5 0.2 wave=bell vol=0.5
+
+scale b4 2.8s..3.4s 0..1 axis=y origin=475,290
+fade m4 2.8s..3.2s
+fade v4 3.3s..3.6s
+move v4 3.3s..3.6s from=0,10
+tone 2.8s G5 0.3 wave=bell vol=0.5
+
+# Highlight the best month
+color b4 4s..4.5s #4a8cff>#ffcc4a
+color v4 4s..4.5s #e8eefc>#ffcc4a
+color m4 4s..4.5s #9fb0d0>#ffcc4a
+fade star 4.2s..4.6s
+scale star 4.2s..4.7s 0..1 ease=back
+pulse b1 4s..4.5s period=0.5 min=0.5
+sfx 4s success vol=0.6
+
+# Narration
+say 0.4s "Here are our sales, month by month."
+say 4.2s "April was the best month, with twenty-four sales."
+```

@@ -1,0 +1,27 @@
+```
+reel 640x360 6s bg=#0e1726 poster=5
+rect c1 32,100 176x170 r=14 fill=#1d2b4a
+circle b1 120,140 20 fill=#3cff9a in=c1
+text n1 120,146 "1" size=18 weight=700 anchor=middle fill=#0e1726 in=c1
+text h1 120,200 "Create account" size=16 weight=600 anchor=middle in=c1
+text s1 120,226 "Sign up in seconds" size=12 anchor=middle fill=#9fb0cc in=c1
+rect c2 232,100 176x170 r=14 fill=#1d2b4a
+circle b2 320,140 20 fill=#3cff9a in=c2
+text n2 320,146 "2" size=18 weight=700 anchor=middle fill=#0e1726 in=c2
+text h2 320,200 "Pick your goals" size=16 weight=600 anchor=middle in=c2
+text s2 320,226 "Tailor your feed" size=12 anchor=middle fill=#9fb0cc in=c2
+rect c3 432,100 176x170 r=14 fill=#1d2b4a
+circle b3 520,140 20 fill=#3cff9a in=c3
+text n3 520,146 "3" size=18 weight=700 anchor=middle fill=#0e1726 in=c3
+text h3 520,200 "You're ready" size=16 weight=600 anchor=middle in=c3
+text s3 520,226 "Start exploring today" size=12 anchor=middle fill=#9fb0cc in=c3
+fade c1 0.6s..1.2s
+move c1 0.6s..1.2s from=0,20
+sfx 0.6s pop
+fade c2 1.4s..2s
+move c2 1.4s..2s from=0,20
+sfx 1.4s pop
+fade c3 2.2s..2.8s
+move c3 2.2s..2.8s from=0,20
+sfx 2.2s pop
+```

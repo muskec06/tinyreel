@@ -1,0 +1,26 @@
+```
+reel 640x360 10s bg=#0e1726 poster=5
+text title 320,70 "Where does our fresh water go?" size=26 weight=700 anchor=middle fill=#ffffff
+rect track 60,140 520x50 r=12 fill=#1d2b4a
+rect fillbar 60,140 364x50 r=12 fill=#3cc7ff
+text lf 242,170 "Farming" size=20 weight=700 anchor=middle fill=#0e1726
+text lo 502,170 "Other" size=18 anchor=middle fill=#9fb3d1
+text big 320,280 "70%" size=72 weight=700 anchor=middle fill=#3cc7ff
+text note 320,312 "of fresh water is used for farming" size=16 anchor=middle fill=#9fb3d1
+
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+fade track 0.3s..0.9s
+scale fillbar 1.2s..4.2s 0..1 axis=x origin=60,140 ease=inout
+fade lf 3.4s..4.2s
+fade lo 5.8s..6.4s
+fade big 4.2s..4.8s
+scale big 4.2s..4.8s 0.6..1 ease=back
+fade note 4.8s..5.4s
+pulse fillbar 4.8s..10s period=2 min=0.75
+
+sfx 1.2s whoosh vol=0.4
+sfx 4.2s success vol=0.6
+say 0.8s "About seventy percent of the world's fresh water is used for farming."
+say 6s "Only thirty percent is left for homes and industry."
+```

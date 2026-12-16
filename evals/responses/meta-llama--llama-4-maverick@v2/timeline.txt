@@ -1,0 +1,24 @@
+```
+reel 640x120 6s bg=#f0f0f0
+line timeline 100,60 540,60 stroke=#ccc width=2
+circle dot1 100,60 8 fill=#3cff9a
+text label1 100,80 "2020" size=16 anchor=middle
+circle dot2 320,60 8 fill=#3cff9a
+text label2 320,80 "2022" size=16 anchor=middle
+circle dot3 540,60 8 fill=#3cff9a
+text label3 540,80 "2024" size=16 anchor=middle
+
+fade dot1 0s..0.5s
+fade label1 0s..0.5s
+say 0.3s "Let's look at a timeline."
+
+fade dot2 1.5s..2s
+fade label2 1.5s..2s
+sfx 1.5s pop
+say 1.8s "First 2020, then 2022."
+
+fade dot3 3.5s..4s
+fade label3 3.5s..4s
+sfx 3.5s pop
+say 3.8s "And finally 2024."
+```
