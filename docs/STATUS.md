@@ -31,7 +31,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | (this) |
+| [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | 0cd31d2 |
 | [02-part-transitions](steps/phase-6/02-part-transitions.md) | pending | |
 | [03-visual-ci](steps/phase-6/03-visual-ci.md) | pending | |
 | [04-long-eval](steps/phase-6/04-long-eval.md) | pending | |
@@ -45,7 +45,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-6/01-mcp-still — done (this)
+### phase-6/01-mcp-still — done (0cd31d2)
 - What exists: MCP tool `tinyreel_still` {name, t, lang} → PNG image content + `<name>.<t>s.png` in TINYREEL_OUT; Chrome found via CHROME_PATH or common paths; tests use a fake `io.still`
 - tools/mcp-demo.mjs sends frames to the model as user images: Haiku 5.5 looked at 2 frames, fixed a dot path and labels, rebuilt (6 turns, $0.007; spend total $3.93)
 - Decision: D-028 · Run: `NODE_USE_ENV_PROXY=1 node tools/mcp-demo.mjs out/demo`
