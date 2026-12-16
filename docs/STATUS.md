@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | 8a2cc85 |
 | [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | 721e697 |
 | [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | done | 56830f6 |
-| [04-warnings-table](steps/phase-11/04-warnings-table.md) | done | HASH |
+| [04-warnings-table](steps/phase-11/04-warnings-table.md) | done | 9f42fe7 |
 | [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -52,7 +52,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-11/04-warnings-table — done (HASH)
+### phase-11/04-warnings-table — done (9f42fe7)
 - What exists: bench/WARNINGS.md (`warning-counts --write`), `--check` in check.sh and CI (2 s with `lint: true`); README links it
 - Now: 540 of 552 answers compile; voice overlaps 10 %, empty poster 1.9 %, second color 1.1 %, late voice 0.7 %, off-frame 0
 - Run after any compiler change: `node tools/warning-counts.mjs --write` · Next: phase-11/05 gate
