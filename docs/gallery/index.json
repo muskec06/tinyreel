@@ -57,13 +57,13 @@
  {
   "name": "data-story",
   "title": "Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)",
-  "bytes": 52717,
-  "visualBytes": 5008,
+  "bytes": 52883,
+  "visualBytes": 5174,
   "audioBytes": 40154,
   "runtimeBytes": 7321,
   "tracks": 3,
   "duration": 8,
-  "sourceBytes": 1430
+  "sourceBytes": 871
  },
  {
   "name": "explain-cosines",

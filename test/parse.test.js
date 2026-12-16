@@ -67,3 +67,20 @@ test('lenient geometry: rect size with a comma, circle radius as r=', async () =
   assert.match(r.svg, /<rect x="0" y="0" width="40" height="20"/);
   assert.match(r.svg, /<circle cx="50" cy="50" r="8"/);
 });
+
+test('chart: bars and line become plain shapes with ids, bars grow from the base', async () => {
+  const a = parse('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2,4 labels=A,B,C values=none fill=#123456\nscale c-3 0s..1s 0..1');
+  const ids = a.objects.map((o) => o.id);
+  assert.deepEqual(ids, ['c', 'c-axis', 'c-1', 'c-l1', 'c-2', 'c-l2', 'c-3', 'c-l3']);
+  assert.ok(a.objects.slice(1).every((o) => o.kw.in === 'c'));
+  const bar3 = a.objects.find((o) => o.id === 'c-3');
+  assert.deepEqual(bar3.args, ['293.3,24', '80x150']); // tallest bar: from the top pad to the base (200 - 26)
+  const { compile } = await import('../src/index.js');
+  const r = await compile('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2,4\nscale c-1 0s..1s 0..1', { tts: null });
+  assert.match(r.svg, /transform-origin:66\.7px 200px/);
+  assert.match(r.svg, /@keyframes k0\{[^}]*scale\(1,0\)/);
+  const l = parse('reel 400x300 2s\nchart d 0,0 400x200 line 3,1').objects.map((o) => o.id);
+  assert.deepEqual(l, ['d', 'd-axis', 'd-line', 'd-1', 'd-v1', 'd-2', 'd-v2']);
+  assert.throws(() => parse('reel 1x1 1s\nchart c 0,0 9x9 pie 1,2'), /"bars" or "line"/);
+  assert.throws(() => parse('reel 1x1 1s\nrect c-1 0,0 1x1\nchart c 0,0 9x9 bars 1'), /duplicate id "c-1"/);
+});

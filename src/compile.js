@@ -65,6 +65,7 @@ function shape(o, extra) {
     case 'circle': { const [X, Y] = pair(a[0], ln); return `<circle cx="${X}" cy="${Y}" r="${num(a[1] ?? kw.r, ln, 'radius')}" ${p}${x}/>`; }
     case 'ellipse': { const [X, Y] = pair(a[0], ln), [rx, ry] = pair(a[1], ln); return `<ellipse cx="${X}" cy="${Y}" rx="${rx}" ry="${ry}" ${p}${x}/>`; }
     case 'line': { const [x1, y1] = pair(a[0], ln), [x2, y2] = pair(a[1], ln); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${p || 'stroke="#fff"'}${x}/>`; }
+    case 'chart': return '';
     case 'path': return `<path d="${esc(a[0])}" ${p || 'fill="none" stroke="#fff"'}${x}/>`;
     case 'poly': return `<polygon points="${esc(a[0])}" ${p}${x}/>`;
     case 'text': {
@@ -121,8 +122,8 @@ function motionCss(m, name, D, obj = {}) {
     case 'fade': { const [t0, t1] = when(a[0], ln), [o0, o1] = level(a[1], ln); return { wrap: true, css: kf(name, 'opacity', [[t0, o0], [t1, o1]], D, ease) }; }
     case 'scale': {
       const [t0, t1] = when(a[0], ln), [s0, s1] = level(a[1], ln);
-      const f = (s) => (kw.axis === 'x' ? `scale(${s},1)` : kw.axis === 'y' ? `scale(1,${s})` : `scale(${s})`);
-      return { wrap: true, origin: kw.origin, css: kf(name, 'transform', [[t0, f(s0)], [t1, f(s1)]], D, ease) };
+      const axis = kw.axis ?? obj.kw?._axis, f = (s) => (axis === 'x' ? `scale(${s},1)` : axis === 'y' ? `scale(1,${s})` : `scale(${s})`);
+      return { wrap: true, origin: kw.origin ?? obj.kw?._origin, css: kf(name, 'transform', [[t0, f(s0)], [t1, f(s1)]], D, ease) };
     }
     case 'spin': { const [t0, t1] = span(a[0], ln), deg = num(a[1] ?? 360, ln); return { wrap: true, origin: kw.origin, css: kf(name, 'transform', [[t0, 'rotate(0deg)'], [t1, `rotate(${deg}deg)`]], D, ease) }; }
     case 'color': {

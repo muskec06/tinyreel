@@ -5,11 +5,13 @@ Regenerate with `npm run bench`.
 
 | scene | .reel tokens | SVG + CSS tokens (picture and motion only) | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit.reel | 773 | 3562 | 4.6× | 59.6 KB |
-| app-tap.reel | 762 | 2158 | 2.8× | 45.7 KB |
-| data-story.reel | 651 | 1894 | 2.9× | 50.4 KB |
-| greeting.reel | 371 | 1261 | 3.4× | 39.0 KB |
-| hello.reel | 579 | 2063 | 3.6× | 58.8 KB |
-| jingle.reel | 671 | 2248 | 3.4× | 33.7 KB |
-| ohms-law.reel | 746 | 2652 | 3.6× | 54.4 KB |
-| **total** | **4553** | **15838** | **3.5×** | |
+| agent-edit.reel | 773 | 3562 | 4.6× | 61.6 KB |
+| app-tap.reel | 762 | 2158 | 2.8× | 47.7 KB |
+| data-story.reel | 407 | 1975 | 4.9× | 51.6 KB |
+| greeting.reel | 371 | 1261 | 3.4× | 39.3 KB |
+| hello.reel | 579 | 2063 | 3.6× | 59.9 KB |
+| jingle.reel | 679 | 2248 | 3.3× | 54.1 KB |
+| ohms-law.reel | 746 | 2652 | 3.6× | 54.8 KB |
+| passwords.reel | 1524 | 8507 | 5.6× | 199.6 KB |
+| request-flow.reel | 577 | 2461 | 4.3× | 60.2 KB |
+| **total** | **6418** | **26887** | **4.2×** | |

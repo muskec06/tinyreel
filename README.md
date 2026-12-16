@@ -34,7 +34,7 @@ Because the video is source code, an agent edits it like code: "make the button 
 
 ### Picture
 
-Shapes are `rect circle ellipse line path poly text code icon image shot`, each with an id; `in=parent` nests one shape in another so they move together. `icon` draws one of 44 built-in line icons (server, cloud, database, user…); `image` embeds a small PNG/JPG/SVG. `shot` plays a 3D moment: a [tinythree](https://github.com/muskec06/tinythree) scene rendered to frames by `tools/shot3d.mjs` (WebGL in headless Chromium, about 40 KB a second as WebP frames), on the reel's timeline.
+Shapes are `rect circle ellipse line path poly text code icon image shot chart`, each with an id; `in=parent` nests one shape in another so they move together. `icon` draws one of 44 built-in line icons (server, cloud, database, user…); `image` embeds a small PNG/JPG/SVG. `chart id x,y WxH bars 12,18,9 labels=A,B,C` (or `line`) draws plain shapes named `id-1…`, so `scale id-1 1s..2s 0..1` grows a bar from its base. `shot` plays a 3D moment: a [tinythree](https://github.com/muskec06/tinythree) scene rendered to frames by `tools/shot3d.mjs` (WebGL in headless Chromium, about 40 KB a second as WebP frames), on the reel's timeline.
 
 ```
 rect board 200,140 240x120 r=10 fill=#14664a
@@ -113,15 +113,18 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 773 | 3,562 | 4.6× | 61.6 KB |
 | app-tap | 762 | 2,158 | 2.8× | 47.7 KB |
-| data-story | 651 | 1,894 | 2.9× | 51.5 KB |
+| data-story | 407 | 1,975 | 4.9× | 51.6 KB |
 | greeting | 371 | 1,261 | 3.4× | 39.3 KB |
 | hello | 579 | 2,063 | 3.6× | 59.9 KB |
 | jingle | 679 | 2,248 | 3.3× | 54.1 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.8 KB |
+| passwords (36 s, parts) | 1,524 | 8,507 | 5.6× | 199.6 KB |
 | request-flow | 577 | 2,461 | 4.3× | 60.2 KB |
-| **total** | **5,138** | **18,299** | **3.6×** | |
+| **total** | **6,418** | **26,887** | **4.2×** | |
 
-**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. All runs: $3.74 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
+The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
+
+**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. Long videos: Gemini 3.8 Flash wrote three 30–45 s briefs in `part`s, all three clean. All runs: $3.86 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,300 tokens and is read once per conversation. Reproduce: `npm run bench`.
 

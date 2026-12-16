@@ -3,7 +3,7 @@
 //
 // .reel parser: one command per line, "#" comments. Errors are "line N: ...".
 
-export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot'];
+export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart'];
 export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
 
@@ -47,6 +47,33 @@ function stripComment(s) {
 }
 
 const r6 = (v) => +v.toFixed(6);
+const r1 = (v) => +v.toFixed(1);
+
+/**
+ * `chart id x,y WxH bars|line 12,18,9 labels=A,B,C values=1.2k,… fill=`: plain shapes inside the chart's group.
+ * Bars are `id-1..n` (scale grows them from the base), line charts get `id-line` and dots `id-1..n`;
+ * labels `id-l1..n`, values `id-v1..n` (`values=none` hides them), baseline `id-axis`.
+ */
+function chartParts(id, pos, kw, ln) {
+  const [x, y] = pair(pos[0], ln), [w, h] = pair(pos[1], ln, 'x'), type = pos[2], raw = String(pos[3] ?? '');
+  if (type !== 'bars' && type !== 'line') throw new Error(`line ${ln}: chart needs "bars" or "line", e.g. chart ${id} 60,60 520x240 bars 12,18,9`);
+  const data = raw.split(',').map((v) => num(v, ln, 'chart value'));
+  const n = data.length, max = Math.max(...data, 0) || 1, labels = kw.labels ? String(kw.labels).split(',') : [];
+  const shown = kw.values === 'none' ? [] : kw.values ? String(kw.values).split(',') : data.map(String);
+  const color = kw.fill ?? '#3b82f6', slot = w / n, base = y + h - (labels.length ? 26 : 0), top = y + 24;
+  const cx = (i) => r1(x + slot * (i + 0.5)), cy = (v) => r1(base - (Math.max(0, v) / max) * (base - top));
+  const out = [], add = (kind, sub, args, k) => out.push({ kind, id: `${id}-${sub}`, args, kw: { in: id, ...k }, ln });
+  add('line', 'axis', [`${x},${base}`, `${x + w},${base}`], { stroke: kw.stroke && type === 'bars' ? kw.stroke : '#30363d', width: 2 });
+  if (type === 'line') add('path', 'line', [data.map((v, i) => `${i ? 'L' : 'M'}${cx(i)} ${cy(v)}`).join(' ')], { stroke: kw.stroke ?? color, width: 3, fill: 'none', join: 'round', cap: 'round' });
+  const bw = r1(slot * 0.6);
+  data.forEach((v, i) => {
+    if (type === 'bars') add('rect', `${i + 1}`, [`${r1(cx(i) - bw / 2)},${cy(v)}`, `${bw}x${r1(base - cy(v))}`], { fill: color, r: kw.r ?? 4, _origin: `${cx(i)},${base}`, _axis: 'y' });
+    else add('circle', `${i + 1}`, [`${cx(i)},${cy(v)}`, '5'], { fill: color });
+    if (labels[i] !== undefined) add('text', `l${i + 1}`, [`${cx(i)},${y + h - 6}`, labels[i]], { size: kw.size ?? 14, fill: '#8b949e' });
+    if (shown[i] !== undefined) add('text', `v${i + 1}`, [`${cx(i)},${r1(cy(v) - 9)}`, shown[i]], { size: kw.size ?? 14, weight: 600, fill: '#e6edf3' });
+  });
+  return out;
+}
 
 /** Parse .reel source into { scene, objects, motions, sounds, subs, parts, warnings }. */
 export function parse(src) {
@@ -82,6 +109,10 @@ export function parse(src) {
       if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object`);
       if (part) { part.ids.push(pos[0]); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
       objects.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
+      if (cmd === 'chart') for (const c of chartParts(pos[0], pos.slice(1), kw, ln)) {
+        if (ids.has(c.id)) throw new Error(`line ${ln}: duplicate id "${c.id}" (chart parts are ${pos[0]}-1, ${pos[0]}-l1, ${pos[0]}-v1, ${pos[0]}-axis)`);
+        ids.add(c.id); objects.push(c);
+      }
     } else if (MOTIONS.includes(cmd)) {
       need(2, 'an id and a time');
       if (part) pos[1] = shift(pos[1], ln);

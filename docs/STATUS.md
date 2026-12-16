@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-5/02-chart](steps/phase-5/02-chart.md)
+**Next step:** [phase-5/03-word-highlight](steps/phase-5/03-word-highlight.md)
 **Finished phases:** 0, 1, 2, 3, 4
 
 ## Phases
@@ -31,7 +31,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-parts](steps/phase-5/01-parts.md) | done | 2993858 |
-| [02-chart](steps/phase-5/02-chart.md) | pending | |
+| [02-chart](steps/phase-5/02-chart.md) | done | (this) |
 | [03-word-highlight](steps/phase-5/03-word-highlight.md) | pending | |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
 | [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | pending | |
@@ -44,6 +44,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-5/02-chart — done (this)
+- What exists: `chart id x,y WxH bars|line 1,2,3 labels= values=` expands in src/parse.js into plain shapes `id-1…`, `id-l1…`, `id-v1…`, `id-axis`; `scale` grows a bar from its base by default
+- data-story rewritten: 651 → 407 tokens; bench total 4.2× (now with passwords); prompt 1,299 tokens (trimmed clip row, wording)
+- Decision: D-026 · Open: prompt trimmed twice without a new eval run; one cheap run is worth doing in 03
+
 ### phase-5/01-parts — done (2993858)
 - What exists: `part 8s name` + `reel … auto` in src/parse.js (times shifted, part shapes get show/hide), warnings name the part; examples/passwords.reel (36 s, 4 parts); eval `--set long` (evals/prompts-long.jsonl)
 - Also: `rect … 40,20` and `circle … r=8` now compile (D-023 style). Prompt 1,298 tokens; old gallery SVGs byte-identical
@@ -53,9 +58,4 @@ States: pending · partial · done · skipped · deferred
 ### phase-4/05-phase4-gate — done (de215c5)
 - What exists: docs/reports/2026-12-16-phase-4.md, CHANGELOG/package/CITATION 0.5.0, PROJECT §5 phase 5, docs/steps/phase-5/01..05
 - Decision: owner wants npm publish last → phase-5/04 release (with tags and launch posts)
-
-### phase-4/02-npm-package — partial (f1448c7)
-- What exists: tarball 76 kB / 42 files (examples/*.reel, *.t3 only); smoke test from the tarball: `npx tinyreel check|build`, `npx tinyreel-mcp` answers initialize (fixed: server did not start through the .bin symlink)
-- Owner: names `tinyreel` and `tinyreel-mcp` were free on 2026-12-16; publish with `npm publish` from main (needs your npm account), then README can show `npx -y tinyreel-mcp`
-- Left: publish (owner); 05 gate
 
