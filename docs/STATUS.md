@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-parts](steps/phase-5/01-parts.md) | done | 2993858 |
 | [02-chart](steps/phase-5/02-chart.md) | done | 5c3667f |
-| [03-word-highlight](steps/phase-5/03-word-highlight.md) | done | (this) |
+| [03-word-highlight](steps/phase-5/03-word-highlight.md) | done | 8e66f83 |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
 | [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | pending | |
 
@@ -44,7 +44,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-5/03-word-highlight — done (this)
+### phase-5/03-word-highlight — done (8e66f83)
 - What exists: `sub=words` / `sub=dark,words` (syllable timing, step-end fill keyframe per word, ~300 B/s in `npm run bench`); subtitles wider than the frame wrap; a subtitle ends when the next starts; passwords.reel uses words
 - Prompt 1,299 tokens; v4 check with Qwen 3.8 Flash: 19/20 valid, 18 clean (v3 20/20; the miss ran out of thinking tokens). Spend total $3.92
 - README headline 4.8× (nine scenes, bench) and launch drafts refreshed · Decision: D-027 · Old gallery SVGs unchanged
