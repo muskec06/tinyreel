@@ -4,3 +4,8 @@
 - What exists: `compile()` wraps `compileOnce()`; a late voice (≤ LATE_VOICE = 1.5 s) rewrites the reel/last part length and compiles again with voiceCache reuse; note on the voice line; tests in voice/compile tests (D-042)
 - Measured: overshoots 15 ≤ 0.25 s, 41 ≤ 1 s, 45 ≤ 1.5 s of 49; short clean 395 → 409
 - Gallery: app-tap's Piper voice ended 0.08 s late → example now 7.4 s, rebuilt; stills refs updated · Next: phase-11/02 overlaps
+
+### phase-11/02-overlap-sizes — done, limit kept (721e697)
+- Measured: `node tools/warning-counts.mjs --sizes`: 80 overlaps > 0.5 s (25 ≤ 0.75, 43 ≤ 1, 61 ≤ 1.5); five 0.55–0.8 s cases read in context
+- Decision: D-043, keep 0.5 s (cascade would break voice-to-motion sync); "Tried and rejected" updated; no compiler change
+- Next: phase-11/03 agent eval v3 (cap $1)
