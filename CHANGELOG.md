@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Warning when a `text` or `code` runs past the frame where it rests, with the fix (`text is centred on x: use anchor=start`). It fires on 23 of 523 saved answers that compile; the ones checked were all real cut-offs. tools/warning-counts.mjs counts each warning kind over saved answers and agent runs.
+- Warning when nothing can be seen at the poster frame (every shape faded, hidden or scaled to 0), or when a scene has no shapes at all. 10 saved answers and 1 agent run get it; the frames checked were empty.
 
 ## 0.10.0 — 2026-12-16 (Share and check)
 - `tinyreel share scene.reel`: a playground link that carries the scene (deflate + base64url in the hash, same as the Share button; tools/share.mjs). Gallery scenes: 665–1,985 characters. docs/LANGUAGE.md: an "Open in the playground" link under every still.

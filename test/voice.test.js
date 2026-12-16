@@ -66,6 +66,7 @@ test('a rebuild that reuses voice tracks is byte-identical', async () => {
 test('overlapping voices and voices past the end are warned about', async () => {
   const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5));
   const r = await compile('reel 100x100 2.5s\nsay 0s "One."\nsay 1s "Two."', { voice });
+  r.warnings = r.warnings.filter((w) => /: voice /.test(w));
   assert.equal(r.warnings.length, 2);
   assert.match(r.warnings[0], /^line 3: voice starts at 1.00s while line 2 speaks until 2.05s; move it to 2.2s or later/);
   assert.match(r.warnings[1], /^line 3: voice ends at 3.05s, after the reel \(2.5s\)/);

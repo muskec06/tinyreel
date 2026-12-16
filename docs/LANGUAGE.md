@@ -275,10 +275,11 @@ say 0.3s "Every line you write is spoken."
 
 ```reel
 reel 320x180 3s bg=#0e1726 poster=1.5
+icon m 160,75 info size=48 stroke=#94a3b8
 sub 0.5s..2.5s "A quiet caption"
 ```
 ![sub](https://muskec06.github.io/tinyreel/media/lang/sub.png)
-[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=K0pNzVEwNjKoMLQwUDAuVkhKt1U2SDU0NzJTKMgvLkktsjXUM-UqLk1SMNAzLdbTM9IzLVZQclQoLM1MLVFITiwoyczPU-ICAA)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcFBDoMgEAXQPaf40W1DBhClCxY9ipixIW3BMpg0Pb3vNeY3nKWfCQQnSM84EpvFzjiqdG7RaK_yVgs-MDPdFo9c9grJf45TgPRWXxzH-7S6FJScCaS9aG21FwwPfM_MHdt69FzLoC4)
 
 ### sfx, tone, notes, drums
 - `sfx 1s chime`: `chime beep pop click whoosh success error`

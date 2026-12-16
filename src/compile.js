@@ -56,6 +56,31 @@ function offFrame(ast, S, warnings) {
   }
 }
 
+/**
+ * Warn when no shape can be seen at the poster frame (the still people see first, and the frame agents and judges look
+ * at). Opacity and scale motions multiply as they do in the player; `type` text is empty before it starts.
+ */
+function emptyPoster(ast, S, warnings) {
+  const T = S.poster ?? S.dur * 0.5, byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
+  if (!ast.objects.length) { warnings.push(`line ${S.ln}: the scene has no shapes, only sound and subtitles; add the picture the voice talks about`); return; }
+  const visible = (t) => {
+    const at = (t0, t1, v0, v1) => (t <= t0 ? v0 : t >= t1 ? v1 : v0 + ((v1 - v0) * (t - t0)) / (t1 - t0)), level = {};
+    for (const m of ast.motions) {
+      let v = null;
+      try {
+        if (m.kind === 'fade' || m.kind === 'scale') { const [t0, t1] = when(m.args[0], m.ln), [a0, a1] = levelOf(m.args[1], m.ln); v = at(t0, t1, a0, a1); }
+        else if (m.kind === 'show' || m.kind === 'hide') { const s0 = num(m.args[0], m.ln, 'time'); v = (t >= s0) === (m.kind === 'show') ? 1 : 0; }
+        else if (m.kind === 'type') { const [t0] = String(m.args[0]).includes('..') ? span(m.args[0], m.ln) : [num(m.args[0], m.ln, 'time')]; v = t > t0 ? 1 : 0; }
+      } catch { /* the motion's own error is reported elsewhere */ }
+      if (v !== null) level[m.id] = (level[m.id] ?? 1) * Math.abs(v);
+    }
+    const seen = (o, depth = 0) => (o.kw.op === undefined || +o.kw.op > 0.02) && (level[o.id] ?? 1) > 0.02 && (!o.kw.in || depth > 20 || !byId[o.kw.in] || seen(byId[o.kw.in], depth + 1));
+    return ast.objects.some((o) => seen(o));
+  };
+  // also just before the poster: a poster on a part boundary still shows the part that is ending
+  if (!visible(T) && !visible(Math.max(0, T - 0.05))) warnings.push(`line ${S.ln}: nothing is visible at the poster frame (${+T.toFixed(2)}s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen`);
+}
+
 /** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
 const lum = (c) => { const h = c.length < 6 ? c.slice(1, 4).replace(/./g, '$&$&') : c.slice(1, 7); return (0.3 * parseInt(h.slice(0, 2), 16) + 0.59 * parseInt(h.slice(2, 4), 16) + 0.11 * parseInt(h.slice(4, 6), 16)) / 255; };
 
@@ -130,6 +155,7 @@ function kf(name, prop, pts, D, ease) {
 // Lenient forms models often write (phase-3/01 eval): one time = an instant change; one value = from 1 (normal) to it.
 const when = (s, ln) => (String(s).includes('..') ? span(s, ln) : ((t) => [t, t + 0.001])(num(s, ln, 'time')));
 const level = (s, ln) => (s === undefined ? [0, 1] : String(s).includes('..') ? span(s, ln) : [1, num(s, ln)]);
+const levelOf = level;
 
 function motionCss(m, name, D, obj = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
@@ -280,6 +306,7 @@ export async function compile(src, opts = {}) {
     else colored[k] = m.ln;
   }
   offFrame(ast, S, warnings);
+  emptyPoster(ast, S, warnings);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
     if (m.kind === 'type') {

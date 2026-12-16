@@ -152,3 +152,11 @@ test('a text that runs off the frame at its resting place is a warning; anchored
   assert.deepEqual(await w('text t 160,90 "Centred in the frame"'), []);
   assert.deepEqual(await w('text t 30,40 "A long title that is centred"\nmove t 0s..1s to=100,0'), []);
 });
+
+test('an empty poster frame is a warning; a poster on a part boundary is not', async () => {
+  const w = async (src) => (await compile(src, { voice: null })).warnings.filter((x) => /poster frame|no shapes/.test(x));
+  assert.match((await w('reel 320x180 4s poster=1\nrect a 0,0 10x10\nfade a 2s..3s'))[0], /line 1: nothing is visible at the poster frame \(1s\)/);
+  assert.match((await w('reel 320x180 4s\nsay 0.5s "Only a voice."'))[0], /no shapes, only sound and subtitles/);
+  assert.deepEqual(await w('reel 320x180 4s poster=3\nrect a 0,0 10x10\nfade a 2s..3s'), []);
+  assert.deepEqual(await w('reel 320x180 auto poster=2\npart 2s one\nrect a 0,0 10x10\npart 2s two in=fade\nrect b 0,0 10x10'), []);
+});
