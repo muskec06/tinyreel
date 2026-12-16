@@ -16,7 +16,7 @@ import { join } from 'node:path';
 const a = process.argv.slice(2);
 const opt = (f, d) => { const i = a.indexOf(f); if (i < 0) return d; const v = a[i + 1]; a.splice(i, 2); return v; };
 const fps = opt('--fps', '30'), out = opt('--out', 'media'), WEBP_BUDGET = 1.5 * 1024 * 1024;
-const names = a.length ? a : readdirSync('docs/gallery').filter((f) => /^[\w-]+\.svg$/.test(f) && !f.includes('.preview')).map((f) => f.slice(0, -4)).sort();
+const names = a.length ? a : readdirSync('docs/gallery').filter((f) => /^[\w.-]+\.svg$/.test(f) && !f.includes('.preview')).map((f) => f.slice(0, -4)).sort();
 
 const run = (cmd, args) => {
   const r = spawnSync(cmd, args, { stdio: ['ignore', 'pipe', 'inherit'] });

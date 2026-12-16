@@ -8,7 +8,7 @@ import { selectVoice, readWav, writeWav } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
 
-  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--voice espeak|piper|none]
+  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--voice espeak|piper|none] [--lang tr]
                                           voice default: piper if TINYREEL_PIPER_MODEL is set, else espeak-ng, else none
   tinyreel check <scene.reel>...          parse and validate, print errors as "file:line: ..."
   tinyreel stats <out.svg>                size of picture, sound and player parts
@@ -29,18 +29,18 @@ async function tokenizer() {
 
 async function main() {
   if (cmd === 'build') {
-    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), file = argv[0];
+    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), lang = opt('--lang'), file = argv[0];
     if (!file) throw new Error('build needs a .reel file');
     const src = readFileSync(file, 'utf8'), base = dirname(resolve(file)), v = selectVoice(noVoice ? 'none' : want || undefined);
     const old = reuse && existsSync(reuse) ? readFileSync(reuse, 'utf8') : null, kept = !want && v.name !== 'piper' && old && (builtVoice(old) || '').startsWith('piper:') && builtVoice(old);
-    if (kept) Object.assign(v, { name: `reused ${kept}`, voice: null, defaultVoice: kept }); // keep a Piper-voiced file Piper
+    if (kept) Object.assign(v, { name: `reused ${kept}`, voice: null, defaultVoice: kept, voiceFor: () => kept }); // keep a Piper-voiced file Piper
     const r = await compile(src, {
-      preview,
-      voice: v.voice, defaultVoice: v.defaultVoice,
+      preview, lang: lang ?? undefined,
+      voice: v.voice, defaultVoice: v.defaultVoice, voiceFor: v.voiceFor,
       clip: async (name) => readWav(resolve(base, name)),
       reuse: old ? voiceCache(old) : null,
     });
-    const dest = out || file.replace(/\.reel$/, preview ? '.preview.svg' : '.svg');
+    const dest = out || file.replace(/\.reel$/, `${lang ? `.${lang}` : ''}${preview ? '.preview.svg' : '.svg'}`);
     writeFileSync(dest, r.svg);
     r.warnings.forEach((w) => console.error(`${file}:${w.replace(/^line /, '')}`));
     const s = r.stats;

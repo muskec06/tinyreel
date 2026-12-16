@@ -99,6 +99,39 @@
   "sourceBytes": 6374
  },
  {
+  "name": "greeting",
+  "title": "One scene, three languages: build with --lang tr or --lang de.",
+  "bytes": 39895,
+  "visualBytes": 3269,
+  "audioBytes": 29069,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 7.5,
+  "sourceBytes": 989
+ },
+ {
+  "name": "greeting.tr",
+  "title": "One scene, three languages: build with --lang tr or --lang de.",
+  "bytes": 48140,
+  "visualBytes": 3269,
+  "audioBytes": 37314,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 7.5,
+  "sourceBytes": 989
+ },
+ {
+  "name": "greeting.de",
+  "title": "One scene, three languages: build with --lang tr or --lang de.",
+  "bytes": 35158,
+  "visualBytes": 3274,
+  "audioBytes": 24327,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 7.5,
+  "sourceBytes": 989
+ },
+ {
   "name": "hello",
   "title": "A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
   "bytes": 60183,

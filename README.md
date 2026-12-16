@@ -61,6 +61,8 @@ type  src   0.2s..3s cursor           # code typed letter by letter
 say 0.4s "Hello. This little scene is a single SVG file."
 ```
 
+One scene can carry several languages: `reel … langs=tr,de`, then `tr="…" de="…"` on `say`, `sub`, `text` and `code` lines, and `tinyreel build --lang tr`. Each language gets its own voice ([`greeting.reel`](examples/greeting.reel): [English](https://muskec06.github.io/tinyreel/media/greeting.mp4) · [Türkçe](https://muskec06.github.io/tinyreel/media/greeting.tr.mp4) · [Deutsch](https://muskec06.github.io/tinyreel/media/greeting.de.mp4)).
+
 ### Sound
 
 Voice, effects (`sfx chime`), notes (`notes 2s C5,E5,G5`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs):
@@ -107,10 +109,11 @@ What a model has to write for the same scene. The right column is the compiler's
 | agent-edit | 773 | 3,562 | 4.6× | 59.6 KB |
 | app-tap | 762 | 2,158 | 2.8× | 45.7 KB |
 | data-story | 651 | 1,894 | 2.9× | 50.4 KB |
+| greeting | 371 | 1,261 | 3.4× | 39.0 KB |
 | hello | 579 | 2,063 | 3.6× | 58.8 KB |
 | jingle | 671 | 2,248 | 3.4× | 33.7 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.4 KB |
-| **total** | **4,182** | **14,577** | **3.5×** | |
+| **total** | **4,553** | **15,838** | **3.5×** | |
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,200 tokens and is read once per conversation. Reproduce: `npm run bench`.
 

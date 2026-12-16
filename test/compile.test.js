@@ -69,3 +69,15 @@ test('reel audio= picks the preset, labels tracks and keeps reuse apart', async 
   assert.match(plain.svg, /frames="0"/, 'a small track is not reused by a speech build');
   await assert.rejects(compile('reel 100x100 2s audio=hifi'), /line 1: unknown audio="hifi"/);
 });
+
+test('languages: --lang swaps say, sub, text and code, and picks the voice', async () => {
+  const src = 'reel 100x100 4s langs=tr\ntext t 50,50 "Hello" tr="Merhaba"\nsub 0s..1s "Hi" tr="Selam"\nsay 1s "Good." tr="İyi."';
+  const voices = [];
+  const r = await compile(src, { lang: 'tr', voiceFor: (l) => `v-${l}`, voice: async (text, o) => { voices.push([text, o.voice]); return null; } });
+  assert.match(r.svg, />Merhaba<\/text>/);
+  assert.match(r.svg, />Selam<\/text>/);
+  assert.deepEqual(voices, [['İyi.', 'v-tr']]);
+  assert.match(r.svg, /kind="voice"[^>]*text="İyi\." voice="v-tr"/);
+  assert.match((await compile(src, { voice: null })).svg, />Hello<\/text>/);
+  await assert.rejects(compile(src, { lang: 'de' }), /line 1: language "de" is not in langs=tr/);
+});

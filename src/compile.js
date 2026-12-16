@@ -27,10 +27,11 @@ const MONO = 'ui-monospace,Menlo,Consolas,monospace';
 /** Line geometry of a text or code object: start x, baseline y and estimated width per line. */
 function textLines(o) {
   const { args: a, kw, ln } = o, [X, Y] = pair(a[0], ln), code = o.kind === 'code';
-  const size = +(kw.size ?? (code ? 14 : 16)), lh = size * +(kw.lh ?? 1.5), cw = size * (code || kw.font === 'mono' ? 0.6 : 0.55);
+  const size = +(kw.size ?? (code ? 14 : 16)), lh = size * +(kw.lh ?? 1.5), mono = code || kw.font === 'mono', cw = size * (mono ? 0.6 : 0.58);
   const lines = code ? String(a[1] ?? '').split('\\n') : [String(a[1] ?? '')];
   const w = lines.map((l) => l.length * cw), shift = code ? 0 : { start: 0, middle: 0.5, end: 1 }[kw.anchor ?? 'middle'] ?? 0.5;
-  return { size, cw, lines, w, x: w.map((v) => +(X - v * shift).toFixed(1)), y: lines.map((_, i) => +(Y + i * lh).toFixed(1)) };
+  // proportional fonts are only estimated: pad the reveal by half an em on each side so nothing stays clipped
+  return { size, cw, pad: mono ? 0 : size * 0.5, lines, w, x: w.map((v) => +(X - v * shift).toFixed(1)), y: lines.map((_, i) => +(Y + i * lh).toFixed(1)) };
 }
 
 /** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
@@ -137,10 +138,10 @@ function typeMotion(m, o, name, D) {
   const css = [], rects = [], cur = [];
   let t = t0;
   g.lines.forEach((l, i) => {
-    const te = t + ((t1 - t0) * n[i]) / N, top = +(g.y[i] - g.size * 1.1).toFixed(1), w = +(n[i] * g.cw + 2).toFixed(1);
+    const te = t + ((t1 - t0) * n[i]) / N, top = +(g.y[i] - g.size * 1.1).toFixed(1), w = +(n[i] * g.cw + 2 + 2 * g.pad).toFixed(1), x0 = +(g.x[i] - g.pad).toFixed(1);
     css.push(kf(`${name}_${i}`, 'width', [[t, '0px'], [te, `${w}px`]], D, `steps(${n[i]},end)`));
-    rects.push(`<rect class="a" x="${g.x[i]}" y="${top}" width="0" height="${+(g.size * 1.5).toFixed(1)}" style="animation-name:${name}_${i}"/>`);
-    cur.push([t, te, g.x[i], top + g.size * 0.25, n[i], w - 2]);
+    rects.push(`<rect class="a" x="${x0}" y="${top}" width="0" height="${+(g.size * 1.5).toFixed(1)}" style="animation-name:${name}_${i}"/>`);
+    cur.push([t, te, g.x[i], top + g.size * 0.25, n[i], w - 2 - 2 * g.pad]);
     t = te;
   });
   let cursor = '';
@@ -180,10 +181,28 @@ async function soundPcm(s, opts, warnings) {
  * opts.clip(name) -> Float32Array at 16 kHz
  * opts.preview: autoplaying loop without sound or script (for <img> embeds)
  * opts.reuse: Map of "text|voice" -> track XML from an earlier build
+ * opts.lang: language to build (default the scene's lang=, "en"); opts.voiceFor(lang) -> voice name
  * opts.defaultVoice: voice name for `say` lines without voice= (default "en-us"; e.g. "piper:en_US-ljspeech-medium")
  */
+/**
+ * One language of a multilingual scene: `reel … langs=tr,de` plus `tr="…" de="…"` on say, sub, text and
+ * code lines. Lines without a translation keep the base text; say lines get the language's voice.
+ */
+function localize(ast, lang, voiceFor) {
+  const S = ast.scene;
+  if (lang === S.lang) return;
+  if (!S.langs.includes(lang)) throw new Error(`line ${S.ln}: language "${lang}" is not in langs=${S.langs.join(',') || '(none)'}`);
+  for (const o of ast.objects) if ((o.kind === 'text' || o.kind === 'code') && o.kw[lang] !== undefined) o.args[1] = o.kw[lang];
+  for (const t of ast.subs) if (t.kw[lang] !== undefined) t.text = t.kw[lang];
+  for (const s of ast.sounds) if (s.kind === 'say') {
+    if (s.kw[lang] !== undefined) s.args[0] = s.kw[lang];
+    if (s.kw.voice === undefined) s.kw.voice = voiceFor ? voiceFor(lang) : lang;
+  }
+}
+
 export async function compile(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [];
+  localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {};
   ast.motions.forEach((m, i) => {

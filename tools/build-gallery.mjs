@@ -15,18 +15,23 @@ const v = selectVoice(process.env.TINYREEL_VOICE || undefined);
 console.log(`voice backend: ${v.name} (${v.defaultVoice})`);
 const index = [];
 // every gallery voice can be reused by any scene with the same line (explain-reconstruction replays hello's)
-const shared = new Map(readdirSync('docs/gallery').filter((f) => /^[\w-]+\.svg$/.test(f)).sort().flatMap((f) => [...voiceCache(readFileSync(`docs/gallery/${f}`, 'utf8'))]));
+const shared = new Map(readdirSync('docs/gallery').filter((f) => /^[\w.-]+\.svg$/.test(f) && !f.includes('.preview')).sort().flatMap((f) => [...voiceCache(readFileSync(`docs/gallery/${f}`, 'utf8'))]));
 for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel')).sort()) {
-  const name = f.replace(/\.reel$/, ''), src = readFileSync(`examples/${f}`, 'utf8'), out = `docs/gallery/${name}.svg`;
-  const reuse = new Map([...shared, ...(existsSync(out) ? voiceCache(readFileSync(out, 'utf8')) : [])]);
-  // A gallery voiced by Piper stays Piper when rebuilt on a machine without it (tracks are reused).
-  const old = existsSync(out) && builtVoice(readFileSync(out, 'utf8')), kept = v.name !== 'piper' && old && old.startsWith('piper:') && old;
-  const full = await compile(src, { voice: kept ? null : v.voice, defaultVoice: kept || v.defaultVoice, reuse, clip: async (p) => readWav(`examples/${p}`) });
-  const prev = await compile(src, { preview: true, voice: null });
-  writeFileSync(out, full.svg);
-  writeFileSync(`docs/gallery/${name}.preview.svg`, prev.svg);
-  const title = (src.match(/^#\s*(.+)$/m) || [, name])[1];
-  index.push({ name, title, ...full.stats });
-  console.log(`${name}: ${(full.stats.bytes / 1024).toFixed(1)} KB${full.warnings.length ? ` (${full.warnings.length} warnings)` : ''}`);
+  const name = f.replace(/\.reel$/, ''), src = readFileSync(`examples/${f}`, 'utf8');
+  // multilingual scenes (reel … langs=tr,de) also get <name>.<lang>.svg
+  const langs = [null, ...((/^reel\b.*\blangs=([\w,-]+)/m.exec(src) || [])[1]?.split(',') ?? [])];
+  for (const lang of langs) {
+    const id = lang ? `${name}.${lang}` : name, out = `docs/gallery/${id}.svg`;
+    const reuse = new Map([...shared, ...(existsSync(out) ? voiceCache(readFileSync(out, 'utf8')) : [])]);
+    // A gallery voiced by Piper stays Piper when rebuilt on a machine without it (tracks are reused).
+    const old = existsSync(out) && builtVoice(readFileSync(out, 'utf8')), kept = v.name !== 'piper' && old && old.startsWith('piper:') && old;
+    const full = await compile(src, { lang: lang ?? undefined, voice: kept ? null : v.voice, defaultVoice: kept || v.defaultVoice, voiceFor: kept ? () => kept : v.voiceFor, reuse, clip: async (p) => readWav(`examples/${p}`) });
+    const prev = await compile(src, { lang: lang ?? undefined, preview: true, voice: null });
+    writeFileSync(out, full.svg);
+    writeFileSync(`docs/gallery/${id}.preview.svg`, prev.svg);
+    const title = (src.match(/^#\s*(.+)$/m) || [, name])[1];
+    index.push({ name: id, title, ...full.stats });
+    console.log(`${id}: ${(full.stats.bytes / 1024).toFixed(1)} KB${full.warnings.length ? ` (${full.warnings.length} warnings)` : ''}`);
+  }
 }
 writeFileSync('docs/gallery/index.json', JSON.stringify(index, null, 1) + '\n');

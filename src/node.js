@@ -3,7 +3,7 @@
 //
 // Node-only helpers: WAV I/O and the voice backends (espeak-ng, Piper).
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename } from 'node:path';
 import { SR } from './codeaudio.js';
@@ -130,9 +130,13 @@ export function selectVoice(want, { env = process.env, has = { piper: () => hasP
   const name = want || (piperReady() ? 'piper' : has.espeak() ? 'espeak' : 'none');
   if (name === 'piper') {
     if (!env.TINYREEL_PIPER_MODEL) throw new Error('--voice piper needs TINYREEL_PIPER_MODEL=/path/to/voice.onnx');
-    return { name, voice: piperVoice({ env, run }), defaultVoice: piperName(env.TINYREEL_PIPER_MODEL) };
+    // piper:<model> voices go to Piper, plain espeak names (voice=tr, voice=en-gb) to espeak-ng
+    const piper = piperVoice({ env, run }), dir = dirname(env.TINYREEL_PIPER_MODEL);
+    const models = (() => { try { return readdirSync(dir).filter((f) => f.endsWith('.onnx')).sort(); } catch { return []; } })();
+    const voiceFor = (lang) => { const m = models.find((f) => f.startsWith(`${lang}_`)); return m ? piperName(m) : lang; };
+    return { name, voice: (t, o = {}) => (String(o.voice ?? '').startsWith('piper:') ? piper(t, o) : espeakVoice(t, o)), defaultVoice: piperName(env.TINYREEL_PIPER_MODEL), voiceFor };
   }
-  if (name === 'espeak') return { name, voice: espeakVoice, defaultVoice: 'en-us' };
-  if (name === 'none') return { name, voice: null, defaultVoice: 'en-us' };
+  if (name === 'espeak') return { name, voice: espeakVoice, defaultVoice: 'en-us', voiceFor: (l) => l };
+  if (name === 'none') return { name, voice: null, defaultVoice: 'en-us', voiceFor: (l) => l };
   throw new Error(`unknown voice backend "${name}" (espeak, piper or none)`);
 }
