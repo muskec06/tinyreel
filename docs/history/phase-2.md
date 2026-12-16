@@ -30,3 +30,8 @@
 - Decision: D-018; empty answers (thinking ran out at 8,000 tokens) are saved and score as failures
 - Idea for a later step: 46 of 67 warnings are overlapping voices; the prompt never says a word takes ~0.36 s
 - Left: 05 phase-2 gate
+
+### phase-2/05-phase2-gate — done (54e1bcf)
+- What exists: docs/reports/2026-12-16-phase-2.md, CHANGELOG + package + CITATION 0.3.0, docs/steps/phase-3/01..05, PROJECT §5 phase 3 updated
+- Owner: push tags `git tag -a v0.3.0 54e1bcf -m 0.3.0 && git push origin v0.3.0` (and v0.2.0 on 4cb6be5); npm publish decision
+- Decision: phase 3 starts with the prompt timing fix the eval found (cheap, measurable)
