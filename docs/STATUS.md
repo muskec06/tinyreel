@@ -31,7 +31,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-parts](steps/phase-5/01-parts.md) | done | 2993858 |
-| [02-chart](steps/phase-5/02-chart.md) | done | (this) |
+| [02-chart](steps/phase-5/02-chart.md) | done | 5c3667f |
 | [03-word-highlight](steps/phase-5/03-word-highlight.md) | pending | |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
 | [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | pending | |
@@ -44,7 +44,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-5/02-chart — done (this)
+### phase-5/02-chart — done (5c3667f)
 - What exists: `chart id x,y WxH bars|line 1,2,3 labels= values=` expands in src/parse.js into plain shapes `id-1…`, `id-l1…`, `id-v1…`, `id-axis`; `scale` grows a bar from its base by default
 - data-story rewritten: 651 → 407 tokens; bench total 4.2× (now with passwords); prompt 1,299 tokens (trimmed clip row, wording)
 - Decision: D-026 · Open: prompt trimmed twice without a new eval run; one cheap run is worth doing in 03
