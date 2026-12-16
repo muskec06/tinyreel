@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=2 audio=music
+text title 320,44 "One orbit" size=18 weight=600 fill=#cbd5e1 anchor=middle
+circle sun 320,170 40 fill=#ffb703
+fade sun 0s..0.8s
+ellipse orbit 320,170 110,110 fill=none stroke=#334155 width=1 dash=4,6
+fade orbit 0s..0.8s 0.9
+circle planet 430,170 10 fill=#4cc9f0 in=orbit
+fade planet 0.3s..1s
+spin orbit 0s..8s 360 origin=320,170 ease=linear
+notes 0.4s C4,E4,G4,A4,G4,E4,C4,-,D4,F4,A4,C5,A4,F4,D4,- 0.4 wave=sine vol=0.3
+```

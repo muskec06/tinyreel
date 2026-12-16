@@ -1,0 +1,26 @@
+reel 640x360 5s bg=#0e1726 poster=1
+
+rect track 80,180 480x16 r=8 fill=#1d2b4a
+rect fill 80,180 480x16 r=8 fill=#4ade80
+scale fill 0s..5s 0..1 axis=x origin=80,188 ease=linear
+
+text title 320,140 "Uploading" size=30 weight=700 anchor=middle fill=#e2e8f0
+
+text p0 320,220 "0%" size=22 anchor=middle fill=#94a3b8
+text p20 320,220 "20%" size=22 anchor=middle fill=#94a3b8
+text p40 320,220 "40%" size=22 anchor=middle fill=#94a3b8
+text p60 320,220 "60%" size=22 anchor=middle fill=#94a3b8
+text p80 320,220 "80%" size=22 anchor=middle fill=#94a3b8
+text p100 320,220 "100%" size=22 anchor=middle fill=#4ade80
+
+show p0 0s
+hide p0 1s
+show p20 1s
+hide p20 2s
+show p40 2s
+hide p40 3s
+show p60 3s
+hide p60 4s
+show p80 4s
+hide p80 4.8s
+show p100 4.8s

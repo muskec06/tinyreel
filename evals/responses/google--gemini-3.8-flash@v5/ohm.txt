@@ -1,0 +1,88 @@
+```reel
+reel 640x360 14s bg=#0b1120 poster=5 sub=words
+
+# Formula Card at top
+rect f_card 180,20 280x48 r=12 fill=#1e293b stroke=#334155 width=1.5
+text f_v 235,52 "V" size=26 weight=800 fill=#facc15 anchor=middle
+text f_eq 265,52 "=" size=22 weight=700 fill=#94a3b8 anchor=middle
+text f_i 295,52 "I" size=26 weight=800 fill=#38bdf8 anchor=middle
+text f_times 325,52 "×" size=20 weight=700 fill=#94a3b8 anchor=middle
+text f_r 355,52 "R" size=26 weight=800 fill=#f87171 anchor=middle
+fade f_card,f_v,f_eq,f_i,f_times,f_r 0.2s..0.8s
+move f_card,f_v,f_eq,f_i,f_times,f_r 0.2s..0.8s from=0,-20
+
+# Circuit Wires
+path wire "M 140 142 L 140 100 L 265 100 M 375 100 L 500 100 L 500 240 L 140 240 L 140 198" fill=none stroke=#475569 width=3 cap=round join=round
+draw wire 0.6s..1.8s
+
+# Battery (Voltage Source)
+rect batt 125,142 30x56 r=4 fill=#1e293b stroke=#facc15 width=2
+rect batt_cap 133,136 14x6 r=2 fill=#facc15
+rect batt_core 129,158 22x36 r=2 fill=#facc15 op=0.25
+text b_plus 140,154 "+" size=14 weight=800 fill=#facc15 anchor=middle
+text b_minus 140,188 "−" size=14 weight=800 fill=#94a3b8 anchor=middle
+text lbl_v 140,218 "V (Voltage)" size=12 weight=700 fill=#facc15 anchor=middle
+fade batt,batt_cap,batt_core,b_plus,b_minus,lbl_v 1.2s..1.8s
+scale batt,batt_cap,batt_core,b_plus,b_minus 1.2s..1.8s 0..1 ease=back
+
+# Resistor (R)
+path res "M 265 100 L 275 100 L 283 88 L 297 112 L 311 88 L 325 112 L 339 88 L 353 112 L 365 100 L 375 100" fill=none stroke=#f87171 width=3.5 cap=round join=round
+text lbl_r 320,72 "R (Resistance)" size=12 weight=700 fill=#f87171 anchor=middle
+draw res 1.4s..2.2s
+fade lbl_r 1.8s..2.3s
+
+# Current Indicators (I)
+icon arr_i 430,100 arrow-right size=18 stroke=#38bdf8 width=2.5
+text lbl_i 440,126 "I (Current)" size=12 weight=700 fill=#38bdf8 anchor=middle
+fade arr_i,lbl_i 2.4s..3.0s
+
+# Flowing Current Dots (Loop 1: 2.5s..8s)
+circle d1 140,110 4 fill=#38bdf8
+circle d2 200,100 4 fill=#38bdf8
+circle d3 390,100 4 fill=#38bdf8
+circle d4 460,100 4 fill=#38bdf8
+circle d5 500,160 4 fill=#38bdf8
+circle d6 430,240 4 fill=#38bdf8
+circle d7 280,240 4 fill=#38bdf8
+circle d8 140,235 4 fill=#38bdf8
+fade d1,d2,d3,d4,d5,d6,d7,d8 2.5s..3.0s
+
+move d1 2.5s..8.0s from=0,0 to=110,-10 ease=linear
+move d2 2.5s..8.0s from=0,0 to=160,0 ease=linear
+move d3 2.5s..8.0s from=0,0 to=110,30 ease=linear
+move d4 2.5s..8.0s from=0,0 to=40,100 ease=linear
+move d5 2.5s..8.0s from=0,0 to=-50,80 ease=linear
+move d6 2.5s..8.0s from=0,0 to=-140,0 ease=linear
+move d7 2.5s..8.0s from=0,0 to=-140,0 ease=linear
+move d8 2.5s..8.0s from=0,0 to=0,-80 ease=linear
+
+# Continued Flow (Loop 2: 8s..13.5s)
+circle d9 170,100 4 fill=#38bdf8
+circle d10 420,100 4 fill=#38bdf8
+circle d11 500,190 4 fill=#38bdf8
+circle d12 360,240 4 fill=#38bdf8
+fade d9,d10,d11,d12 8.0s..8.4s
+move d9 8.0s..13.5s from=0,0 to=160,0 ease=linear
+move d10 8.0s..13.5s from=0,0 to=80,80 ease=linear
+move d11 8.0s..13.5s from=0,0 to=-120,50 ease=linear
+move d12 8.0s..13.5s from=0,0 to=-180,0 ease=linear
+
+# Highlights synced with explanations
+scale f_v 4.1s..4.6s 1..1.35 ease=back
+pulse batt 4.1s..6.5s period=0.8 min=0.3
+sfx 4.1s pop
+
+scale f_i 7.3s..7.8s 1..1.35 ease=back
+pulse arr_i 7.3s..9.5s period=0.6 min=0.3
+sfx 7.3s pop
+
+scale f_r 10.4s..10.9s 1..1.35 ease=back
+pulse res 10.4s..12.8s period=0.6 min=0.4
+sfx 10.4s chime
+
+# Voiceover
+say 0.5s "Ohm's Law states that Voltage equals Current times Resistance."
+say 4.2s "Voltage from the battery provides the electrical push."
+say 7.4s "Current is the rate of charges flowing through the circuit."
+say 10.5s "And resistance opposes this flow, controlling the current."
+```

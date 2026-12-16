@@ -1,0 +1,46 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+rect panel 30,100 580x160 r=18 fill=#17233a
+text title 320,70 "Request flow" size=20 weight=700 anchor=middle fill=#e2e8f0
+icon user 100,170 user size=48 stroke=#e2e8f0
+text userLabel 100,212 "User" size=16 anchor=middle fill=#94a3b8
+icon server 320,170 server size=48 stroke=#e2e8f0
+text serverLabel 320,212 "Server" size=16 anchor=middle fill=#94a3b8
+icon db 540,170 database size=48 stroke=#e2e8f0
+text dbLabel 540,212 "Database" size=16 anchor=middle fill=#94a3b8
+line l1 130,170 290,170 stroke=#334155 width=3 cap=round
+line l2 350,170 510,170 stroke=#334155 width=3 cap=round
+circle req 130,170 r=7 fill=#7dd3fc
+circle query 350,170 r=7 fill=#fbbf24
+circle resp1 510,170 r=7 fill=#34d399
+circle resp2 290,170 r=7 fill=#34d399
+icon ok 100,118 check size=22 stroke=#34d399
+fade panel,title 0s..0.5s
+fade user,userLabel 0.2s..0.7s
+fade server,serverLabel 0.7s..1.2s
+draw l1 1s..1.8s
+color l1 1.2s..2.2s #334155>#7dd3fc prop=stroke
+fade req 1.1s..1.4s
+move req 1.2s..2.2s from=0,0 to=160,0 ease=inout
+hide req 2.25s
+fade db,dbLabel 2.2s..2.7s
+draw l2 2.4s..3.1s
+color l2 2.6s..3.6s #334155>#fbbf24 prop=stroke
+fade query 2.5s..2.8s
+move query 2.6s..3.6s from=0,0 to=160,0 ease=inout
+hide query 3.65s
+fade resp1 3.9s..4.2s
+move resp1 4s..5s from=0,0 to=-160,0 ease=inout
+hide resp1 5.05s
+fade resp2 5.5s..5.8s
+move resp2 5.6s..6.6s from=0,0 to=-160,0 ease=inout
+hide resp2 6.65s
+fade ok 6.7s..7.1s
+say 0.6s "A user sends a request." voice=en-us rate=170
+say 2.5s "The server queries the database." voice=en-us rate=170
+say 4.3s "Data returns to the server." voice=en-us rate=170
+say 6s "The response goes back." voice=en-us rate=170
+sfx 1.2s whoosh vol=0.6
+sfx 2.6s pop vol=0.6
+sfx 4s chime vol=0.6
+sfx 5.6s pop vol=0.6
+sfx 6.7s success vol=0.7

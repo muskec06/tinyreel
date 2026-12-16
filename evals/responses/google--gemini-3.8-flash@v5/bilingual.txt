@@ -1,0 +1,44 @@
+```
+reel 640x360 7s bg=#0b1120 langs=tr,de poster=2.5 sub=words
+
+# Audio & Speech
+sfx 0.2s chime
+say 0.8s "Hello! Welcome, so glad you are here." tr="Merhaba! Hoş geldiniz, burada olmanıza çok sevindik." de="Hallo! Willkommen, schön, dass du da bist."
+sfx 1.4s pop vol=0.6
+sfx 1.7s pop vol=0.6
+sfx 2.0s pop vol=0.6
+
+# Top category badge
+rect badge 270,30 100x28 r=14 fill=#1e293b stroke=#334155 width=1
+text badge_t 320,48 "GREETING" tr="SELAMLAMA" de="BEGRÜSSUNG" size=11 weight=700 anchor=middle fill=#38bdf8 in=badge
+fade badge,badge_t 0.1s..0.5s
+move badge,badge_t 0.1s..0.5s from=0,-10
+
+# Main hero card
+rect card 110,72 420x110 r=18 fill=#111c35 stroke=#1e2e4f width=1.5
+text hero 320,120 "Welcome!" tr="Hoş Geldiniz!" de="Herzlich Willkommen!" size=34 weight=800 anchor=middle fill=#f8fafc in=card
+text subhero 320,152 "Connecting people across languages" tr="İnsanları diller arasında buluşturuyoruz" de="Menschen über Sprachen hinweg verbinden" size=14 weight=400 anchor=middle fill=#94a3b8 in=card
+
+fade card 0.2s..0.7s
+scale card 0.2s..0.7s 0.85..1 ease=back
+fade hero,subhero 0.4s..0.8s
+move hero,subhero 0.4s..0.8s from=0,12
+
+# Language translation cards
+rect box_en 110,202 126x78 r=12 fill=#131f38 stroke=#233554 width=1
+text lang_en 173,226 "ENGLISH" size=10 weight=700 anchor=middle fill=#64748b in=box_en
+text word_en 173,256 "Hello" size=18 weight=700 anchor=middle fill=#38bdf8 in=box_en
+
+rect box_tr 257,202 126x78 r=12 fill=#131f38 stroke=#233554 width=1
+text lang_tr 320,226 "TÜRKÇE" size=10 weight=700 anchor=middle fill=#64748b in=box_tr
+text word_tr 320,256 "Merhaba" size=18 weight=700 anchor=middle fill=#f43f5e in=box_tr
+
+rect box_de 404,202 126x78 r=12 fill=#131f38 stroke=#233554 width=1
+text lang_de 467,226 "DEUTSCH" size=10 weight=700 anchor=middle fill=#64748b in=box_de
+text word_de 467,256 "Hallo" size=18 weight=700 anchor=middle fill=#facc15 in=box_de
+
+# Animate language cards
+fade box_en,box_tr,box_de 1.4s..1.8s stagger=0.25
+move box_en,box_tr,box_de 1.4s..1.8s from=0,16 stagger=0.25
+fade lang_en,word_en,lang_tr,word_tr,lang_de,word_de 1.5s..1.9s stagger=0.12
+```

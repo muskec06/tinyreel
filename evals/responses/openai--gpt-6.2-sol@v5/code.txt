@@ -1,0 +1,11 @@
+reel 640x360 9s bg=#0e1726 poster=4 sub=words audio=speech
+text title 72,76 "Python in three lines" size=28 weight=700 fill=#f1f5f9
+rect editor 72,101 496x166 r=14 fill=#18263b stroke=#324663 width=1
+text label 96,131 "hello.py" size=14 font=mono fill=#a7b9d1
+line divider 96,143 544,143 stroke=#324663 width=1
+code script 96,173 "name = 'Ada'\ngreeting = 'Hello, ' + name\nprint(greeting)" size=22 lh=1.5 fill=#d5f5e6
+type script 0.5s..3.5s cursor
+rect output 72,280 496x32 r=8 fill=#12362f
+text result 96,302 "OUTPUT  >  Hello, Ada" size=16 font=mono fill=#a7f3d0
+fade output,result 3.6s..3.9s 0..1
+say 3.9s "It prints Hello, Ada, because the second line adds the name to the greeting." rate=175

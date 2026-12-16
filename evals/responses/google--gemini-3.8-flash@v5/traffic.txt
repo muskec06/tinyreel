@@ -1,0 +1,54 @@
+reel 640x360 6.2s bg=#0b1120 poster=1
+
+# Pole and housing
+rect pole 313,275 14x65 fill=#1e293b r=2
+rect housing 268,36 104x248 r=28 fill=#1e293b stroke=#334155 width=3
+rect inner 274,42 92x236 r=22 fill=#0f172a
+
+# Visors
+path visor_r "M 292 80 A 28 28 0 0 1 348 80" fill=none stroke=#334155 width=4 cap=round
+path visor_y "M 292 155 A 28 28 0 0 1 348 155" fill=none stroke=#334155 width=4 cap=round
+path visor_g "M 292 230 A 28 28 0 0 1 348 230" fill=none stroke=#334155 width=4 cap=round
+
+# Dark (unlit) bulbs
+circle r_off 320,85 28 fill=#3b1111 stroke=#220a0a width=2
+circle y_off 320,160 28 fill=#3a2e0a stroke=#201805 width=2
+circle g_off 320,235 28 fill=#0b291b stroke=#06170f width=2
+
+# Red light (0s - 2s)
+circle red_glow 320,85 44 fill=#ef4444 op=0.25
+circle red_lit 320,85 28 fill=#ef4444
+text label_r 400,97 "STOP" size=32 weight=800 fill=#ef4444 anchor=start
+hide red_glow 2s
+hide red_lit 2s
+hide label_r 2s
+
+# Yellow light (2s - 4s)
+circle yel_glow 320,160 44 fill=#facc15 op=0.25
+circle yel_lit 320,160 28 fill=#facc15
+text label_y 400,172 "WAIT" size=32 weight=800 fill=#facc15 anchor=start
+hide yel_glow 0s
+hide yel_lit 0s
+hide label_y 0s
+show yel_glow 2s
+show yel_lit 2s
+show label_y 2s
+hide yel_glow 4s
+hide yel_lit 4s
+hide label_y 4s
+
+# Green light (4s - 6s)
+circle grn_glow 320,235 44 fill=#22c55e op=0.25
+circle grn_lit 320,235 28 fill=#22c55e
+text label_g 400,247 "GO" size=32 weight=800 fill=#22c55e anchor=start
+hide grn_glow 0s
+hide grn_lit 0s
+hide label_g 0s
+show grn_glow 4s
+show grn_lit 4s
+show label_g 4s
+
+# Sound effects on each change
+sfx 0s click
+sfx 2s click
+sfx 4s click

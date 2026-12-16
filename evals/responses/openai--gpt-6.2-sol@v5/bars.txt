@@ -1,0 +1,25 @@
+reel 640x360 6s bg=#0e1726 poster=4 sub=words audio=speech
+text title 48,52 "Four months at a glance" size=28 weight=700 fill=#f4f7ff
+line baseline 48,270 592,270 stroke=#627393 width=2
+rect bar1 79,180 74x90 fill=#719cff
+rect bar2 215,135 74x135 fill=#719cff
+rect bar3 351,202.5 74x67.5 fill=#719cff
+rect bar4 487,90 74x180 fill=#719cff
+text month1 116,300 "Month 1" size=16 anchor=middle fill=#c4d0e6
+text month2 252,300 "Month 2" size=16 anchor=middle fill=#c4d0e6
+text month3 388,300 "Month 3" size=16 anchor=middle fill=#c4d0e6
+text month4 524,300 "Month 4" size=16 anchor=middle fill=#c4d0e6
+text value1 116,168 "12" size=22 weight=700 anchor=middle fill=#f4f7ff
+text value2 252,123 "18" size=22 weight=700 anchor=middle fill=#f4f7ff
+text value3 388,190 "9" size=22 weight=700 anchor=middle fill=#f4f7ff
+text value4 524,78 "24" size=22 weight=700 anchor=middle fill=#63e6b4
+scale bar1 0.3s..0.85s 0..1 axis=y origin=116,270
+scale bar2 1s..1.55s 0..1 axis=y origin=252,270
+scale bar3 1.7s..2.25s 0..1 axis=y origin=388,270
+scale bar4 2.4s..3s 0..1 axis=y origin=524,270
+fade value1 0.75s..0.9s 0..1
+fade value2 1.45s..1.6s 0..1
+fade value3 2.15s..2.3s 0..1
+fade value4 2.9s..3.1s 0..1
+color bar4 2.9s..3.1s #719cff>#63e6b4
+say 3.1s "Month four leads with twenty-four."

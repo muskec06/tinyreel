@@ -1,0 +1,10 @@
+```
+reel 640x360 12s bg=#0e1726 poster=5 audio=speech
+code src 60,110 "x = 3\ny = 4\nprint(x * y)" size=20 lh=1.5 fill=#9cdcfe
+type src 0.5s..4s cursor
+text label 60,250 "Output:" size=16 fill=#8b98b0 font=mono
+text out 60,285 "12" size=28 weight=700 fill=#7ee787 font=mono
+fade label 4.6s..5s
+fade out 4.6s..5s
+say 5s "This code multiplies x by y, then prints twelve."
+```

@@ -1,0 +1,12 @@
+reel 640x360 4s bg=#0e1726 poster=2 sub=words
+rect card 130,105 380x144 r=18 fill=#1b2940
+text heading 320,147 "SIGN IN" size=14 weight=700 anchor=middle fill=#a9b8ce in=card
+text error 320,201 "Incorrect password" size=28 weight=700 anchor=middle fill=#e7edf7 in=card
+move error 0.8s..0.86s from=0,0 to=-10,0 ease=linear
+move error 0.86s..0.94s from=-10,0 to=10,0 ease=linear
+move error 0.94s..1.02s from=10,0 to=-7,0 ease=linear
+move error 1.02s..1.10s from=-7,0 to=4,0 ease=linear
+move error 1.10s..1.18s from=4,0 to=0,0 ease=out
+color error 0.8s..1.18s #e7edf7>#ff626e
+sfx 0.8s error vol=0.25
+say 1.2s "Check your password."

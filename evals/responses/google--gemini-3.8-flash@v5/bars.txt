@@ -1,0 +1,68 @@
+```reel
+reel 640x360 8s bg=#0f172a poster=3.5 sub=words
+
+# Title & Grid
+text title 320,48 "Monthly Sales (k)" size=22 weight=700 fill=#f8fafc anchor=middle
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-15
+
+line grid1 120,190 460,190 stroke=#1e293b width=1 dash=4,4
+line grid2 120,130 460,130 stroke=#1e293b width=1 dash=4,4
+line axis 110,250 470,250 stroke=#334155 width=2 cap=round
+fade grid1,grid2,axis 0.2s..0.6s
+
+# Month 1: Jan (12)
+rect b1 140,178 48x72 r=8 fill=#38bdf8
+text val1 164,166 "12" size=14 weight=700 fill=#94a3b8 anchor=middle
+text lbl1 164,272 "Jan" size=14 weight=600 fill=#64748b anchor=middle
+
+scale b1 0.7s..1.2s 0..1 axis=y origin=164,250 ease=back
+fade val1 1.0s..1.3s
+fade lbl1 0.7s..1.0s
+sfx 0.7s pop
+
+# Month 2: Feb (18)
+rect b2 220,142 48x108 r=8 fill=#38bdf8
+text val2 244,130 "18" size=14 weight=700 fill=#94a3b8 anchor=middle
+text lbl2 244,272 "Feb" size=14 weight=600 fill=#64748b anchor=middle
+
+scale b2 1.3s..1.8s 0..1 axis=y origin=244,250 ease=back
+fade val2 1.6s..1.9s
+fade lbl2 1.3s..1.6s
+sfx 1.3s pop
+
+# Month 3: Mar (9)
+rect b3 300,196 48x54 r=8 fill=#38bdf8
+text val3 324,184 "9" size=14 weight=700 fill=#94a3b8 anchor=middle
+text lbl3 324,272 "Mar" size=14 weight=600 fill=#64748b anchor=middle
+
+scale b3 1.9s..2.4s 0..1 axis=y origin=324,250 ease=back
+fade val3 2.2s..2.5s
+fade lbl3 1.9s..2.2s
+sfx 1.9s pop
+
+# Month 4: Apr (24 - Champion)
+rect b4 380,106 48x144 r=8 fill=#38bdf8
+text val4 404,94 "24" size=15 weight=700 fill=#38bdf8 anchor=middle
+text lbl4 404,272 "Apr" size=14 weight=600 fill=#64748b anchor=middle
+
+scale b4 2.5s..3.1s 0..1 axis=y origin=404,250 ease=back
+fade val4 2.9s..3.2s
+fade lbl4 2.5s..2.8s
+sfx 2.5s pop
+
+# Highlight the winner
+color b4 3.4s..3.8s #38bdf8>#22c55e
+color val4 3.4s..3.8s #38bdf8>#4ade80
+color lbl4 3.4s..3.8s #64748b>#f8fafc
+
+rect badge 364,54 80x26 r=13 fill=#15803d op=0
+text badge_t 404,71 "BEST" size=12 weight=800 fill=#f0fdf4 anchor=middle op=0
+fade badge,badge_t 3.5s..3.8s
+move badge,badge_t 3.5s..3.8s from=0,10
+sfx 3.5s success
+
+# Voiceover
+say 0.5s "Tracking the numbers month over month..."
+say 3.2s "April takes the lead as our top performer at twenty-four!"
+```

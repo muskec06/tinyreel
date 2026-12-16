@@ -1,0 +1,51 @@
+```reel
+reel 640x360 7s bg=#0f172a poster=5 sub=words
+
+# Header
+text header 320,46 "Get started in three simple steps" size=20 weight=700 fill=#f8fafc anchor=middle
+fade header 0.1s..0.5s
+move header 0.1s..0.6s from=0,-12
+
+# Card 1: Connect
+rect c1 35,78 170x184 r=16 fill=#1e293b stroke=#334155 width=1.5
+circle b1 120,118 18 fill=#3b82f6
+text n1 120,124 "1" size=16 weight=700 fill=#ffffff anchor=middle
+text t1 120,164 "Connect" size=17 weight=700 fill=#f8fafc anchor=middle
+text s1 120,192 "Link your data" size=12 weight=400 fill=#94a3b8 anchor=middle
+icon i1 120,224 cloud size=24 stroke=#60a5fa width=1.8
+
+fade c1,b1,n1,t1,s1,i1 0.6s..1.0s
+move c1,b1,n1,t1,s1,i1 0.6s..1.1s from=0,35 ease=back
+sfx 0.6s pop
+say 0.8s "First, connect your data."
+
+# Card 2: Customize
+rect c2 235,78 170x184 r=16 fill=#1e293b stroke=#334155 width=1.5
+circle b2 320,118 18 fill=#8b5cf6
+text n2 320,124 "2" size=16 weight=700 fill=#ffffff anchor=middle
+text t2 320,164 "Customize" size=17 weight=700 fill=#f8fafc anchor=middle
+text s2 320,192 "Set your rules" size=12 weight=400 fill=#94a3b8 anchor=middle
+icon i2 320,224 gear size=24 stroke=#a78bfa width=1.8
+
+fade c2,b2,n2,t2,s2,i2 2.4s..2.8s
+move c2,b2,n2,t2,s2,i2 2.4s..2.9s from=0,35 ease=back
+sfx 2.4s pop
+say 2.6s "Next, customize your workflow."
+
+# Card 3: Launch
+rect c3 435,78 170x184 r=16 fill=#1e293b stroke=#334155 width=1.5
+circle b3 520,118 18 fill=#10b981
+text n3 520,124 "3" size=16 weight=700 fill=#ffffff anchor=middle
+text t3 520,164 "Launch" size=17 weight=700 fill=#f8fafc anchor=middle
+text s3 520,192 "Go live today" size=12 weight=400 fill=#94a3b8 anchor=middle
+icon i3 520,224 check size=24 stroke=#34d399 width=2
+
+fade c3,b3,n3,t3,s3,i3 4.2s..4.6s
+move c3,b3,n3,t3,s3,i3 4.2s..4.7s from=0,35 ease=back
+sfx 4.2s pop
+say 4.4s "Finally, launch and go live."
+
+# Completion accent
+color c3 5.8s..6.3s #10b981 prop=stroke
+sfx 5.8s chime
+```

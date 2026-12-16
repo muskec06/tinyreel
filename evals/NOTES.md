@@ -20,3 +20,6 @@ Six briefs of 30–50 s (bar and line chart, sing-along, five-part git tutorial 
 
 ### Small voice overlaps fixed by the compiler (phase-7/01)
 A voice that starts at most 0.5 s before the previous one ends is now moved to 0.15 s after it, with a note instead of a warning. Re-scoring every saved answer (no new spend): clean answers 360 → 367, and warnings per answer drop for most models (Opus 5.5 0.75 → 0.5, GPT-6.2 Sol 0.35 → 0.2). Long videos, five strong models: 27 → 29 clean of 30.
+
+### v5 (phase-8/03)
+Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 20 short briefs, `--max-tokens 16000`, $0.46. Mean .reel tokens against each model's latest earlier run: Claude Haiku 5.5 359 → 300 (clean 19 → 20), GPT-6.2 Sol 416 → 370 (18 → 18), Qwen 3.8 Flash 346 → 314 (18 → 16; one answer ran out of thinking tokens), Gemini 3.8 Flash 678 → 709 (15 → 13; voice overlaps 2 → 4, inside its v1–v3 range of 2–5, and one `circle … 24` read as a size error). Mean of the four: 450 → 423 tokens (−6 %). Six answers use `stagger=` (Qwen 3, Gemini 2, Haiku 1); one uses `chart`. Short briefs rarely need parts, so none use them.

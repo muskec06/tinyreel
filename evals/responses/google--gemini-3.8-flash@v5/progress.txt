@@ -1,0 +1,63 @@
+```reel
+reel 640x360 7.5s bg=#0b0f19 poster=3
+
+# Container card
+rect card 130,55 380,230 r=16 fill=#111827 stroke=#1f2937 width=2
+fade card 0s..0.4s
+move card 0s..0.6s from=0,25
+
+# Upload icon & status badge
+circle glow 320,110 30 fill=#0ea5e9 op=0.12
+pulse glow 1s..6s period=1.2 min=0.05
+
+icon up_icon 320,110 cloud size=42 stroke=#38bdf8 width=2
+hide up_icon 6s
+
+icon check_icon 320,110 check size=42 stroke=#10b981 width=2.5
+fade check_icon 6s..6.2s
+scale check_icon 6s..6.4s 0..1 ease=back
+
+# Status labels
+text status_lbl 170,185 "Uploading..." size=15 weight=600 fill=#e2e8f0
+hide status_lbl 6s
+
+text done_lbl 170,185 "Upload complete" size=15 weight=600 fill=#34d399
+fade done_lbl 6s..6.2s
+
+# Percentage counter
+text p0 470,185 "0%" anchor=end size=15 weight=700 fill=#38bdf8 font=mono
+fade p0 0.8s..1s
+hide p0 2s
+
+text p20 470,185 "20%" anchor=end size=15 weight=700 fill=#38bdf8 font=mono
+fade p20 2s..2.05s
+hide p20 3s
+
+text p40 470,185 "40%" anchor=end size=15 weight=700 fill=#38bdf8 font=mono
+fade p40 3s..3.05s
+hide p40 4s
+
+text p60 470,185 "60%" anchor=end size=15 weight=700 fill=#38bdf8 font=mono
+fade p60 4s..4.05s
+hide p60 5s
+
+text p80 470,185 "80%" anchor=end size=15 weight=700 fill=#38bdf8 font=mono
+fade p80 5s..5.05s
+hide p80 6s
+
+text p100 470,185 "100%" anchor=end size=15 weight=700 fill=#10b981 font=mono
+fade p100 6s..6.05s
+
+# Progress bar
+line bar_track 170,215 470,215 stroke=#1f2937 width=10 cap=round
+fade bar_track 0.6s..0.9s
+
+line bar_fill 170,215 470,215 stroke=#38bdf8 width=10 cap=round
+draw bar_fill 1s..6s ease=linear
+color bar_fill 5.9s..6.1s #38bdf8>#10b981 prop=stroke
+
+# Audio
+say 1s "Uploading your file, please wait."
+sfx 6s success
+say 6s "Upload complete!"
+```

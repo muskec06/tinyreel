@@ -1,0 +1,27 @@
+```reel
+reel 640x360 6s bg=#090d16 poster=3 audio=music
+
+circle glow 250,180 80 fill=#38bdf8 op=0.08
+scale glow 0.5s..2s 0.3..1 ease=out
+
+circle logo_ring 250,180 34 fill=none stroke=#38bdf8 width=4 cap=round
+draw logo_ring 0.6s..2.0s
+spin logo_ring 0.6s..2.0s -90..0 ease=inout
+
+circle logo_core 250,180 12 fill=#f8fafc
+scale logo_core 1.8s..2.3s 0..1 ease=back
+fade logo_core 1.8s..1.9s 0..1
+
+text logo_text 305,194 "Nova" size=52 weight=800 fill=#ffffff
+move logo_text 2.2s..3.0s from=-60,0 ease=out
+fade logo_text 2.2s..2.7s 0..1
+
+text tagline 308,218 "STUDIOS" size=11 weight=700 fill=#64748b font=mono
+move tagline 2.8s..3.5s from=0,10 ease=out
+fade tagline 2.8s..3.4s 0..1
+
+sfx 0.6s whoosh vol=0.5
+sfx 1.8s pop vol=0.6
+notes 2.2s E5,B5 0.35 wave=bell vol=0.7
+tone 2.9s E6 1.2 wave=sine vol=0.4
+```

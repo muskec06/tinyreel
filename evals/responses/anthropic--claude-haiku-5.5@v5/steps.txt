@@ -1,0 +1,28 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 sub=words audio=speech
+
+rect c1 40,70 160x150 r=12 fill=#1d2b4a
+circle n1 120,110 r=20 fill=#4f8cff in=c1
+text n1t 120,118 "1" size=20 weight=700 anchor=middle in=c1
+text h1 120,170 "Sign up" size=18 weight=700 anchor=middle in=c1
+move c1 0.5s..1.2s from=0,30
+fade c1 0.5s..1.0s
+
+rect c2 240,70 160x150 r=12 fill=#1d2b4a
+circle n2 320,110 r=20 fill=#4f8cff in=c2
+text n2t 320,118 "2" size=20 weight=700 anchor=middle in=c2
+text h2 320,170 "Pick projects" size=18 weight=700 anchor=middle in=c2
+move c2 2.9s..3.6s from=0,30
+fade c2 2.9s..3.4s
+
+rect c3 440,70 160x150 r=12 fill=#1d2b4a
+circle n3 520,110 r=20 fill=#4f8cff in=c3
+text n3t 520,118 "3" size=20 weight=700 anchor=middle in=c3
+text h3 520,170 "Invite team" size=18 weight=700 anchor=middle in=c3
+move c3 5.3s..6.0s from=0,30
+fade c3 5.3s..5.8s
+
+say 0.6s "Create your account."
+say 3.0s "Pick your projects."
+say 5.4s "Invite your team."
+```

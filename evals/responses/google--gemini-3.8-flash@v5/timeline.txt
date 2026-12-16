@@ -1,0 +1,65 @@
+```reel
+reel 640x360 7.5s bg=#0b101b poster=5
+
+# Heading
+text title 320,55 "Project Evolution" size=20 weight=700 anchor=middle fill=#f8fafc
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+# Base track
+line track_bg 150,165 490,165 stroke=#1e293b width=4 cap=round
+fade track_bg 0.2s..0.6s
+
+# Progress lines between dots
+line seg1 150,165 320,165 stroke=#38bdf8 width=4 cap=round
+draw seg1 1.1s..2.3s ease=linear
+
+line seg2 320,165 490,165 stroke=#818cf8 width=4 cap=round
+draw seg2 3.1s..4.3s ease=linear
+
+# --- Milestone 1: 2020 ---
+circle g1 150,165 18 fill=#38bdf8 op=0.25
+circle c1 150,165 9 fill=#38bdf8
+text y1 150,132 "2020" size=18 weight=700 anchor=middle fill=#f8fafc
+text l1 150,205 "Launch" size=15 weight=600 anchor=middle fill=#38bdf8
+text d1 150,226 "Initial release" size=12 anchor=middle fill=#94a3b8
+
+scale g1 0.5s..0.9s 0..1 ease=back
+scale c1 0.5s..0.9s 0..1 ease=back
+fade y1,l1,d1 0.7s..1.1s
+move y1,l1,d1 0.7s..1.1s from=0,10
+
+# --- Milestone 2: 2022 ---
+circle g2 320,165 18 fill=#818cf8 op=0.25
+circle c2 320,165 9 fill=#818cf8
+text y2 320,132 "2022" size=18 weight=700 anchor=middle fill=#f8fafc
+text l2 320,205 "Scale" size=15 weight=600 anchor=middle fill=#818cf8
+text d2 320,226 "Global reach" size=12 anchor=middle fill=#94a3b8
+
+scale g2 2.3s..2.7s 0..1 ease=back
+scale c2 2.3s..2.7s 0..1 ease=back
+fade y2,l2,d2 2.5s..2.9s
+move y2,l2,d2 2.5s..2.9s from=0,10
+
+# --- Milestone 3: 2024 ---
+circle g3 490,165 18 fill=#34d399 op=0.25
+circle c3 490,165 9 fill=#34d399
+text y3 490,132 "2024" size=18 weight=700 anchor=middle fill=#f8fafc
+text l3 490,205 "Next-Gen" size=15 weight=600 anchor=middle fill=#34d399
+text d3 490,226 "AI platform" size=12 anchor=middle fill=#94a3b8
+
+scale g3 4.3s..4.7s 0..1 ease=back
+scale c3 4.3s..4.7s 0..1 ease=back
+fade y3,l3,d3 4.5s..4.9s
+move y3,l3,d3 4.5s..4.9s from=0,10
+
+# Audio cues
+sfx 0.5s pop
+say 0.7s "In 2020, we launched our first release."
+
+sfx 2.3s pop
+say 2.5s "By 2022, we scaled globally."
+
+sfx 4.3s pop
+say 4.5s "And in 2024, the next-gen AI platform arrives."
+```

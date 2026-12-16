@@ -1,0 +1,40 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=4 sub=words
+
+# IDE Window
+rect ed 80,30 480x230 r=10 fill=#111827 stroke=#1f2937 width=1.5
+move ed 0s..0.5s from=0,20
+fade ed 0s..0.4s
+
+# Window buttons & header
+circle d1 104,50 4.5 fill=#ef4444
+circle d2 118,50 4.5 fill=#f59e0b
+circle d3 132,50 4.5 fill=#10b981
+text title 320,53 "transform.py" size=12 fill=#6b7280 anchor=middle font=mono
+line div 80,68 560,68 stroke=#1f2937 width=1
+fade d1,d2,d3,title,div 0s..0.4s
+
+# Line numbers
+code lnum 104,95 "1\n2\n3" size=13 lh=1.8 fill=#4b5563
+fade lnum 0.4s..0.7s
+
+# Python code typed in
+code pycode 130,95 "nums = [1, 2, 3]\nsquared = [x ** 2 for x in nums]\nprint(squared)" size=13 lh=1.8 fill=#e5e7eb
+type pycode 0.8s..3.2s cursor
+
+# Run action
+sfx 3.5s click
+
+# Terminal output panel
+rect term 100,185 440x55 r=6 fill=#030712 stroke=#1f2937 width=1
+text tlabel 118,206 "OUTPUT" size=10 fill=#6b7280 font=mono weight=700
+text tout 118,226 "[1, 4, 9]" size=14 fill=#38bdf8 font=mono weight=700
+
+fade term,tlabel 3.6s..3.9s
+fade tout 3.8s..4.1s
+move tout 3.8s..4.1s from=0,6
+sfx 3.8s pop
+
+# Voice explanation
+say 3.8s "This list comprehension squares each number, printing one, four, and nine."
+```

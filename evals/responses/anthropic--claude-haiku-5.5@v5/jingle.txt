@@ -1,0 +1,10 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.9 audio=music
+circle ring 320,170 r=62 fill=none stroke=#3ddc97 width=6
+fade ring 0s..0.4s
+scale ring 0s..0.4s 0..1 ease=back
+path tick "M290 172 L312 194 L352 150" fill=none stroke=#3ddc97 width=10 cap=round join=round
+draw tick 3s..3.8s
+notes 0.2s C4,E4,G4,C5,E5,G5,C6 0.4 wave=tri
+sfx 3s success
+```

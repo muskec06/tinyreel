@@ -1,0 +1,40 @@
+```reel
+reel 640x360 8s bg=#050814 poster=4 audio=music
+
+# Distant stars
+circle s1 80,60 1.5 fill=#ffffff op=0.5
+circle s2 540,70 1 fill=#ffffff op=0.6
+circle s3 130,260 2 fill=#7dd3fc op=0.7
+circle s4 570,230 1.5 fill=#ffffff op=0.5
+circle s5 220,40 1.2 fill=#fef08a op=0.4
+circle s6 440,290 1 fill=#ffffff op=0.4
+circle s7 70,170 1.5 fill=#ffffff op=0.6
+circle s8 490,110 1.2 fill=#a5f3fc op=0.5
+
+# Orbit path
+circle orbit 320,160 120 fill=none stroke=#38bdf8 width=1 op=0.2 dash=4,6
+
+# Sun with pulsing corona
+circle sun-glow2 320,160 52 fill=#f59e0b op=0.12
+circle sun-glow1 320,160 34 fill=#fbbf24 op=0.28
+circle sun-core 320,160 22 fill=#fef08a
+pulse sun-glow2 0s..8s period=2.6 min=0.08
+pulse sun-glow1 0s..8s period=2 min=0.2
+
+# Orbiting planet (starts at x = 320 + 120 = 440)
+circle atmo 440,160 10 fill=none stroke=#38bdf8 width=1 op=0.4
+circle planet 440,160 6.5 fill=#0284c7 stroke=#bae6fd width=1.5
+spin planet 0s..8s 360 origin=320,160 ease=linear
+spin atmo 0s..8s 360 origin=320,160 ease=linear
+
+# Subtitles
+sub 0.8s..4s "A solitary orbit in the quiet cosmos"
+sub 4.5s..7.5s "One complete journey around the sun"
+
+# Ambient music
+tone 0.2s C3 3.6 wave=sine vol=0.25
+notes 0.3s C4,E4,G4,B4,D5,C5,G4,E4 0.44 wave=sine vol=0.35
+
+tone 3.8s F3 3.8 wave=sine vol=0.25
+notes 3.9s C4,F4,A4,C5,E5,D5,B4,C5 0.44 wave=bell vol=0.35
+```

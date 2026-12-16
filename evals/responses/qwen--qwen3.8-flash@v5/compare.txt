@@ -1,0 +1,20 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,50 "Compare Plans" size=28 weight=700 anchor=middle fill=#e6edf7
+rect glowB 352,92 226x156 r=16 fill=#ffd166
+rect cardA 70,100 210x140 r=12 fill=#1d2b4a stroke=#3b537f width=2
+rect cardB 360,100 210x140 r=12 fill=#1d2b4a stroke=#ffd166 width=3
+text labelA 175,135 "Plan A" size=22 weight=700 anchor=middle fill=#9fb2cc
+text labelB 465,135 "Plan B" size=22 weight=700 anchor=middle fill=#ffd166
+text a1 175,170 "Standard features" size=14 anchor=middle fill=#7f95b5
+text a2 175,195 "Longer timeline" size=14 anchor=middle fill=#7f95b5
+text a3 175,220 "Higher cost" size=14 anchor=middle fill=#7f95b5
+text b1 465,170 "More value" size=14 anchor=middle fill=#e6edf7
+text b2 465,195 "Faster delivery" size=14 anchor=middle fill=#e6edf7
+text b3 465,220 "Lower cost" size=14 anchor=middle fill=#e6edf7
+move cardA 0s..0.7s from=-40,0 ease=out
+move cardB 0s..0.7s from=40,0 ease=out
+fade title,cardA,cardB 0s..0.5s stagger=0.1
+fade glowB 0.8s..1.2s 1
+fade labelA,labelB,a1,a2,a3,b1,b2,b3 0.5s..1s stagger=0.05
+pulse glowB 2s..7s period=1 min=0.05
+say 2.2s "Plan B wins: more value, faster delivery, lower cost."

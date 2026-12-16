@@ -1,0 +1,29 @@
+reel 640x360 8s bg=#0e1726 poster=6.5 sub=dark
+text heading 48,68 "Get started" size=34 weight=700 fill=#f8fafc
+
+rect card1 48,96 544x64 r=14 fill=#1d2b42
+circle badge1 82,128 18 fill=#99e6d3 in=card1
+text num1 82,134 "1" size=18 weight=700 anchor=middle fill=#0e1726 in=card1
+text title1 114,123 "Create your account" size=20 weight=700 fill=#f8fafc in=card1
+text subtitle1 114,145 "Sign up with your email." size=14 fill=#bbc9dc in=card1
+move card1 0.5s..1s from=0,14
+fade card1 0.5s..1s
+sfx 0.75s pop vol=0.2
+
+rect card2 48,172 544x64 r=14 fill=#1d2b42
+circle badge2 82,204 18 fill=#99e6d3 in=card2
+text num2 82,210 "2" size=18 weight=700 anchor=middle fill=#0e1726 in=card2
+text title2 114,199 "Set up your profile" size=20 weight=700 fill=#f8fafc in=card2
+text subtitle2 114,221 "Add your name and a photo." size=14 fill=#bbc9dc in=card2
+move card2 2.6s..3.1s from=0,14
+fade card2 2.6s..3.1s
+sfx 2.85s pop vol=0.2
+
+rect card3 48,248 544x64 r=14 fill=#1d2b42
+circle badge3 82,280 18 fill=#99e6d3 in=card3
+text num3 82,286 "3" size=18 weight=700 anchor=middle fill=#0e1726 in=card3
+text title3 114,275 "Explore your dashboard" size=20 weight=700 fill=#f8fafc in=card3
+text subtitle3 114,297 "Take a quick tour to see what you can do." size=14 fill=#bbc9dc in=card3
+move card3 4.7s..5.2s from=0,14
+fade card3 4.7s..5.2s
+sfx 4.95s chime vol=0.2

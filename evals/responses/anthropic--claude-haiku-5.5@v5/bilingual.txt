@@ -1,0 +1,11 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=words langs=tr,de audio=speech
+circle glow 320,150 90 fill=#1d2b4a
+text hello 320,160 "Hello!" size=48 weight=700 anchor=middle fill=#ffffff
+text sub1 320,210 "Welcome" size=22 anchor=middle fill=#9fb3d1
+fade glow 0s..0.8s
+move hello 0s..0.8s from=0,30
+fade hello 0s..0.6s
+fade sub1 0.8s..1.4s
+say 0.5s "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen."
+```

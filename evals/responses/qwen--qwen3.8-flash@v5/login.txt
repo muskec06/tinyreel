@@ -1,0 +1,31 @@
+reel 640x360 6s bg=#f8fafc poster=3 sub=dark audio=speech
+rect screen 40,30 560x290 r=20 fill=#ffffff stroke=#e2e8f0 width=2
+rect card 150,90 340x190 r=18 fill=#f8fafc stroke=#e2e8f0 width=1
+rect button 260,150 120x56 r=14 fill=#3b82f6
+circle ripple 320,178 48 fill=#60a5fa op=0.35
+text btnText 320,185 "Login" size=22 weight=700 anchor=middle fill=#ffffff
+circle finger 320,178 10 fill=#f97316 op=0.85
+rect toast 180,56 280x64 r=16 fill=#111827 stroke=#3b82f6 width=2
+text toastText 320,96 "Welcome back" size=22 weight=700 anchor=middle fill=#ffffff
+fade screen 0s..0.5s
+move screen 0s..0.5s from=0,18 to=0,0 ease=out
+fade card 0s..0.5s
+move card 0s..0.5s from=0,18 to=0,0 ease=out
+fade button 0.3s..0.8s
+move button 0.3s..0.8s from=0,24 to=0,0 ease=out
+fade btnText 0.45s..0.9s
+move btnText 0.45s..0.9s from=0,24 to=0,0 ease=out
+fade finger 1.5s..1.9s
+move finger 1.5s..2.15s from=0,40 to=0,0 ease=in
+hide finger 2.15s
+scale ripple 2.15s..3.15s 0..1 origin=320,178 ease=out
+hide ripple 3.15s
+fade toast 3.1s..3.6s
+move toast 3.1s..3.6s from=0,-24 to=0,0 ease=back
+fade toastText 3.1s..3.6s
+move toastText 3.1s..3.6s from=0,-24 to=0,0 ease=back
+say 0.5s "A login button appears." voice=en-us rate=150
+say 2.15s "It is tapped." voice=en-us rate=150
+sfx 2.15s click vol=0.7
+sfx 3.1s success vol=0.5
+say 3.25s "Welcome back." voice=en-us rate=150

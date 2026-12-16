@@ -1,0 +1,33 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,62 "A request’s round trip" size=30 weight=700 anchor=middle fill=#f1f5ff
+fade title 0s..0.4s
+line link1 154,175 278,175 stroke=#364861 width=3
+line link2 362,175 486,175 stroke=#364861 width=3
+rect userbox 70,133 84x84 r=18 fill=#1d2b44
+rect serverbox 278,133 84x84 r=18 fill=#1d2b44
+rect dbbox 486,133 84x84 r=18 fill=#1d2b44
+icon user 112,175 user size=44 stroke=#dce8ff
+icon server 320,175 server size=44 stroke=#dce8ff
+icon db 528,175 database size=44 stroke=#dce8ff
+text userlabel 112,247 "User" size=18 anchor=middle fill=#dce8ff
+text serverlabel 320,247 "Server" size=18 anchor=middle fill=#dce8ff
+text dblabel 528,247 "Database" size=18 anchor=middle fill=#dce8ff
+path request "M160 175 H270 M261 168 L270 175 L261 182" fill=none stroke=#60dafa width=3 cap=round join=round
+path query "M368 175 H478 M469 168 L478 175 L469 182" fill=none stroke=#60dafa width=3 cap=round join=round
+path result "M478 175 H368 M377 168 L368 175 L377 182" fill=none stroke=#7af0ae width=3 cap=round join=round
+path response "M270 175 H160 M169 168 L160 175 L169 182" fill=none stroke=#7af0ae width=3 cap=round join=round
+show request 0.5s
+draw request 0.5s..1.65s
+hide request 2.3s
+show query 2.3s
+draw query 2.3s..3.5s
+hide query 4.2s
+show result 4.2s
+draw result 4.2s..5.35s
+hide result 6s
+show response 6s
+draw response 6s..7.2s
+say 0.45s "The user sends a request."
+say 2.25s "The server queries the database."
+say 4.15s "The database returns the data."
+say 5.95s "The server replies to the user."

@@ -1,0 +1,4 @@
+reel 640x360 5s bg=#0e1726 poster=1 audio=speech
+text title 320,180 "Hello" size=64 weight=700 anchor=middle fill=#f8fafc
+fade title 0.3s..1.3s
+say 0.6s "Hello."

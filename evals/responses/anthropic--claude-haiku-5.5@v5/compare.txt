@@ -1,0 +1,39 @@
+```
+reel 640x360 9s bg=#0e1726 poster=3 sub=words audio=speech
+
+# header
+text title 320,48 "Compare two plans" size=22 weight=700 anchor=middle
+
+# Plan A card
+rect cardA 60,80 220x190 r=12 fill=#1d2b4a
+text a0 170,120 "Plan A" size=22 weight=700 anchor=middle in=cardA
+text a1 100,166 "Lower upfront cost" size=14 in=cardA
+text a2 100,194 "Slower setup" size=14 in=cardA
+text a3 100,222 "Limited support" size=14 in=cardA
+
+# Plan B card
+rect cardB 360,80 220x190 r=12 fill=#1d2b4a
+text b0 470,120 "Plan B" size=22 weight=700 anchor=middle in=cardB
+text b1 400,166 "Faster setup" size=14 in=cardB
+text b2 400,194 "Full support" size=14 in=cardB
+text b3 400,222 "Scales with use" size=14 in=cardB
+text badge 470,250 "Recommended" size=12 weight=700 anchor=middle fill=#f5b942 in=cardB
+
+# highlight frame around B
+rect hiB 352,72 236x206 r=16 fill=none stroke=#f5b942 width=3 op=0
+
+# entrances
+fade cardA 0s..0.5s
+move cardA 0s..0.6s from=-20,0
+fade cardB 0.3s..0.8s
+move cardB 0.3s..0.9s from=20,0
+fade a0,a1,a2,a3 0.8s..1.3s stagger=0.15
+fade b0,b1,b2,b3,badge 1.1s..1.6s stagger=0.15
+
+# highlight B
+fade hiB 2.4s..2.9s
+pulse hiB 2.9s..8.5s period=1 min=0.6
+
+# voice
+say 2.5s "Plan B is the better choice. It sets up faster and includes full support."
+```

@@ -1,0 +1,11 @@
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+rect card 210,100 220x160 r=20 fill=#1d2b4a stroke=#2b3f63 width=2
+text title 320,135 "Nice!" size=22 weight=700 anchor=middle fill=#e5e7eb in=card
+path check "M265 180 L305 220 L375 145" stroke=#22c55e width=14 cap=round join=round fill=none op=0
+fade card 0s..0.5s 0..1
+move card 0s..0.7s from=0,30
+scale card 0s..0.7s 0.9..1 ease=back
+fade title 0.3s..0.7s 0..1
+notes 0s C4,D4,E4,G4,A4,C5,-,-,C6+E6 0.4 wave=bell
+fade check 3.2s..3.3s 0..1
+draw check 3.2s..3.8s

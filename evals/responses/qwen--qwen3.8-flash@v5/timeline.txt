@@ -1,0 +1,23 @@
+
+
+reel 640x360 6s bg=#0e1726 poster=3
+line tl 120,180 520,180 stroke=#3b5378 width=4 cap=round
+circle d2020 120,180 r=10 fill=#4cc9f0
+circle d2022 320,180 r=10 fill=#f72585
+circle d2024 520,180 r=10 fill=#ffd166
+text y2020 120,145 "2020" size=24 weight=700 anchor=middle fill=#e2e8f0
+text e2020 120,215 "Start" size=16 anchor=middle fill=#94a3b8
+text y2022 320,145 "2022" size=24 weight=700 anchor=middle fill=#e2e8f0
+text e2022 320,215 "Shift" size=16 anchor=middle fill=#94a3b8
+text y2024 520,145 "2024" size=24 weight=700 anchor=middle fill=#e2e8f0
+text e2024 520,215 "Now" size=16 anchor=middle fill=#94a3b8
+draw tl 0s..1s
+scale d2020 0.8s..1.2s 0..1 ease=back
+fade y2020,e2020 0.9s..1.3s
+sfx 0.8s pop
+scale d2022 1.8s..2.2s 0..1 ease=back
+fade y2022,e2022 1.9s..2.3s
+sfx 1.8s pop
+scale d2024 2.8s..3.2s 0..1 ease=back
+fade y2024,e2024 2.9s..3.3s
+sfx 2.8s pop

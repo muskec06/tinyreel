@@ -1,0 +1,11 @@
+reel 640x360 7s bg=#0e1726 poster=5 sub=words
+rect card 60,70 520x180 r=16 fill=#17233d stroke=#2b3b63 width=2
+text title 80,95 "Python" size=16 weight=700 fill=#7dd3fc
+code c 80,125 "name = 'world'\ngreeting = f'Hello, {name}!'\nprint(greeting)" size=18 lh=1.7 fill=#e8f1ff
+type c 0.6s..3.6s cursor
+rect out 80,225 480x40 r=8 fill=#101a2e stroke=#2b3b63 width=2
+text result 100,252 "Hello, world!" size=18 weight=700 fill=#22c55e
+fade out 3.8s..4.2s
+fade result 4s..4.4s
+sfx 4s pop
+say 4.2s "This code prints Hello, world!"

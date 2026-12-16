@@ -1,0 +1,54 @@
+```
+reel 640x360 9s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,40 "Ohm's law:  V = I × R" size=24 weight=700 anchor=middle fill=#ffffff
+rect wire 0,0 0x0 fill=#0e1726
+path loop "M160 90 L480 90 L480 230 L160 230 Z" stroke=#9fb3c8 width=4 fill=none join=round
+circle a1 180,90 5 fill=#ffd166
+hide a1 0s
+show a1 0.8s
+move a1 0.8s..1.5s from=0,0 to=280,0 ease=linear
+hide a1 1.5s
+circle a2 480,110 5 fill=#ffd166
+hide a2 0s
+show a2 1.6s
+move a2 1.6s..2.3s from=0,0 to=0,100 ease=linear
+hide a2 2.3s
+circle a3 460,230 5 fill=#ffd166
+hide a3 0s
+show a3 2.4s
+move a3 2.4s..3.1s from=0,0 to=-280,0 ease=linear
+hide a3 3.1s
+circle a4 160,210 5 fill=#ffd166
+hide a4 0s
+show a4 3.2s
+move a4 3.2s..3.9s from=0,0 to=0,-100 ease=linear
+hide a4 3.9s
+circle b1 180,90 5 fill=#ffd166
+hide b1 0s
+show b1 4.2s
+move b1 4.2s..4.9s from=0,0 to=280,0 ease=linear
+hide b1 4.9s
+circle b2 480,110 5 fill=#ffd166
+hide b2 0s
+show b2 5.0s
+move b2 5.0s..5.7s from=0,0 to=0,100 ease=linear
+hide b2 5.7s
+circle b3 460,230 5 fill=#ffd166
+hide b3 0s
+show b3 5.8s
+move b3 5.8s..6.5s from=0,0 to=-280,0 ease=linear
+hide b3 6.5s
+circle b4 160,210 5 fill=#ffd166
+hide b4 0s
+show b4 6.6s
+move b4 6.6s..7.3s from=0,0 to=0,-100 ease=linear
+hide b4 7.3s
+rect bat 146,130 28x60 r=4 fill=#f5c542
+text plus 160,167 "+" size=20 weight=700 anchor=middle fill=#0e1726 in=bat
+rect res 466,135 28x50 r=3 fill=#8a6d3b stroke=#f5c542 width=2
+text vlabel 110,165 "9 V" size=18 weight=700 anchor=end fill=#f5c542
+text rlabel 520,165 "6 Ω" size=18 weight=700 anchor=start fill=#f5c542
+text ilabel 320,75 "I = 1.5 A" size=18 weight=700 anchor=middle fill=#ffd166
+say 0.3s "The battery pushes current around the loop."
+say 3.6s "Voltage divided by resistance: nine over six is one and a half amps."
+```

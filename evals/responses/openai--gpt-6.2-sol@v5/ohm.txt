@@ -1,0 +1,68 @@
+reel 640x360 14s bg=#0e1726 poster=10 sub=dark,words
+text title 320,49 "V = I × R" size=38 weight=700 anchor=middle fill=#f4f8ff
+path wire "M140 171 V118 H277 M363 118 H500 V248 H140 V190" fill=none stroke=#7993ad width=4 cap=round join=round
+line positive 119,171 161,171 stroke=#ffcb70 width=5 cap=round
+line negative 128,190 152,190 stroke=#ffcb70 width=5 cap=round
+text plus 172,173 "+" size=17 weight=700 fill=#ffcb70
+text minus 172,196 "−" size=17 weight=700 fill=#ffcb70
+path resistor "M277 118 L285 108 L297 128 L309 108 L321 128 L333 108 L345 128 L355 108 L363 118" fill=none stroke=#ffcb70 width=4 cap=round join=round
+text resistor_label 320,94 "Resistor · R" size=17 anchor=middle fill=#ffcb70
+text battery_label 106,186 "Battery" size=16 anchor=end fill=#ffcb70
+text current_label 320,199 "Conventional current · I" size=18 anchor=middle fill=#63efd0
+fade current_label 2.8s..3.2s
+text example 320,298 "6 V ÷ 3 Ω = 2 A" size=27 weight=700 anchor=middle fill=#f4f8ff
+fade example 9.1s..9.5s
+move example 9.1s..9.5s from=0,12
+say 0.3s "The battery supplies voltage."
+say 2.8s "The dots show current flowing around the closed circuit."
+say 6.3s "Voltage equals current times resistance."
+say 9.3s "With six volts and three ohms, the current is two amps."
+circle a 145,118 5 fill=#63efd0
+move a 2.8s..6.1s from=0,0 to=128,0 ease=linear
+show a 2.8s
+hide a 6.1s
+circle b 145,118 5 fill=#63efd0
+move b 6.1s..9.4s from=0,0 to=128,0 ease=linear
+show b 6.1s
+hide b 9.4s
+circle c 145,118 5 fill=#63efd0
+move c 9.4s..12.7s from=0,0 to=128,0 ease=linear
+show c 9.4s
+hide c 12.7s
+circle d 367,118 5 fill=#63efd0
+move d 3.6s..6.9s from=0,0 to=133,0 ease=linear
+show d 3.6s
+hide d 6.9s
+circle e 367,118 5 fill=#63efd0
+move e 6.9s..10.2s from=0,0 to=133,0 ease=linear
+show e 6.9s
+hide e 10.2s
+circle f 367,118 5 fill=#63efd0
+move f 10.2s..13.5s from=0,0 to=133,0 ease=linear
+show f 10.2s
+hide f 13.5s
+circle g 500,118 5 fill=#63efd0
+move g 3.6s..6.9s from=0,0 to=0,130 ease=linear
+show g 3.6s
+hide g 6.9s
+circle h 500,118 5 fill=#63efd0
+move h 6.9s..10.2s from=0,0 to=0,130 ease=linear
+show h 6.9s
+hide h 10.2s
+circle j 500,118 5 fill=#63efd0
+move j 10.2s..13.5s from=0,0 to=0,130 ease=linear
+show j 10.2s
+hide j 13.5s
+circle k 500,248 5 fill=#63efd0
+move k 3.6s..12.6s from=0,0 to=-360,0 ease=linear
+show k 3.6s
+hide k 12.6s
+circle m 500,248 5 fill=#63efd0
+move m 6.9s..15.9s from=0,0 to=-360,0 ease=linear
+show m 6.9s
+circle n 500,248 5 fill=#63efd0
+move n 10.2s..13.9s from=0,0 to=-148,0 ease=linear
+show n 10.2s
+circle p 140,248 5 fill=#63efd0
+move p 12.6s..14s from=0,0 to=0,-55 ease=linear
+show p 12.6s

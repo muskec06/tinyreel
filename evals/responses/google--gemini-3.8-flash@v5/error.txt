@@ -1,0 +1,29 @@
+```
+reel 640x360 4.5s bg=#0b0f17 poster=1.5
+
+rect input 180,95 280x42 r=8 fill=#111827 stroke=#334155 width=1.5
+text dots 200,121 "••••••••••••" size=18 fill=#64748b
+icon lock_icn 430,116 lock size=18 stroke=#64748b
+
+rect err 180,155 280x52 r=8 fill=#161f30 stroke=#334155 width=1.5
+icon err_icn 208,181 x size=20 stroke=#94a3b8 width=2 in=err
+text err_txt 228,186 "Incorrect password" size=15 weight=600 fill=#cbd5e1 in=err
+
+fade input,dots,lock_icn,err 0s..0.4s
+move input,dots,lock_icn,err 0s..0.4s from=0,12
+
+sfx 0.8s error
+color input 0.8s #334155>#ef4444 prop=stroke
+color err 0.8s #161f30>#450a0a
+color err 0.8s #334155>#ef4444 prop=stroke
+color err_icn 0.8s #94a3b8>#ef4444 prop=stroke
+color err_txt 0.8s #cbd5e1>#fca5a5
+
+move err 0.8s..0.88s to=-12,0 ease=inout
+move err 0.88s..0.96s to=12,0 ease=inout
+move err 0.96s..1.04s to=-8,0 ease=inout
+move err 1.04s..1.12s to=8,0 ease=inout
+move err 1.12s..1.2s to=0,0 ease=inout
+
+say 1.2s "Check your password."
+```

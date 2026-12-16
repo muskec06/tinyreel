@@ -1,0 +1,18 @@
+reel 640x360 9s bg=#0e1726 poster=4 sub=words
+text title 320,62 "Same scope. Different timelines." size=25 weight=700 anchor=middle fill=#f1f5ff
+rect cardA 46,98 258x180 r=16 fill=#18253b stroke=#43546e width=1
+rect cardB 336,98 258x180 r=16 fill=#102e31
+rect glowB 336,98 258x180 r=16 fill=none stroke=#5ce5b5 width=3
+text labelA 68,137 "Plan A" size=23 weight=700 fill=#f1f5ff
+text labelB 358,137 "Plan B" size=23 weight=700 fill=#f1f5ff
+text timeA 68,192 "4 weeks" size=36 weight=700 fill=#f1f5ff
+text timeB 358,192 "2 weeks" size=36 weight=700 fill=#5ce5b5
+text detailA 68,240 "Full scope" size=17 fill=#b2c1d6
+text detailB 358,240 "Full scope" size=17 fill=#c0ded8
+fade title 0s..0.4s 0..1
+fade cardA,cardB,labelA,labelB,timeA,timeB,detailA,detailB 0.2s..0.7s 0..1
+fade glowB 2.9s..3.2s 0..1
+pulse glowB 3.2s..8.4s period=1.4 min=0.35
+say 0.8s "Both plans deliver the same scope."
+sfx 3.2s chime vol=0.25
+say 3.3s "Plan B stands out: it delivers in two weeks instead of four."
