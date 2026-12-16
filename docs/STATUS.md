@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-share-links](steps/phase-9/01-share-links.md) | done | 3c6cbc7 |
-| [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | HASH |
+| [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | 72800b9 |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | pending | |
 | [04-playground-errors](steps/phase-9/04-playground-errors.md) | pending | |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
@@ -49,7 +49,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-9/02-wildcards — done, not added (HASH)
+### phase-9/02-wildcards — done, not added (72800b9)
 - Measured: tools/stagger-savings.mjs now also counts runs that name every shape with a common prefix: 135 runs, 665 tokens (0.24 %) on 517 answers; stagger alone 8,676 (3.1 %)
 - Decision: D-036, no wildcards (bar was 1 %); listed in "Tried and rejected" · Next: phase-9/03 agent quality
 
