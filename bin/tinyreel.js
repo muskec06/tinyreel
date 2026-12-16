@@ -47,6 +47,7 @@ async function main() {
     const dest = out || file.replace(/\.reel$/, `${lang ? `.${lang}` : ''}${preview ? '.preview.svg' : '.svg'}`);
     writeFileSync(dest, r.svg);
     r.warnings.forEach((w) => console.error(`${file}:${w.replace(/^line /, '')}`));
+    (r.notes || []).forEach((n) => console.error(`${file}:${n.replace(/^line (\d+): /, '$1: note: ')}`));
     const s = r.stats;
     console.log(`${dest}  ${kb(s.bytes)}  (picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}) from ${s.sourceBytes} B of .reel`);
     if (!preview && v.name === 'none' && !kept && !noVoice && !want && /^\s*say\b/m.test(src)) console.error('note: no voice engine found; voices left to the browser (apt install espeak-ng, or set TINYREEL_PIPER_MODEL)');

@@ -129,3 +129,16 @@ test('forms models write: one color from the shape own fill, swapped sfx args, s
   assert.match(r.svg, /text="Hi\."/);
   await assert.rejects(compile('reel 200x100 2s\nrect a 0,0 9x9\ncolor a 1s #f00'), /give "a" a fill= to start from/);
 });
+
+test('a voice up to 0.5 s early is moved after the one before (note); a later one stays a warning', async () => {
+  const words = (n) => Array.from({ length: n }, () => 'word').join(' ');
+  // estimate: 0.3 + 0.36 per word, so 5 words = 2.1 s
+  const r = await compile(`reel 640x360 9s\nsay 0s "${words(5)}"\nsay 1.8s "${words(2)}"\nsay 3s "${words(2)}"`, { tts: null });
+  assert.deepEqual(r.notes, ['line 3: voice moved from 1.80s to 2.25s, after line 2', 'line 4: voice moved from 3.00s to 3.42s, after line 3']); // the move can push the next one
+  assert.ok(!r.warnings.some((w) => /voice starts/.test(w)));
+  assert.match(r.svg, /kind="voice" at="2\.250s"/);
+  assert.match(r.svg, /data-t="2\.25\.\.3\.27"/);
+  const far = await compile(`reel 640x360 9s\nsay 0s "${words(5)}"\nsay 1s "${words(2)}"`, { tts: null });
+  assert.deepEqual(far.notes, []);
+  assert.match(far.warnings.join('\n'), /line 3: voice starts at 1\.00s/);
+});

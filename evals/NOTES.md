@@ -17,3 +17,6 @@ The prompt gained `part`, `chart` and `sub=words` and was trimmed to stay under 
 
 ### Long videos, wider (phase-6/04)
 Six briefs of 30–50 s (bar and line chart, sing-along, five-part git tutorial added), six models, $1.20. Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash: 30 of 30 compile, 27 clean (three voice overlaps of 0.1–2 s). All 30 use `part` and 26 add `in=` transitions; 21 use `sub=words`; 4 of the 5 chart briefs use `chart`. Sonnet reused `title` in every part, which is now allowed: an id from an earlier part may name a new shape in a later part. Qwen 3.8 Flash: 1 of 6; four answers ran out of their 16,000 tokens while thinking.
+
+### Small voice overlaps fixed by the compiler (phase-7/01)
+A voice that starts at most 0.5 s before the previous one ends is now moved to 0.15 s after it, with a note instead of a warning. Re-scoring every saved answer (no new spend): clean answers 360 → 367, and warnings per answer drop for most models (Opus 5.5 0.75 → 0.5, GPT-6.2 Sol 0.35 → 0.2). Long videos, five strong models: 27 → 29 clean of 30.

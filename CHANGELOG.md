@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- A voice up to 0.5 s early is moved after the previous one (`notes` in the result, `note:` in the CLI, "notes (fixed for you)" over MCP); bigger overlaps stay warnings. Saved eval answers: 360 → 367 clean.
+
 ## 0.7.0 — 2026-12-16 (Agent loop)
 - `part 8s name in=fade|slide|wipe`: the part's shapes come in over 0.4 s; wipe slides a cover in the background colour away.
 - An id from an earlier part may name a new shape in a later part (`title` in every part). Long-video eval: 6 briefs, 6 models.

@@ -131,6 +131,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
         `${kb(s.bytes)}: picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}; ${s.duration} s; voice ${v.name}`,
         'Open it in a browser and click to play.',
         ...(r.warnings.length ? ['warnings:', ...r.warnings] : []),
+        ...(r.notes?.length ? ['notes (fixed for you):', ...r.notes] : []),
       ].join('\n'));
     } catch (e) { return text(String(e.message), true); }
   }

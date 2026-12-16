@@ -304,13 +304,23 @@ export async function compile(src, opts = {}) {
     }
     tracks.push(xml);
     soundBytes += xml.length;
-    if (s.kind === 'say') voices.push({ ln: s.ln, t0: s.at, t1: s.at + dur });
-    if (s.kind === 'say' && s.kw.nosub === undefined && !('nosub' in s.kw) && !s.args.includes('nosub')) subs.push({ t0: s.at, t1: s.at + dur, text: s.args[0] });
+    const shown = s.kind === 'say' && s.kw.nosub === undefined && !('nosub' in s.kw) && !s.args.includes('nosub');
+    if (s.kind === 'say') voices.push({ ln: s.ln, t0: s.at, t1: s.at + dur, track: tracks.length - 1, sub: shown ? subs.length : -1 });
+    if (shown) subs.push({ t0: s.at, t1: s.at + dur, text: s.args[0] });
   }
 
   // voices must not talk over each other or past the end
+  // a voice that starts up to 0.5 s early is moved to just after the one before it (a note, not a warning)
+  const notes = [];
   voices.sort((a, b) => a.t0 - b.t0).forEach((v, i) => {
     const p = voices[i - 1];
+    if (p && v.t0 < p.t1 - 0.05 && p.t1 - v.t0 <= 0.5) {
+      const t0 = Math.round((p.t1 + 0.15) * 100) / 100, d = t0 - v.t0;
+      notes.push(`line ${v.ln}: voice moved from ${v.t0.toFixed(2)}s to ${t0.toFixed(2)}s, after line ${p.ln}`);
+      tracks[v.track] = tracks[v.track].replace(/ at="[^"]*"/, ` at="${t0.toFixed(3)}s"`);
+      if (v.sub >= 0) subs[v.sub] = { ...subs[v.sub], t0, t1: subs[v.sub].t1 + d };
+      v.t0 = t0; v.t1 += d;
+    }
     if (p && v.t0 < p.t1 - 0.05) warnings.push(`line ${v.ln}: voice starts at ${v.t0.toFixed(2)}s while line ${p.ln} speaks until ${p.t1.toFixed(2)}s; move it to ${(p.t1 + 0.2).toFixed(1)}s or later`);
     if (v.t1 > D + 0.05) warnings.push(`line ${v.ln}: voice ends at ${v.t1.toFixed(2)}s, after the reel (${D}s)`);
   });
@@ -404,7 +414,7 @@ ${script}
     if (p && !warnings[i].includes('part "')) warnings[i] += ` (in part "${p.name}", which starts at ${p.t0}s)`;
   }
   return {
-    svg, warnings,
+    svg, warnings, notes,
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },
   };
 }
