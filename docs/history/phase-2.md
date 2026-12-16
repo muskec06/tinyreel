@@ -23,3 +23,10 @@
 - Run: `node bin/tinyreel.js build examples/request-flow.reel`; images resolve next to the .reel
 - Decision: D-017; SYSTEM_PROMPT is 1,299 tokens (at the limit: trim before adding syntax)
 - Open: playground cannot load images (no file access); icon list in the prompt is abbreviated
+
+### phase-2/04b-live-eval — done (e6864b9)
+- What exists: `tools/eval.mjs --live --model <ids> --max-usd N` (OpenRouter, key proxy-injected; NODE_USE_ENV_PROXY=1), evals/responses/<model>/ (8 models, answers + usage.json), bench/EVAL.md, README paragraph
+- Numbers: 151/160 compile; Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol 20/20; total $1.66
+- Decision: D-018; empty answers (thinking ran out at 8,000 tokens) are saved and score as failures
+- Idea for a later step: 46 of 67 warnings are overlapping voices; the prompt never says a word takes ~0.36 s
+- Left: 05 phase-2 gate
