@@ -5,7 +5,7 @@
 // timeline, subtitles, <audio-code> sound tracks and the player runtime.
 
 import { parse, num, pair, span } from './parse.js';
-import { SR, HOP, encodeTrack, trackToXml } from './codeaudio.js';
+import { SR, HOP, PRESETS, encodeTrack, trackToXml } from './codeaudio.js';
 import { sfx, tone, notes, noteHz } from './synth.js';
 import { runtimeSource } from './runtime.js';
 
@@ -205,21 +205,24 @@ export async function compile(src, opts = {}) {
   const tracks = [], subs = ast.subs.map((s) => ({ ...s }));
   let soundBytes = 0;
   const dv = opts.defaultVoice ?? 'en-us', voices = [];
+  if (!PRESETS[S.audio]) throw new Error(`line ${S.ln}: unknown audio="${S.audio}" (${Object.keys(PRESETS).join(', ')})`);
+  const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them
   for (const s of ast.sounds) {
     const vname = s.kw.voice ?? dv;
-    const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}` : null;
+    const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}${enc && `|${enc}`}` : null;
     const reused = key && opts.reuse && opts.reuse.get(key);
     let dur, xml;
     const attrs = { id: `s${tracks.length}`, kind: s.kind === 'say' ? 'voice' : s.kind, at: `${s.at.toFixed(3)}s` };
     if (s.kind === 'say') Object.assign(attrs, { text: s.args[0], voice: vname, rate: s.kw.rate ?? 150 });
     if (s.kw.vol !== undefined) attrs.vol = s.kw.vol;
+    if (enc) attrs.enc = enc;
     if (reused) {
       xml = reused.replace(/ at="[^"]*"/, ` at="${s.at.toFixed(3)}s"`);
       dur = (+/frames="(\d+)"/.exec(reused)[1] * HOP) / SR;
     } else {
       const pcm = await soundPcm(s, opts, warnings);
       if (pcm) {
-        const tr = encodeTrack(pcm, opts.encode);
+        const tr = encodeTrack(pcm, { preset: S.audio, ...opts.encode });
         xml = trackToXml(tr, attrs);
         dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
       } else {
@@ -290,7 +293,7 @@ export function voiceCache(svg) {
   const m = new Map();
   for (const [xml] of svg.matchAll(/<track\b[^>]*kind="voice"[^>]*>[\s\S]*?<\/track>/g)) {
     const a = (k) => (new RegExp(` ${k}="([^"]*)"`).exec(xml) || [])[1];
-    if (+a('frames') > 0) m.set(`${a('text').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')}|${a('voice')}|${a('rate')}`, xml);
+    if (+a('frames') > 0) m.set(`${a('text').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')}|${a('voice')}|${a('rate')}${a('enc') ? `|${a('enc')}` : ''}`, xml);
   }
   return m;
 }

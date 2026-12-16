@@ -59,7 +59,7 @@ export function parse(src) {
     if (cmd === 'reel') {
       need(2, 'WxH and a duration, e.g. reel 640x360 6s');
       const [w, h] = pair(pos[0], ln, 'x');
-      scene = { w, h, dur: num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: kw.sub === 'dark' ? 'dark' : 'light', ln };
+      scene = { w, h, dur: num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: kw.sub === 'dark' ? 'dark' : 'light', audio: kw.audio ?? 'speech', ln };
     } else if (SHAPES.includes(cmd)) {
       need(2, 'an id and a position');
       if (ids.has(pos[0])) throw new Error(`line ${ln}: duplicate id "${pos[0]}"`);

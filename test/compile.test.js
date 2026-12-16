@@ -60,3 +60,12 @@ test('notes and every example compile', async () => {
     assert.ok(r.stats.bytes > 1000, f);
   }
 });
+
+test('reel audio= picks the preset, labels tracks and keeps reuse apart', async () => {
+  const voice = async () => new Float32Array(16000).map((_, i) => Math.sin(i / 5) * 0.3);
+  const r = await compile('reel 100x100 2s audio=small\nsay 0s "Hi."', { voice });
+  assert.match(r.svg, /kind="voice"[^>]*enc="small"/);
+  const plain = await compile('reel 100x100 2s\nsay 0s "Hi."', { voice: null, reuse: voiceCache(r.svg) });
+  assert.match(plain.svg, /frames="0"/, 'a small track is not reused by a speech build');
+  await assert.rejects(compile('reel 100x100 2s audio=hifi'), /line 1: unknown audio="hifi"/);
+});

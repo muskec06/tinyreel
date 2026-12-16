@@ -9,6 +9,6 @@ Regenerate with `npm run bench`.
 | app-tap.reel | 762 | 2158 | 2.8× | 45.7 KB |
 | data-story.reel | 651 | 1894 | 2.9× | 50.4 KB |
 | hello.reel | 579 | 2063 | 3.6× | 58.8 KB |
-| jingle.reel | 668 | 2248 | 3.4× | 30.6 KB |
+| jingle.reel | 671 | 2248 | 3.4× | 33.7 KB |
 | ohms-law.reel | 746 | 2652 | 3.6× | 54.4 KB |
-| **total** | **4179** | **14577** | **3.5×** | |
+| **total** | **4182** | **14577** | **3.5×** | |

@@ -6,7 +6,7 @@ Tokens: positional args, `key=value` options, `"quoted text"`. Time span: `1s..2
 
 ## Scene (first line)
 `reel 640x360 8s bg=#0e1726 poster=3 sub=light|dark font="Inter, sans-serif"`
-`poster` = frame shown before play. `sub=dark` for light backgrounds (dark subtitles).
+`poster` = frame shown before play. `sub=dark` for light backgrounds (dark subtitles). `audio=small|speech|music`: sound size vs quality (default speech; music for notes).
 
 ## Shapes: `kind id geometry [options]`
 | kind | geometry |

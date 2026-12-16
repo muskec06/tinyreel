@@ -1,5 +1,5 @@
 # Music without a voice: a melody, a chord and an equalizer that follows them.
-reel 640x360 5s bg=#120d24 poster=2.2
+reel 640x360 5s bg=#120d24 poster=2.2 audio=music
 
 text title 300,72 "build passed" size=30 weight=700 fill=#f4f0ff
 text sub   300,100 "written as notes, not samples" size=14 fill=#a99ad6

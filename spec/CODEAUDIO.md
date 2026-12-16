@@ -18,7 +18,7 @@ Sound stored as readable XML inside an SVG. One `<audio-code>` element holds eve
 | element | attributes |
 |---|---|
 | `audio-code` | `sr` sample rate (16000), `hop` M = coefficients per frame (512), `samples` length of the mix |
-| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, clip), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang` (`voice` names the engine's voice: `en-us` for espeak-ng, `piper:<model>` for Piper; it is a label, decoders ignore it). `frames="0"` with `text` = voice not encoded; players may speak it |
+| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, clip), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang` (`voice` names the engine's voice: `en-us` for espeak-ng, `piper:<model>` for Piper; it is a label, decoders ignore it). `enc` names a non-default encoder preset (`small`, `music`); also a label for tools, ignored by decoders. `frames="0"` with `text` = voice not encoded; players may speak it |
 | `g` | group of up to 16 frames: `at` (first frame), `gainDb` (integer) |
 | `cosine` | one frame: `at`, `gainOffsetDb` (integer), `bins` = runs `start:q,q,…` separated by spaces |
 | `band` | noise envelope for bins `lo..hi`: `knots` = `time:dB` pairs, linear in dB between knots, −90 = silence |
@@ -42,6 +42,8 @@ Times are `frame × hop / sr` seconds with three decimals; frame index = round(t
 - Input padded with M zeros in front. Frames whose peak is below −60 dB are skipped.
 - Per frame: the 28 largest coefficients that are within 32 dB of the frame peak become `q = sign · min(9, round(9·√(|c|/A)))`; zeros are dropped. Bins closer than 3 apart share a run (gaps written as 0).
 - Residual (coefficient minus its quantised value) energy per band, averaged over 4 frames, rounded to whole dB; a knot is written only when the level changes.
+
+- Presets (encoder side only): `small` keeps 12 coefficients within 24 dB, `speech` (default) 28 within 32 dB, `music` 48 within 40 dB. Measured in `bench/QUALITY.md`.
 
 Other encoders may choose coefficients differently; any file that follows the decoding rules is valid.
 

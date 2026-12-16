@@ -45,11 +45,14 @@ const db = (v) => 20 * Math.log10(v + 1e-12);
 
 /**
  * Encode mono PCM (16 kHz, about -1..1) into a track model.
- * opts: kMax (coefficients per frame), relDb (selection floor below the frame peak),
- * floorDb (silence gate).
+ * opts: preset (small|speech|music) or kMax (coefficients per frame), relDb (selection floor below
+ * the frame peak), floorDb (silence gate).
  */
+/** Encoder presets (encoder side only: every preset writes the same format). Chosen with tools/quality.mjs. */
+export const PRESETS = { small: { kMax: 12, relDb: -24 }, speech: { kMax: 28, relDb: -32 }, music: { kMax: 48, relDb: -40 } };
+
 export function encodeTrack(pcm, opts = {}) {
-  const { kMax = 28, relDb = -32, floorDb = -60 } = opts;
+  const { kMax = 28, relDb = -32, floorDb = -60 } = { ...(opts.preset ? PRESETS[opts.preset] : {}), ...opts };
   const M = HOP, C = mdct(pcm, M), F = C.length;
   const peak = C.map((r) => db(r.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
   const resid = C.map((r) => Float64Array.from(r));

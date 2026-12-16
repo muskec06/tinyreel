@@ -37,3 +37,12 @@ test('silence encodes to an empty track', () => {
   assert.equal(tr.groups.length, 0);
   assert.equal(tr.bands.length, 0);
 });
+
+test('encoder presets: same format, more coefficients cost more bytes', async () => {
+  const { PRESETS, encodeTrack, trackToXml } = await import('../src/index.js');
+  const x = new Float32Array(16000).map((_, i) => Math.sin(i / 3) * 0.3 + Math.sin(i / 1.7) * 0.2 + Math.sin(i / 0.9) * 0.1 + (Math.sin(i * 12.9898) * 43758.5453 % 1) * 0.05);
+  const size = (p) => trackToXml(encodeTrack(x, { preset: p }), { id: 'a', kind: 'clip', at: '0.000s' }).length;
+  assert.deepEqual(Object.keys(PRESETS), ['small', 'speech', 'music']);
+  assert.ok(size('small') < size('speech') && size('speech') < size('music'));
+  assert.equal(trackToXml(encodeTrack(x, { preset: 'speech' }), {}), trackToXml(encodeTrack(x), {}), 'speech is the default');
+});

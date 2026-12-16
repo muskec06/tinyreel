@@ -84,6 +84,8 @@ Voice, effects (`sfx chime`), notes (`notes 2s C5,E5,G5`) and audio files (`clip
 
 The decoder is 60 lines of JavaScript and lives inside every file. Details: [`spec/CODEAUDIO.md`](spec/CODEAUDIO.md).
 
+**Size vs quality:** `reel … audio=small|speech|music` picks an encoder preset; the format stays the same. Measured by `node tools/quality.mjs` in [`bench/QUALITY.md`](bench/QUALITY.md): `small` saves about a third of the voice bytes for +0.5 dB band error, `music` halves the error on notes.
+
 ## Gallery
 
 Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser.
@@ -106,9 +108,9 @@ What a model has to write for the same scene. The right column is the compiler's
 | app-tap | 762 | 2,158 | 2.8× | 45.7 KB |
 | data-story | 651 | 1,894 | 2.9× | 50.4 KB |
 | hello | 579 | 2,063 | 3.6× | 58.8 KB |
-| jingle | 668 | 2,248 | 3.4× | 30.6 KB |
+| jingle | 671 | 2,248 | 3.4× | 33.7 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.4 KB |
-| **total** | **4,179** | **14,577** | **3.5×** | |
+| **total** | **4,182** | **14,577** | **3.5×** | |
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,200 tokens and is read once per conversation. Reproduce: `npm run bench`.
 
