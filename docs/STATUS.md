@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-stagger](steps/phase-8/01-stagger.md) | done | 6164767 |
-| [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | HASH |
+| [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | ceed943 |
 | [03-eval-v5](steps/phase-8/03-eval-v5.md) | pending | |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | pending | |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
@@ -47,7 +47,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-8/02-pill-and-subs — done (HASH)
+### phase-8/02-pill-and-subs — done (ceed943)
 - What exists: src/runtime.js pill+label in a `knob` group: opacity 0 after 0.8 s of play, back on pause or pointermove (1.5 s); gallery rebuilt (+0.6 KB a file)
 - Checked: Playwright stills of passwords paused (pill shown) / playing (hidden, subtitle clear) / pointer moved (shown); visual refs unchanged (UI hidden there)
 - Decision: D-035 · Next: phase-8/03 eval-v5
