@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "timeline",
+ "still": false,
+ "turns": 3,
+ "cost": 0.01148,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 5s bg=#101827 poster=4\ntext title 320,103 \"Timeline\" size=34 weight=700 anchor=middle fill=#f4f7fb\nline track 120,181 520,181 stroke=#40516a width=3 cap=round\nline first 120,181 320,181 stroke=#72e0c3 width=3 cap=round\nline second 320,181 520,181 stroke=#72e0c3 width=3 cap=round\ndraw first 0.85s..1.85s\ndraw second 1.95s..2.95s\ncircle dot20 120,181 10 fill=#72e0c3 stroke=#101827 width=3\ncircle dot22 320,181 10 fill=#72e0c3 stroke=#101827 width=3\ncircle dot24 520,181 10 fill=#72e0c3 stroke=#101827 width=3\ntext label20 120,228 \"2020\" size=23 weight=700 anchor=middle fill=#f4f7fb\ntext label22 320,228 \"2022\" size=23 weight=700 anchor=middle fill=#f4f7fb\ntext label24 520,228 \"2024\" size=23 weight=700 anchor=middle fill=#f4f7fb\nfade dot20,label20 0.55s..0.85s\nfade dot22,label22 1.85s..2.15s\nfade dot24,label24 2.95s..3.25s\nscale dot20 0.55s..0.85s 0.4..1\nscale dot22 1.85s..2.15s 0.4..1\nscale dot24 2.95s..3.25s 0.4..1",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 3,
+  "score": 3.67,
+  "note": "The layout is clean and legible, but both frames show all dots already visible, so the in-order appearance isn't shown, and there are no short labels beyond the years.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   4
+  ],
+  "cost": 0.00244
+ }
+}

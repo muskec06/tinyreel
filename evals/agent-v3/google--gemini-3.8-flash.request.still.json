@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "request",
+ "still": true,
+ "turns": 12,
+ "cost": 0.09955,
+ "builds": 2,
+ "stills": 3,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8.5s bg=#0b1120 poster=3 sub=words\n\n# Header\ntext title 320,38 \"Web Request & Response Cycle\" size=18 weight=700 fill=#f8fafc anchor=middle\ntext subtitle 320,58 \"Client  ·  Server  ·  Database\" size=11 weight=500 fill=#64748b anchor=middle\n\n# Connecting tracks (outbound upper, return lower)\nline t1_out 165,135 260,135 stroke=#334155 width=2 dash=4,4\nline t2_out 380,135 475,135 stroke=#334155 width=2 dash=4,4\nline t2_in 475,170 380,170 stroke=#334155 width=2 dash=4,4\nline t1_in 260,170 165,170 stroke=#334155 width=2 dash=4,4\n\n# Small arrow indicators near tracks (offset to avoid pill collisions)\ntext arr_out1 212,118 \"Request\" size=10 weight=600 fill=#38bdf8 anchor=middle op=0.7\ntext arr_out2 427,118 \"Query\" size=10 weight=600 fill=#c084fc anchor=middle op=0.7\ntext arr_in2 427,192 \"Data\" size=10 weight=600 fill=#fbbf24 anchor=middle op=0.7\ntext arr_in1 212,192 \"Response\" size=10 weight=600 fill=#34d399 anchor=middle op=0.7\n\n# User Node\nrect card_u 45,85 120x135 r=16 fill=#1e293b stroke=#334155 width=2\nicon ico_u 105,130 user size=42 stroke=#38bdf8 in=card_u\ntext lbl_u 105,175 \"User\" size=15 weight=700 fill=#f1f5f9 anchor=middle in=card_u\ntext sub_u 105,195 \"Client App\" size=11 weight=500 fill=#64748b anchor=middle in=card_u\n\n# Server Node\nrect card_s 260,85 120x135 r=16 fill=#1e293b stroke=#334155 width=2\nicon ico_s 320,130 server size=42 stroke=#a855f7 in=card_s\ntext lbl_s 320,175 \"Server\" size=15 weight=700 fill=#f1f5f9 anchor=middle in=card_s\ntext sub_s 320,195 \"API Backend\" size=11 weight=500 fill=#64748b anchor=middle in=card_s\n\n# Database Node\nrect card_d 475,85 120x135 r=16 fill=#1e293b stroke=#334155 width=2\nicon ico_d 535,130 database size=42 stroke=#f59e0b in=card_d\ntext lbl_d 535,175 \"Database\" size=15 weight=700 fill=#f1f5f9 anchor=middle in=card_d\ntext sub_d 535,195 \"Data Store\" size=11 weight=500 fill=#64748b anchor=middle in=card_d\n\n# Entry animations for nodes\nfade card_u,card_s,card_d 0.1s..0.5s stagger=0.15\nmove card_u,card_s,card_d 0.1s..0.5s from=0,20 stagger=0.15\n\n# Status / Step Box at bottom\nrect step_box 140,242 360x36 r=18 fill=#1e293b stroke=#334155 width=1.5\ntext s1 320,265 \"Step 1: User sends HTTP Request\" size=12 weight=600 fill=#38bdf8 anchor=middle\ntext s2 320,265 \"Step 2: Server queries Database\" size=12 weight=600 fill=#c084fc anchor=middle\ntext s3 320,265 \"Step 3: Database returns Records\" size=12 weight=600 fill=#fbbf24 anchor=middle\ntext s4 320,265 \"Step 4: Server delivers JSON Response\" size=12 weight=600 fill=#34d399 anchor=middle\n\nfade s1 0.6s..0.8s 0..1\nfade s1 2.5s..2.7s 1..0\nfade s2 2.7s..2.9s 0..1\nfade s2 4.7s..4.9s 1..0\nfade s3 4.9s..5.1s 0..1\nfade s3 6.4s..6.6s 1..0\nfade s4 6.6s..6.8s 0..1\n\n# Moving Packets\n# 1. Request: User -> Server\nrect p1 140,125 36x20 r=10 fill=#0284c7 stroke=#38bdf8 width=2\ntext p1_t 158,139 \"REQ\" size=8 weight=800 fill=#ffffff anchor=middle font=mono in=p1\nfade p1 0.8s..1.0s 0..1\nmove p1 1.0s..2.3s from=0,0 to=125,0 ease=inout\nfade p1 2.4s..2.6s 1..0\n\n# 2. Query: Server -> DB\nrect p2 355,125 36x20 r=10 fill=#7c3aed stroke=#c084fc width=2\ntext p2_t 373,139 \"SQL\" size=8 weight=800 fill=#ffffff anchor=middle font=mono in=p2\nfade p2 2.8s..3.0s 0..1\nmove p2 3.0s..4.4s from=0,0 to=125,0 ease=inout\nfade p2 4.5s..4.7s 1..0\n\n# 3. Data: DB -> Server\nrect p3 480,160 36x20 r=10 fill=#d97706 stroke=#fbbf24 width=2\ntext p3_t 498,174 \"DATA\" size=8 weight=800 fill=#ffffff anchor=middle font=mono in=p3\nfade p3 4.9s..5.1s 0..1\nmove p3 5.1s..6.2s from=0,0 to=-125,0 ease=inout\nfade p3 6.3s..6.5s 1..0\n\n# 4. Response: Server -> User\nrect p4 265,160 36x20 r=10 fill=#059669 stroke=#34d399 width=2\ntext p4_t 283,174 \"JSON\" size=8 weight=800 fill=#ffffff anchor=middle font=mono in=p4\nfade p4 6.6s..6.8s 0..1\nmove p4 6.8s..7.8s from=0,0 to=-125,0 ease=inout\nfade p4 8.0s..8.2s 1..0\n\n# Narration & SFX\nsay 0.5s \"A user sends a request to the server.\" rate=165\nsfx 0.9s click\n\nsay 2.8s \"The server queries the database.\" rate=165\nsfx 2.9s beep\nsfx 4.4s pop\n\nsay 4.9s \"The database responds, and data returns to the user.\" rate=165\nsfx 5.1s whoosh\nsfx 6.8s whoosh\nsfx 7.8s chime\n",
+ "judge": {
+  "layout": 3,
+  "text": 3,
+  "brief": 4,
+  "score": 3.33,
+  "note": "Clear icon-based flow with readable subtitles, but in the second frame the JSON badge covers the 'S' in 'Server'. The step label also doesn't match the subtitle, which is a minor mismatch.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   6.8
+  ],
+  "cost": 0.00263
+ }
+}

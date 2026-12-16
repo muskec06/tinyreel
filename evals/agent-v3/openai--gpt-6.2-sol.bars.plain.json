@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "bars",
+ "still": false,
+ "turns": 4,
+ "cost": 0.02615,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 760x440 8s bg=#101827 poster=6.5\ntext title 60,55 \"Four months at a glance\" size=34 weight=700 anchor=start fill=#f5f8ff\nrect panel 42,79 676x303 r=18 fill=#182437\nline grid24 108,112 686,112 stroke=#34435a width=1\nline grid18 108,168 686,168 stroke=#34435a width=1\nline grid12 108,224 686,224 stroke=#34435a width=1\nline grid6 108,280 686,280 stroke=#34435a width=1\ntext tick24 92,117 \"24\" size=14 anchor=end fill=#b6c4d8\ntext tick18 92,173 \"18\" size=14 anchor=end fill=#b6c4d8\ntext tick12 92,229 \"12\" size=14 anchor=end fill=#b6c4d8\ntext tick6 92,285 \"6\" size=14 anchor=end fill=#b6c4d8\ntext tick0 92,341 \"0\" size=14 anchor=end fill=#b6c4d8\nrect jan 143,224 72x112 fill=#80aaff\nrect feb 287,168 72x168 fill=#80aaff\nrect mar 431,252 72x84 fill=#80aaff\nrect apr 575,112 72x224 fill=#59e7bb\nline baseline 108,336 686,336 stroke=#778ba7 width=1\ntext janLabel 179,362 \"Jan\" size=16 anchor=middle fill=#dbe5f4\ntext febLabel 323,362 \"Feb\" size=16 anchor=middle fill=#dbe5f4\ntext marLabel 467,362 \"Mar\" size=16 anchor=middle fill=#dbe5f4\ntext aprLabel 611,362 \"Apr\" size=16 weight=700 anchor=middle fill=#59e7bb\ntext janVal 179,212 \"12\" size=18 weight=700 anchor=middle fill=#e5edff\ntext febVal 323,156 \"18\" size=18 weight=700 anchor=middle fill=#e5edff\ntext marVal 467,240 \"9\" size=18 weight=700 anchor=middle fill=#e5edff\ntext aprVal 611,100 \"24\" size=18 weight=700 anchor=middle fill=#59e7bb\nscale jan 0.4s..1.15s 0..1 axis=y origin=179,336\nscale feb 1.3s..2.05s 0..1 axis=y origin=323,336\nscale mar 2.2s..2.95s 0..1 axis=y origin=467,336\nscale apr 3.1s..3.85s 0..1 axis=y origin=611,336\nfade janVal 1s..1.2s 0..1\nfade febVal 1.9s..2.1s 0..1\nfade marVal 2.8s..3s 0..1\nfade aprVal 3.7s..3.9s 0..1\nsay 4.05s \"April was the best month, with a value of twenty-four.\"",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 4,
+  "score": 4,
+  "note": "The chart shows all four bars with correct values, April highlighted, and a subtitle naming the best month. The '24' label sits close to the top edge of the card, and the poster frame already shows the full chart, so the one-after-another growth can't be verified.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   6.5,
+   6.4
+  ],
+  "cost": 0.00333
+ }
+}

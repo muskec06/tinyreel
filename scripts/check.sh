@@ -8,6 +8,8 @@ grep -E "^# (tests|pass|fail)" /tmp/test.log | tr '\n' ' '; echo
 node bin/tinyreel.js check examples/*.reel | grep -v ": ok" ; [ ${PIPESTATUS[0]} -ne 0 ] && exit 1
 node tools/bench.mjs > /tmp/bench.log 2>&1 || { tail -5 /tmp/bench.log; exit 1; }
 grep -F "**total**" /tmp/bench.log
+# warning counts on saved answers must match the compiler (bench/WARNINGS.md)
+node tools/warning-counts.mjs --check > /tmp/warnings.log 2>&1 || { tail -2 /tmp/warnings.log; exit 1; }
 # the gallery must match the compiler (Pages checks the same; voices are reused from the committed files)
 if git diff --quiet docs/gallery; then
   TINYREEL_VOICE=none npm run build >/tmp/gallery.log 2>&1 || { tail -5 /tmp/gallery.log; exit 1; }

@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "timeline",
+ "still": true,
+ "turns": 5,
+ "cost": 0.0255,
+ "builds": 2,
+ "stills": 2,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 6s bg=#101827 poster=5\nrect panel 32,28 576x300 r=22 fill=#162235 stroke=#283952 width=1\ntext kicker 60,68 \"2020–2024\" anchor=start size=14 weight=700 fill=#70E2CC\ntext title 60,111 \"Timeline\" anchor=start size=40 weight=700 fill=#F3F7FD\nline track 108,188 532,188 stroke=#43546C width=3 cap=round\nline segment1 108,188 320,188 stroke=#70E2CC width=3 cap=round\nline segment2 320,188 532,188 stroke=#70E2CC width=3 cap=round\ncircle halo1 108,188 17 fill=#224A4E\ncircle halo2 320,188 17 fill=#224A4E\ncircle halo3 532,188 17 fill=#224A4E\ncircle dot1 108,188 8 fill=#70E2CC\ncircle dot2 320,188 8 fill=#70E2CC\ncircle dot3 532,188 8 fill=#70E2CC\ntext year1 108,243 \"2020\" anchor=middle size=26 weight=700 fill=#F3F7FD\ntext year2 320,243 \"2022\" anchor=middle size=26 weight=700 fill=#F3F7FD\ntext year3 532,243 \"2024\" anchor=middle size=26 weight=700 fill=#F3F7FD\ntext label1 108,272 \"Start\" anchor=middle size=15 fill=#BAC9DB\ntext label2 320,272 \"Midpoint\" anchor=middle size=15 fill=#BAC9DB\ntext label3 532,272 \"End\" anchor=middle size=15 fill=#BAC9DB\ndraw segment1 1.5s..2.1s\ndraw segment2 2.9s..3.5s\nfade halo1,dot1,year1,label1 0.5s..0.85s 0..1\nfade halo2,dot2,year2,label2 2.1s..2.45s 0..1\nfade halo3,dot3,year3,label3 3.5s..3.85s 0..1\nscale dot1 0.5s..0.85s 0..1 ease=back\nscale dot2 2.1s..2.45s 0..1 ease=back\nscale dot3 3.5s..3.85s 0..1 ease=back",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 4,
+  "score": 4,
+  "note": "Clean, balanced timeline with three dots, years and short labels; the small labels are slightly tiny and the bottom of the card has empty space, and both frames look identical so the sequential dot appearance can't be confirmed.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5,
+   4.8
+  ],
+  "cost": 0.00265
+ }
+}

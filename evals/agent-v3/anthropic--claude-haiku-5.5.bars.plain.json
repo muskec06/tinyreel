@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "bars",
+ "still": false,
+ "turns": 3,
+ "cost": 0.00123,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=7 audio=speech\ntext title 320,40 \"Monthly results\" size=24 weight=700 anchor=middle\nchart bars 80,70 480x230 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr\nscale bars-1 0s..0.8s 0..1 axis=y origin=0,300\nscale bars-2 0.8s..1.6s 0..1 axis=y origin=0,300\nscale bars-3 1.6s..2.4s 0..1 axis=y origin=0,300\nscale bars-4 2.4s..3.2s 0..1 axis=y origin=0,300\nsay 3.5s \"April was the best month, with 24 sales.\"",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 5,
+  "score": 4.67,
+  "note": "Clean, balanced bar chart with correct values; the subtitle names April as best without covering the chart. Month labels are slightly low-contrast but still readable.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7,
+   6.4
+  ],
+  "cost": 0.00245
+ }
+}

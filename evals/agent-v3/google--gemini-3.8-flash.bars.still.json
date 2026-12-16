@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "bars",
+ "still": true,
+ "turns": 12,
+ "cost": 0.04935,
+ "builds": 2,
+ "stills": 3,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8.5s bg=#0f172a poster=3.5 sub=dark,words\ntext title 320,40 \"Monthly Sales Performance\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext subtitle 320,62 \"Units sold over four consecutive months\" size=12 fill=#94a3b8 anchor=middle\n\nchart c 120,85 400x180 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#3b82f6\n\nscale c-1 0.8s..1.4s 0..1 axis=y\nfade c-v1 1.1s..1.4s\nmove c-v1 1.1s..1.4s from=0,10\nsfx 0.8s pop\n\nscale c-2 1.6s..2.2s 0..1 axis=y\nfade c-v2 1.9s..2.2s\nmove c-v2 1.9s..2.2s from=0,10\nsfx 1.6s pop\n\nscale c-3 2.4s..3.0s 0..1 axis=y\nfade c-v3 2.7s..3.0s\nmove c-v3 2.7s..3.0s from=0,10\nsfx 2.4s pop\n\nscale c-4 3.2s..3.8s 0..1 axis=y\nfade c-v4 3.5s..3.8s\nmove c-v4 3.5s..3.8s from=0,10\nsfx 3.2s pop\n\ncolor c-4 4.6s..5.0s #3b82f6>#10b981\nsfx 4.6s chime\n\nrect badge 470,82 72x24 r=12 fill=#10b981\ntext badge_lbl 506,98 \"★ Top\" size=12 weight=700 anchor=middle fill=#ffffff\nfade badge 4.6s..5.0s\nmove badge 4.6s..5.0s from=0,8\nfade badge_lbl 4.6s..5.0s\nmove badge_lbl 4.6s..5.0s from=0,8\n\nsay 0.6s \"Here is the performance across four months.\"\nsay 4.5s \"April was our best month, peaking at twenty-four!\"\n",
+ "judge": {
+  "layout": 3,
+  "text": 2,
+  "brief": 4,
+  "score": 3,
+  "note": "The 'Top' badge covers the April value label (only '2' shows), and the subtitles are low-contrast gray text with a dark outline that is hard to read; otherwise the chart matches the brief and highlights April as best.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3.5,
+   6.8
+  ],
+  "cost": 0.00265
+ }
+}

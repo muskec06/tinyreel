@@ -377,7 +377,9 @@ async function compileOnce(src, opts = {}) {
     } else {
       const pcm = await soundPcm(s, opts, warnings);
       if (pcm) {
-        const tr = encodeTrack(pcm, { preset: S.audio, ...(s.kind === 'sfx' || s.kind === 'drums' ? { knot: 1 } : {}), ...opts.encode });
+        // opts.lint: warnings and timing only; the track keeps its length but no sound (the MDCT is most of the build time)
+        const tr = opts.lint ? { frames: Math.floor((pcm.length + HOP) / HOP) + 1, groups: [], bands: [] }
+          : encodeTrack(pcm, { preset: S.audio, ...(s.kind === 'sfx' || s.kind === 'drums' ? { knot: 1 } : {}), ...opts.encode });
         xml = trackToXml(tr, attrs);
         dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
       } else {

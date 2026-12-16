@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "timeline",
+ "still": false,
+ "turns": 6,
+ "cost": 0.04616,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8.5s bg=#0e1726 poster=4 sub=words\ntext title 320,60 \"Project Timeline\" size=24 weight=700 anchor=middle fill=#f8fafc\nfade title 0.2s..0.8s\nmove title 0.2s..0.8s from=0,-15\n\nline base 120,180 520,180 stroke=#1e293b width=4 cap=round\nfade base 0.3s..0.8s\n\nline seg1 160,180 320,180 stroke=#38bdf8 width=4 cap=round\ndraw seg1 2.3s..3.0s\n\nline seg2 320,180 480,180 stroke=#38bdf8 width=4 cap=round\ndraw seg2 4.8s..5.5s\n\ncircle dot1_bg 160,180 18 fill=#0e1726 stroke=#38bdf8 width=3\ncircle dot1 160,180 8 fill=#38bdf8\ntext year1 160,140 \"2020\" size=18 weight=700 anchor=middle fill=#38bdf8\ntext label1 160,222 \"Launch\" size=15 weight=600 anchor=middle fill=#f1f5f9\ntext sub1 160,244 \"Initial release\" size=12 anchor=middle fill=#94a3b8\n\nscale dot1_bg 0.8s..1.2s 0..1 ease=back\nscale dot1 0.9s..1.2s 0..1 ease=back\nfade year1 1.0s..1.4s\nmove year1 1.0s..1.4s from=0,10\nfade label1,sub1 1.1s..1.5s\nmove label1,sub1 1.1s..1.5s from=0,-10\nsfx 0.8s pop\nsay 0.8s \"Twenty twenty: Launch.\" rate=160\n\ncircle dot2_bg 320,180 18 fill=#0e1726 stroke=#38bdf8 width=3\ncircle dot2 320,180 8 fill=#38bdf8\ntext year2 320,140 \"2022\" size=18 weight=700 anchor=middle fill=#38bdf8\ntext label2 320,222 \"Expansion\" size=15 weight=600 anchor=middle fill=#f1f5f9\ntext sub2 320,244 \"Global reach\" size=12 anchor=middle fill=#94a3b8\n\nscale dot2_bg 3.1s..3.5s 0..1 ease=back\nscale dot2 3.2s..3.5s 0..1 ease=back\nfade year2 3.3s..3.7s\nmove year2 3.3s..3.7s from=0,10\nfade label2,sub2 3.4s..3.8s\nmove label2,sub2 3.4s..3.8s from=0,-10\nsfx 3.1s pop\nsay 3.1s \"Twenty twenty-two: Expansion.\" rate=160\n\ncircle dot3_bg 480,180 18 fill=#0e1726 stroke=#38bdf8 width=3\ncircle dot3 480,180 8 fill=#38bdf8\ntext year3 480,140 \"2024\" size=18 weight=700 anchor=middle fill=#38bdf8\ntext label3 480,222 \"Scale\" size=15 weight=600 anchor=middle fill=#f1f5f9\ntext sub3 480,244 \"Next gen platform\" size=12 anchor=middle fill=#94a3b8\n\nscale dot3_bg 5.6s..6.0s 0..1 ease=back\nscale dot3 5.7s..6.0s 0..1 ease=back\nfade year3 5.8s..6.2s\nmove year3 5.8s..6.2s from=0,10\nfade label3,sub3 5.9s..6.3s\nmove label3,sub3 5.9s..6.3s from=0,-10\nsfx 5.6s pop\nsay 5.6s \"Twenty twenty-four: Scale.\" rate=160\nsfx 7.2s chime",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Clean timeline with dots appearing in order and short labels; the layout is balanced, though the track is slightly off-center and the sublabels are small.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   6.8
+  ],
+  "cost": 0.00241
+ }
+}

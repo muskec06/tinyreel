@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "bars",
+ "still": true,
+ "turns": 6,
+ "cost": 0.0044,
+ "builds": 2,
+ "stills": 4,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 9s bg=#0e1726 poster=8\nline axis 60,280 580,280 stroke=#4b5563 width=2\nrect bar-jan 80,180 90x100 r=6 fill=#3b82f6\nrect bar-feb 210,130 90x150 r=6 fill=#3b82f6\nrect bar-mar 340,205 90x75 r=6 fill=#3b82f6\nrect bar-apr 470,80 90x200 r=6 fill=#3b82f6\ntext m-jan 125,302 \"Jan\" size=14 anchor=middle fill=#9aa4b2\ntext m-feb 255,302 \"Feb\" size=14 anchor=middle fill=#9aa4b2\ntext m-mar 385,302 \"Mar\" size=14 anchor=middle fill=#9aa4b2\ntext m-apr 515,302 \"Apr\" size=14 anchor=middle fill=#9aa4b2\ntext v-jan 125,172 \"12\" size=16 weight=700 anchor=middle fill=#ffffff\ntext v-feb 255,122 \"18\" size=16 weight=700 anchor=middle fill=#ffffff\ntext v-mar 385,197 \"9\" size=16 weight=700 anchor=middle fill=#ffffff\ntext v-apr 515,72 \"24\" size=16 weight=700 anchor=middle fill=#ffffff\nscale bar-jan 0.5s..1.3s 0..1 axis=y origin=125,280\nscale bar-feb 1.8s..2.6s 0..1 axis=y origin=255,280\nscale bar-mar 3.1s..3.9s 0..1 axis=y origin=385,280\nscale bar-apr 4.4s..5.4s 0..1 axis=y origin=515,280\nfade v-jan 1.3s..1.6s\nfade v-feb 2.6s..2.9s\nfade v-mar 3.9s..4.2s\nfade v-apr 5.4s..5.7s\nsay 5.6s \"April is the best month, with 24 sales.\"",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 4,
+  "score": 4,
+  "note": "Clean, balanced bar chart with correct values and a subtitle naming April as best; both frames look identical, so the growth animation isn't visible, and the April bar isn't highlighted.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   8,
+   7.2
+  ],
+  "cost": 0.00254
+ }
+}

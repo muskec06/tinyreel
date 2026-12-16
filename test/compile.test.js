@@ -173,3 +173,11 @@ test('a late voice in an auto reel lengthens the last part', async () => {
   assert.ok(r.stats.duration > 4 && r.stats.duration <= 5.5);
   assert.deepEqual(r.warnings.filter((w) => /after the reel/.test(w)), []);
 });
+
+test('lint: true skips audio encoding but keeps warnings, notes and track lengths', async () => {
+  const src = readFileSync('examples/jingle.reel', 'utf8') + '\nsay 0.2s "A voice line that runs a little past the end of the jingle."';
+  const a = await compile(src, { voice: null }), b = await compile(src, { voice: null, lint: true });
+  assert.deepEqual([b.warnings, b.notes, b.stats.duration], [a.warnings, a.notes, a.stats.duration]);
+  assert.deepEqual(b.svg.match(/frames="\d+"/g), a.svg.match(/frames="\d+"/g));
+  assert.ok(b.stats.audioBytes < a.stats.audioBytes);
+});

@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "timeline",
+ "still": false,
+ "turns": 5,
+ "cost": 0.00344,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=3 audio=small\nline base 90,180 550,180 stroke=#33415c width=4 cap=round\ndraw base 0s..1s\ncircle d1 150,180 12 fill=#4fd1c5\ncircle d2 320,180 12 fill=#4fd1c5\ncircle d3 490,180 12 fill=#4fd1c5\nscale d1 1s..1.5s 0..1 ease=back\nscale d2 3s..3.5s 0..1 ease=back\nscale d3 5s..5.5s 0..1 ease=back\ntext y1 150,130 \"2020\" size=28 weight=700 fill=#ffffff anchor=middle\ntext y2 320,130 \"2022\" size=28 weight=700 fill=#ffffff anchor=middle\ntext y3 490,130 \"2024\" size=28 weight=700 fill=#ffffff anchor=middle\nfade y1 1s..1.5s\nfade y2 3s..3.5s\nfade y3 5s..5.5s\ntext l1 150,225 \"Founded\" size=18 fill=#cbd5e1 anchor=middle\ntext l2 320,225 \"Growth\" size=18 fill=#cbd5e1 anchor=middle\ntext l3 490,225 \"Launch\" size=18 fill=#cbd5e1 anchor=middle\nfade l1 1s..1.5s\nfade l2 3s..3.5s\nfade l3 5s..5.5s\nsay 1s \"Founded in 2020.\"\nsay 3s \"Grew in 2022.\"\nsay 5s \"Launched in 2024.\"",
+ "judge": {
+  "layout": 4,
+  "text": 5,
+  "brief": 5,
+  "score": 4.67,
+  "note": "The timeline is clean and balanced, with dots appearing in sequence and a short label under each year; the subtitle sits clear of the content, though the composition is slightly top-heavy with empty space below.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   6.4
+  ],
+  "cost": 0.00257
+ }
+}

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Agent eval v3 (evals/agent-v3, bench/AGENT.md): build-only 4.38, with frames 4.04 of 5. Phase 9's cut-off GPT scenes compiled with today's compiler: 2.67 → 4.56, the same as looking at frames. $0.66.
+- `compile(src, { lint: true })`: warnings, notes and timing without audio encoding (25× faster); tools/warning-counts.mjs uses it.
 - tools/warning-counts.mjs `--sizes`: voice overlaps and late voices by size. Overlaps over 0.5 s stay warnings (D-043).
 - A voice that ends up to 1.5 s after the reel lengthens it to the voice end + 0.3 s (the last part in an `auto` reel), with a note; the scene is compiled again with the same voices. 45 of 49 saved answers with that warning were within 1.5 s; short answers without warnings 395 → 409. app-tap was 0.08 s short with the Piper voice and is now 7.4 s.
 

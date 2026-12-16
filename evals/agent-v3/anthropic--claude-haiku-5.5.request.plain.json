@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": false,
+ "turns": 3,
+ "cost": 0.00325,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=2 sub=words\ntext title 320,70 \"One request, three stops\" size=22 weight=600 fill=#cbd5e1 anchor=middle\nicon user 110,150 user size=56 stroke=#e2e8f0\nicon server 320,150 server size=56 stroke=#e2e8f0\nicon database 530,150 database size=56 stroke=#e2e8f0\nfade user,server,database 0s..0.5s stagger=0.3\nline l1 140,150 290,150 stroke=#334155 width=3 dash=4,6\nline l2 350,150 500,150 stroke=#334155 width=3 dash=4,6\ntext n1 110,225 \"User\" size=16 fill=#94a3b8 anchor=middle\ntext n2 320,225 \"Server\" size=16 fill=#94a3b8 anchor=middle\ntext n3 530,225 \"Database\" size=16 fill=#94a3b8 anchor=middle\ncircle p1 140,150 7 fill=#f7c948\nshow p1 1s\nmove p1 1s..2s to=150,0\nhide p1 2.05s\ncircle p2 350,150 7 fill=#f7c948\nshow p2 3s\nmove p2 3s..4s to=150,0\nhide p2 4.05s\ncircle p3 500,150 7 fill=#7ee787\nshow p3 4.5s\nmove p3 4.5s..5.5s to=-150,0\nhide p3 5.55s\ncircle p4 290,150 7 fill=#7ee787\nshow p4 5.8s\nmove p4 5.8s..6.8s to=-150,0\nhide p4 6.85s\nsay 0.3s \"A request goes to the server.\"\nsay 2.9s \"The server asks the database.\"\nsay 5.0s \"The reply returns to the user.\"",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Clean, balanced User–Server–Database icon flow with a moving dot and legible subtitles; the labels and subtitle text are a bit small and low-contrast but readable.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   2,
+   6.4
+  ],
+  "cost": 0.00251
+ }
+}

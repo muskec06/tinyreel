@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "timeline",
+ "still": true,
+ "turns": 12,
+ "cost": 0.08949,
+ "builds": 3,
+ "stills": 4,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 9s bg=#0f172a poster=7\ntext title 320,48 \"MILESTONES\" size=13 weight=700 anchor=middle fill=#38bdf8\ntext heading 320,74 \"Three Years of Progress\" size=22 weight=700 anchor=middle fill=#f8fafc\n\n# Base track with milestone nodes\nline track 140,175 500,175 stroke=#1e293b width=4 cap=round\nfade track 0s..0.4s\ncircle base1 140,175 5 fill=#334155\ncircle base2 320,175 5 fill=#334155\ncircle base3 500,175 5 fill=#334155\nfade base1,base2,base3 0s..0.4s\n\n# Connecting active segments\nline seg1 140,175 320,175 stroke=#38bdf8 width=4 cap=round\ndraw seg1 3.2s..3.7s\n\nline seg2 320,175 500,175 stroke=#38bdf8 width=4 cap=round\ndraw seg2 5.8s..6.3s\n\n# 2020 Milestone\ncircle ring1 140,175 18 fill=#38bdf8 op=0.25\ncircle dot1 140,175 9 fill=#38bdf8 stroke=#ffffff width=3\nscale ring1 0.8s..1.2s 0..1 ease=back\nscale dot1 0.8s..1.2s 0..1 ease=back\ntext y1 140,138 \"2020\" size=20 weight=700 anchor=middle fill=#38bdf8\nfade y1 0.8s..1.2s\nmove y1 0.8s..1.2s from=0,10\ntext l1 140,216 \"Remote Shift\" size=15 weight=600 anchor=middle fill=#f1f5f9\ntext d1 140,236 \"Global adaptation\" size=12 fill=#94a3b8 anchor=middle\nfade l1 0.9s..1.3s\nmove l1 0.9s..1.3s from=0,10\nfade d1 1.0s..1.4s\nmove d1 1.0s..1.4s from=0,10\n\n# 2022 Milestone\ncircle ring2 320,175 18 fill=#38bdf8 op=0.25\ncircle dot2 320,175 9 fill=#38bdf8 stroke=#ffffff width=3\nscale ring2 3.7s..4.1s 0..1 ease=back\nscale dot2 3.7s..4.1s 0..1 ease=back\ntext y2 320,138 \"2022\" size=20 weight=700 anchor=middle fill=#38bdf8\nfade y2 3.7s..4.1s\nmove y2 3.7s..4.1s from=0,10\ntext l2 320,216 \"Rapid Growth\" size=15 weight=600 anchor=middle fill=#f1f5f9\ntext d2 320,236 \"Global scaling\" size=12 fill=#94a3b8 anchor=middle\nfade l2 3.8s..4.2s\nmove l2 3.8s..4.2s from=0,10\nfade d2 3.9s..4.3s\nmove d2 3.9s..4.3s from=0,10\n\n# 2024 Milestone\ncircle ring3 500,175 18 fill=#38bdf8 op=0.25\ncircle dot3 500,175 9 fill=#38bdf8 stroke=#ffffff width=3\nscale ring3 6.3s..6.7s 0..1 ease=back\nscale dot3 6.3s..6.7s 0..1 ease=back\ntext y3 500,138 \"2024\" size=20 weight=700 anchor=middle fill=#38bdf8\nfade y3 6.3s..6.7s\nmove y3 6.3s..6.7s from=0,10\ntext l3 500,216 \"AI Era\" size=15 weight=600 anchor=middle fill=#f1f5f9\ntext d3 500,236 \"Next-gen platform\" size=12 fill=#94a3b8 anchor=middle\nfade l3 6.4s..6.8s\nmove l3 6.4s..6.8s from=0,10\nfade d3 6.5s..6.9s\nmove d3 6.5s..6.9s from=0,10\n\n# Sounds and voice\nsfx 0.8s pop\nsay 0.8s \"Twenty twenty: Remote shift.\"\nsfx 3.7s pop\nsay 3.7s \"Twenty twenty-two: Rapid growth.\"\nsfx 6.3s chime\nsay 6.3s \"Twenty twenty-four: The AI era.\"",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Clean, balanced timeline with three labeled dots and a legible subtitle; the small gray sublabels are a bit faint, and both frames look fully built so the sequential dot appearance can't be confirmed.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7,
+   7.2
+  ],
+  "cost": 0.00262
+ }
+}

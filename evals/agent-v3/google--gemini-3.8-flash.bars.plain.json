@@ -1,0 +1,26 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "bars",
+ "still": false,
+ "turns": 10,
+ "cost": 0.04587,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=4\ntext title 320,45 \"Monthly Growth\" size=22 weight=700 anchor=middle fill=#f8fafc\nchart c 120,95 400x175 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8\nscale c-1 0.6s..1.2s 0..1 axis=y\nscale c-2 1.2s..1.8s 0..1 axis=y\nscale c-3 1.8s..2.4s 0..1 axis=y\nscale c-4 2.4s..3.0s 0..1 axis=y\nsfx 0.6s pop\nsfx 1.2s pop\nsfx 1.8s pop\nsfx 2.4s pop\ncolor c-4 3.4s..3.8s #38bdf8>#22c55e\nsfx 3.5s success\nrect badge 440,66 60x22 r=11 fill=#22c55e\ntext badge_t 470,81 \"BEST\" size=11 weight=700 anchor=middle fill=#0f172a\nfade badge 3.4s..3.8s\nfade badge_t 3.4s..3.8s\nmove badge 3.4s..3.8s from=0,10\nmove badge_t 3.4s..3.8s from=0,10\nsay 0.5s \"Tracking results over four months.\"\nsay 3.5s \"April peaked at twenty-four, our best month.\"\n",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Clean, balanced bar chart with the best month (April) highlighted and narrated. Subtitle text is dimmer in the second frame, though still readable. Both frames show the finished chart, so the one-after-another growth can't be confirmed.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   6.4
+  ],
+  "cost": 0.00272
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "timeline",
+ "still": true,
+ "turns": 4,
+ "cost": 0.00242,
+ "builds": 1,
+ "stills": 2,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=5\nline axis 60,180 580,180 stroke=#3a4a6b width=4 cap=round\ndraw axis 0s..1s\ncircle d1 160,180 12 fill=#4fc3f7\ncircle d2 320,180 12 fill=#4fc3f7\ncircle d3 480,180 12 fill=#4fc3f7\nscale d1 1s..1.6s 0..1 ease=back\nscale d2 2.5s..3.1s 0..1 ease=back\nscale d3 4s..4.6s 0..1 ease=back\nsfx 1s pop\nsfx 2.5s pop\nsfx 4s pop\ntext y1 160,226 \"2020\" size=22 weight=700 fill=#ffffff anchor=middle\ntext y2 320,226 \"2022\" size=22 weight=700 fill=#ffffff anchor=middle\ntext y3 480,226 \"2024\" size=22 weight=700 fill=#ffffff anchor=middle\ntext l1 160,142 \"Launch\" size=16 fill=#9fb3d1 anchor=middle\ntext l2 320,142 \"Growth\" size=16 fill=#9fb3d1 anchor=middle\ntext l3 480,142 \"Expansion\" size=16 fill=#9fb3d1 anchor=middle\nfade y1 1s..1.5s\nfade l1 1.2s..1.7s\nfade y2 2.5s..3s\nfade l2 2.7s..3.2s\nfade y3 4s..4.5s\nfade l3 4.2s..4.7s",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 4,
+  "score": 4,
+  "note": "Clean, balanced timeline with three dots, years and short labels; the poster frame already shows everything, so the in-order appearance can't be verified, and the labels are a little small.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5,
+   6.4
+  ],
+  "cost": 0.0025
+ }
+}

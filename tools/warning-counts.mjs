@@ -6,7 +6,8 @@
 // of each agent run)? Run it before and after adding a warning to see how many answers it touches.
 //   node tools/warning-counts.mjs [--show kind]   (kind: a word from the table, e.g. off-frame, to list those answers)
 //   node tools/warning-counts.mjs --sizes         also: how large voice overlaps and late voices are (seconds)
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+//   node tools/warning-counts.mjs --write | --check   write bench/WARNINGS.md, or fail when it is out of date (check.sh)
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from '../src/index.js';
 import { extractReel } from './eval.mjs';
@@ -27,7 +28,7 @@ export function answers() {
       if (src) out.push({ where: `${m}/${f}`, src });
     }
   }
-  for (const d of ['evals/agent', 'evals/agent-v2']) for (const f of existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')) : []) {
+  for (const d of ['evals/agent', 'evals/agent-v2', 'evals/agent-v3']) for (const f of existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')) : []) {
     const r = JSON.parse(readFileSync(join(d, f), 'utf8'));
     if (r.reel) out.push({ where: `${d.split('/')[1]}/${f}`, src: r.reel });
   }
@@ -42,7 +43,7 @@ if (process.argv[1] && process.argv[1].endsWith('warning-counts.mjs')) {
   for (const { where, src } of answers()) {
     n++;
     let r;
-    try { r = await compile(src, { voice: null }); } catch { continue; }
+    try { r = await compile(src, { voice: null, lint: true }); } catch { continue; }
     valid++;
     const kinds = new Set(r.warnings.filter((w) => !/no voice engine/.test(w)).map(kindOf));
     for (const k of kinds) count[k]++;
@@ -53,8 +54,15 @@ if (process.argv[1] && process.argv[1].endsWith('warning-counts.mjs')) {
       if (l) sizes['voice-late'].push(l[1] - l[2]);
     }
   }
+  const table = ['| kind | answers | share of compiling answers |', '| --- | ---: | ---: |', ...KINDS.map(([k]) => `| ${k} | ${count[k]} | ${((100 * count[k]) / valid).toFixed(1)} % |`)].join('\n');
+  const md = `# Compiler warnings on saved answers\n\n${valid} of ${n} saved answers compile (evals/responses, evals/responses-long and the last scene of each agent run, no voice engine). Answers with at least one warning of each kind, with today's compiler; notes (fixed for the model) are not counted. Regenerate: \`node tools/warning-counts.mjs --write\`; check.sh fails when this file is out of date.\n\n${table}\n`;
+  if (a.includes('--write')) writeFileSync('bench/WARNINGS.md', md);
+  if (a.includes('--check')) {
+    const old = existsSync('bench/WARNINGS.md') ? readFileSync('bench/WARNINGS.md', 'utf8') : '';
+    if (old !== md) { console.error('bench/WARNINGS.md is out of date: node tools/warning-counts.mjs --write'); process.exit(1); }
+  }
   console.log(`${valid} of ${n} saved answers compile. Answers with at least one warning of each kind:`);
-  console.log(['| kind | answers |', '| --- | ---: |', ...KINDS.map(([k]) => `| ${k} | ${count[k]} |`)].join('\n'));
+  console.log(table);
   if (a.includes('--sizes')) {
     const edges = [0.5, 0.75, 1, 1.5, 2, 3, Infinity];
     for (const [k, v] of Object.entries(sizes)) {

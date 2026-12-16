@@ -31,3 +31,22 @@ Same setup; each run keeps its last built scene, and tools/agent-judge.mjs score
 Judge: Claude Sonnet 5.5 (not one of the three agents), temperature 0, rubric in tools/agent-judge.mjs (layout, text, brief; 1–5 each), two frames per run (poster and 80 %). Runs $0.67, judging $0.05.
 
 With frames the mean score rose from 3.56 to 4.22 (layout 3.44 → 4.22, text 3.33 → 4.22, brief 3.89 → 4.22). The gain is GPT-6.2 Sol (2.67 → 4.56) and Claude Haiku 5.5 (3.89 → 4.33). Without frames GPT wrote titles like `text title 64,62 "…"` in all three runs: `text` is centred on x by default, so the title ran off the left edge; with frames it saw this and fixed it every time. Gemini 3.8 Flash scored lower with frames (4.11 → 3.78): one timeline run hit the turn limit with both judged frames empty. Three runs per cell and one judge: a direction, not a precise number.
+
+## Phase 11 runs after the frame checks (evals/agent-v3/)
+
+Same setup and judge, with the compiler of phase 11 (cut-off titles anchored, empty posters warned, late voices lengthen the reel).
+
+| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) | judge score (1–5, mean) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | build only | 3 | 3 | 0.00 | 3.7 | 0 | $0.0026 | 4.56 |
+| anthropic/claude-haiku-5.5 | with still | 3 | 3 | 0.00 | 5.0 | 8 | $0.0045 | 4.00 |
+| google/gemini-3.8-flash | build only | 3 | 2 | 0.00 | 9.3 | 0 | $0.0501 | 4.33 |
+| google/gemini-3.8-flash | with still | 3 | 3 | 0.00 | 12.0 | 10 | $0.0795 | 3.55 |
+| openai/gpt-6.2-sol | build only | 3 | 3 | 0.00 | 3.3 | 0 | $0.0186 | 4.22 |
+| openai/gpt-6.2-sol | with still | 3 | 3 | 0.00 | 6.0 | 8 | $0.0464 | 4.56 |
+
+Runs $0.61, judging $0.05. One Gemini build-only run never built (12 turns, no successful build) and is not judged.
+
+Build-only runs now score 4.38 against 4.04 with frames (phase 9: 3.56 and 4.22). That gap is mostly run-to-run variation: this time GPT-6.2 Sol did not place its titles at a margin, so the compiler's anchor fix did not fire in any run; voices were moved or the reel lengthened in two GPT runs. With three runs per cell, read the table as a direction.
+
+The cleaner test of the compiler alone: phase 9's three GPT-6.2 Sol build-only scenes (judged 2.67 each, titles cut off) compiled with today's compiler and judged again with the same judge: 4.67, 5 and 4, mean 4.56, the same as GPT with frames in phase 9 (4.56), with no extra turns ($0.01).

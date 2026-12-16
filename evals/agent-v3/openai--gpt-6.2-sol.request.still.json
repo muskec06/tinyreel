@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "request",
+ "still": true,
+ "turns": 6,
+ "cost": 0.06316,
+ "builds": 3,
+ "stills": 2,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 800x450 8s bg=#0c1424 poster=2.85 audio=speech\nrect rim 24,23 752x365 r=24 fill=#111d30 stroke=#263750 width=1\ntext kicker 52,62 \"NETWORK BASICS  /  01\" size=13 weight=700 font=mono anchor=start fill=#6fe4ff\ntext title 52,109 \"A request’s round trip\" size=38 weight=700 anchor=start fill=#f1f6ff\nline divider 52,133 748,133 stroke=#2b3b54 width=1\ncircle key1 59,157 4 fill=#6fe4ff\ntext legend1 71,162 \"Request\" size=14 anchor=start fill=#cbd7eb\ncircle key2 151,157 4 fill=#ffc581\ntext legend2 163,162 \"Return\" size=14 anchor=start fill=#cbd7eb\nline req1 224,222 320,222 stroke=#376076 width=2\nline req2 480,222 576,222 stroke=#376076 width=2\nline ret1 224,250 320,250 stroke=#6f594b width=2\nline ret2 480,250 576,250 stroke=#6f594b width=2\nline active1 224,222 314,222 stroke=#6fe4ff width=2\nline active2 480,222 570,222 stroke=#6fe4ff width=2\nline active3 486,250 576,250 stroke=#ffc581 width=2\nline active4 230,250 320,250 stroke=#ffc581 width=2\nshow active1 0.65s\nhide active1 1.83s\nshow active2 2.3s\nhide active2 3.48s\nshow active3 4.15s\nhide active3 5.33s\nshow active4 5.9s\nhide active4 7.08s\npath ar1 \"M309 217 L315 222 L309 227 M565 217 L571 222 L565 227\" fill=none stroke=#6fe4ff width=2 cap=round join=round\npath ar2 \"M235 245 L229 250 L235 255 M491 245 L485 250 L491 255\" fill=none stroke=#ffc581 width=2 cap=round join=round\nrect u 64,184 160x113 r=16 fill=#192a41 stroke=#324965 width=2\nrect s 320,184 160x113 r=16 fill=#192a41 stroke=#324965 width=2\nrect d 576,184 160x113 r=16 fill=#192a41 stroke=#324965 width=2\nicon ui 144,224 user size=38 stroke=#d6e7ff\nicon si 400,224 server size=38 stroke=#d6e7ff\nicon di 656,224 database size=38 stroke=#d6e7ff\ntext ul 144,275 \"User\" size=20 weight=700 anchor=middle fill=#f1f6ff\ntext sl 400,275 \"Server\" size=20 weight=700 anchor=middle fill=#f1f6ff\ntext dl 656,275 \"Database\" size=20 weight=700 anchor=middle fill=#f1f6ff\ncolor u 7s..7.25s #324965>#ffc581 prop=stroke\ncircle p1 238,222 8 fill=#6fe4ff stroke=#0c1424 width=2\nshow p1 0.65s\nmove p1 0.65s..1.75s from=0,0 to=68,0 ease=inout\nhide p1 1.83s\ncircle p2 494,222 8 fill=#6fe4ff stroke=#0c1424 width=2\nshow p2 2.3s\nmove p2 2.3s..3.4s from=0,0 to=68,0 ease=inout\nhide p2 3.48s\ncircle p3 562,250 8 fill=#ffc581 stroke=#0c1424 width=2\nshow p3 4.15s\nmove p3 4.15s..5.25s from=0,0 to=-68,0 ease=inout\nhide p3 5.33s\ncircle p4 306,250 8 fill=#ffc581 stroke=#0c1424 width=2\nshow p4 5.9s\nmove p4 5.9s..7s from=0,0 to=-68,0 ease=inout\nhide p4 7.08s\nrect strip 64,316 672x49 r=12 fill=#0d1728\ntext step1 82,347 \"01   USER → SERVER\" size=16 weight=700 font=mono anchor=start fill=#6fe4ff\ntext step2 82,347 \"02   SERVER → DATABASE\" size=16 weight=700 font=mono anchor=start fill=#6fe4ff\ntext step3 82,347 \"03   DATABASE → SERVER\" size=16 weight=700 font=mono anchor=start fill=#ffc581\ntext step4 82,347 \"04   SERVER → USER\" size=16 weight=700 font=mono anchor=start fill=#ffc581\ntext done 716,347 \"DELIVERED  ✓\" size=15 weight=700 font=mono anchor=end fill=#ffc581\nhide step1 2.15s\nshow step2 2.15s\nhide step2 3.95s\nshow step3 3.95s\nhide step3 5.65s\nshow step4 5.65s\nfade done 7s..7.25s 0..1\nsay 0.2s \"You send a request.\" rate=175\nsay 2.05s \"The server queries the database.\" rate=180\nsay 4s \"The database returns the data.\" rate=185\nsay 5.85s \"The server sends it back to you.\" rate=195",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 5,
+  "score": 5,
+  "note": "Clean, balanced diagram with icons for user, server and database, request and return arrows, step labels and narration subtitles that match the round-trip brief; nothing overlaps or is cut off.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   2.85,
+   7.2
+  ],
+  "cost": 0.00333
+ }
+}

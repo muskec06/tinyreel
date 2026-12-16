@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "bars",
+ "still": true,
+ "turns": 7,
+ "cost": 0.05052,
+ "builds": 3,
+ "stills": 4,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 720x420 8s bg=#0d1726 poster=5.5 sub=words audio=speech\ntext kicker 46,39 \"JAN–APR  /  MONTHLY COMPARISON\" size=13 weight=700 anchor=start fill=#9cb4cd\ntext title 44,82 \"Four months in numbers\" size=33 weight=700 anchor=start fill=#f4f8ff\nrect badge 501,51 142x34 r=17 fill=#f8cb71\ntext badgeText 572,73 \"BEST MONTH\" size=13 weight=700 anchor=middle fill=#182333\nfade badge,badgeText 4.35s..4.65s 0..1\nline grid24 101,132 652,132 stroke=#33475e\nline grid18 101,182 652,182 stroke=#33475e\nline grid12 101,232 652,232 stroke=#33475e\nline grid6 101,282 652,282 stroke=#33475e\ntext tick24 87,137 \"24\" size=14 anchor=end fill=#a5b9cf\ntext tick18 87,187 \"18\" size=14 anchor=end fill=#a5b9cf\ntext tick12 87,237 \"12\" size=14 anchor=end fill=#a5b9cf\ntext tick6 87,287 \"6\" size=14 anchor=end fill=#a5b9cf\ntext tick0 87,337 \"0\" size=14 anchor=end fill=#a5b9cf\nrect jan 146,232 72x100 r=5 fill=#6dbbfa\nrect feb 276,182 72x150 r=5 fill=#6dbbfa\nrect mar 406,257 72x75 r=5 fill=#6dbbfa\nrect apr 536,132 72x200 r=5 fill=#6dbbfa\nscale jan 0.45s..1.25s 0..1 axis=y origin=182,332\nscale feb 1.45s..2.25s 0..1 axis=y origin=312,332\nscale mar 2.45s..3.25s 0..1 axis=y origin=442,332\nscale apr 3.45s..4.35s 0..1 axis=y origin=572,332\nline baseline 101,332 652,332 stroke=#7f97af width=1.5\ntext janValue 182,220 \"12\" size=20 weight=700 anchor=middle fill=#f4f8ff\ntext febValue 312,170 \"18\" size=20 weight=700 anchor=middle fill=#f4f8ff\ntext marValue 442,245 \"9\" size=20 weight=700 anchor=middle fill=#f4f8ff\ntext aprValue 572,120 \"24\" size=22 weight=700 anchor=middle fill=#f4f8ff\nfade janValue 1.18s..1.4s 0..1\nfade febValue 2.18s..2.4s 0..1\nfade marValue 3.18s..3.4s 0..1\nfade aprValue 4.28s..4.5s 0..1\ntext janLabel 182,358 \"January\" size=16 anchor=middle fill=#c8d7e7\ntext febLabel 312,358 \"February\" size=16 anchor=middle fill=#c8d7e7\ntext marLabel 442,358 \"March\" size=16 anchor=middle fill=#c8d7e7\ntext aprLabel 572,358 \"April\" size=16 anchor=middle fill=#c8d7e7\ncolor apr 4.35s..4.65s #6dbbfa>#f8cb71\ncolor aprValue 4.35s..4.65s #f4f8ff>#f8cb71\ncolor aprLabel 4.35s..4.65s #c8d7e7>#f8cb71\nsay 4.65s \"April was the best month, with twenty-four.\"",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 4,
+  "score": 4.67,
+  "note": "Clean, balanced bar chart with April highlighted and a readable subtitle naming the best month; both frames show all bars fully grown, so the sequential growth isn't visible, though it may happen earlier in the video.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5.5,
+   6.4
+  ],
+  "cost": 0.003
+ }
+}

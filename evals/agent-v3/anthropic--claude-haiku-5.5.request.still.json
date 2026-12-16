@@ -1,0 +1,26 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": true,
+ "turns": 5,
+ "cost": 0.00663,
+ "builds": 1,
+ "stills": 2,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=3 audio=speech\nicon user 120,140 user size=64 stroke=#7dd3fc\ntext uL 120,230 \"User\" size=18 weight=600 anchor=middle fill=#e2e8f0\nicon srv 320,140 server size=64 stroke=#7dd3fc\ntext sL 320,230 \"Server\" size=18 weight=600 anchor=middle fill=#e2e8f0\nicon db 520,140 database size=64 stroke=#7dd3fc\ntext dL 520,230 \"Database\" size=18 weight=600 anchor=middle fill=#e2e8f0\nline a1 152,140 288,140 stroke=#334155 width=3\nline a2 352,140 488,140 stroke=#334155 width=3\nline r1 488,200 352,200 stroke=#334155 width=3 dash=4,6\nline r2 288,200 152,200 stroke=#334155 width=3 dash=4,6\nfade user 0s..0.5s\nfade uL 0s..0.5s\nfade srv 1.5s..2s\nmove srv 1.5s..2s from=0,15\nfade sL 1.5s..2s\nfade a1 1.5s..2s\nfade db 3.5s..4s\nmove db 3.5s..4s from=0,15\nfade dL 3.5s..4s\nfade a2 3.5s..4s\nfade r1 5s..5.5s\nfade r2 6.3s..6.8s\ncircle p1 155,140 6 fill=#f59e0b\nshow p1 1.8s\nmove p1 1.8s..2.8s to=130,0\nhide p1 2.9s\ncircle p2 355,140 6 fill=#f59e0b\nshow p2 3.6s\nmove p2 3.6s..4.6s to=130,0\nhide p2 4.7s\ncircle p3 485,200 6 fill=#34d399\nshow p3 5.2s\nmove p3 5.2s..6.2s to=-130,0\nhide p3 6.3s\ncircle p4 285,200 6 fill=#34d399\nshow p4 6.4s\nmove p4 6.4s..7.4s to=-130,0\nhide p4 7.5s\nsay 0.5s \"A user sends a request to the server.\"\nsay 3.8s \"The server asks the database.\"\nsay 5.9s \"The reply returns.\"",
+ "judge": {
+  "layout": 3,
+  "text": 5,
+  "brief": 4,
+  "score": 4,
+  "note": "Icons, labels and subtitles are clear and the flow user→server→database is shown. The layout sits slightly left with empty space on the right in the first frame, and the faint dotted return lines are barely visible.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   6.4
+  ],
+  "cost": 0.0026
+ }
+}

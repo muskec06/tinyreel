@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "request",
+ "still": false,
+ "turns": 3,
+ "cost": 0.01812,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "reel": "reel 640x360 8s bg=#0b1424 poster=2.9 sub=words audio=speech\ntext kicker 320,34 \"CLIENT–SERVER FLOW\" anchor=middle size=12 weight=700 fill=#7dd3fc\ntext title 320,71 \"A request’s round trip\" anchor=middle size=30 weight=700 fill=#f1f5f9\nline left 151,166 268,166 stroke=#455974 width=2 dash=4,5\nline right 372,166 489,166 stroke=#455974 width=2 dash=4,5\nrect userbox 48,113 104x106 r=18 fill=#17263c stroke=#334963\nrect serverbox 268,113 104x106 r=18 fill=#17263c stroke=#334963\nrect dbbox 488,113 104x106 r=18 fill=#17263c stroke=#334963\nicon user 100,166 user size=46 stroke=#e2e8f0\nicon server 320,166 server size=46 stroke=#e2e8f0\nicon db 540,166 database size=46 stroke=#e2e8f0\ntext userlabel 100,246 \"User\" anchor=middle size=17 weight=700 fill=#e2e8f0\ntext serverlabel 320,246 \"Server\" anchor=middle size=17 weight=700 fill=#e2e8f0\ntext dblabel 540,246 \"Database\" anchor=middle size=17 weight=700 fill=#e2e8f0\nrect pill 222,267 196x34 r=17 fill=#17263c\ntext requestlabel 320,289 \"01  /  Request\" anchor=middle size=14 weight=700 fill=#7dd3fc\ntext querylabel 320,289 \"02  /  Query\" anchor=middle size=14 weight=700 fill=#7dd3fc\ntext resultlabel 320,289 \"03  /  Result\" anchor=middle size=14 weight=700 fill=#6ee7b7\ntext responselabel 320,289 \"04  /  Response\" anchor=middle size=14 weight=700 fill=#6ee7b7\nhide requestlabel 2.05s\nshow querylabel 2.05s\nhide querylabel 4.05s\nshow resultlabel 4.05s\nhide resultlabel 5.95s\nshow responselabel 5.95s\npath req \"M153 166 H173 M167 160 L173 166 L167 172\" fill=none stroke=#7dd3fc width=3 cap=round join=round\npath qry \"M373 166 H393 M387 160 L393 166 L387 172\" fill=none stroke=#7dd3fc width=3 cap=round join=round\npath res \"M487 166 H467 M473 160 L467 166 L473 172\" fill=none stroke=#6ee7b7 width=3 cap=round join=round\npath rep \"M267 166 H247 M253 160 L247 166 L253 172\" fill=none stroke=#6ee7b7 width=3 cap=round join=round\nshow req 0.25s\nmove req 0.25s..1.8s from=0,0 to=93,0 ease=inout\nhide req 2.05s\nshow qry 2.05s\nmove qry 2.05s..3.85s from=0,0 to=93,0 ease=inout\nhide qry 4.05s\nshow res 4.05s\nmove res 4.05s..5.75s from=0,0 to=-93,0 ease=inout\nhide res 5.95s\nshow rep 5.95s\nmove rep 5.95s..7.55s from=0,0 to=-93,0 ease=inout\nfade rep 7.55s..7.8s 1..0\nsay 0.12s \"You send a request.\"\nsay 2.05s \"The server queries the database.\"\nsay 4.05s \"The database returns data.\"\nsay 5.95s \"The server responds to you.\"",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 5,
+  "score": 5,
+  "note": "Clean, balanced layout with icons for user, server and database, arrows showing each flow step, and legible step labels and subtitles that match the narrated request round trip.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   2.9,
+   6.88
+  ],
+  "cost": 0.00246
+ }
+}

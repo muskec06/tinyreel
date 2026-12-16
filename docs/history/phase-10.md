@@ -19,3 +19,7 @@
 - What exists: package.json `files` trimmed (D-041): 38 files, 81.7 kB; tarball installed in an empty folder: check/build/share and tinyreel-mcp (5 tools) work
 - Found: there is one package; MCP via npx needs `npx -y -p tinyreel tinyreel-mcp` — written into phase-5/04 (owner, last), which now lists v0.2.0 … v0.10.0
 - Next: phase-10/05 gate
+
+### phase-10/05-phase10-gate — done (2f4b601)
+- What exists: docs/reports/2026-12-16-phase-10.md, CHANGELOG/package/CITATION 0.11.0, PROJECT §5 phase 11, docs/steps/phase-11/01..05; release step lists v0.2.0 … v0.11.0
+- Decision: phase 11 goes after the two largest warning kinds left (voice past the end 49, overlaps 52); release stays with the owner, last
