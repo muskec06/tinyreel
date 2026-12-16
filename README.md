@@ -10,7 +10,7 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 [![dependencies](https://img.shields.io/badge/runtime_dependencies-0-brightgreen.svg)](package.json)
 [![Playground](https://img.shields.io/badge/try_it-playground-3cff9a.svg)](https://muskec06.github.io/tinyreel/)
 
-[**Playground**](https://muskec06.github.io/tinyreel/) · [One file](#one-file-for-picture-motion-words-and-sound) · [Gallery](#gallery) · [Benchmark](#benchmark) · [Sound as text](#sound) · [AI prompt](ai/SYSTEM_PROMPT.md) · [Format spec](spec/CODEAUDIO.md)
+[**Playground**](https://muskec06.github.io/tinyreel/) · [One file](#one-file-for-picture-motion-words-and-sound) · [Gallery](#gallery) · [Benchmark](#benchmark) · [Sound as text](#sound) · [Language](docs/LANGUAGE.md) · [AI prompt](ai/SYSTEM_PROMPT.md) · [Format spec](spec/CODEAUDIO.md)
 
 </div>
 

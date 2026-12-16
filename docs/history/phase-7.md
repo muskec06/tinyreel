@@ -19,3 +19,7 @@
 - What exists: tools/agent-eval.mjs (OpenRouter tool calling over the MCP server; runs in evals/agent/, table bench/AGENT.md, notes evals/AGENT-NOTES.md)
 - Result: 18 runs all built; with frames Haiku/GPT rebuilt in 5 of 6 (builds 6 → 14), 2.3–2.7× cost; Gemini loops to the turn limit. $0.68; total spend $5.81
 - Fixed: MCP crashed on `arguments: null` (Gemini); test added · Open: quality with vs without frames is not scored
+
+### phase-7/05-phase7-gate — done (ba01bc2)
+- What exists: docs/reports/2026-12-16-phase-7.md, CHANGELOG/package/CITATION 0.8.0, PROJECT §5 phase 8, docs/steps/phase-8/01..05
+- Decision: release (phase-5/04) still waits for the owner and stays last
