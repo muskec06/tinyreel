@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.js",
   "exports": { ".": "./src/index.js", "./node": "./src/node.js" },
-  "bin": { "tinyreel": "bin/tinyreel.js" },
+  "bin": { "tinyreel": "bin/tinyreel.js", "tinyreel-mcp": "bin/tinyreel-mcp.js" },
   "files": ["src", "bin", "tools", "ai", "spec", "examples", "NOTICE"],
   "engines": { "node": ">=20" },
   "scripts": {

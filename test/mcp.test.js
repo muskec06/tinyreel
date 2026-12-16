@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SERVER = fileURLToPath(new URL('../bin/tinyreel-mcp.js', import.meta.url));
+
+/** Start the server, send messages one per line, collect the answers that have an id. */
+function session(messages, env) {
+  return new Promise((done, fail) => {
+    const p = spawn(process.execPath, [SERVER], { env: { ...process.env, ...env }, stdio: ['pipe', 'pipe', 'inherit'] });
+    const want = messages.filter((m) => m.id !== undefined).length, got = [];
+    let buf = '';
+    p.stdout.on('data', (d) => {
+      buf += d;
+      for (let i; (i = buf.indexOf('\n')) >= 0; buf = buf.slice(i + 1)) got.push(JSON.parse(buf.slice(0, i)));
+      if (got.length === want) { p.kill(); done(got); }
+    });
+    p.on('error', fail);
+    for (const m of messages) p.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...m }) + '\n');
+  });
+}
+
+test('mcp: initialize, list tools, check, build a file', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-'));
+  try {
+    const reel = 'reel 200x100 2s\nrect a 10,10 20x20 fill=#3cff9a\nfade a 0s..1s\nsay 0.2s "Hi."';
+    const [init, list, check, bad, build] = await session([
+      { id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '0' } } },
+      { method: 'notifications/initialized' },
+      { id: 2, method: 'tools/list' },
+      { id: 3, method: 'tools/call', params: { name: 'tinyreel_check', arguments: { reel } } },
+      { id: 4, method: 'tools/call', params: { name: 'tinyreel_check', arguments: { reel: 'reel 200x100 2s\nwobble a 1s' } } },
+      { id: 5, method: 'tools/call', params: { name: 'tinyreel_build', arguments: { reel, name: 'demo', voice: 'none' } } },
+    ], { TINYREEL_OUT: dir });
+    assert.equal(init.result.serverInfo.name, 'tinyreel');
+    assert.deepEqual(list.result.tools.map((t) => t.name), ['tinyreel_build', 'tinyreel_check', 'tinyreel_guide']);
+    assert.match(check.result.content[0].text, /^ok \(1 objects, 1 motions, 1 sounds\)/);
+    assert.equal(bad.result.isError, true);
+    assert.match(bad.result.content[0].text, /line 2/);
+    assert.match(build.result.content[0].text, /wrote .*demo\.svg/);
+    assert.match(readFileSync(join(dir, 'demo.svg'), 'utf8'), /^<svg/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('mcp: guide prompt, unknown method, path escape refused', async () => {
+  const { handle, callTool } = await import('../bin/tinyreel-mcp.js');
+  const g = await handle({ id: 1, method: 'prompts/get', params: { name: 'tinyreel' } });
+  assert.match(g.result.messages[0].content.text, /tinyreel/);
+  assert.equal((await handle({ id: 2, method: 'nope' })).error.code, -32601);
+  assert.equal(await handle({ method: 'notifications/initialized' }), null);
+  const r = await callTool('tinyreel_build', { reel: 'reel 100x100 1s\nimage p 0,0 10x10 "../../etc/passwd"', voice: 'none' }, { TINYREEL_OUT: tmpdir() });
+  assert.equal(r.isError, true);
+  assert.match(r.content[0].text, /must be inside/);
+});
