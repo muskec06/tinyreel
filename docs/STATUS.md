@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | done | 1473ee4 |
 | [02-playground-new](steps/phase-7/02-playground-new.md) | done | 9ce8834 |
-| [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | (this) |
+| [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | 182f0cb |
 | [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | pending | |
 | [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | pending | |
 
@@ -46,7 +46,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-7/03-mcp-render — done (this)
+### phase-7/03-mcp-render — done (182f0cb)
 - What exists: MCP `tinyreel_render` {name, lang, fps} → `<name>.mp4` via tools/render.mjs; errors name ffmpeg / playwright-core when missing; tests use a fake `io.render`
 - Measured: Chrome CLI 0.58 s a frame (too slow); render.mjs: 8 s scene → MP4 in 14 s here (h264 + aac)
 - Decision: D-033
