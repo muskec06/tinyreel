@@ -8,6 +8,7 @@ import { parse, num, pair, span } from './parse.js';
 import { SR, HOP, PRESETS, encodeTrack, trackToXml } from './codeaudio.js';
 import { sfx, tone, notes, noteHz } from './synth.js';
 import { runtimeSource } from './runtime.js';
+import { ICONS, ICON_NAMES } from './icons.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const EASE = { linear: 'linear', in: 'cubic-bezier(.55,0,.9,.3)', out: 'cubic-bezier(.2,.8,.2,1)', inout: 'cubic-bezier(.65,0,.35,1)', back: 'cubic-bezier(.34,1.56,.64,1)' };
@@ -70,6 +71,15 @@ function shape(o, extra) {
       const [X, Y] = pair(a[0], ln), anchor = { start: 'start', middle: 'middle', end: 'end' }[kw.anchor ?? 'middle'];
       const font = kw.font === 'mono' ? ' font-family="ui-monospace,Menlo,Consolas,monospace"' : '';
       return `<text x="${X}" y="${Y}" text-anchor="${anchor}" font-size="${kw.size ?? 16}" font-weight="${kw.weight ?? 400}" fill="${esc(kw.fill ?? '#ffffff')}"${font}${kw.op ? ` opacity="${kw.op}"` : ''}${x}>${esc(a[1] ?? '')}</text>`;
+    }
+    case 'icon': {
+      const [X, Y] = pair(a[0], ln), d = ICONS[a[1]], sz = num(kw.size ?? 48, ln);
+      if (!d) throw new Error(`line ${ln}: unknown icon "${a[1]}" (${ICON_NAMES.join(' ')})`);
+      return `<g transform="translate(${+(X - sz / 2).toFixed(2)},${+(Y - sz / 2).toFixed(2)}) scale(${+(sz / 24).toFixed(4)})"${kw.op ? ` opacity="${kw.op}"` : ''}><path d="${d}" fill="${esc(kw.fill ?? 'none')}" stroke="${esc(kw.stroke ?? '#ffffff')}" stroke-width="${kw.width ?? 2}" stroke-linecap="round" stroke-linejoin="round"${x}/></g>`;
+    }
+    case 'image': {
+      const [X, Y] = pair(a[0], ln), [w, h] = pair(a[1], ln, 'x');
+      return `<image x="${X}" y="${Y}" width="${w}" height="${h}" href="${o.href}" preserveAspectRatio="${kw.fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet'}"${kw.op ? ` opacity="${kw.op}"` : ''}${x}/>`;
     }
     case 'code': {
       const g = textLines(o), fill = kw.fill ?? '#d6deeb';
@@ -179,6 +189,7 @@ async function soundPcm(s, opts, warnings) {
  * Compile .reel source to an SVG string.
  * opts.voice(text, {voice, rate}) -> Float32Array at 16 kHz, or null
  * opts.clip(name) -> Float32Array at 16 kHz
+ * opts.image(name) -> data URI string for `image` lines
  * opts.preview: autoplaying loop without sound or script (for <img> embeds)
  * opts.reuse: Map of "text|voice" -> track XML from an earlier build
  * opts.lang: language to build (default the scene's lang=, "en"); opts.voiceFor(lang) -> voice name
@@ -204,7 +215,12 @@ export async function compile(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
-  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {};
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, colored = {};
+  for (const m of ast.motions) if (m.kind === 'color') {
+    const k = `${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`;
+    if (colored[k]) warnings.push(`line ${m.ln}: a second color on "${m.id}" overrides line ${colored[k]} for the whole timeline; use one color per object and property (or pulse/show/hide)`);
+    else colored[k] = m.ln;
+  }
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
     if (m.kind === 'type') {
@@ -261,6 +277,13 @@ export async function compile(src, opts = {}) {
     if (p && v.t0 < p.t1 - 0.05) warnings.push(`line ${v.ln}: voice starts at ${v.t0.toFixed(2)}s while line ${p.ln} speaks until ${p.t1.toFixed(2)}s; move it to ${(p.t1 + 0.2).toFixed(1)}s or later`);
     if (v.t1 > D + 0.05) warnings.push(`line ${v.ln}: voice ends at ${v.t1.toFixed(2)}s, after the reel (${D}s)`);
   });
+
+  // images: embedded as data URIs (opts.image(name) -> "data:image/png;base64,…")
+  for (const o of ast.objects) if (o.kind === 'image') {
+    if (!opts.image) throw new Error(`line ${o.ln}: image needs a file loader (CLI)`);
+    o.href = await opts.image(o.args[2] ?? '');
+    if (o.href.length > 50 * 1024) warnings.push(`line ${o.ln}: image "${o.args[2]}" adds ${Math.round(o.href.length / 1024)} KB; consider a smaller file`);
+  }
 
   // object tree
   const kids = {};

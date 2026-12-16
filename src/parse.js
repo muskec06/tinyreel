@@ -3,7 +3,7 @@
 //
 // .reel parser: one command per line, "#" comments. Errors are "line N: ...".
 
-export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code'];
+export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image'];
 export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'clip'];
 

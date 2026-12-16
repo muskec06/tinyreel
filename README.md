@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.5× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.6× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -34,7 +34,7 @@ Because the video is source code, an agent edits it like code: "make the button 
 
 ### Picture
 
-Shapes are `rect circle ellipse line path poly text code`, each with an id; `in=parent` nests one shape in another so they move together.
+Shapes are `rect circle ellipse line path poly text code icon image`, each with an id; `in=parent` nests one shape in another so they move together. `icon` draws one of 44 built-in line icons (server, cloud, database, user…); `image` embeds a small PNG/JPG/SVG.
 
 ```
 rect board 200,140 240x120 r=10 fill=#14664a
@@ -96,6 +96,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 |:-:|:-:|
 | <a href="https://muskec06.github.io/tinyreel/media/ohms-law.mp4"><img src="https://muskec06.github.io/tinyreel/media/ohms-law.jpg" width="400" alt="Ohm's law explainer: a circuit draws itself"></a><br>**Explainer**: a circuit draws itself, current flows · [`.reel`](examples/ohms-law.reel) · [SVG](docs/gallery/ohms-law.svg) | <a href="https://muskec06.github.io/tinyreel/media/app-tap.mp4"><img src="https://muskec06.github.io/tinyreel/media/app-tap.jpg" width="400" alt="App demo: a tap, a ripple and a toast"></a><br>**Product demo**: tap, ripple, toast, click · [`.reel`](examples/app-tap.reel) · [SVG](docs/gallery/app-tap.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/data-story.mp4"><img src="https://muskec06.github.io/tinyreel/media/data-story.jpg" width="400" alt="Bar chart growing quarter by quarter"></a><br>**Data story**: bars grow, the narrator gives the number · [`.reel`](examples/data-story.reel) · [SVG](docs/gallery/data-story.svg) | <a href="https://muskec06.github.io/tinyreel/media/jingle.mp4"><img src="https://muskec06.github.io/tinyreel/media/jingle.jpg" width="400" alt="Equalizer bars and a check mark"></a><br>**Music**: a melody and a chord written as notes · [`.reel`](examples/jingle.reel) · [SVG](docs/gallery/jingle.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/request-flow.mp4"><img src="https://muskec06.github.io/tinyreel/media/request-flow.jpg" width="400" alt="A request travels from user to server to database"></a><br>**Diagram**: a request flows through icons · [`.reel`](examples/request-flow.reel) · [SVG](docs/gallery/request-flow.svg) | <a href="https://muskec06.github.io/tinyreel/media/greeting.mp4"><img src="https://muskec06.github.io/tinyreel/media/greeting.jpg" width="400" alt="Greeting in three languages"></a><br>**Languages**: one scene, English, Turkish and German · [`.reel`](examples/greeting.reel) · [SVG](docs/gallery/greeting.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/hello.mp4"><img src="https://muskec06.github.io/tinyreel/media/hello.jpg" width="400" alt="A board wakes up and says hello"></a><br>**Hello**: a board wakes up and says hello · [`.reel`](examples/hello.reel) · [SVG](docs/gallery/hello.svg) | <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.jpg" width="400" alt="Banner: shapes become a waveform"></a><br>**Banner**: the loop at the top of this page · [`.reel`](examples/banner.reel) · [SVG](docs/gallery/banner.svg) |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
@@ -113,7 +114,8 @@ What a model has to write for the same scene. The right column is the compiler's
 | hello | 579 | 2,063 | 3.6× | 58.8 KB |
 | jingle | 671 | 2,248 | 3.4× | 33.7 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.4 KB |
-| **total** | **4,553** | **15,838** | **3.5×** | |
+| request-flow | 577 | 2,461 | 4.3× | 56.8 KB |
+| **total** | **5,130** | **18,299** | **3.6×** | |
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,200 tokens and is read once per conversation. Reproduce: `npm run bench`.
 

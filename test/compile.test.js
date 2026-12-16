@@ -81,3 +81,13 @@ test('languages: --lang swaps say, sub, text and code, and picks the voice', asy
   assert.match((await compile(src, { voice: null })).svg, />Hello<\/text>/);
   await assert.rejects(compile(src, { lang: 'de' }), /line 1: language "de" is not in langs=tr/);
 });
+
+test('icons render from the built-in set; a second color on one object is warned about', async () => {
+  const r = await compile('reel 100x100 2s\nicon a 50,50 check size=24 stroke=#0f0\ncolor a 0s #0f0>#fff prop=stroke\ncolor a 1s #fff>#0f0 prop=stroke', { voice: null });
+  assert.match(r.svg, /<g transform="translate\(38,38\) scale\(1\)"><path d="M5 12l5 5L19 7" fill="none" stroke="#0f0"/);
+  assert.match(r.warnings[0], /^line 4: a second color on "a" overrides line 3/);
+  await assert.rejects(compile('reel 100x100 2s\nicon a 0,0 unicorn'), /line 2: unknown icon "unicorn"/);
+  const img = await compile('reel 100x100 2s\nimage p 0,0 10x10 "a.png"', { image: async () => 'data:image/png;base64,AA==' });
+  assert.match(img.svg, /<image x="0" y="0" width="10" height="10" href="data:image\/png;base64,AA=="/);
+  await assert.rejects(compile('reel 100x100 2s\nimage p 0,0 10x10 "a.png"'), /line 2: image needs a file loader/);
+});

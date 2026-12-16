@@ -20,6 +20,8 @@ const argv = process.argv.slice(2), cmd = argv.shift();
 const flag = (f) => { const i = argv.indexOf(f); if (i < 0) return false; argv.splice(i, 1); return true; };
 const opt = (f) => { const i = argv.indexOf(f); if (i < 0) return null; const v = argv[i + 1]; argv.splice(i, 2); return v; };
 const writeFileSync = (f, d) => { mkdirSync(dirname(resolve(f)), { recursive: true }); fsWrite(f, d); };
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml' };
+const dataUri = (f) => `data:${MIME[f.split('.').pop().toLowerCase()] || 'application/octet-stream'};base64,${readFileSync(f).toString('base64')}`;
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 
 async function tokenizer() {
@@ -38,6 +40,7 @@ async function main() {
       preview, lang: lang ?? undefined,
       voice: v.voice, defaultVoice: v.defaultVoice, voiceFor: v.voiceFor,
       clip: async (name) => readWav(resolve(base, name)),
+      image: async (name) => dataUri(resolve(base, name)),
       reuse: old ? voiceCache(old) : null,
     });
     const dest = out || file.replace(/\.reel$/, `${lang ? `.${lang}` : ''}${preview ? '.preview.svg' : '.svg'}`);
@@ -50,7 +53,7 @@ async function main() {
   } else if (cmd === 'check') {
     let bad = 0;
     for (const f of argv) {
-      try { const a = parse(readFileSync(f, 'utf8')); await compile(readFileSync(f, 'utf8'), { voice: null, clip: async () => new Float32Array(1) }); console.log(`${f}: ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)`); }
+      try { const a = parse(readFileSync(f, 'utf8')); await compile(readFileSync(f, 'utf8'), { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,' }); console.log(`${f}: ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)`); }
       catch (e) { bad++; console.log(`${f}:${String(e.message).replace(/^line /, '')}`); }
     }
     process.exitCode = bad ? 1 : 0;
