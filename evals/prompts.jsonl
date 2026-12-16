@@ -1,0 +1,20 @@
+{"id": "hello", "brief": "A 5-second intro: a title 'Hello' fades in and a voice says hello."}
+{"id": "logo", "brief": "A logo reveal: a circle draws itself, then the name 'Nova' slides in from the left. 6 seconds, no voice."}
+{"id": "countdown", "brief": "A countdown 3, 2, 1 with a beep on each number, then 'Go!' pops in."}
+{"id": "bars", "brief": "A bar chart of four months (12, 18, 9, 24) growing one after another; the narrator names the best month."}
+{"id": "pie-less", "brief": "Explain that 70% of water is used for farming: one long bar fills to 70% while the voice says it."}
+{"id": "traffic", "brief": "A traffic light: red, then yellow, then green, each lit for two seconds, with a click sound on each change."}
+{"id": "ohm", "brief": "Explain Ohm's law V = I \u00d7 R with a battery, a resistor and a wire; current dots flow along the wire."}
+{"id": "login", "brief": "A product demo: a login button is tapped, a ripple spreads, a toast says 'Welcome back'."}
+{"id": "request", "brief": "A user's request goes to a server, then to a database and back; use icons, about 8 seconds, narrated."}
+{"id": "code", "brief": "Show three lines of Python being typed, then a voice explains what the code prints."}
+{"id": "planet", "brief": "A small planet orbits a sun once in 8 seconds with soft music notes."}
+{"id": "weather", "brief": "A weather card: a cloud icon, '18\u00b0C', and the narrator says 'Mild and cloudy today'."}
+{"id": "steps", "brief": "Three onboarding steps appear one after another as numbered cards, each with a short subtitle."}
+{"id": "jingle", "brief": "A 4-second jingle: an ascending melody and a check mark that draws itself at the end."}
+{"id": "bilingual", "brief": "A greeting in English with Turkish and German translations (langs=tr,de)."}
+{"id": "progress", "brief": "A progress bar fills from 0 to 100% in 5 seconds while a percentage text shows 'Uploading'."}
+{"id": "compare", "brief": "Compare two options side by side: 'Plan A' and 'Plan B'; B is highlighted with a pulse and the voice explains why."}
+{"id": "timeline", "brief": "A timeline of 2020, 2022 and 2024 with dots that appear in order and a short label each."}
+{"id": "error", "brief": "An error message shakes, turns red, and a voice says 'Check your password'."}
+{"id": "outro", "brief": "A 5-second outro: 'Thanks for watching' and a subscribe button that bounces once, with a whoosh."}

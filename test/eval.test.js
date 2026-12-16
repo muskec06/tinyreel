@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, existsSync } from 'node:fs';
+import { loadBriefs, extractReel, scoreAnswer, scoreModel } from '../tools/eval.mjs';
+
+test('eval: 20 briefs with unique ids', () => {
+  const b = loadBriefs();
+  assert.equal(b.length, 20);
+  assert.equal(new Set(b.map((x) => x.id)).size, 20);
+});
+
+test('eval: the reel is taken from a fence or from the first reel line', () => {
+  assert.equal(extractReel('Sure!\n```reel\nreel 100x100 2s\nrect a 0,0 10x10\n```\nDone.'), 'reel 100x100 2s\nrect a 0,0 10x10\n');
+  assert.equal(extractReel('Here:\nreel 100x100 2s\ncircle c 5,5 3'), 'reel 100x100 2s\ncircle c 5,5 3\n');
+  assert.equal(extractReel('```js\nconsole.log(1)\n```'), '');
+});
+
+test('eval: valid, warned and broken answers are told apart', async () => {
+  const ok = await scoreAnswer('```\nreel 200x100 3s\nrect a 10,10 20x20\nfade a 0s..1s\nsay 0.2s "Hi."\n```');
+  assert.deepEqual([ok.valid, ok.clean, ok.error], [true, true, null]);
+  assert.ok(ok.tokens > 10);
+  const warned = await scoreAnswer('reel 200x100 2s\nrect a 0,0 9x9\nsay 0.1s "One two three four five six seven eight nine ten eleven twelve."');
+  assert.deepEqual([warned.valid, warned.clean], [true, false]);
+  const bad = await scoreAnswer('reel 200x100 2s\nwobble a 0s..1s');
+  assert.equal(bad.valid, false);
+  assert.ok(bad.error);
+  assert.equal((await scoreAnswer('no scene here')).error, 'no reel line in the answer');
+});
+
+test('eval: saved answers re-score offline', async () => {
+  const base = new URL('../evals/responses/', import.meta.url);
+  const dirs = existsSync(base) ? readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory()) : [];
+  for (const d of dirs) {
+    const s = await scoreModel(new URL(`${d.name}/`, base).pathname, loadBriefs());
+    assert.ok(s.answered > 0, `${d.name} has answers`);
+  }
+});

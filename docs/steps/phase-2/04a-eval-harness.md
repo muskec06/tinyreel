@@ -1,4 +1,4 @@
-# phase-2/04 — LLM eval harness
+# phase-2/04a — eval harness (offline)
 
 ## Goal
 Measure how well models write tinyreel: valid scenes, warnings, tokens, by model and prompt.
@@ -7,10 +7,10 @@ Measure how well models write tinyreel: valid scenes, warnings, tokens, by model
 - evals/prompts.jsonl (20 short briefs) and `tools/eval.mjs --model <id>`: send SYSTEM_PROMPT + brief, run
   `check`, build, count tokens, record errors and warnings; results to bench/EVAL.md.
 - Offline mode with saved responses so CI can re-score without an API.
-- **Stop and ask the owner first:** which APIs/models and what spend limit (cost and external service decision).
+- Split: live API calls moved to 04b (needs the owner's choice of API, models and spend limit).
 
 ## Done when
-- At least one model scored with the owner's approval; saved responses re-score in CI.
+- Scorer tested; saved responses re-score in `npm test` (CI).
 
 ## Out of scope
 Fine-tuning.
