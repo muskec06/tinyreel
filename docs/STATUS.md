@@ -33,7 +33,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | 0cd31d2 |
 | [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | 899aa5f |
-| [03-visual-ci](steps/phase-6/03-visual-ci.md) | done | (this) |
+| [03-visual-ci](steps/phase-6/03-visual-ci.md) | done | f774099 |
 | [04-long-eval](steps/phase-6/04-long-eval.md) | pending | |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 
@@ -45,7 +45,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-6/03-visual-ci — done (this)
+### phase-6/03-visual-ci — done (f774099)
 - What exists: tools/stills-check.mjs (2 frames per gallery scene → 32x18 luma cells, bench/stills.json); CI render job and check.sh (when Chrome exists) run it; `--update` after a wanted change
 - Caught the old data-story vs the chart version (mean 12.1, worst 189); same machine: 0
 - Decision: D-030 · First CI run (b4d6bc6): fonts differ by mean ≤ 2.1, cell ≤ 105 → tolerance mean 4, cell 160
