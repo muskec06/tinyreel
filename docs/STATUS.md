@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | done | (this) |
+| [01-voice-nudge](steps/phase-7/01-voice-nudge.md) | done | 1473ee4 |
 | [02-playground-new](steps/phase-7/02-playground-new.md) | pending | |
 | [03-mcp-render](steps/phase-7/03-mcp-render.md) | pending | |
 | [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | pending | |
@@ -46,7 +46,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-7/01-voice-nudge — done (this)
+### phase-7/01-voice-nudge — done (1473ee4)
 - What exists: compile() moves a voice ≤ 0.5 s early to 0.15 s after the previous one and returns `notes`; CLI prints `file:N: note:`, MCP "notes (fixed for you)"
 - Re-scored all saved answers: clean 360 → 367; long set 29/30 clean. Full gallery SVGs unchanged; three silent previews (estimated voice lengths) moved a subtitle
 - Decision: D-032
