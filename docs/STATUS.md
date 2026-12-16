@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | 8a2cc85 |
-| [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | HASH |
+| [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | 721e697 |
 | [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | pending | |
 | [04-warnings-table](steps/phase-11/04-warnings-table.md) | pending | |
 | [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | pending | |
@@ -52,7 +52,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-11/02-overlap-sizes — done, limit kept (HASH)
+### phase-11/02-overlap-sizes — done, limit kept (721e697)
 - Measured: `node tools/warning-counts.mjs --sizes`: 80 overlaps > 0.5 s (25 ≤ 0.75, 43 ≤ 1, 61 ≤ 1.5); five 0.55–0.8 s cases read in context
 - Decision: D-043, keep 0.5 s (cascade would break voice-to-motion sync); "Tried and rejected" updated; no compiler change
 - Next: phase-11/03 agent eval v3 (cap $1)
