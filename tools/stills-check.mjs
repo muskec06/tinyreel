@@ -13,7 +13,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const GW = 32, GH = 18, MEAN = 6, CELL = 90; // tolerance: mean cell difference and worst cell, out of 255
+const GW = 32, GH = 18, MEAN = 4, CELL = 160; // tolerance: mean cell difference and worst cell, out of 255
 const REF = 'bench/stills.json', update = process.argv.includes('--update');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const names = only.length ? only : readdirSync('docs/gallery').filter((f) => /^[\w.-]+\.svg$/.test(f) && !f.includes('.preview')).map((f) => f.slice(0, -4)).sort();

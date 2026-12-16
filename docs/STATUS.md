@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 ### phase-6/03-visual-ci — done (this)
 - What exists: tools/stills-check.mjs (2 frames per gallery scene → 32x18 luma cells, bench/stills.json); CI render job and check.sh (when Chrome exists) run it; `--update` after a wanted change
 - Caught the old data-story vs the chart version (mean 12.1, worst 189); same machine: 0
-- Decision: D-030 · Open: tolerance (mean 6, cell 90) set before the first CI run; widen only with the CI log in hand
+- Decision: D-030 · First CI run (b4d6bc6): fonts differ by mean ≤ 2.1, cell ≤ 105 → tolerance mean 4, cell 160
 
 ### phase-6/02-part-transitions — done (899aa5f)
 - What exists: `part 9s name in=fade|slide|wipe` (src/parse.js closePart): fade/slide on the part's top-level shapes, wipe = cover `_partN_wipe` in the bg colour; passwords.reel uses all three
