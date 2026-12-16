@@ -1,0 +1,15 @@
+# r/webdev
+
+**Title:** I store video (with voice) as a single SVG: CSS keyframes for motion, the audio as readable text
+
+tinyreel compiles a short scene file into one self-contained SVG:
+- every shape is a named `<g>`, every motion a CSS `@keyframes` on one absolute timeline;
+- the animations stay paused and are seeked from the audio clock, so picture and sound never drift;
+- the sound is an `<audio-code>` element: one `<cosine>` line per 32 ms frame (MDCT, quantised to −9…9), decoded by a 60-line function embedded in the file;
+- a 7 KB player handles click-to-play and seeking; the same seek path renders frame-exact MP4s with headless Chrome + ffmpeg.
+
+The result opens in any browser, diffs cleanly in git and needs no build step to view. Files are 30–75 KB for 5–12 s scenes, most of it sound. There is a live playground that recompiles as you type.
+
+It was designed for LLMs (a scene costs ~600 tokens), but it is also just a fun way to put a narrated demo in a repo.
+
+https://github.com/muskec06/tinyreel

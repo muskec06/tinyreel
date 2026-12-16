@@ -2,16 +2,16 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-1/06-phase1-gate](steps/phase-1/06-phase1-gate.md)
-**Finished phases:** 0
+**Next step:** [phase-2/01-encoder-presets](steps/phase-2/01-encoder-presets.md)
+**Finished phases:** 0, 1
 
 ## Phases
 
 | Phase | Name | Steps | State |
 | --- | --- | --- | --- |
 | 0 | Foundation | 1 | done |
-| 1 | Showcase | 7 | active |
-| 2 | Scenarios | 5 | planned |
+| 1 | Showcase | 7 | done |
+| 2 | Scenarios | 5 | active |
 | 3 | Integrations | 4 | planned |
 
 ## Phase 1 — Showcase
@@ -24,7 +24,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [03-media-pipeline](steps/phase-1/03-media-pipeline.md) | done | 4ed56e0 |
 | [04-codec-explainers](steps/phase-1/04-codec-explainers.md) | done | b06fdf7 |
 | [05-banner-and-readme](steps/phase-1/05-banner-and-readme.md) | done | dbab5c4 |
-| [06-phase1-gate](steps/phase-1/06-phase1-gate.md) | pending | |
+| [06-phase1-gate](steps/phase-1/06-phase1-gate.md) | done | GATE |
+
+## Phase 2 — Scenarios
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-encoder-presets](steps/phase-2/01-encoder-presets.md) | pending | |
+| [02-multilingual](steps/phase-2/02-multilingual.md) | pending | |
+| [03-icons-and-images](steps/phase-2/03-icons-and-images.md) | pending | |
+| [04-llm-eval](steps/phase-2/04-llm-eval.md) | pending | |
+| [05-phase2-gate](steps/phase-2/05-phase2-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
