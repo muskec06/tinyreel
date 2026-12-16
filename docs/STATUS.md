@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-1/03-media-pipeline](steps/phase-1/03-media-pipeline.md)
+**Next step:** [phase-1/05-banner-and-readme](steps/phase-1/05-banner-and-readme.md)
 **Finished phases:** 0
 
 ## Phases
@@ -21,8 +21,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-neural-voice](steps/phase-1/01-neural-voice.md) | done | 1f18e74 |
 | [02a-type-and-code-panel](steps/phase-1/02a-type-and-code-panel.md) | done | 058bcd0 |
 | [02b-split-tool](steps/phase-1/02b-split-tool.md) | done | ab7054b |
-| [03-media-pipeline](steps/phase-1/03-media-pipeline.md) | pending | |
-| [04-codec-explainers](steps/phase-1/04-codec-explainers.md) | pending | |
+| [03-media-pipeline](steps/phase-1/03-media-pipeline.md) | done | 4ed56e0 |
+| [04-codec-explainers](steps/phase-1/04-codec-explainers.md) | done | b06fdf7 |
 | [05-banner-and-readme](steps/phase-1/05-banner-and-readme.md) | pending | |
 | [06-phase1-gate](steps/phase-1/06-phase1-gate.md) | pending | |
 
@@ -33,6 +33,13 @@ States: pending · partial · done · skipped · deferred
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 
 ## Handoff notes (last 3)
+
+### phase-1/03+04 media and explainers — done (4ed56e0, b06fdf7)
+- What exists: tools/media.mjs → media/ (MP4 1280 px + sound, WebP ≤1.5 MB, GIF, JPG, index.json), built in pages.yml; live at https://muskec06.github.io/tinyreel/media/<name>.mp4 (verified index.json); playground "Download MP4"
+- tools/explainers.mjs → examples/explain-*.reel (windowing, cosines, q9 ladder, reconstruction) from hello's voice track; gallery build shares voice tracks across scenes
+- Next step will use: media/<name>.webp|mp4|jpg URLs for README; explain-* stills for the Sound section
+- Decision: media served at /media/ (D-011), not site/media; one explainers.mjs instead of tools/explainers/*; pages job fails if the committed gallery is stale
+- Open: WebP of agent-edit is 0.96 MB, code-to-video 1.0 MB (budget 1.5 MB)
 
 ### phase-1/02b-split-tool — done (ab7054b)
 - What exists: tools/split.mjs (`lineTimes`, `schedule`, `splitReel`), examples/code-to-video.reel (from hello), test/split.test.js
@@ -46,11 +53,3 @@ States: pending · partial · done · skipped · deferred
 - Run: `node tools/render.mjs out/x.svg -o out/x.png --still 5` to check typing
 - Decision: step 02 split into 02a/02b; README bench table refreshed (3.5× with agent-edit); proportional `text` typing uses a 0.55 em estimate
 - Open: README gallery tile for agent-edit → step 05
-
-### phase-1/01-neural-voice — done (1f18e74)
-- What exists: src/node.js `piperVoice`, `selectVoice`, `tidyVoice`; compile `opts.defaultVoice`, `builtVoice(svg)`; CLI `build --voice espeak|piper|none`; gallery `TINYREEL_VOICE`
-- Next step will use: `selectVoice()` in any new tool that builds scenes; reuse keeps Piper voices when Piper is absent
-- Run: `TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx npm run build` (Piper via `pip install piper-tts`; model from huggingface.co, now allowed in the env)
-- A/B (hello, voice tracks only): espeak 5,459 B/s · Piper 5,999 B/s (+10 %, richer spectrum)
-- Decision: D-012 Piper as subprocess (GPL stays outside), D-013 subtitle end = encoded length + overlap warnings
-- Open: owner idea "show how easy agent edits are" → planned in step 02 as a before/after edit scene
