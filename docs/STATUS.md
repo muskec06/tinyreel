@@ -44,9 +44,9 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-1/06-phase1-gate — done (4cb6be5, tag v0.2.0)
+### phase-1/06-phase1-gate — done (4cb6be5)
 - What exists: docs/launch/*.md (4 texts, <200 words, bench numbers), CHANGELOG 0.2.0, docs/reports/2026-12-16-phase-1.md, docs/steps/phase-2/*
-- Owner: post the launch texts; upload the social preview; decide on npm publish; phase-2/04 needs API + spend limit
+- Owner: push the tag (proxy refuses tag pushes): `git tag -a v0.2.0 4cb6be5 -m 0.2.0 && git push origin v0.2.0`; post the launch texts; upload the social preview; decide on npm publish; phase-2/04 needs API + spend limit
 - Next step will use: `encodeTrack(pcm, opts)` (kMax, relDb) and `decodeModel` for the quality metric
 
 ### phase-1/05-banner-and-readme — done (dbab5c4, f0e721f)
