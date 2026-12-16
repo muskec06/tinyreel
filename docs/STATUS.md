@@ -27,7 +27,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-playground-new](steps/phase-7/02-playground-new.md) | done | 9ce8834 |
 | [03-mcp-render](steps/phase-7/03-mcp-render.md) | done | 182f0cb |
 | [04-agent-loop-eval](steps/phase-7/04-agent-loop-eval.md) | done | b42a619 |
-| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | (gate) |
+| [05-phase7-gate](steps/phase-7/05-phase7-gate.md) | done | ba01bc2 |
 
 ## Phase 8 — Even fewer tokens
 
@@ -47,7 +47,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-7/05-phase7-gate — done (gate)
+### phase-7/05-phase7-gate — done (ba01bc2)
 - What exists: docs/reports/2026-12-16-phase-7.md, CHANGELOG/package/CITATION 0.8.0, PROJECT §5 phase 8, docs/steps/phase-8/01..05
 - Decision: release (phase-5/04) still waits for the owner and stays last
 
