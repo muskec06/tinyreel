@@ -16,11 +16,16 @@
   button:hover, select:hover { border-color:var(--accent); } button.primary { background:var(--accent); color:#06210f; border-color:var(--accent); font-weight:600; }
   a { color:var(--accent); text-decoration:none; }
   main { display:grid; grid-template-columns:minmax(330px, 42%) 1fr; height:calc(100% - 52px - 34px); }
-  .left { display:flex; flex-direction:column; border-right:1px solid var(--line); min-width:0; position:relative; }
+  .left { display:flex; flex-direction:column; border-right:1px solid var(--line); min-width:0; min-height:0; overflow:hidden; position:relative; }
   textarea { flex:1; margin:0; width:100%; resize:none; border:0; outline:0; padding:14px 16px; background:var(--bg); color:var(--text);
     font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space:pre; overflow:auto; tab-size:2; }
-  #err { padding:0 16px; color:var(--bad); font:12.5px ui-monospace, monospace; white-space:pre-wrap; }
+  .ed { flex:1 1 0; display:flex; min-height:0; overflow:hidden; }
+  #gut { margin:0; padding:14px 6px 14px 10px; min-width:34px; text-align:right; color:#4b5675; background:var(--bg); border-right:1px solid var(--line);
+    font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow:hidden; user-select:none; white-space:pre; }
+  #gut .e { color:var(--bad); font-weight:700; } #gut .w { color:#f0b429; font-weight:700; } #gut .n { color:var(--accent); }
+  #err { padding:0 16px; font:12.5px ui-monospace, monospace; white-space:pre-wrap; max-height:30%; overflow:auto; }
   #err:not(:empty) { padding:8px 16px; border-top:1px solid var(--line); }
+  #err div { cursor:pointer; } #err div:hover { text-decoration:underline; } #err .e { color:var(--bad); } #err .w { color:#f0b429; } #err .n { color:var(--dim); }
   #note { padding:8px 16px; border-top:1px solid var(--line); color:var(--dim); font-size:12.5px; }
   #drop { position:absolute; inset:0; display:none; place-items:center; background:#0b1020e6; border:2px dashed var(--accent); color:var(--accent); font-size:16px; }
   .right { display:flex; flex-direction:column; min-width:0; }
@@ -48,7 +53,7 @@
 </header>
 <main>
   <div class="left">
-    <textarea id="src" spellcheck="false" aria-label="tinyreel source"></textarea>
+    <div class="ed"><pre id="gut" aria-hidden="true"></pre><textarea id="src" spellcheck="false" aria-label="tinyreel source"></textarea></div>
     <div id="err"></div>
     <div id="note">Drop a WAV or MP3 here to add it as a <code>clip</code> track. New <code>say</code> lines play with your browser's voice until built with the CLI.</div>
     <div id="drop">Drop audio to encode it into the SVG</div>
@@ -73,7 +78,31 @@ import { compile, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel,
 const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'jingle', 'request-flow', 'passwords', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
 const $ = (id) => document.getElementById(id), src = $('src'), stage = $('stage');
 const cache = new Map(), clips = new Map();
-let lastSvg = '', timer = 0;
+let lastSvg = '', timer = 0, marks = new Map();
+
+// Problems on their lines: a gutter mark (e error, w warning, n note) and a clickable list under the editor.
+const RANK = { e: 3, w: 2, n: 1 };
+function gutter() {
+  const n = src.value.split('\n').length;
+  $('gut').innerHTML = Array.from({ length: n }, (_, i) => { const k = marks.get(i + 1); return k ? `<span class="${k}">${k === 'n' ? '•' : '●'} ${i + 1}</span>` : String(i + 1); }).join('\n');
+  $('gut').scrollTop = src.scrollTop;
+}
+function problems(list) {
+  marks = new Map();
+  $('err').replaceChildren(...list.map(([k, msg]) => {
+    const ln = +(/^line (\d+)/.exec(msg)?.[1] ?? 0), d = document.createElement('div');
+    if (ln && (RANK[k] > (RANK[marks.get(ln)] ?? 0))) marks.set(ln, k);
+    d.className = k; d.textContent = `${{ e: 'error', w: 'warning', n: 'note' }[k]}: ${msg}`;
+    if (ln) d.onclick = () => selectLine(ln);
+    return d;
+  }));
+  gutter();
+}
+function selectLine(ln) {
+  const lines = src.value.split('\n'), start = lines.slice(0, ln - 1).reduce((s, l) => s + l.length + 1, 0);
+  src.focus(); src.setSelectionRange(start, start + (lines[ln - 1] ?? '').length);
+  src.scrollTop = Math.max(0, (ln - 4) * 13 * 1.6);
+}
 const kb = (n) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
 
 for (const n of EXAMPLES) $('ex').add(new Option(n, n));
@@ -111,7 +140,7 @@ async function build() {
       clip: async (name) => { const c = clips.get(name); if (!c) throw new Error(`clip "${name}": drop that audio file on the editor first`); return c; },
       shot: async (name) => { const r = await fetch(`../examples/${name}`); if (!r.ok) throw new Error(`shot "${name}": only files in examples/ can be loaded here`); return r.text(); },
     });
-    $('err').textContent = '';
+    problems([...r.warnings.filter((w) => !/no voice engine/.test(w)).map((w) => ['w', w]), ...(r.notes ?? []).map((n) => ['n', n])]);
     stage.innerHTML = r.svg;
     const svg = stage.querySelector('svg');
     svg.querySelector('script')?.remove();
@@ -122,10 +151,11 @@ async function build() {
     $('s-pic').textContent = kb(r.stats.visualBytes);
     $('s-snd').textContent = `${kb(r.stats.audioBytes)} in ${r.stats.tracks} tracks`;
     $('s-time').textContent = `built in ${Math.round(performance.now() - t0)} ms`;
-  } catch (e) { $('err').textContent = e.message; }
+  } catch (e) { problems([['e', e.message]]); }
 }
 
-src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(build, 450); });
+src.addEventListener('input', () => { gutter(); clearTimeout(timer); timer = setTimeout(build, 450); });
+src.addEventListener('scroll', () => ($('gut').scrollTop = src.scrollTop));
 src.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); build(); } });
 $('run').onclick = build;
 $('lang').onchange = build;

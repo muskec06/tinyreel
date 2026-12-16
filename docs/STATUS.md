@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-share-links](steps/phase-9/01-share-links.md) | done | 3c6cbc7 |
 | [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | 72800b9 |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | pending | |
-| [04-playground-errors](steps/phase-9/04-playground-errors.md) | pending | |
+| [04-playground-errors](steps/phase-9/04-playground-errors.md) | done | HASH |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -49,6 +49,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-9/04-playground-errors — done (HASH)
+- What exists: playground gutter (line numbers; ● red error, ● amber warning, • note) synced to the textarea; #err lists errors, warnings and notes (not "no voice engine"); click → selects the line
+- Found: the playground used to show compile errors only, never warnings or notes
+- Checked: tools/playground-still.mjs adds a broken line, waits for its gutter mark, clicks the error, checks the selection; also saves `-error.png`
+- Note: done before 03, whose agent runs were still going · Next: phase-9/03 (in progress)
+
 ### phase-9/02-wildcards — done, not added (72800b9)
 - Measured: tools/stagger-savings.mjs now also counts runs that name every shape with a common prefix: 135 runs, 665 tokens (0.24 %) on 517 answers; stagger alone 8,676 (3.1 %)
 - Decision: D-036, no wildcards (bar was 1 %); listed in "Tried and rejected" · Next: phase-9/03 agent quality
@@ -57,7 +63,3 @@ States: pending · partial · done · skipped · deferred
 - Found: the playground already had a Share button (`#z=` deflate-raw + base64url); this step adds the Node side
 - What exists: tools/share.mjs (shareLink/readCode, `--gallery` lengths: 665–1,985 chars for hand-written scenes, 6,686 for the longest explainer); `tinyreel share file.reel`; LANGUAGE.md links via `language-stills.mjs --links`; tests decode every link
 - Checked: a Node-made link opened in Chrome fills the editor with the exact file · Next: phase-9/02 wildcards
-
-### phase-8/05-phase8-gate — done (e20eb81)
-- What exists: docs/reports/2026-12-16-phase-8.md, CHANGELOG/package/CITATION 0.9.0, PROJECT §5 phase 9, docs/steps/phase-9/01..05
-- Decision: release (phase-5/04) still waits for the owner and stays last · Next: phase-9/01 share links

@@ -21,3 +21,7 @@
 - What exists: docs/LANGUAGE.md (24 reel blocks, one per command + parts, langs, stagger); tools/language-stills.mjs (`--check` compiles only; else PNG stills at poster= into media/lang/, Pages step); test/language.test.js; README nav link
 - Checked: contact sheet of all 24 stills (fixed a cut-off title: text anchors at the middle by default, now said on the page)
 - Note: phase-8/03 eval-v5 runs in the background; done after this · Next: 03, then 05 gate
+
+### phase-8/05-phase8-gate — done (e20eb81)
+- What exists: docs/reports/2026-12-16-phase-8.md, CHANGELOG/package/CITATION 0.9.0, PROJECT §5 phase 9, docs/steps/phase-9/01..05
+- Decision: release (phase-5/04) still waits for the owner and stays last · Next: phase-9/01 share links

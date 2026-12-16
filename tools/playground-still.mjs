@@ -26,10 +26,18 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } }), 
 page.on('pageerror', (e) => errors.push(e.message));
 await page.goto(`http://127.0.0.1:${port}/playground/?ex=${ex}`);
 await page.waitForFunction(() => document.querySelector('#stage svg') && document.querySelector('#s-svg').textContent !== '–', null, { timeout: 30000 });
-const err = await page.textContent('#err');
+const err = (await page.$$eval('#err .e', (d) => d.map((x) => x.textContent))).join('; ');
 const sound = await page.textContent('#s-snd');
 await page.screenshot({ path: out });
+// A broken line must show as an error mark on that line in the gutter.
+const n = await page.evaluate(() => { const s = document.getElementById('src'); s.value += '\nrect broken 0,0'; s.dispatchEvent(new Event('input')); return s.value.split('\n').length; });
+await page.waitForFunction((ln) => document.querySelector('#gut .e')?.textContent.endsWith(` ${ln}`), n, { timeout: 10000 })
+  .catch(() => errors.push(`no error mark on line ${n} for a broken rect`));
+await page.screenshot({ path: out.replace(/\.png$/, '-error.png') });
+await page.click('#err .e');
+const picked = await page.evaluate(() => { const s = document.getElementById('src'); return s.value.slice(0, s.selectionStart).split('\n').length; });
+if (picked !== n) errors.push(`clicking the error selected line ${picked}, not ${n}`);
 await browser.close();
 server.close();
 if (err || errors.length) { console.error(`playground: ${err || errors.join('; ')}`); process.exit(1); }
-console.log(`${out}  playground built "${ex}" without errors; sound ${sound}`);
+console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; a broken line is marked in the gutter`);
