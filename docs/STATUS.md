@@ -38,7 +38,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | 8a2cc85 |
 | [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | 721e697 |
-| [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | done | HASH |
+| [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | done | 56830f6 |
 | [04-warnings-table](steps/phase-11/04-warnings-table.md) | pending | |
 | [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | pending | |
 
@@ -52,7 +52,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-11/03-agent-eval-v3 — done (HASH)
+### phase-11/03-agent-eval-v3 — done (56830f6)
 - What exists: evals/agent-v3 (18 runs, judged), bench/AGENT.md third table, evals/AGENT-V3-NOTES.md; `lint: true` compile option (no MDCT) used by warning-counts (49 s → 2 s)
 - Result: build-only 4.38 vs frames 4.04 (noise: no anchor fix fired); phase-9 GPT cut-off scenes re-judged with today's compiler 2.67 → 4.56 (= frames)
 - Spend $0.66 (total $7.65) · check.sh already calls warning-counts --check; bench/WARNINGS.md written here so check stays green (step 04 finishes it)
