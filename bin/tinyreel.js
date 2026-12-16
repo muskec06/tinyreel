@@ -41,6 +41,7 @@ async function main() {
       voice: v.voice, defaultVoice: v.defaultVoice, voiceFor: v.voiceFor,
       clip: async (name) => readWav(resolve(base, name)),
       image: async (name) => dataUri(resolve(base, name)),
+      shot: async (name) => readFileSync(resolve(base, name), 'utf8'),
       reuse: old ? voiceCache(old) : null,
     });
     const dest = out || file.replace(/\.reel$/, `${lang ? `.${lang}` : ''}${preview ? '.preview.svg' : '.svg'}`);
@@ -53,7 +54,7 @@ async function main() {
   } else if (cmd === 'check') {
     let bad = 0;
     for (const f of argv) {
-      try { const a = parse(readFileSync(f, 'utf8')); await compile(readFileSync(f, 'utf8'), { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,' }); console.log(`${f}: ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)`); }
+      try { const a = parse(readFileSync(f, 'utf8')); await compile(readFileSync(f, 'utf8'), { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' }); console.log(`${f}: ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)`); }
       catch (e) { bad++; console.log(`${f}:${String(e.message).replace(/^line /, '')}`); }
     }
     process.exitCode = bad ? 1 : 0;

@@ -4,10 +4,11 @@ This repo is **tinyreel**: a `.reel` scene compiles to one SVG with animation, s
 When a user asks you to "use tinyreel" to make a video, explainer, demo or jingle:
 
 1. **Set up:** `npm install`. Optional: `sudo apt install espeak-ng` (voices) or Piper + `TINYREEL_PIPER_MODEL` (natural voice, see README), Chrome + ffmpeg (MP4).
-2. **Learn the language:** read [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) once (~1,200 tokens). Do not copy an example; write the user's scene.
+2. **Learn the language:** read [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) once (~1,300 tokens). Do not copy an example; write the user's scene.
 3. **Write and check:** save as `out/<name>.reel` (`out/` is git-ignored), then
    `node bin/tinyreel.js check out/<name>.reel` and fix every `file:line:` error.
 4. **Build:** `node bin/tinyreel.js build out/<name>.reel -o out/<name>.svg`. A warning such as `voice starts at 3.40s while line 29 speaks until 3.94s` gives the fix: move that `say` (or lengthen the reel).
 5. **Look before you render:** `node tools/render.mjs out/<name>.svg -o out/<name>.png --still 3`, open the PNG, fix overlaps (subtitles use the bottom 40 px).
+   3D moment: write a [tinythree](https://github.com/muskec06/tinythree) scene `out/<name>.t3`, run `node tools/shot3d.mjs out/<name>.t3 -o out/<name>.shot.svg` (WebGL frames, about 40 KB a second), then place it with `shot id x,y WxH "<name>.shot.svg" [at=1s] [loop]`.
 6. **Render (if asked for a video):** `node tools/render.mjs out/<name>.svg -o out/<name>.mp4`
 7. **Report:** give the SVG (plays in any browser, click to start) and the MP4; mention `node bin/tinyreel.js tokens out/<name>.reel`.

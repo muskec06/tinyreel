@@ -1,0 +1,21 @@
+# A 3D shot inside a reel: examples/atom.t3 (tinythree) rendered by tools/shot3d.mjs, played on the reel's timeline.
+reel 640x360 9s bg=#0e1726 poster=4
+
+shot atom 280,20 400x300 "atom.shot.svg" loop
+text title 40,80 "Inside an atom" size=28 weight=700 anchor=start
+text l1 40,130 "nucleus: protons + neutrons" size=15 fill=#ff8fa3 anchor=start
+text l2 40,160 "electrons: on shells around it" size=15 fill=#f1fa8c anchor=start
+text l3 40,190 "mostly empty space" size=15 fill=#8fb3d9 anchor=start
+text tag 40,300 "3D: tinythree → frames" size=12 fill=#5b7194 anchor=start font=mono
+
+fade atom 0s..0.8s
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,16
+fade l1 1.4s..1.8s
+fade l2 3.6s..4s
+fade l3 6s..6.4s
+fade tag 7.4s..8s
+
+say 0.6s "At the center sits the nucleus."
+say 3.4s "Electrons move on shells around it."
+say 6s "Most of an atom is empty space."

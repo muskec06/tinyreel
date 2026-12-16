@@ -81,6 +81,12 @@ function shape(o, extra) {
       const [X, Y] = pair(a[0], ln), [w, h] = pair(a[1], ln, 'x');
       return `<image x="${X}" y="${Y}" width="${w}" height="${h}" href="${o.href}" preserveAspectRatio="${kw.fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet'}"${kw.op ? ` opacity="${kw.op}"` : ''}${x}/>`;
     }
+    case 'shot': {
+      const [X, Y] = pair(a[0], ln), [w, h] = pair(a[1], ln, 'x'), S = o.shot;
+      const strip = S.frames.map((f, k) => `<g transform="translate(0,${k * S.h})">${f}</g>`).join('');
+      const bg = S.bg ? `<rect x="${-S.w / 2}" y="${-S.h / 2}" width="${S.w}" height="${S.h}" fill="${esc(S.bg)}"/>` : '';
+      return `<svg x="${X}" y="${Y}" width="${w}" height="${h}" viewBox="${-S.w / 2} ${-S.h / 2} ${S.w} ${S.h}" preserveAspectRatio="xMidYMid slice" overflow="hidden"${kw.op ? ` opacity="${kw.op}"` : ''}${x}>${bg}<g class="a" style="animation-name:${S.name}">${strip}</g></svg>`;
+    }
     case 'code': {
       const g = textLines(o), fill = kw.fill ?? '#d6deeb';
       const rows = g.lines.map((l, i) => `<tspan x="${g.x[i]}" y="${g.y[i]}">${kw.lang === 'none' ? esc(l) : highlight(l, fill)}</tspan>`).join('');
@@ -291,6 +297,25 @@ export async function compile(src, opts = {}) {
     if (!opts.image) throw new Error(`line ${o.ln}: image needs a file loader (CLI)`);
     o.href = await opts.image(o.args[2] ?? '');
     if (o.href.length > 50 * 1024) warnings.push(`line ${o.ln}: image "${o.args[2]}" adds ${Math.round(o.href.length / 1024)} KB; consider a smaller file`);
+  }
+
+  // 3D shots (tools/shot3d.mjs): a strip of frames moved one frame height per 1/fps, from at= on (loop repeats to the end)
+  for (const o of ast.objects) if (o.kind === 'shot') {
+    if (!opts.shot) throw new Error(`line ${o.ln}: shot needs a file loader (CLI)`);
+    const txt = await opts.shot(o.args[2] ?? ''), vb = /viewBox="([^"]+)"/.exec(txt), fps = +(/data-fps="([\d.]+)"/.exec(txt) || [])[1];
+    if (!vb || !fps) throw new Error(`line ${o.ln}: "${o.args[2]}" is not a shot file (make one with tools/shot3d.mjs)`);
+    const [, , w, h] = vb[1].split(/\s+/).map(Number), frames = txt.split('<g class="f">').slice(1).map((f) => f.slice(0, f.lastIndexOf('</g>')));
+    const n = frames.length, t0 = num(o.kw.at ?? 0, o.ln, 'time'), len = n / fps, name = `shot_${o.id}`;
+    const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, rows = [`0%{transform:translate(0px,0px)}`];
+    for (let s0 = t0; s0 < D - 1e-6; s0 += len) {
+      const s1 = Math.min(s0 + len - 1 / fps, D), k = Math.max(1, Math.round((s1 - s0) * fps));
+      rows.push(`${pct(s0)}{transform:translate(0px,0px);animation-timing-function:steps(${k},end)}`, `${pct(s1)}{transform:translate(0px,${-k * h}px);animation-timing-function:steps(1,end)}`);
+      if (o.kw.loop === undefined && !o.args.includes('loop')) break;
+      if (s0 + len < D - 1e-6) rows.push(`${pct(s0 + len - 1e-4)}{transform:translate(0px,${-k * h}px);animation-timing-function:steps(1,end)}`);
+    }
+    css.push(`@keyframes ${name}{${rows.join('')}}`);
+    o.shot = { w, h, fps, frames, name, bg: (/data-bg="([^"]+)"/.exec(txt) || [])[1] };
+    if (txt.length > 400 * 1024) warnings.push(`line ${o.ln}: shot "${o.args[2]}" adds ${Math.round(txt.length / 1024)} KB; try fewer fps, a shorter --dur or a smaller --size`);
   }
 
   // object tree

@@ -36,7 +36,7 @@ export async function scoreAnswer(text) {
   if (!src) return { ...r, error: 'no reel line in the answer' };
   try {
     parse(src);
-    const out = await compile(src, { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,' });
+    const out = await compile(src, { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' });
     r.warnings = out.warnings.filter((w) => !/no voice engine/.test(w));
     r.valid = true; r.clean = r.warnings.length === 0;
   } catch (e) { r.error = String(e.message); }

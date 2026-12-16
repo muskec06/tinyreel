@@ -25,8 +25,8 @@ for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel')).sort(
     const reuse = new Map([...shared, ...(existsSync(out) ? voiceCache(readFileSync(out, 'utf8')) : [])]);
     // A gallery voiced by Piper stays Piper when rebuilt on a machine without it (tracks are reused).
     const old = existsSync(out) && builtVoice(readFileSync(out, 'utf8')), kept = v.name !== 'piper' && old && old.startsWith('piper:') && old;
-    const full = await compile(src, { lang: lang ?? undefined, voice: kept ? null : v.voice, defaultVoice: kept || v.defaultVoice, voiceFor: kept ? () => kept : v.voiceFor, reuse, clip: async (p) => readWav(`examples/${p}`), image: async (p) => `data:image/${p.split('.').pop()};base64,${readFileSync(`examples/${p}`).toString('base64')}` });
-    const prev = await compile(src, { lang: lang ?? undefined, preview: true, voice: null, image: async (p) => `data:image/${p.split('.').pop()};base64,${readFileSync(`examples/${p}`).toString('base64')}` });
+    const full = await compile(src, { lang: lang ?? undefined, voice: kept ? null : v.voice, defaultVoice: kept || v.defaultVoice, voiceFor: kept ? () => kept : v.voiceFor, reuse, clip: async (p) => readWav(`examples/${p}`), image: async (p) => `data:image/${p.split('.').pop()};base64,${readFileSync(`examples/${p}`).toString('base64')}`, shot: async (p) => readFileSync(`examples/${p}`, 'utf8') });
+    const prev = await compile(src, { lang: lang ?? undefined, preview: true, voice: null, image: async (p) => `data:image/${p.split('.').pop()};base64,${readFileSync(`examples/${p}`).toString('base64')}`, shot: async (p) => readFileSync(`examples/${p}`, 'utf8') });
     writeFileSync(out, full.svg);
     writeFileSync(`docs/gallery/${id}.preview.svg`, prev.svg);
     const title = (src.match(/^#\s*(.+)$/m) || [, name])[1];

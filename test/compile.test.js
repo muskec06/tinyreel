@@ -56,7 +56,7 @@ test('notes and every example compile', async () => {
   assert.equal(Math.round(noteHz('A4')), 440);
   assert.equal(Math.round(noteHz('C5')), 523);
   for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel'))) {
-    const r = await compile(readFileSync(`examples/${f}`, 'utf8'), { voice: null });
+    const r = await compile(readFileSync(`examples/${f}`, 'utf8'), { voice: null, shot: async (p) => readFileSync(`examples/${p}`, 'utf8') });
     assert.ok(r.stats.bytes > 1000, f);
   }
 });
@@ -110,4 +110,14 @@ test('music: chords in tone/notes, drums fill their span', async () => {
   const r = await compile('reel 200x100 4s audio=music\ndrums 0s..2s "khsh" bpm=120\ntone 1s C4+G4 0.5', { voice: null });
   assert.match(r.svg, /kind="drums" at="0\.000s"/);
   assert.match(r.svg, /kind="drums"[^>]*frames="5[0-9]"/, "two bars of 1 s: 1.8 s of sound");
+});
+
+test('shot: frames from a shot file play as a strip on the timeline, loop repeats', async () => {
+  const file = '<svg viewBox="-50 -25 100 50" data-fps="10" data-frames="4"><g class="f"><rect width="1" height="1"/></g>\n<g class="f">B</g>\n<g class="f">C</g>\n<g class="f">D</g></svg>';
+  const r = await compile('reel 200x100 2s\nshot s 10,10 100x50 "a.shot.svg" at=0.5 loop', { voice: null, shot: async () => file });
+  assert.match(r.svg, /<svg x="10" y="10" width="100" height="50" viewBox="-50 -25 100 50"/);
+  assert.match(r.svg, /<g transform="translate\(0,150\)">D<\/g>/, 'frame k sits k heights down');
+  assert.match(r.svg, /25\.000%\{transform:translate\(0px,0px\);animation-timing-function:steps\(3,end\)\}40\.000%\{transform:translate\(0px,-150px\)/, '4 frames at 10 fps from 0.5 s');
+  assert.match(r.svg, /45\.000%\{transform:translate\(0px,0px\)/, 'loop starts again at 0.9 s');
+  await assert.rejects(compile('reel 200x100 2s\nshot s 0,0 10x10 "x"', { shot: async () => '<svg/>' }), /not a shot file/);
 });

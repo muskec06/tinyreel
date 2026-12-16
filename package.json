@@ -4,22 +4,56 @@
   "description": "Picture, motion, subtitles and sound in one self-contained SVG, written by AI in a few hundred tokens.",
   "type": "module",
   "main": "src/index.js",
-  "exports": { ".": "./src/index.js", "./node": "./src/node.js" },
-  "bin": { "tinyreel": "bin/tinyreel.js", "tinyreel-mcp": "bin/tinyreel-mcp.js" },
-  "files": ["src", "bin", "tools", "ai", "spec", "examples", "NOTICE"],
-  "engines": { "node": ">=20" },
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/node.js"
+  },
+  "bin": {
+    "tinyreel": "bin/tinyreel.js",
+    "tinyreel-mcp": "bin/tinyreel-mcp.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "tools",
+    "ai",
+    "spec",
+    "examples",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
     "build": "node tools/build-gallery.mjs",
     "bench": "node tools/bench.mjs --write"
   },
-  "keywords": ["svg", "video", "audio", "codec", "mdct", "dsl", "llm", "ai", "tokens", "animation", "subtitles", "text-to-video"],
+  "keywords": [
+    "svg",
+    "video",
+    "audio",
+    "codec",
+    "mdct",
+    "dsl",
+    "llm",
+    "ai",
+    "tokens",
+    "animation",
+    "subtitles",
+    "text-to-video"
+  ],
   "author": "Mustafa Keceli",
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "git+https://github.com/muskec06/tinyreel.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muskec06/tinyreel.git"
+  },
   "homepage": "https://muskec06.github.io/tinyreel/",
   "devDependencies": {
     "js-tiktoken": "^1.0.21",
-    "playwright-core": "^1.57.0"
+    "playwright-core": "^1.57.0",
+    "three": "^0.187.0",
+    "tinythree": "github:muskec06/tinythree#f03e052cf2cffff815f0e10944c7f6e6459a14d8"
   }
 }

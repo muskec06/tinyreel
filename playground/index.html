@@ -68,7 +68,7 @@
 <script type="module">
 import { compile, voiceCache, attachPlayer, decodeModel, domToModel, SR } from '../src/index.js';
 
-const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'jingle', 'request-flow', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
+const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'jingle', 'request-flow', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
 const $ = (id) => document.getElementById(id), src = $('src'), stage = $('stage');
 const cache = new Map(), clips = new Map();
 let lastSvg = '', timer = 0;
@@ -91,6 +91,7 @@ async function build() {
     const r = await compile(src.value, {
       reuse: cache, voice: null,
       clip: async (name) => { const c = clips.get(name); if (!c) throw new Error(`clip "${name}": drop that audio file on the editor first`); return c; },
+      shot: async (name) => { const r = await fetch(`../examples/${name}`); if (!r.ok) throw new Error(`shot "${name}": only files in examples/ can be loaded here`); return r.text(); },
     });
     $('err').textContent = '';
     stage.innerHTML = r.svg;

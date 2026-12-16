@@ -1,0 +1,16 @@
+// A small atom for the atom-3d.reel shot: nucleus, two tilted shells, one electron on each.
+scene bg=#0e1726 cam=0,1.6,6.5 look=0,0,0 dur=4s
+amb .35
+point #ffffff 25 0 @3,4,5
+mat core #ff5c7a glow=.5 r=.35
+mat ring #4cc9f0 glow=.4 op=.4
+mat dot #f1fa8c glow=2
+sphere nucleus .5 core
+group shellA rx=72
+  torus 2.1,.02 ring
+  sphere eA .12 @2.1,0,0 dot
+group shellB rx=72 ry=65
+  torus 2.6,.02 ring
+  sphere eB .12 @2.6,0,0 dot
+anim shellA rot.z spin 2s
+anim shellB rot.z spin -4s

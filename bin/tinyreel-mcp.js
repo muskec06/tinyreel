@@ -65,7 +65,7 @@ export async function callTool(name, args = {}, env = process.env) {
   if (name === 'tinyreel_check') {
     try {
       const a = parse(args.reel);
-      const r = await compile(args.reel, { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,' });
+      const r = await compile(args.reel, { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' });
       const w = r.warnings.filter((x) => !/no voice engine/.test(x));
       return text(`ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)${w.length ? `\nwarnings:\n${w.join('\n')}` : ''}`);
     } catch (e) { return text(String(e.message), true); }
@@ -78,7 +78,7 @@ export async function callTool(name, args = {}, env = process.env) {
       const old = existsSync(file) ? readFileSync(file, 'utf8') : null;
       const r = await compile(args.reel, {
         lang: args.lang || undefined, voice: v.voice, defaultVoice: v.defaultVoice, voiceFor: v.voiceFor,
-        clip, image, reuse: old ? voiceCache(old) : null,
+        clip, image, shot: async (f) => { const p = resolve(outDir, f); if (!p.startsWith(outDir + sep)) throw new Error(`shot "${f}" must be inside ${outDir}`); return readFileSync(p, 'utf8'); }, reuse: old ? voiceCache(old) : null,
       });
       mkdirSync(outDir, { recursive: true });
       writeFileSync(file, r.svg);

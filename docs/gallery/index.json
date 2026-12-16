@@ -22,6 +22,17 @@
   "sourceBytes": 1736
  },
  {
+  "name": "atom-3d",
+  "title": "A 3D shot inside a reel: examples/atom.t3 (tinythree) rendered by tools/shot3d.mjs, played on the reel's timeline.",
+  "bytes": 214266,
+  "visualBytes": 165214,
+  "audioBytes": 41497,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 9,
+  "sourceBytes": 859
+ },
+ {
   "name": "banner",
   "title": "Banner: picture, motion, words and sound in one file. Loops; shapes turn into a waveform.",
   "bytes": 46824,
