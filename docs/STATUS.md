@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-share-links](steps/phase-9/01-share-links.md) | done | 3c6cbc7 |
 | [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | 72800b9 |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | pending | |
-| [04-playground-errors](steps/phase-9/04-playground-errors.md) | done | HASH |
+| [04-playground-errors](steps/phase-9/04-playground-errors.md) | done | fd433e7 |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -49,7 +49,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-9/04-playground-errors — done (HASH)
+### phase-9/04-playground-errors — done (fd433e7)
 - What exists: playground gutter (line numbers; ● red error, ● amber warning, • note) synced to the textarea; #err lists errors, warnings and notes (not "no voice engine"); click → selects the line
 - Found: the playground used to show compile errors only, never warnings or notes
 - Checked: tools/playground-still.mjs adds a broken line, waits for its gutter mark, clicks the error, checks the selection; also saves `-error.png`
