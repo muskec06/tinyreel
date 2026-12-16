@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-mcp-still](steps/phase-6/01-mcp-still.md) | done | 0cd31d2 |
 | [02-part-transitions](steps/phase-6/02-part-transitions.md) | done | 899aa5f |
 | [03-visual-ci](steps/phase-6/03-visual-ci.md) | done | f774099 |
-| [04-long-eval](steps/phase-6/04-long-eval.md) | done | (this) |
+| [04-long-eval](steps/phase-6/04-long-eval.md) | done | 29baa98 |
 | [05-phase6-gate](steps/phase-6/05-phase6-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -45,7 +45,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-6/04-long-eval — done (this)
+### phase-6/04-long-eval — done (29baa98)
 - What exists: 6 long briefs (evals/prompts-long.jsonl), answers of 6 models in evals/responses-long/; bench/EVAL.md "Long videos in parts"
 - Result: Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol, Gemini 3.8 Flash 30/30 valid, 27 clean; Qwen 1/6 (thinking runs out). $1.20; total spend $5.13
 - Compiler: an id may be reused in a later part (D-031) · Open: voice overlaps of 0.1 s are the remaining warnings
