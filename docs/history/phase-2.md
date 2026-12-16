@@ -35,3 +35,15 @@
 - What exists: docs/reports/2026-12-16-phase-2.md, CHANGELOG + package + CITATION 0.3.0, docs/steps/phase-3/01..05, PROJECT §5 phase 3 updated
 - Owner: push tags `git tag -a v0.3.0 54e1bcf -m 0.3.0 && git push origin v0.3.0` (and v0.2.0 on 4cb6be5); npm publish decision
 - Decision: phase 3 starts with the prompt timing fix the eval found (cheap, measurable)
+
+## Phase 2 — Scenarios
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-encoder-presets](steps/phase-2/01-encoder-presets.md) | done | 335de72 |
+| [02-multilingual](steps/phase-2/02-multilingual.md) | done | fc43f94 |
+| [03-icons-and-images](steps/phase-2/03-icons-and-images.md) | done | de7372b |
+| [04a-eval-harness](steps/phase-2/04a-eval-harness.md) | done | 8f0a728 |
+| [04b-live-eval](steps/phase-2/04b-live-eval.md) | done | e6864b9 |
+| [05-phase2-gate](steps/phase-2/05-phase2-gate.md) | done | 54e1bcf |
+

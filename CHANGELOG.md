@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-16 (Integrations)
+- MCP server `bin/tinyreel-mcp.js` (tinyreel_guide, tinyreel_check, tinyreel_build; stdio, no dependencies); tools/mcp-demo.mjs.
+- 3D shots: tools/shot3d.mjs renders a tinythree scene to WebGL frames (or SVG paths); new shape `shot … [at=] [loop]`; example atom-3d.
+- Music: chords `C4+E4+G4` in tone/notes, `drums 1s..5s "khsh" bpm=120`; jingle has a beat.
+- Prompt: speech timing hint (warnings 77 → 41 over 8 models); `fade`/`scale` accept one value and one time.
+- Eval: `--tag` runs, prompt hashes, prompts kept in evals/system-prompts/.
+
 ## 0.3.0 — 2026-12-16 (Scenarios)
 - Encoder presets `reel … audio=small|speech|music` (encoder only, format unchanged); tools/quality.mjs → bench/QUALITY.md.
 - Languages: `langs=tr,de` and `tr="…"` translations on say/sub/text/code; `build --lang`; one SVG per language.

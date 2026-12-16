@@ -5,3 +5,15 @@
 - Numbers: warnings 77 → 41; Claude 5.5 x3 + GPT-6.2 Sol clean 63 → 73 of 80; compile 152 → 147 of 160 (7 empty answers from thinking models at 8,000 tokens); spent $3.30 in all
 - Decision: D-019
 - Open: Llama/Qwen still write `color id 1s #b` (one color) and duplicate ids; max_tokens could rise for thinking models
+
+### phase-3/02-mcp-server — done (753ba74)
+- What exists: bin/tinyreel-mcp.js (`handle`, `callTool`; tools tinyreel_guide/check/build, prompt `tinyreel`), test/mcp.test.js (spawns the server), tools/mcp-demo.mjs (model via OpenRouter drives the server), README MCP section, package bin `tinyreel-mcp`
+- Verified: `claude mcp add` + `claude mcp list` → Connected; Haiku 5.5 built a narrated CPU-cache video in one build call ($0.002, still looked right)
+- Decision: D-020
+- Open: `npx tinyreel-mcp` needs npm publish (owner)
+
+### phase-3/04-music — done (7097c68)
+- What exists: `chord()` (`C4+E4+G4` in tone/notes), `drums()` + `drums 1s..5s "khsh" bpm=120` (k s h K S .), jingle with chord + beat, chords/drums rows in bench/QUALITY.md, prompt 1,298 tokens
+- Numbers: drums 6.0 KB/s at 6.9 dB band error with audio=music (worst source: transients); chords 2.1 dB
+- Decision: D-021; `vol=` already was the per-sound gain, so no `gain=`
+- Open: transient handling for drums (gain grouping) if someone needs crisper beats
