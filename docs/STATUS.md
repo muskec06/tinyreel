@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-4/01-weak-model-errors](steps/phase-4/01-weak-model-errors.md)
+**Next step:** [phase-4/04-transients](steps/phase-4/04-transients.md) (02 npm waits for the owner)
 **Finished phases:** 0, 1, 2, 3
 
 ## Phases
@@ -29,9 +29,9 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-weak-model-errors](steps/phase-4/01-weak-model-errors.md) | pending | |
+| [01-weak-model-errors](steps/phase-4/01-weak-model-errors.md) | done | 36fd6a0 |
 | [02-npm-package](steps/phase-4/02-npm-package.md) | pending (owner) | |
-| [03-playground-3d-and-langs](steps/phase-4/03-playground-3d-and-langs.md) | pending | |
+| [03-playground-3d-and-langs](steps/phase-4/03-playground-3d-and-langs.md) | done | 1b5eb5c |
 | [04-transients](steps/phase-4/04-transients.md) | pending | |
 | [05-phase4-gate](steps/phase-4/05-phase4-gate.md) | pending | |
 
@@ -43,13 +43,16 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-4/03-playground-3d-and-langs — done (1b5eb5c)
+- What exists: `langsOf`/`syncLangs` + #lang select (hidden unless langs=), per-language voice caches from docs/gallery/<n>.<lang>.svg, shot loader for examples/, help lists icon image shot drums
+- Verified with Playwright: greeting en/tr/de switches (Merhaba shown), atom-3d plays its shot, no page errors
+
+### phase-4/01-weak-model-errors — done (36fd6a0)
+- What exists: one-color `color`, swapped sound args, `say t en="…"`; eval `--max-tokens`; v3 run of DeepSeek/Gemini Flash/Llama/Qwen ($0.44)
+- Numbers: those four 69 → 73 of 80 valid (Qwen 3.8 Flash 15 → 20); v1 answers re-scored 152 → 154 of 160; all evals $3.74
+- Decision: D-023 · Open: Llama 4 Maverick still 16/20 (duplicate ids, bad ids)
+
 ### phase-3/05-phase3-gate — done (8c574b1)
 - What exists: docs/reports/2026-12-16-phase-3.md, CHANGELOG/package/CITATION 0.4.0, PROJECT §5 phase 4, docs/steps/phase-4/01..05
 - Owner: `git tag -a v0.4.0 8c574b1 -m 0.4.0 && git push origin v0.4.0` (and v0.2.0 4cb6be5, v0.3.0 54e1bcf); npm publish decision (phase-4/02)
-
-### phase-3/03-3d-shots — done (5907d8c)
-- What exists: tools/shot3d.mjs (`renderShot`, `shotSvg`, `tidyFrame`; --mode raster|vector), `shot id x,y WxH "f.shot.svg" [at=] [loop]` (frame strip + steps()), examples/atom.t3 → atom.shot.svg → atom-3d.reel, loaders in CLI/gallery/MCP/playground
-- Numbers: raster (WebP 0.6–0.7) 33–48 KB/s at 12 fps; vector 8 KB/s for a cube but 208–530 KB/s for the atom
-- Decision: D-022 (owner said tinythree may be used; devDeps three + tinythree from GitHub, both MIT)
-- Open: shot files are made locally (not in CI); `shot` is not in SYSTEM_PROMPT (agents: AGENTS.md)
 

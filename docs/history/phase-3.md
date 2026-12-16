@@ -17,3 +17,9 @@
 - Numbers: drums 6.0 KB/s at 6.9 dB band error with audio=music (worst source: transients); chords 2.1 dB
 - Decision: D-021; `vol=` already was the per-sound gain, so no `gain=`
 - Open: transient handling for drums (gain grouping) if someone needs crisper beats
+
+### phase-3/03-3d-shots — done (5907d8c)
+- What exists: tools/shot3d.mjs (`renderShot`, `shotSvg`, `tidyFrame`; --mode raster|vector), `shot id x,y WxH "f.shot.svg" [at=] [loop]` (frame strip + steps()), examples/atom.t3 → atom.shot.svg → atom-3d.reel, loaders in CLI/gallery/MCP/playground
+- Numbers: raster (WebP 0.6–0.7) 33–48 KB/s at 12 fps; vector 8 KB/s for a cube but 208–530 KB/s for the atom
+- Decision: D-022 (owner said tinythree may be used; devDeps three + tinythree from GitHub, both MIT)
+- Open: shot files are made locally (not in CI); `shot` is not in SYSTEM_PROMPT (agents: AGENTS.md)
