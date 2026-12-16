@@ -23,7 +23,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-mcp-server](steps/phase-3/02-mcp-server.md) | done | 753ba74 |
 | [03-3d-shots](steps/phase-3/03-3d-shots.md) | done | 5907d8c |
 | [04-music](steps/phase-3/04-music.md) | done | 7097c68 |
-| [05-phase3-gate](steps/phase-3/05-phase3-gate.md) | done | (this commit) |
+| [05-phase3-gate](steps/phase-3/05-phase3-gate.md) | done | 8c574b1 |
 
 ## Phase 4 — Reach
 
@@ -43,9 +43,9 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-3/05-phase3-gate — done
+### phase-3/05-phase3-gate — done (8c574b1)
 - What exists: docs/reports/2026-12-16-phase-3.md, CHANGELOG/package/CITATION 0.4.0, PROJECT §5 phase 4, docs/steps/phase-4/01..05
-- Owner: `git tag -a v0.4.0 <this commit> -m 0.4.0 && git push origin v0.4.0` (and v0.2.0 4cb6be5, v0.3.0 54e1bcf); npm publish decision (phase-4/02)
+- Owner: `git tag -a v0.4.0 8c574b1 -m 0.4.0 && git push origin v0.4.0` (and v0.2.0 4cb6be5, v0.3.0 54e1bcf); npm publish decision (phase-4/02)
 
 ### phase-3/03-3d-shots — done (5907d8c)
 - What exists: tools/shot3d.mjs (`renderShot`, `shotSvg`, `tidyFrame`; --mode raster|vector), `shot id x,y WxH "f.shot.svg" [at=] [loop]` (frame strip + steps()), examples/atom.t3 → atom.shot.svg → atom-3d.reel, loaders in CLI/gallery/MCP/playground
