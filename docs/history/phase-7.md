@@ -14,3 +14,8 @@
 - What exists: MCP `tinyreel_render` {name, lang, fps} → `<name>.mp4` via tools/render.mjs; errors name ffmpeg / playwright-core when missing; tests use a fake `io.render`
 - Measured: Chrome CLI 0.58 s a frame (too slow); render.mjs: 8 s scene → MP4 in 14 s here (h264 + aac)
 - Decision: D-033
+
+### phase-7/04-agent-loop-eval — done (b42a619)
+- What exists: tools/agent-eval.mjs (OpenRouter tool calling over the MCP server; runs in evals/agent/, table bench/AGENT.md, notes evals/AGENT-NOTES.md)
+- Result: 18 runs all built; with frames Haiku/GPT rebuilt in 5 of 6 (builds 6 → 14), 2.3–2.7× cost; Gemini loops to the turn limit. $0.68; total spend $5.81
+- Fixed: MCP crashed on `arguments: null` (Gemini); test added · Open: quality with vs without frames is not scored

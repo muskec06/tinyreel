@@ -2,6 +2,7 @@
 
 ## Unreleased
 - One motion line for many shapes: `fade a,b,c 0s..0.5s stagger=0.2` (each next id 0.2 s later). tools/stagger-savings.mjs: in 439 saved eval answers it would save 825 lines, 8,080 tokens (3.3 %). request-flow uses it (577 → 514 tokens).
+- Player: the time pill fades out 0.8 s after play starts and comes back on pause or when the pointer moves, so it no longer covers long subtitles (player 7.9 KB).
 
 ## 0.8.0 — 2026-12-16 (Fewer round trips)
 - tools/agent-eval.mjs and bench/AGENT.md: agent runs over MCP with and without frames. MCP treats `null` tool arguments as none (a Gemini run crashed on it).

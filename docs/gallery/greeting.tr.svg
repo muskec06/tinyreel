@@ -281,9 +281,15 @@
   const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
   const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
   const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
-  const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, ui);
-  const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, ui);
-  let t = poster, playing = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+  // The pill sits over the subtitle row, so it fades out while playing and comes back on pause or when the pointer moves.
+  const knob = el('g', {}, ui);
+  const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
+  const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
+  let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+  const showKnob = () => { const on = !playing || hover; knob.style.transition = on ? 'opacity .2s' : 'opacity .4s .8s'; knob.style.opacity = on ? '1' : '0'; };
+  let still = 0;
+  root.addEventListener('pointermove', () => { hover = true; showKnob(); clearTimeout(still); still = setTimeout(() => { hover = false; showKnob(); }, 1500); });
+  root.addEventListener('pointerleave', () => { hover = false; showKnob(); });
   const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
   const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
   const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
@@ -301,12 +307,12 @@
     if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
     timers.forEach(clearTimeout); timers = [];
     if (window.speechSynthesis) speechSynthesis.cancel();
-    draw();
+    showKnob(); draw();
   }
   async function play() {
     if (playing) return;
     if (t >= D - 0.05 || t === poster) t = 0;
-    playing = true;
+    playing = true; hover = false; showKnob();
     for (const a of anims()) a.pause();
     const audio = decode();
     if (audio && window.AudioContext) {

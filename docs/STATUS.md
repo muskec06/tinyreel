@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-stagger](steps/phase-8/01-stagger.md) | done | 6164767 |
-| [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | pending | |
+| [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | HASH |
 | [03-eval-v5](steps/phase-8/03-eval-v5.md) | pending | |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | pending | |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
@@ -47,6 +47,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-8/02-pill-and-subs — done (HASH)
+- What exists: src/runtime.js pill+label in a `knob` group: opacity 0 after 0.8 s of play, back on pause or pointermove (1.5 s); gallery rebuilt (+0.6 KB a file)
+- Checked: Playwright stills of passwords paused (pill shown) / playing (hidden, subtitle clear) / pointer moved (shown); visual refs unchanged (UI hidden there)
+- Decision: D-035 · Next: phase-8/03 eval-v5
+
 ### phase-8/01-stagger — done (6164767)
 - What exists: `kind a,b,c time … stagger=s` expands in src/parse.js (one motion per id; also inside parts and with aliases); test in test/parse.test.js
 - Measured: tools/stagger-savings.mjs — 439 saved answers, 175 with repeated lines, 825 lines / 8,080 tokens (3.3 %) saveable
@@ -57,9 +62,4 @@ States: pending · partial · done · skipped · deferred
 ### phase-7/05-phase7-gate — done (ba01bc2)
 - What exists: docs/reports/2026-12-16-phase-7.md, CHANGELOG/package/CITATION 0.8.0, PROJECT §5 phase 8, docs/steps/phase-8/01..05
 - Decision: release (phase-5/04) still waits for the owner and stays last
-
-### phase-7/04-agent-loop-eval — done (b42a619)
-- What exists: tools/agent-eval.mjs (OpenRouter tool calling over the MCP server; runs in evals/agent/, table bench/AGENT.md, notes evals/AGENT-NOTES.md)
-- Result: 18 runs all built; with frames Haiku/GPT rebuilt in 5 of 6 (builds 6 → 14), 2.3–2.7× cost; Gemini loops to the turn limit. $0.68; total spend $5.81
-- Fixed: MCP crashed on `arguments: null` (Gemini); test added · Open: quality with vs without frames is not scored
 

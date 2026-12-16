@@ -18,7 +18,7 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 
 Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a project file. Change one word of the narration and everything is rendered again.
 
-tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 7 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
+tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. An 8 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
 
 ## One file for picture, motion, words and sound
 
@@ -111,15 +111,15 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,562 | 4.6× | 61.6 KB |
-| app-tap | 762 | 2,158 | 2.8× | 47.7 KB |
-| data-story | 407 | 1,975 | 4.9× | 51.6 KB |
-| greeting | 371 | 1,261 | 3.4× | 39.3 KB |
-| hello | 579 | 2,063 | 3.6× | 59.9 KB |
-| jingle | 679 | 2,248 | 3.3× | 54.1 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 54.8 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,642 | 8.9× | 211.8 KB |
-| request-flow | 514 | 2,461 | 4.8× | 60.2 KB |
+| agent-edit | 773 | 3,562 | 4.6× | 62.2 KB |
+| app-tap | 762 | 2,158 | 2.8× | 48.3 KB |
+| data-story | 407 | 1,975 | 4.9× | 52.3 KB |
+| greeting | 371 | 1,261 | 3.4× | 39.9 KB |
+| hello | 579 | 2,063 | 3.6× | 60.5 KB |
+| jingle | 679 | 2,248 | 3.3× | 54.7 KB |
+| ohms-law | 746 | 2,652 | 3.6× | 55.4 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,642 | 8.9× | 212.4 KB |
+| request-flow | 514 | 2,461 | 4.8× | 60.8 KB |
 | **total** | **6,367** | **32,022** | **5.0×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
