@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | done | c87d6a2 |
 | [02-empty-frame](steps/phase-10/02-empty-frame.md) | done | 147b0b9 |
-| [03-rescore](steps/phase-10/03-rescore.md) | done | HASH |
+| [03-rescore](steps/phase-10/03-rescore.md) | done | 7e84a4d |
 | [04-package-check](steps/phase-10/04-package-check.md) | pending | |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
 
@@ -50,7 +50,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-10/03-rescore — done (HASH)
+### phase-10/03-rescore — done (7e84a4d)
 - Found: off-frame text hit 99 texts in 23 answers, nearly all long videos (titles at x≈40 left centred; rendered GPT tutorial: "01 Edit a file" cut off)
 - Changed: offFrame() anchors such texts (anchor=start/end + note) when they then fit; gallery unchanged; tests updated (D-040)
 - Re-scored, no spend: short clean 404 → 395 (empty posters), long 30 → 30; EVAL.md, AGENT.md, NOTES, README rewritten · Next: phase-10/04 package check
