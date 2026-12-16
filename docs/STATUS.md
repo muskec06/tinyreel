@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-stagger](steps/phase-8/01-stagger.md) | done | 6164767 |
 | [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | ceed943 |
-| [03-eval-v5](steps/phase-8/03-eval-v5.md) | done | HASH |
+| [03-eval-v5](steps/phase-8/03-eval-v5.md) | done | 8b12a3e |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | done | b572f15 |
 | [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | pending | |
 
@@ -47,7 +47,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-8/03-eval-v5 — done (HASH)
+### phase-8/03-eval-v5 — done (8b12a3e)
 - What exists: evals/responses/*@v5 (Haiku, GPT-6.2 Sol, Gemini 3.8 Flash, Qwen 3.8 Flash; 20 briefs), notes in evals/NOTES.md, bench/EVAL.md rewritten
 - Result: mean .reel tokens 450 → 423 (−6 %); Haiku 300 tokens, 20/20 clean; Gemini 13 clean (voice overlaps, one size error); stagger in 6 answers, chart in 1
 - Spend $0.46 (total $6.27) · Run: `node tools/eval.mjs` · Open: Gemini overlaps > 0.5 s are still warnings
