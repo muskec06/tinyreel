@@ -29,7 +29,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | 72800b9 |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | done | 596952c |
 | [04-playground-errors](steps/phase-9/04-playground-errors.md) | done | fd433e7 |
-| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | done | HASH |
+| [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | done | 9140848 |
 
 ## Phase 10 — Catch what frames catch
 
@@ -50,7 +50,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-9/05-phase9-gate — done (HASH)
+### phase-9/05-phase9-gate — done (9140848)
 - What exists: docs/reports/2026-12-16-phase-9.md, CHANGELOG/package/CITATION 0.10.0, PROJECT §5 phase 10, docs/steps/phase-10/01..05
 - Decision: phase 10 turns the judge's findings into compiler warnings (text off the frame, empty poster); release (phase-5/04) stays with the owner, last
 
