@@ -22,6 +22,40 @@ function paint(kw) {
   return a.join(' ');
 }
 
+const MONO = 'ui-monospace,Menlo,Consolas,monospace';
+
+/** Line geometry of a text or code object: start x, baseline y and estimated width per line. */
+function textLines(o) {
+  const { args: a, kw, ln } = o, [X, Y] = pair(a[0], ln), code = o.kind === 'code';
+  const size = +(kw.size ?? (code ? 14 : 16)), lh = size * +(kw.lh ?? 1.5), cw = size * (code || kw.font === 'mono' ? 0.6 : 0.55);
+  const lines = code ? String(a[1] ?? '').split('\\n') : [String(a[1] ?? '')];
+  const w = lines.map((l) => l.length * cw), shift = code ? 0 : { start: 0, middle: 0.5, end: 1 }[kw.anchor ?? 'middle'] ?? 0.5;
+  return { size, cw, lines, w, x: w.map((v) => +(X - v * shift).toFixed(1)), y: lines.map((_, i) => +(Y + i * lh).toFixed(1)) };
+}
+
+/** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
+const lum = (c) => { const h = c.length < 6 ? c.slice(1, 4).replace(/./g, '$&$&') : c.slice(1, 7); return (0.3 * parseInt(h.slice(0, 2), 16) + 0.59 * parseInt(h.slice(2, 4), 16) + 0.11 * parseInt(h.slice(4, 6), 16)) / 255; };
+
+/** Light .reel syntax colours: command, id, numbers, strings, key=, comments; #colors in their own colour. */
+function highlight(line, fill) {
+  const C = { cmd: '#c792ea', id: '#82aaff', num: '#f5a97f', str: '#a6e3a1', key: '#7f8ea3', com: '#6b7a90' };
+  const out = [], put = (t, c) => out.push(c && c !== fill ? `<tspan fill="${c}">${esc(t)}</tspan>` : esc(t));
+  let word = 0;
+  for (const [t] of line.matchAll(/"(?:[^"\\]|\\.)*"?|#(?=\s|$).*|\s+|\S+/g)) {
+    if (/^\s/.test(t)) { put(t); continue; }
+    if (t[0] === '#' && /^#(\s|$)/.test(t)) { put(t, C.com); continue; }
+    if (t[0] === '"') put(t, C.str);
+    else {
+      const k = /^([\w.-]+=)(.*)$/.exec(t), v = k ? k[2] : t;
+      if (k) put(k[1], C.key);
+      if (/^#[0-9a-fA-F]{3,8}(>#[0-9a-fA-F]{3,8})?$/.test(v)) v.split('>').forEach((c, i) => { if (i) put('>'); put(c, lum(c) > 0.25 ? c : C.num); });
+      else if (v) put(v, word === 0 && !k ? C.cmd : /^-?[\d.]/.test(v) ? C.num : word === 1 && !k ? C.id : /^"/.test(v) ? C.str : null);
+    }
+    word++;
+  }
+  return out.join('');
+}
+
 function shape(o, extra) {
   const { args: a, kw, ln } = o, p = paint(kw), x = extra ? ` ${extra}` : '';
   switch (o.kind) {
@@ -35,6 +69,11 @@ function shape(o, extra) {
       const [X, Y] = pair(a[0], ln), anchor = { start: 'start', middle: 'middle', end: 'end' }[kw.anchor ?? 'middle'];
       const font = kw.font === 'mono' ? ' font-family="ui-monospace,Menlo,Consolas,monospace"' : '';
       return `<text x="${X}" y="${Y}" text-anchor="${anchor}" font-size="${kw.size ?? 16}" font-weight="${kw.weight ?? 400}" fill="${esc(kw.fill ?? '#ffffff')}"${font}${kw.op ? ` opacity="${kw.op}"` : ''}${x}>${esc(a[1] ?? '')}</text>`;
+    }
+    case 'code': {
+      const g = textLines(o), fill = kw.fill ?? '#d6deeb';
+      const rows = g.lines.map((l, i) => `<tspan x="${g.x[i]}" y="${g.y[i]}">${kw.lang === 'none' ? esc(l) : highlight(l, fill)}</tspan>`).join('');
+      return `<text font-size="${g.size}" fill="${esc(fill)}" font-family="${MONO}" xml:space="preserve"${kw.op ? ` opacity="${kw.op}"` : ''}${x}>${rows}</text>`;
     }
   }
 }
@@ -87,6 +126,35 @@ function motionCss(m, name, D) {
 /** Browser speech language for a voice name: "piper:en_US-x" -> "en-US". */
 const langOf = (v) => (v.startsWith('piper:') ? (v.slice(6).split('-')[0] || 'en').replace('_', '-') : v);
 
+/**
+ * `type id t0..t1 [cursor]`: reveal a text or code object character by character. One clip rect per
+ * line grows in character steps (CSS steps()), so the cost is one keyframe per line, not per character.
+ */
+function typeMotion(m, o, name, D) {
+  const { args: a, kw, ln } = m;
+  if (o.kind !== 'text' && o.kind !== 'code') throw new Error(`line ${ln}: type needs a text or code object, "${o.id}" is a ${o.kind}`);
+  const [t0, t1] = span(a[0], ln), g = textLines(o), n = g.lines.map((l) => Math.max(1, l.length)), N = n.reduce((p, v) => p + v, 0);
+  const css = [], rects = [], cur = [];
+  let t = t0;
+  g.lines.forEach((l, i) => {
+    const te = t + ((t1 - t0) * n[i]) / N, top = +(g.y[i] - g.size * 1.1).toFixed(1), w = +(n[i] * g.cw + 2).toFixed(1);
+    css.push(kf(`${name}_${i}`, 'width', [[t, '0px'], [te, `${w}px`]], D, `steps(${n[i]},end)`));
+    rects.push(`<rect class="a" x="${g.x[i]}" y="${top}" width="0" height="${+(g.size * 1.5).toFixed(1)}" style="animation-name:${name}_${i}"/>`);
+    cur.push([t, te, g.x[i], top + g.size * 0.25, n[i], w - 2]);
+    t = te;
+  });
+  let cursor = '';
+  if (a.includes('cursor') || kw.cursor !== undefined) {
+    // translate() in character steps along each line; visible while typing and 0.6 s after
+    const pct = (v) => `${Math.max(0, Math.min(100, (100 * v) / D)).toFixed(3)}%`, rows = [];
+    cur.forEach(([s0, s1, x, y, k, w]) => rows.push(`${pct(s0)}{transform:translate(${x}px,${y}px);animation-timing-function:steps(${k},end)}`, `${pct(s1 - 1e-4)}{transform:translate(${x + w}px,${y}px);animation-timing-function:steps(1,end)}`));
+    css.push(`@keyframes ${name}_c{0%{transform:translate(${cur[0][2]}px,${cur[0][3]}px)}${rows.join('')}100%{transform:translate(${cur.at(-1)[2] + cur.at(-1)[5]}px,${cur.at(-1)[3]}px)}}`);
+    css.push(kf(`${name}_o`, 'opacity', [[t0 - 0.001, 0], [t0, 1], [t1 + 0.6, 1], [t1 + 0.601, 0]], D));
+    cursor = `<g class="a" style="animation-name:${name}_o"><rect class="a" width="${+(g.size * 0.12).toFixed(1)}" height="${+(g.size * 1.1).toFixed(1)}" fill="${esc(kw.cursor && kw.cursor !== 'cursor' ? kw.cursor : o.kw.fill ?? (o.kind === 'code' ? '#d6deeb' : '#ffffff'))}" style="animation-name:${name}_c"/></g>`;
+  }
+  return { ln, name, css, svg: `<clipPath id="${name}">${rects.join('')}</clipPath>`, cursor };
+}
+
 async function soundPcm(s, opts, warnings) {
   const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
   const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
@@ -117,8 +185,16 @@ async function soundPcm(s, opts, warnings) {
 export async function compile(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [];
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {};
   ast.motions.forEach((m, i) => {
-    const name = `k${i}`, r = motionCss(m, name, D);
+    const name = `k${i}`;
+    if (m.kind === 'type') {
+      if (typed[m.id]) throw new Error(`line ${m.ln}: "${m.id}" is already typed by line ${typed[m.id].ln}`);
+      typed[m.id] = typeMotion(m, byId[m.id], name, D);
+      css.push(...typed[m.id].css);
+      return;
+    }
+    const r = motionCss(m, name, D);
     css.push(r.css);
     if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin });
     else (shapeAnims[m.id] ||= []).push(name);
@@ -171,7 +247,9 @@ export async function compile(src, opts = {}) {
     const extra = [];
     if (shapeAnims[o.id]) extra.push(`class="a" style="animation-name:${shapeAnims[o.id].join(',')}"`);
     if (drawIds.has(o.id)) extra.push('pathLength="1" stroke-dasharray="1"');
-    let inner = shape(o, extra.join(' ')) + (kids[o.id] || []).map(render).join('');
+    const ty = typed[o.id];
+    if (ty) extra.push(`clip-path="url(#${ty.name})"`);
+    let inner = (ty ? ty.svg : '') + shape(o, extra.join(' ')) + (ty ? ty.cursor : '') + (kids[o.id] || []).map(render).join('');
     for (const w of (wraps[o.id] || []).slice().reverse()) {
       const org = w.origin ? `transform-box:view-box;transform-origin:${w.origin.replace(',', 'px ')}px;` : 'transform-box:fill-box;transform-origin:center;';
       inner = `<g class="a" style="${org}animation-name:${w.name}">${inner}</g>`;

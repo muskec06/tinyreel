@@ -1,5 +1,16 @@
 [
  {
+  "name": "agent-edit",
+  "title": "Agent edit: one request, two changed lines, and the video follows.",
+  "bytes": 61004,
+  "visualBytes": 9110,
+  "audioBytes": 44334,
+  "runtimeBytes": 7321,
+  "tracks": 5,
+  "duration": 11.5,
+  "sourceBytes": 1790
+ },
+ {
   "name": "app-tap",
   "title": "Product demo: a tap, a ripple, a toast. Click sound and narration included.",
   "bytes": 46835,

@@ -18,6 +18,7 @@ Tokens: positional args, `key=value` options, `"quoted text"`. Time span: `1s..2
 | `path id "M0 0 L10 10 ..."` | SVG path data |
 | `poly id "x,y x,y ..."` | polygon |
 | `text id x,y "text"` | `size= weight= anchor=start|middle|end font=mono` |
+| `code id x,y "line\nline"` | monospace block with .reel colours, `size=14 lh=1.5 lang=none` |
 Paint: `fill= stroke= width= op=(opacity) dash=4,6 cap=round join=round`. `in=parent` nests a shape in an earlier one: it moves with it.
 Later lines draw on top.
 
@@ -32,6 +33,7 @@ Later lines draw on top.
 | `pulse id 1s..5s period=1 min=0.2` | blinking opacity |
 | `draw id 0s..1s` | stroke draws itself (paths, lines, outlines) |
 | `show id 2s` / `hide id 2s` | instant |
+| `type id 1s..3s cursor` | text/code appears letter by letter (one `type` per id) |
 Easing: `ease=linear|in|out|inout|back` (move/scale default `out`, others `linear`).
 Before its span a motion holds its first value, after it the last: `fade id 1s..2s` keeps it hidden until 1 s.
 Several motions on one id combine (they nest).

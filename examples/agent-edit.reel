@@ -1,0 +1,46 @@
+# Agent edit: one request, two changed lines, and the video follows.
+reel 640x360 11.5s bg=#0e1726 poster=8.6
+
+# the request
+rect ask 16,14 608x40 r=10 fill=#1d2b4a
+text who 30,39 "you" anchor=start size=12 weight=600 fill=#8fa3bf in=ask
+text req 64,39 "Make the button orange and call it Ready." anchor=start size=14 fill=#e8eef7 in=ask
+
+# left: the scene's source, as the agent sees it
+rect src 16,68 380x232 r=10 fill=#111a2b
+text file 32,92 "scene.reel" anchor=start size=11 fill=#6b7a90 in=src
+rect del 24,116.5 364x33 r=4 fill=#5c2330 op=0.8
+rect add 24,116.5 364x33 r=4 fill=#1d4d34 op=0.8
+code old 32,128.5 "rect btn 48,92 120x44 r=22 fill=#2b6cff\ntext lbl 108,120 \"Start\" in=btn" size=11
+code new 32,128.5 "rect btn 48,92 120x44 r=22 fill=#ff8a3d\ntext lbl 108,120 \"Ready\" in=btn" size=11
+code rest 32,112 "reel 216x228 3s bg=#f4f6fb\n\n\nscale btn 0s..0.5s 0..1 ease=back\nsfx 0.4s pop" size=11
+text diff 32,284 "2 lines changed · build · same file" anchor=start size=11 fill=#3cff9a in=src
+
+# right: the result
+rect view 408,68 216x232 r=10 fill=#f4f6fb
+rect btn 456,164 120x44 r=22 fill=#2b6cff in=view
+text start 516,192 "Start" size=15 weight=600 in=btn
+text ready 516,192 "Ready" size=15 weight=600 in=btn
+
+fade ask 0s..0.4s
+type req 1.4s..3.2s cursor
+fade src 0.1s..0.5s
+fade view 0.3s..0.7s
+scale btn 0.8s..1.3s 0..1 ease=back
+fade del 3.7s..3.9s 0..1
+fade old 4.4s..4.7s 1..0
+fade del 4.4s..4.7s 1..0
+fade add 4.6s..4.8s 0..1
+type new 4.7s..6.4s cursor
+color btn 7.1s #2b6cff>#ff8a3d
+hide start 7.1s
+show ready 7.1s
+scale btn 7.1s..7.5s 0.85..1 ease=back
+fade diff 6.7s..7.1s 0..1
+fade add 8.8s..9.3s 1..0
+
+sfx 0.8s pop
+sfx 7.1s success
+say 0.3s "Ask the agent for a change."
+say 3.6s "It edits two lines of the scene."
+say 7.1s "Build again, and the video follows."

@@ -3,7 +3,7 @@
 # tinyreel
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.2× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **3.5× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -81,14 +81,15 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| app-tap | 762 | 2,158 | 2.8× | 44.7 KB |
-| data-story | 651 | 1,894 | 2.9× | 51.6 KB |
-| hello | 579 | 1,939 | 3.3× | 58.6 KB |
+| agent-edit | 773 | 3,562 | 4.6× | 59.6 KB |
+| app-tap | 762 | 2,158 | 2.8× | 45.7 KB |
+| data-story | 651 | 1,894 | 2.9× | 50.4 KB |
+| hello | 579 | 2,063 | 3.6× | 58.8 KB |
 | jingle | 668 | 2,248 | 3.4× | 30.6 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 53.7 KB |
-| **total** | **3,406** | **10,891** | **3.2×** | |
+| ohms-law | 746 | 2,652 | 3.6× | 54.4 KB |
+| **total** | **4,179** | **14,577** | **3.5×** | |
 
-Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,100 tokens and is read once per conversation. Reproduce: `npm run bench`.
+Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,200 tokens and is read once per conversation. Reproduce: `npm run bench`.
 
 ## How sound becomes text
 

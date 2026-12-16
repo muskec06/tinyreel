@@ -5,9 +5,10 @@ Regenerate with `npm run bench`.
 
 | scene | .reel tokens | SVG + CSS tokens (picture and motion only) | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
+| agent-edit.reel | 773 | 3562 | 4.6× | 59.6 KB |
 | app-tap.reel | 762 | 2158 | 2.8× | 45.7 KB |
 | data-story.reel | 651 | 1894 | 2.9× | 50.4 KB |
 | hello.reel | 579 | 2063 | 3.6× | 58.8 KB |
 | jingle.reel | 668 | 2248 | 3.4× | 30.6 KB |
 | ohms-law.reel | 746 | 2652 | 3.6× | 54.4 KB |
-| **total** | **3406** | **11015** | **3.2×** | |
+| **total** | **4179** | **14577** | **3.5×** | |
