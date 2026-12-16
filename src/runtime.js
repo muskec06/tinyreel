@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mustafa Keceli
+//
+// The player embedded in every compiled SVG. attachPlayer() is serialised with
+// Function#toString, so it must stay self-contained. Audio is the master clock;
+// CSS animations stay paused and are seeked every frame, so picture and sound
+// cannot drift.
+
+import { decodeModel, domToModel } from './codeaudio.js';
+
+export function attachPlayer(root, decodeModel, domToModel) {
+  const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
+  const poster = parseFloat(root.getAttribute('data-poster') || String(D * 0.5));
+  const ac = root.querySelector('audio-code');
+  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+  const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
+  const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
+  const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
+  const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, ui);
+  const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, ui);
+  let t = poster, playing = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+  const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
+  const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
+  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
+  const decode = () => { if (!pcm && ac) pcm = decodeModel(domToModel(ac)); return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+  const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
+  function tick() {
+    t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
+    if (t >= D) { stop(); seek(D); return; }
+    for (const a of anims()) a.currentTime = t * 1000;
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false; cancelAnimationFrame(raf);
+    if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
+    timers.forEach(clearTimeout); timers = [];
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    draw();
+  }
+  async function play() {
+    if (playing) return;
+    if (t >= D - 0.05 || t === poster) t = 0;
+    playing = true;
+    for (const a of anims()) a.pause();
+    const audio = decode();
+    if (audio && window.AudioContext) {
+      ctx = ctx || new AudioContext();
+      await ctx.resume();
+      const buf = ctx.createBuffer(1, audio.pcm.length, audio.sr);
+      buf.copyToChannel(audio.pcm, 0);
+      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+      t0 = ctx.currentTime - t; src.start(0, t);
+    } else { ctx = null; t0 = performance.now() / 1000 - t; }
+    for (const p of pending()) {
+      const at = parseFloat(p.getAttribute('at')) - t;
+      if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  root.addEventListener('click', () => (playing ? stop() : play()));
+  root.setAttribute('tabindex', '0');
+  root.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); playing ? stop() : play(); } });
+  const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
+  root.tinyreel = api; window.tinyreel = api;
+  requestAnimationFrame(() => seek(poster));
+  return api;
+}
+
+/** Source text of the <script> placed inside compiled SVGs. */
+export function runtimeSource() {
+  return `(${attachPlayer})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, ${decodeModel}, ${domToModel});`;
+}

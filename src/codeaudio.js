@@ -1,0 +1,225 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mustafa Keceli
+//
+// codeaudio: sound as editable text. Each track is a list of MDCT frames
+// (64 ms window, 32 ms hop at 16 kHz). Strong coefficients are written as
+// signed q9 integers against a per-frame gain; the rest of the energy is a
+// per-band noise envelope. See spec/CODEAUDIO.md.
+//
+// decodeModel() and domToModel() are serialised with Function#toString into
+// every compiled SVG, so they must stay self-contained (no outer references).
+
+export const SR = 16000;
+export const HOP = 512;
+export const BANDS = [0, 4, 8, 16, 24, 32, 48, 64, 96, 128, 256, 512];
+const GROUP = 16, KNOT = 4, QMAX = 9;
+
+function tables(M) {
+  const L = 8 * M, cos = new Float64Array(L), win = new Float64Array(2 * M);
+  for (let i = 0; i < L; i++) cos[i] = Math.cos((2 * Math.PI * i) / L);
+  for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
+  return { L, cos, win };
+}
+
+/** MDCT of a mono signal; returns Float64Array[] (one row of HOP coefficients per frame). */
+export function mdct(x, M = HOP) {
+  const { L, cos, win } = tables(M);
+  const pad = new Float64Array(x.length + 3 * M);
+  pad.set(x, M);
+  const F = Math.floor((pad.length - 2 * M) / M) + 1, out = [], w = new Float64Array(2 * M);
+  for (let i = 0; i < F; i++) {
+    for (let n = 0; n < 2 * M; n++) w[n] = win[n] * pad[i * M + n];
+    const row = new Float64Array(M);
+    for (let k = 0; k < M; k++) {
+      const kk = 2 * k + 1;
+      let s = 0;
+      for (let n = 0; n < 2 * M; n++) s += w[n] * cos[((2 * n + 1 + M) * kk) % L];
+      row[k] = s;
+    }
+    out.push(row);
+  }
+  return out;
+}
+
+const db = (v) => 20 * Math.log10(v + 1e-12);
+
+/**
+ * Encode mono PCM (16 kHz, about -1..1) into a track model.
+ * opts: kMax (coefficients per frame), relDb (selection floor below the frame peak),
+ * floorDb (silence gate).
+ */
+export function encodeTrack(pcm, opts = {}) {
+  const { kMax = 28, relDb = -32, floorDb = -60 } = opts;
+  const M = HOP, C = mdct(pcm, M), F = C.length;
+  const peak = C.map((r) => db(r.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
+  const resid = C.map((r) => Float64Array.from(r));
+  const groups = [];
+  for (let g0 = 0; g0 < F; g0 += GROUP) {
+    const idx = [];
+    for (let i = g0; i < Math.min(g0 + GROUP, F); i++) if (peak[i] > floorDb) idx.push(i);
+    if (!idx.length) continue;
+    const gain = Math.round(Math.max(...idx.map((i) => peak[i])));
+    const grp = { frame: g0, gainDb: gain, cos: [] };
+    for (const i of idx) {
+      const c = C[i], off = Math.round(peak[i] - gain), A = 10 ** ((gain + off) / 20);
+      const order = [...c.keys()].sort((a, b) => Math.abs(c[b]) - Math.abs(c[a])).slice(0, kMax);
+      const keep = order.filter((b) => db(Math.abs(c[b])) > peak[i] + relDb).sort((a, b) => a - b);
+      const q = new Map();
+      for (const b of keep) {
+        const v = Math.sign(c[b]) * Math.min(QMAX, Math.round(QMAX * Math.sqrt(Math.abs(c[b]) / A)));
+        if (v) q.set(b, v);
+      }
+      if (!q.size) continue;
+      const bins = [...q.keys()], runs = [];
+      let cur = [bins[0]];
+      for (const b of bins.slice(1)) {
+        if (b - cur[cur.length - 1] <= 2) cur.push(b);
+        else { runs.push(cur); cur = [b]; }
+      }
+      runs.push(cur);
+      grp.cos.push({ frame: i, off, runs: runs.map((r) => {
+        const vals = [];
+        for (let b = r[0]; b <= r[r.length - 1]; b++) vals.push(q.get(b) || 0);
+        return [r[0], vals];
+      }) });
+      for (const [b, v] of q) resid[i][b] = c[b] - Math.sign(v) * A * (Math.abs(v) / QMAX) ** 2;
+    }
+    if (grp.cos.length) groups.push(grp);
+  }
+  const bands = [];
+  for (let j = 0; j + 1 < BANDS.length; j++) {
+    const lo = BANDS[j], hi = BANDS[j + 1] - 1, knots = [];
+    let last = null;
+    for (let i = 0; i < F; i += KNOT) {
+      let e = 0, n = 0;
+      for (let f = i; f < Math.min(i + KNOT, F); f++) for (let b = lo; b <= hi; b++) { e += resid[f][b] ** 2; n++; }
+      const d = Math.max(-90, Math.round(10 * Math.log10(e / n + 1e-12)));
+      if (d !== last || i + KNOT >= F) { knots.push([i, d]); last = d; }
+    }
+    if (knots.some(([, d]) => d > -90)) bands.push({ lo, hi, knots });
+  }
+  return { frames: F, groups, bands };
+}
+
+const t3 = (frame) => (frame * HOP / SR).toFixed(3) + 's';
+
+/** Serialise one track model (plus attributes such as id, at, kind, text) to XML. */
+export function trackToXml(tr, attrs = {}) {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const a = Object.entries({ ...attrs, frames: tr.frames }).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
+  const out = [`<track ${a}>`];
+  for (const g of tr.groups) {
+    out.push(`<g at="${t3(g.frame)}" gainDb="${g.gainDb}">`);
+    for (const c of g.cos) {
+      const bins = c.runs.map(([lo, v]) => `${lo}:${v.join(',')}`).join(' ');
+      out.push(`<cosine at="${t3(c.frame)}" gainOffsetDb="${c.off}" bins="${bins}"/>`);
+    }
+    out.push('</g>');
+  }
+  for (const b of tr.bands) out.push(`<band lo="${b.lo}" hi="${b.hi}" knots="${b.knots.map(([f, d]) => `${t3(f)}:${d}`).join(' ')}"/>`);
+  out.push('</track>');
+  return out.join('\n');
+}
+
+/** Build the decoder model from an <audio-code> DOM element (browser). */
+export function domToModel(el) {
+  const ga = (e, n) => e.getAttribute(n) ?? e.getAttribute(n.toLowerCase());
+  const sr = +ga(el, 'sr'), hop = +ga(el, 'hop'), fr = (s) => Math.round(parseFloat(s) * sr / hop);
+  const tracks = [...el.querySelectorAll('track')].map((t) => ({
+    at: parseFloat(ga(t, 'at') || '0'), frames: +ga(t, 'frames'), kind: ga(t, 'kind'), text: ga(t, 'text'),
+    lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
+    groups: [...t.querySelectorAll('g')].map((g) => ({
+      gainDb: +ga(g, 'gainDb'),
+      cos: [...g.querySelectorAll('cosine')].map((c) => ({
+        frame: fr(ga(c, 'at')), off: +ga(c, 'gainOffsetDb'),
+        runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }),
+      })),
+    })),
+    bands: [...t.querySelectorAll('band')].map((b) => ({
+      lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
+      knots: ga(b, 'knots').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
+    })),
+  }));
+  return { sr, hop, samples: +ga(el, 'samples'), tracks };
+}
+
+/** Build the decoder model from SVG/XML text (Node and tests). Only reads our own format. */
+export function xmlToModel(xml) {
+  const ac = xml.match(/<audio-code\b[^>]*>[\s\S]*?<\/audio-code>/);
+  if (!ac) return null;
+  const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  const head = attrs(ac[0].match(/<audio-code\b[^>]*>/)[0]);
+  const sr = +head.sr, hop = +head.hop, fr = (s) => Math.round(parseFloat(s) * sr / hop);
+  const tracks = [...ac[0].matchAll(/<track\b([^>]*)>([\s\S]*?)<\/track>/g)].map(([, ta, body]) => {
+    const t = attrs(ta);
+    return {
+      at: parseFloat(t.at || '0'), frames: +t.frames, kind: t.kind, text: t.text, lang: t.lang, vol: parseFloat(t.vol || '1'),
+      groups: [...body.matchAll(/<g\b([^>]*)>([\s\S]*?)<\/g>/g)].map(([, ga, gb]) => ({
+        gainDb: +attrs(ga).gainDb,
+        cos: [...gb.matchAll(/<cosine\b([^>]*)\/>/g)].map(([, ca]) => {
+          const c = attrs(ca);
+          return { frame: fr(c.at), off: +c.gainOffsetDb, runs: c.bins.trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
+        }),
+      })),
+      bands: [...body.matchAll(/<band\b([^>]*)\/>/g)].map(([, ba]) => {
+        const b = attrs(ba);
+        return { lo: +b.lo, hi: +b.hi, knots: b.knots.trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }) };
+      }),
+    };
+  });
+  return { sr, hop, samples: +head.samples, tracks };
+}
+
+/** Decode a model into one mono Float32Array mix. Self-contained: embedded in every SVG. */
+export function decodeModel(model) {
+  const { sr, hop: M, samples: N } = model;
+  const L = 8 * M, cosT = new Float32Array(L), win = new Float32Array(2 * M);
+  for (let i = 0; i < L; i++) cosT[i] = Math.cos((2 * Math.PI * i) / L);
+  for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
+  const mix = new Float32Array(N);
+  let seed = 1;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (const tr of model.tracks) {
+    const F = tr.frames;
+    if (!F) continue;
+    const C = new Float32Array(F * M), main = new Uint8Array(F * M);
+    for (const g of tr.groups) for (const c of g.cos) {
+      const A = Math.pow(10, (g.gainDb + c.off) / 20);
+      for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
+        if (q) { C[c.frame * M + lo + j] = Math.sign(q) * A * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
+      });
+    }
+    seed = 1;
+    for (const b of tr.bands) {
+      const ks = b.knots;
+      for (let i = 0; i < F; i++) {
+        let d;
+        if (i <= ks[0][0]) d = ks[0][1];
+        else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
+        else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
+        if (d <= -89) continue;
+        const rms = Math.pow(10, d / 20) * 0.7;
+        for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
+      }
+    }
+    const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
+    for (let i = 0; i < F; i++) {
+      fr.fill(0);
+      let any = false;
+      for (let k = 0; k < M; k++) {
+        const c = C[i * M + k];
+        if (!c) continue;
+        any = true;
+        const kk = 2 * k + 1;
+        for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
+      }
+      if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += win[n] * fr[n] * (2 / M);
+    }
+    const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
+    for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
+  }
+  let peak = 0;
+  for (const v of mix) peak = Math.max(peak, Math.abs(v));
+  if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;
+  return mix;
+}

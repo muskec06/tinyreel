@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mustafa Keceli
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, resolve, basename } from 'node:path';
+import { compile, voiceCache, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP } from '../src/index.js';
+import { espeakVoice, readWav, writeWav, hasEspeak } from '../src/node.js';
+
+const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
+
+  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--no-voice]
+  tinyreel check <scene.reel>...          parse and validate, print errors as "file:line: ..."
+  tinyreel stats <out.svg>                size of picture, sound and player parts
+  tinyreel audio <in.wav> [-o track.xml]  encode a WAV file as a codeaudio track
+  tinyreel wav <in.svg> [-o out.wav]      decode the sound of a compiled SVG
+  tinyreel tokens <file>...               token count (o200k_base if js-tiktoken is installed)`;
+
+const argv = process.argv.slice(2), cmd = argv.shift();
+const flag = (f) => { const i = argv.indexOf(f); if (i < 0) return false; argv.splice(i, 1); return true; };
+const opt = (f) => { const i = argv.indexOf(f); if (i < 0) return null; const v = argv[i + 1]; argv.splice(i, 2); return v; };
+const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
+
+async function tokenizer() {
+  try { const { getEncoding } = await import('js-tiktoken'); const e = getEncoding('o200k_base'); return { name: 'o200k_base', count: (s) => e.encode(s).length }; }
+  catch { return { name: 'estimate (chars/4)', count: (s) => Math.ceil(s.length / 4) }; }
+}
+
+async function main() {
+  if (cmd === 'build') {
+    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), file = argv[0];
+    if (!file) throw new Error('build needs a .reel file');
+    const src = readFileSync(file, 'utf8'), base = dirname(resolve(file));
+    const r = await compile(src, {
+      preview,
+      voice: noVoice ? null : espeakVoice,
+      clip: async (name) => readWav(resolve(base, name)),
+      reuse: reuse && existsSync(reuse) ? voiceCache(readFileSync(reuse, 'utf8')) : null,
+    });
+    const dest = out || file.replace(/\.reel$/, preview ? '.preview.svg' : '.svg');
+    writeFileSync(dest, r.svg);
+    r.warnings.forEach((w) => console.error(`${file}:${w.replace(/^line /, '')}`));
+    const s = r.stats;
+    console.log(`${dest}  ${kb(s.bytes)}  (picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}) from ${s.sourceBytes} B of .reel`);
+    if (!preview && !noVoice && !hasEspeak() && /^\s*say\b/m.test(src)) console.error('note: espeak-ng not found; voices left to the browser (apt install espeak-ng)');
+  } else if (cmd === 'check') {
+    let bad = 0;
+    for (const f of argv) {
+      try { const a = parse(readFileSync(f, 'utf8')); await compile(readFileSync(f, 'utf8'), { voice: null, clip: async () => new Float32Array(1) }); console.log(`${f}: ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)`); }
+      catch (e) { bad++; console.log(`${f}:${String(e.message).replace(/^line /, '')}`); }
+    }
+    process.exitCode = bad ? 1 : 0;
+  } else if (cmd === 'stats') {
+    const svg = readFileSync(argv[0], 'utf8'), m = xmlToModel(svg);
+    const part = (re) => (svg.match(re) || [''])[0].length;
+    console.log(`${argv[0]}: ${kb(svg.length)} total`);
+    console.log(`  picture+motion ${kb(part(/<style>[\s\S]*?(?=<audio-code|<script|<\/svg>)/))}`);
+    console.log(`  sound          ${kb(part(/<audio-code[\s\S]*?<\/audio-code>/))}${m ? `  ${m.tracks.length} tracks, ${(m.samples / SR).toFixed(1)} s` : ''}`);
+    console.log(`  player         ${kb(part(/<script>[\s\S]*?<\/script>/))}`);
+  } else if (cmd === 'audio') {
+    const out = opt('-o'), pcm = readWav(argv[0]), tr = encodeTrack(pcm), xml = trackToXml(tr, { id: basename(argv[0]).replace(/\W+/g, '_'), kind: 'clip', at: '0.000s' });
+    if (out) writeFileSync(out, xml + '\n'); else process.stdout.write(xml + '\n');
+    console.error(`${argv[0]}: ${(pcm.length / SR).toFixed(2)} s -> ${kb(xml.length)} (${tr.frames} frames of ${HOP} samples)`);
+  } else if (cmd === 'wav') {
+    const out = opt('-o') || argv[0].replace(/\.svg$/, '.wav'), m = xmlToModel(readFileSync(argv[0], 'utf8'));
+    if (!m) throw new Error('no <audio-code> in this file');
+    writeWav(out, decodeModel(m));
+    console.log(out);
+  } else if (cmd === 'tokens') {
+    const t = await tokenizer();
+    for (const f of argv) { const s = readFileSync(f, 'utf8'); console.log(`${f}: ${t.count(s)} tokens, ${s.split('\n').length} lines [${t.name}]`); }
+  } else {
+    console.log(HELP);
+    process.exitCode = cmd && cmd !== 'help' && cmd !== '--help' ? 1 : 0;
+  }
+}
+
+main().catch((e) => { console.error(`error: ${e.message}`); process.exitCode = 1; });

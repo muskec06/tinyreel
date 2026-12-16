@@ -1,0 +1,35 @@
+# Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)
+reel 640x360 8s bg=#0d1117 poster=6
+
+text title 60,52 "Orders per quarter (sample data)" size=20 weight=600 fill=#e6edf3 anchor=start
+line axis  80,290 580,290 stroke=#30363d width=2
+rect q1 110,170 80x120 r=6 fill=#3b82f6
+rect q2 230,150 80x140 r=6 fill=#3b82f6
+rect q3 350,120 80x170 r=6 fill=#3b82f6
+rect q4 470,60 80x230 r=6 fill=#3b82f6
+text l1 150,314 "Q1" size=14 fill=#8b949e
+text l2 270,314 "Q2" size=14 fill=#8b949e
+text l3 390,314 "Q3" size=14 fill=#8b949e
+text l4 510,314 "Q4" size=14 fill=#8b949e
+text v1 150,160 "1.2k" size=14 weight=600 fill=#e6edf3
+text v2 270,140 "1.4k" size=14 weight=600 fill=#e6edf3
+text v3 390,110 "1.7k" size=14 weight=600 fill=#e6edf3
+text v4 510,50 "2.4k" size=16 weight=700 fill=#3cff9a
+path arrow "M180 146 C 260 120, 380 90, 470 66" stroke=#3cff9a width=2 dash=6,6 fill=none
+
+fade title 0s..0.6s
+draw axis  0.2s..0.8s
+scale q1 0.8s..1.4s 0..1 axis=y origin=150,290
+scale q2 1.2s..1.8s 0..1 axis=y origin=270,290
+scale q3 1.6s..2.2s 0..1 axis=y origin=390,290
+scale q4 2.0s..2.8s 0..1 axis=y origin=510,290
+fade v1 1.4s..1.7s
+fade v2 1.8s..2.1s
+fade v3 2.2s..2.5s
+fade v4 2.8s..3.1s
+color q4 3.6s..4s #3b82f6>#3cff9a
+fade arrow 4.2s..4.8s
+
+say 0.5s "Orders grew every quarter this year."
+say 3.6s "The fourth quarter doubled the first, at two point four thousand."
+sfx 3.6s chime vol=0.6

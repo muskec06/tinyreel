@@ -1,0 +1,57 @@
+[
+ {
+  "name": "app-tap",
+  "title": "Product demo: a tap, a ripple, a toast. Click sound and narration included.",
+  "bytes": 45729,
+  "visualBytes": 5829,
+  "audioBytes": 32343,
+  "runtimeBytes": 7321,
+  "tracks": 4,
+  "duration": 7,
+  "sourceBytes": 1736
+ },
+ {
+  "name": "data-story",
+  "title": "Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)",
+  "bytes": 52835,
+  "visualBytes": 5008,
+  "audioBytes": 40272,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 8,
+  "sourceBytes": 1430
+ },
+ {
+  "name": "hello",
+  "title": "A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
+  "bytes": 59983,
+  "visualBytes": 4896,
+  "audioBytes": 47528,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 6.6,
+  "sourceBytes": 1362
+ },
+ {
+  "name": "jingle",
+  "title": "Music without a voice: a melody, a chord and an equalizer that follows them.",
+  "bytes": 31372,
+  "visualBytes": 5477,
+  "audioBytes": 18338,
+  "runtimeBytes": 7321,
+  "tracks": 4,
+  "duration": 5,
+  "sourceBytes": 1371
+ },
+ {
+  "name": "ohms-law",
+  "title": "Explainer: a circuit draws itself, current starts to flow, the formula lands.",
+  "bytes": 54978,
+  "visualBytes": 6873,
+  "audioBytes": 40548,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 9,
+  "sourceBytes": 1588
+ }
+]

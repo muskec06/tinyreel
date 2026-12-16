@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mustafa Keceli
+//
+// .reel parser: one command per line, "#" comments. Errors are "line N: ...".
+
+export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text'];
+export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide'];
+export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'clip'];
+
+function tokenize(line, ln) {
+  const out = [];
+  const re = /\s*(?:([\w.-]+)=)?(?:"((?:[^"\\]|\\.)*)"|(\S+))/g;
+  let m;
+  while ((m = re.exec(line))) {
+    if (m[0].trim() === '') break;
+    const val = m[2] !== undefined ? m[2].replace(/\\"/g, '"') : m[3];
+    out.push(m[1] ? { key: m[1], val } : { val, quoted: m[2] !== undefined });
+  }
+  if (/"/.test(line) && (line.match(/(?<!\\)"/g) || []).length % 2) throw new Error(`line ${ln}: unclosed quote`);
+  return out;
+}
+
+export const num = (s, ln, what = 'number') => {
+  const v = parseFloat(String(s).replace(/s$/, ''));
+  if (!Number.isFinite(v)) throw new Error(`line ${ln}: bad ${what} "${s}"`);
+  return v;
+};
+export const pair = (s, ln, sep = ',') => {
+  const p = String(s).split(sep);
+  if (p.length !== 2) throw new Error(`line ${ln}: expected a${sep === 'x' ? ' WxH size' : 'n x,y pair'}, got "${s}"`);
+  return p.map((v) => num(v, ln));
+};
+export const span = (s, ln) => {
+  const p = String(s).split('..');
+  if (p.length !== 2) throw new Error(`line ${ln}: expected a time span like 1s..2.5s, got "${s}"`);
+  return p.map((v) => num(v, ln, 'time'));
+};
+
+// "# note" (hash + space, or a lone hash) starts a comment outside quotes; "#fff" is a color.
+function stripComment(s) {
+  let q = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '"' && s[i - 1] !== '\\') q = !q;
+    else if (!q && s[i] === '#' && (i === 0 || /\s/.test(s[i - 1])) && (i + 1 === s.length || /\s/.test(s[i + 1]))) return s.slice(0, i);
+  }
+  return s;
+}
+
+/** Parse .reel source into { scene, objects, motions, sounds, subs }. */
+export function parse(src) {
+  let scene = null;
+  const objects = [], motions = [], sounds = [], subs = [], ids = new Set();
+  src.split(/\r?\n/).forEach((raw, i) => {
+    const ln = i + 1, line = stripComment(raw).trim();
+    if (!line) return;
+    const toks = tokenize(line, ln), cmd = toks[0].val, pos = [], kw = {};
+    for (const t of toks.slice(1)) (t.key ? (kw[t.key] = t.val) : pos.push(t.val));
+    const need = (n, usage) => { if (pos.length < n) throw new Error(`line ${ln}: ${cmd} needs ${usage}`); };
+    if (cmd === 'reel') {
+      need(2, 'WxH and a duration, e.g. reel 640x360 6s');
+      const [w, h] = pair(pos[0], ln, 'x');
+      scene = { w, h, dur: num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: kw.sub === 'dark' ? 'dark' : 'light', ln };
+    } else if (SHAPES.includes(cmd)) {
+      need(2, 'an id and a position');
+      if (ids.has(pos[0])) throw new Error(`line ${ln}: duplicate id "${pos[0]}"`);
+      if (!/^[A-Za-z_][\w-]*$/.test(pos[0])) throw new Error(`line ${ln}: bad id "${pos[0]}"`);
+      ids.add(pos[0]);
+      if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object`);
+      objects.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
+    } else if (MOTIONS.includes(cmd)) {
+      need(2, 'an id and a time');
+      motions.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
+    } else if (SOUNDS.includes(cmd)) {
+      need(2, 'a start time and an argument');
+      sounds.push({ kind: cmd, at: num(pos[0], ln, 'time'), args: pos.slice(1), kw, ln });
+    } else if (cmd === 'sub') {
+      need(2, 'a time span and a "text"');
+      const [t0, t1] = span(pos[0], ln);
+      subs.push({ t0, t1, text: pos[1], ln });
+    } else {
+      throw new Error(`line ${ln}: unknown command "${cmd}"`);
+    }
+  });
+  if (!scene) throw new Error('line 1: a scene must start with "reel WxH duration"');
+  for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}"`);
+  return { scene, objects, motions, sounds, subs };
+}

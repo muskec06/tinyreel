@@ -1,0 +1,383 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="5" data-poster="2.2">
+<!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
+<style>.a{animation-duration:5s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
+@keyframes k0{0%{opacity:0}0.000%{opacity:0}10.000%{opacity:1}100%{opacity:1}}
+@keyframes k1{0%{opacity:0}6.000%{opacity:0}16.000%{opacity:1}100%{opacity:1}}
+@keyframes k2{0%{transform:scale(1,0.05)}4.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes k3{0%{transform:scale(1,0.05)}8.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}14.000%{transform:scale(1,0.7)}100%{transform:scale(1,0.7)}}
+@keyframes k4{0%{transform:scale(1,0.05)}12.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.000%{transform:scale(1,0.85)}100%{transform:scale(1,0.85)}}
+@keyframes k5{0%{transform:scale(1,0.05)}16.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}22.000%{transform:scale(1,0.55)}100%{transform:scale(1,0.55)}}
+@keyframes k6{0%{transform:scale(1,0.05)}20.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}26.000%{transform:scale(1,0.9)}100%{transform:scale(1,0.9)}}
+@keyframes k7{0%{transform:scale(1,0.05)}24.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}30.000%{transform:scale(1,0.65)}100%{transform:scale(1,0.65)}}
+@keyframes k8{0%{opacity:0.6}32.000%{opacity:0.6}35.500%{opacity:1}42.000%{opacity:0.6}42.000%{opacity:0.6}45.500%{opacity:1}52.000%{opacity:0.6}52.000%{opacity:0.6}55.500%{opacity:1}62.000%{opacity:0.6}62.000%{opacity:0.6}65.500%{opacity:1}72.000%{opacity:0.6}72.000%{opacity:0.6}75.500%{opacity:1}82.000%{opacity:0.6}82.000%{opacity:0.6}85.500%{opacity:1}92.000%{opacity:0.6}92.000%{opacity:0.6}95.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes k9{0%{opacity:0.6}34.000%{opacity:0.6}37.500%{opacity:1}44.000%{opacity:0.6}44.000%{opacity:0.6}47.500%{opacity:1}54.000%{opacity:0.6}54.000%{opacity:0.6}57.500%{opacity:1}64.000%{opacity:0.6}64.000%{opacity:0.6}67.500%{opacity:1}74.000%{opacity:0.6}74.000%{opacity:0.6}77.500%{opacity:1}84.000%{opacity:0.6}84.000%{opacity:0.6}87.500%{opacity:1}94.000%{opacity:0.6}94.000%{opacity:0.6}97.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes k10{0%{opacity:0.6}36.000%{opacity:0.6}39.500%{opacity:1}46.000%{opacity:0.6}46.000%{opacity:0.6}49.500%{opacity:1}56.000%{opacity:0.6}56.000%{opacity:0.6}59.500%{opacity:1}66.000%{opacity:0.6}66.000%{opacity:0.6}69.500%{opacity:1}76.000%{opacity:0.6}76.000%{opacity:0.6}79.500%{opacity:1}86.000%{opacity:0.6}86.000%{opacity:0.6}89.500%{opacity:1}96.000%{opacity:0.6}96.000%{opacity:0.6}99.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes k11{0%{opacity:0}42.000%{opacity:0}48.000%{opacity:1}100%{opacity:1}}
+@keyframes k12{0%{transform:scale(0.3)}42.000%{transform:scale(0.3);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.000%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes k13{0%{stroke-dashoffset:1}48.000%{stroke-dashoffset:1}56.000%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}</style>
+<rect width="640" height="360" fill="#120d24"/>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><text x="300" y="72" text-anchor="middle" font-size="30" font-weight="700" fill="#f4f0ff">build passed</text></g></g>
+<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><text x="300" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#a99ad6">written as notes, not samples</text></g></g>
+<g id="b1"><g class="a" style="transform-box:view-box;transform-origin:210px 290px;animation-name:k2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k8"><rect x="196" y="140" width="28" height="150" rx="6" fill="#7c5cff"/></g></g></g>
+<g id="b2"><g class="a" style="transform-box:view-box;transform-origin:254px 290px;animation-name:k3"><rect x="240" y="140" width="28" height="150" rx="6" fill="#9a7bff"/></g></g>
+<g id="b3"><g class="a" style="transform-box:view-box;transform-origin:298px 290px;animation-name:k4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k9"><rect x="284" y="140" width="28" height="150" rx="6" fill="#b49bff"/></g></g></g>
+<g id="b4"><g class="a" style="transform-box:view-box;transform-origin:342px 290px;animation-name:k5"><rect x="328" y="140" width="28" height="150" rx="6" fill="#ff7ad9"/></g></g>
+<g id="b5"><g class="a" style="transform-box:view-box;transform-origin:386px 290px;animation-name:k6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k10"><rect x="372" y="140" width="28" height="150" rx="6" fill="#ff9ae4"/></g></g></g>
+<g id="b6"><g class="a" style="transform-box:view-box;transform-origin:430px 290px;animation-name:k7"><rect x="416" y="140" width="28" height="150" rx="6" fill="#ffc2ef"/></g></g>
+<g id="done"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k12"><circle cx="520" cy="82" r="22" fill="#3cff9a"/></g></g></g>
+<g id="tick"><path d="M510 83 l7 7 l14 -15" fill="none" stroke="#0b2a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a" style="animation-name:k13" pathLength="1" stroke-dasharray="1"/></g>
+<audio-code sr="16000" hop="512" samples="80000">
+<track id="s0" kind="notes" at="0.200s" frames="55">
+<g at="0.000s" gainDb="39">
+<cosine at="0.000s" gainOffsetDb="-9" bins="28:2,2,-2,-6,-8,-9,-7,-4,3,3 99:1,2,2,2 166:2,2,2"/>
+<cosine at="0.032s" gainOffsetDb="-4" bins="29:2,0,-3,6,-9,-6,-2,2 99:1,4 166:-2 234:-2"/>
+<cosine at="0.064s" gainOffsetDb="-1" bins="31:2,4,9,-4,2 99:2,-2,-2 167:-2"/>
+<cosine at="0.096s" gainOffsetDb="-5" bins="30:2,2,-7,9,6,2,-2 100:-4 166:1 234:2"/>
+<cosine at="0.128s" gainOffsetDb="-1" bins="31:-2,-4,-9,4,-2 99:-2,0,2 167:2"/>
+<cosine at="0.160s" gainOffsetDb="-7" bins="30:-2,-2,7,-9,-7,-3,2 100:4 167:-2"/>
+<cosine at="0.192s" gainOffsetDb="-4" bins="31:2,0,9,-5,2,0,-2,-2,-3,-4,-5,-6,-5,-4,-2,-1 99:2,0,-2 125:-2,-2,-2 167:-2"/>
+<cosine at="0.224s" gainOffsetDb="-3" bins="32:-4,4,3 38:2,-2,3,-9,-7,5,-3,2 100:-2 125:-2,2,3 210:2,2"/>
+<cosine at="0.256s" gainOffsetDb="-3" bins="33:-5,3 39:2,0,-9,4,3 126:4,-2 210:-2,-2 295:1"/>
+<cosine at="0.288s" gainOffsetDb="-4" bins="32:2,-2,-2 40:2,-8,9,3,2 125:2,-3,-2 210:2,2 295:-2"/>
+<cosine at="0.320s" gainOffsetDb="-1" bins="33:2 40:2,-4,9,0,2 125:-1,-2,2 211:-2"/>
+<cosine at="0.352s" gainOffsetDb="-2" bins="40:2,5,9,-2,2 126:3 211:2"/>
+<cosine at="0.384s" gainOffsetDb="-9" bins="33:-2 39:-2,-2,9,9,-5,0,2,-2,-4,-4,-3,3,4,4,2 125:2,2,-3 211:-2 295:-2"/>
+<cosine at="0.416s" gainOffsetDb="-5" bins="39:-2,0,6,-3,-2 46:2,-4,4,5,-9,-6,4,-2,1 126:-3 150:4,3 250:-2,-1"/>
+<cosine at="0.448s" gainOffsetDb="0" bins="41:3,-4 48:-2,3,-9,0,-2 149:2,2,-2 250:2"/>
+<cosine at="0.480s" gainOffsetDb="-1" bins="41:2,-3 48:-2,-5,-9,2,-1 150:-3 251:-1"/>
+</g>
+<g at="0.512s" gainDb="37">
+<cosine at="0.512s" gainOffsetDb="-4" bins="42:-3 47:2,-2,-9,-9,4 149:-2,-2,3 251:2 351:2"/>
+<cosine at="0.544s" gainOffsetDb="-2" bins="42:-2 47:2,0,-9,-2,3 150:4 251:-2"/>
+<cosine at="0.576s" gainOffsetDb="-4" bins="48:2,-9,8,3,2 149:2,0,-2 250:-2,2"/>
+<cosine at="0.608s" gainOffsetDb="-5" bins="48:3,-7,9,-3,2 63:-3,3,5,-5,-9,-7,3,3,-2 150:-3,2 199:2,3,3 250:2,-1 333:-2,-2"/>
+<cosine at="0.640s" gainOffsetDb="0" bins="49:-2,5,-2 66:-5,9 200:-3,-3 334:2"/>
+<cosine at="0.672s" gainOffsetDb="0" bins="49:2,3,-1 66:6,-9 200:2,3 334:-2"/>
+<cosine at="0.704s" gainOffsetDb="-1" bins="49:2,2 66:-6,9 200:-2,-3 334:2 468:-1"/>
+<cosine at="0.736s" gainOffsetDb="-2" bins="49:2 66:7,-9 201:3 334:-1,-2"/>
+<cosine at="0.768s" gainOffsetDb="-3" bins="50:-1 64:-1,-2,-8,9 200:2,-3 335:2"/>
+<cosine at="0.800s" gainOffsetDb="-5" bins="50:-1 64:2,-3,8,-9,3 200:-2,3 335:-2"/>
+<cosine at="0.832s" gainOffsetDb="-11" bins="64:-2,3,-9,9,-3 200:3,-3 334:-2,2"/>
+<cosine at="0.864s" gainOffsetDb="-16" bins="64:1,-3,9,-9,3 200:-3,3 334:2,-2"/>
+<cosine at="0.896s" gainOffsetDb="-21" bins="65:3,-9,8,-3 200:3,-2 334:-2 468:1"/>
+<cosine at="0.928s" gainOffsetDb="-26" bins="65:-3,9,-8,3 200:-3,2 334:2"/>
+<cosine at="0.960s" gainOffsetDb="-31" bins="65:3,-9,7,-3 200:3 334:-2"/>
+<cosine at="0.992s" gainOffsetDb="-11" bins="42:1,0,-2,-2,-3,-5,-7,-9,-9,-8,-6,-4,-2,-2 66:2,-1 148:-2,-3,-3,-3,-2 249:-2,-2,-2"/>
+</g>
+<g at="1.024s" gainDb="38">
+<cosine at="1.024s" gainOffsetDb="-2" bins="46:2,-2,3,-9,-8,4,-3,2 149:-2,0,2 250:2,2"/>
+<cosine at="1.056s" gainOffsetDb="-2" bins="47:2,0,-9,2,3 150:4 251:-2"/>
+<cosine at="1.088s" gainOffsetDb="-4" bins="47:2,2,-9,9,3,2 149:2,-2,-2 251:2 351:-1"/>
+<cosine at="1.120s" gainOffsetDb="-1" bins="48:2,-5,9,2,2 150:-3 250:1,-1"/>
+<cosine at="1.152s" gainOffsetDb="0" bins="48:2,2,9,0,1 149:-2,2,2 250:-2"/>
+<cosine at="1.184s" gainOffsetDb="-4" bins="49:6,9,-4,0,1 63:-2,-3,-3,-1,3,3,3 150:3,-2 250:2"/>
+<cosine at="1.216s" gainOffsetDb="-4" bins="49:6,4,-3 62:1,-2,4,-5,-9,5,5,-4,2 149:2,-2 199:1,3,2,-2 250:-1 334:-2,-2"/>
+<cosine at="1.248s" gainOffsetDb="-1" bins="49:4,-3 66:9,-6 150:-2 200:-3 334:2,1"/>
+<cosine at="1.280s" gainOffsetDb="-1" bins="49:3,-3 66:-9,6 200:3,2 335:-2"/>
+<cosine at="1.312s" gainOffsetDb="-1" bins="49:2,-3 66:9,-5 200:-3,-2 335:2"/>
+<cosine at="1.344s" gainOffsetDb="-2" bins="50:-2 66:-9,5 200:3,3 335:-2"/>
+<cosine at="1.376s" gainOffsetDb="-2" bins="66:9,-4,-2 200:-2,-3 334:-2,1"/>
+<cosine at="1.408s" gainOffsetDb="-6" bins="65:3,-9,5,-2,2 201:3 334:2"/>
+<cosine at="1.440s" gainOffsetDb="-12" bins="65:-3,9,-4,2,-2 201:-3 334:-2"/>
+<cosine at="1.472s" gainOffsetDb="-17" bins="65:3,-9,3,-2,2 200:-2,3 334:2"/>
+<cosine at="1.504s" gainOffsetDb="-23" bins="65:-3,9,-2,2,-2 200:2,-3 334:-2"/>
+</g>
+<g at="1.536s" gainDb="10">
+<cosine at="1.536s" gainOffsetDb="0" bins="65:3,-9 69:2 200:-3,3 335:1"/>
+<cosine at="1.568s" gainOffsetDb="-6" bins="65:-3,9,3,0,-2 200:3,-3 335:-2"/>
+<cosine at="1.600s" gainOffsetDb="-12" bins="65:3,-9,-4,0,2 200:-3,3 335:2"/>
+<cosine at="1.632s" gainOffsetDb="-26" bins="51:-2,0,2,0,-2,2,2,-3,0,3,0,-4,4,5,-8,9,-7,0,5,-2,-3,3,2,-3,0,3,0,-2 83:2 199:-3,4,-4,2 334:2,-3"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-33 0.128s:-35 0.256s:-41 0.512s:-45 0.640s:-49 0.768s:-50 0.896s:-43 1.024s:-44 1.152s:-46 1.280s:-50 1.408s:-52 1.536s:-56 1.664s:-90"/>
+<band lo="4" hi="7" knots="0.000s:-29 0.128s:-34 0.256s:-40 0.384s:-36 0.512s:-44 0.640s:-53 0.768s:-52 0.896s:-47 1.024s:-39 1.152s:-48 1.280s:-54 1.408s:-53 1.536s:-56 1.664s:-90"/>
+<band lo="8" hi="15" knots="0.000s:-26 0.128s:-29 0.256s:-39 0.384s:-33 0.512s:-36 0.640s:-42 0.768s:-47 0.896s:-42 1.024s:-35 1.152s:-37 1.280s:-43 1.408s:-49 1.536s:-56 1.664s:-90"/>
+<band lo="16" hi="23" knots="0.000s:-17 0.128s:-22 0.256s:-33 0.384s:-32 0.512s:-25 0.640s:-20 0.768s:-23 0.896s:-37 1.024s:-38 1.152s:-22 1.280s:-20 1.408s:-28 1.536s:-51 1.664s:-90"/>
+<band lo="24" hi="31" knots="0.000s:-3 0.128s:-5 0.256s:-12 0.384s:-20 0.512s:-24 0.640s:-31 0.768s:-36 0.896s:-34 1.024s:-23 1.152s:-26 1.280s:-32 1.408s:-41 1.536s:-54 1.664s:-90"/>
+<band lo="32" hi="47" knots="0.000s:1 0.128s:3 0.256s:1 0.384s:0 0.512s:-8 0.640s:-20 0.768s:-37 0.896s:-21 1.024s:-9 1.152s:-12 1.280s:-29 1.408s:-40 1.536s:-52 1.664s:-90"/>
+<band lo="48" hi="63" knots="0.000s:-26 0.128s:-17 0.256s:-20 0.384s:-2 0.640s:-7 0.768s:-13 0.896s:-12 1.024s:0 1.152s:-2 1.280s:-8 1.408s:-18 1.536s:-41 1.664s:-90"/>
+<band lo="64" hi="95" knots="0.000s:-32 0.128s:-33 0.256s:-39 0.384s:-27 0.512s:-12 0.640s:-4 0.768s:-7 0.896s:-25 1.024s:-23 1.152s:-5 1.280s:-4 1.408s:-14 1.536s:-34 1.664s:-90"/>
+<band lo="96" hi="127" knots="0.000s:-11 0.128s:-9 0.256s:-7 0.384s:-13 0.512s:-25 0.640s:-26 0.768s:-31 0.896s:-46 1.024s:-41 1.152s:-30 1.280s:-27 1.408s:-38 1.536s:-55 1.664s:-90"/>
+<band lo="128" hi="255" knots="0.000s:-17 0.128s:-14 0.256s:-16 0.384s:-12 0.512s:-14 0.768s:-22 0.896s:-25 1.024s:-13 1.280s:-15 1.408s:-25 1.536s:-45 1.664s:-90"/>
+<band lo="256" hi="511" knots="0.000s:-22 0.128s:-21 0.256s:-19 0.640s:-18 0.768s:-23 0.896s:-30 1.024s:-19 1.152s:-18 1.280s:-17 1.408s:-27 1.536s:-48 1.664s:-90"/>
+</track>
+<track id="s1" kind="tone" at="1.700s" vol="0.5" frames="37">
+<g at="0.000s" gainDb="36">
+<cosine at="0.000s" gainOffsetDb="-9" bins="12:3,3,-3,-7,-9,-9,-7,-3,3,2"/>
+<cosine at="0.032s" gainOffsetDb="-4" bins="13:2,0,-5,-3,9,-2,-1"/>
+<cosine at="0.064s" gainOffsetDb="-2" bins="14:2,3,9,-6,2"/>
+<cosine at="0.096s" gainOffsetDb="0" bins="14:-2,1,-9,-2,-2"/>
+<cosine at="0.128s" gainOffsetDb="-5" bins="13:1,2,-4,9,8,2,-2"/>
+<cosine at="0.160s" gainOffsetDb="-6" bins="13:-2,0,4,5,-9,0,2"/>
+<cosine at="0.192s" gainOffsetDb="-3" bins="14:-2,-3,-9,6,-2"/>
+<cosine at="0.224s" gainOffsetDb="-2" bins="14:2,-2,9,3,2"/>
+<cosine at="0.256s" gainOffsetDb="-8" bins="13:-2,-2,4,-9,-9,-2,2"/>
+<cosine at="0.288s" gainOffsetDb="-8" bins="13:2,0,-5,-6,9,-2,-2"/>
+<cosine at="0.320s" gainOffsetDb="-5" bins="14:2,3,9,-6,2"/>
+<cosine at="0.352s" gainOffsetDb="-4" bins="14:-2,2,-9,-3,-2"/>
+<cosine at="0.384s" gainOffsetDb="-10" bins="13:2,2,-5,9,9,2,-2"/>
+<cosine at="0.416s" gainOffsetDb="-9" bins="13:-2,0,4,6,-9,2,2"/>
+<cosine at="0.448s" gainOffsetDb="-6" bins="14:-2,-2,-9,5,-2"/>
+<cosine at="0.480s" gainOffsetDb="-6" bins="14:2,-2,9,4,2"/>
+</g>
+<g at="0.512s" gainDb="29">
+<cosine at="0.512s" gainOffsetDb="-4" bins="13:-2,-1,4,-8,-9,-2,2"/>
+<cosine at="0.544s" gainOffsetDb="-4" bins="13:2,-2,-4,-7,9,-2,-2"/>
+<cosine at="0.576s" gainOffsetDb="0" bins="14:2,2,9,-5,2"/>
+<cosine at="0.608s" gainOffsetDb="-1" bins="14:-2,2,-9,-4,-2"/>
+<cosine at="0.640s" gainOffsetDb="-6" bins="13:2,0,-5,7,9,2,-2"/>
+<cosine at="0.672s" gainOffsetDb="-6" bins="13:-2,2,4,8,-9,2,2"/>
+<cosine at="0.704s" gainOffsetDb="-2" bins="14:-2,-2,-9,4,-2"/>
+<cosine at="0.736s" gainOffsetDb="-3" bins="14:2,-3,9,5,2"/>
+<cosine at="0.768s" gainOffsetDb="-7" bins="13:-2,0,5,-6,-9,-2,2"/>
+<cosine at="0.800s" gainOffsetDb="-8" bins="13:2,-2,-4,-9,9,-2,-2"/>
+<cosine at="0.832s" gainOffsetDb="-3" bins="14:2,1,9,-4,2"/>
+<cosine at="0.864s" gainOffsetDb="-5" bins="14:-2,3,-9,-5,-2"/>
+<cosine at="0.896s" gainOffsetDb="-9" bins="13:2,0,-5,5,9,0,-2"/>
+<cosine at="0.928s" gainOffsetDb="-12" bins="14:2,2,9,-9,3,2"/>
+<cosine at="0.960s" gainOffsetDb="-14" bins="14:-2,3,-9,5,-3"/>
+<cosine at="0.992s" gainOffsetDb="-22" bins="13:2,0,-5,9,5,2,-2"/>
+</g>
+<g at="1.024s" gainDb="-1">
+<cosine at="1.024s" gainOffsetDb="0" bins="13:-2,2,5,-3,-9,0,2"/>
+<cosine at="1.056s" gainOffsetDb="-3" bins="14:-2,0,-9,8,-3,-1"/>
+<cosine at="1.088s" gainOffsetDb="-5" bins="14:2,-3,9,-4,3"/>
+<cosine at="1.120s" gainOffsetDb="-14" bins="13:-2,0,5,-9,-5,-2,2"/>
+<cosine at="1.152s" gainOffsetDb="-28" bins="0:2,-2,0,2,0,-3,0,3,0,-3,2,3,-3,-3,5,0,-7,9,-8,3,4,-3,-3,3,0,-3,0,3,-2,-2,2,0,-2,0,2,0,-2 41:2"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-26 0.128s:-28 0.256s:-29 0.384s:-31 0.512s:-33 0.640s:-35 0.768s:-36 0.896s:-42 1.024s:-63 1.152s:-61"/>
+<band lo="4" hi="7" knots="0.000s:-17 0.128s:-23 0.256s:-25 0.384s:-27 0.512s:-28 0.640s:-30 0.768s:-32 0.896s:-38 1.024s:-57 1.152s:-65"/>
+<band lo="8" hi="15" knots="0.000s:-7 0.384s:-10 0.512s:-11 0.640s:-13 0.768s:-14 0.896s:-21 1.024s:-40 1.152s:-62"/>
+<band lo="16" hi="23" knots="0.000s:-1 0.128s:-2 0.256s:-3 0.384s:-7 0.512s:-6 0.640s:-11 0.768s:-10 0.896s:-16 1.024s:-39 1.152s:-57"/>
+<band lo="24" hi="31" knots="0.000s:-17 0.128s:-23 0.256s:-25 0.384s:-26 0.512s:-28 0.640s:-30 0.768s:-31 0.896s:-38 1.024s:-56 1.152s:-63"/>
+<band lo="32" hi="47" knots="0.000s:-31 0.128s:-36 0.256s:-37 0.384s:-39 0.512s:-41 0.640s:-42 0.768s:-44 0.896s:-49 1.024s:-69 1.152s:-61"/>
+<band lo="48" hi="63" knots="0.000s:-42 0.128s:-46 0.256s:-47 0.384s:-49 0.512s:-51 0.640s:-52 0.768s:-54 0.896s:-60 1.024s:-79 1.152s:-62"/>
+<band lo="64" hi="95" knots="0.000s:-50 0.128s:-53 0.256s:-55 0.384s:-57 0.512s:-58 0.640s:-60 0.768s:-62 0.896s:-68 1.024s:-87 1.152s:-65"/>
+<band lo="96" hi="127" knots="0.000s:-58 0.128s:-60 0.256s:-62 0.384s:-64 0.512s:-66 0.640s:-67 0.768s:-69 0.896s:-75 1.024s:-90 1.152s:-69"/>
+<band lo="128" hi="255" knots="0.000s:-66 0.128s:-69 0.256s:-71 0.384s:-73 0.512s:-74 0.640s:-76 0.768s:-78 0.896s:-84 1.024s:-90 1.152s:-73"/>
+<band lo="256" hi="511" knots="0.000s:-78 0.128s:-84 0.256s:-85 0.384s:-87 0.512s:-89 0.640s:-90 1.152s:-77"/>
+</track>
+<track id="s2" kind="tone" at="1.700s" vol="0.4" frames="37">
+<g at="0.000s" gainDb="31">
+<cosine at="0.000s" gainOffsetDb="-5" bins="20:2,3,-3,-7,-9,-9,-7,-3,3,3"/>
+<cosine at="0.032s" gainOffsetDb="-1" bins="24:9,8,-3"/>
+<cosine at="0.064s" gainOffsetDb="0" bins="24:-9,-6,2"/>
+<cosine at="0.096s" gainOffsetDb="0" bins="24:9,2,-2"/>
+<cosine at="0.128s" gainOffsetDb="0" bins="24:-9,5,2"/>
+<cosine at="0.160s" gainOffsetDb="-2" bins="23:-2,9,-8,-2"/>
+<cosine at="0.192s" gainOffsetDb="-2" bins="23:2,-8,9,2"/>
+<cosine at="0.224s" gainOffsetDb="-1" bins="23:-2,6,-9"/>
+<cosine at="0.256s" gainOffsetDb="-1" bins="23:2,-4,9"/>
+<cosine at="0.288s" gainOffsetDb="-1" bins="23:-2,0,-9"/>
+<cosine at="0.320s" gainOffsetDb="-2" bins="23:2,5,9"/>
+<cosine at="0.352s" gainOffsetDb="-3" bins="23:-2,-7,-9,2"/>
+<cosine at="0.384s" gainOffsetDb="-6" bins="23:2,9,9,-2"/>
+<cosine at="0.416s" gainOffsetDb="-5" bins="24:-9,-7,2"/>
+<cosine at="0.448s" gainOffsetDb="-5" bins="24:9,4,-2"/>
+<cosine at="0.480s" gainOffsetDb="-5" bins="24:-9,4,2"/>
+</g>
+<g at="0.512s" gainDb="26">
+<cosine at="0.512s" gainOffsetDb="-1" bins="24:9,-7,-2"/>
+<cosine at="0.544s" gainOffsetDb="-3" bins="23:2,-9,9,2"/>
+<cosine at="0.576s" gainOffsetDb="-1" bins="23:-2,7,-9"/>
+<cosine at="0.608s" gainOffsetDb="0" bins="23:2,-5,9"/>
+<cosine at="0.640s" gainOffsetDb="0" bins="23:-2,2,-9"/>
+<cosine at="0.672s" gainOffsetDb="-1" bins="23:2,4,9"/>
+<cosine at="0.704s" gainOffsetDb="-2" bins="23:-2,-6,-9,2"/>
+<cosine at="0.736s" gainOffsetDb="-5" bins="23:2,8,9,-2"/>
+<cosine at="0.768s" gainOffsetDb="-5" bins="24:-9,-8,2"/>
+<cosine at="0.800s" gainOffsetDb="-4" bins="24:9,5,-2"/>
+<cosine at="0.832s" gainOffsetDb="-4" bins="24:-9,2,2"/>
+<cosine at="0.864s" gainOffsetDb="-5" bins="24:9,-5,-2"/>
+<cosine at="0.896s" gainOffsetDb="-7" bins="24:-9,8,2,2"/>
+<cosine at="0.928s" gainOffsetDb="-10" bins="23:-3,8,-9,3,-2"/>
+<cosine at="0.960s" gainOffsetDb="-14" bins="23:3,-7,9,-3,1"/>
+<cosine at="0.992s" gainOffsetDb="-19" bins="23:-2,5,-9,3"/>
+</g>
+<g at="1.024s" gainDb="1">
+<cosine at="1.024s" gainOffsetDb="0" bins="22:-2,2,-3,9,-3"/>
+<cosine at="1.056s" gainOffsetDb="-6" bins="22:2,-2,-3,-9,3"/>
+<cosine at="1.088s" gainOffsetDb="-13" bins="22:-2,0,6,9,-3"/>
+<cosine at="1.120s" gainOffsetDb="-21" bins="22:2,1,-9,-8,3,2,-1"/>
+<cosine at="1.152s" gainOffsetDb="-33" bins="13:-2,2,0,-3,0,3,0,-4,4,4,-8,9,-6,-3,5,-2,-4,3,3,-3,0,3,0,-3,2,3,-2,0,3,0,-3,0,2 48:2,0,-2,0,2"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-37 0.128s:-52 0.256s:-46 0.384s:-48 0.512s:-56 0.640s:-50 0.768s:-54 0.896s:-52 1.024s:-71 1.152s:-69"/>
+<band lo="4" hi="7" knots="0.000s:-37 0.128s:-47 0.256s:-44 0.384s:-47 0.512s:-51 0.640s:-49 0.768s:-52 0.896s:-53 1.024s:-69 1.152s:-65"/>
+<band lo="8" hi="15" knots="0.000s:-23 0.128s:-37 0.384s:-40 0.512s:-42 0.768s:-45 0.896s:-44 1.024s:-63 1.152s:-63"/>
+<band lo="16" hi="23" knots="0.000s:-12 0.128s:-13 0.256s:-15 0.384s:-17 0.512s:-18 0.640s:-19 0.768s:-21 0.896s:-26 1.024s:-45 1.152s:-63"/>
+<band lo="24" hi="31" knots="0.000s:-3 0.128s:-4 0.256s:-5 0.384s:-9 0.640s:-10 0.768s:-12 0.896s:-17 1.024s:-40 1.152s:-63"/>
+<band lo="32" hi="47" knots="0.000s:-22 0.128s:-35 0.256s:-37 0.384s:-38 0.512s:-41 0.640s:-42 0.768s:-43 0.896s:-45 1.024s:-61 1.152s:-63"/>
+<band lo="48" hi="63" knots="0.000s:-40 0.128s:-53 0.384s:-55 0.512s:-58 0.768s:-60 0.896s:-61 1.024s:-77 1.152s:-63"/>
+<band lo="64" hi="95" knots="0.000s:-50 0.128s:-63 0.256s:-62 0.384s:-64 0.512s:-68 0.640s:-67 0.768s:-69 0.896s:-70 1.024s:-85 1.152s:-65"/>
+<band lo="96" hi="127" knots="0.000s:-60 0.128s:-73 0.256s:-70 0.384s:-72 0.512s:-78 0.640s:-75 0.768s:-78 1.024s:-90 1.152s:-68"/>
+<band lo="128" hi="255" knots="0.000s:-70 0.128s:-84 0.256s:-79 0.384s:-82 0.512s:-88 0.640s:-84 0.768s:-87 1.024s:-90 1.152s:-72"/>
+<band lo="256" hi="511" knots="0.000s:-83 0.128s:-90 1.152s:-77"/>
+</track>
+<track id="s3" kind="sfx" at="2.400s" frames="22">
+<g at="0.000s" gainDb="36">
+<cosine at="0.000s" gainOffsetDb="-9" bins="28:2,3,-2,-6,-9,-9,-7,-4,3,3 88:2,2,0,-3,-4,-4,-3,-2 177:2,0,-3,-4,-4,-3,-2"/>
+<cosine at="0.032s" gainOffsetDb="-3" bins="29:1,0,-3,6,-9,-6,-2,2 90:-2,-2,-7,2,-2 179:-2,-3,5"/>
+<cosine at="0.064s" gainOffsetDb="-1" bins="31:3,4,9,-5,2 91:-4,0,3 180:4,-3"/>
+<cosine at="0.096s" gainOffsetDb="-7" bins="31:3,-7,9,5,3,-2,0,3,0,-6,-7,2,6,4,-3 90:2,-4,8,-3 114:3,5,3,-4,-3 180:-6,3 226:-3,-5,-5,-3"/>
+<cosine at="0.128s" gainOffsetDb="-1" bins="31:-2,0,-6,4,-1 40:2,-6,9,2,2 91:2,3,-2 114:-2,2,-7,-2,-2 180:3 226:1,-2,-4"/>
+<cosine at="0.160s" gainOffsetDb="0" bins="32:3,-3,-2 40:2,-2,9,0,2 47:-2 50:2,2 91:2,-3 115:-4,-4,3 180:-2 226:1,2,-4"/>
+<cosine at="0.192s" gainOffsetDb="-5" bins="33:4,-2 40:2,5,9,-4 47:-4,5,9,5,-6,0,3,-2 92:-2 115:-4,6 135:2,-2,-5,3,5,0,-2 227:4,-4 268:2,-3,-5,0,3"/>
+<cosine at="0.224s" gainOffsetDb="-4" bins="32:-2,2 41:5,3,-2 47:-2,-2,9,-9,-3,-2 115:2,4,-3 136:2,0,8,-2,2 227:3,-2 270:6,-2"/>
+<cosine at="0.256s" gainOffsetDb="-1" bins="33:-2 41:4,-3 48:-1,6,-9,0,-2 63:-1,-3,-3,-3,0,2,3,2 115:2,-2 137:4,0,-4 183:2,2,2 227:2 270:-4 360:-2,-1"/>
+<cosine at="0.288s" gainOffsetDb="-4" bins="41:3,-3 48:-2,3,-9,3 63:-2,4,-5,-5,9,4,-3,2 116:-2 136:-2,3,-6,2 182:-2,3,-4,-6 270:4 359:-2,4,4,-4"/>
+<cosine at="0.320s" gainOffsetDb="-2" bins="42:-2 49:-3,-5,2 66:7,-9 137:-2,0,2 183:-2,-4,6 270:-3 361:5,0,1"/>
+<cosine at="0.352s" gainOffsetDb="-3" bins="42:-2 49:-3,-2,1 66:-8,9,-2 138:3 184:6,-5 270:2 360:-3,4,3"/>
+<cosine at="0.384s" gainOffsetDb="-8" bins="49:-4,3 64:2,-3,9,-9,3 137:2,0,-2 183:2,-7,4,-2 270:-2 360:-2,-4,4"/>
+<cosine at="0.416s" gainOffsetDb="-13" bins="49:-3,4 64:-1,3,-9,9,-3 137:1,-3 183:-2,6,-2,2 270:1,2 360:2,-5,3,-2"/>
+<cosine at="0.448s" gainOffsetDb="-19" bins="49:-3,4 64:2,-3,9,-9,3 137:-2,-1,2 183:2,-6,-3 271:-2 360:3,-4,-3"/>
+<cosine at="0.480s" gainOffsetDb="-24" bins="50:4,-2 65:3,-9,8,-3 137:-1,3 183:-2,4,5 271:2 360:2,4,-4"/>
+</g>
+<g at="0.512s" gainDb="7">
+<cosine at="0.512s" gainOffsetDb="0" bins="50:2,-2 65:-3,9,-8,3 183:2,0,-5 360:-2,5,-3,2"/>
+<cosine at="0.544s" gainOffsetDb="-5" bins="65:3,-9,7,-3 184:-4,5,-2 360:-2,4,3"/>
+<cosine at="0.576s" gainOffsetDb="-10" bins="64:1,-3,9,-7,2 184:6,-5,2 360:-2,-3,4"/>
+<cosine at="0.608s" gainOffsetDb="-21" bins="57:2 60:2,-3,2,0,-5,7,-9,9,-7,4,3,-4,3,0,-2,2 78:2 182:-3,5,-6,6,-4,2,0,-2 359:-3,4,-5,4,-3"/>
+</g>
+<band lo="0" hi="3" knots="0.000s:-36 0.128s:-41 0.256s:-46 0.384s:-56 0.512s:-55 0.640s:-90"/>
+<band lo="4" hi="7" knots="0.000s:-33 0.128s:-42 0.256s:-45 0.384s:-54 0.512s:-55 0.640s:-90"/>
+<band lo="8" hi="15" knots="0.000s:-30 0.128s:-38 0.256s:-43 0.384s:-54 0.640s:-90"/>
+<band lo="16" hi="23" knots="0.000s:-20 0.128s:-31 0.256s:-39 0.384s:-51 0.512s:-53 0.640s:-90"/>
+<band lo="24" hi="31" knots="0.000s:-5 0.128s:-12 0.256s:-27 0.384s:-47 0.512s:-51 0.640s:-90"/>
+<band lo="32" hi="47" knots="0.000s:-2 0.256s:-5 0.384s:-20 0.512s:-43 0.640s:-90"/>
+<band lo="48" hi="63" knots="0.000s:-22 0.128s:-4 0.256s:-3 0.384s:-14 0.512s:-38 0.640s:-90"/>
+<band lo="64" hi="95" knots="0.000s:-8 0.128s:-10 0.256s:-6 0.384s:-12 0.512s:-36 0.640s:-90"/>
+<band lo="96" hi="127" knots="0.000s:-12 0.128s:-5 0.256s:-14 0.384s:-31 0.512s:-55 0.640s:-90"/>
+<band lo="128" hi="255" knots="0.000s:-14 0.128s:-12 0.256s:-10 0.384s:-19 0.512s:-41 0.640s:-90"/>
+<band lo="256" hi="511" knots="0.000s:-62 0.128s:-18 0.256s:-14 0.384s:-26 0.512s:-47 0.640s:-90"/>
+</track>
+</audio-code>
+<script><![CDATA[
+(function attachPlayer(root, decodeModel, domToModel) {
+  const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
+  const poster = parseFloat(root.getAttribute('data-poster') || String(D * 0.5));
+  const ac = root.querySelector('audio-code');
+  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+  const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
+  const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
+  const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
+  const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, ui);
+  const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, ui);
+  let t = poster, playing = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+  const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
+  const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
+  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
+  const decode = () => { if (!pcm && ac) pcm = decodeModel(domToModel(ac)); return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+  const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
+  function tick() {
+    t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
+    if (t >= D) { stop(); seek(D); return; }
+    for (const a of anims()) a.currentTime = t * 1000;
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false; cancelAnimationFrame(raf);
+    if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
+    timers.forEach(clearTimeout); timers = [];
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    draw();
+  }
+  async function play() {
+    if (playing) return;
+    if (t >= D - 0.05 || t === poster) t = 0;
+    playing = true;
+    for (const a of anims()) a.pause();
+    const audio = decode();
+    if (audio && window.AudioContext) {
+      ctx = ctx || new AudioContext();
+      await ctx.resume();
+      const buf = ctx.createBuffer(1, audio.pcm.length, audio.sr);
+      buf.copyToChannel(audio.pcm, 0);
+      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+      t0 = ctx.currentTime - t; src.start(0, t);
+    } else { ctx = null; t0 = performance.now() / 1000 - t; }
+    for (const p of pending()) {
+      const at = parseFloat(p.getAttribute('at')) - t;
+      if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  root.addEventListener('click', () => (playing ? stop() : play()));
+  root.setAttribute('tabindex', '0');
+  root.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); playing ? stop() : play(); } });
+  const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
+  root.tinyreel = api; window.tinyreel = api;
+  requestAnimationFrame(() => seek(poster));
+  return api;
+})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, function decodeModel(model) {
+  const { sr, hop: M, samples: N } = model;
+  const L = 8 * M, cosT = new Float32Array(L), win = new Float32Array(2 * M);
+  for (let i = 0; i < L; i++) cosT[i] = Math.cos((2 * Math.PI * i) / L);
+  for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
+  const mix = new Float32Array(N);
+  let seed = 1;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (const tr of model.tracks) {
+    const F = tr.frames;
+    if (!F) continue;
+    const C = new Float32Array(F * M), main = new Uint8Array(F * M);
+    for (const g of tr.groups) for (const c of g.cos) {
+      const A = Math.pow(10, (g.gainDb + c.off) / 20);
+      for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
+        if (q) { C[c.frame * M + lo + j] = Math.sign(q) * A * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
+      });
+    }
+    seed = 1;
+    for (const b of tr.bands) {
+      const ks = b.knots;
+      for (let i = 0; i < F; i++) {
+        let d;
+        if (i <= ks[0][0]) d = ks[0][1];
+        else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
+        else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
+        if (d <= -89) continue;
+        const rms = Math.pow(10, d / 20) * 0.7;
+        for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
+      }
+    }
+    const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
+    for (let i = 0; i < F; i++) {
+      fr.fill(0);
+      let any = false;
+      for (let k = 0; k < M; k++) {
+        const c = C[i * M + k];
+        if (!c) continue;
+        any = true;
+        const kk = 2 * k + 1;
+        for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
+      }
+      if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += win[n] * fr[n] * (2 / M);
+    }
+    const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
+    for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
+  }
+  let peak = 0;
+  for (const v of mix) peak = Math.max(peak, Math.abs(v));
+  if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;
+  return mix;
+}, function domToModel(el) {
+  const ga = (e, n) => e.getAttribute(n) ?? e.getAttribute(n.toLowerCase());
+  const sr = +ga(el, 'sr'), hop = +ga(el, 'hop'), fr = (s) => Math.round(parseFloat(s) * sr / hop);
+  const tracks = [...el.querySelectorAll('track')].map((t) => ({
+    at: parseFloat(ga(t, 'at') || '0'), frames: +ga(t, 'frames'), kind: ga(t, 'kind'), text: ga(t, 'text'),
+    lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
+    groups: [...t.querySelectorAll('g')].map((g) => ({
+      gainDb: +ga(g, 'gainDb'),
+      cos: [...g.querySelectorAll('cosine')].map((c) => ({
+        frame: fr(ga(c, 'at')), off: +ga(c, 'gainOffsetDb'),
+        runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }),
+      })),
+    })),
+    bands: [...t.querySelectorAll('band')].map((b) => ({
+      lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
+      knots: ga(b, 'knots').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
+    })),
+  }));
+  return { sr, hop, samples: +ga(el, 'samples'), tracks };
+});
+]]></script>
+</svg>

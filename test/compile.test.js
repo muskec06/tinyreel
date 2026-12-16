@@ -1,0 +1,60 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { compile, voiceCache, runtimeSource, noteHz, estimateSpeech } from '../src/index.js';
+
+const SRC = `reel 320x180 4s
+rect box 10,10 50x20 fill=#f00
+path p "M0 0 L10 10" stroke=#fff
+move box 0s..1s from=0,20
+color box 1s #f00>#0f0
+draw p 0s..1s
+say 0.5s "Hello there."
+sfx 1s beep
+notes 2s C5,E5,-,G5 0.1s`;
+
+test('compiles picture, motion, subtitles, sound and player', async () => {
+  const r = await compile(SRC, { voice: null });
+  assert.match(r.svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 320 180"/);
+  assert.match(r.svg, /@keyframes k0\{/);
+  assert.match(r.svg, /pathLength="1"/);
+  assert.match(r.svg, /<track [^>]*kind="voice"[^>]*frames="0"/);
+  assert.match(r.svg, /<track [^>]*kind="sfx"[^>]*frames="[1-9]/);
+  assert.match(r.svg, /<track [^>]*kind="notes"/);
+  assert.match(r.svg, />Hello there\.<\/text>/);
+  assert.match(r.svg, /<script><!\[CDATA\[/);
+  assert.equal(r.warnings.length, 1);
+  assert.doesNotThrow(() => new Function(runtimeSource()));
+});
+
+test('subtitle follows the voice length', async () => {
+  const voice = async () => new Float32Array(16000 * 2).map((_, i) => Math.sin(i / 5) * 0.3);
+  const r = await compile(SRC, { voice });
+  assert.match(r.svg, /data-t="0.50..2.50"/);
+  const est = await compile(SRC, { voice: null });
+  assert.match(est.svg, new RegExp(`data-t="0.50..${(0.5 + estimateSpeech('Hello there.')).toFixed(2)}"`));
+});
+
+test('voice tracks are reused by text', async () => {
+  let calls = 0;
+  const voice = async () => { calls++; return new Float32Array(8000).map((_, i) => Math.sin(i / 7) * 0.3); };
+  const first = await compile(SRC, { voice });
+  const again = await compile(SRC.replace('say 0.5s', 'say 1.5s'), { voice, reuse: voiceCache(first.svg) });
+  assert.equal(calls, 1);
+  assert.match(again.svg, /<track [^>]*kind="voice"[^>]*at="1.500s"/);
+});
+
+test('preview has no sound and no script, and loops', async () => {
+  const r = await compile(SRC, { preview: true, voice: null });
+  assert.doesNotMatch(r.svg, /<script|<audio-code/);
+  assert.match(r.svg, /animation-iteration-count:infinite/);
+});
+
+test('notes and every example compile', async () => {
+  assert.equal(Math.round(noteHz('A4')), 440);
+  assert.equal(Math.round(noteHz('C5')), 523);
+  for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel'))) {
+    const r = await compile(readFileSync(`examples/${f}`, 'utf8'), { voice: null });
+    assert.ok(r.stats.bytes > 1000, f);
+  }
+});

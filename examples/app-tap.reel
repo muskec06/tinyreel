@@ -1,0 +1,42 @@
+# Product demo: a tap, a ripple, a toast. Click sound and narration included.
+reel 640x360 7s bg=#eef1f6 poster=4.2 sub=dark
+
+rect phone  250,20 140x300 r=22 fill=#11151c
+rect screen 258,34 124x272 r=14 fill=#ffffff
+text app    320,62 "Sensors" size=13 weight=700 fill=#11151c
+rect card1  268,76 104x46 r=8 fill=#f1f4f9
+text c1a    278,95 "Boiler room" size=10 fill=#5b6475 anchor=start
+text c1b    278,112 "21.4 °C" size=13 weight=700 fill=#11151c anchor=start
+rect card2  268,130 104x46 r=8 fill=#f1f4f9
+text c2a    278,149 "Pump A" size=10 fill=#5b6475 anchor=start
+text c2b    278,166 "running" size=13 weight=700 fill=#1a9e5c anchor=start
+rect btn    268,250 104x34 r=17 fill=#2b6cff
+text btnl   320,271 "Run check" size=12 weight=600 fill=#ffffff
+circle ripple 320,267 22 fill=#2b6cff op=0.35
+circle finger 420,330 14 fill=#11151c op=0.25
+rect toast  264,190 112x40 r=10 fill=#11151c
+text toastl 320,215 "All 12 sensors OK" size=11 fill=#ffffff
+text cap1   120,120 "1. Open the app" size=15 weight=600 fill=#11151c
+text cap2   520,180 "2. One tap" size=15 weight=600 fill=#11151c
+text cap3   520,226 "3. Instant answer" size=15 weight=600 fill=#11151c
+
+fade  phone  0s..0.6s
+move  phone  0s..0.8s from=0,30
+fade  cap1   0.6s..1s
+move  finger 1.2s..2.2s from=0,0 to=-100,-63 ease=inout
+fade  cap2   2s..2.4s
+fade  ripple 0s..0.01s 0..0
+show  ripple 2.3s
+scale ripple 2.3s..2.8s 0.2..2.2
+fade  ripple 2.5s..2.9s 1..0
+color btn    2.3s..2.5s #2b6cff>#1f4fd1
+fade  toast  3s..3.3s
+move  toast  3s..3.4s from=0,24
+fade  cap3   3.4s..3.8s
+fade  finger 3s..3.4s 1..0
+color c2b    5.2s..5.5s #1a9e5c>#2b6cff
+
+say  0.4s "Check every sensor in the plant."
+sfx  2.3s click
+sfx  3.0s success
+say  3.9s "One tap, and the answer is on screen."

@@ -1,0 +1,25 @@
+{
+  "name": "tinyreel",
+  "version": "0.1.0",
+  "description": "Picture, motion, subtitles and sound in one self-contained SVG, written by AI in a few hundred tokens.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./node": "./src/node.js" },
+  "bin": { "tinyreel": "bin/tinyreel.js" },
+  "files": ["src", "bin", "tools", "ai", "spec", "examples"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build-gallery.mjs",
+    "bench": "node tools/bench.mjs --write"
+  },
+  "keywords": ["svg", "video", "audio", "codec", "mdct", "dsl", "llm", "ai", "tokens", "animation", "subtitles", "text-to-video"],
+  "author": "Mustafa Keceli",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/muskec06/tinyreel.git" },
+  "homepage": "https://muskec06.github.io/tinyreel/",
+  "devDependencies": {
+    "js-tiktoken": "^1.0.21",
+    "playwright-core": "^1.57.0"
+  }
+}
