@@ -2,6 +2,7 @@
 
 ## Unreleased
 - `tinyreel share scene.reel`: a playground link that carries the scene (deflate + base64url in the hash, same as the Share button; tools/share.mjs). Gallery scenes: 665–1,985 characters. docs/LANGUAGE.md: an "Open in the playground" link under every still.
+- tools/stagger-savings.mjs also measures `prefix-*` wildcards: 0.24 % of answer tokens, so they were not added (D-036).
 
 ## 0.9.0 — 2026-12-16 (Even fewer tokens)
 - One motion line for many shapes: `fade a,b,c 0s..0.5s stagger=0.2` (each next id 0.2 s later). tools/stagger-savings.mjs: in 439 saved eval answers it would save 825 lines, 8,080 tokens (3.3 %). request-flow uses it (577 → 514 tokens).

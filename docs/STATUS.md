@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-9/02-wildcards](steps/phase-9/02-wildcards.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-9/03-agent-quality](steps/phase-9/03-agent-quality.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8
 
 ## Phases
@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-share-links](steps/phase-9/01-share-links.md) | done | 3c6cbc7 |
-| [02-wildcards](steps/phase-9/02-wildcards.md) | pending | |
+| [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | HASH |
 | [03-agent-quality](steps/phase-9/03-agent-quality.md) | pending | |
 | [04-playground-errors](steps/phase-9/04-playground-errors.md) | pending | |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
@@ -45,8 +45,13 @@ States: pending · partial · done · skipped · deferred
 ## Tried and rejected
 
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
+- Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
 
 ## Handoff notes (last 3)
+
+### phase-9/02-wildcards — done, not added (HASH)
+- Measured: tools/stagger-savings.mjs now also counts runs that name every shape with a common prefix: 135 runs, 665 tokens (0.24 %) on 517 answers; stagger alone 8,676 (3.1 %)
+- Decision: D-036, no wildcards (bar was 1 %); listed in "Tried and rejected" · Next: phase-9/03 agent quality
 
 ### phase-9/01-share-links — done (3c6cbc7)
 - Found: the playground already had a Share button (`#z=` deflate-raw + base64url); this step adds the Node side
@@ -56,8 +61,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-8/05-phase8-gate — done (e20eb81)
 - What exists: docs/reports/2026-12-16-phase-8.md, CHANGELOG/package/CITATION 0.9.0, PROJECT §5 phase 9, docs/steps/phase-9/01..05
 - Decision: release (phase-5/04) still waits for the owner and stays last · Next: phase-9/01 share links
-
-### phase-8/04-reference-page — done (b572f15)
-- What exists: docs/LANGUAGE.md (24 reel blocks, one per command + parts, langs, stagger); tools/language-stills.mjs (`--check` compiles only; else PNG stills at poster= into media/lang/, Pages step); test/language.test.js; README nav link
-- Checked: contact sheet of all 24 stills (fixed a cut-off title: text anchors at the middle by default, now said on the page)
-- Note: phase-8/03 eval-v5 runs in the background; done after this · Next: 03, then 05 gate
