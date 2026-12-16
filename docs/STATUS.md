@@ -36,7 +36,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-share-links](steps/phase-9/01-share-links.md) | done | 3c6cbc7 |
 | [02-wildcards](steps/phase-9/02-wildcards.md) | done (not added) | 72800b9 |
-| [03-agent-quality](steps/phase-9/03-agent-quality.md) | done | HASH |
+| [03-agent-quality](steps/phase-9/03-agent-quality.md) | done | 596952c |
 | [04-playground-errors](steps/phase-9/04-playground-errors.md) | done | fd433e7 |
 | [05-phase9-gate](steps/phase-9/05-phase9-gate.md) | pending | |
 
@@ -49,7 +49,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-9/03-agent-quality — done (HASH)
+### phase-9/03-agent-quality — done (596952c)
 - Found: phase-7 runs kept no scene, so 18 runs were repeated into evals/agent-v2 (agent-eval keeps `reel`, `--dir`); tools/agent-judge.mjs (Sonnet 5.5, 2 frames, rubric) → `judge` in each run; bench/AGENT.md has both tables
 - Result: judge mean 3.56 → 4.22 with frames; GPT 2.67 → 4.56 (titles cut off at the left without frames: `text` centres on x); Gemini 4.11 → 3.78 (one empty run)
 - Spend $0.72 (total $6.99) · Decision: D-037 · Open: warn when text runs off the frame (good phase-10 step)
