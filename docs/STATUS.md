@@ -31,7 +31,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | 721e697 |
 | [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | done | 56830f6 |
 | [04-warnings-table](steps/phase-11/04-warnings-table.md) | done | 9f42fe7 |
-| [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | done | HASH |
+| [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | done | 2a984c4 |
 
 ## Phase 12 — Fewer warnings left
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-11/05-phase11-gate — done (HASH)
+### phase-11/05-phase11-gate — done (2a984c4)
 - What exists: docs/reports/2026-12-16-phase-11.md, CHANGELOG/package/CITATION 0.12.0, PROJECT §5 phase 12, docs/steps/phase-12/01..05; release step lists v0.2.0 … v0.12.0
 - Decision: phase 12 goes after the warnings left in bench/WARNINGS.md; release stays with the owner, last
 
