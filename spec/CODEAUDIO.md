@@ -18,7 +18,7 @@ Sound stored as readable XML inside an SVG. One `<audio-code>` element holds eve
 | element | attributes |
 |---|---|
 | `audio-code` | `sr` sample rate (16000), `hop` M = coefficients per frame (512), `samples` length of the mix |
-| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, clip), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang`. `frames="0"` with `text` = voice not encoded; players may speak it |
+| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, clip), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang` (`voice` names the engine's voice: `en-us` for espeak-ng, `piper:<model>` for Piper; it is a label, decoders ignore it). `frames="0"` with `text` = voice not encoded; players may speak it |
 | `g` | group of up to 16 frames: `at` (first frame), `gainDb` (integer) |
 | `cosine` | one frame: `at`, `gainOffsetDb` (integer), `bins` = runs `start:q,q,…` separated by spaces |
 | `band` | noise envelope for bins `lo..hi`: `knots` = `time:dB` pairs, linear in dB between knots, −90 = silence |

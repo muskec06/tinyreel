@@ -32,7 +32,7 @@ test('compiles picture, motion, subtitles, sound and player', async () => {
 test('subtitle follows the voice length', async () => {
   const voice = async () => new Float32Array(16000 * 2).map((_, i) => Math.sin(i / 5) * 0.3);
   const r = await compile(SRC, { voice });
-  assert.match(r.svg, /data-t="0.50..2.50"/);
+  assert.match(r.svg, /data-t="0.50..2.55"/); // 2 s of voice -> 64 frames of 32 ms = 2.048 s
   const est = await compile(SRC, { voice: null });
   assert.match(est.svg, new RegExp(`data-t="0.50..${(0.5 + estimateSpeech('Hello there.')).toFixed(2)}"`));
 });

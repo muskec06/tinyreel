@@ -2,9 +2,9 @@
  {
   "name": "app-tap",
   "title": "Product demo: a tap, a ripple, a toast. Click sound and narration included.",
-  "bytes": 45729,
+  "bytes": 46835,
   "visualBytes": 5829,
-  "audioBytes": 32343,
+  "audioBytes": 33449,
   "runtimeBytes": 7321,
   "tracks": 4,
   "duration": 7,
@@ -13,9 +13,9 @@
  {
   "name": "data-story",
   "title": "Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)",
-  "bytes": 52835,
+  "bytes": 51588,
   "visualBytes": 5008,
-  "audioBytes": 40272,
+  "audioBytes": 39025,
   "runtimeBytes": 7321,
   "tracks": 3,
   "duration": 8,
@@ -24,12 +24,12 @@
  {
   "name": "hello",
   "title": "A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
-  "bytes": 59983,
-  "visualBytes": 4896,
-  "audioBytes": 47528,
+  "bytes": 60183,
+  "visualBytes": 5124,
+  "audioBytes": 47500,
   "runtimeBytes": 7321,
   "tracks": 3,
-  "duration": 6.6,
+  "duration": 8.2,
   "sourceBytes": 1362
  },
  {
@@ -46,9 +46,9 @@
  {
   "name": "ohms-law",
   "title": "Explainer: a circuit draws itself, current starts to flow, the formula lands.",
-  "bytes": 54978,
+  "bytes": 55732,
   "visualBytes": 6873,
-  "audioBytes": 40548,
+  "audioBytes": 41302,
   "runtimeBytes": 7321,
   "tracks": 3,
   "duration": 9,

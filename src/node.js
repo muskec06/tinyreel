@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
-// Node-only helpers: WAV I/O and the espeak-ng voice backend.
+// Node-only helpers: WAV I/O and the voice backends (espeak-ng, Piper).
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname, basename } from 'node:path';
 import { SR } from './codeaudio.js';
 
 /** Read a 16-bit PCM or 32-bit float WAV; returns mono Float32Array resampled to 16 kHz. */
@@ -62,19 +62,77 @@ export function hasEspeak() {
   return espeak;
 }
 
+/** Trim silence at both ends and peak-normalise to 0.8. */
+export function tidyVoice(x) {
+  let a = 0, b = x.length - 1, peak = 0;
+  while (a < b && Math.abs(x[a]) < 1e-3) a++;
+  while (b > a && Math.abs(x[b]) < 1e-3) b--;
+  x = x.slice(a, b + 1);
+  for (const v of x) peak = Math.max(peak, Math.abs(v));
+  if (peak > 0) for (let i = 0; i < x.length; i++) x[i] *= 0.8 / peak;
+  return x;
+}
+
+function withTmp(fn) {
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-'));
+  try { return fn(join(dir, 'v.wav')); } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 /** espeak-ng voice backend: trimmed, peak-normalised speech at 16 kHz, or null if unavailable. */
 export async function espeakVoice(text, { voice = 'en-us', rate = 150 } = {}) {
   if (!hasEspeak()) return null;
-  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-'));
-  try {
-    const f = join(dir, 'v.wav');
+  return withTmp((f) => {
     execFileSync('espeak-ng', ['-v', voice, '-s', String(rate), '-w', f, '--', text]);
-    let x = readWav(f), a = 0, b = x.length - 1, peak = 0;
-    while (a < b && Math.abs(x[a]) < 1e-3) a++;
-    while (b > a && Math.abs(x[b]) < 1e-3) b--;
-    x = x.slice(a, b + 1);
-    for (const v of x) peak = Math.max(peak, Math.abs(v));
-    if (peak > 0) for (let i = 0; i < x.length; i++) x[i] *= 0.8 / peak;
-    return x;
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+    return tidyVoice(readWav(f));
+  });
+}
+
+/**
+ * Piper (neural, offline) voice backend. `voice="piper:<name>"` picks <name>.onnx next to the
+ * default model (or a path); any other voice name uses the default model.
+ * env: TINYREEL_PIPER_MODEL (default .onnx), TINYREEL_PIPER (binary, default "piper").
+ * run(bin, args, input) is injectable for tests; it must write the WAV named after "-f".
+ */
+export function piperVoice({ env = process.env, run = (bin, args, input) => execFileSync(bin, args, { input, stdio: ['pipe', 'ignore', 'pipe'] }) } = {}) {
+  const bin = env.TINYREEL_PIPER || 'piper', model = env.TINYREEL_PIPER_MODEL;
+  const resolveModel = (voice) => {
+    const name = voice && voice.startsWith('piper:') ? voice.slice(6) : null;
+    if (!name) return model;
+    if (/[\\/]|\.onnx$/.test(name)) return name;
+    return model ? join(dirname(model), `${name}.onnx`) : `${name}.onnx`;
+  };
+  return async (text, { voice, rate = 150 } = {}) => {
+    const m = resolveModel(voice);
+    if (!m) return null;
+    return withTmp((f) => {
+      run(bin, ['-m', m, '-f', f, '--length-scale', (150 / rate).toFixed(3)], text);
+      return tidyVoice(readWav(f));
+    });
+  };
+}
+
+/** Voice name stored in tracks for a Piper model path: "piper:en_US-ljspeech-medium". */
+export const piperName = (model) => `piper:${basename(model).replace(/\.onnx$/, '')}`;
+
+let piperOk;
+function hasPiper(env) {
+  if (piperOk === undefined) { try { execFileSync(env.TINYREEL_PIPER || 'piper', ['--help'], { stdio: 'ignore' }); piperOk = true; } catch { piperOk = false; } }
+  return piperOk;
+}
+
+/**
+ * Pick a voice backend: "piper" | "espeak" | "none" | undefined (auto: Piper if
+ * TINYREEL_PIPER_MODEL is set and the binary runs, else espeak-ng if installed, else none).
+ * Returns { name, voice, defaultVoice } for compile(src, { voice, defaultVoice }).
+ */
+export function selectVoice(want, { env = process.env, has = { piper: () => hasPiper(env), espeak: hasEspeak }, run } = {}) {
+  const piperReady = () => !!env.TINYREEL_PIPER_MODEL && has.piper();
+  const name = want || (piperReady() ? 'piper' : has.espeak() ? 'espeak' : 'none');
+  if (name === 'piper') {
+    if (!env.TINYREEL_PIPER_MODEL) throw new Error('--voice piper needs TINYREEL_PIPER_MODEL=/path/to/voice.onnx');
+    return { name, voice: piperVoice({ env, run }), defaultVoice: piperName(env.TINYREEL_PIPER_MODEL) };
+  }
+  if (name === 'espeak') return { name, voice: espeakVoice, defaultVoice: 'en-us' };
+  if (name === 'none') return { name, voice: null, defaultVoice: 'en-us' };
+  throw new Error(`unknown voice backend "${name}" (espeak, piper or none)`);
 }

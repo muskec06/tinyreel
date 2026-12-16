@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { compile } from '../src/index.js';
+import { selectVoice, piperVoice, piperName, writeWav } from '../src/node.js';
+
+const yes = () => true, no = () => false;
+const PIPER = { TINYREEL_PIPER_MODEL: '/m/en_US-ljspeech-medium.onnx' };
+
+/** Fake piper: records the call and writes a 22.05 kHz tone to the "-f" path. */
+function fakeRun(calls) {
+  return (bin, args, input) => {
+    calls.push({ bin, args, input });
+    const x = new Float32Array(22050 / 2).map((_, i) => 0.5 * Math.sin(i / 5));
+    writeWav(args[args.indexOf('-f') + 1], x, 22050);
+  };
+}
+
+test('backend selection: auto prefers piper, then espeak, then none', () => {
+  assert.equal(selectVoice(undefined, { env: PIPER, has: { piper: yes, espeak: yes } }).name, 'piper');
+  assert.equal(selectVoice(undefined, { env: PIPER, has: { piper: no, espeak: yes } }).name, 'espeak');
+  assert.equal(selectVoice(undefined, { env: {}, has: { piper: yes, espeak: yes } }).name, 'espeak');
+  const none = selectVoice(undefined, { env: {}, has: { piper: no, espeak: no } });
+  assert.equal(none.name, 'none');
+  assert.equal(none.voice, null);
+  assert.equal(selectVoice('espeak', { env: PIPER, has: { piper: yes, espeak: no } }).name, 'espeak');
+  assert.throws(() => selectVoice('piper', { env: {} }), /TINYREEL_PIPER_MODEL/);
+  assert.throws(() => selectVoice('festival', { env: {} }), /unknown voice backend/);
+  assert.equal(selectVoice('piper', { env: PIPER }).defaultVoice, 'piper:en_US-ljspeech-medium');
+  assert.equal(piperName('a/b/x.onnx'), 'piper:x');
+});
+
+test('piper backend: model, rate and resampling to 16 kHz', async () => {
+  const calls = [], voice = piperVoice({ env: { ...PIPER, TINYREEL_PIPER: '/bin/piper' }, run: fakeRun(calls) });
+  const pcm = await voice('Hello.', { voice: 'en-us', rate: 300 });
+  assert.equal(calls[0].bin, '/bin/piper');
+  assert.equal(calls[0].input, 'Hello.');
+  assert.deepEqual(calls[0].args.filter((a) => !a.endsWith('.wav')), ['-m', PIPER.TINYREEL_PIPER_MODEL, '-f', '--length-scale', '0.500']);
+  assert.ok(Math.abs(pcm.length - 8000) < 40, `0.5 s at 16 kHz, got ${pcm.length}`);
+  assert.ok(Math.abs(Math.max(...pcm.map(Math.abs)) - 0.8) < 1e-6, 'peak-normalised');
+  await voice('Hi.', { voice: 'piper:en_GB-alan-low' });
+  assert.equal(calls[1].args[1], '/m/en_GB-alan-low.onnx');
+  await voice('Hi.', { voice: 'piper:./v/x.onnx' });
+  assert.equal(calls[2].args[1], './v/x.onnx');
+  assert.equal(await piperVoice({ env: {}, run: fakeRun([]) })('Hi.', { voice: 'en-us' }), null);
+});
+
+test('compile stores the backend voice name and reuses by it', async () => {
+  const calls = [], v = selectVoice('piper', { env: PIPER, run: fakeRun(calls) });
+  const r = await compile('reel 100x100 2s\nsay 0s "Hi there."', { voice: v.voice, defaultVoice: v.defaultVoice });
+  assert.match(r.svg, /kind="voice"[^>]*voice="piper:en_US-ljspeech-medium"/);
+  assert.equal(calls.length, 1);
+  const est = await compile('reel 100x100 2s\nsay 0s "Hi there."', { voice: null, defaultVoice: v.defaultVoice });
+  assert.match(est.svg, /lang="en-US"/);
+});
+
+test('a rebuild that reuses voice tracks is byte-identical', async () => {
+  const { voiceCache } = await import('../src/index.js');
+  const v = selectVoice('piper', { env: PIPER, run: fakeRun([]) }), src = 'reel 100x100 3s\nsay 0.2s "One line."\nsay 1.5s "Two."';
+  const a = await compile(src, { voice: v.voice, defaultVoice: v.defaultVoice });
+  const b = await compile(src, { voice: null, defaultVoice: v.defaultVoice, reuse: voiceCache(a.svg) });
+  assert.equal(b.svg, a.svg);
+});
+
+test('overlapping voices and voices past the end are warned about', async () => {
+  const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5));
+  const r = await compile('reel 100x100 2.5s\nsay 0s "One."\nsay 1s "Two."', { voice });
+  assert.equal(r.warnings.length, 2);
+  assert.match(r.warnings[0], /^line 3: voice starts at 1.00s while line 2 speaks until 2.05s; move it to 2.2s or later/);
+  assert.match(r.warnings[1], /^line 3: voice ends at 3.05s, after the reel \(2.5s\)/);
+});

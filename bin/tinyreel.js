@@ -3,12 +3,13 @@
 // Copyright (c) 2026 Mustafa Keceli
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
-import { compile, voiceCache, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP } from '../src/index.js';
-import { espeakVoice, readWav, writeWav, hasEspeak } from '../src/node.js';
+import { compile, voiceCache, builtVoice, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP } from '../src/index.js';
+import { selectVoice, readWav, writeWav } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
 
-  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--no-voice]
+  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--voice espeak|piper|none]
+                                          voice default: piper if TINYREEL_PIPER_MODEL is set, else espeak-ng, else none
   tinyreel check <scene.reel>...          parse and validate, print errors as "file:line: ..."
   tinyreel stats <out.svg>                size of picture, sound and player parts
   tinyreel audio <in.wav> [-o track.xml]  encode a WAV file as a codeaudio track
@@ -28,21 +29,24 @@ async function tokenizer() {
 
 async function main() {
   if (cmd === 'build') {
-    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), file = argv[0];
+    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), file = argv[0];
     if (!file) throw new Error('build needs a .reel file');
-    const src = readFileSync(file, 'utf8'), base = dirname(resolve(file));
+    const src = readFileSync(file, 'utf8'), base = dirname(resolve(file)), v = selectVoice(noVoice ? 'none' : want || undefined);
+    const old = reuse && existsSync(reuse) ? readFileSync(reuse, 'utf8') : null, kept = !want && v.name !== 'piper' && old && (builtVoice(old) || '').startsWith('piper:') && builtVoice(old);
+    if (kept) Object.assign(v, { name: `reused ${kept}`, voice: null, defaultVoice: kept }); // keep a Piper-voiced file Piper
     const r = await compile(src, {
       preview,
-      voice: noVoice ? null : espeakVoice,
+      voice: v.voice, defaultVoice: v.defaultVoice,
       clip: async (name) => readWav(resolve(base, name)),
-      reuse: reuse && existsSync(reuse) ? voiceCache(readFileSync(reuse, 'utf8')) : null,
+      reuse: old ? voiceCache(old) : null,
     });
     const dest = out || file.replace(/\.reel$/, preview ? '.preview.svg' : '.svg');
     writeFileSync(dest, r.svg);
     r.warnings.forEach((w) => console.error(`${file}:${w.replace(/^line /, '')}`));
     const s = r.stats;
     console.log(`${dest}  ${kb(s.bytes)}  (picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}) from ${s.sourceBytes} B of .reel`);
-    if (!preview && !noVoice && !hasEspeak() && /^\s*say\b/m.test(src)) console.error('note: espeak-ng not found; voices left to the browser (apt install espeak-ng)');
+    if (!preview && v.name === 'none' && !kept && !noVoice && !want && /^\s*say\b/m.test(src)) console.error('note: no voice engine found; voices left to the browser (apt install espeak-ng, or set TINYREEL_PIPER_MODEL)');
+    else if (!preview && /^\s*say\b/m.test(src)) console.error(`voice: ${v.name}`);
   } else if (cmd === 'check') {
     let bad = 0;
     for (const f of argv) {

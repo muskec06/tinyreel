@@ -108,7 +108,7 @@ The decoder is 60 lines of JavaScript and lives inside every file. Details: [`sp
 
 ```bash
 git clone https://github.com/muskec06/tinyreel && cd tinyreel && npm install
-sudo apt install espeak-ng            # optional: offline voices for `say`
+sudo apt install espeak-ng            # optional: offline voices for `say` (robotic)
 node bin/tinyreel.js build examples/hello.reel -o out/hello.svg
 node bin/tinyreel.js check my-scene.reel        # "file:line: message" errors
 node bin/tinyreel.js stats out/hello.svg        # picture / sound / player sizes
@@ -118,6 +118,18 @@ node tools/render.mjs out/hello.svg -o out/hello.mp4   # frame-exact MP4 (Chrome
 
 Without espeak-ng the build still works: subtitles are timed by an estimate and the player speaks `say` lines with the browser's own voice.
 
+**Natural voice (optional, offline):** [Piper](https://github.com/OHF-Voice/piper1-gpl) runs as a separate program, so its GPL license does not touch tinyreel or your SVGs. The LJSpeech voice is trained on public-domain recordings.
+
+```bash
+pipx install piper-tts                # or: pip install piper-tts
+base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium
+curl -LO $base/en_US-ljspeech-medium.onnx -LO $base/en_US-ljspeech-medium.onnx.json
+export TINYREEL_PIPER_MODEL=$PWD/en_US-ljspeech-medium.onnx
+node bin/tinyreel.js build examples/hello.reel -o out/hello.svg   # picks Piper; --voice espeak|piper|none to choose
+```
+
+Other Piper voices: `say 1s "Hi." voice=piper:en_GB-alan-low` loads `en_GB-alan-low.onnx` from the same folder (check each voice's model card license). Piper is not bit-exact between runs, so rebuild with `--reuse old.svg` to keep voices byte-identical.
+
 ## Use it with an AI
 
 Give your model [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) and ask for a scene. Coding agents (Claude Code, Codex, Cursor) can follow [`AGENTS.md`](AGENTS.md): write, `check`, build, look at a still, render.
@@ -125,7 +137,7 @@ Give your model [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) and ask for a scene
 ## Honest limits
 
 - **Not a compression format.** Sound costs about 6 KB per second as text, roughly three times Opus at similar quality. The point is that it is editable, diffable and lives in the same file.
-- **The voice is only as good as the engine.** espeak-ng is robotic; any engine that returns 16 kHz samples can be plugged in (`compile(src, { voice })`).
+- **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns 16 kHz samples can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
 - **16 kHz.** Fine for speech and effects; music above 8 kHz is cut.
 - **Flat shapes.** No bitmaps, filters or 3D yet.
 

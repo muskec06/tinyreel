@@ -84,12 +84,15 @@ function motionCss(m, name, D) {
   }
 }
 
+/** Browser speech language for a voice name: "piper:en_US-x" -> "en-US". */
+const langOf = (v) => (v.startsWith('piper:') ? (v.slice(6).split('-')[0] || 'en').replace('_', '-') : v);
+
 async function soundPcm(s, opts, warnings) {
   const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
   const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
   switch (s.kind) {
     case 'say': {
-      const pcm = opts.voice ? await opts.voice(a[0], { voice: kw.voice ?? 'en-us', rate: kw.rate ?? 150 }) : null;
+      const pcm = opts.voice ? await opts.voice(a[0], { voice: kw.voice ?? opts.defaultVoice ?? 'en-us', rate: kw.rate ?? 150 }) : null;
       if (!pcm) warnings.push(`line ${ln}: no voice engine; subtitle timed by estimate, voice left to the player`);
       return pcm && scale(pcm);
     }
@@ -109,6 +112,7 @@ async function soundPcm(s, opts, warnings) {
  * opts.clip(name) -> Float32Array at 16 kHz
  * opts.preview: autoplaying loop without sound or script (for <img> embeds)
  * opts.reuse: Map of "text|voice" -> track XML from an earlier build
+ * opts.defaultVoice: voice name for `say` lines without voice= (default "en-us"; e.g. "piper:en_US-ljspeech-medium")
  */
 export async function compile(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [];
@@ -124,12 +128,14 @@ export async function compile(src, opts = {}) {
   // sound tracks + subtitles
   const tracks = [], subs = ast.subs.map((s) => ({ ...s }));
   let soundBytes = 0;
+  const dv = opts.defaultVoice ?? 'en-us', voices = [];
   for (const s of ast.sounds) {
-    const key = s.kind === 'say' ? `${s.args[0]}|${s.kw.voice ?? 'en-us'}|${s.kw.rate ?? 150}` : null;
+    const vname = s.kw.voice ?? dv;
+    const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}` : null;
     const reused = key && opts.reuse && opts.reuse.get(key);
     let dur, xml;
     const attrs = { id: `s${tracks.length}`, kind: s.kind === 'say' ? 'voice' : s.kind, at: `${s.at.toFixed(3)}s` };
-    if (s.kind === 'say') Object.assign(attrs, { text: s.args[0], voice: s.kw.voice ?? 'en-us', rate: s.kw.rate ?? 150 });
+    if (s.kind === 'say') Object.assign(attrs, { text: s.args[0], voice: vname, rate: s.kw.rate ?? 150 });
     if (s.kw.vol !== undefined) attrs.vol = s.kw.vol;
     if (reused) {
       xml = reused.replace(/ at="[^"]*"/, ` at="${s.at.toFixed(3)}s"`);
@@ -139,16 +145,24 @@ export async function compile(src, opts = {}) {
       if (pcm) {
         const tr = encodeTrack(pcm, opts.encode);
         xml = trackToXml(tr, attrs);
-        dur = pcm.length / SR;
+        dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
       } else {
-        xml = trackToXml({ frames: 0, groups: [], bands: [] }, { ...attrs, lang: s.kw.voice ?? 'en-us' });
+        xml = trackToXml({ frames: 0, groups: [], bands: [] }, { ...attrs, lang: langOf(vname) });
         dur = estimateSpeech(s.args[0]);
       }
     }
     tracks.push(xml);
     soundBytes += xml.length;
+    if (s.kind === 'say') voices.push({ ln: s.ln, t0: s.at, t1: s.at + dur });
     if (s.kind === 'say' && s.kw.nosub === undefined && !('nosub' in s.kw) && !s.args.includes('nosub')) subs.push({ t0: s.at, t1: s.at + dur, text: s.args[0] });
   }
+
+  // voices must not talk over each other or past the end
+  voices.sort((a, b) => a.t0 - b.t0).forEach((v, i) => {
+    const p = voices[i - 1];
+    if (p && v.t0 < p.t1 - 0.05) warnings.push(`line ${v.ln}: voice starts at ${v.t0.toFixed(2)}s while line ${p.ln} speaks until ${p.t1.toFixed(2)}s; move it to ${(p.t1 + 0.2).toFixed(1)}s or later`);
+    if (v.t1 > D + 0.05) warnings.push(`line ${v.ln}: voice ends at ${v.t1.toFixed(2)}s, after the reel (${D}s)`);
+  });
 
   // object tree
   const kids = {};
@@ -189,6 +203,9 @@ ${script}
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },
   };
 }
+
+/** Voice name of the first voiced track in an earlier build, e.g. "piper:en_US-ljspeech-medium". */
+export const builtVoice = (svg) => (/<track\b[^>]*kind="voice"[^>]*voice="([^"]+)"[^>]*frames="[1-9]/.exec(svg) || [])[1] || null;
 
 /** Collect "text|voice|rate" -> track XML from an earlier build, for reuse. */
 export function voiceCache(svg) {

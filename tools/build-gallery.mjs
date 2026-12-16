@@ -4,17 +4,22 @@
 //
 // Build every examples/*.reel into docs/gallery/: a full SVG (sound + player)
 // and a looping preview SVG for README images. Existing voice tracks are reused,
-// so rebuilding without espeak-ng keeps the voices.
+// so rebuilding without espeak-ng keeps the voices. Backend: TINYREEL_VOICE=espeak|piper|none
+// (default: Piper if TINYREEL_PIPER_MODEL is set, else espeak-ng).
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
-import { compile, voiceCache } from '../src/index.js';
-import { espeakVoice, readWav } from '../src/node.js';
+import { compile, voiceCache, builtVoice } from '../src/index.js';
+import { selectVoice, readWav } from '../src/node.js';
 
 mkdirSync('docs/gallery', { recursive: true });
+const v = selectVoice(process.env.TINYREEL_VOICE || undefined);
+console.log(`voice backend: ${v.name} (${v.defaultVoice})`);
 const index = [];
 for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel')).sort()) {
   const name = f.replace(/\.reel$/, ''), src = readFileSync(`examples/${f}`, 'utf8'), out = `docs/gallery/${name}.svg`;
   const reuse = existsSync(out) ? voiceCache(readFileSync(out, 'utf8')) : null;
-  const full = await compile(src, { voice: espeakVoice, reuse, clip: async (p) => readWav(`examples/${p}`) });
+  // A gallery voiced by Piper stays Piper when rebuilt on a machine without it (tracks are reused).
+  const old = existsSync(out) && builtVoice(readFileSync(out, 'utf8')), kept = v.name !== 'piper' && old && old.startsWith('piper:') && old;
+  const full = await compile(src, { voice: kept ? null : v.voice, defaultVoice: kept || v.defaultVoice, reuse, clip: async (p) => readWav(`examples/${p}`) });
   const prev = await compile(src, { preview: true, voice: null });
   writeFileSync(out, full.svg);
   writeFileSync(`docs/gallery/${name}.preview.svg`, prev.svg);
