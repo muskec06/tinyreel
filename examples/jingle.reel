@@ -1,4 +1,4 @@
-# Music without a voice: a melody, a chord and an equalizer that follows them.
+# Music without a voice: a melody, a chord, a drum beat and an equalizer that follows them.
 reel 640x360 5s bg=#120d24 poster=2.2 audio=music
 
 text title 300,72 "build passed" size=30 weight=700 fill=#f4f0ff
@@ -28,6 +28,6 @@ scale done 2.1s..2.5s 0.3..1 ease=back
 draw  tick 2.4s..2.8s
 
 notes 0.2s C5,E5,G5,C6,-,G5,C6 0.2s wave=tri
-tone  1.7s C4 0.9s wave=sine vol=0.5
-tone  1.7s G4 0.9s wave=sine vol=0.4
+tone  1.7s C4+E4+G4 0.9s wave=sine vol=0.6
+drums 1.6s..4.6s "khsh" bpm=120 vol=0.7
 sfx   2.4s success

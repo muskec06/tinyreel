@@ -5,7 +5,7 @@
 
 export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image'];
 export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type'];
-export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'clip'];
+export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
 
 function tokenize(line, ln) {
   const out = [];
@@ -72,7 +72,8 @@ export function parse(src) {
       motions.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
     } else if (SOUNDS.includes(cmd)) {
       need(2, 'a start time and an argument');
-      sounds.push({ kind: cmd, at: num(pos[0], ln, 'time'), args: pos.slice(1), kw, ln });
+      const [at, until] = cmd === 'drums' && String(pos[0]).includes('..') ? span(pos[0], ln) : [num(pos[0], ln, 'time'), null];
+      sounds.push({ kind: cmd, at, until, args: pos.slice(1), kw, ln });
     } else if (cmd === 'sub') {
       need(2, 'a time span and a "text"');
       const [t0, t1] = span(pos[0], ln);

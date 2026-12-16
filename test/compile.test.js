@@ -99,3 +99,15 @@ test('lenient fade/scale: one value goes from 1 to it, one time is an instant', 
   const { svg: old } = await compile('reel 200x100 2s\nrect a 0,0 9x9\nfade a 0s..1s', { voice: null });
   assert.match(old, /\{0%\{opacity:0\}/, 'no value keeps 0..1');
 });
+
+test('music: chords in tone/notes, drums fill their span', async () => {
+  const { chord, drums, tone, noteHz } = await import('../src/index.js');
+  assert.deepEqual(chord('A4', 0.2, 'sine', 0.45), tone(noteHz('A4'), 0.2, 'sine', 0.45), 'one note = the old tone');
+  const c = chord('C4+E4+G4', 0.2, 'sine', 0.45);
+  assert.ok(Math.max(...c.map(Math.abs)) < 0.45 * 3 / Math.sqrt(3) + 1e-6);
+  assert.equal(drums('k.s.', 0.25, 2).length, Math.round((6 * 0.25 + 0.2) * 16000), 'last hit (snare, 0.2 s) ends the buffer');
+  assert.throws(() => drums('kx', 0.25), /unknown drum "x"/);
+  const r = await compile('reel 200x100 4s audio=music\ndrums 0s..2s "khsh" bpm=120\ntone 1s C4+G4 0.5', { voice: null });
+  assert.match(r.svg, /kind="drums" at="0\.000s"/);
+  assert.match(r.svg, /kind="drums"[^>]*frames="5[0-9]"/, "two bars of 1 s: 1.8 s of sound");
+});

@@ -65,7 +65,7 @@ One scene can carry several languages: `reel … langs=tr,de`, then `tr="…" de
 
 ### Sound
 
-Voice, effects (`sfx chime`), notes (`notes 2s C5,E5,G5`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs):
+Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats (`drums 1s..5s "khsh"`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs):
 
 | | |
 |:-:|:-:|
@@ -86,7 +86,7 @@ Voice, effects (`sfx chime`), notes (`notes 2s C5,E5,G5`) and audio files (`clip
 
 The decoder is 60 lines of JavaScript and lives inside every file. Details: [`spec/CODEAUDIO.md`](spec/CODEAUDIO.md).
 
-**Size vs quality:** `reel … audio=small|speech|music` picks an encoder preset; the format stays the same. Measured by `node tools/quality.mjs` in [`bench/QUALITY.md`](bench/QUALITY.md): `small` saves about a third of the voice bytes for +0.5 dB band error, `music` halves the error on notes.
+**Size vs quality:** `reel … audio=small|speech|music` picks an encoder preset; the format stays the same. Measured by `node tools/quality.mjs` in [`bench/QUALITY.md`](bench/QUALITY.md): `small` saves about a third of the voice bytes for +0.5 dB band error, `music` halves the error on notes and chords; drums stay the hardest (6.9 dB).
 
 ## Gallery
 
@@ -95,7 +95,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | | |
 |:-:|:-:|
 | <a href="https://muskec06.github.io/tinyreel/media/ohms-law.mp4"><img src="https://muskec06.github.io/tinyreel/media/ohms-law.jpg" width="400" alt="Ohm's law explainer: a circuit draws itself"></a><br>**Explainer**: a circuit draws itself, current flows · [`.reel`](examples/ohms-law.reel) · [SVG](docs/gallery/ohms-law.svg) | <a href="https://muskec06.github.io/tinyreel/media/app-tap.mp4"><img src="https://muskec06.github.io/tinyreel/media/app-tap.jpg" width="400" alt="App demo: a tap, a ripple and a toast"></a><br>**Product demo**: tap, ripple, toast, click · [`.reel`](examples/app-tap.reel) · [SVG](docs/gallery/app-tap.svg) |
-| <a href="https://muskec06.github.io/tinyreel/media/data-story.mp4"><img src="https://muskec06.github.io/tinyreel/media/data-story.jpg" width="400" alt="Bar chart growing quarter by quarter"></a><br>**Data story**: bars grow, the narrator gives the number · [`.reel`](examples/data-story.reel) · [SVG](docs/gallery/data-story.svg) | <a href="https://muskec06.github.io/tinyreel/media/jingle.mp4"><img src="https://muskec06.github.io/tinyreel/media/jingle.jpg" width="400" alt="Equalizer bars and a check mark"></a><br>**Music**: a melody and a chord written as notes · [`.reel`](examples/jingle.reel) · [SVG](docs/gallery/jingle.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/data-story.mp4"><img src="https://muskec06.github.io/tinyreel/media/data-story.jpg" width="400" alt="Bar chart growing quarter by quarter"></a><br>**Data story**: bars grow, the narrator gives the number · [`.reel`](examples/data-story.reel) · [SVG](docs/gallery/data-story.svg) | <a href="https://muskec06.github.io/tinyreel/media/jingle.mp4"><img src="https://muskec06.github.io/tinyreel/media/jingle.jpg" width="400" alt="Equalizer bars and a check mark"></a><br>**Music**: a melody, a chord and a drum beat written as text · [`.reel`](examples/jingle.reel) · [SVG](docs/gallery/jingle.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/request-flow.mp4"><img src="https://muskec06.github.io/tinyreel/media/request-flow.jpg" width="400" alt="A request travels from user to server to database"></a><br>**Diagram**: a request flows through icons · [`.reel`](examples/request-flow.reel) · [SVG](docs/gallery/request-flow.svg) | <a href="https://muskec06.github.io/tinyreel/media/greeting.mp4"><img src="https://muskec06.github.io/tinyreel/media/greeting.jpg" width="400" alt="Greeting in three languages"></a><br>**Languages**: one scene, English, Turkish and German · [`.reel`](examples/greeting.reel) · [SVG](docs/gallery/greeting.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/hello.mp4"><img src="https://muskec06.github.io/tinyreel/media/hello.jpg" width="400" alt="A board wakes up and says hello"></a><br>**Hello**: a board wakes up and says hello · [`.reel`](examples/hello.reel) · [SVG](docs/gallery/hello.svg) | <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.jpg" width="400" alt="Banner: shapes become a waveform"></a><br>**Banner**: the loop at the top of this page · [`.reel`](examples/banner.reel) · [SVG](docs/gallery/banner.svg) |
 
@@ -112,10 +112,10 @@ What a model has to write for the same scene. The right column is the compiler's
 | data-story | 651 | 1,894 | 2.9× | 50.4 KB |
 | greeting | 371 | 1,261 | 3.4× | 39.0 KB |
 | hello | 579 | 2,063 | 3.6× | 58.8 KB |
-| jingle | 671 | 2,248 | 3.4× | 33.7 KB |
+| jingle | 679 | 2,248 | 3.3× | 47.0 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.4 KB |
 | request-flow | 577 | 2,461 | 4.3× | 56.8 KB |
-| **total** | **5,130** | **18,299** | **3.6×** | |
+| **total** | **5,138** | **18,299** | **3.6×** | |
 
 **Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 152 of 160 answers compile, all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. Both runs: $3.30 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`.
 

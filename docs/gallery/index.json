@@ -144,14 +144,14 @@
  },
  {
   "name": "jingle",
-  "title": "Music without a voice: a melody, a chord and an equalizer that follows them.",
-  "bytes": 34559,
+  "title": "Music without a voice: a melody, a chord, a drum beat and an equalizer that follows them.",
+  "bytes": 48122,
   "visualBytes": 5477,
-  "audioBytes": 21525,
+  "audioBytes": 35088,
   "runtimeBytes": 7321,
   "tracks": 4,
   "duration": 5,
-  "sourceBytes": 1383
+  "sourceBytes": 1405
  },
  {
   "name": "ohms-law",

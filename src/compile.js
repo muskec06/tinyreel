@@ -6,7 +6,7 @@
 
 import { parse, num, pair, span } from './parse.js';
 import { SR, HOP, PRESETS, encodeTrack, trackToXml } from './codeaudio.js';
-import { sfx, tone, notes, noteHz } from './synth.js';
+import { sfx, tone, notes, chord, drums, noteHz } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
 
@@ -180,7 +180,11 @@ async function soundPcm(s, opts, warnings) {
       return pcm && scale(pcm);
     }
     case 'sfx': return scale(sfx(a[0]));
-    case 'tone': return scale(tone(noteHz(a[0]), num(a[1] ?? 0.3, ln), kw.wave ?? 'sine', 0.45));
+    case 'tone': return scale(chord(a[0], num(a[1] ?? 0.3, ln), kw.wave ?? 'sine', 0.45));
+    case 'drums': {
+      const step = 30 / num(kw.bpm ?? 120, ln), len = String(a[0]).replace(/\s+/g, '').length * step;
+      return scale(drums(a[0], step, s.until == null ? 1 : Math.max(1, Math.floor((s.until - s.at) / len + 1e-9))));
+    }
     case 'notes': return scale(notes(String(a[0]).split(','), num(a[1] ?? 0.2, ln), kw.wave ?? 'tri', 0.4));
     case 'clip': {
       if (!opts.clip) throw new Error(`line ${ln}: clip needs a file loader (CLI or playground drop)`);

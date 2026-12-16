@@ -8,7 +8,7 @@
 // 40 dB of the frame's loudest band (silent frames skipped). Lower is better; 0 = same band energies.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
-import { PRESETS, SR, HOP as M, mdct, encodeTrack, trackToXml, xmlToModel, decodeModel, notes, sfx } from '../src/index.js';
+import { PRESETS, SR, HOP as M, mdct, encodeTrack, trackToXml, xmlToModel, decodeModel, notes, sfx, drums } from '../src/index.js';
 import { readWav } from '../src/node.js';
 import { voiceData } from './explainers.mjs';
 
@@ -42,6 +42,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const sources = [
     ['voice (hello, Piper, decoded once)', voiceData(readFileSync('docs/gallery/hello.svg', 'utf8')).pcm],
     ['notes (tri melody)', notes('C5,E5,G5,C6,-,G5,E5,C5'.split(','), 0.2, 'tri', 0.4)],
+    ['chords (C+E+G, F+A+C, G+B+D)', notes(['C4+E4+G4', 'F4+A4+C5', 'G4+B4+D5'], 0.5, 'tri', 0.4)],
+    ['drums (khsh x4, 120 bpm)', drums('khsh', 0.25, 4)],
     ['sfx chime', sfx('chime')], ['sfx whoosh', sfx('whoosh')],
     ...args.filter((a) => a.endsWith('.wav')).map((f) => [basename(f), readWav(f)]),
   ];

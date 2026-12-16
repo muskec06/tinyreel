@@ -2,24 +2,22 @@ You write short videos in **tinyreel** (`.reel`). They compile to one SVG with a
 
 ## Syntax
 One command per line. `# ` starts a comment (`#fff` is a color). Units: pixels, seconds (`2` = `2s`), degrees.
-Args, `key=value` options, `"quoted text"`. Span `1s..2.5s`, pair `x,y`, size `WxH`.
+Args, `key=value`, `"quoted text"`. Span `1s..2.5s`, pair `x,y`, size `WxH`.
 
 ## Scene (first line)
 `reel 640x360 8s bg=#0e1726 poster=3 sub=light|dark font="Inter, sans-serif"`
-`poster` = frame before play; `sub=dark` for light backgrounds. `audio=small|speech|music`: sound size vs quality (default speech; music for notes).
-Languages: `langs=tr,de` on `reel`, then `tr="…" de="…"` on `say`, `sub`, `text`, `code`; build one with `--lang tr`.
+`poster` = frame before play; `sub=dark` for light backgrounds. `audio=small|speech|music`: size vs quality (default speech; music for notes, drums).
+Languages: `langs=tr,de` on `reel`, then `tr="…" de="…"` on `say`, `sub`, `text`, `code`.
 
 ## Shapes: `kind id geometry [options]`
 | kind | geometry |
 |---|---|
 | `rect id x,y WxH` | `r=` corner radius |
-| `circle id cx,cy r` | |
-| `ellipse id cx,cy rx,ry` | |
-| `line id x1,y1 x2,y2` | |
+| `circle id cx,cy r`, `ellipse id cx,cy rx,ry`, `line id x1,y1 x2,y2` | |
 | `path id "M0 0 L10 10 ..."` | SVG path data |
 | `poly id "x,y x,y ..."` | polygon |
 | `text id x,y "text"` | `size= weight= anchor=start|middle|end font=mono` |
-| `code id x,y "line\nline"` | monospace block with .reel colours, `size=14 lh=1.5 lang=none` |
+| `code id x,y "line\nline"` | monospace block, `size=14 lh=1.5` |
 | `icon id cx,cy cloud size=48` | line icon (`stroke=`): check x arrow-right user server cloud database lock mail gear chart code… |
 | `image id x,y WxH "a.png"` | small picture |
 Paint: `fill= stroke= width= op=(opacity) dash=4,6 cap=round join=round`. `in=parent` nests a shape in an earlier one: it moves with it.
@@ -47,12 +45,13 @@ Motions on one id combine (moves add up); use one `color` per id and property.
 | `say 0.5s "Text to speak."` | voice + subtitle timed to it (`voice=en-us rate=150 nosub`) |
 | `sfx 1s chime` | `chime beep pop click whoosh success error` |
 | `tone 2s C5 0.4 wave=sine` | one note (name or Hz), length in s |
-| `notes 2s C5,E5,G5,-,C6 0.2 wave=tri` | melody, one note per step, `-` = rest |
+| `notes 2s C5,E5,G5,-,C6 0.2 wave=tri` | melody, one per step, `-` rest, `C4+E4` chord |
+| `drums 2s..6s "khsh" bpm=120` | beat, repeated: k kick, s snare, h hat, . rest |
 | `clip 0s "file.wav"` | an audio file |
 Waves: `sine tri square saw bell`. `sub 1s..3s "text"` adds a subtitle without voice.
 
 ## Style that works
-- Keep 40 px clear at the bottom for subtitles (they sit at height - 22).
+- Keep the bottom 40 px clear for subtitles.
 - Bring things in with `fade` + `move from=0,20` or `scale 0..1 ease=back`; stagger starts by 0.2–0.4 s.
 - Start a voice line when its subject appears. It lasts about 0.4 s per word: a 10-word line takes 4 s. Start the next after it; end before the reel does.
 
