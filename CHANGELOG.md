@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — 2026-12-16 (Catch what frames catch)
 - npm package: only the tools users run (render, share, shot3d, split) plus docs/LANGUAGE.md; 51 → 38 files, 96.8 → 81.7 kB. Tested by installing the tarball into an empty folder.
 - A centred `text` that runs past an edge but fits when anchored at that side is anchored there, with a note (99 texts in 23 saved answers, mostly titles at a left margin); other texts past the frame are warnings with the fix. tools/warning-counts.mjs counts each warning kind over saved answers and agent runs.
 - Warning when nothing can be seen at the poster frame (every shape faded, hidden or scaled to 0), or when a scene has no shapes at all. 10 saved answers and 1 agent run get it; the frames checked were empty. Saved short answers without warnings: 404 → 395.

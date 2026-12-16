@@ -4,3 +4,8 @@
 - What exists: `offFrame()` in src/compile.js (uses textLines; left/right/top/bottom, anchor hint); test in test/compile.test.js; tools/warning-counts.mjs (warning kinds over saved answers + agent runs, `--show kind`)
 - Measured: 23 of 523 compiling answers warn (mostly GPT titles at x≈30–90); gallery and LANGUAGE.md: none · Decision: D-038
 - Next: phase-10/02 empty poster (warning-counts already has the `empty-poster` kind)
+
+### phase-10/02-empty-frame — done (147b0b9)
+- What exists: `emptyPoster()` in src/compile.js; "no shapes" warning; tests in test/compile.test.js; LANGUAGE.md `sub` block got an icon
+- Measured (tools/warning-counts.mjs): 10 saved answers + 1 agent run; 4 rendered and checked, 3 empty; the 4th (poster on a part boundary) led to the 0.05 s look-back · Decision: D-039
+- Next: phase-10/03 re-score (EVAL.md / AGENT.md not rewritten yet)
