@@ -36,7 +36,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-off-frame-text](steps/phase-10/01-off-frame-text.md) | done | c87d6a2 |
-| [02-empty-frame](steps/phase-10/02-empty-frame.md) | done | HASH |
+| [02-empty-frame](steps/phase-10/02-empty-frame.md) | done | 147b0b9 |
 | [03-rescore](steps/phase-10/03-rescore.md) | pending | |
 | [04-package-check](steps/phase-10/04-package-check.md) | pending | |
 | [05-phase10-gate](steps/phase-10/05-phase10-gate.md) | pending | |
@@ -50,7 +50,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-10/02-empty-frame — done (HASH)
+### phase-10/02-empty-frame — done (147b0b9)
 - What exists: `emptyPoster()` in src/compile.js; "no shapes" warning; tests in test/compile.test.js; LANGUAGE.md `sub` block got an icon
 - Measured (tools/warning-counts.mjs): 10 saved answers + 1 agent run; 4 rendered and checked, 3 empty; the 4th (poster on a part boundary) led to the 0.05 s look-back · Decision: D-039
 - Next: phase-10/03 re-score (EVAL.md / AGENT.md not rewritten yet)
