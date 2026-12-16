@@ -47,6 +47,7 @@ function stripComment(s) {
 }
 
 const r6 = (v) => +v.toFixed(6);
+const TRANSITIONS = ['fade', 'slide', 'wipe'];
 const r1 = (v) => +v.toFixed(1);
 
 /**
@@ -85,6 +86,21 @@ export function parse(src) {
     if (t > part.len + 1e-6 && !warnings.at(-1)?.startsWith(`line ${ln}:`)) warnings.push(`line ${ln}: ${t}s is after the end of part "${part.name}" (${part.len}s long)`);
     return r6(t + part.t0);
   };
+  // `part … in=fade|slide|wipe`: the part's own shapes come in over 0.4 s (wipe: a cover in the background colour slides away)
+  const closePart = () => {
+    if (!part?.in) return;
+    const T = (a, b) => `${r6(part.t0 + a)}s..${r6(part.t0 + b)}s`, add = (kind, id, args, kw = {}) => motions.push({ kind, id, args, kw, ln: part.ln });
+    if (part.in === 'wipe') {
+      const id = `_part${parts.length}_wipe`;
+      if (ids.has(id)) throw new Error(`line ${part.ln}: id "${id}" is taken by the wipe`);
+      ids.add(id); part.ids.push(id);
+      objects.push({ kind: 'rect', id, args: ['0,0', `${scene.w}x${scene.h}`], kw: { fill: scene.bg }, ln: part.ln });
+      add('move', id, [T(0, 0.5)], { to: `${scene.w},0`, ease: 'inout' });
+    } else for (const id of part.tops) {
+      add('fade', id, [T(0, 0.4)]);
+      if (part.in === 'slide') add('move', id, [T(0, 0.4)], { from: `${Math.round(scene.w / 10)},0` });
+    }
+  };
   const shift = (s, ln) => (!part ? s : String(s).includes('..') ? span(s, ln).map((t) => `${local(t, ln)}s`).join('..') : `${local(num(s, ln, 'time'), ln)}s`);
   src.split(/\r?\n/).forEach((raw, i) => {
     const ln = i + 1, line = stripComment(raw).trim();
@@ -98,8 +114,10 @@ export function parse(src) {
       scene = { w, h, dur: pos[1] === 'auto' ? 'auto' : num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: String(kw.sub ?? '').split(',').includes('dark') ? 'dark' : 'light', words: String(kw.sub ?? '').split(',').includes('words'), audio: kw.audio ?? 'speech', lang: kw.lang ?? 'en', langs: kw.langs ? String(kw.langs).split(',') : [], ln };
     } else if (cmd === 'part') {
       need(1, 'a length, e.g. part 8s intro');
+      if (kw.in !== undefined && !TRANSITIONS.includes(kw.in)) throw new Error(`line ${ln}: part in=${kw.in}: use ${TRANSITIONS.join(', ')}`);
+      closePart();
       const t0 = part ? r6(part.t0 + part.len) : 0;
-      part = { t0, len: num(pos[0], ln, 'length'), name: pos[1] ?? `${parts.length + 1}`, ln, ids: [] };
+      part = { t0, len: num(pos[0], ln, 'length'), name: pos[1] ?? `${parts.length + 1}`, ln, ids: [], tops: [], in: kw.in };
       parts.push(part);
     } else if (SHAPES.includes(cmd)) {
       need(2, 'an id and a position');
@@ -107,7 +125,7 @@ export function parse(src) {
       if (!/^[A-Za-z_][\w-]*$/.test(pos[0])) throw new Error(`line ${ln}: bad id "${pos[0]}"`);
       ids.add(pos[0]);
       if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object`);
-      if (part) { part.ids.push(pos[0]); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
+      if (part) { part.ids.push(pos[0]); if (!kw.in) part.tops.push(pos[0]); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
       objects.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
       if (cmd === 'chart') for (const c of chartParts(pos[0], pos.slice(1), kw, ln)) {
         if (ids.has(c.id)) throw new Error(`line ${ln}: duplicate id "${c.id}" (chart parts are ${pos[0]}-1, ${pos[0]}-l1, ${pos[0]}-v1, ${pos[0]}-axis)`);
@@ -132,6 +150,7 @@ export function parse(src) {
     }
   });
   if (!scene) throw new Error('line 1: a scene must start with "reel WxH duration"');
+  closePart();
   const end = parts.length ? r6(part.t0 + part.len) : 0;
   if (scene.dur === 'auto') {
     if (!parts.length) throw new Error(`line ${scene.ln}: duration "auto" needs part lines, e.g. part 8s intro`);

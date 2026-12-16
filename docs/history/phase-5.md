@@ -10,3 +10,8 @@
 - What exists: `chart id x,y WxH bars|line 1,2,3 labels= values=` expands in src/parse.js into plain shapes `id-1…`, `id-l1…`, `id-v1…`, `id-axis`; `scale` grows a bar from its base by default
 - data-story rewritten: 651 → 407 tokens; bench total 4.2× (now with passwords); prompt 1,299 tokens (trimmed clip row, wording)
 - Decision: D-026 · Open: prompt trimmed twice without a new eval run; one cheap run is worth doing in 03
+
+### phase-5/03-word-highlight — done (8e66f83)
+- What exists: `sub=words` / `sub=dark,words` (syllable timing, step-end fill keyframe per word, ~300 B/s in `npm run bench`); subtitles wider than the frame wrap; a subtitle ends when the next starts; passwords.reel uses words
+- Prompt 1,299 tokens; v4 check with Qwen 3.8 Flash: 19/20 valid, 18 clean (v3 20/20; the miss ran out of thinking tokens). Spend total $3.92
+- README headline 4.8× (nine scenes, bench) and launch drafts refreshed · Decision: D-027 · Old gallery SVGs unchanged

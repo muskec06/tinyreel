@@ -107,3 +107,16 @@ test('a subtitle ends when the next one starts', async () => {
   assert.match(r.svg, /data-t="1\.00\.\.2\.85">one/);
   assert.match(r.svg, /data-t="3\.00\.\.5\.00">two/);
 });
+
+test('part in=fade|slide|wipe: the part comes in over 0.4 s; files without it are unchanged', () => {
+  const a = parse('reel 200x100 auto bg=#111\npart 2s a\nrect x 0,0 9x9\npart 3s b in=slide\nrect y 0,0 9x9\ntext t 5,5 "k" in=y\npart 2s c in=wipe\ncircle z 5,5 3');
+  const m = a.motions.map((m) => `${m.kind} ${m.id} ${m.args[0]}${m.kw.from ? ` from=${m.kw.from}` : ''}${m.kw.to ? ` to=${m.kw.to}` : ''}`);
+  assert.ok(m.includes('fade y 2s..2.4s'));
+  assert.ok(m.includes('move y 2s..2.4s from=20,0'));
+  assert.ok(!m.some((x) => /^(fade|move) t /.test(x))); // children move with their parent
+  assert.ok(m.includes('move _part3_wipe 5s..5.5s to=200,0'));
+  const w = a.objects.find((o) => o.id === '_part3_wipe');
+  assert.deepEqual([w.args, w.kw.fill], [['0,0', '200x100'], '#111']);
+  assert.equal(a.objects.at(-1).id, '_part3_wipe'); // drawn over the part's shapes
+  assert.throws(() => parse('reel 9x9 auto\npart 1s a in=zoom'), /use fade, slide, wipe/);
+});

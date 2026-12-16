@@ -6,9 +6,9 @@ Args, `key=value`, `"quoted text"`. Span `1s..2.5s`, pair `x,y`, size `WxH`.
 
 ## Scene (first line)
 `reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words`
-`poster`: still frame; `sub=dark` on light backgrounds, `words` lights the spoken word. `audio=small|speech|music`: size vs quality (default speech; music for notes, drums).
+`poster`: still frame; `sub=dark` on light backgrounds, `words` lights the spoken word. `audio=small|speech|music` (music for notes, drums).
 Languages: `langs=tr,de` on `reel`, then `tr="…" de="…"` on `say`, `sub`, `text`, `code`.
-Over 15 s: `reel 640x360 auto`, then `part 8s name` lines: in a part, times start at 0 and its shapes show only in it (shared ones go before the first part).
+Over 15 s: `reel 640x360 auto`, then `part 8s name [in=fade|slide|wipe]` lines: in a part, times start at 0 and its shapes show only in it (shared ones: before the first part).
 
 ## Shapes: `kind id geometry [options]`
 | kind | geometry |
@@ -53,7 +53,7 @@ Waves: `sine tri square saw bell`. `sub 1s..3s "text"`: subtitle, no voice.
 ## Style that works
 - Keep the bottom 40 px clear (subtitles).
 - Bring things in with `fade` + `move from=0,20` or `scale 0..1 ease=back`; stagger by 0.2–0.4 s.
-- Start a voice line when its subject appears. It lasts about 0.4 s per word: a 10-word line takes 4 s. Start the next after it; end before the reel.
+- Start a voice line when its subject appears; it lasts about 0.4 s per word (10 words: 4 s). Start the next after it; end before the reel.
 
 ## Example
 ```

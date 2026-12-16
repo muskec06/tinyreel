@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **4.8× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.0× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -61,7 +61,7 @@ type  src   0.2s..3s cursor           # code typed letter by letter
 say 0.4s "Hello. This little scene is a single SVG file."
 ```
 
-Longer videos come in parts: `reel 640x360 auto`, then `part 8s intro` lines. Inside a part every time starts at 0 and its shapes show only during it, so a model never adds up seconds ([`passwords.reel`](examples/passwords.reel), 36 s in four parts).
+Longer videos come in parts: `reel 640x360 auto`, then `part 8s intro` lines. Inside a part every time starts at 0 and its shapes show only during it, so a model never adds up seconds; `part 9s login in=slide` (or `fade`, `wipe`) brings a part in ([`passwords.reel`](examples/passwords.reel), 36 s in four parts).
 
 One scene can carry several languages: `reel … langs=tr,de`, then `tr="…" de="…"` on `say`, `sub`, `text` and `code` lines, and `tinyreel build --lang tr`. Each language gets its own voice ([`greeting.reel`](examples/greeting.reel): [English](https://muskec06.github.io/tinyreel/media/greeting.mp4) · [Türkçe](https://muskec06.github.io/tinyreel/media/greeting.tr.mp4) · [Deutsch](https://muskec06.github.io/tinyreel/media/greeting.de.mp4)).
 
@@ -118,9 +118,9 @@ What a model has to write for the same scene. The right column is the compiler's
 | hello | 579 | 2,063 | 3.6× | 59.9 KB |
 | jingle | 679 | 2,248 | 3.3× | 54.1 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 54.8 KB |
-| passwords (36 s, parts, `sub=words`) | 1,527 | 12,235 | 8.0× | 207.9 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,642 | 8.9× | 211.8 KB |
 | request-flow | 577 | 2,461 | 4.3× | 60.2 KB |
-| **total** | **6,421** | **30,615** | **4.8×** | |
+| **total** | **6,430** | **32,022** | **5.0×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
