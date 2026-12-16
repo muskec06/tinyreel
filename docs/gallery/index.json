@@ -13,13 +13,13 @@
  {
   "name": "app-tap",
   "title": "Product demo: a tap, a ripple, a toast. Click sound and narration included.",
-  "bytes": 49434,
-  "visualBytes": 5829,
+  "bytes": 49438,
+  "visualBytes": 5831,
   "audioBytes": 35416,
   "runtimeBytes": 7953,
   "tracks": 4,
-  "duration": 7,
-  "sourceBytes": 1736
+  "duration": 7.4,
+  "sourceBytes": 1738
  },
  {
   "name": "atom-3d",

@@ -9,3 +9,8 @@
 - What exists: `emptyPoster()` in src/compile.js; "no shapes" warning; tests in test/compile.test.js; LANGUAGE.md `sub` block got an icon
 - Measured (tools/warning-counts.mjs): 10 saved answers + 1 agent run; 4 rendered and checked, 3 empty; the 4th (poster on a part boundary) led to the 0.05 s look-back · Decision: D-039
 - Next: phase-10/03 re-score (EVAL.md / AGENT.md not rewritten yet)
+
+### phase-10/03-rescore — done (7e84a4d)
+- Found: off-frame text hit 99 texts in 23 answers, nearly all long videos (titles at x≈40 left centred; rendered GPT tutorial: "01 Edit a file" cut off)
+- Changed: offFrame() anchors such texts (anchor=start/end + note) when they then fit; gallery unchanged; tests updated (D-040)
+- Re-scored, no spend: short clean 404 → 395 (empty posters), long 30 → 30; EVAL.md, AGENT.md, NOTES, README rewritten · Next: phase-10/04 package check

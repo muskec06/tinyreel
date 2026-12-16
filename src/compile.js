@@ -305,7 +305,30 @@ function localize(ast, lang, voiceFor) {
   }
 }
 
+/** A voice that ends at most this many seconds after the reel lengthens it (D-042); further is a warning. */
+export const LATE_VOICE = 1.5;
+
+/**
+ * Compile a scene. When the last voice runs up to LATE_VOICE s past the end, the length on the reel line (or the last
+ * part line of an `auto` reel) is raised to the voice end + 0.3 s and the scene is compiled again, reusing its voices.
+ */
 export async function compile(src, opts = {}) {
+  const r = await compileOnce(src, opts), x = r.late;
+  delete r.late;
+  if (!x || x.end - x.D > LATE_VOICE + 1e-9) return r;
+  const D2 = Math.ceil((x.end + 0.3) * 10) / 10, lines = src.split('\n'), i = x.ln - 1;
+  const len = x.part ? +(x.part.len + D2 - x.D).toFixed(2) : D2;
+  const tok = lines[i].trim().split(/\s+/)[x.part ? 1 : 2];
+  lines[i] = lines[i].replace(tok, `${len}s`);
+  const reuse = new Map([...(opts.reuse ?? []), ...voiceCache(r.svg)]);
+  const r2 = await compileOnce(lines.join('\n'), { ...opts, reuse });
+  delete r2.late;
+  r2.stats.sourceBytes = src.length;
+  r2.notes.push(`line ${x.voiceLn}: voice ends at ${x.end.toFixed(2)}s, after the reel (${x.D}s), so ${x.part ? `part "${x.part.name}" is now ${len}s and ` : ''}the reel is now ${D2}s`);
+  return r2;
+}
+
+async function compileOnce(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
@@ -383,6 +406,9 @@ export async function compile(src, opts = {}) {
     if (p && v.t0 < p.t1 - 0.05) warnings.push(`line ${v.ln}: voice starts at ${v.t0.toFixed(2)}s while line ${p.ln} speaks until ${p.t1.toFixed(2)}s; move it to ${(p.t1 + 0.2).toFixed(1)}s or later`);
     if (v.t1 > D + 0.05) warnings.push(`line ${v.ln}: voice ends at ${v.t1.toFixed(2)}s, after the reel (${D}s)`);
   });
+  const last = voices.reduce((a, v) => (!a || v.t1 > a.t1 ? v : a), null);
+  const late = last && last.t1 > D + 0.05 && !opts.noLengthen ? { end: last.t1, D, voiceLn: last.ln, ln: ast.parts.length ? ast.parts.at(-1).ln : S.ln, part: ast.parts.length ? { len: ast.parts.at(-1).len, name: ast.parts.at(-1).name } : null } : null;
+  if (late && late.end - D <= LATE_VOICE + 1e-9) warnings.splice(0, warnings.length, ...warnings.filter((w) => !/after the reel/.test(w)));
 
   // images: embedded as data URIs (opts.image(name) -> "data:image/png;base64,…")
   for (const o of ast.objects) if (o.kind === 'image') {
@@ -473,7 +499,7 @@ ${script}
     if (p && !warnings[i].includes('part "')) warnings[i] += ` (in part "${p.name}", which starts at ${p.t0}s)`;
   }
   return {
-    svg, warnings, notes,
+    svg, warnings, notes, late,
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },
   };
 }

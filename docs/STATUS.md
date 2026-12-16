@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-11/01-voice-past-end](steps/phase-11/01-voice-past-end.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-11/02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10
 
 ## Phases
@@ -36,7 +36,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | pending | |
+| [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | HASH |
 | [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | pending | |
 | [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | pending | |
 | [04-warnings-table](steps/phase-11/04-warnings-table.md) | pending | |
@@ -51,6 +51,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-11/01-voice-past-end — done (HASH)
+- What exists: `compile()` wraps `compileOnce()`; a late voice (≤ LATE_VOICE = 1.5 s) rewrites the reel/last part length and compiles again with voiceCache reuse; note on the voice line; tests in voice/compile tests (D-042)
+- Measured: overshoots 15 ≤ 0.25 s, 41 ≤ 1 s, 45 ≤ 1.5 s of 49; short clean 395 → 409
+- Gallery: app-tap's Piper voice ended 0.08 s late → example now 7.4 s, rebuilt; stills refs updated · Next: phase-11/02 overlaps
+
 ### phase-10/05-phase10-gate — done (2f4b601)
 - What exists: docs/reports/2026-12-16-phase-10.md, CHANGELOG/package/CITATION 0.11.0, PROJECT §5 phase 11, docs/steps/phase-11/01..05; release step lists v0.2.0 … v0.11.0
 - Decision: phase 11 goes after the two largest warning kinds left (voice past the end 49, overlaps 52); release stays with the owner, last
@@ -59,8 +64,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: package.json `files` trimmed (D-041): 38 files, 81.7 kB; tarball installed in an empty folder: check/build/share and tinyreel-mcp (5 tools) work
 - Found: there is one package; MCP via npx needs `npx -y -p tinyreel tinyreel-mcp` — written into phase-5/04 (owner, last), which now lists v0.2.0 … v0.10.0
 - Next: phase-10/05 gate
-
-### phase-10/03-rescore — done (7e84a4d)
-- Found: off-frame text hit 99 texts in 23 answers, nearly all long videos (titles at x≈40 left centred; rendered GPT tutorial: "01 Edit a file" cut off)
-- Changed: offFrame() anchors such texts (anchor=start/end + note) when they then fit; gallery unchanged; tests updated (D-040)
-- Re-scored, no spend: short clean 404 → 395 (empty posters), long 30 → 30; EVAL.md, AGENT.md, NOTES, README rewritten · Next: phase-10/04 package check

@@ -166,3 +166,10 @@ test('an empty poster frame is a warning; a poster on a part boundary is not', a
   assert.deepEqual(await w('reel 320x180 4s poster=3\nrect a 0,0 10x10\nfade a 2s..3s'), []);
   assert.deepEqual(await w('reel 320x180 auto poster=2\npart 2s one\nrect a 0,0 10x10\npart 2s two in=fade\nrect b 0,0 10x10'), []);
 });
+
+test('a late voice in an auto reel lengthens the last part', async () => {
+  const r = await compile('reel 320x180 auto\npart 2s a\nrect a 0,0 10x10\npart 2s b\nrect b 0,0 10x10\nsay 0.5s "One two three four five six."', { voice: null });
+  assert.match(r.notes.at(-1), /part "b" is now [\d.]+s and the reel is now [\d.]+s/);
+  assert.ok(r.stats.duration > 4 && r.stats.duration <= 5.5);
+  assert.deepEqual(r.warnings.filter((w) => /after the reel/.test(w)), []);
+});

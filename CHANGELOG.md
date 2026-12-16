@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- A voice that ends up to 1.5 s after the reel lengthens it to the voice end + 0.3 s (the last part in an `auto` reel), with a note; the scene is compiled again with the same voices. 45 of 49 saved answers with that warning were within 1.5 s; short answers without warnings 395 → 409. app-tap was 0.08 s short with the Piper voice and is now 7.4 s.
+
 ## 0.11.0 — 2026-12-16 (Catch what frames catch)
 - npm package: only the tools users run (render, share, shot3d, split) plus docs/LANGUAGE.md; 51 → 38 files, 96.8 → 81.7 kB. Tested by installing the tarball into an empty folder.
 - A centred `text` that runs past an edge but fits when anchored at that side is anchored there, with a note (99 texts in 23 saved answers, mostly titles at a left margin); other texts past the frame are warnings with the fix. tools/warning-counts.mjs counts each warning kind over saved answers and agent runs.
