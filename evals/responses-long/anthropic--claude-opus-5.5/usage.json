@@ -1,0 +1,42 @@
+{
+ "model": "anthropic/claude-opus-5.5",
+ "prompt": "a40f89a0ff86",
+ "answers": {
+  "coffee": {
+   "prompt": 1792,
+   "completion": 5363,
+   "cost": 0.114428,
+   "finish": "stop"
+  },
+  "photosynthesis": {
+   "prompt": 1800,
+   "completion": 5051,
+   "cost": 0.10822,
+   "finish": "stop"
+  },
+  "launch": {
+   "prompt": 1789,
+   "completion": 4574,
+   "cost": 0.098636,
+   "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1808,
+   "completion": 2199,
+   "cost": 0.051212,
+   "finish": "stop"
+  },
+  "lyric": {
+   "prompt": 1795,
+   "completion": 2988,
+   "cost": 0.06694,
+   "finish": "stop"
+  },
+  "tutorial": {
+   "prompt": 1801,
+   "completion": 4117,
+   "cost": 0.089544,
+   "finish": "stop"
+  }
+ }
+}

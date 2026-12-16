@@ -1,0 +1,86 @@
+```reel
+reel 640x360 auto bg=#090d16 sub=words
+
+# Shared terminal window across all parts
+rect term 50,32 540x260 r=10 fill=#0f172a stroke=#1e293b width=1.5
+rect term_bar 50,32 540x30 r=10 fill=#1e293b
+circle dot_r 70,47 4 fill=#ef4444
+circle dot_y 84,47 4 fill=#eab308
+circle dot_g 98,47 4 fill=#22c55e
+text term_title 320,51 "bash — git-demo" size=11 weight=600 fill=#64748b anchor=middle font=mono
+
+part 10s step1 in=fade
+rect b1 70,72 130x22 r=5 fill=#1e293b
+text b1_t 135,87 "1. EDIT A FILE" size=11 weight=700 fill=#38bdf8 anchor=middle font=mono
+code p1_cmd1 70,112 "$ echo 'export const app = 1;' >> app.js" fill=#f8fafc size=13
+type p1_cmd1 0.6s..2.8s cursor
+sfx 2.8s click
+code p1_cmd2 70,140 "$ git status -s" fill=#f8fafc size=13
+type p1_cmd2 3.8s..5.0s cursor
+code p1_out 70,168 " M app.js" fill=#ef4444 size=13
+fade p1_out 5.2s..5.6s
+text p1_desc 70,210 "# Modified file in working tree" fill=#64748b size=12 font=mono
+fade p1_desc 6.0s..6.5s
+say 0.5s "First, make your changes to a file in your project."
+say 4.8s "Running git status reveals untracked or modified files in red."
+
+part 10s step2 in=fade
+rect b2 70,72 130x22 r=5 fill=#1e293b
+text b2_t 135,87 "2. STAGE FILE" size=11 weight=700 fill=#a855f7 anchor=middle font=mono
+code p2_cmd1 70,112 "$ git add app.js" fill=#f8fafc size=13
+type p2_cmd1 0.6s..2.2s cursor
+sfx 2.2s click
+code p2_cmd2 70,140 "$ git status -s" fill=#f8fafc size=13
+type p2_cmd2 3.2s..4.4s cursor
+code p2_out 70,168 "M  app.js" fill=#22c55e size=13
+fade p2_out 4.6s..5.0s
+text p2_desc 70,210 "# Changes staged for commit" fill=#64748b size=12 font=mono
+fade p2_desc 5.4s..5.9s
+say 0.4s "Next, stage the file you want to commit using git add."
+say 5.0s "The file now turns green, confirming it is ready to commit."
+
+part 10s step3 in=fade
+rect b3 70,72 140x22 r=5 fill=#1e293b
+text b3_t 140,87 "3. GIT COMMIT" size=11 weight=700 fill=#38bdf8 anchor=middle font=mono
+code p3_cmd 70,112 "$ git commit -m 'feat: add app config'" fill=#f8fafc size=13
+type p3_cmd 0.6s..3.2s cursor
+sfx 3.3s click
+code p3_out 70,142 "[main 7b3e9a1] feat: add app config\n 1 file changed, 1 insertion(+)" fill=#94a3b8 size=12
+fade p3_out 3.8s..4.2s
+sfx 4.0s chime
+text p3_desc 70,210 "# Snapshot created with SHA 7b3e9a1" fill=#64748b size=12 font=mono
+fade p3_desc 5.0s..5.5s
+say 0.4s "Record your staged changes permanently with git commit."
+say 4.2s "A concise message explains what this snapshot introduced."
+
+part 10s step4 in=fade
+rect b4 70,72 120x22 r=5 fill=#1e293b
+text b4_t 130,87 "4. GIT LOG" size=11 weight=700 fill=#f59e0b anchor=middle font=mono
+code p4_cmd 70,112 "$ git log --oneline -2" fill=#f8fafc size=13
+type p4_cmd 0.6s..2.4s cursor
+sfx 2.4s click
+code p4_out 70,142 "7b3e9a1 (HEAD -> main) feat: add app config\n3c8d102 Initial commit" fill=#cbd5e1 size=12
+fade p4_out 2.8s..3.2s
+rect p4_hl 68,138 310x18 r=4 fill=#0284c7 op=0.25
+fade p4_hl 3.6s..4.0s
+text p4_desc 70,210 "# History reflects latest commit at HEAD" fill=#64748b size=12 font=mono
+fade p4_desc 4.2s..4.7s
+say 0.4s "Review your commit history anytime by typing git log."
+say 4.4s "Your new commit appears right at the top under HEAD."
+
+part 10s step5 in=fade
+rect b5 70,72 130x22 r=5 fill=#1e293b
+text b5_t 135,87 "5. GIT PUSH" size=11 weight=700 fill=#10b981 anchor=middle font=mono
+code p5_cmd 70,112 "$ git push origin main" fill=#f8fafc size=13
+type p5_cmd 0.6s..2.6s cursor
+sfx 2.7s whoosh
+code p5_out 70,142 "To github.com:org/repo.git\n   3c8d102..7b3e9a1  main -> main" fill=#94a3b8 size=12
+fade p5_out 3.2s..3.7s
+text p5_desc 70,210 "# Synced successfully with remote origin" fill=#10b981 size=12 font=mono
+fade p5_desc 4.4s..4.9s
+icon p5_ok 535,210 check size=20 stroke=#10b981
+scale p5_ok 4.2s..4.7s 0..1 ease=back
+sfx 4.8s success
+say 0.4s "Finally, publish your work by running git push."
+say 4.2s "Your local commits are now safely synced to the remote."
+```

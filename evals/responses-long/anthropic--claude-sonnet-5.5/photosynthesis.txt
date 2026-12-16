@@ -1,0 +1,161 @@
+```
+reel 640x360 auto bg=#cdeeff poster=8 sub=dark,words audio=speech
+
+# ---------- shared: soil, roots, stem, leaves ----------
+rect soil 0,250 640x110 fill=#7a4b2a
+rect grass 0,246 640x10 fill=#4caf50
+path roots1 "M320 252 Q300 282 265 305" stroke=#e0b98f width=3 fill=none cap=round
+path roots2 "M320 252 L320 318" stroke=#e0b98f width=3 fill=none cap=round
+path roots3 "M320 252 Q342 282 378 308" stroke=#e0b98f width=3 fill=none cap=round
+path stem "M320 252 L320 150" stroke=#2e8b3a width=8 fill=none cap=round
+path leafL "M320 172 Q270 122 228 162 Q270 202 320 172 Z" fill=#3fb950 stroke=#2e8b3a width=2 join=round
+path leafR "M320 152 Q372 100 414 142 Q372 182 320 152 Z" fill=#3fb950 stroke=#2e8b3a width=2 join=round
+
+# ---------- part 1: sunlight ----------
+part 11s sunlight in=fade
+text title1 320,45 "1. Sunlight" size=28 weight=700 anchor=middle fill=#1b3a57
+fade title1 0s..0.5s
+move title1 0s..0.6s from=0,-15
+text photo 320,80 "Photosynthesis" size=20 weight=700 anchor=middle fill=#2e8b3a
+fade photo 2s..2.8s
+move photo 2s..2.8s from=0,10
+circle sun 90,105 32 fill=#ffd23f
+circle ring 90,105 44 fill=none stroke=#ffb300 width=3 dash=6,8
+scale sun 0.3s..1s 0..1 ease=back
+fade ring 0.3s..1s
+spin ring 0s..11s 360
+text sunl 90,170 "Sun" size=18 weight=700 anchor=middle fill=#b36b00
+fade sunl 0.8s..1.3s
+line b1 125,115 285,155 stroke=#ffd23f width=4 dash=10,8 cap=round
+line b2 128,100 355,135 stroke=#ffd23f width=4 dash=10,8 cap=round
+draw b1 4.5s..5.5s
+draw b2 4.7s..5.7s
+pulse b1 6.4s..10s period=1 min=0.4
+pulse b2 6.4s..10s period=1 min=0.4
+ellipse glow1 320,150 100,55 fill=#fff3a0
+fade glow1 6.4s..7s 0..0.45
+sfx 4.5s whoosh vol=0.4
+sfx 6.4s chime vol=0.5
+say 0.4s "Plants make their own food! It is called photosynthesis, and it starts with sunshine."
+say 6.4s "The green leaves catch the sunlight."
+
+# ---------- part 2: water ----------
+part 11s water in=slide
+text title2 320,45 "2. Water" size=28 weight=700 anchor=middle fill=#1b3a57
+fade title2 0s..0.5s
+move title2 0s..0.6s from=0,-15
+text rootlab 500,295 "Roots drink water" size=18 weight=700 anchor=middle fill=#bfe6ff
+fade rootlab 1s..1.6s
+circle sd1 250,298 7 fill=#3aa0ff
+circle sd2 395,300 7 fill=#3aa0ff
+fade sd1 0.6s..1s 0..1
+fade sd2 0.9s..1.3s 0..1
+move sd1 0.6s..3s from=-90,-4 to=70,-8 ease=inout
+move sd2 0.9s..3.2s from=90,-6 to=-75,-12 ease=inout
+fade sd1 2.6s..3.2s 1..0
+fade sd2 2.8s..3.4s 1..0
+circle d1 320,285 8 fill=#3aa0ff
+circle d2 320,285 8 fill=#3aa0ff
+circle d3 320,285 8 fill=#3aa0ff
+fade d1 4s..4.3s 0..1
+fade d2 4.8s..5.1s 0..1
+fade d3 5.6s..5.9s 0..1
+move d1 4.2s..6.7s to=0,-125 ease=linear
+move d2 5s..7.5s to=0,-125 ease=linear
+move d3 5.8s..8.3s to=0,-125 ease=linear
+fade d1 6.4s..6.9s 1..0
+fade d2 7.2s..7.7s 1..0
+fade d3 8s..8.5s 1..0
+icon up 372,215 arrow-up size=36 stroke=#1f7fd1
+fade up 4.2s..4.8s
+pulse up 4.8s..9s period=1 min=0.3
+sfx 4.2s pop vol=0.4
+say 0.4s "Next, the roots drink water from the soil."
+say 4s "The water travels up the stem, all the way to the leaves."
+
+# ---------- part 3: carbon dioxide ----------
+part 11s co2 in=wipe
+text title3 320,45 "3. Carbon dioxide" size=28 weight=700 anchor=middle fill=#1b3a57
+fade title3 0s..0.5s
+move title3 0s..0.6s from=0,-15
+text airlab 560,48 "Air" size=18 weight=700 anchor=middle fill=#5b6b7a
+fade airlab 0.8s..1.3s
+circle c1 540,95 24 fill=#7b8794 op=0.9
+circle c2 585,155 24 fill=#7b8794 op=0.9
+circle c3 520,205 24 fill=#7b8794 op=0.9
+text c1t 540,100 "CO2" size=14 weight=700 anchor=middle fill=#ffffff in=c1
+text c2t 585,160 "CO2" size=14 weight=700 anchor=middle fill=#ffffff in=c2
+text c3t 520,210 "CO2" size=14 weight=700 anchor=middle fill=#ffffff in=c3
+scale c1 1s..1.6s 0..1 ease=back
+scale c2 1.4s..2s 0..1 ease=back
+scale c3 1.8s..2.4s 0..1 ease=back
+move c1 3.4s..5.6s to=-175,48 ease=inout
+move c2 3.8s..6s to=-220,-8 ease=inout
+move c3 4.2s..6.4s to=-155,-52 ease=inout
+fade c1 5.2s..5.8s 1..0
+fade c2 5.6s..6.2s 1..0
+fade c3 6s..6.6s 1..0
+text inv 500,265 "Invisible gas!" size=20 weight=700 anchor=middle fill=#ffffff
+fade inv 6.4s..7s
+pulse inv 7s..9.5s period=1.2 min=0.4
+sfx 5.4s pop vol=0.4
+sfx 5.9s pop vol=0.4
+sfx 6.4s pop vol=0.4
+say 0.4s "Now the leaves breathe in carbon dioxide, a gas from the air."
+say 5.6s "We can't see it, but it is all around us!"
+
+# ---------- part 4: sugar and oxygen ----------
+part 12s output in=fade
+text title4 320,45 "4. Sugar + Oxygen" size=28 weight=700 anchor=middle fill=#1b3a57
+fade title4 0s..0.5s
+move title4 0s..0.6s from=0,-15
+circle m1 320,152 11 fill=#ffd23f
+circle m2 320,152 11 fill=#3aa0ff
+circle m3 320,152 11 fill=#7b8794
+move m1 0.4s..3.2s from=-170,-60 ease=inout
+move m2 0.4s..3.2s from=0,110 ease=inout
+move m3 0.4s..3.2s from=190,-40 ease=inout
+fade m1 3.2s..3.6s 1..0
+fade m2 3.2s..3.6s 1..0
+fade m3 3.2s..3.6s 1..0
+ellipse glow4 320,152 100,55 fill=#fff3a0
+fade glow4 3.2s..3.8s 0..0.5
+fade glow4 6.8s..7.4s 1..0
+rect s1 313,150 14x14 r=3 fill=#ffffff stroke=#e06c9f width=2
+rect s2 313,150 14x14 r=3 fill=#ffffff stroke=#e06c9f width=2
+rect s3 313,150 14x14 r=3 fill=#ffffff stroke=#e06c9f width=2
+fade s1 4.4s..4.7s 0..1
+fade s2 5.1s..5.4s 0..1
+fade s3 5.8s..6.1s 0..1
+move s1 4.6s..6.8s to=0,105 ease=inout
+move s2 5.3s..7.5s to=0,105 ease=inout
+move s3 6s..8.2s to=0,105 ease=inout
+fade s1 6.4s..6.9s 1..0
+fade s2 7.1s..7.6s 1..0
+fade s3 7.8s..8.3s 1..0
+text sugl 352,225 "Sugar: food to grow" size=16 weight=700 fill=#b02a6f
+fade sugl 4.4s..5s
+circle o1 320,140 15 fill=#7ee0ff stroke=#2a9fd6 width=2
+circle o2 320,140 15 fill=#7ee0ff stroke=#2a9fd6 width=2
+circle o3 320,140 15 fill=#7ee0ff stroke=#2a9fd6 width=2
+text o1t 320,145 "O2" size=13 weight=700 anchor=middle fill=#0b4f73 in=o1
+text o2t 320,145 "O2" size=13 weight=700 anchor=middle fill=#0b4f73 in=o2
+text o3t 320,145 "O2" size=13 weight=700 anchor=middle fill=#0b4f73 in=o3
+fade o1 7s..7.3s 0..1
+fade o2 7.6s..7.9s 0..1
+fade o3 8.2s..8.5s 0..1
+move o1 7s..10s to=-230,-50 ease=out
+move o2 7.6s..10.6s to=-180,-10 ease=out
+move o3 8.2s..11.2s to=-250,-90 ease=out
+fade o1 9.6s..10.3s 1..0
+fade o2 10.2s..10.9s 1..0
+fade o3 10.8s..11.5s 1..0
+text oxl 110,185 "Oxygen to breathe" size=16 weight=700 anchor=middle fill=#1b6f9a
+fade oxl 7.2s..7.8s
+sfx 3.4s chime vol=0.5
+sfx 7s pop vol=0.4
+sfx 10.5s success vol=0.5
+say 0.3s "Inside the leaf, light, water and carbon dioxide mix."
+say 4.2s "The plant makes sugar to grow."
+say 7s "And it gives out oxygen. Thank you, plants!"
+```

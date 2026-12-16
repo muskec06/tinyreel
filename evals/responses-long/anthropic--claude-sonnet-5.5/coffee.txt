@@ -1,0 +1,135 @@
+```
+reel 640x360 auto bg=#0e1726 poster=36 sub=words audio=speech
+text title 320,36 "How an espresso machine works" size=18 anchor=middle fill=#9fb3d1 weight=600
+
+part 13s heat in=fade
+text h1 320,72 "1 · The water heats" size=22 weight=700 anchor=middle fill=#fbbf24
+fade h1 0s..0.6s
+move h1 0s..0.6s from=0,-10
+
+line h1pipe 150,230 270,230 stroke=#5b7bb0 width=6
+circle h1d1 160,230 r=5 fill=#60a5fa
+circle h1d2 160,230 r=5 fill=#60a5fa
+circle h1d3 160,230 r=5 fill=#60a5fa
+fade h1d1 1s..1.2s
+fade h1d2 1.8s..2s
+fade h1d3 2.6s..2.8s
+move h1d1 1s..2.6s from=0,0 to=110,0 ease=linear
+move h1d2 1.8s..3.4s from=0,0 to=110,0 ease=linear
+move h1d3 2.6s..4.2s from=0,0 to=110,0 ease=linear
+hide h1d1 2.6s
+hide h1d2 3.4s
+hide h1d3 4.2s
+
+rect h1tank 50,120 100x150 r=10 fill=#14223b stroke=#5b7bb0 width=3
+rect h1tankw 56,160 88x104 r=6 fill=#3b82f6 op=0.8
+scale h1tankw 1s..5s 1..0.7 axis=y origin=100,264 ease=linear
+text h1tl 100,296 "Water tank" size=14 anchor=middle fill=#9fb3d1
+
+rect h1boiler 270,120 140x150 r=20 fill=#14223b stroke=#5b7bb0 width=3
+rect h1boilw 278,170 124x92 r=12 fill=#3b82f6 op=0.85
+color h1boilw 6s..9s #3b82f6>#f97316
+path h1elem "M285 250 L305 238 L325 262 L345 238 L365 262 L385 242 L395 250" fill=none stroke=#ef4444 width=4 join=round cap=round
+fade h1elem 5.6s..6.2s
+pulse h1elem 6.2s..12s period=1 min=0.5
+text h1bl 340,296 "Boiler" size=14 anchor=middle fill=#9fb3d1
+
+rect h1therm 500,120 24x140 r=12 fill=#14223b stroke=#9fb3d1 width=3
+rect h1merc 504,150 16x106 r=8 fill=#ef4444
+scale h1merc 6s..9s 0..1 axis=y origin=512,256 ease=inout
+circle h1bulb 512,262 r=18 fill=#ef4444 stroke=#9fb3d1 width=3
+text h1temp 570,200 "93°C" size=32 weight=700 anchor=middle fill=#fb923c
+fade h1temp 8.2s..9s
+move h1temp 8.2s..9s from=0,10
+
+sfx 1s pop vol=0.4
+say 0.5s "First, the pump pulls water from the tank into a small boiler."
+say 5.6s "A heating element brings it to about ninety-three degrees Celsius."
+say 9.9s "Hot, but not boiling."
+
+part 14s pressure in=fade
+text h2 320,72 "2 · Pressure pushes it through" size=22 weight=700 anchor=middle fill=#fbbf24
+fade h2 0s..0.6s
+move h2 0s..0.6s from=0,-10
+
+icon h2pump 110,170 gear size=56 stroke=#9fb3d1
+spin h2pump 0.5s..14s 1080 ease=linear
+text h2pl 110,215 "Pump" size=14 anchor=middle fill=#9fb3d1
+path h2pipe "M140 170 L200 170 L200 123 L260 123" fill=none stroke=#3b82f6 width=6 join=round
+draw h2pipe 0.8s..2.5s
+
+rect h2head 260,105 120x36 r=6 fill=#475569
+text h2headl 320,129 "Group head" size=12 anchor=middle fill=#e2e8f0
+rect h2basket 272,141 96x84 r=10 fill=#1f2937 stroke=#94a3b8 width=3
+rect h2hw 278,146 84x24 r=4 fill=#f97316 op=0.7
+fade h2hw 2.5s..3.5s
+rect h2puck 278,172 84x46 r=6 fill=#4a2c17
+rect h2spout 305,225 30x12 r=3 fill=#94a3b8
+line h2a1 300,148 300,168 stroke=#93c5fd width=3 cap=round
+line h2a2 320,148 320,168 stroke=#93c5fd width=3 cap=round
+line h2a3 340,148 340,168 stroke=#93c5fd width=3 cap=round
+fade h2a1 9.5s..10s
+fade h2a2 9.5s..10s
+fade h2a3 9.5s..10s
+pulse h2a1 10s..14s period=0.6 min=0.2
+pulse h2a2 10s..14s period=0.6 min=0.2
+pulse h2a3 10s..14s period=0.6 min=0.2
+text h2cl 262,205 "Ground coffee" size=14 anchor=end fill=#c9a27a
+fade h2cl 9.8s..10.4s
+line h2stream 320,237 320,285 stroke=#5a3416 width=4 cap=round
+draw h2stream 10.2s..11.2s
+
+circle h2gauge 540,170 r=45 fill=#14223b stroke=#9fb3d1 width=4
+line h2needle 540,170 518,192 stroke=#ef4444 width=4 cap=round
+spin h2needle 1s..4s 180 origin=540,170 ease=out
+text h2bar 540,248 "9 bar" size=22 weight=700 anchor=middle fill=#60a5fa
+fade h2bar 3.5s..4.2s
+text h2air 540,274 "≈ 9× the air around you" size=13 anchor=middle fill=#9fb3d1
+fade h2air 5.8s..6.5s
+
+sfx 1s whoosh vol=0.4
+say 0.5s "Now a pump pushes the hot water at nine bars of pressure."
+say 5.6s "That is about nine times the air pressure around you."
+say 9.9s "Water is forced through tightly packed, finely ground coffee."
+
+part 13s cup in=fade
+text h3 320,72 "3 · The cup fills" size=22 weight=700 anchor=middle fill=#fbbf24
+fade h3 0s..0.6s
+move h3 0s..0.6s from=0,-10
+
+ellipse h3saucer 320,274 95,10 fill=#94a3b8
+rect h3cup 260,170 120x100 r=16 fill=#1f2937 stroke=#e5e7eb width=4
+rect h3cof 266,176 108x88 r=12 fill=#3b1d0c
+scale h3cof 0.8s..5s 0..1 axis=y origin=320,264 ease=linear
+rect h3crema 266,176 108x12 r=6 fill=#c68642
+fade h3crema 5.2s..6.5s
+path h3handle "M380 192 Q425 192 420 226 Q415 254 376 250" fill=none stroke=#e5e7eb width=4 cap=round
+rect h3spout 295,92 50x12 r=3 fill=#94a3b8
+line h3stream 320,104 320,264 stroke=#5a3416 width=5 cap=round
+draw h3stream 0.5s..1s
+hide h3stream 5s
+
+path h3s1 "M290 158 q-9 -12 0 -24 q9 -12 0 -24" fill=none stroke=#cbd5e1 width=3 cap=round op=0.5
+path h3s2 "M320 158 q-9 -12 0 -24 q9 -12 0 -24" fill=none stroke=#cbd5e1 width=3 cap=round op=0.5
+path h3s3 "M350 158 q-9 -12 0 -24 q9 -12 0 -24" fill=none stroke=#cbd5e1 width=3 cap=round op=0.5
+fade h3s1 6s..7s
+fade h3s2 6.3s..7.3s
+fade h3s3 6.6s..7.6s
+pulse h3s1 7.6s..13s period=2 min=0.2
+pulse h3s2 7.6s..13s period=2.4 min=0.2
+pulse h3s3 7.6s..13s period=1.8 min=0.2
+
+line h3cline 240,182 268,182 stroke=#e0a458 width=2
+text h3cl 236,187 "Golden crema" size=16 anchor=end fill=#e0a458
+fade h3cl 6.5s..7.3s
+fade h3cline 6.5s..7.3s
+
+text h3enjoy 520,230 "Enjoy!" size=34 weight=700 anchor=middle fill=#fbbf24
+scale h3enjoy 8.8s..9.4s 0..1 ease=back
+
+sfx 0.4s whoosh vol=0.3
+sfx 10.9s success vol=0.5
+say 0.5s "Out drips espresso, thick and dark, in about thirty seconds."
+say 5s "The oils form a golden foam called crema."
+say 8.8s "And that's your espresso. Enjoy!"
+```

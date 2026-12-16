@@ -1,0 +1,102 @@
+```
+reel 640x360 auto bg=#0e1726 poster=38 sub=words audio=speech
+# shared terminal window
+rect term 40,60 560x240 r=10 fill=#0a101c stroke=#2a3a5e width=1.5
+rect bar 40,60 560x28 r=10 fill=#1f2a44
+rect barfix 40,76 560x12 fill=#1f2a44
+circle d1 58,74 5 fill=#ff5f56
+circle d2 76,74 5 fill=#ffbd2e
+circle d3 94,74 5 fill=#27c93f
+text ttl 320,79 "~/project — zsh" size=12 anchor=middle fill=#8fa3c7 font=mono
+
+part 10s edit in=fade
+text h1 40,42 "1  Edit a file" size=22 weight=700 fill=#ffffff
+fade h1 0s..0.4s
+move h1 0s..0.5s from=0,12
+text fn 64,114 "app.py" size=13 font=mono fill=#6f86b3
+code a1 64,142 "def main():" size=16 fill=#c9d7f0
+code a2 64,166 "    print('hello')" size=16 fill=#c9d7f0
+code a3 64,190 "    print('goodbye')" size=16 fill=#5ee38b
+fade fn 0.4s..0.8s
+fade a1 0.6s..1.0s
+fade a2 0.8s..1.2s
+type a3 2.5s..4.5s cursor
+text mod 64,240 "M  app.py modified" size=15 font=mono fill=#ffbd2e
+fade mod 5.5s..6s
+move mod 5.5s..6s from=0,10
+say 0.5s "First, edit a file. Here we add one new line to app dot py."
+say 6.2s "Save it, and git sees a change."
+
+part 10s add in=slide
+text h2 40,42 "2  Stage with git add" size=22 weight=700 fill=#ffffff
+fade h2 0s..0.4s
+move h2 0s..0.5s from=0,12
+text c1 64,120 "$ git add app.py" size=16 font=mono fill=#e6edf8
+type c1 1s..2.5s cursor
+text c2 64,160 "$ git status" size=16 font=mono fill=#e6edf8
+type c2 3.5s..4.7s cursor
+text o1 64,192 "Changes to be committed:" size=14 font=mono fill=#8fa3c7
+text o2 84,216 "modified:   app.py" size=14 font=mono fill=#5ee38b
+fade o1 5s..5.4s
+fade o2 5.4s..5.8s
+sfx 2.6s click
+say 0.4s "Next, stage the file with git add. This marks it for the next commit."
+say 6.6s "Status now shows it is ready."
+
+part 10s commit in=slide
+text h3 40,42 "3  Commit with a message" size=22 weight=700 fill=#ffffff
+fade h3 0s..0.4s
+move h3 0s..0.5s from=0,12
+text c3 64,120 "$ git commit -m 'Add goodbye line'" size=16 font=mono fill=#e6edf8
+type c3 1s..3.6s cursor
+text o3 64,156 "[main 3f2a9c1] Add goodbye line" size=14 font=mono fill=#5ee38b
+text o4 64,180 "1 file changed, 1 insertion(+)" size=14 font=mono fill=#8fa3c7
+fade o3 4s..4.4s
+fade o4 4.4s..4.8s
+sfx 4s success
+say 0.3s "Now commit. The dash m flag lets you write a short message describing the change."
+say 6.6s "Git saves a snapshot."
+
+part 10s log in=slide
+text h4 40,42 "4  See it with git log" size=22 weight=700 fill=#ffffff
+fade h4 0s..0.4s
+move h4 0s..0.5s from=0,12
+text c4 64,120 "$ git log --oneline" size=16 font=mono fill=#e6edf8
+type c4 1s..2.6s cursor
+line gl 80,170 80,222 stroke=#4a6aa8 width=2
+circle n1 80,170 7 fill=#5ee38b
+circle n2 80,222 7 fill=#4a6aa8
+text l1 104,175 "3f2a9c1 (HEAD -> main) Add goodbye line" size=14 font=mono fill=#e6edf8
+text l2 104,227 "a81b7e0 Initial commit" size=14 font=mono fill=#8fa3c7
+fade gl 3.2s..3.6s
+fade n2 3.2s..3.6s
+fade l2 3.2s..3.6s
+fade n1 3.6s..4s
+fade l1 3.6s..4s
+scale n1 3.6s..4.2s 0..1 ease=back
+pulse n1 5s..9s period=1 min=0.5
+say 0.4s "Run git log to see your history."
+say 4.2s "Your new commit sits right at the top, marked as head."
+
+part 10s push in=slide
+text h5 40,42 "5  Push it" size=22 weight=700 fill=#ffffff
+fade h5 0s..0.4s
+move h5 0s..0.5s from=0,12
+text c5 64,120 "$ git push origin main" size=16 font=mono fill=#e6edf8
+type c5 1s..2.8s cursor
+text p1 64,160 "Writing objects: 100% (3/3), done." size=14 font=mono fill=#8fa3c7
+text p2 64,184 "To github.com:you/app.git" size=14 font=mono fill=#8fa3c7
+text p3 64,208 "a81b7e0..3f2a9c1  main -> main" size=14 font=mono fill=#5ee38b
+fade p1 3.2s..3.6s
+fade p2 3.6s..4s
+fade p3 4s..4.4s
+icon cl 530,150 cloud size=56 stroke=#6aa8ff
+icon up 530,220 arrow-right size=32 stroke=#5ee38b
+spin up 0s..0.01s 270
+fade cl 2.8s..3.4s
+fade up 2.8s..3.4s
+move up 3s..4.5s from=0,30 to=0,-30
+sfx 4.4s success
+say 0.4s "Finally, push your commit to the remote so everyone can see it."
+say 5.2s "That's the loop: edit, add, commit, log, push."
+```

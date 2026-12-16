@@ -1,0 +1,109 @@
+```
+reel 640x360 auto bg=#0e1726 poster=25 sub=words
+
+# Shared: header and terminal window
+text title 40,34 "Making a git commit" size=18 weight=700 fill=#e6edf3
+rect term 40,50 560x250 r=10 fill=#0b1220 stroke=#2b3a55 width=2
+rect bar 40,50 560x28 r=10 fill=#1d2b4a
+circle d1 60,64 5 fill=#ff5f57
+circle d2 78,64 5 fill=#febc2e
+circle d3 96,64 5 fill=#28c840
+text ttl 320,68 "bash — ~/project" size=12 anchor=middle fill=#8b9bb4
+
+# ---------- Part 1: edit a file ----------
+part 10s edit in=fade
+text s1 600,34 "1 / 5  Edit a file" size=14 anchor=end fill=#7cc4ff
+code c1a 64,110 "$ nano hello.txt" size=16 fill=#e6edf3
+type c1a 0.3s..1.6s cursor
+rect file 370,96 210x96 r=8 fill=#f5f5f0
+text fn 386,118 "hello.txt" size=12 weight=700 fill=#55606e
+text fl 386,152 "Hello, world!" size=18 font=mono fill=#1d2b4a
+fade file 1.8s..2.3s
+move file 1.8s..2.3s from=0,20
+fade fn 1.8s..2.3s
+move fn 1.8s..2.3s from=0,20
+type fl 2.4s..3.8s cursor
+code c1b 64,200 "$ git status" size=16 fill=#e6edf3
+type c1b 6.4s..7.2s cursor
+text o1 84,232 "modified:   hello.txt" size=16 font=mono fill=#ff6b6b
+fade o1 7.4s..7.8s
+say 0.5s "Step one. Open a file in your editor, change a line, and save it."
+say 6.6s "Git status shows it as modified."
+
+# ---------- Part 2: git add ----------
+part 10s add in=fade
+text s2 600,34 "2 / 5  Stage it" size=14 anchor=end fill=#7cc4ff
+code c2a 64,110 "$ git add hello.txt" size=16 fill=#e6edf3
+type c2a 0.4s..1.8s cursor
+code c2b 64,150 "$ git status" size=16 fill=#e6edf3
+type c2b 4.2s..5s cursor
+text o2a 84,182 "Changes to be committed:" size=16 font=mono fill=#c9d4e3
+text o2b 104,210 "modified:   hello.txt" size=16 font=mono fill=#4ade80
+fade o2a 5.3s..5.7s
+fade o2b 5.6s..6s
+move o2b 5.6s..6s from=0,10
+icon ok2 540,200 check size=48 stroke=#4ade80
+scale ok2 6.2s..6.7s 0..1 ease=back
+sfx 6.2s pop vol=0.5
+say 0.5s "Step two. Git add stages the file for the next commit."
+say 6.4s "Now it shows up in green."
+
+# ---------- Part 3: git commit ----------
+part 10s commit in=fade
+text s3 600,34 "3 / 5  Commit" size=14 anchor=end fill=#7cc4ff
+code c3a 64,110 "$ git commit -m 'Add greeting'" size=16 fill=#e6edf3
+type c3a 0.4s..2.6s cursor
+text o3a 64,150 "[main 3f2a1c9] Add greeting" size=16 font=mono fill=#facc15
+text o3b 64,178 " 1 file changed, 1 insertion(+)" size=16 font=mono fill=#c9d4e3
+fade o3a 3s..3.4s
+fade o3b 3.3s..3.7s
+rect tip 64,214 360x50 r=8 fill=#1d2b4a stroke=#7cc4ff
+text tipt 244,245 "Message: say what changed" size=16 anchor=middle fill=#e6edf3 in=tip
+fade tip 6.4s..6.9s
+move tip 6.4s..6.9s from=0,20
+sfx 3s chime vol=0.5
+say 0.5s "Step three. Run git commit with a short message."
+say 4.5s "Git saves a snapshot with its own ID. Keep messages clear and specific."
+
+# ---------- Part 4: git log ----------
+part 10s log in=fade
+text s4 600,34 "4 / 5  Check the log" size=14 anchor=end fill=#7cc4ff
+code c4a 64,110 "$ git log --oneline" size=16 fill=#e6edf3
+type c4a 0.4s..1.8s cursor
+text o4a 64,150 "3f2a1c9 (HEAD -> main) Add greeting" size=16 font=mono fill=#facc15
+text o4b 64,178 "a81b2e0 Initial commit" size=16 font=mono fill=#8b9bb4
+fade o4a 2.2s..2.6s
+move o4a 2.2s..2.6s from=0,10
+fade o4b 2.5s..2.9s
+move o4b 2.5s..2.9s from=0,10
+rect hl 56,132 360x26 r=4 fill=none stroke=#facc15 width=2
+draw hl 4s..5s
+pulse hl 5s..9s period=1 min=0.3
+say 0.5s "Step four. Git log lists your history."
+say 3.8s "Your new commit is right at the top, marked HEAD."
+
+# ---------- Part 5: push ----------
+part 10s push in=fade
+text s5 600,34 "5 / 5  Push" size=14 anchor=end fill=#7cc4ff
+code c5a 64,110 "$ git push origin main" size=16 fill=#e6edf3
+type c5a 0.4s..2s cursor
+icon pc 420,140 server size=44 stroke=#7cc4ff
+icon cl 550,140 cloud size=48 stroke=#7cc4ff
+line arr 450,140 518,140 stroke=#facc15 width=3 cap=round dash=6,6
+circle pkt 450,140 6 fill=#facc15
+fade pc 0.6s..1s
+fade cl 0.8s..1.2s
+draw arr 2.3s..3s
+move pkt 2.3s..3.3s to=68,0 ease=inout
+fade pkt 3.2s..3.5s 0
+sfx 2.3s whoosh vol=0.5
+text o5a 64,200 "To github.com:you/project.git" size=16 font=mono fill=#c9d4e3
+text o5b 64,228 "   a81b2e0..3f2a1c9  main -> main" size=16 font=mono fill=#4ade80
+fade o5a 3.4s..3.8s
+fade o5b 3.7s..4.1s
+text done 320,272 "Done! Your commit is shared." size=20 weight=700 anchor=middle fill=#4ade80
+scale done 6.8s..7.3s 0..1 ease=back
+sfx 6.8s success vol=0.6
+say 0.5s "Step five. Git push sends your commits to the remote."
+say 4.6s "Now your team can see them. That's it, you made a commit!"
+```

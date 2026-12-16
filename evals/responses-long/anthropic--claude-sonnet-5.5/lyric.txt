@@ -1,0 +1,105 @@
+```
+reel 640x360 auto bg=#2b1a12 poster=3 sub=words audio=music
+
+# shared: the cup
+ellipse saucer 320,274 90,10 fill=#c9b79c
+circle handle 382,232 r=20 fill=none stroke=#f3e6d3 width=8
+rect cup 270,190 100x80 r=16 fill=#f3e6d3
+ellipse coffee 320,192 48,8 fill=#5a3420
+text mug 320,240 "☕" size=1 op=0
+
+part 7.5s wake in=fade
+circle sun 130,130 28 fill=#ffc857
+circle glow 130,130 44 fill=none stroke=#ffc857 width=3 op=0.5
+text title 320,60 "WAKE UP!" size=38 weight=700 anchor=middle fill=#ffc857
+path steam1 "M305 180 q-10 -15 0 -30 q10 -15 0 -30" stroke=#f3e6d3 width=4 fill=none cap=round op=0.7
+path steam2 "M335 180 q-10 -15 0 -30 q10 -15 0 -30" stroke=#f3e6d3 width=4 fill=none cap=round op=0.7
+move sun 0s..2s from=0,70 ease=out
+fade sun 0s..1s
+spin glow 0s..7.5s 90
+pulse glow 0s..7.5s period=1.5 min=0.2
+scale title 0.2s..0.9s 0..1 ease=back
+pulse steam1 0s..7.5s period=1.2 min=0.2
+pulse steam2 0.4s..7.5s period=1.4 min=0.2
+say 0.4s "Wake up, the sun is up, time for coffee!" rate=130
+notes 0s C4,E4,G4,E4,C5,-,G4,A4,G4,E4,F4,E4,D4,C4 0.5 wave=tri vol=0.35
+drums 0s..7.5s "khsh" bpm=120 vol=0.5
+
+part 7.5s pour in=slide
+text title 320,60 "POUR!" size=38 weight=700 anchor=middle fill=#e0a672
+ellipse b1 270,70 11,7 fill=#6b3f26
+ellipse b2 320,50 11,7 fill=#8a5233
+ellipse b3 370,70 11,7 fill=#6b3f26
+line stream 320,100 320,188 stroke=#5a3420 width=8 cap=round
+path steam1 "M305 180 q-10 -15 0 -30 q10 -15 0 -30" stroke=#f3e6d3 width=4 fill=none cap=round op=0.7
+path steam2 "M335 180 q-10 -15 0 -30 q10 -15 0 -30" stroke=#f3e6d3 width=4 fill=none cap=round op=0.7
+scale title 0.2s..0.9s 0..1 ease=back
+move b1 0.5s..1.5s from=0,-20 to=0,120 ease=in
+move b2 0.9s..1.9s from=0,-20 to=0,140 ease=in
+move b3 1.3s..2.3s from=0,-20 to=0,120 ease=in
+fade b1 0.5s..1.5s 1..0
+fade b2 0.9s..1.9s 1..0
+fade b3 1.3s..2.3s 1..0
+draw stream 2.2s..3.2s
+fade stream 2.2s..2.3s
+pulse steam1 3s..7.5s period=1.2 min=0.2
+pulse steam2 3.3s..7.5s period=1.4 min=0.2
+fade steam1 3s..3.5s
+fade steam2 3s..3.5s
+say 0.4s "Pour it hot, the beans are brown and sweet." rate=130
+notes 0s E4,G4,C5,G4,E5,-,D5,C5,B4,G4,A4,G4,F4,E4 0.5 wave=tri vol=0.35
+drums 0s..7.5s "khshkhsh" bpm=120 vol=0.5
+
+part 7.5s stir in=wipe
+text title 320,60 "STIR!" size=38 weight=700 anchor=middle fill=#ff8fa3
+path heart "M320 150 C290 125 290 95 310 95 C318 95 320 102 320 105 C320 102 322 95 330 95 C350 95 350 125 320 150 Z" fill=#ff8fa3
+rect sugar1 220,110 24x24 r=3 fill=#ffffff
+rect sugar2 400,100 24x24 r=3 fill=#ffffff
+line spoon 320,192 320,150 stroke=#c9b79c width=5 cap=round
+scale title 0.2s..0.9s 0..1 ease=back
+scale heart 1s..1.8s 0..1 ease=back
+pulse heart 2s..7.5s period=1 min=0.6
+fade sugar1 0s..0.6s
+fade sugar2 0.3s..0.9s
+move sugar1 0s..2s from=0,-30 to=60,60 ease=in
+move sugar2 0.3s..2.3s from=0,-30 to=-60,70 ease=in
+spin sugar1 0s..2s 180
+spin sugar2 0.3s..2.3s -180
+fade sugar1 2s..2.4s 1..0
+fade sugar2 2.3s..2.7s 1..0
+spin spoon 1s..6.5s 1080 origin=320,192
+say 0.4s "Stir it round, a little milk and sugar." rate=130
+notes 0s F4,A4,C5,A4,F5,-,E5,D5,C5,A4,G4,F4,E4,D4 0.5 wave=tri vol=0.35
+drums 0s..7.5s "khsh" bpm=120 vol=0.5
+
+part 7.5s sip in=fade
+text title 320,60 "SIP, SIP, HOORAY!" size=34 weight=700 anchor=middle fill=#7fe0c0
+circle c1 150,120 10 fill=#ffc857
+circle c2 490,110 12 fill=#ff8fa3
+circle c3 210,70 8 fill=#7fe0c0
+circle c4 440,75 9 fill=#ffc857
+circle c5 110,200 8 fill=#ff8fa3
+circle c6 530,200 10 fill=#7fe0c0
+icon smile 320,125 check size=44 stroke=#7fe0c0
+path steam1 "M305 180 q-10 -15 0 -30 q10 -15 0 -30" stroke=#f3e6d3 width=4 fill=none cap=round op=0.7
+path steam2 "M335 180 q-10 -15 0 -30 q10 -15 0 -30" stroke=#f3e6d3 width=4 fill=none cap=round op=0.7
+scale title 0.2s..0.9s 0..1 ease=back
+scale c1 1s..1.4s 0..1 ease=back
+scale c2 1.3s..1.7s 0..1 ease=back
+scale c3 1.6s..2s 0..1 ease=back
+scale c4 1.9s..2.3s 0..1 ease=back
+scale c5 2.2s..2.6s 0..1 ease=back
+scale c6 2.5s..2.9s 0..1 ease=back
+pulse c1 3s..7.5s period=0.5 min=0.4
+pulse c2 3s..7.5s period=0.5 min=0.4
+pulse c3 3.25s..7.5s period=0.5 min=0.4
+pulse c4 3.25s..7.5s period=0.5 min=0.4
+pulse c5 3s..7.5s period=0.5 min=0.4
+pulse c6 3.25s..7.5s period=0.5 min=0.4
+scale smile 0.8s..1.5s 0..1 ease=back
+pulse steam1 0s..7.5s period=1.2 min=0.2
+pulse steam2 0.4s..7.5s period=1.4 min=0.2
+say 0.4s "Sip, sip, hooray, what a happy morning!" rate=130
+notes 0s C5,E5,G5,E5,C6,-,G5,E5,F5,D5,E5,D5,C5,C5+E5+G5 0.5 wave=bell vol=0.35
+drums 0s..7.5s "khshkhsh" bpm=120 vol=0.5
+```

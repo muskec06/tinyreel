@@ -14,3 +14,6 @@ Three 30–45 s briefs (evals/prompts-long.jsonl), two cheap models, $0.12. Gemi
 
 ### v4 prompt check (phase-5/03)
 The prompt gained `part`, `chart` and `sub=words` and was trimmed to stay under 1,300 tokens (the `clip` row went). Qwen 3.8 Flash, same settings as v3: 19 of 20 compile, 18 clean ($0.06). The one miss ran out of its 16,000 tokens while thinking; the warning is a voice overlap. v3 was 20/20.
+
+### Long videos, wider (phase-6/04)
+Six briefs of 30–50 s (bar and line chart, sing-along, five-part git tutorial added), six models, $1.20. Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash: 30 of 30 compile, 27 clean (three voice overlaps of 0.1–2 s). All 30 use `part` and 26 add `in=` transitions; 21 use `sub=words`; 4 of the 5 chart briefs use `chart`. Sonnet reused `title` in every part, which is now allowed: an id from an earlier part may name a new shape in a later part. Qwen 3.8 Flash: 1 of 6; four answers ran out of their 16,000 tokens while thinking.

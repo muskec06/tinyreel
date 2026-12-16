@@ -1,0 +1,72 @@
+```
+reel 640x360 auto bg=#2a1a12 sub=dark,words audio=music poster=2
+
+# shared: cozy cup on a saucer, warm sun
+circle sun 560,70 34 fill=#ffcf5a op=0.9
+ellipse saucer 320,288 96,12 fill=#d9c3a5
+rect cup 262,170 116,112 r=16 fill=#f4e3c9
+path handle "M378 195 C424 195 424 258 378 258" fill=none stroke=#f4e3c9 width=13 cap=round
+ellipse brew 320,173 54,9 fill=#6b3e1f
+text heart 320,236 "♥" size=34 fill=#c8553d anchor=middle
+
+part 7.5s wake in=fade
+path st1 "M296 155 C284 138 308 124 296 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+path st2 "M344 155 C332 138 356 124 344 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+text l1 320,66 "Wake up, wake up, the kettle sings!" size=28 weight=700 fill=#ffe9c7 anchor=middle
+fade l1 0.3s..0.9s
+move l1 0.3s..0.9s from=0,20
+draw st1 0.6s..1.6s
+draw st2 0.9s..1.9s
+pulse st1 2s..7.5s period=1.2 min=0.3
+pulse st2 2.2s..7.5s period=1.2 min=0.3
+say 1s "Wake up, wake up, the kettle sings!" rate=140
+notes 0.5s C5,E5,G5,E5,C5,E5,G5,-,A5,G5,E5,C5,D5,E5,C5,- 0.3 wave=bell vol=0.45
+drums 0s..7.5s "k.h.s.h.k.k.s.h." bpm=120 vol=0.35
+
+part 7.5s cup in=slide
+path st3 "M300 155 C288 138 312 124 300 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+path st4 "M340 155 C328 138 352 124 340 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+text l2 320,66 "A cup of coffee, warm and bright!" size=28 weight=700 fill=#ffe9c7 anchor=middle
+fade l2 0.3s..0.9s
+scale l2 0.3s..0.9s 0..1 ease=back
+draw st3 0.5s..1.5s
+draw st4 0.8s..1.8s
+pulse st3 2s..7.5s period=1.2 min=0.3
+pulse st4 2.2s..7.5s period=1.2 min=0.3
+say 1s "A cup of coffee, warm and bright!" rate=140
+notes 0.5s F5,A5,C6,A5,F5,A5,C6,-,D6,C6,A5,F5,G5,A5,F5,- 0.3 wave=bell vol=0.45
+drums 0s..7.5s "k.h.s.h.k.k.s.h." bpm=120 vol=0.35
+
+part 7.5s sips in=wipe
+path st5 "M296 155 C284 138 308 124 296 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+path st6 "M344 155 C332 138 356 124 344 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+text l3 320,66 "One sip, two sips, my eyes are wide!" size=28 weight=700 fill=#ffe9c7 anchor=middle
+fade l3 0.3s..0.9s
+move l3 0.3s..0.9s from=0,20
+draw st5 0.5s..1.5s
+draw st6 0.8s..1.8s
+pulse st5 2s..7.5s period=1 min=0.3
+pulse st6 2.2s..7.5s period=1 min=0.3
+sfx 1.4s pop vol=0.5
+sfx 2.2s pop vol=0.5
+say 1s "One sip, two sips, my eyes are wide!" rate=140
+notes 0.5s G5,B5,D6,B5,G5,B5,D6,-,E6,D6,B5,G5,A5,B5,G5,- 0.3 wave=bell vol=0.45
+drums 0s..7.5s "k.h.s.h.k.k.s.h." bpm=120 vol=0.35
+
+part 7.5s day in=fade
+path st7 "M300 155 C288 138 312 124 300 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+path st8 "M340 155 C328 138 352 124 340 104" fill=none stroke=#ffffff width=4 cap=round op=0.7
+text l4 320,66 "Good morning world, let's start the day!" size=28 weight=700 fill=#ffe9c7 anchor=middle
+circle glow 560,70 48 fill=#ffcf5a op=0.25
+fade l4 0.3s..0.9s
+scale l4 0.3s..0.9s 0..1 ease=back
+pulse glow 1s..7.5s period=0.5 min=0.1
+draw st7 0.5s..1.5s
+draw st8 0.8s..1.8s
+pulse st7 2s..7.5s period=1.2 min=0.3
+pulse st8 2.2s..7.5s period=1.2 min=0.3
+say 1s "Good morning world, let's start the day!" rate=140
+notes 0.5s C5,E5,G5,C6,G5,E5,D5,-,E5,G5,D5,B4,C5+E5+G5,-,C6+E6,- 0.3 wave=bell vol=0.45
+drums 0s..6s "k.h.s.h.k.k.s.h." bpm=120 vol=0.35
+sfx 6.2s success vol=0.6
+```

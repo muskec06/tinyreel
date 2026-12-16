@@ -1,0 +1,58 @@
+```
+reel 640x360 auto bg=#0e1726 poster=8 sub=words audio=speech
+
+# shared backdrop
+rect frame 40,20 560x290 r=14 fill=#13203a stroke=#22345a width=1
+
+part 12s bars in=fade
+text t1 320,52 "Monthly sales, Jan – Jun" size=24 weight=700 fill=#e8eefc anchor=middle
+chart bars 80,75 480x200 bars 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun fill=#4f8cff
+fade t1 0s..0.6s
+move t1 0s..0.6s from=0,20
+fade bars 0.2s..0.6s
+scale bars-1 0.6s..1.4s 0..1 axis=y origin=320,275 ease=back
+scale bars-2 0.9s..1.7s 0..1 axis=y origin=320,275 ease=back
+scale bars-3 1.2s..2.0s 0..1 axis=y origin=320,275 ease=back
+scale bars-4 1.5s..2.3s 0..1 axis=y origin=320,275 ease=back
+scale bars-5 1.8s..2.6s 0..1 axis=y origin=320,275 ease=back
+scale bars-6 2.1s..2.9s 0..1 axis=y origin=320,275 ease=back
+sfx 0.6s pop vol=0.4
+sfx 2.1s pop vol=0.4
+color bars-1 6.4s..7s #4f8cff>#ffb547
+color bars-6 8.4s..9s #4f8cff>#3ddc97
+say 0.5s "Here are our monthly sales for the first six months of the year."
+say 6.2s "January starts at forty, and by June we reach ninety."
+
+part 12s line in=slide
+text t2 320,52 "Same numbers, as a trend" size=24 weight=700 fill=#e8eefc anchor=middle
+rect dip 245,80 70x195 r=8 fill=#ffb547 op=0.12 stroke=#ffb547 dash=4,6
+text diplabel 280,100 "small dip" size=14 fill=#ffb547 anchor=middle
+chart ln 80,75 480x200 line 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun stroke=#3ddc97 width=3
+fade t2 0s..0.6s
+move t2 0s..0.6s from=0,20
+fade ln 0.3s..0.6s
+draw ln 0.6s..3.6s
+sfx 0.6s whoosh vol=0.4
+fade dip 5.6s..6.2s 0..1
+fade diplabel 5.8s..6.4s 0..1
+move diplabel 5.8s..6.4s from=0,10
+say 0.5s "Now look at the same numbers as a line."
+say 4.6s "Apart from a small dip in March, the trend climbs steadily."
+
+part 11s summary in=wipe
+text t3 320,70 "Jan → Jun" size=22 fill=#9fb2d8 anchor=middle
+text big 320,165 "+125%" size=80 weight=800 fill=#3ddc97 anchor=middle
+text from 320,215 "40 → 90 in six months" size=20 fill=#e8eefc anchor=middle
+icon up 320,262 arrow-right size=40 stroke=#3ddc97
+fade t3 0s..0.5s
+fade big 0.5s..1s
+scale big 0.5s..1.3s 0..1 ease=back
+fade from 1.2s..1.7s
+move from 1.2s..1.7s from=0,20
+fade up 6.2s..6.7s
+move up 6.2s..7.2s from=-40,0
+spin up 6.2s..7.2s -45 origin=320,262
+sfx 0.6s success vol=0.5
+say 0.5s "In six months, sales more than doubled: up one hundred twenty five percent."
+say 6.2s "If this pace holds, July could be our best month yet."
+```

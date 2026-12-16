@@ -1,0 +1,141 @@
+```
+reel 640x360 auto bg=#0e1726 poster=26 audio=music sub=words
+
+# ---------- PART 1: the problem ----------
+part 7s problem in=fade
+text p_head 320,60 "Ideas everywhere..." size=30 weight=700 fill=#ffffff anchor=middle
+rect n1 90,100 100x100 r=6 fill=#ffd95a
+text n1t 104,135 "call Sam?" size=13 fill=#4a3b00 in=n1
+rect n2 230,150 100x100 r=6 fill=#ff9ab3
+text n2t 244,185 "app idea!!" size=13 fill=#5a1022 in=n2
+rect n3 370,95 100x100 r=6 fill=#8fd3ff
+text n3t 384,130 "groceries" size=13 fill=#0d3550 in=n3
+rect n4 490,165 100x100 r=6 fill=#b8f28a
+text n4t 504,200 "where was..." size=13 fill=#22420c in=n4
+text p_q 320,230 "There has to be a better way." size=26 weight=700 fill=#ffd95a anchor=middle
+
+fade p_head 0.1s..0.6s
+move p_head 0.1s..0.6s from=0,20
+fade n1 0.4s..0.7s
+move n1 0.4s..0.8s from=-40,-30
+spin n1 0.4s..0.8s -8
+fade n2 0.7s..1s
+move n2 0.7s..1.1s from=0,40
+spin n2 0.7s..1.1s 6
+fade n3 1s..1.3s
+move n3 1s..1.4s from=30,-30
+spin n3 1s..1.4s -5
+fade n4 1.3s..1.6s
+move n4 1.3s..1.7s from=40,30
+spin n4 1.3s..1.7s 9
+sfx 0.4s pop vol=0.4
+sfx 0.7s pop vol=0.4
+sfx 1s pop vol=0.4
+sfx 1.3s pop vol=0.4
+fade n1 3.6s..4s 0.25
+fade n2 3.6s..4s 0.25
+fade n3 3.6s..4s 0.25
+fade n4 3.6s..4s 0.25
+fade p_head 3.6s..4s 0
+fade p_q 3.8s..4.3s
+scale p_q 3.8s..4.3s 0.8..1 ease=back
+say 0.5s "Ideas everywhere. Sticky notes, tabs, lost thoughts."
+say 3.9s "There has to be a better way."
+
+# ---------- PART 2: the app on a phone ----------
+part 7s phone in=slide
+rect ph 250,30 140x270 r=20 fill=#1b1d26 stroke=#3a3f55 width=3
+rect scr 258,46 124x238 r=12 fill=#fdfaf2 in=ph
+rect bar 258,46 124x40 r=12 fill=#6c5ce7 in=ph
+text apptitle 320,72 "Quill" size=16 weight=700 fill=#ffffff anchor=middle in=ph
+text l1 270,110 "Launch plan" size=12 weight=700 fill=#1d2b4a in=ph
+text l2 270,135 "- Teaser video" size=11 fill=#444b5e in=ph
+text l3 270,155 "- Beta invites" size=11 fill=#444b5e in=ph
+text l4 270,175 "- Press kit" size=11 fill=#444b5e in=ph
+circle fab 360,260 14 fill=#6c5ce7 in=ph
+text fabp 360,265 "+" size=18 weight=700 fill=#ffffff anchor=middle in=ph
+text m_head 510,150 "Meet Quill" size=32 weight=700 fill=#ffffff anchor=middle
+text m_sub 510,185 "Notes, simply." size=18 fill=#a9b4d0 anchor=middle
+text m_left 130,165 "Always" size=20 fill=#a9b4d0 anchor=middle
+text m_left2 130,192 "with you" size=20 weight=700 fill=#ffffff anchor=middle
+
+move ph 0s..0.9s from=0,300
+fade ph 0s..0.4s
+fade m_head 0.8s..1.3s
+move m_head 0.8s..1.3s from=20,0
+fade m_sub 1.1s..1.6s
+move m_sub 1.1s..1.6s from=20,0
+fade m_left 2s..2.5s
+fade m_left2 2.3s..2.8s
+move m_left2 2.3s..2.8s from=-20,0
+type l1 4.4s..5s cursor
+type l2 5s..5.5s
+type l3 5.5s..6s
+type l4 6s..6.5s
+pulse fab 4.4s..6.8s period=0.8 min=0.5
+sfx 0s whoosh vol=0.5
+say 0.6s "Meet Quill. Your notes, beautifully simple, always with you."
+say 4.5s "Write anything in seconds."
+
+# ---------- PART 3: three features ----------
+part 9s features in=wipe
+text f_head 320,55 "Built for how you think" size=26 weight=700 fill=#ffffff anchor=middle
+rect c1 50,85 160x180 r=14 fill=#1d2b4a
+icon i1 130,135 cloud size=48 stroke=#8fd3ff in=c1
+text c1t 130,200 "Sync" size=20 weight=700 fill=#ffffff anchor=middle in=c1
+text c1d 130,225 "Every device" size=13 fill=#a9b4d0 anchor=middle in=c1
+rect c2 240,85 160x180 r=14 fill=#1d2b4a
+icon i2 320,135 lock size=48 stroke=#ffd95a in=c2
+text c2t 320,200 "Private" size=20 weight=700 fill=#ffffff anchor=middle in=c2
+text c2d 320,225 "Encrypted" size=13 fill=#a9b4d0 anchor=middle in=c2
+rect c3 430,85 160x180 r=14 fill=#1d2b4a
+icon i3 510,135 check size=48 stroke=#b8f28a in=c3
+text c3t 510,200 "Tasks" size=20 weight=700 fill=#ffffff anchor=middle in=c3
+text c3d 510,225 "One tap" size=13 fill=#a9b4d0 anchor=middle in=c3
+
+fade f_head 0s..0.5s
+move f_head 0s..0.5s from=0,-20
+fade c1 0.4s..0.8s
+move c1 0.4s..0.9s from=0,30
+scale i1 0.6s..1.1s 0..1 ease=back
+sfx 0.5s chime vol=0.4
+fade c2 2.4s..2.8s
+move c2 2.4s..2.9s from=0,30
+scale i2 2.6s..3.1s 0..1 ease=back
+sfx 2.5s chime vol=0.4
+fade c3 4.8s..5.2s
+move c3 4.8s..5.3s from=0,30
+scale i3 5s..5.5s 0..1 ease=back
+sfx 4.9s chime vol=0.4
+color c1 2.4s #2a3d66>#1d2b4a
+color c2 4.8s #2a3d66>#1d2b4a
+color c3 7.8s #2a3d66>#1d2b4a
+say 0.5s "Sync across every device."
+say 2.6s "Private and encrypted by default."
+say 5s "Turn notes into tasks with one tap."
+
+# ---------- PART 4: call to action + jingle ----------
+part 7s cta in=fade
+circle logo 320,110 44 fill=#6c5ce7
+path feather "M338 84 C312 92 300 118 304 140 M304 140 C326 134 342 110 338 84 M304 140 L298 150" stroke=#ffffff width=4 fill=none cap=round join=round
+text brand 320,200 "Quill" size=44 weight=700 fill=#ffffff anchor=middle
+text tag 320,228 "Capture every idea." size=18 fill=#a9b4d0 anchor=middle
+rect glow 222,242 196x52 r=26 fill=#6c5ce7 op=0.35
+rect btn 230,246 180x44 r=22 fill=#6c5ce7
+text btnt 320,274 "Download free" size=18 weight=700 fill=#ffffff anchor=middle in=btn
+
+scale logo 0s..0.6s 0..1 ease=back
+draw feather 0.4s..1.2s
+fade brand 0.8s..1.3s
+move brand 0.8s..1.3s from=0,20
+fade tag 1.2s..1.7s
+fade btn 2s..2.4s
+scale btn 2s..2.5s 0.6..1 ease=back
+fade glow 2.4s..2.6s
+pulse glow 2.6s..6.8s period=1 min=0.1
+sfx 2s pop vol=0.5
+say 0.6s "Quill. Capture every idea. Download free today."
+notes 3.8s C5,E5,G5,-,C6 0.18 wave=bell vol=0.6
+tone 4.8s C5+E5+G5 0.8 wave=bell vol=0.5
+sfx 5.6s success vol=0.4
+```

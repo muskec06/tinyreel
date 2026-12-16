@@ -1,0 +1,68 @@
+```
+reel 640x360 auto bg=#0e1726 poster=20 audio=music
+
+part 7s problem in=fade
+text p1 320,130 "Your ideas are scattered." size=28 weight=700 anchor=middle
+text p2 320,172 "Phone. Laptop. Paper. Lost." size=18 fill=#8fa3c4 anchor=middle
+fade p1 0.2s..0.8s
+move p1 0.2s..0.8s from=0,20
+fade p2 1s..1.6s
+say 0.5s "Your ideas are scattered across a dozen apps."
+
+part 7s app in=slide
+rect phone 80,40 140x280 r=22 fill=#1d2b4a stroke=#3b5279 width=3
+rect screen 92,58 116x244 r=10 fill=#f4efe6
+text qlogo 150,88 "Quill" size=16 weight=700 fill=#0e1726 anchor=middle
+rect n1 104,110 92x30 r=6 fill=#ffd166
+rect n2 104,150 92x30 r=6 fill=#8ecae6
+rect n3 104,190 92x30 r=6 fill=#f4a261
+text hl 250,150 "One place for every idea." size=24 weight=700 anchor=start
+text hs 250,185 "Write, sketch, and sync." size=16 fill=#8fa3c4 anchor=start
+fade phone 0s..0.5s
+move phone 0s..0.6s from=0,30
+fade n1 0.5s..1s
+move n1 0.5s..1s from=-20,0
+fade n2 0.8s..1.3s
+move n2 0.8s..1.3s from=-20,0
+fade n3 1.1s..1.6s
+move n3 1.1s..1.6s from=-20,0
+fade hl 1.2s..1.8s
+move hl 1.2s..1.8s from=20,0
+fade hs 1.6s..2.2s
+say 0.5s "Quill keeps every note in one place."
+
+part 8s features in=wipe
+icon f1 110,110 cloud size=48 stroke=#8ecae6 width=2
+icon f2 320,110 lock size=48 stroke=#ffd166 width=2
+icon f3 530,110 check size=48 stroke=#f4a261 width=2
+text f1t 110,200 "Sync everywhere" size=17 weight=700 anchor=middle
+text f2t 320,200 "Private by default" size=17 weight=700 anchor=middle
+text f3t 530,200 "Tasks that get done" size=17 weight=700 anchor=middle
+text f1d 110,226 "Phone, laptop, web" size=13 fill=#8fa3c4 anchor=middle
+text f2d 320,226 "Only you can read" size=13 fill=#8fa3c4 anchor=middle
+text f3d 530,226 "Turn notes into to-dos" size=13 fill=#8fa3c4 anchor=middle
+scale f1 0.4s..1s 0..1 ease=back
+scale f2 1.6s..2.2s 0..1 ease=back
+scale f3 2.8s..3.4s 0..1 ease=back
+fade f1t 0.6s..1s
+fade f1d 0.8s..1.2s
+fade f2t 1.8s..2.2s
+fade f2d 2s..2.4s
+fade f3t 3s..3.4s
+fade f3d 3.2s..3.6s
+say 0.5s "Sync everywhere, private by default, and tasks that get done."
+
+part 8s cta in=fade
+text title 320,120 "Start writing today." size=32 weight=700 anchor=middle
+text brand 320,88 "Quill" size=20 weight=700 fill=#8fa3c4 anchor=middle
+fade brand 0s..0.6s
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,20
+rect btn 230,160 180x44 r=22 fill=#ffd166
+text btnt 320,188 "Try Quill free" size=18 weight=700 fill=#0e1726 anchor=middle in=btn
+scale btn 1s..1.6s 0..1 ease=back
+fade btnt 1.4s..1.8s
+sfx 0.2s chime
+say 0.6s "Quill. Write it down, and keep it."
+notes 4.8s C5,E5,G5,C6 0.2 wave=tri
+```

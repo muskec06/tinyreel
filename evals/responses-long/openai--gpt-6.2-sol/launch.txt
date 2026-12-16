@@ -1,0 +1,84 @@
+reel 640x360 auto bg=#101424 audio=music
+part 6s the-problem
+text pTag 48,47 "QUILL  /  PRODUCT LAUNCH" size=13 weight=700 fill=#A4F4D1
+text pHeadline 48,112 "Where did I" size=49 weight=700 fill=#F7F8FF
+text pHeadline2 48,166 "write that down?" size=49 weight=700 fill=#F7F8FF
+rect pCardA 48,212 169x63 r=13 fill=#252B46
+text pNoteA 65,250 "Draft email" size=19 fill=#D9DEF5 in=pCardA
+rect pCardB 235,225 169x63 r=13 fill=#303354
+text pNoteB 252,263 "Sticky note" size=19 fill=#D9DEF5 in=pCardB
+rect pCardC 422,205 169x63 r=13 fill=#252B46
+text pNoteC 439,243 "Chat to myself" size=18 fill=#D9DEF5 in=pCardC
+fade pCardA 0.7s..1s
+move pCardA 0.7s..1s from=0,18
+fade pCardB 1s..1.3s
+move pCardB 1s..1.3s from=0,18
+fade pCardC 1.3s..1.6s
+move pCardC 1.3s..1.6s from=0,18
+say 0.45s "A good idea shouldn't make you search three places to find it." rate=155
+
+part 7s meet-quill in=slide
+text mTag 48,52 "MEET YOUR NEW NOTEBOOK" size=13 weight=700 fill=#A4F4D1
+text mTitle 45,144 "Quill" size=78 weight=700 fill=#F7F8FF
+text mLineA 48,187 "A home for the things" size=23 fill=#D9DEF5
+text mLineB 48,216 "you want to remember." size=23 fill=#D9DEF5
+circle mHalo 483,163 132 fill=#213B41
+rect mPhone 403,31 160x267 r=26 fill=#0B0E19 stroke=#7FA89F width=2
+rect mScreen 412,41 142x246 r=19 fill=#F2FBF7 in=mPhone
+rect mNotch 460,48 46x6 r=3 fill=#A5B8B5 in=mPhone
+text mApp 426,86 "Quill" size=25 weight=700 fill=#142B29 in=mPhone
+text mLabel 426,108 "TODAY" size=9 weight=700 fill=#48645D in=mPhone
+rect mNote1 423,119 120x43 r=8 fill=#D6F0E5 in=mPhone
+text mText1 433,145 "Weekend ideas" size=12 weight=700 fill=#142B29 in=mPhone
+rect mNote2 423,169 120x43 r=8 fill=#E1ECE8 in=mPhone
+text mText2 433,195 "Book list" size=12 fill=#142B29 in=mPhone
+circle mAdd 525,256 15 fill=#14604C in=mPhone
+line mPlusH 519,256 531,256 stroke=#FFFFFF width=2 cap=round in=mPhone
+line mPlusV 525,250 525,262 stroke=#FFFFFF width=2 cap=round in=mPhone
+fade mTitle 0.1s..0.6s
+move mTitle 0.1s..0.6s from=0,16
+fade mPhone 0.35s..1s
+move mPhone 0.35s..1s from=36,12
+say 0.5s "Meet Quill, the note-taking app that gives everything you want to remember one home." rate=155
+
+part 10s three-features in=fade
+text fTag 48,49 "WHAT YOU CAN DO" size=13 weight=700 fill=#A4F4D1
+text fTitle 48,104 "From thought to note" size=39 weight=700 fill=#F7F8FF
+rect fCapture 48,138 170x143 r=16 fill=#252B46
+icon fCheck 82,175 check size=30 stroke=#A4F4D1 in=fCapture
+text fCapTitle 65,223 "Quick capture" size=19 weight=700 fill=#F7F8FF in=fCapture
+text fCapSub 65,249 "Jot it down fast." size=15 fill=#D9DEF5 in=fCapture
+rect fOrganize 235,138 170x143 r=16 fill=#252B46
+icon fStack 269,175 database size=30 stroke=#A4F4D1 in=fOrganize
+text fOrgTitle 252,223 "Tags" size=19 weight=700 fill=#F7F8FF in=fOrganize
+text fOrgSub 252,249 "Group related notes." size=15 fill=#D9DEF5 in=fOrganize
+rect fSync 422,138 170x143 r=16 fill=#252B46
+icon fCloud 456,175 cloud size=30 stroke=#A4F4D1 in=fSync
+text fSyncTitle 439,223 "Cloud sync" size=19 weight=700 fill=#F7F8FF in=fSync
+text fSyncSub 439,249 "Switch devices." size=15 fill=#D9DEF5 in=fSync
+fade fCapture 0.25s..0.65s
+move fCapture 0.25s..0.65s from=0,20
+fade fOrganize 3.2s..3.6s
+move fOrganize 3.2s..3.6s from=0,20
+fade fSync 6.25s..6.65s
+move fSync 6.25s..6.65s from=0,20
+say 0.55s "Capture ideas the moment they hit." rate=155
+say 3.5s "Tag related notes so they're easy to find." rate=155
+say 6.55s "And sync your notes across your devices." rate=155
+
+part 7s launch in=fade
+circle cHalo 320,151 125 fill=#1A3038
+circle cMark 320,83 28 fill=#A4F4D1
+path cFeather "M309 96 Q322 76 335 68 Q338 84 320 89 L309 96" fill=none stroke=#142B29 width=2.5 cap=round join=round
+text cName 320,183 "Quill" size=73 weight=700 anchor=middle fill=#F7F8FF
+rect cButton 205,217 230x53 r=26 fill=#A4F4D1
+text cAction 320,251 "Get Quill today" size=21 weight=700 anchor=middle fill=#142B29 in=cButton
+scale cMark 0.1s..0.65s 0..1 ease=back
+fade cName 0.2s..0.65s
+move cName 0.2s..0.65s from=0,12
+fade cButton 0.7s..1.15s
+move cButton 0.7s..1.15s from=0,16
+say 1.1s "Get Quill today and write your first note." rate=155
+notes 4.8s C5,E5,G5,-,C6+E6 0.26 wave=bell vol=0.24
+tone 5.84s C4 0.65 wave=sine vol=0.13
+color cButton 5.84s..6.2s #A4F4D1>#C9FFE8

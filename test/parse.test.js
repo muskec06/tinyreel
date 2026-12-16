@@ -120,3 +120,14 @@ test('part in=fade|slide|wipe: the part comes in over 0.4 s; files without it ar
   assert.equal(a.objects.at(-1).id, '_part3_wipe'); // drawn over the part's shapes
   assert.throws(() => parse('reel 9x9 auto\npart 1s a in=zoom'), /use fade, slide, wipe/);
 });
+
+test('an id from an earlier part can name a new shape in a later part', () => {
+  const a = parse('reel 200x100 auto\ntext brand 5,5 "b"\npart 2s a\ntext title 9,9 "A"\nfade title 0s..1s\npart 2s b\ntext title 9,9 "B"\nrect box 0,0 5x5 in=title\nfade title 0s..1s\nchart title2 0,0 90x50 bars 1,2\nscale title2-1 0s..1s 0..1');
+  assert.deepEqual(a.objects.filter((o) => o.kind === 'text' && !o.id.startsWith('title2')).map((o) => o.id), ['brand', 'title', 'title__2']);
+  assert.equal(a.objects.find((o) => o.id === 'box').kw.in, 'title__2');
+  assert.deepEqual(a.motions.filter((m) => m.kind === 'fade').map((m) => `${m.id} ${m.args[0]}`), ['title 0s..1s', 'title__2 2s..3s']);
+  assert.throws(() => parse('reel 9x9 auto\npart 1s a\nrect x 0,0 1x1\nrect x 0,0 1x1'), /duplicate id "x"/);
+  assert.throws(() => parse('reel 9x9 auto\nrect x 0,0 1x1\npart 1s a\nrect x 0,0 1x1'), /duplicate id "x"/); // shared ids stay unique
+  const c = parse('reel 9x9 auto\npart 1s a\nchart c 0,0 9x9 bars 1\npart 1s b\nchart c 0,0 9x9 bars 2\nscale c-1 0s..1s 0..1');
+  assert.equal(c.motions[0].id, 'c__2-1');
+});

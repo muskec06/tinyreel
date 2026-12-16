@@ -1,0 +1,44 @@
+```
+reel 640x360 auto bg=#14100d poster=3 sub=words audio=speech
+
+part 13s heat in=fade
+rect boiler 200,80 240x140 r=18 fill=#2a2f3a stroke=#8a93a6 width=3
+rect water 210,140 220x72 r=10 fill=#2f7fd6
+rect element 220,222 200x8 r=3 fill=#ff7a1a
+poly flame "300,236 312,262 324,236" fill=#ffb347
+color water 1s..11s #2f7fd6>#e8553b
+text lab 320,60 "1. Water heats" size=22 weight=700 anchor=middle fill=#f2efe9
+fade boiler 0s..0.6s
+fade lab 0s..0.6s
+say 0.5s "Cold water starts in the boiler. A heating element warms it close to boiling."
+
+part 14s push in=fade
+circle gauge 320,150 36 fill=#14100d stroke=#f2efe9 width=3
+line needle 320,150 320,122 stroke=#ff7a1a width=3 cap=round
+spin needle 1s..4s 150 origin=320,150
+rect basket 290,190 60x40 r=6 fill=#6b4a2b
+circle d1 320,240 4 fill=#e8553b
+circle d2 320,240 4 fill=#e8553b
+circle d3 320,240 4 fill=#e8553b
+move d1 1s..3s from=0,0 to=0,70
+move d2 1.6s..3.6s from=0,0 to=0,70
+move d3 2.2s..4.2s from=0,0 to=0,70
+fade d1 1s..1.5s
+fade d2 1.6s..2s
+fade d3 2.2s..2.6s
+text lab2 320,60 "2. Pressure pushes it through" size=22 weight=700 anchor=middle fill=#f2efe9
+fade gauge 0s..0.6s
+say 0.5s "A pump builds pressure to about nine bars. That force drives hot water through packed coffee grounds."
+
+part 13s fill in=fade
+line spout 320,160 320,220 stroke=#5a2e14 width=5 cap=round
+poly cup "260,220 380,220 366,290 274,290" fill=#f2efe9
+rect espresso 268,262 104x28 fill=#5a2e14
+scale espresso 1s..12s 0..1 axis=y origin=320,290
+circle drip 320,200 5 fill=#5a2e14
+move drip 0s..1.5s from=0,0 to=0,60
+fade drip 0s..0.4s
+text lab3 320,60 "3. The cup fills" size=22 weight=700 anchor=middle fill=#f2efe9
+fade cup 0s..0.6s
+say 0.5s "Espresso drips from the spout into your cup. In about thirty seconds, you have a shot."
+```

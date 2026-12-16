@@ -2,6 +2,7 @@
 
 ## Unreleased
 - `part 8s name in=fade|slide|wipe`: the part's shapes come in over 0.4 s; wipe slides a cover in the background colour away.
+- An id from an earlier part may name a new shape in a later part (`title` in every part). Long-video eval: 6 briefs, 6 models.
 - Visual check: tools/stills-check.mjs compares two frames per gallery scene with bench/stills.json (CI and check.sh).
 - MCP `tinyreel_still`: a frame as PNG via headless Chrome `--screenshot` (no extra packages); tools/mcp-demo.mjs passes frames to the model.
 

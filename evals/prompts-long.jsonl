@@ -1,3 +1,6 @@
 {"id": "coffee", "brief": "A 40-second explainer in three parts on how an espresso machine works: water heats, pressure pushes it through the coffee, the cup fills. Narrate each part."}
 {"id": "photosynthesis", "brief": "A 45-second science video for kids about photosynthesis in four parts: sunlight, water from the roots, CO2 from the air, sugar and oxygen out. Voice and subtitles."}
 {"id": "launch", "brief": "A 30-second product launch for a note-taking app called Quill: problem, the app on a phone, three features with icons, a closing call to action with a short jingle."}
+{"id": "sales", "brief": "A 35-second data story: monthly sales for six months (40, 52, 47, 63, 71, 90) as a bar chart that grows, then the same numbers as a line; the narrator explains the trend in three parts."}
+{"id": "lyric", "brief": "A 30-second sing-along: four short lines of a cheerful song about morning coffee, each line spoken with the current word highlighted, a simple melody and a beat underneath."}
+{"id": "tutorial", "brief": "A 50-second tutorial in five parts on making a git commit: edit a file, git add, git commit with a message, git log shows it, push. Show the terminal commands typing in and narrate each part."}

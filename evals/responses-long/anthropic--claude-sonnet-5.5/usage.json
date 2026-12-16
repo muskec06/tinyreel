@@ -1,0 +1,42 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "prompt": "a40f89a0ff86",
+ "answers": {
+  "coffee": {
+   "prompt": 1792,
+   "completion": 12290,
+   "cost": 0.126484,
+   "finish": "stop"
+  },
+  "photosynthesis": {
+   "prompt": 1800,
+   "completion": 11349,
+   "cost": 0.11709,
+   "finish": "stop"
+  },
+  "launch": {
+   "prompt": 1789,
+   "completion": 5987,
+   "cost": 0.063448,
+   "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1808,
+   "completion": 2429,
+   "cost": 0.027906,
+   "finish": "stop"
+  },
+  "lyric": {
+   "prompt": 1795,
+   "completion": 5640,
+   "cost": 0.05999,
+   "finish": "stop"
+  },
+  "tutorial": {
+   "prompt": 1801,
+   "completion": 4455,
+   "cost": 0.048152,
+   "finish": "stop"
+  }
+ }
+}

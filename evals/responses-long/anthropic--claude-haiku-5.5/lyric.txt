@@ -1,0 +1,33 @@
+```
+reel 640x360 auto bg=#1b1438 sub=words audio=music
+circle sun 560,50 26 fill=#ffd166
+spin sun 0s..30s 360
+part 7.5s morning in=fade
+text t1 320,150 "Good morning, sunshine!" size=32 weight=700 fill=#ffd166 anchor=middle
+fade t1 0s..0.5s
+move t1 0s..0.6s from=0,20
+say 0.4s "Good morning, sunshine!"
+notes 0s C5,E5,G5,E5,C5,E5,G5,C6,G5,E5,C5,-,G4,C5,E5,C5 0.4 wave=tri
+drums 0s..7.5s "khsh" bpm=120
+part 7.5s coffee in=slide
+text t2 320,150 "Pour the coffee, hot and sweet!" size=28 weight=700 fill=#ff9f68 anchor=middle
+fade t2 0s..0.5s
+move t2 0s..0.6s from=0,20
+say 0.4s "Pour the coffee, hot and sweet!"
+notes 0s G4,C5,E5,G5,E5,C5,G4,-,A4,C5,E5,A5,G5,E5,C5,- 0.4 wave=tri
+drums 0s..7.5s "khsh" bpm=120
+part 7.5s steam in=wipe
+text t3 320,150 "Steam is curling, sing with me!" size=28 weight=700 fill=#7bdff2 anchor=middle
+fade t3 0s..0.5s
+move t3 0s..0.6s from=0,20
+say 0.4s "Steam is curling, sing with me!"
+notes 0s C5,D5,E5,G5,E5,D5,C5,-,E5,G5,C6,G5,E5,C5,D5,C5 0.4 wave=tri
+drums 0s..7.5s "khsh" bpm=120
+part 7.5s sunrise in=fade
+text t4 320,150 "Coffee sunrise, happy day!" size=30 weight=700 fill=#ffd166 anchor=middle
+fade t4 0s..0.5s
+move t4 0s..0.6s from=0,20
+say 0.4s "Coffee sunrise, happy day!"
+notes 0s E5,G5,C6,-,G5,E5,C5,-,C5,E5,G5,C6,C6,G5,E5,C5 0.4 wave=tri
+drums 0s..7.5s "khsh" bpm=120
+```

@@ -1,0 +1,78 @@
+```
+reel 640x360 auto bg=#0e1726 poster=5 sub=words audio=speech
+
+# shared plant, visible in every part
+rect soil 250,285 140x20 r=4 fill=#6b4a2b
+rect stem 316,190 8x100 fill=#43a047
+ellipse leafL 292,190 26,13 fill=#66bb6a
+ellipse leafR 332,170 26,13 fill=#66bb6a
+
+part 11s sunlight in=fade
+text t1 320,45 "1. Sunlight" size=26 weight=700 anchor=middle fill=#fff
+circle sun 90,90 34 fill=#ffd23f
+scale sun 0s..0.8s 0..1 ease=back
+line ray1 136,90 162,90 stroke=#ffd23f width=4 cap=round
+line ray2 117,117 135,135 stroke=#ffd23f width=4 cap=round
+line ray3 63,117 45,135 stroke=#ffd23f width=4 cap=round
+pulse ray1 1s..8s period=1.5 min=0.4
+pulse ray2 1s..8s period=1.5 min=0.4
+pulse ray3 1s..8s period=1.5 min=0.4
+path beam "M130 110 L290 170" stroke=#ffd23f width=3 dash=6,6 op=0.8
+draw beam 1.5s..3s
+say 0.5s "Plants need sunlight to make their own food."
+say 4.5s "Their leaves catch the light like tiny solar panels."
+
+part 11s water in=fade
+text t2 320,45 "2. Water from roots" size=26 weight=700 anchor=middle fill=#fff
+path roots "M316 285 Q300 300 312 312 M316 285 Q334 302 322 314" stroke=#a1887f width=3 cap=round fill=none
+draw roots 0s..2s
+circle d1 300,300 5 fill=#4fc3f7
+circle d2 330,305 5 fill=#4fc3f7
+circle d3 285,310 5 fill=#4fc3f7
+move d1 1s..5s from=0,0 to=0,-120
+move d2 1.5s..5.5s from=0,0 to=-8,-110
+move d3 2s..6s from=0,0 to=6,-125
+text rl 200,300 "roots drink" size=16 fill=#a1887f
+say 0.5s "Roots drink water from the soil and send it up the stem."
+say 5.5s "The water travels all the way up to the leaves."
+
+part 11s carbon in=fade
+text t3 320,45 "3. Carbon dioxide from air" size=26 weight=700 anchor=middle fill=#fff
+circle c1 60,130 12 fill=#90a4ae
+text c1t 60,134 "CO2" size=10 weight=700 anchor=middle fill=#0e1726 in=c1
+circle c2 60,200 12 fill=#90a4ae
+text c2t 60,204 "CO2" size=10 weight=700 anchor=middle fill=#0e1726 in=c2
+circle c3 580,120 12 fill=#90a4ae
+text c3t 580,124 "CO2" size=10 weight=700 anchor=middle fill=#0e1726 in=c3
+circle c4 580,200 12 fill=#90a4ae
+text c4t 580,204 "CO2" size=10 weight=700 anchor=middle fill=#0e1726 in=c4
+move c1 1s..4s from=0,0 to=230,30
+move c2 1.5s..4.5s from=0,0 to=230,-20
+move c3 1s..4s from=0,0 to=-230,40
+move c4 2s..5s from=0,0 to=-230,-30
+fade c1 4s..4.5s 0
+fade c2 4.5s..5s 0
+fade c3 4s..4.5s 0
+fade c4 5s..5.5s 0
+say 0.5s "Leaves breathe in carbon dioxide from the air through tiny holes."
+say 5.5s "This gas is the second ingredient."
+
+part 12s sugar in=fade
+text t4 320,45 "4. Sugar and oxygen" size=26 weight=700 anchor=middle fill=#fff
+text sugar 150,150 "sugar" size=22 weight=700 anchor=middle fill=#ffd23f
+fade sugar 1s..2s
+circle o1 300,170 6 fill=#e0f7fa
+circle o2 320,175 6 fill=#e0f7fa
+circle o3 340,165 6 fill=#e0f7fa
+move o1 6s..10s from=0,0 to=-20,-120
+move o2 6.5s..10.5s from=0,0 to=10,-130
+move o3 7s..11s from=0,0 to=-5,-115
+fade o1 9s..10s 0
+fade o2 9.5s..10.5s 0
+fade o3 10s..11s 0
+text ox 370,135 "oxygen" size=16 fill=#e0f7fa anchor=middle
+fade ox 6s..7s
+fade ox 10s..11s 0
+say 0.5s "Using light, water and carbon dioxide, the plant makes sugar for energy."
+say 6.5s "It releases oxygen, the air we breathe."
+```

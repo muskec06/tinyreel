@@ -19,6 +19,24 @@
    "completion": 9185,
    "cost": 0.03552,
    "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1457,
+   "completion": 6007,
+   "cost": 0.023619,
+   "finish": "stop"
+  },
+  "lyric": {
+   "prompt": 1435,
+   "completion": 7007,
+   "cost": 0.027352,
+   "finish": "stop"
+  },
+  "tutorial": {
+   "prompt": 1443,
+   "completion": 6697,
+   "cost": 0.026196,
+   "finish": "stop"
   }
  }
 }

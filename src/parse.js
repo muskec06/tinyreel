@@ -80,6 +80,7 @@ function chartParts(id, pos, kw, ln) {
 export function parse(src) {
   let scene = null, part = null;
   const objects = [], motions = [], sounds = [], subs = [], ids = new Set(), parts = [], warnings = [];
+  const alias = new Map(), owner = new Map(); // id as written -> id in the output; output id -> its part (null: shared)
   // Inside a part every time is local: shift it by the part's start and warn when it runs past the part's end.
   const local = (t, ln) => {
     if (!part) return t;
@@ -121,20 +122,28 @@ export function parse(src) {
       parts.push(part);
     } else if (SHAPES.includes(cmd)) {
       need(2, 'an id and a position');
-      if (ids.has(pos[0])) throw new Error(`line ${ln}: duplicate id "${pos[0]}"`);
-      if (!/^[A-Za-z_][\w-]*$/.test(pos[0])) throw new Error(`line ${ln}: bad id "${pos[0]}"`);
-      ids.add(pos[0]);
+      const u = pos[0];
+      if (!/^[A-Za-z_][\w-]*$/.test(u)) throw new Error(`line ${ln}: bad id "${u}"`);
+      // an id from an earlier part may be used again in a later part: it names the new shape from here on
+      let id = u;
+      if (ids.has(alias.get(u) ?? u)) {
+        const prev = owner.get(alias.get(u) ?? u);
+        if (!part || !prev || prev === part) throw new Error(`line ${ln}: duplicate id "${u}"`);
+        id = `${u}__${parts.length}`;
+      }
+      alias.set(u, id); owner.set(id, part); ids.add(id);
+      if (kw.in) kw.in = alias.get(kw.in) ?? kw.in;
       if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object`);
-      if (part) { part.ids.push(pos[0]); if (!kw.in) part.tops.push(pos[0]); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
-      objects.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
-      if (cmd === 'chart') for (const c of chartParts(pos[0], pos.slice(1), kw, ln)) {
-        if (ids.has(c.id)) throw new Error(`line ${ln}: duplicate id "${c.id}" (chart parts are ${pos[0]}-1, ${pos[0]}-l1, ${pos[0]}-v1, ${pos[0]}-axis)`);
-        ids.add(c.id); objects.push(c);
+      if (part) { part.ids.push(id); if (!kw.in) part.tops.push(id); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
+      objects.push({ kind: cmd, id, args: pos.slice(1), kw, ln });
+      if (cmd === 'chart') for (const c of chartParts(id, pos.slice(1), kw, ln)) {
+        if (ids.has(c.id)) throw new Error(`line ${ln}: duplicate id "${c.id}" (chart parts are ${u}-1, ${u}-l1, ${u}-v1, ${u}-axis)`);
+        alias.set(u + c.id.slice(id.length), c.id); owner.set(c.id, part); ids.add(c.id); objects.push(c);
       }
     } else if (MOTIONS.includes(cmd)) {
       need(2, 'an id and a time');
       if (part) pos[1] = shift(pos[1], ln);
-      motions.push({ kind: cmd, id: pos[0], args: pos.slice(1), kw, ln });
+      motions.push({ kind: cmd, id: alias.get(pos[0]) ?? pos[0], args: pos.slice(1), kw, ln });
     } else if (SOUNDS.includes(cmd)) {
       if (/^\d/.test(String(pos[1] ?? '')) && !/^\d/.test(String(pos[0] ?? '')) && cmd !== 'say') pos.splice(0, 2, pos[1], pos[0]); // "sfx click 1s" -> "sfx 1s click"
       if (cmd === 'say' && pos.length === 1 && typeof kw[scene?.lang ?? 'en'] === 'string') pos.push(kw[scene?.lang ?? 'en']); // say 1s en="…"

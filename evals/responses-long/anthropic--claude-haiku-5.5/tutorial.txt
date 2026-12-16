@@ -1,0 +1,64 @@
+```
+reel 640x360 auto bg=#0e1726 audio=speech
+
+# shared terminal window (before the first part, stays on every part)
+rect win 40,30 560x260 r=8 fill=#111a2b stroke=#2a3a5c width=1
+rect bar 40,30 560x26 r=8 fill=#1d2b4a
+circle d1 58,43 5 fill=#ff5f57
+circle d2 74,43 5 fill=#febc2e
+circle d3 90,43 5 fill=#28c840
+text ttl 320,48 "git commit tutorial" size=12 fill=#8da2c0 anchor=middle
+
+# part 1: edit a file
+part 10s edit in=fade
+code p1cmd 60,85 "$ nano notes.txt" size=14 fill=#7ee787
+type p1cmd 0.5s..2s cursor
+code p1file 60,115 "Groceries\n- milk\n- eggs\n- bread" size=14 fill=#c9d4e5
+fade p1file 2s..2.6s
+code p1new 60,192 "+ coffee" size=14 fill=#febc2e
+fade p1new 5s..5.6s
+say 0.5s "First, edit a file in your project."
+say 5s "Add a line, then save the file."
+
+# part 2: git add
+part 10s add in=slide
+code p2cmd 60,85 "$ git add notes.txt" size=14 fill=#7ee787
+type p2cmd 0.5s..2.2s cursor
+code p2cmd2 60,115 "$ git status" size=14 fill=#7ee787
+type p2cmd2 3s..4.2s cursor
+code p2out 60,145 "Changes to be committed:\n  modified:   notes.txt" size=14 fill=#c9d4e5
+fade p2out 4.6s..5.2s
+say 0.5s "Git add stages the change for the next commit."
+say 5.5s "Git status confirms it is ready."
+
+# part 3: git commit with a message
+part 10s commit in=wipe
+code p3cmd 60,85 "$ git commit -m \"Add coffee to notes\"" size=14 fill=#7ee787
+type p3cmd 0.5s..4s cursor
+code p3out 60,115 "[main 3f9a2c1] Add coffee to notes\n 1 file changed, 1 insertion(+)" size=14 fill=#c9d4e5
+fade p3out 4.6s..5.2s
+say 0.5s "Commit saves a snapshot with a message."
+say 5.5s "Keep the message short and clear."
+
+# part 4: git log
+part 10s log in=fade
+code p4cmd 60,85 "$ git log --oneline" size=14 fill=#7ee787
+type p4cmd 0.5s..2.5s cursor
+code p4top 60,115 "3f9a2c1 (HEAD -> main) Add coffee to notes" size=14 fill=#febc2e
+fade p4top 3s..3.6s
+code p4rest 60,136 "8b71d0e Initial commit" size=14 fill=#c9d4e5
+fade p4rest 3.4s..4s
+say 0.5s "Git log lists your commits, newest first."
+say 5s "Your new commit is at the top."
+
+# part 5: git push
+part 10s push in=wipe
+code p5cmd 60,85 "$ git push origin main" size=14 fill=#7ee787
+type p5cmd 0.5s..2.5s cursor
+code p5out 60,115 "To github.com:you/notes.git\n   8b71d0e..3f9a2c1  main -> main" size=14 fill=#c9d4e5
+fade p5out 3s..3.6s
+icon p5cloud 480,200 cloud size=48 stroke=#7ee787 width=2
+fade p5cloud 4s..5s
+say 0.5s "Push uploads your commits to the remote."
+say 5s "Your work is now saved online."
+```

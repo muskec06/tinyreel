@@ -1,0 +1,93 @@
+reel 640x360 auto bg=#102822 sub=words audio=speech
+rect frame 22,20 596x292 r=24 fill=#18382f stroke=#3c6553 width=2
+rect stage 319,75 279x216 r=18 fill=#102d26
+text series 44,54 "SCIENCE CLUB  /  PHOTOSYNTHESIS" size=14 weight=700 fill=#b5dbbf
+line rule 44,66 596,66 stroke=#3c6553 width=1
+
+part 11s sunlight in=fade
+text tag1 44,109 "01 / THE ENERGY" size=14 weight=700 fill=#ffd76e
+text title1 44,155 "Sunlight" size=42 weight=700 fill=#fff9df
+text note1 46,192 "Light gives leaves" size=21 fill=#d9ebdd
+text note1b 46,218 "energy to make food." size=21 fill=#d9ebdd
+circle sun 403,136 24 fill=#ffd76e
+path rays "M403 100 V94 M403 172 V178 M367 136 H361 M439 136 H445 M377 110 L372 105 M429 110 L434 105 M377 162 L372 167 M429 162 L434 167" fill=none stroke=#ffd76e width=3 cap=round
+path leaf1 "M450 243 C452 192 507 171 562 179 C549 228 503 260 450 243 Z" fill=#71d77e
+path vein1 "M435 258 Q476 219 538 192 M480 222 L474 203 M501 209 L520 217" fill=none stroke=#285b3a width=3 cap=round
+path beam1 "M431 163 L461 192 M444 151 L485 176" fill=none stroke=#ffd76e width=3 cap=round dash=4,7
+scale sun 0.2s..0.9s 0..1 ease=back
+fade rays 0.5s..1.1s
+fade leaf1 0.7s..1.3s
+fade vein1 0.7s..1.3s
+draw beam1 1.1s..2.1s
+fade note1 5.5s..6s
+fade note1b 5.7s..6.2s
+say 0.8s "Plants make their own food in a process called photosynthesis."
+say 5.6s "Their leaves catch sunlight. That light provides the energy."
+
+part 11s water in=slide
+text tag2 44,109 "02 / FROM THE SOIL" size=14 weight=700 fill=#8edaff
+text title2 44,155 "Water" size=42 weight=700 fill=#effaff
+text note2 46,192 "Roots soak it up." size=21 fill=#d9ebdd
+text note2b 46,218 "It travels to the leaves." size=21 fill=#d9ebdd
+rect soil 335,210 247x66 r=12 fill=#60483b
+path roots "M450 209 Q449 235 424 262 M450 220 Q467 235 477 264 M446 233 Q432 238 409 239 M463 236 Q481 239 493 254" fill=none stroke=#e2b483 width=4 cap=round
+path stem2 "M450 210 Q449 177 462 137" fill=none stroke=#86d185 width=7 cap=round
+path leaf2 "M454 165 Q480 118 530 129 Q515 168 454 165 Z" fill=#71d77e
+path leaf2b "M449 184 Q410 187 389 150 Q431 145 449 184 Z" fill=#53ad6c
+circle water1 412,253 6 fill=#8edaff
+circle water2 489,239 5 fill=#8edaff
+circle water3 465,174 7 fill=#8edaff
+fade roots 0.2s..0.9s
+fade water1 0.5s..1s
+move water1 1.2s..4s from=0,0 to=32,-19
+fade water2 0.7s..1.2s
+move water2 1.6s..4.4s from=0,0 to=-33,-18
+fade water3 5.5s..6s
+move water3 5.5s..8.7s from=-15,43 to=5,-30
+fade note2b 5.3s..5.9s
+say 0.8s "Under the ground, the plant's roots soak up water."
+say 5.4s "The water travels up through the stem to the leaves."
+
+part 11s air in=slide
+text tag3 44,109 "03 / FROM THE AIR" size=14 weight=700 fill=#d7bdff
+text title3 44,155 "Carbon dioxide" size=33 weight=700 fill=#f8efff
+text note3 46,192 "Also called CO₂." size=21 fill=#d9ebdd
+text note3b 46,218 "It enters the leaf." size=21 fill=#d9ebdd
+path leaf3 "M353 217 Q402 145 553 173 Q516 256 353 217 Z" fill=#71d77e
+path vein3 "M343 228 Q418 203 528 180" fill=none stroke=#285b3a width=3 cap=round
+ellipse pore 468,206 13,7 fill=#214f36 stroke=#b2e7aa width=2
+rect co2badge 424,96 87x34 r=17 fill=#624b83
+text co2 467,120 "CO₂" size=20 weight=700 anchor=middle fill=#fff5ff
+path airarrow "M467 137 V185 M460 178 L467 185 L474 178" fill=none stroke=#e3cdff width=3 cap=round join=round
+fade co2badge 0.4s..1s
+fade co2 0.4s..1s
+draw airarrow 5.2s..6.2s
+pulse pore 6s..9.7s period=1.2 min=0.45
+fade note3b 5.2s..5.8s
+say 0.8s "The air contains a gas called carbon dioxide, or C O two."
+say 5.4s "It enters the leaf through tiny openings called stomata."
+
+part 12s outputs in=wipe
+text tag4 44,109 "04 / WHAT THE LEAF MAKES" size=14 weight=700 fill=#ffde8e
+text title4 44,155 "Sugar + oxygen" size=32 weight=700 fill=#fff9df
+text note4 46,193 "Sugar helps plants grow." size=19 fill=#d9ebdd
+text note4b 46,220 "Oxygen goes into the air." size=19 fill=#d9ebdd
+path leaf4 "M341 195 Q382 146 444 164 Q418 218 341 195 Z" fill=#71d77e
+path vein4 "M335 200 L424 170" fill=none stroke=#285b3a width=3 cap=round
+path sugararrow "M442 187 Q476 187 498 218 M486 215 L498 218 L498 206" fill=none stroke=#ffda80 width=3 cap=round join=round
+path oxyarrow "M442 174 Q470 144 499 138 M490 132 L499 138 L493 147" fill=none stroke=#a1e6ff width=3 cap=round join=round
+rect sugarbox 500,210 80x36 r=18 fill=#ffda80
+text sugarlabel 540,234 "Sugar" size=16 weight=700 anchor=middle fill=#362c1b
+rect oxygenbox 500,113 80x36 r=18 fill=#a1e6ff
+text oxygenlabel 540,137 "Oxygen" size=15 weight=700 anchor=middle fill=#143444
+draw sugararrow 3.8s..4.6s
+fade sugarbox 4.2s..4.8s
+fade sugarlabel 4.2s..4.8s
+fade note4 4.2s..4.8s
+draw oxyarrow 7.1s..7.9s
+fade oxygenbox 7.6s..8.2s
+fade oxygenlabel 7.6s..8.2s
+fade note4b 7.6s..8.2s
+say 0.5s "Leaves use light energy to turn water and carbon dioxide into sugar."
+say 5.5s "Sugar helps the plant grow."
+say 7.8s "The leaf also releases oxygen into the air we breathe."

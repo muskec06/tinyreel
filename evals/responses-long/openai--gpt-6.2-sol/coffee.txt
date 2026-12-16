@@ -1,0 +1,64 @@
+reel 640x360 auto bg=#141d22 sub=words audio=speech
+text series 38,35 "INSIDE AN ESPRESSO MACHINE" size=13 weight=700 fill=#e7b878
+line rule 38,48 602,48 stroke=#415056 width=1
+
+part 13s heat
+text step1 602,35 "01 / 03" size=13 font=mono anchor=end fill=#e7b878
+text title1 38,90 "Heat the water" size=32 weight=700 fill=#fff4e5
+rect tank1 48,143 120x112 r=16 fill=#202d34 stroke=#718891 width=2
+path water1 "M58 190 Q83 182 108 190 T158 190 L158 233 Q158 245 146 245 H70 Q58 245 58 233 Z" fill=#438eb3
+path pipe1 "M168 205 H343" stroke=#43555e width=12 cap=round
+path flow1 "M174 205 H343" stroke=#72d0f5 width=4 cap=round
+rect boiler1 343,143 236x112 r=20 fill=#26363d stroke=#718891 width=2
+rect hotwater1 354,156 214x86 r=12 fill=#438eb3
+path coil1 "M380 213 H405 V181 H435 V213 H465 V181 H495 V213 H542" stroke=#ffd085 width=5 cap=round join=round fill=none
+text tanklabel1 108,283 "Water tank" size=16 anchor=middle fill=#c9d8dc
+text boilerlabel1 461,283 "Heating chamber" size=16 anchor=middle fill=#c9d8dc
+draw flow1 1.2s..3.2s
+fade coil1 5.9s..6.7s 0..1
+color hotwater1 6.4s..10.5s #438eb3>#bf713d
+say 0.7s "Water starts in the tank. The machine draws it into a heating chamber." rate=155
+say 6.4s "An electric element heats the water before it reaches the coffee grounds." rate=155
+
+part 14s pressure in=wipe
+text step2 602,35 "02 / 03" size=13 font=mono anchor=end fill=#e7b878
+text title2 38,90 "Push it through the coffee" size=32 weight=700 fill=#fff4e5
+path pipe2 "M146 169 H414 Q435 169 435 190 V208" stroke=#43555e width=14 fill=none cap=round
+path flow2 "M146 169 H414 Q435 169 435 190 V208" stroke=#72d0f5 width=5 fill=none cap=round
+circle pump2 112,169 40 fill=#26363d stroke=#71cff5 width=2
+icon pumpArrow2 112,169 arrow-right size=31 stroke=#9de0f8
+text pumplabel2 112,230 "Pump" size=16 anchor=middle fill=#c9d8dc
+path basket2 "M359 209 L371 264 H499 L511 209 Z" fill=#27373d stroke=#718891 width=2 join=round
+poly puck2 "363,221 507,221 501,249 369,249" fill=#855033
+path grains2 "M378 229 H492 M383 240 H487" stroke=#cb966b width=3 dash=2,7 cap=round
+path perforations2 "M380 258 H490" stroke=#a8b9bf width=3 dash=2,8 cap=round
+path extract2 "M416 265 V289 M435 265 V299 M454 265 V289" stroke=#cf8d52 width=4 cap=round fill=none
+text pucklabel2 349,238 "Coffee puck" size=16 anchor=end fill=#e7b878
+draw flow2 1s..4.5s
+color puck2 6.4s..9.6s #855033>#53301f
+fade extract2 8.2s..9.5s 0..1
+say 0.7s "The pump pushes hot water under pressure through a tightly packed bed of ground coffee." rate=155
+say 7.1s "As the water passes through the grounds, it dissolves compounds that give espresso its flavor." rate=155
+
+part 13s fill in=wipe
+text step3 602,35 "03 / 03" size=13 font=mono anchor=end fill=#e7b878
+text title3 38,90 "Fill the cup" size=32 weight=700 fill=#fff4e5
+rect spout3 407,114 70x27 r=7 fill=#52666f
+path stream3 "M442 141 C438 174 446 199 442 266" stroke=#bc743e width=6 fill=none cap=round
+path handle3 "M507 209 H525 C554 209 554 254 518 254 H497" stroke=#c7d7d9 width=5 fill=none cap=round
+path cupback3 "M364 190 H520 L504 250 Q496 281 468 281 H416 Q388 281 380 250 Z" fill=#26363d op=0.65
+path coffee3 "M376 216 H508 L500 249 Q492 273 467 273 H417 Q392 273 384 249 Z" fill=#955029
+path crema3 "M376 216 Q442 210 508 216 L506 225 Q442 219 378 225 Z" fill=#e2a463
+path cupoutline3 "M364 190 H520 L504 250 Q496 281 468 281 H416 Q388 281 380 250 Z" stroke=#d3e2e3 width=3 fill=none join=round
+line saucer3 351,294 533,294 stroke=#718891 width=3 cap=round
+text layer3 286,219 "Crema" size=17 weight=700 anchor=end fill=#e7b878
+line guide3 298,214 365,220 stroke=#e7b878 width=1
+draw stream3 0.9s..2.5s
+fade stream3 10.4s..10.8s 1..0
+scale coffee3 2.2s..10.2s 0..1 axis=y origin=442,273 ease=linear
+scale crema3 2.2s..10.2s 0..1 axis=y origin=442,273 ease=linear
+fade crema3 5.6s..6.4s 0..1
+fade layer3 9.9s..10.5s 0..1
+fade guide3 9.9s..10.5s 0..1
+say 0.7s "The brewed espresso flows out of the spout and collects in the cup." rate=155
+say 6.5s "Tiny bubbles can form a golden foam on top. That's called crema." rate=155

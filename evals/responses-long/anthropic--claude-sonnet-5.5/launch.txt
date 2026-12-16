@@ -1,0 +1,125 @@
+```
+reel 640x360 auto bg=#0f1220 poster=12 audio=music sub=dark,words
+# shared watermark
+text mark 24,30 "quill" size=15 weight=700 fill=#7c83b8
+
+part 7s problem in=fade
+rect n1 70,80 120x90 r=6 fill=#ffd166
+text n1t 130,130 "buy milk" size=16 fill=#222 anchor=middle in=n1
+rect n2 220,60 120x90 r=6 fill=#ef476f
+text n2t 280,110 "idea!!" size=16 fill=#222 anchor=middle in=n2
+rect n3 380,90 120x90 r=6 fill=#06d6a0
+text n3t 440,140 "wifi pw?" size=16 fill=#222 anchor=middle in=n3
+rect n4 500,55 110x90 r=6 fill=#8ecae6
+text n4t 555,105 "app name" size=16 fill=#222 anchor=middle in=n4
+rect n5 150,175 120x90 r=6 fill=#ffd166
+text n5t 210,225 "call Sam" size=16 fill=#222 anchor=middle in=n5
+rect n6 340,185 120x90 r=6 fill=#ef476f
+text n6t 400,235 "book ideas" size=16 fill=#222 anchor=middle in=n6
+spin n1 0s..0.4s -6
+spin n2 0s..0.4s 5
+spin n3 0s..0.4s -4
+spin n4 0s..0.4s 8
+spin n5 0s..0.4s 6
+spin n6 0s..0.4s -7
+move n1 0s..0.6s from=0,-40 ease=back
+move n2 0.3s..0.9s from=0,-40 ease=back
+move n3 0.6s..1.2s from=0,-40 ease=back
+move n4 0.9s..1.5s from=0,-40 ease=back
+move n5 1.2s..1.8s from=0,-40 ease=back
+move n6 1.5s..2.1s from=0,-40 ease=back
+fade n1 0s..0.4s
+fade n2 0.3s..0.7s
+fade n3 0.6s..1s
+fade n4 0.9s..1.3s
+fade n5 1.2s..1.6s
+fade n6 1.5s..2.1s
+text lost 320,305 "Good ideas get lost." size=28 weight=700 anchor=middle fill=#ffffff
+fade lost 4.3s..5s
+move lost 4.3s..5s from=0,15
+sfx 0.2s pop vol=0.4
+sfx 1.5s pop vol=0.4
+say 0.4s "Your ideas are scattered across sticky notes, tabs, and screenshots."
+say 4.4s "Finding them later? Impossible."
+
+part 7s phone in=wipe
+text meet1 115,155 "Meet" size=30 weight=700 anchor=middle fill=#ffffff
+text meet2 115,200 "Quill." size=40 weight=700 anchor=middle fill=#a99bff
+fade meet1 0.4s..1s
+fade meet2 0.7s..1.3s
+move meet1 0.4s..1s from=-20,0
+move meet2 0.7s..1.3s from=-20,0
+rect phone 230,20 180x290 r=26 fill=#1b2038 stroke=#4b5380 width=3
+rect scr 242,42 156x246 r=14 fill=#fdfbf5 in=phone
+text brand 320,72 "Quill" size=20 weight=700 anchor=middle fill=#7c5cff in=phone
+text ntitle 256,108 "Meeting notes" size=14 weight=700 fill=#2b2d42 in=phone
+rect l1 256,172 128x7 r=3 fill=#d9d6cc in=phone
+rect l2 256,192 110x7 r=3 fill=#d9d6cc in=phone
+rect l3 256,212 120x7 r=3 fill=#d9d6cc in=phone
+rect l4 256,232 80x7 r=3 fill=#d9d6cc in=phone
+text typed 256,142 "Ship Quill on Friday" size=13 fill=#444 in=phone
+type typed 1.8s..3.6s cursor
+fade l1 3.4s..3.8s
+fade l2 3.7s..4.1s
+fade l3 4s..4.4s
+fade l4 4.3s..4.7s
+move phone 0s..0.9s from=0,70 ease=back
+text r1 525,150 "Calm." size=22 weight=700 anchor=middle fill=#ffd166
+text r2 525,185 "Fast." size=22 weight=700 anchor=middle fill=#06d6a0
+text r3 525,220 "Yours." size=22 weight=700 anchor=middle fill=#ef476f
+fade r1 2s..2.5s
+fade r2 2.5s..3s
+fade r3 3s..3.5s
+move r1 2s..2.5s from=20,0
+move r2 2.5s..3s from=20,0
+move r3 3s..3.5s from=20,0
+sfx 0.2s whoosh vol=0.5
+say 0.6s "Meet Quill. A calm, fast note-taking app that fits in your pocket."
+
+part 9s features in=slide
+text head 320,45 "Why you'll love it" size=24 weight=700 anchor=middle fill=#ffffff
+fade head 0s..0.5s
+rect c1 40,75 170x180 r=14 fill=#1b2038 stroke=#4b5380 width=2
+icon i1 125,125 cloud size=56 stroke=#8ecae6 in=c1
+text t1 125,190 "Sync everywhere" size=17 weight=700 anchor=middle fill=#ffffff in=c1
+text s1 125,215 "Phone, tablet, laptop" size=12 anchor=middle fill=#9aa0c6 in=c1
+rect c2 235,75 170x180 r=14 fill=#1b2038 stroke=#4b5380 width=2
+icon i2 320,125 lock size=56 stroke=#06d6a0 in=c2
+text t2 320,190 "Private by default" size=17 weight=700 anchor=middle fill=#ffffff in=c2
+text s2 320,215 "End-to-end encrypted" size=12 anchor=middle fill=#9aa0c6 in=c2
+rect c3 430,75 170x180 r=14 fill=#1b2038 stroke=#4b5380 width=2
+icon i3 515,125 database size=56 stroke=#ffd166 in=c3
+text t3 515,190 "Instant search" size=17 weight=700 anchor=middle fill=#ffffff in=c3
+text s3 515,215 "Find anything in a blink" size=12 anchor=middle fill=#9aa0c6 in=c3
+fade c1 0.4s..0.9s
+move c1 0.4s..0.9s from=0,25
+scale c1 0.4s..0.9s 0.8..1
+fade c2 3.2s..3.7s
+move c2 3.2s..3.7s from=0,25
+fade c3 6s..6.5s
+move c3 6s..6.5s from=0,25
+sfx 0.4s click vol=0.5
+sfx 3.2s click vol=0.5
+sfx 6s click vol=0.5
+say 0.5s "Sync across every device, instantly."
+say 3.3s "Keep notes private with built-in encryption."
+say 6.1s "Find anything in a blink."
+
+part 7s cta in=fade
+circle glow 320,150 110 fill=#7c5cff op=0.18
+scale glow 0s..1.2s 0..1
+text logo 320,160 "Quill" size=72 weight=700 anchor=middle fill=#ffffff
+scale logo 0s..0.8s 0..1 ease=back
+text tag 320,200 "Write freely." size=24 anchor=middle fill=#a99bff
+fade tag 1.2s..1.8s
+move tag 1.2s..1.8s from=0,15
+rect btn 220,225 200x46 r=23 fill=#7c5cff
+text btnt 320,255 "Download free today" size=17 weight=700 anchor=middle fill=#ffffff in=btn
+fade btn 2s..2.5s
+scale btn 2s..2.6s 0..1 ease=back
+pulse btn 3.5s..7s period=1.2 min=0.7
+notes 0.2s C5,E5,G5,-,C6 0.2 wave=bell vol=0.6
+notes 4.6s C5+E5+G5 1 wave=bell vol=0.5
+sfx 2s chime vol=0.5
+say 1.6s "Quill. Write freely. Download it free today."
+```

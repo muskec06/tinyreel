@@ -1,0 +1,69 @@
+reel 640x360 auto bg=#0b1220 poster=25 sub=words audio=speech
+text series 40,34 "GIT BASICS  /  YOUR FIRST COMMIT" size=13 weight=700 font=mono fill=#7dd3fc
+rect terminal 40,104 560x156 r=14 fill=#101c2e stroke=#2d4059 width=1
+line divider 40,138 600,138 stroke=#2d4059 width=1
+circle dot1 58,121 4 fill=#fb7185
+circle dot2 72,121 4 fill=#fbbf24
+circle dot3 86,121 4 fill=#34d399
+text termLabel 582,126 "TERMINAL · DEMO REPO" size=11 anchor=end font=mono fill=#a8b8cc
+rect track 40,310 560x4 r=2 fill=#24364e
+
+part 10s edit
+text editTitle 40,78 "01  Edit a file" size=30 weight=700 fill=#f1f5f9
+rect editProgress 40,310 112x4 r=2 fill=#38bdf8
+text editPrompt 58,174 "$" size=17 font=mono fill=#34d399
+code editCmd 78,174 "echo 'Hello, Git!' > hello.txt" size=17 fill=#e2e8f0
+text editHint 40,290 "hello.txt now contains one line: Hello, Git!" size=15 fill=#a8b8cc
+type editCmd 1.3s..4.4s cursor
+fade editHint 4.5s..5.1s
+move editHint 4.5s..5.1s from=0,8
+say 0.6s "In an existing Git repository, run this command to write one line of text into a new file called hello dot text."
+
+part 10s stage in=slide
+text stageTitle 40,78 "02  Stage the change" size=30 weight=700 fill=#f1f5f9
+rect stageProgress 40,310 224x4 r=2 fill=#38bdf8
+text stagePrompt 58,174 "$" size=17 font=mono fill=#34d399
+code stageCmd 78,174 "git add hello.txt" size=17 fill=#e2e8f0
+text stageHint 40,290 "Staged = ready to include in the next commit" size=15 fill=#a8b8cc
+type stageCmd 1.2s..3.4s cursor
+fade stageHint 3.5s..4.1s
+move stageHint 3.5s..4.1s from=0,8
+say 0.6s "Run git add with the file name. This stages the file as it is now, so it's ready for the next commit."
+
+part 10s commit in=slide
+text commitTitle 40,78 "03  Commit with a message" size=30 weight=700 fill=#f1f5f9
+rect commitProgress 40,310 336x4 r=2 fill=#38bdf8
+text commitPrompt 58,174 "$" size=17 font=mono fill=#34d399
+code commitCmd 78,174 "git commit -m \"Add greeting file\"" size=17 fill=#e2e8f0
+code commitOut 58,208 "[main a1b2c3d] Add greeting file\n 1 file changed, 1 insertion(+)" size=14 lh=1.5 fill=#a8b8cc
+text commitHint 40,290 "Your commit is saved locally." size=15 fill=#a8b8cc
+type commitCmd 1.2s..4.3s cursor
+fade commitOut 4.4s..4.7s
+fade commitHint 4.8s..5.3s
+say 0.6s "Run git commit. The dash M flag sets the message. Use a short message that says what changed: Add greeting file."
+
+part 10s log in=slide
+text logTitle 40,78 "04  Check the log" size=30 weight=700 fill=#f1f5f9
+rect logProgress 40,310 448x4 r=2 fill=#38bdf8
+text logPrompt 58,174 "$" size=17 font=mono fill=#34d399
+code logCmd 78,174 "git log -1 --oneline" size=17 fill=#e2e8f0
+rect logHighlight 50,194 540x34 r=6 fill=#19354a
+code logOut 58,216 "a1b2c3d Add greeting file" size=15 fill=#bae6fd
+text logHint 40,290 "Short commit ID, then the message" size=15 fill=#a8b8cc
+type logCmd 1.2s..3.6s cursor
+fade logHighlight 3.7s..4s
+fade logOut 3.7s..4s
+fade logHint 4.1s..4.6s
+say 0.6s "Use git log to check your work. These options show just the latest commit on one line, with its short ID and message."
+
+part 10s push in=slide
+text pushTitle 40,78 "05  Push to the remote" size=30 weight=700 fill=#f1f5f9
+rect pushProgress 40,310 560x4 r=2 fill=#34d399
+text pushPrompt 58,174 "$" size=17 font=mono fill=#34d399
+code pushCmd 78,174 "git push -u origin HEAD" size=17 fill=#e2e8f0
+code pushOut 58,208 "   7f8e9d0..a1b2c3d  HEAD -> main\nbranch 'main' set up to track 'origin/main'." size=14 lh=1.5 fill=#a8b8cc
+text pushHint 40,290 "Next time on this branch: git push" size=15 fill=#a8b8cc
+type pushCmd 1.2s..3.9s cursor
+fade pushOut 4.1s..4.5s
+fade pushHint 5.8s..6.4s
+say 0.6s "If your remote is named origin, this pushes your current branch. Dash U sets its tracking branch, so next time, just run git push."

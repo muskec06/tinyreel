@@ -1,0 +1,69 @@
+reel 640x360 auto bg=#fff1d6 poster=3 sub=dark,words audio=music
+circle sun 507,107 48 fill=#ffc65b
+path hills "M0 206 Q91 142 192 207 T396 202 T640 195 V277 H0 Z" fill=#ffdfae
+rect counter 0,250 640x110 fill=#f2ba86
+rect pill 27,23 203x32 r=16 fill=#683b34
+text badge 129,45 "MORNING COFFEE CLUB" size=13 weight=700 anchor=middle fill=#fff1d6
+ellipse shadow 323,269 129,13 fill=#cd825e op=0.45
+ellipse saucer 322,260 123,16 fill=#fff8ec
+path handle "M398 170 C472 151 469 233 399 227" fill=none stroke=#a84338 width=16 cap=round
+path mug "M224 159 H414 L405 215 Q397 251 364 256 H274 Q239 251 231 215 Z" fill=#da6652
+ellipse rim 319,160 95,19 fill=#ffb49b
+ellipse coffee 319,161 81,12 fill=#683b34
+path gleam "M247 189 Q249 217 264 229" fill=none stroke=#ffb49b width=7 cap=round
+
+part 7.5s sunrise
+text cue1 320,86 "01   /   RISE & SHINE" size=20 weight=700 anchor=middle fill=#683b34
+fade cue1 0s..0.5s 0..1
+move cue1 0s..0.5s from=0,12
+path steam1 "M293 143 C264 121 323 117 293 96 M341 142 C313 122 370 119 345 101" fill=none stroke=#fffdf4 width=6 cap=round
+draw steam1 0.3s..1.3s
+pulse steam1 1.3s..7.5s period=2 min=0.55
+drums 0s..7.5s "khsh" bpm=120 vol=0.24
+notes 0s C4,E4,G4,E4,A4,G4,E4,G4,F4,A4,G4,E4,D4,G4,C4 0.5 wave=tri vol=0.18
+say 1.5s "Good morning, coffee, rise and shine!" rate=110
+
+part 7.5s cream
+text cue2 320,86 "02   /   A SPLASH OF CREAM" size=20 weight=700 anchor=middle fill=#683b34
+fade cue2 0s..0.5s 0..1
+move cue2 0s..0.5s from=0,12
+path pour "M365 106 Q357 132 325 158" fill=none stroke=#fffdf4 width=9 cap=round
+draw pour 0.5s..1.1s
+fade pour 1.2s..1.6s 1..0
+path swirl "M269 161 C277 151 364 151 371 161 S303 174 294 163 S338 155 345 161" fill=none stroke=#fff0ca width=3 cap=round
+draw swirl 1s..2s
+drums 0s..7.5s "khsh" bpm=120 vol=0.24
+notes 0s F4,A4,C5,A4,G4,E4,G4,E4,F4,A4,G4,E4,D4,G4,C4 0.5 wave=tri vol=0.18
+say 1.5s "A little splash of cream is fine!" rate=110
+
+part 7.5s tap
+text cue3 320,86 "03   /   TAP YOUR FEET" size=20 weight=700 anchor=middle fill=#683b34
+fade cue3 0s..0.5s 0..1
+move cue3 0s..0.5s from=0,12
+ellipse sole1 147,237 12,21 fill=#a84338
+ellipse sole2 507,220 12,21 fill=#a84338
+circle toe1 147,211 6 fill=#a84338
+circle toe2 507,194 6 fill=#a84338
+pulse sole1 0s..7.5s period=1 min=0.3
+pulse toe1 0s..7.5s period=1 min=0.3
+pulse sole2 0.5s..7.5s period=1 min=0.3
+pulse toe2 0.5s..7.5s period=1 min=0.3
+drums 0s..7.5s "khsh" bpm=120 vol=0.24
+notes 0s C4,E4,G4,A4,G4,E4,C4,E4,F4,G4,A4,G4,E4,D4,G4 0.5 wave=tri vol=0.18
+say 1.5s "I take a sip and tap my feet!" rate=110
+
+part 7.5s coffee-beat
+text cue4 320,86 "04   /   THE COFFEE BEAT" size=20 weight=700 anchor=middle fill=#683b34
+fade cue4 0s..0.5s 0..1
+move cue4 0s..0.5s from=0,12
+text note1 152,185 "♪" size=55 anchor=middle fill=#a84338
+text note2 508,209 "♫" size=62 anchor=middle fill=#a84338
+scale note1 0.25s..0.8s 0..1 ease=back
+scale note2 0.75s..1.3s 0..1 ease=back
+pulse note1 0.8s..7.5s period=1 min=0.55
+pulse note2 1.3s..7.5s period=1 min=0.55
+path heart "M319 232 C308 223 296 216 298 205 C300 194 313 193 319 203 C325 193 338 194 340 205 C342 216 330 223 319 232 Z" fill=#ffd9bb
+scale heart 5.5s..6.1s 0..1 ease=back
+drums 0s..7.5s "khsh" bpm=120 vol=0.24
+notes 0s C4,E4,G4,E4,F4,A4,G4,E4,F4,D4,G4,A4,G4,C4+E4+G4,- 0.5 wave=tri vol=0.18
+say 1.5s "The morning's got a coffee beat!" rate=110

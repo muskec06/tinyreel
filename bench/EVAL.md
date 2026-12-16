@@ -29,12 +29,16 @@ Regenerate with `node tools/eval.mjs --write`.
 
 ## Long videos in parts
 
-3 briefs of 30–60 s in evals/prompts-long.jsonl (`--set long`), answers in evals/responses-long/.
+6 briefs of 30–60 s in evals/prompts-long.jsonl (`--set long`), answers in evals/responses-long/.
 
 | model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| google--gemini-3.8-flash | 3/3 | 3 | 3 | 2928 | 0 | $0.098 |
-| qwen--qwen3.8-flash | 3/3 | 1 | 1 | 615 | 0 | $0.021 |
+| anthropic--claude-haiku-5.5 | 6/6 | 6 | 6 | 921 | 0 | $0.013 |
+| anthropic--claude-opus-5.5 | 6/6 | 6 | 6 | 2039 | 0 | $0.529 |
+| anthropic--claude-sonnet-5.5 | 6/6 | 6 | 5 | 2078 | 0.17 | $0.443 |
+| google--gemini-3.8-flash | 6/6 | 6 | 5 | 2368 | 0.5 | $0.175 |
+| openai--gpt-6.2-sol | 6/6 | 6 | 5 | 1693 | 0.17 | $0.114 |
+| qwen--qwen3.8-flash | 6/6 | 1 | 1 | 308 | 0 | $0.044 |
 
 ## Runs
 
@@ -52,6 +56,9 @@ Three 30–45 s briefs (evals/prompts-long.jsonl), two cheap models, $0.12. Gemi
 
 ### v4 prompt check (phase-5/03)
 The prompt gained `part`, `chart` and `sub=words` and was trimmed to stay under 1,300 tokens (the `clip` row went). Qwen 3.8 Flash, same settings as v3: 19 of 20 compile, 18 clean ($0.06). The one miss ran out of its 16,000 tokens while thinking; the warning is a voice overlap. v3 was 20/20.
+
+### Long videos, wider (phase-6/04)
+Six briefs of 30–50 s (bar and line chart, sing-along, five-part git tutorial added), six models, $1.20. Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash: 30 of 30 compile, 27 clean (three voice overlaps of 0.1–2 s). All 30 use `part` and 26 add `in=` transitions; 21 use `sub=words`; 4 of the 5 chart briefs use `chart`. Sonnet reused `title` in every part, which is now allowed: an id from an earlier part may name a new shape in a later part. Qwen 3.8 Flash: 1 of 6; four answers ran out of their 16,000 tokens while thinking.
 
 ## First problem per answer
 
@@ -143,5 +150,11 @@ The prompt gained `part`, `chart` and `sub=words` and was trimmed to stay under 
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
 - qwen--qwen3.8-flash@v4/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v4/request: line 67: voice starts at 2.60s while line 66 speaks until 3.22s; move it to 3.4s or later
+- long: anthropic--claude-sonnet-5.5/sales: line 26: voice starts at 19.60s while line 25 speaks until 19.70s; move it to 19.9s or later (in part "line", which starts at 12s)
+- long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (in part "bars", which starts at 0s)
+- long: openai--gpt-6.2-sol/launch: line 67: voice starts at 19.55s while line 66 speaks until 19.68s; move it to 19.9s or later (in part "three-features", which starts at 13s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer
+- long: qwen--qwen3.8-flash/sales: no reel line in the answer
+- long: qwen--qwen3.8-flash/lyric: no reel line in the answer
+- long: qwen--qwen3.8-flash/tutorial: no reel line in the answer
