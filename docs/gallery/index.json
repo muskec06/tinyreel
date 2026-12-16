@@ -22,6 +22,17 @@
   "sourceBytes": 1736
  },
  {
+  "name": "code-to-video",
+  "title": "Code → video: A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
+  "bytes": 73654,
+  "visualBytes": 19688,
+  "audioBytes": 46405,
+  "runtimeBytes": 7321,
+  "tracks": 3,
+  "duration": 8.2,
+  "sourceBytes": 3952
+ },
+ {
   "name": "data-story",
   "title": "Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)",
   "bytes": 51588,
