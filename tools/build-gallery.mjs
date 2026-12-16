@@ -14,9 +14,11 @@ mkdirSync('docs/gallery', { recursive: true });
 const v = selectVoice(process.env.TINYREEL_VOICE || undefined);
 console.log(`voice backend: ${v.name} (${v.defaultVoice})`);
 const index = [];
+// every gallery voice can be reused by any scene with the same line (explain-reconstruction replays hello's)
+const shared = new Map(readdirSync('docs/gallery').filter((f) => /^[\w-]+\.svg$/.test(f)).sort().flatMap((f) => [...voiceCache(readFileSync(`docs/gallery/${f}`, 'utf8'))]));
 for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel')).sort()) {
   const name = f.replace(/\.reel$/, ''), src = readFileSync(`examples/${f}`, 'utf8'), out = `docs/gallery/${name}.svg`;
-  const reuse = existsSync(out) ? voiceCache(readFileSync(out, 'utf8')) : null;
+  const reuse = new Map([...shared, ...(existsSync(out) ? voiceCache(readFileSync(out, 'utf8')) : [])]);
   // A gallery voiced by Piper stays Piper when rebuilt on a machine without it (tracks are reused).
   const old = existsSync(out) && builtVoice(readFileSync(out, 'utf8')), kept = v.name !== 'piper' && old && old.startsWith('piper:') && old;
   const full = await compile(src, { voice: kept ? null : v.voice, defaultVoice: kept || v.defaultVoice, reuse, clip: async (p) => readWav(`examples/${p}`) });

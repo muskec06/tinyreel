@@ -44,6 +44,50 @@
   "sourceBytes": 1430
  },
  {
+  "name": "explain-cosines",
+  "title": "Codec 2: one window is a sum of cosines; each is a frequency bin and a digit q from -9 to 9.",
+  "bytes": 70757,
+  "visualBytes": 17519,
+  "audioBytes": 45683,
+  "runtimeBytes": 7321,
+  "tracks": 2,
+  "duration": 9,
+  "sourceBytes": 13301
+ },
+ {
+  "name": "explain-ladder",
+  "title": "Codec 3: amplitudes are one digit q on a square law, A·(q/9)², so quiet details get finer steps.",
+  "bytes": 72077,
+  "visualBytes": 13320,
+  "audioBytes": 51198,
+  "runtimeBytes": 7321,
+  "tracks": 2,
+  "duration": 9.6,
+  "sourceBytes": 3658
+ },
+ {
+  "name": "explain-reconstruction",
+  "title": "Codec 4: the voice you hear is decoded from the numbers in the file; the waveform draws in sync.",
+  "bytes": 50826,
+  "visualBytes": 6225,
+  "audioBytes": 37042,
+  "runtimeBytes": 7321,
+  "tracks": 2,
+  "duration": 7.3,
+  "sourceBytes": 4571
+ },
+ {
+  "name": "explain-windowing",
+  "title": "Codec 1: windowing. Speech is cut into overlapping 64 ms windows; each becomes one <cosine> line.",
+  "bytes": 71566,
+  "visualBytes": 10543,
+  "audioBytes": 53467,
+  "runtimeBytes": 7321,
+  "tracks": 2,
+  "duration": 10,
+  "sourceBytes": 6374
+ },
+ {
   "name": "hello",
   "title": "A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
   "bytes": 60183,
