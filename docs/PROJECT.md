@@ -35,4 +35,4 @@ editable, diffable text file (SVG). Public showcase for the owner: stars, talks,
 - Phase 0 — Foundation (done): compiler, codec, player, CLI, renderer, 5 scenes, playground, CI.
 - Phase 1 — Showcase (Qwen-SVG-level presentation): 01 neural voice · 02 `type` + code panels (code → video split scenes) · 03 media pipeline on Pages (MP4, WebP, posters) · 04 codec explainer animations made with tinyreel · 05 animated banner + README showcase, CITATION.cff · 06 gate: launch kit, v0.2.0.
 - Phase 2 — Scenarios: 01 encoder presets + quality metric · 02 multilingual voice and subtitles · 03 icons and images · 04 LLM eval harness · 05 gate.
-- Phase 3 — Integrations: 01 MCP server · 02 tinythree 3D shots · 03 music upgrades · 04 gate.
+- Phase 3 — Integrations: 01 prompt timing hint + re-eval · 02 MCP server · 03 3D shots (tinythree, owner) · 04 music upgrades · 05 gate.
