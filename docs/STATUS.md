@@ -25,7 +25,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-chart](steps/phase-5/02-chart.md) | done | 5c3667f |
 | [03-word-highlight](steps/phase-5/03-word-highlight.md) | done | 8e66f83 |
 | [04-release](steps/phase-5/04-release.md) | pending (owner, last) | |
-| [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | done | (gate) |
+| [05-phase5-gate](steps/phase-5/05-phase5-gate.md) | done | 01a7615 |
 
 ## Phase 6 — Agent loop
 
@@ -45,7 +45,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-5/05-phase5-gate — done (gate)
+### phase-5/05-phase5-gate — done (01a7615)
 - What exists: docs/reports/2026-12-16-phase-5.md, CHANGELOG/package/CITATION 0.6.0, PROJECT §5 phase 6, docs/steps/phase-6/01..05
 - Decision: 5/04 release stays open for the owner and stays last; phase 6 starts meanwhile
 
