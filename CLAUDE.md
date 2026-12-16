@@ -20,7 +20,7 @@ Agents that USE tinyreel follow AGENTS.md; this file is for developing it.
 - `bash scripts/setup.sh` — start of every session (npm ci, espeak-ng if possible)
 - `bash scripts/check.sh` — tests + example check + bench, prints summaries only
 - `node bin/tinyreel.js build|check|stats|audio|wav|tokens …` · `npm run build` (gallery) · `npm run bench`
-- `node tools/render.mjs x.svg -o x.png --still 3` — LOOK at a still after any visual change
+- `node tools/render.mjs x.svg -o x.png --still 3` — LOOK at a still after any visual change; a wanted gallery change → `node tools/stills-check.mjs --update`
 
 ## Session routine
 Reading order (only these): docs/STATUS.md → docs/DECISIONS.md → the step file → files the step names.

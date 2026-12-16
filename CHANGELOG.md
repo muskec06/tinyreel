@@ -2,6 +2,7 @@
 
 ## Unreleased
 - `part 8s name in=fade|slide|wipe`: the part's shapes come in over 0.4 s; wipe slides a cover in the background colour away.
+- Visual check: tools/stills-check.mjs compares two frames per gallery scene with bench/stills.json (CI and check.sh).
 - MCP `tinyreel_still`: a frame as PNG via headless Chrome `--screenshot` (no extra packages); tools/mcp-demo.mjs passes frames to the model.
 
 ## 0.6.0 — 2026-12-16 (Longer videos)

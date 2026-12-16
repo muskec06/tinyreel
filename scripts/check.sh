@@ -13,4 +13,10 @@ if git diff --quiet docs/gallery; then
   TINYREEL_VOICE=none npm run build >/tmp/gallery.log 2>&1 || { tail -5 /tmp/gallery.log; exit 1; }
   git diff --quiet docs/gallery || { git diff --stat docs/gallery | tail -3; echo "gallery is stale: rebuild it (with Piper, see STATUS) and commit"; git checkout -q docs/gallery; exit 1; }
 fi
+# two frames per gallery scene against bench/stills.json (skipped without Chrome); after a wanted visual change: --update
+chrome=0; for c in "${CHROME_PATH:-}" /usr/bin/google-chrome /usr/bin/chromium /opt/pw-browsers/chromium; do [ -n "$c" ] && [ -x "$c" ] && chrome=1; done
+if [ $chrome = 1 ]; then
+  node tools/stills-check.mjs > /tmp/stills.log 2>&1 || { cat /tmp/stills.log | tail -8; echo "if the change is wanted: node tools/stills-check.mjs --update"; exit 1; }
+  tail -1 /tmp/stills.log
+fi
 echo "check: ok"

@@ -15,3 +15,7 @@
 - What exists: `sub=words` / `sub=dark,words` (syllable timing, step-end fill keyframe per word, ~300 B/s in `npm run bench`); subtitles wider than the frame wrap; a subtitle ends when the next starts; passwords.reel uses words
 - Prompt 1,299 tokens; v4 check with Qwen 3.8 Flash: 19/20 valid, 18 clean (v3 20/20; the miss ran out of thinking tokens). Spend total $3.92
 - README headline 4.8× (nine scenes, bench) and launch drafts refreshed · Decision: D-027 · Old gallery SVGs unchanged
+
+### phase-5/05-phase5-gate — done (01a7615)
+- What exists: docs/reports/2026-12-16-phase-5.md, CHANGELOG/package/CITATION 0.6.0, PROJECT §5 phase 6, docs/steps/phase-6/01..05
+- Decision: 5/04 release stays open for the owner and stays last; phase 6 starts meanwhile
