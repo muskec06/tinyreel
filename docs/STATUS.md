@@ -28,7 +28,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-pill-and-subs](steps/phase-8/02-pill-and-subs.md) | done | ceed943 |
 | [03-eval-v5](steps/phase-8/03-eval-v5.md) | done | 8b12a3e |
 | [04-reference-page](steps/phase-8/04-reference-page.md) | done | b572f15 |
-| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | HASH |
+| [05-phase8-gate](steps/phase-8/05-phase8-gate.md) | done | e20eb81 |
 
 ## Phase 9 — Share and check
 
@@ -48,7 +48,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-8/05-phase8-gate — done (HASH)
+### phase-8/05-phase8-gate — done (e20eb81)
 - What exists: docs/reports/2026-12-16-phase-8.md, CHANGELOG/package/CITATION 0.9.0, PROJECT §5 phase 9, docs/steps/phase-9/01..05
 - Decision: release (phase-5/04) still waits for the owner and stays last · Next: phase-9/01 share links
 
