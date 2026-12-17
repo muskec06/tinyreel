@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-77/02-phase77-gate](steps/phase-77/02-phase77-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76
+**Next step:** [phase-78/01-build-time](steps/phase-78/01-build-time.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77
 
 ## Phases
 
@@ -86,21 +86,23 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 74 | Did you mean | 2 | done |
 | 75 | What models reach for | 2 | done |
 | 76 | One-click fix | 2 | done |
-| 77 | Fix through MCP | 2 | active |
-
-## Phase 76 — One-click fix
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-quick-fix](steps/phase-76/01-quick-fix.md) | done | b155c67 |
-| [02-phase76-gate](steps/phase-76/02-phase76-gate.md) | done | 8b334ea |
+| 77 | Fix through MCP | 2 | done |
+| 78 | Build time | 3 | active |
 
 ## Phase 77 — Fix through MCP
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-fix](steps/phase-77/01-mcp-fix.md) | done | b666d2b |
-| [02-phase77-gate](steps/phase-77/02-phase77-gate.md) | pending | |
+| [02-phase77-gate](steps/phase-77/02-phase77-gate.md) | done | HASH |
+
+## Phase 78 — Build time
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-build-time](steps/phase-78/01-build-time.md) | pending | |
+| [02-speed-up](steps/phase-78/02-speed-up.md) | pending | |
+| [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -112,6 +114,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-77/02-phase77-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-77.md, 0.78.0, phase-78 step files (build time; speed-up; gate).
+- Next step will use: `compile` in src/compile.js (stages), the voice cache the gallery build uses (tools/build-gallery.mjs), tools/decode-speed.mjs as a timing pattern. Left: none.
+
 ### phase-77/01-mcp-fix — done (b666d2b)
 - What exists: `fixScene(src, check, max=20)` in src/near.js (exported); `tinyreel check --fix` uses it; MCP `tinyreel_check { fix: true }` replies `fixed N lines:` + changes + the mended scene in a reel block, then the usual result (or `nothing to fix`).
 - Tests: test/mcp.test.js (fix, nothing to fix, error after fix, `fixScene` unit). README MCP line names it.
@@ -120,9 +126,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-76/02-phase76-gate — done (8b334ea)
 - What exists: report docs/reports/2026-12-17-phase-76.md, 0.77.0, phase-77 step files (fix through MCP; gate).
 - Next step will use: `quickFix` (src/near.js), the `check --fix` loop in bin/tinyreel.js, `tinyreel_check` in bin/tinyreel-mcp.js and its tests. Left: none.
-
-### phase-76/01-quick-fix — done (b155c67)
-- What exists: `quickFix` in src/near.js (exported from src/index.js); playground "fix" button (tools/playground-still.mjs checks it); `tinyreel check --fix` (bin/tinyreel.js, up to 20 fixes, prints `file:line: old → new`); AGENTS.md and README use it.
-- Fuzz typos: `--fix` restores 1,017 of 1,140 (89 %); 64 more compile with the id renamed to the typo (a shape's own id misspelt).
-- Decision: one fix per recheck (line numbers and later messages can change). Run: `node tools/fuzz.mjs --write`.
-- Left: none.

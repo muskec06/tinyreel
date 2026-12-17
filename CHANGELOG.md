@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.78.0 — 2026-12-17 (Fix through MCP)
 - MCP `tinyreel_check` takes `fix: true`: it applies every `did you mean` first and replies with the changes and the mended scene in a reel block, then the check of that scene. The CLI and MCP share one loop, `fixScene(src, check)` (src/near.js, exported).
 
 ## 0.77.0 — 2026-12-17 (One-click fix)
