@@ -43,7 +43,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | ca1b97f |
-| [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | done | HASH |
+| [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | done | 60c88cd |
 | [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -57,7 +57,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-19/02-overlap-warning — done (HASH)
+### phase-19/02-overlap-warning — done (60c88cd)
 - What exists: src/compile.js `coverText()` (D-053), test, warning kind covers-text in tools/warning-counts.mjs, README sentences checked by readme-numbers (long videos clean, covers-text count).
 - Result: 106 of 110 warned pairs confirmed by the browser count, 76 % of browser pairs found; no example warns. Clean answers: v8 66/80, long 27/30.
 - Compare script: compile each answer and match warnings to `overlap-count --json` pairs (kept in OVERLAP-NOTES.md as numbers only). Left: none.
