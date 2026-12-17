@@ -164,6 +164,19 @@ test('a centred text past an edge is anchored at that side (note); one that cann
   assert.deepEqual((await run('text t 30,40 "A long title that is centred"\nmove t 0s..1s to=100,0')).n, []);
 });
 
+test('show and hide on one id are a state: the last switch wins; a part window still gates', async () => {
+  const r = await compile('reel 100x100 4s\nrect a 0,0 10x10\nhide a 0s\nshow a 1s\nhide a 2s', { voice: null });
+  assert.match(r.svg, /@keyframes k0\{0%\{opacity:1\}0\.000%\{opacity:1\}0\.025%\{opacity:0\}25\.000%\{opacity:0\}25\.025%\{opacity:1\}50\.000%\{opacity:1\}50\.025%\{opacity:0\}100%\{opacity:0\}\}/);
+  assert.doesNotMatch(r.svg, /@keyframes k1/);
+  assert.deepEqual(r.warnings, []);
+  // one switch per id compiles as before
+  assert.match((await compile('reel 100x100 4s\nrect a 0,0 10x10\nshow a 1s', { voice: null })).svg, /@keyframes k0\{0%\{opacity:0\}25\.000%\{opacity:0\}25\.025%\{opacity:1\}100%\{opacity:1\}\}/);
+  // in a part, the author's switches are a state inside the part's own show/hide
+  const p = await compile('reel 100x100 auto\npart 2s one\nrect s 0,0 10x10\npart 2s two\nrect a 0,0 10x10\nhide a 0s\nshow a 1s', { voice: null });
+  assert.equal((p.svg.match(/@keyframes k\d+\{[^@]*opacity/g) || []).length, 3);
+  assert.deepEqual(p.warnings, []);
+});
+
 test('an empty poster frame is a warning; a poster on a part boundary is not', async () => {
   const w = async (src) => (await compile(src, { voice: null })).warnings.filter((x) => /poster frame|no shapes/.test(x));
   assert.match((await w('reel 320x180 4s poster=1\nrect a 0,0 10x10\nfade a 2s..3s'))[0], /line 1: nothing is visible at the poster frame \(1s\).*most shapes are on screen at 3s \(poster=3\)/);

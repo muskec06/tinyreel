@@ -174,8 +174,8 @@ export function parse(src) {
   } else if (end > scene.dur + 1e-6) warnings.push(`line ${parts.at(-1).ln}: parts end at ${end}s, after the reel (${scene.dur}s); use "reel ${scene.w}x${scene.h} auto"`);
   // Shapes declared inside a part are shown only during that part; declare a shape before the first part to keep it.
   for (const p of parts) for (const id of p.ids) {
-    if (p.t0 > 0) motions.push({ kind: 'show', id, args: [`${p.t0}s`], kw: {}, ln: p.ln });
-    if (p !== parts.at(-1) || p.t0 + p.len < scene.dur - 1e-6) motions.push({ kind: 'hide', id, args: [`${r6(p.t0 + p.len)}s`], kw: {}, ln: p.ln });
+    if (p.t0 > 0) motions.push({ kind: 'show', id, args: [`${p.t0}s`], kw: {}, ln: p.ln, part: true });
+    if (p !== parts.at(-1) || p.t0 + p.len < scene.dur - 1e-6) motions.push({ kind: 'hide', id, args: [`${r6(p.t0 + p.len)}s`], kw: {}, ln: p.ln, part: true });
   }
   for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}"`);
   return { scene, objects, motions, sounds, subs, parts, warnings };

@@ -71,7 +71,7 @@ function offFrame(ast, S, warnings, notes) {
  * at). Opacity and scale motions multiply as they do in the player; `type` text is empty before it starts.
  */
 function emptyPoster(ast, S, warnings, notes) {
-  const T = S.poster ?? S.dur * 0.5, byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
+  const T = S.poster ?? S.dur * 0.5, byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), sw = switches(ast.motions);
   if (!ast.objects.length) { warnings.push(`line ${S.ln}: the scene has no shapes, only sound and subtitles; add the picture the voice talks about`); return; }
   const visible = (t) => {
     const at = (t0, t1, v0, v1) => (t <= t0 ? v0 : t >= t1 ? v1 : v0 + ((v1 - v0) * (t - t0)) / (t1 - t0)), level = {};
@@ -79,11 +79,12 @@ function emptyPoster(ast, S, warnings, notes) {
       let v = null;
       try {
         if (m.kind === 'fade' || m.kind === 'scale') { const [t0, t1] = when(m.args[0], m.ln), [a0, a1] = levelOf(m.args[1], m.ln); v = at(t0, t1, a0, a1); }
-        else if (m.kind === 'show' || m.kind === 'hide') { const s0 = num(m.args[0], m.ln, 'time'); v = (t >= s0) === (m.kind === 'show') ? 1 : 0; }
+        else if (m.part) { const s0 = num(m.args[0], m.ln, 'time'); v = (t >= s0) === (m.kind === 'show') ? 1 : 0; }
         else if (m.kind === 'type') { const [t0] = String(m.args[0]).includes('..') ? span(m.args[0], m.ln) : [num(m.args[0], m.ln, 'time')]; v = t > t0 ? 1 : 0; }
       } catch { /* the motion's own error is reported elsewhere */ }
       if (v !== null) level[m.id] = (level[m.id] ?? 1) * Math.abs(v);
     }
+    for (const [id, list] of Object.entries(sw)) { const ok = list.filter((x) => !Number.isNaN(x[0])); if (ok.length && !switchedOn(ok, t)) level[id] = 0; }
     // how much of a shape shows: its own op= and motion level times its parent's; under 0.02 counts as gone
     const seen = (o, depth = 0) => { const v = Math.min(1, o.kw.op === undefined ? 1 : +o.kw.op) * Math.min(1, level[o.id] ?? 1); return v <= 0.02 ? 0 : !o.kw.in || depth > 20 || !byId[o.kw.in] ? v : v * seen(byId[o.kw.in], depth + 1); };
     return ast.objects.reduce((sum, o) => sum + seen(o), 0);
@@ -212,6 +213,21 @@ function motionCss(m, name, D, obj = {}) {
     }
   }
 }
+
+/** The show/hide switches of each id in time order (a later line wins at the same time): [[t, on], ...] (D-046). */
+function switches(motions) {
+  const out = {};
+  motions.forEach((m, i) => {
+    if ((m.kind !== 'show' && m.kind !== 'hide') || m.part) return; // a part's own window stays a separate gate
+    let t = NaN;
+    try { t = num(m.args[0], m.ln, 'time'); } catch { /* reported by motionCss */ }
+    (out[m.id] ||= []).push([t, m.kind === 'show', i]);
+  });
+  for (const l of Object.values(out)) l.sort((a, b) => a[0] - b[0] || a[2] - b[2]);
+  return out;
+}
+/** Shown or not at time t: before the first switch, the opposite of it. */
+const switchedOn = (list, t) => list.reduce((on, [s, v]) => (t >= s ? v : on), !list[0][1]);
 
 /** Points of several `color` motions on one id and property: each starts from the color before it unless it names one. */
 function colorChain(list, obj, warnings) {
@@ -374,6 +390,9 @@ async function compileOnce(src, opts = {}) {
     const segs = colorChain(list, byId[list[0].id], warnings);
     list.forEach((m, i) => chained.set(m, i === 0 ? segs : null));
   }
+  // several show/hide lines on one id are one state: the last switch wins (D-046)
+  const sw = switches(ast.motions), firstSwitch = new Map();
+  for (const list of Object.values(sw)) if (list.length > 1) firstSwitch.set(ast.motions[list[0][2]], list);
   const notes = [];
   offFrame(ast, S, warnings, notes);
   emptyPoster(ast, S, warnings, notes);
@@ -383,6 +402,19 @@ async function compileOnce(src, opts = {}) {
       if (typed[m.id]) throw new Error(`line ${m.ln}: "${m.id}" is already typed by line ${typed[m.id].ln}`);
       typed[m.id] = typeMotion(m, byId[m.id], name, D);
       css.push(...typed[m.id].css);
+      return;
+    }
+    if ((m.kind === 'show' || m.kind === 'hide') && !m.part && sw[m.id]?.length > 1) {
+      const list = firstSwitch.get(m);
+      if (!list) return;
+      const pts = [];
+      let on = !list[0][1];
+      for (const [t, v, j] of list) {
+        if (Number.isNaN(t)) num(ast.motions[j].args[0], ast.motions[j].ln, 'time');
+        if (v !== on) pts.push([t, on ? 1 : 0], [t + 0.001, v ? 1 : 0]), on = v;
+      }
+      css.push(kf(name, 'opacity', pts, D));
+      (wraps[m.id] ||= []).push({ name });
       return;
     }
     if (chained.has(m)) {

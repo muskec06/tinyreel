@@ -217,7 +217,8 @@ draw p 0s..1s
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JcZBDsIgFAXAPad4affkAxVlwQ3qIVDQogQIYOrxTeNqpoWQoCR9xYUgO25PO1MQZ6lRSx-hWeKaVTc2VExXRRCKsApB0IeGcHyVhrDQhEdMyeaSA_po5R3srBavjMEe_djsCXdXbSuf7PEqMf_LfHM7KqhzLjr7AQ)
 
 ### show, hide
-`show id 2s` and `hide id 2s` switch instantly.
+`show id 2s` and `hide id 2s` switch instantly. Several on one id are a state: the last switch wins, so
+`hide x 0s` then `show x 1s` shows x from 1 s.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=1.2
