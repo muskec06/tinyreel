@@ -119,3 +119,15 @@ test('voice fidelity: a copy is exact, and sound added in a silence is seen', as
   const c = compare(x, y);
   assert.ok(c.silence[1] - c.silence[0] > 50, 'a -43 dBFS tone in digital silence');
 });
+
+test('decoders follow the sample rate a file names (a 22,050 Hz model decodes at that rate)', async () => {
+  const { encodeTrack, decodeModel, xmlToModel, trackToXml, HOP } = await import('../src/index.js');
+  const sr = 22050, x = Float32Array.from({ length: sr }, (_, i) => 0.5 * Math.sin((2 * Math.PI * 1000 * i) / sr));
+  const tr = encodeTrack(x, { kMax: 64, relDb: -45 });
+  // trackToXml writes times with the 16 kHz SR, so a 22,050 Hz file needs a writer change; the reader and decoder follow `sr`
+  assert.equal(xmlToModel(`<audio-code sr="${sr}" hop="${HOP}" samples="1">\n${trackToXml({ frames: 0, groups: [], bands: [] }, { id: 'a', kind: 'clip', at: '0.000s' })}\n</audio-code>`).sr, sr);
+  const m = { sr, hop: HOP, samples: x.length, tracks: [{ ...tr, at: 0, vol: 1 }] };
+  const y = decodeModel(m);
+  let zc = 0; for (let i = 1000; i < 21000; i++) if (y[i - 1] < 0 && y[i] >= 0) zc++;
+  assert.ok(Math.abs(zc - 907) < 10, `about 1,000 Hz at ${sr} Hz: ${zc} upward crossings in 20,000 samples`);
+});

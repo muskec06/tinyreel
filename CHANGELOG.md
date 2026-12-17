@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/above-8k.mjs` (bench/ABOVE-8K.md): the resampler that brings 22,050 Hz voices (Piper, espeak-ng) to 16 kHz did not filter: a tone above 8 kHz came through at about −4 dB, folded down to 5–7.5 kHz, sound the original does not have. 7.7 % of a Piper voice lies above 8 kHz.
 
 ## 0.54.0 — 2026-12-17 (Voice fidelity)
 - Voices keep 64 coefficients within 45 dB of each frame's peak (was 28 within 32), unless the scene asks for `audio=small`: band error against the original 3.1 → 2.4 dB, waveform SNR 9.2 → 12.4 dB, the share of 0–4 kHz left to noise fill 5.6 → 2.9 %; a voice is about 13 KB per second of text. `VOICE` in src/codeaudio.js; gallery voiced again.
