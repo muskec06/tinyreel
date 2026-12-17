@@ -91,7 +91,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-did-you-mean](steps/phase-74/01-did-you-mean.md) | done | 93f9875 |
-| [02-phase74-gate](steps/phase-74/02-phase74-gate.md) | done | HASH |
+| [02-phase74-gate](steps/phase-74/02-phase74-gate.md) | done | 9f1b2cb |
 
 ## Phase 75 — What models reach for
 
@@ -110,7 +110,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-74/02-phase74-gate — done (HASH)
+### phase-74/02-phase74-gate — done (9f1b2cb)
 - What exists: report docs/reports/2026-12-17-phase-74.md, 0.75.0, phase-75 step files (what models reach for; gate).
 - Next step will use: `extractReel` (tools/eval.mjs), `errorKind` (tools/fuzz.mjs), `KEYS`/`VALUES`/`COMMANDS` (src/parse.js), the answer folders under evals/. Left: none.
 
