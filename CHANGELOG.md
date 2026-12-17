@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.48.0 — 2026-12-17 (No silent narration)
 - `npm run build` (gallery) stops before writing a scene whose new voice line no engine spoke, and says how to get Piper; rebuilds with every voice reused still work with `TINYREEL_VOICE=none`.
 - `tools/svg-check.mjs` fails on a gallery voice with no sound (`frames="0"`); the old countdown would have failed with all four lines.
 
