@@ -90,7 +90,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-fix-eval](steps/phase-73/01-fix-eval.md) | done | 290fbd6 |
-| [02-phase73-gate](steps/phase-73/02-phase73-gate.md) | done | HASH |
+| [02-phase73-gate](steps/phase-73/02-phase73-gate.md) | done | eec5694 |
 
 ## Phase 74 — Did you mean
 
@@ -109,7 +109,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-73/02-phase73-gate — done (HASH)
+### phase-73/02-phase73-gate — done (eec5694)
 - What exists: report docs/reports/2026-12-17-phase-73.md, 0.74.0, phase-74 step files (did you mean; gate).
 - Next step will use: `EXAMPLE`, `need`, the unknown-id check in src/parse.js; key and icon checks in src/compile.js; `mutations` in tools/fuzz.mjs. Left: none.
 
