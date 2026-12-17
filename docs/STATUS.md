@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-52/01-compact-frames](steps/phase-52/01-compact-frames.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-52/02-phase52-gate](steps/phase-52/02-phase52-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51
 
 ## Phases
@@ -74,7 +74,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-compact-frames](steps/phase-52/01-compact-frames.md) | pending | |
+| [01-compact-frames](steps/phase-52/01-compact-frames.md) | done | HASH |
 | [02-phase52-gate](steps/phase-52/02-phase52-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -89,6 +89,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-52/01-compact-frames — done (HASH)
+- What exists: tools/compact-frames.mjs (writer + reader, tools only) → bench/COMPACT-FRAMES.md: gallery voice track text 743,802 → 571,411 bytes (−23.2 %), 45 of 45 tracks read back to the same model. spec/proposals/compact-frames.md: the form (`<g d>`, `<c o b [f]>`, `<n l h k>`, frames written only after gaps), `form="2"` for compatibility. Test in eval.test.js.
+- Open (owner): adopt it as a second form? It touches the spec and every player.
+- Next step will use: the phase-52 gate. Left: none.
+
 ### phase-51/02-phase51-gate — done (836073c)
 - What exists: report docs/reports/2026-12-17-phase-51.md, 0.52.0, phase-52 step files (measure a compact frame form with a tools-only writer/reader; a proposal for the owner; gate).
 - Next step will use: tools/voice-bytes.mjs, src/codeaudio.js `xmlToModel`/`trackToXml`, spec/CODEAUDIO.md "Elements". Left: none.
@@ -97,7 +102,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/voice-bytes.mjs → bench/VOICE-BYTES.md (19 SVGs, 733 KB voice text): cosine markup 24.6 %, values 21.5 %, run starts 17.5 %, bands 16.6 %, commas 11.0 %; 58 % of kept coefficients below 1 kHz. Test: every byte lands in one part.
 - For the gate: no part reaches the 30 % bar set in the plan; the largest (markup: `at` per frame is implied by its group, long tag names) has an obvious cheaper form, worth about a fifth of voice bytes: an owner-level format question, not planned.
 - Next step will use: the phase-51 gate. Left: none.
-
-### phase-50/02-phase50-gate — done (1adbd73)
-- What exists: report docs/reports/2026-12-17-phase-50.md, 0.51.0, phase-51 step files (split voice track bytes by field and band, no change; gate).
-- Next step will use: spec/CODEAUDIO.md (track text layout), src/codeaudio.js trackToXml, gallery voice tracks. Left: none.

@@ -98,3 +98,13 @@ test('voice bytes: every byte of a voice track lands in one part', async () => {
   assert.equal(part['zeros inside runs'], 1);
   assert.equal(bands[0] + bands[1], 3);
 });
+
+test('compact frames: a compiled voice track reads back to the same model', async () => {
+  const { writeCompact, readCompact } = await import('../tools/compact-frames.mjs');
+  const { xmlToModel } = await import('../src/index.js');
+  const svg = (await import('node:fs')).readFileSync(new URL('../docs/gallery/hello.svg', import.meta.url), 'utf8');
+  const tr = xmlToModel(svg).tracks.find((t) => t.kind === 'voice' && t.frames);
+  const c = writeCompact(tr);
+  assert.deepEqual(readCompact(c), { groups: tr.groups, bands: tr.bands });
+  assert.ok(!/\bat="/.test(c));
+});

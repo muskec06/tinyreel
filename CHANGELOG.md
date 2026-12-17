@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/compact-frames.mjs` (bench/COMPACT-FRAMES.md) and spec/proposals/compact-frames.md: a lossless compact form for voice tracks would cut their text by 23.2 %; a proposal for the owner, the codec is unchanged.
 
 ## 0.52.0 — 2026-12-17 (Where voice bytes go)
 - `tools/voice-bytes.mjs` (bench/VOICE-BYTES.md): the gallery's 733 KB of voice text by part: cosine markup 24.6 %, values 21.5 %, run starts 17.5 %, noise bands 16.6 %; 58 % of kept coefficients are below 1 kHz.
