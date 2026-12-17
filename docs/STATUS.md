@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-reach](steps/phase-75/01-reach.md) | done | HASH |
+| [01-reach](steps/phase-75/01-reach.md) | done | 5ea466d |
 | [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | pending | |
 
 ## Tried and rejected
@@ -110,7 +110,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-75/01-reach — done (HASH)
+### phase-75/01-reach — done (5ea466d)
 - What exists: tools/reach.mjs (`answers`, `unknownWords`, `reach`) and bench/REACH.md over 1,446 saved answers from 8 models.
 - Found: unknown keys are rare and each from one model (`spin=`, `delay=`, `suffix=`, `x=`, `y=`, `by=`); the top failure is `duplicate id` (5 answers, 2 models), then x,y pairs and unknown icons.
 - Decision: D-080, add nothing; `duplicate id` names the first line and a new name. Run: `node tools/reach.mjs --write`.
