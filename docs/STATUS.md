@@ -69,7 +69,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-compact-frames](steps/phase-52/01-compact-frames.md) | done | 835aba4 |
-| [02-phase52-gate](steps/phase-52/02-phase52-gate.md) | done | HASH |
+| [02-phase52-gate](steps/phase-52/02-phase52-gate.md) | done | f04c25b |
 
 ## Phase 53 — Compact frames (owner decision first)
 
@@ -92,7 +92,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-52/02-phase52-gate — done (HASH)
+### phase-52/02-phase52-gate — done (f04c25b)
 - What exists: report docs/reports/2026-12-17-phase-52.md, 0.53.0, phase-53 step files (compact frames: reader, writer, default, gate).
 - Open: phase 53 waits for the owner's yes on spec/proposals/compact-frames.md (a format decision). Next step will use: tools/compact-frames.mjs as the reference. Left: none.
 
