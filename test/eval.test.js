@@ -223,3 +223,15 @@ test('domToModel reads short frames as xmlToModel does', async () => {
   assert.deepEqual(a, b);
   assert.equal(b.tracks[0].groups[0].cos[0].short, 8);
 });
+
+test('band error: a quiet frame before an onset does not count like a loud one', async () => {
+  const { bandError } = await import('../tools/quality.mjs');
+  // a faint lead-in (about 45 dB below the sound) that the copy gets wrong: under the old rule (absolute −50 dB) it
+  // counted as fully as the sound itself
+  const n = 22050, a = Float32Array.from({ length: n }, (_, i) => (i >= 6000 ? 0.5 * Math.sin(i / 4) : i >= 3000 ? 0.002 * Math.sin(i / 9) : 0));
+  const b = Float32Array.from(a, (v, i) => (i >= 3000 && i < 6000 ? 0.002 * Math.sin(i / 2) : v));
+  assert.equal(bandError(a, a), 0);
+  assert.ok(bandError(a, b) < 0.5, `got ${bandError(a, b).toFixed(2)} dB`);
+  const loud = Float32Array.from(a, (v, i) => (i >= 3000 && i < 6000 ? v * 100 : v)), loudB = Float32Array.from(b, (v, i) => (i >= 3000 && i < 6000 ? v * 100 : v));
+  assert.ok(bandError(loud, loudB) > 5, 'the same mistake in a lead-in as loud as the sound counts');
+});

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-60/01-fair-band-error](steps/phase-60/01-fair-band-error.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-60/02-tonal-short](steps/phase-60/02-tonal-short.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59
 
 ## Phases
@@ -83,7 +83,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-fair-band-error](steps/phase-60/01-fair-band-error.md) | pending | |
+| [01-fair-band-error](steps/phase-60/01-fair-band-error.md) | done | HASH |
 | [02-tonal-short](steps/phase-60/02-tonal-short.md) | pending | |
 | [03-phase60-gate](steps/phase-60/03-phase60-gate.md) | pending | |
 
@@ -97,6 +97,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-60/01-fair-band-error — done (HASH)
+- What exists: `bandError` (tools/quality.mjs) skips frames more than 40 dB below the signal's loudest (and below −50 dB, as before); QUALITY, SFX-FIDELITY, SHORT-WINDOWS and VOICE-FIDELITY regenerated with a note; test (a wrong faint lead-in no longer counts; the same mistake when loud does).
+- Changes: chime with short frames 3.97 → 1.16 dB, voices as built 2.59 → 2.55; SPEECH-SWEEP (a closed record, D-068) not regenerated. README numbers unchanged.
+- Next step will use: tools/sfx-fidelity.mjs rows for tone and notes with `short: true`; `short: false` in src/compile.js. Left: none.
+
 ### phase-59/03-phase59-gate — done (8f15908)
 - What exists: report docs/reports/2026-12-17-phase-59.md, 0.60.0, phase-60 step files (fair band error; short frames for tone/notes only if it helps; gate).
 - Next step will use: `bandError` in tools/quality.mjs and every tool importing it (grep -l bandError tools/). Left: none.
@@ -106,8 +111,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Gallery re-voiced with Piper (voices needed re-encoding to get short frames), deterministic, svg-check clean; explainers draw long frames only.
 - Numbers: click pre-echo −11.8 → −24.0 dB, snare −10.9 → −25.3, kick −24.9 → −38.7; voices SNR 12.2 → 13.0 dB; voice text 17 → 18 KB/s.
 - Next step will use: the phase-59 gate. Left: none.
-
-### phase-59/01-short-decode — done (64da125)
-- What exists: format v0.2 (spec/CODEAUDIO.md): `<cosine short="8" gainOffsetDb="a,…,h">`; `xmlToModel`/`domToModel` keep `short`/`offs`; `decodeModel` plays short blocks (hop 64) with start/stop windows on long neighbours and maps noise bands to short coefficients; `trackToXml` writes them.
-- Checked: every gallery file decodes to the same samples as before (md5 of the PCM); tests: matches tools/short-windows.mjs `rebuild`, XML round trip, domToModel = xmlToModel. Player 7.5 → about 8.6 KB (README "9 KB").
-- Next step will use: `attacks` from tools/short-windows.mjs moved into encodeTrack; residual per short block for the noise bands. Left: none.
