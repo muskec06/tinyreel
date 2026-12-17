@@ -64,7 +64,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-speech-sweep](steps/phase-46/01-speech-sweep.md) | done | ef1dd3d |
 | [02-speech-preset](steps/phase-46/02-speech-preset.md) | done | 1cd2a43 |
-| [03-phase46-gate](steps/phase-46/03-phase46-gate.md) | done | HASH |
+| [03-phase46-gate](steps/phase-46/03-phase46-gate.md) | done | 3283794 |
 
 ## Phase 47 — No silent narration
 
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-46/03-phase46-gate — done (HASH)
+### phase-46/03-phase46-gate — done (3283794)
 - What exists: report docs/reports/2026-12-17-phase-46.md, 0.47.0, phase-47 step files (svg-check fails on silent gallery voices; the gallery build refuses to write them; gate).
 - Next step will use: tools/svg-check.mjs (gallery loop, a11yMissing as the pattern), `<track kind="voice" … frames="N">`. Left: none.
 
