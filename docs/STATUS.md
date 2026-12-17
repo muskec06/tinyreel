@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-40/03-phase40-gate](steps/phase-40/03-phase40-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39
+**Next step:** [phase-41/01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40
 
 ## Phases
 
@@ -49,15 +49,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 37 | Write, check, fix | 3 | done |
 | 38 | Readable without eyes | 3 | done |
 | 39 | Calm by request | 3 | done |
-| 40 | Captions travel | 3 | active |
-
-## Phase 39 — Calm by request
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | done | a162e3d |
-| [02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) | done | 84eb048 |
-| [03-phase39-gate](steps/phase-39/03-phase39-gate.md) | done | 7aafa05 |
+| 40 | Captions travel | 3 | done |
+| 41 | Agents hand over captions | 3 | active |
 
 ## Phase 40 — Captions travel
 
@@ -65,7 +58,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-vtt](steps/phase-40/01-vtt.md) | done | cecec01 |
 | [02-render-vtt](steps/phase-40/02-render-vtt.md) | done | f9bf7bd |
-| [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | pending | |
+| [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | done | HASH |
+
+## Phase 41 — Agents hand over captions
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | pending | |
+| [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | pending | |
+| [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -79,6 +80,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-40/03-phase40-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-40.md, 0.41.0, phase-41 step files (MCP render reports the .vtt, build names the title; docs; gate).
+- Next step will use: `tinyreel_render` / `tinyreel_build` handlers and `renderMp4()` in bin/tinyreel-mcp.js, test/mcp.test.js. Left: none.
+
 ### phase-40/02-render-vtt — done (f9bf7bd)
 - What exists: tools/render.mjs writes `<name>.vtt` (toVtt) beside an MP4 when the SVG has subtitles; tools/media.mjs calls render, so Pages media get `media/<name>.vtt` with no change. Checked locally: hello.mp4 + hello.vtt. README render line and AGENTS.md step 6 name it.
 - Next step will use: the phase-40 commits for the report. Left: none.
@@ -87,7 +92,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: src/vtt.js `toVtt(svg)` (no dependencies, exported from src/index.js) reads `<g class="a sub">` cues (`data-t`, one line per outer tspan, words joined) and writes WebVTT; `tinyreel vtt <in.svg> [-o out.vtt]`. Test with two voices, a two-line cue and a scene with no subtitles.
 - Next step will use: `toVtt` in tools/render.mjs beside the MP4.
 - Run: `node bin/tinyreel.js vtt docs/gallery/hello.svg`. Left: none.
-
-### phase-39/03-phase39-gate — done (7aafa05)
-- What exists: report docs/reports/2026-12-17-phase-39.md, 0.40.0, phase-40 step files (subtitles as WebVTT from the compiled SVG; a .vtt beside every MP4; gate).
-- Next step will use: the subtitle `<g class="a sub">` markup in src/compile.js, bin/tinyreel.js commands, tools/render.mjs. Left: none.

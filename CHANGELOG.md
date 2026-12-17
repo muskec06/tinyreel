@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.41.0 — 2026-12-17 (Captions travel)
 - tools/render.mjs writes `<name>.vtt` beside every MP4 of a scene with subtitles (so the Pages media get them too); AGENTS.md says to hand both over.
 - `tinyreel vtt <in.svg> [-o out.vtt]`: the compiled subtitles as WebVTT, with the times the build gave them (src/vtt.js, `toVtt`).
 
