@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-62/03-phase62-gate](steps/phase-62/03-phase62-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61
+**Next step:** [phase-63/01-listen-page](steps/phase-63/01-listen-page.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62
 
 ## Phases
 
@@ -71,14 +71,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 59 | Short windows in the format | 3 | done |
 | 60 | A fair band error | 3 | done |
 | 61 | Faster decoding | 2 | done |
-| 62 | Faster encoding and a sound showcase | 3 | active |
-
-## Phase 61 — Faster decoding
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-fast-imdct](steps/phase-61/01-fast-imdct.md) | done | 397aeca |
-| [02-phase61-gate](steps/phase-61/02-phase61-gate.md) | done | 1811cad |
+| 62 | Faster encoding and a sound showcase | 3 | done |
+| 63 | A listening page | 2 | active |
 
 ## Phase 62 — Faster encoding and a sound showcase
 
@@ -86,7 +80,14 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-fast-mdct](steps/phase-62/01-fast-mdct.md) | done | 3904930 |
 | [02-sound-check](steps/phase-62/02-sound-check.md) | done | d6b69c8 |
-| [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | pending | |
+| [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | done | HASH |
+
+## Phase 63 — A listening page
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-listen-page](steps/phase-63/01-listen-page.md) | pending | |
+| [02-phase63-gate](steps/phase-63/02-phase63-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -98,6 +99,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-62/03-phase62-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-62.md, 0.63.0, phase-63 step files (a listening page in the browser; gate).
+- Next step will use: tools/sfx-fidelity.mjs (`sounds`, `padded`, `measure`), tools/quality.mjs `bandError`, src/synth.js, playground/ (how it imports ../src). Left: none.
+
 ### phase-62/02-sound-check — done (d6b69c8)
 - What exists: examples/sound-check.reel (10 s: drums, click/pop, notes, a Piper voice; sub lines say what to listen for), gallery SVG 150.9 KB, README gallery row, stills reference.
 - Decision: it is hand-written, so the bench counts it: eleven scenes, 7,664 vs 37,566 tokens, 4.9× (was 5.1× for ten); README and launch posts updated through readme-numbers.
@@ -107,7 +112,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `mdct`/`mdctAt` in src/codeaudio.js fold to N samples and run `dct4` (N/2-point FFT); `mdctPlain` in tools/decode-speed.mjs is the reference (test: within 1e-9, long and short).
 - Numbers: MDCT 113–156× faster (passwords 2321 → 20 ms); full encode of 36 s now 219 ms. Gallery rebuilt: 0 files changed (byte-identical).
 - Next step will use: examples/*.reel for drums, sfx, notes and say; tools/stills-check.mjs, svg-check, README gallery table. Left: none.
-
-### phase-61/02-phase61-gate — done (1811cad)
-- What exists: report docs/reports/2026-12-17-phase-61.md, 0.62.0, phase-62 step files (forward MDCT through the FFT; a sound-check gallery scene; gate).
-- Next step will use: `mdct`/`mdctAt` and `tables` in src/codeaudio.js, the `imdct` construction inside `decodeModel`, tools/decode-speed.mjs. Left: none.
