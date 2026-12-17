@@ -41,7 +41,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | 733a9d8 |
 | [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | done | a23dbe9 |
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | done | e54928b |
-| [03b-op-zero](steps/phase-12/03b-op-zero.md) | done | HASH |
+| [03b-op-zero](steps/phase-12/03b-op-zero.md) | done | a9e6a07 |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
 | [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | pending | |
 
@@ -55,7 +55,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-12/03b-op-zero — done (HASH)
+### phase-12/03b-op-zero — done (a9e6a07)
 - What exists: compileOnce drops `op=0` from a shape that its own fade-in, show or pulse brings in, with a note (D-047). 100 shapes in 28 of 487 answers were invisible; empty-poster answers 5 → 4.
 - Gallery byte-identical. Left: none.
 
