@@ -44,7 +44,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | done | fa4220b |
-| [02-cover-hint](steps/phase-20/02-cover-hint.md) | done | HASH |
+| [02-cover-hint](steps/phase-20/02-cover-hint.md) | done | 23aeba1 |
 | [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -58,7 +58,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-20/02-cover-hint — done (HASH)
+### phase-20/02-cover-hint — done (23aeba1)
 - What exists: ai/SYSTEM_PROMPT.md example with icon + `anchor=start` (1,298 tokens, D-054), evals/responses/*@v9 (80, full run instead of five briefs: same cap), evals/NOTES.md "v9", MODELS.md on v9.
 - Result: clean 66 → 71 of 80, covered texts 7 → 5, `anchor=start` 6 → 13 answers.
 - Next step will use: bench/EVAL.md, evals/NOTES.md v9 for the report. Left: none.
