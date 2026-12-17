@@ -62,7 +62,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-svg-title](steps/phase-38/01-svg-title.md) | done | 5304476 |
-| [02-player-keys](steps/phase-38/02-player-keys.md) | done | HASH |
+| [02-player-keys](steps/phase-38/02-player-keys.md) | done | 587f140 |
 | [03-phase38-gate](steps/phase-38/03-phase38-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -77,7 +77,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-38/02-player-keys — done (HASH)
+### phase-38/02-player-keys — done (587f140)
 - What exists: attachPlayer: Space/Enter play-pause, Left/Right seek 2 s (restarting sound when playing), `aria-roledescription="video"`, `aria-keyshortcuts`; test/player.test.js in headless Chrome (skips without one). Player still 8 KB; gallery and bench rows rebuilt (+0.5 KB).
 - Decision: no separate button role: inside `role="img"` children are hidden from screen readers, so the root carries the name (title), the role description and the keys.
 - Left: none.
