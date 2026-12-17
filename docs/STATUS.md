@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-37/02-models-v13](steps/phase-37/02-models-v13.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-37/03-phase37-gate](steps/phase-37/03-phase37-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36
 
 ## Phases
@@ -61,7 +61,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-loop-number](steps/phase-37/01-loop-number.md) | done | 84b83e0 |
-| [02-models-v13](steps/phase-37/02-models-v13.md) | pending | |
+| [02-models-v13](steps/phase-37/02-models-v13.md) | done | HASH |
 | [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -76,6 +76,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-37/02-models-v13 — done (HASH)
+- What exists: tools/models-page.mjs on v13; answers that one repair made clean (4) get a "fixed in one round" still and playground link; the Pages stills step renders them too (checked locally: 82 stills). README link says v13.
+- Next step will use: the phase-37 commits for the report. Left: none.
+
 ### phase-37/01-loop-number — done (84b83e0)
 - What exists: `loop()` in tools/repair-eval.mjs and a "The loop" table in bench/REPAIR.md: short v13 74 → 78 of 80 clean after one repair (2 empty), long 13 → 18 of 24. README and Show HN lines, checked by readme-numbers.
 - Next step will use: evals/repair/short/<model>@v13/ for the MODELS page.
@@ -84,7 +88,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-36/03-phase36-gate — done (443c70c)
 - What exists: report docs/reports/2026-12-17-phase-36.md, 0.37.0, phase-37 step files (the write-check-fix loop as one number; MODELS page on v13 with repairs shown; gate).
 - Next step will use: `evalRows()` and the 'repair' entry in tools/readme-numbers.mjs, evals/repair/short/, tools/models-page.mjs. Left: none.
-
-### phase-36/02-covers-where — skipped (e1cd1a6)
-- Why: 01 found today's message already fixes 12 of 12 covered-text answers in one round; a message that names a place cannot do better on them, and adds tokens to every warning.
-- Decision: D-065. Next step will use: the phase-36 numbers for the report. Left: none.

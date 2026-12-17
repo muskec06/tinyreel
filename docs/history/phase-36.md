@@ -4,3 +4,7 @@
 - What exists: tools/repair-eval.mjs `--covers N --label L` (answers in evals/repair/covers/); today's message fixes 12 of 12 covered-text answers in one round, content kept, $0.055. evals/NOTES.md "Covered text, repaired".
 - Next step will use: that 12 of 12 is the ceiling, so a message that names a place cannot fix more on these.
 - Run: `node tools/repair-eval.mjs --covers 12 --label today`. Left: none.
+
+### phase-36/02-covers-where — skipped (e1cd1a6)
+- Why: 01 found today's message already fixes 12 of 12 covered-text answers in one round; a message that names a place cannot do better on them, and adds tokens to every warning.
+- Decision: D-065. Next step will use: the phase-36 numbers for the report. Left: none.
