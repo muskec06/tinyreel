@@ -75,7 +75,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-notes-setting](steps/phase-57/01-notes-setting.md) | done | 898bea8 |
 | [02-listen-pack](steps/phase-57/02-listen-pack.md) | done | 3cfeb59 |
-| [03-phase57-gate](steps/phase-57/03-phase57-gate.md) | done | HASH |
+| [03-phase57-gate](steps/phase-57/03-phase57-gate.md) | done | 40c5b9f |
 
 ## Phase 58 — Sharper attacks, a proposal
 
@@ -94,7 +94,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-57/03-phase57-gate — done (HASH)
+### phase-57/03-phase57-gate — done (40c5b9f)
 - What exists: report docs/reports/2026-12-17-phase-57.md, 0.58.0, phase-58 step files (short windows for attacks, prototyped in tools/; gate decides).
 - Next step will use: `mdct` and the decoder in src/codeaudio.js (read only), tools/sfx-fidelity.mjs `measure`, tools/voice-fidelity.mjs `compare`. Left: none.
 
