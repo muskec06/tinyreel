@@ -62,7 +62,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | 5568c13 |
 | [02-eval-v14](steps/phase-44/02-eval-v14.md) | done | 130c11d |
-| [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | done | HASH |
+| [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | done | 29e8ca3 |
 
 ## Phase 45 — A smaller player
 
@@ -84,7 +84,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-44/03-phase44-gate — done (HASH)
+### phase-44/03-phase44-gate — done (29e8ca3)
 - What exists: report docs/reports/2026-12-17-phase-44.md, 0.45.0, phase-45 step files (embed the player without comments and indentation; its size checked in README; gate).
 - Next step will use: src/runtime.js `runtimeSource()`, test/player.test.js, `tinyreel stats` (player KB). Left: none.
 
