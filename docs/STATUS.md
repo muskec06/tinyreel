@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-51/01-voice-bytes](steps/phase-51/01-voice-bytes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-51/02-phase51-gate](steps/phase-51/02-phase51-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
 
 ## Phases
@@ -73,7 +73,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-voice-bytes](steps/phase-51/01-voice-bytes.md) | pending | |
+| [01-voice-bytes](steps/phase-51/01-voice-bytes.md) | done | HASH |
 | [02-phase51-gate](steps/phase-51/02-phase51-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -88,6 +88,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-51/01-voice-bytes — done (HASH)
+- What exists: tools/voice-bytes.mjs → bench/VOICE-BYTES.md (19 SVGs, 733 KB voice text): cosine markup 24.6 %, values 21.5 %, run starts 17.5 %, bands 16.6 %, commas 11.0 %; 58 % of kept coefficients below 1 kHz. Test: every byte lands in one part.
+- For the gate: no part reaches the 30 % bar set in the plan; the largest (markup: `at` per frame is implied by its group, long tag names) has an obvious cheaper form, worth about a fifth of voice bytes: an owner-level format question, not planned.
+- Next step will use: the phase-51 gate. Left: none.
+
 ### phase-50/02-phase50-gate — done (1adbd73)
 - What exists: report docs/reports/2026-12-17-phase-50.md, 0.51.0, phase-51 step files (split voice track bytes by field and band, no change; gate).
 - Next step will use: spec/CODEAUDIO.md (track text layout), src/codeaudio.js trackToXml, gallery voice tracks. Left: none.
@@ -95,7 +100,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-50/01-first-screen — done (eb1e1ea)
 - What exists: README "Overview" has one new paragraph (screen readers get title and voice script, keyboard, .vtt beside every MP4 and from the playground, --no-subs); Show HN one sentence. No new numbers.
 - Next step will use: the phase-50 gate. Left: none.
-
-### phase-49/02-phase49-gate — done (5fece32)
-- What exists: report docs/reports/2026-12-17-phase-49.md, 0.50.0, phase-50 step files (README first screen names captions, screen readers, keyboard, --no-subs; gate).
-- Next step will use: README "Overview" (line ~16-21), docs/launch/*.md feature lists, tools/readme-numbers.mjs. Left: none.

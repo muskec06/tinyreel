@@ -88,3 +88,13 @@ test('svg-check: one voice per language across the gallery', async () => {
   assert.deepEqual(mixedVoices([['a.svg', tr('piper:x')], ['b.svg', tr('piper:x')], ['a.tr.svg', tr('tr', 'tr')]]), {});
   assert.deepEqual(mixedVoices([['a.svg', tr('piper:x')], ['b.svg', tr('en-us')]]), { main: { 'piper:x': ['a.svg'], 'en-us': ['b.svg'] } });
 });
+
+test('voice bytes: every byte of a voice track lands in one part', async () => {
+  const { voiceBytes } = await import('../tools/voice-bytes.mjs');
+  const tr = '<track id="s1" kind="voice" at="0s" text="Hi" frames="2">\n<g at="0.000s" gainDb="30">\n<cosine at="0.000s" gainOffsetDb="-3" bins="15:5,0,-4 40:2"/>\n<band lo="0" hi="31" knots="0:-60"/>\n</g>\n</track>';
+  const { total, part, kept, bands } = voiceBytes([tr]);
+  assert.equal(Object.values(part).reduce((a, b) => a + b, 0), total);
+  assert.equal(kept, 3);
+  assert.equal(part['zeros inside runs'], 1);
+  assert.equal(bands[0] + bands[1], 3);
+});
