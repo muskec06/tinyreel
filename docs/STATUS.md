@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-22/02-note-threshold](steps/phase-22/02-note-threshold.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-22/03-phase22-gate](steps/phase-22/03-phase22-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
 
 ## Phases
@@ -46,7 +46,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-note-replay](steps/phase-22/01-note-replay.md) | done | 96f2c95 |
-| [02-note-threshold](steps/phase-22/02-note-threshold.md) | pending | |
+| [02-note-threshold](steps/phase-22/02-note-threshold.md) | skipped | HASH |
 | [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -60,6 +60,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-22/02-note-threshold — skipped (HASH)
+- Why: 01's replay shows no misfire and no miss (fires in 2 of 19 runs, both on a scene shrunk to a test); threshold stays, D-056.
+- Next step will use: report numbers from bench/AGENT.md and 01's counts. Left: none.
+
 ### phase-22/01-note-replay — done (96f2c95)
 - What exists: tools/note-replay.mjs (`replay()`, `runs()`), test in test/mcp.test.js, replay paragraph in evals/AGENT-V6-NOTES.md and bench/AGENT.md.
 - Result: of 19 runs with every build kept, the note fires in 2 (one ended small, one grew to 23 shapes after it), none in the 17 others; no run ends small without it.
@@ -68,8 +72,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-21/03-phase21-gate — done (0fad57f)
 - What exists: report docs/reports/2026-12-17-phase-21.md, 0.22.0, phase-22 step files (offline replay of the drop note, threshold only if needed, gate).
 - Next step will use: bin/tinyreel-mcp.js `dropped()`, evals/agent-v6*/ `holds`, bench/AGENT.md. Open: OpenRouter credit is used up (owner). Left: none.
-
-### phase-21/02-dropped-note — done (cb1caaa)
-- What exists: bin/tinyreel-mcp.js `dropped()` + per-name last build; note in build result; test in test/mcp.test.js; AGENTS.md step 4; D-055; evals/agent-v6b (one run).
-- Result: Gemini login built tests (4 → 2 → 3 shapes), then the full scene (23 shapes) after the note. Progress/steps re-runs stopped: OpenRouter credit is used up (not judged).
-- Next step will use: bench/AGENT.md, evals/AGENT-V6-NOTES.md for the gate report. Open: more live evals need OpenRouter credit (owner). Left: none.
