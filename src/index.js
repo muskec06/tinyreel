@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Mustafa Keceli
 export { parse } from './parse.js';
 export { compile, voiceCache, builtVoice, estimateSpeech, voiceTimes } from './compile.js';
-export { SR, SR_SMALL, HOP, SHORT, PRESETS, VOICE, HITS, mdct, encodeTrack, trackToXml, xmlToModel, domToModel, decodeModel } from './codeaudio.js';
+export { SR, SR_SMALL, HOP, SHORT, PRESETS, VOICE, HITS, mdct, encodeTrack, trackToXml, xmlToModel, domToModel, decodeModel, activeLevel } from './codeaudio.js';
 export { sfx, tone, notes, chord, drums, noteHz, SFX_NAMES } from './synth.js';
 export { attachPlayer, runtimeSource } from './runtime.js';
 export { toVtt } from './vtt.js';

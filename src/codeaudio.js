@@ -72,6 +72,17 @@ export function mdct(x, M = HOP) {
 
 const db = (v) => 20 * Math.log10(v + 1e-12);
 
+/** RMS (dBFS) of x over frames of w samples whose own RMS is above −50 dBFS; null when none is. */
+export function activeLevel(x, w) {
+  let e = 0, n = 0;
+  for (let i = 0; i + w <= x.length; i += w) {
+    let s = 0;
+    for (let j = i; j < i + w; j++) s += x[j] * x[j];
+    if (db(Math.sqrt(s / w)) > -50) { e += s; n += w; }
+  }
+  return n ? db(Math.sqrt(e / n)) : null;
+}
+
 /**
  * Encode mono PCM (at the track's rate, about -1..1) into a track model.
  * opts: preset (small|speech|music) or kMax (coefficients per frame), relDb (selection floor below

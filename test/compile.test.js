@@ -400,3 +400,20 @@ test('tone and notes tracks are encoded like voices (VOICE: up to 64 coefficient
   assert.ok(n > 28 && n <= 128, `${n} coefficients (64, or 128 in a short frame)`);
   assert.ok(await most('reel 100x100 2s audio=small\ntone 0s C4+E4 1 wave=saw') <= 24);
 });
+
+test('loudness: vol= is applied once; a voice is brought to VOICE_DB; effects sit at UNDER_VOICE in a scene with a voice', async () => {
+  const { xmlToModel, decodeModel, activeLevel, SR } = await import('../src/index.js');
+  const { VOICE_DB, UNDER_VOICE } = await import('../src/compile.js');
+  const vols = (svg) => [...svg.matchAll(/<track\b[^>]*>/g)].map((t) => +((/ vol="([^"]*)"/.exec(t[0]) || [0, 1])[1]));
+  const plain = await compile('reel 100x100 2s\nsfx 0.2s click', { voice: null }), half = await compile('reel 100x100 2s\nsfx 0.2s click vol=0.5', { voice: null });
+  const peak = (svg) => decodeModel(xmlToModel(svg)).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  assert.deepEqual(vols(half.svg), [0.5]);
+  assert.ok(Math.abs(peak(half.svg) / peak(plain.svg) - 0.5) < 0.01, 'vol=0.5 is half the level, not a quarter');
+  const voice = async () => Float32Array.from({ length: SR }, (_, i) => 0.05 * Math.sin((2 * Math.PI * 220 * i) / SR));
+  const r = await compile('reel 100x100 2s\nsay 0s "Hi."\nsfx 0.2s click vol=0.8', { voice });
+  const [gv, gs] = vols(r.svg), m = xmlToModel(r.svg);
+  assert.equal(gs, +(0.8 * UNDER_VOICE).toFixed(3));
+  m.tracks = m.tracks.filter((t) => t.kind === 'voice');
+  m.tracks[0].vol = gv;
+  assert.ok(Math.abs(activeLevel(decodeModel(m), 507) - VOICE_DB) < 0.3, `voice level ${activeLevel(decodeModel(m), 507)}`);
+});

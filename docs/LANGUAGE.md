@@ -281,7 +281,7 @@ move a,b,c 0s..0.6s from=0,40 stagger=0.25
 
 ## Sound: `kind start args [vol=0..1]`
 
-Sound has no picture; the stills show the subtitles it makes. Hear it in the [playground](https://muskec06.github.io/tinyreel/).
+Sound has no picture; the stills show the subtitles it makes. The mix is levelled for you: every voice plays at the same level, and in a scene with a voice, effects and music play under it (at half their level); `vol=` scales a line on top of that. Hear it in the [playground](https://muskec06.github.io/tinyreel/).
 
 ### say
 `say 0.5s "Text to speak."` adds a voice and its subtitle (`voice=en-us rate=150 nosub`). Speech takes about

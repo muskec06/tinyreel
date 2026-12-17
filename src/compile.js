@@ -5,7 +5,7 @@
 // timeline, subtitles, <audio-code> sound tracks and the player runtime.
 
 import { parse, num, pair, span } from './parse.js';
-import { SR, SR_SMALL, HOP, PRESETS, VOICE, HITS, encodeTrack, trackToXml } from './codeaudio.js';
+import { SR, SR_SMALL, HOP, PRESETS, VOICE, HITS, encodeTrack, trackToXml, xmlToModel, decodeModel, activeLevel } from './codeaudio.js';
 import { sfx, tone, notes, chord, drums, noteHz, atRate } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
@@ -517,31 +517,45 @@ function countMotion(m, o, name, D, notes) {
   return { ln, name, css, clip, words, gap, x: X, pop };
 }
 
+/** Every voice is brought to this level in the mix (RMS of its frames above −50 dBFS; bench/LOUDNESS.md, D-077). */
+export const VOICE_DB = -19;
+/** Gain of sfx, tone, notes and drums tracks in a scene with a voice: they were 3–4 dB louder than the voice (D-077). */
+export const UNDER_VOICE = 0.5;
+/** Gain that brings a voice track to VOICE_DB, with its peak kept at or below −1 dBFS. */
+function voiceGain(xml, sr) {
+  const t = xml.replace(/ at="[^"]*"/, ' at="0s"'), F = +/ frames="(\d+)"/.exec(t)[1];
+  const m = xmlToModel(`<audio-code sr="${sr}" hop="${HOP}" samples="${(F + 1) * HOP}">\n${t}\n</audio-code>`);
+  m.tracks[0].vol = 0.25; // never reaches the 0.98 normaliser; times 4 below
+  const y = decodeModel(m).map((v) => v * 4), level = activeLevel(y, Math.round(sr * 0.023));
+  if (level == null) return 1;
+  let peak = 0;
+  for (const v of y) peak = Math.max(peak, Math.abs(v));
+  return Math.min(Math.pow(10, (VOICE_DB - level) / 20), Math.pow(10, -1 / 20) / peak);
+}
+
 async function soundPcm(s, opts, warnings, sr) {
   if (!['say', 'clip'].includes(s.kind)) return atRate(sr, () => synthPcm(s));
-  const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
-  const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
+  const { args: a, kw, ln } = s;
   if (s.kind === 'say') {
     const pcm = opts.voice ? await opts.voice(a[0], { voice: kw.voice ?? opts.defaultVoice ?? 'en-us', rate: kw.rate ?? 150, sr }) : null;
     if (!pcm) warnings.push(`line ${ln}: no voice engine; subtitle timed by estimate, voice left to the player`);
-    return pcm && scale(pcm);
+    return pcm;
   }
   if (!opts.clip) throw new Error(`line ${ln}: clip needs a file loader (CLI or playground drop)`);
-  return scale(await opts.clip(a[0], { sr }));
+  return opts.clip(a[0], { sr });
 }
 
-/** tone, sfx, drums and notes lines; synchronous, so atRate holds for the whole render. */
+/** tone, sfx, drums and notes lines at full level (vol= is the track's gain in the mix); synchronous, so atRate holds for the whole render. */
 function synthPcm(s) {
-  const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
-  const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
+  const { args: a, kw, ln } = s;
   switch (s.kind) {
-    case 'sfx': return scale(sfx(a[0]));
-    case 'tone': return scale(chord(a[0], num(a[1] ?? 0.3, ln), kw.wave ?? 'sine', 0.45));
+    case 'sfx': return sfx(a[0]);
+    case 'tone': return chord(a[0], num(a[1] ?? 0.3, ln), kw.wave ?? 'sine', 0.45);
     case 'drums': {
       const step = 30 / num(kw.bpm ?? 120, ln), len = String(a[0]).replace(/\s+/g, '').length * step;
-      return scale(drums(a[0], step, s.until == null ? 1 : Math.max(1, Math.floor((s.until - s.at) / len + 1e-9))));
+      return drums(a[0], step, s.until == null ? 1 : Math.max(1, Math.floor((s.until - s.at) / len + 1e-9)));
     }
-    case 'notes': return scale(notes(String(a[0]).split(','), num(a[1] ?? 0.2, ln), kw.wave ?? 'tri', 0.4));
+    case 'notes': return notes(String(a[0]).split(','), num(a[1] ?? 0.2, ln), kw.wave ?? 'tri', 0.4);
   }
 }
 
@@ -662,6 +676,7 @@ async function compileOnce(src, opts = {}) {
   const sr = opts.sr ?? (S.audio === 'small' ? SR_SMALL : SR); // small keeps 16 kHz: fewer frames a second
   if (!Number.isInteger(sr) || sr < 8000 || sr > 48000) throw new Error(`sample rate ${sr}: use a whole number of Hz from 8000 to 48000`);
   const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them
+  const voiced = ast.sounds.some((s) => s.kind === 'say');
   for (const s of ast.sounds) {
     if (s.after !== undefined) { const p = voices.at(-1); s.at = +(Math.max(p ? p.t1 : 0, s.at) + s.after).toFixed(3); }
     const vname = s.kw.voice ?? dv;
@@ -670,7 +685,6 @@ async function compileOnce(src, opts = {}) {
     let dur, xml;
     const attrs = { id: `s${tracks.length}`, kind: s.kind === 'say' ? 'voice' : s.kind, at: `${s.at.toFixed(3)}s` };
     if (s.kind === 'say') Object.assign(attrs, { text: s.args[0], voice: vname, rate: s.kw.rate ?? 150 });
-    if (s.kw.vol !== undefined) attrs.vol = s.kw.vol;
     if (enc) attrs.enc = enc;
     if (reused) {
       xml = reused.replace(/ at="[^"]*"/, ` at="${s.at.toFixed(3)}s"`);
@@ -689,6 +703,14 @@ async function compileOnce(src, opts = {}) {
         xml = trackToXml({ frames: 0, groups: [], bands: [] }, { ...attrs, lang: langOf(vname) });
         dur = estimateSpeech(s.args[0]);
       }
+    }
+    // vol= is the track's gain in the mix (the PCM is encoded at full level); a voice is also brought to VOICE_DB, and
+    // in a scene with a voice, effects and music sit under it
+    if (/ frames="[1-9]/.test(xml)) {
+      let g = s.kw.vol !== undefined ? num(s.kw.vol, s.ln) : 1;
+      if (s.kind === 'say' && !opts.lint) g *= voiceGain(xml, sr);
+      if (voiced && ['sfx', 'tone', 'notes', 'drums'].includes(s.kind)) g *= UNDER_VOICE;
+      xml = xml.replace(/^<track\b[^>]*>/, (t) => t.replace(/ vol="[^"]*"/, '').replace(/ frames="/, g === 1 ? ' frames="' : ` vol="${+g.toFixed(3)}" frames="`));
     }
     tracks.push(xml);
     soundBytes += xml.length;

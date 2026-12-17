@@ -8,19 +8,10 @@
 // loudest moment. Levels are RMS over 23 ms frames louder than −50 dBFS, in dBFS.
 //   node tools/loudness.mjs [--write]
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { xmlToModel, decodeModel } from '../src/index.js';
+import { xmlToModel, decodeModel, activeLevel } from '../src/index.js';
 
 const db = (v) => 20 * Math.log10(v + 1e-12);
-/** RMS (dBFS) of x over frames of `w` samples whose own RMS is above −50 dBFS; null when none is. */
-export function activeLevel(x, w) {
-  let e = 0, n = 0;
-  for (let i = 0; i + w <= x.length; i += w) {
-    let s = 0;
-    for (let j = i; j < i + w; j++) s += x[j] * x[j];
-    if (db(Math.sqrt(s / w)) > -50) { e += s; n += w; }
-  }
-  return n ? db(Math.sqrt(e / n)) : null;
-}
+export { activeLevel };
 
 /** Decode a model's tracks one by one (no normalisation) and measure the scene as the player plays it. */
 export function loudness(m) {

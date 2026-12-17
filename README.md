@@ -118,15 +118,15 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 773 | 3,474 | 4.5× | 146.9 KB |
 | app-tap | 764 | 2,072 | 2.7× | 115.8 KB |
-| countdown | 452 | 2,410 | 5.3× | 86.7 KB |
-| data-story | 431 | 2,708 | 6.3× | 132.0 KB |
+| countdown | 452 | 2,410 | 5.3× | 86.8 KB |
+| data-story | 431 | 2,708 | 6.3× | 131.9 KB |
 | greeting | 371 | 1,248 | 3.4× | 94.2 KB |
 | hello | 579 | 2,050 | 3.5× | 155.8 KB |
-| jingle | 679 | 2,248 | 3.3× | 104.8 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 144.4 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 557.0 KB |
-| request-flow | 514 | 2,373 | 4.6× | 154.8 KB |
-| sound-check | 819 | 2,777 | 3.4× | 150.9 KB |
+| jingle | 679 | 2,248 | 3.3× | 104.7 KB |
+| ohms-law | 746 | 2,652 | 3.6× | 144.5 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 557.1 KB |
+| request-flow | 514 | 2,373 | 4.6× | 155.0 KB |
+| sound-check | 819 | 2,777 | 3.4× | 151.0 KB |
 | **total** | **7,664** | **37,566** | **4.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
