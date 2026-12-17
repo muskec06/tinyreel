@@ -98,7 +98,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-phone](steps/phase-81/01-phone.md) | done | 6cb8c21 |
-| [02-phase81-gate](steps/phase-81/02-phase81-gate.md) | done | HASH |
+| [02-phase81-gate](steps/phase-81/02-phase81-gate.md) | done | 517a772 |
 
 ## Phase 82 — The listening page on a phone
 
@@ -117,7 +117,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-81/02-phase81-gate — done (HASH)
+### phase-81/02-phase81-gate — done (517a772)
 - What exists: report docs/reports/2026-12-17-phase-81.md, 0.82.0, phase-82 step files (listening page on a phone; gate).
 - Next step will use: playground/listen.html, tools/listen.mjs, the `--phone` check in tools/playground-still.mjs. Left: none.
 
