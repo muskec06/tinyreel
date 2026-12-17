@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.0× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.1× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -115,16 +115,16 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 773 | 3,474 | 4.5× | 62.0 KB |
 | app-tap | 764 | 2,072 | 2.7× | 48.0 KB |
-| data-story | 407 | 1,975 | 4.9× | 52.3 KB |
-| greeting | 371 | 1,261 | 3.4× | 39.9 KB |
-| hello | 579 | 2,063 | 3.6× | 60.5 KB |
+| data-story | 431 | 2,708 | 6.3× | 54.0 KB |
+| greeting | 371 | 1,248 | 3.4× | 39.9 KB |
+| hello | 579 | 2,050 | 3.5× | 60.5 KB |
 | jingle | 679 | 2,248 | 3.3× | 54.7 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 55.4 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 212.1 KB |
 | request-flow | 514 | 2,373 | 4.6× | 60.6 KB |
-| **total** | **6,369** | **31,672** | **5.0×** | |
+| **total** | **6,393** | **32,379** | **5.1×** | |
 
-The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
+The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
 **Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 155 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. Long videos (six 30–50 s briefs): Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash wrote 30 of 30 that compile, all in `part`s, 27 of 30 without warnings (the compiler moves voices that start up to 0.5 s early). The compiler also anchors titles models place at a margin but leave centred, which cut them off: 99 texts in 23 saved answers, among them most of GPT-6.2 Sol's long videos. With today's prompt (one motion line for many shapes, charts, parts), four models wrote 6 % fewer tokens a scene (450 → 423; Claude Haiku 5.5: 20 of 20 without warnings). Reading saved answers found mistakes that compiled but showed the wrong picture, because each of these lines multiplied with the next: a shape hidden and later shown again (79 of 821 answers), faded to 0 and later brought back (8), `op=0` and then faded or shown in (208 shapes in 59 answers), and several `color` lines on one shape, where the last one won (23). `fade`, `show`, `hide` and `color` lines on one shape are now one timeline in time order, `op=0` means hidden until then, and a shape that never shows is a warning (5 answers left). 74 of 821 answers build a counting number from a stack of texts that take turns (3.2 % of all answer tokens; in 10, two numbers show at once): `count id 1s..4s 0..100` is now one line for it. An icon or text laid over other text is a warning too (57 answers; of 20 such pairs looked at by hand, 17 were mistakes). Fresh runs of the same four models: 67 (v6), 68 (v7), 66 (v8) and 71 (v9) of 80 without warnings (v9: the prompt's example puts an icon beside its text); every v9 answer, as a still you can open in the playground: [docs/MODELS.md](docs/MODELS.md). All saved runs: $11.37 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`. What the compiler still warns about, by kind (voice overlaps over 0.5 s and shapes covering text are most of it): [`bench/WARNINGS.md`](bench/WARNINGS.md).
 

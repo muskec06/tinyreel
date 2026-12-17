@@ -8,6 +8,7 @@ grep -E "^# (tests|pass|fail)" /tmp/test.log | tr '\n' ' '; echo
 node bin/tinyreel.js check examples/*.reel | grep -v ": ok" ; [ ${PIPESTATUS[0]} -ne 0 ] && exit 1
 node tools/bench.mjs > /tmp/bench.log 2>&1 || { tail -5 /tmp/bench.log; exit 1; }
 grep -F "**total**" /tmp/bench.log
+grep -F "**total**" /tmp/bench.log | cmp -s - <(grep -F "**total**" bench/RESULTS.md) || { echo "bench/RESULTS.md is out of date: npm run bench"; exit 1; }
 # warning counts on saved answers must match the compiler (bench/WARNINGS.md)
 node tools/warning-counts.mjs --check > /tmp/warnings.log 2>&1 || { tail -2 /tmp/warnings.log; exit 1; }
 node tools/models-page.mjs --check > /tmp/models.log 2>&1 || { tail -2 /tmp/models.log; exit 1; }

@@ -99,6 +99,7 @@ export function numbers() {
   const p = patterns(), prompt = getEncoding('o200k_base').encode(read('ai/SYSTEM_PROMPT.md')).length;
   return [
     ['bench total', `| **total** | **${fmt(+total[1])}** | **${fmt(+total[2])}** | **${total[3]}×** | |`],
+    ...[...bench.matchAll(/^\| ([\w-]+)\.reel \| (\d+) \| (\d+) \| ([\d.]+×) \| ([\d.]+ KB) \|$/gm)].map(([, k, t, s, x, kb]) => [`bench row ${k}`, ` | ${fmt(+t)} | ${fmt(+s)} | ${x} | ${kb} |`]),
     ['bench ratio in the intro', `**${total[3]}× fewer**`],
     ['short scene tokens in the intro', `a narrated video in about **${shortMean()} tokens**`],
     ['shot frames per second', `about ${shotKBs()} KB a second as WebP frames`],
