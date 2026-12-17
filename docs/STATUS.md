@@ -51,7 +51,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | done | 3bb1501 |
 | [02-launch-news](steps/phase-33/02-launch-news.md) | done | 6b75ce2 |
-| [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | done | HASH |
+| [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | done | 00ab7b6 |
 
 ## Phase 34 — Long videos today
 
@@ -73,7 +73,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-33/03-phase33-gate — done (HASH)
+### phase-33/03-phase33-gate — done (00ab7b6)
 - What exists: report docs/reports/2026-12-17-phase-33.md, 0.34.0, phase-34 step files (the long briefs with today's prompt, sort what goes wrong, gate).
 - Next step will use: tools/eval.mjs `--set long`, evals/responses-long/, evals/NOTES.md "Long videos, wider" (phase 6). Left: none.
 
