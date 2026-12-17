@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-55/03-phase55-gate](steps/phase-55/03-phase55-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54
+**Next step:** [phase-56/01-sfx-fidelity](steps/phase-56/01-sfx-fidelity.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55
 
 ## Phases
 
@@ -64,15 +64,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 52 | A compact frame form, measured | 2 | done |
 | 53 | Voice fidelity | 4 | done |
 | 54 | Above 8 kHz, measured | 3 | done |
-| 55 | Voices at 22 kHz | 3 | active |
-
-## Phase 54 — Above 8 kHz, measured
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-above-8k](steps/phase-54/01-above-8k.md) | done | 8e957d0 |
-| [01b-resampler](steps/phase-54/01b-resampler.md) | done | 1f4b7d0 |
-| [02-phase54-gate](steps/phase-54/02-phase54-gate.md) | done | cef688b |
+| 55 | Voices at 22 kHz | 3 | done |
+| 56 | Effects and music against their source | 3 | active |
 
 ## Phase 55 — Voices at 22 kHz
 
@@ -80,7 +73,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-rate-option](steps/phase-55/01-rate-option.md) | done | b39567c |
 | [02-rate-measure](steps/phase-55/02-rate-measure.md) | done | 6250525 |
-| [03-phase55-gate](steps/phase-55/03-phase55-gate.md) | pending | |
+| [03-phase55-gate](steps/phase-55/03-phase55-gate.md) | done | HASH |
+
+## Phase 56 — Effects and music against their source
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-sfx-fidelity](steps/phase-56/01-sfx-fidelity.md) | pending | |
+| [02-sfx-fix](steps/phase-56/02-sfx-fix.md) | pending | |
+| [03-phase56-gate](steps/phase-56/03-phase56-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -91,6 +92,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
 
 ## Handoff notes (last 3)
+
+### phase-55/03-phase55-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-55.md, 0.56.0, phase-56 step files (effects and music against their synth source; fix only what is clearly audible; gate).
+- Next step will use: src/synth.js (sfx, drums, notes), compile's encodeTrack options per kind, tools/voice-fidelity.mjs `compare`. Left: none.
 
 ### phase-55/02-rate-measure — done (6250525)
 - What exists: SR = 22050 (D-071), SR_SMALL = 16000 for audio=small; bench/VOICE-FIDELITY.md "Sample rate" table (band error 16.2 → 2.7 dB, 8–11 kHz kept, 11.5 → 15.7 KB/s); gallery re-voiced with Piper at 22,050 Hz (deterministic, svg-check clean).
@@ -104,7 +109,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Next step will use: `--sr 22050` (and `TINYREEL_REVOICE=1` for the gallery) to measure size and fidelity per scene.
 - Decision: no language keyword (say already has rate=; a build value, not a scene value). Playground clips stay 16 kHz.
 - Run: `node bin/tinyreel.js build examples/hello.reel --sr 22050 -o /tmp/h.svg`.
-
-### phase-54/02-phase54-gate — done (cef688b)
-- What exists: report docs/reports/2026-12-17-phase-54.md, 0.55.0, phase-55 step files (sample rate as a build value; measure 22,050 Hz; gate).
-- Next step will use: every use of `SR` (grep -n "\bSR\b" src/*.js), trackToXml times, synths in src/, readWav/resample. Left: none.

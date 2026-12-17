@@ -9,3 +9,7 @@
 - What exists: `resample` in src/node.js: windowed-sinc low-pass at 94 % of the lower Nyquist, 64 zero crossings, Kaiser β 8, normalised taps; 22,050 → 16,000: 7 kHz −0.0 dB, 7.5 kHz −4.8, 8–11 kHz −90 to −120 dB; about 0.34 s per second of audio. Test in eval.test.js.
 - Gallery re-voiced, explainers regenerated, build deterministic, stills match. bench/ABOVE-8K.md, VOICE-FIDELITY.md (as built: SNR 13.9 dB, band error 2.46), QUALITY.md rewritten. Listen: out/listen/.
 - Next step will use: the phase-54 gate. Open: raising SR keeps the 7.7 % above 8 kHz but needs a writer change (times use SR). Left: none.
+
+### phase-54/02-phase54-gate — done (cef688b)
+- What exists: report docs/reports/2026-12-17-phase-54.md, 0.55.0, phase-55 step files (sample rate as a build value; measure 22,050 Hz; gate).
+- Next step will use: every use of `SR` (grep -n "\bSR\b" src/*.js), trackToXml times, synths in src/, readWav/resample. Left: none.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.56.0 — 2026-12-17 (Voices at 22 kHz)
+- Sound is built at 22,050 Hz by default (Piper's and espeak-ng's own rate): against the original voice the band error falls 16.2 → 2.7 dB and the 8–11 kHz sibilants are kept, for about 37 % more voice text. `audio=small` scenes build at 16 kHz. Files built earlier carry `sr="16000"` and play as before. Gallery voiced again.
+- `compile(src, { sr })` and `tinyreel build --sr 16000|22050`: synths, track times and the voice and clip loaders (`{ sr }`) follow the rate; a reused voice is never taken from a file of another rate.
+
 ## 0.55.0 — 2026-12-17 (Above 8 kHz, measured)
 - `resample` (src/node.js) is a windowed-sinc low-pass (Kaiser, 64 zero crossings): tones above 8 kHz now leave below −90 dB instead of folding back at −4 dB; 1 kHz passes at 101 dB SNR. Gallery voiced again; the codec now gets 13.9 dB SNR against the original voice (was 12.4).
 - `tools/above-8k.mjs` (bench/ABOVE-8K.md): the resampler that brings 22,050 Hz voices (Piper, espeak-ng) to 16 kHz did not filter: a tone above 8 kHz came through at about −4 dB, folded down to 5–7.5 kHz, sound the original does not have. 7.7 % of a Piper voice lies above 8 kHz.
