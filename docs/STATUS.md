@@ -46,7 +46,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-icon-text-count](steps/phase-28/01-icon-text-count.md) | done | 8f60c92 |
 | [02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) | done | ca0a86a |
-| [03-phase28-gate](steps/phase-28/03-phase28-gate.md) | done | HASH |
+| [03-phase28-gate](steps/phase-28/03-phase28-gate.md) | done | 721a31e |
 
 ## Phase 29 — What still covers text
 
@@ -67,7 +67,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-28/03-phase28-gate — done (HASH)
+### phase-28/03-phase28-gate — done (721a31e)
 - What exists: report docs/reports/2026-12-17-phase-28.md, 0.29.0, phase-29 step files (sort the covers-text answers left by cause, fix the largest group only if right, gate).
 - Next step will use: `coverText(..., found)` in src/compile.js, tools/reanchor-count.mjs and tools/overlap-causes.mjs patterns, `answers()` in tools/warning-counts.mjs. Left: none.
 
