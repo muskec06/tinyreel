@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-34/03-phase34-gate](steps/phase-34/03-phase34-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33
+**Next step:** [phase-35/01-repair-eval](steps/phase-35/01-repair-eval.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
 
 ## Phases
 
@@ -43,15 +43,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 31 | A countdown in the gallery | 3 | done |
 | 32 | Room to answer | 3 | done |
 | 33 | Launch texts that stay true | 3 | done |
-| 34 | Long videos today | 3 | active |
-
-## Phase 33 — Launch texts that stay true
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | done | 3bb1501 |
-| [02-launch-news](steps/phase-33/02-launch-news.md) | done | 6b75ce2 |
-| [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | done | 00ab7b6 |
+| 34 | Long videos today | 3 | done |
+| 35 | One round of repair | 3 | active |
 
 ## Phase 34 — Long videos today
 
@@ -59,7 +52,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-long-v13](steps/phase-34/01-long-v13.md) | done | 343accf |
 | [02-long-causes](steps/phase-34/02-long-causes.md) | done, no fix | e9b47ab |
-| [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | pending | |
+| [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | done | HASH |
+
+## Phase 35 — One round of repair
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-repair-eval](steps/phase-35/01-repair-eval.md) | pending | |
+| [02-repair-numbers](steps/phase-35/02-repair-numbers.md) | pending | |
+| [03-phase35-gate](steps/phase-35/03-phase35-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -73,6 +74,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-34/03-phase34-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-34.md, 0.35.0, phase-35 step files (send each failing or warned v13 answer back once, count fixes, put the number where people read it, gate).
+- Next step will use: `live()` request code and `extractReel` in tools/eval.mjs, evals/responses*/<model>@v13/. Left: none.
+
 ### phase-34/02-long-causes — done, no fix (e9b47ab)
 - What exists: the long v13 failures sorted (evals/NOTES.md): 7 different one-line slips, none above 3 in all 1,218 saved answers; Qwen's empty answers are its thinking cap (D-064). No compiler change.
 - Next step will use: phase-34 numbers for the report. Left: none.
@@ -81,7 +86,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: long briefs with today's prompt (`--set long --tag v13`, $0.32): valid 15 of 24, clean 13 (phase 6: 19, 17); all answers use parts; Qwen empty in 4 of 6. evals/NOTES.md "Long videos, v13"; spend $13.40.
 - Next step will use: the 7 failures there (each a different one-line slip) and the cause counts over all 1,218 saved answers.
 - Run: `node tools/eval.mjs --write`. Left: none.
-
-### phase-33/03-phase33-gate — done (00ab7b6)
-- What exists: report docs/reports/2026-12-17-phase-33.md, 0.34.0, phase-34 step files (the long briefs with today's prompt, sort what goes wrong, gate).
-- Next step will use: tools/eval.mjs `--set long`, evals/responses-long/, evals/NOTES.md "Long videos, wider" (phase 6). Left: none.
