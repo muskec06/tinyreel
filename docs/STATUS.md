@@ -38,7 +38,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | HASH |
+| [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | 86102ac |
 | [02-voice-lane](steps/phase-14/02-voice-lane.md) | pending | |
 | [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | pending | |
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-14/01-agent-voice-fix — done (HASH)
+### phase-14/01-agent-voice-fix — done (86102ac)
 - What exists: evals/agent-v4 (9 build-only runs: Haiku, GPT-6.2 Sol, Gemini × request, steps, timeline), AGENT-V4-NOTES.md, bench/AGENT.md section; agent-eval `--plain`, `overlaps` per build.
 - Result: all end clean; 2 runs had 2 overlaps each, fixed in one rebuild by moving times; 1 run used `say +` from the start. No measurable change vs phase 11. Spend $0.25 (total $8.80). README unchanged (result not clear).
 - Left: none.
