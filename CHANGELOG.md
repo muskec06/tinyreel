@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.23.0 — 2026-12-17 (The note, checked offline)
+- tools/note-replay.mjs: replays saved agent builds through the MCP drop note. It fires in 2 of 19 runs, both where the scene had shrunk to a test, and never where a small test grew into the scene; the threshold stays (D-056).
+
 ## 0.22.0 — 2026-12-17 (Agents that keep the scene)
 - MCP: a build that drops most of the last build's shapes, or all its voices, says so in its result ("since the last build of …: 11 shapes → 1 …; build the whole scene again before you finish"). AGENTS.md step 4 mentions it. One re-run (Gemini, login) ended on the full scene (evals/agent-v6b).
 - Agent eval v6 (evals/agent-v6, bench/AGENT.md): 18 build-only runs that keep every build and what it holds (shapes, voices, text), $0.42 with the judge. All end without warnings; one run (Gemini, login, as in phase 20) ended on a three-line test scene after replacing an 11-shape scene to debug one effect.

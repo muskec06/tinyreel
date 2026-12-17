@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-22/03-phase22-gate](steps/phase-22/03-phase22-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
+**Next step:** [phase-23/01-note-live](steps/phase-23/01-note-live.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
 
 ## Phases
 
@@ -31,15 +31,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 19 | Shapes on top of words | 3 | done |
 | 20 | Covered words, fixed | 3 | done |
 | 21 | Agents that keep the scene | 3 | done |
-| 22 | The note, checked offline | 3 | active |
-
-## Phase 21 — Agents that keep the scene
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-build-history](steps/phase-21/01-build-history.md) | done | c32020d |
-| [02-dropped-note](steps/phase-21/02-dropped-note.md) | done | cb1caaa |
-| [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | done | 0fad57f |
+| 22 | The note, checked offline | 3 | done |
+| 23 | The note, live | 2 | active |
 
 ## Phase 22 — The note, checked offline
 
@@ -47,7 +40,14 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-note-replay](steps/phase-22/01-note-replay.md) | done | 96f2c95 |
 | [02-note-threshold](steps/phase-22/02-note-threshold.md) | skipped | 48dd0c1 |
-| [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | pending | |
+| [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | done | HASH |
+
+## Phase 23 — The note, live
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-note-live](steps/phase-23/01-note-live.md) | pending | |
+| [02-phase23-gate](steps/phase-23/02-phase23-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -60,6 +60,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-22/03-phase22-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-22.md, 0.23.0, phase-23 step files (live re-runs with the note, gate).
+- Next step will use: tools/agent-eval.mjs `--plain --dir evals/agent-v6b`, tools/agent-judge.mjs. Open: 01 needs OpenRouter credit (owner). Left: none.
+
 ### phase-22/02-note-threshold — skipped (48dd0c1)
 - Why: 01's replay shows no misfire and no miss (fires in 2 of 19 runs, both on a scene shrunk to a test); threshold stays, D-056.
 - Next step will use: report numbers from bench/AGENT.md and 01's counts. Left: none.
@@ -68,7 +72,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/note-replay.mjs (`replay()`, `runs()`), test in test/mcp.test.js, replay paragraph in evals/AGENT-V6-NOTES.md and bench/AGENT.md.
 - Result: of 19 runs with every build kept, the note fires in 2 (one ended small, one grew to 23 shapes after it), none in the 17 others; no run ends small without it.
 - Next step will use: these counts → 02 is "skipped" (threshold stays, D-055). Left: none.
-
-### phase-21/03-phase21-gate — done (0fad57f)
-- What exists: report docs/reports/2026-12-17-phase-21.md, 0.22.0, phase-22 step files (offline replay of the drop note, threshold only if needed, gate).
-- Next step will use: bin/tinyreel-mcp.js `dropped()`, evals/agent-v6*/ `holds`, bench/AGENT.md. Open: OpenRouter credit is used up (owner). Left: none.
