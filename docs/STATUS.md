@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-59/01-short-decode](steps/phase-59/01-short-decode.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-59/02-short-encode](steps/phase-59/02-short-encode.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58
 
 ## Phases
@@ -81,7 +81,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-short-decode](steps/phase-59/01-short-decode.md) | pending | |
+| [01-short-decode](steps/phase-59/01-short-decode.md) | done | HASH |
 | [02-short-encode](steps/phase-59/02-short-encode.md) | pending | |
 | [03-phase59-gate](steps/phase-59/03-phase59-gate.md) | pending | |
 
@@ -95,6 +95,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-59/01-short-decode — done (HASH)
+- What exists: format v0.2 (spec/CODEAUDIO.md): `<cosine short="8" gainOffsetDb="a,…,h">`; `xmlToModel`/`domToModel` keep `short`/`offs`; `decodeModel` plays short blocks (hop 64) with start/stop windows on long neighbours and maps noise bands to short coefficients; `trackToXml` writes them.
+- Checked: every gallery file decodes to the same samples as before (md5 of the PCM); tests: matches tools/short-windows.mjs `rebuild`, XML round trip, domToModel = xmlToModel. Player 7.5 → about 8.6 KB (README "9 KB").
+- Next step will use: `attacks` from tools/short-windows.mjs moved into encodeTrack; residual per short block for the noise bands. Left: none.
+
 ### phase-58/02-phase58-gate — done (b6ce19b)
 - What exists: report docs/reports/2026-12-17-phase-58.md, 0.59.0, D-074 (short windows adopted), phase-59 step files (decoder, encoder, gate).
 - Next step will use: src/codeaudio.js decodeModel/xmlToModel/domToModel (embedded, self-contained), tools/short-windows.mjs as the reference. Left: none.
@@ -103,7 +108,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: tools/short-windows.mjs (block switching prototype: `codec`, `attacks`, `earlyEcho`) → bench/SHORT-WINDOWS.md; spec/proposals/short-windows.md (status: proposal); test of exact rebuild and attack detection.
 - Result: pre-echo from 30 to 6 ms before an attack falls below −99 dB for every sfx and drum (click −17.6, snare −15.1 today in the prototype's long mode); whole-30 ms click −12.6 → −21.4 dB (rest is inside the masked last 6 ms); bytes the same or fewer; a voice gets 21 short frames, SNR unchanged.
 - Next step will use: these numbers for the adopt/reject decision; if adopted, phase 59 changes decodeModel (embedded), the encoder and spec. Left: none.
-
-### phase-57/03-phase57-gate — done (40c5b9f)
-- What exists: report docs/reports/2026-12-17-phase-57.md, 0.58.0, phase-58 step files (short windows for attacks, prototyped in tools/; gate decides).
-- Next step will use: `mdct` and the decoder in src/codeaudio.js (read only), tools/sfx-fidelity.mjs `measure`, tools/voice-fidelity.mjs `compare`. Left: none.

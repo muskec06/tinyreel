@@ -177,3 +177,49 @@ test('short windows prototype: without quantisation long and short frames rebuil
   assert.equal(a.reduce((s, v) => s + v, 0), 1);
   assert.equal(a.indexOf(1), Math.floor((9000 + 512 - 224) / 512), 'the frame whose middle holds sample 9000');
 });
+
+test('decodeModel plays short frames as the prototype rebuilds them, and the XML round trip keeps them', async () => {
+  const { rebuild } = await import('../tools/short-windows.mjs');
+  const { decodeModel, trackToXml, xmlToModel, HOP: M } = await import('../src/index.js');
+  let s = 7; const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+  const F = 6, isShort = [0, 0, 1, 1, 0, 0], frames = [], cos = [];
+  for (let f = 0; f < F; f++) {
+    const S = isShort[f] ? 8 : 1, m = M / S, offs = Array.from({ length: S }, () => -Math.floor(r() * 30));
+    const runs = [], blocks = Array.from({ length: S }, () => new Float64Array(m));
+    for (let j = 0; j < S; j++) for (let t = 0; t < 4; t++) {
+      const k = Math.floor(r() * m), q = Math.floor(r() * 19) - 9;
+      if (!q || blocks[j][k]) continue;
+      blocks[j][k] = Math.sign(q) * 10 ** (offs[j] / 20) * (Math.abs(q) / 9) ** 2;
+      runs.push([j * m + k, [q]]);
+    }
+    runs.sort((a, b) => a[0] - b[0]);
+    frames.push(blocks);
+    cos.push(isShort[f] ? { frame: f, off: offs[0], short: 8, offs, runs } : { frame: f, off: offs[0], runs });
+  }
+  const tr = { frames: F, groups: [{ frame: 0, gainDb: 0, cos }], bands: [] }, n = (F - 1) * M;
+  const want = rebuild(frames, isShort, n), got = decodeModel({ sr: 22050, hop: M, samples: n, tracks: [{ ...tr, at: 0, vol: 1 }] });
+  let e = 0, p = 0; for (let i = 0; i < n; i++) { e = Math.max(e, Math.abs(got[i] - want[i])); p = Math.max(p, Math.abs(want[i])); }
+  assert.ok(p > 0.01 && p < 0.98 && e < 1e-5 * p + 1e-7, `max error ${e} at peak ${p}`);
+  const xml = `<audio-code sr="22050" hop="${M}" samples="${n}">\n${trackToXml(tr, { id: 'a', kind: 'sfx', at: '0.000s' })}\n</audio-code>`;
+  assert.match(xml, /short="8" gainOffsetDb="-?\d+(,-?\d+){7}"/);
+  const back = decodeModel(xmlToModel(xml));
+  assert.deepEqual(Array.from(back), Array.from(got));
+});
+
+test('domToModel reads short frames as xmlToModel does', async () => {
+  const { domToModel, xmlToModel, trackToXml } = await import('../src/index.js');
+  const tr = { frames: 3, groups: [{ frame: 0, gainDb: 10, cos: [{ frame: 1, off: -3, short: 8, offs: [-3, -9, 0, -1, -2, -4, -6, -8], runs: [[0, [1, 2]], [130, [9]]] }, { frame: 2, off: -1, runs: [[5, [3]]] }] }], bands: [{ lo: 0, hi: 3, knots: [[0, -40], [2, -50]] }] };
+  const xml = `<audio-code sr="22050" hop="512" samples="2048">\n${trackToXml(tr, { id: 'a', kind: 'sfx', at: '0.000s' })}\n</audio-code>`;
+  // a small element tree with getAttribute and querySelectorAll, enough for domToModel
+  const el = (tag, attrs, kids = []) => ({ tag, getAttribute: (n) => attrs[n] ?? null, querySelectorAll: (t) => { const out = []; const walk = (e) => e.kids.forEach((k) => { if (k.tag === t) out.push(k); walk(k); }); walk({ kids }); return out; }, kids });
+  const at = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  const body = xml.match(/<track\b([^>]*)>([\s\S]*?)<\/track>/);
+  const groups = [...body[2].matchAll(/<g\b([^>]*)>([\s\S]*?)<\/g>/g)].map(([, ga, gb]) => el('g', at(ga), [...gb.matchAll(/<cosine\b([^>]*)\/>/g)].map(([, ca]) => el('cosine', at(ca)))));
+  const bands = [...body[2].matchAll(/<band\b([^>]*)\/>/g)].map(([, ba]) => el('band', at(ba)));
+  const root = el('audio-code', at(xml.match(/<audio-code\b[^>]*>/)[0]), [el('track', at(body[1]), [...groups, ...bands])]);
+  const a = domToModel(root), b = xmlToModel(xml);
+  for (const t of b.tracks) delete t.text, delete t.lang;
+  for (const t of a.tracks) delete t.text, delete t.lang;
+  assert.deepEqual(a, b);
+  assert.equal(b.tracks[0].groups[0].cos[0].short, 8);
+});

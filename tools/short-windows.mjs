@@ -67,6 +67,19 @@ export function attacks(x, M = HOP, S = 8, ratio = 10, floor = 1e-6) {
   return out;
 }
 
+/**
+ * Rebuild a signal of n samples from coefficients: frames[f] is one Float64Array of M (long) or S arrays of M / S
+ * (short; isShort[f] set). Frame f starts at sample (f - 1) M, as in src/codeaudio.js.
+ */
+export function rebuild(frames, isShort, n, M = HOP, S = 8) {
+  const m = M / S, a = (M - m) / 2, y = new Float64Array(n + 3 * M);
+  frames.forEach((blocks, f) => {
+    if (isShort[f]) blocks.forEach((c, j) => inv(c, y, f * M + a + j * m, tables(m).win, m));
+    else inv(blocks[0], y, f * M, longWindow(M, S, !!isShort[f - 1], !!isShort[f + 1]), M);
+  });
+  return y.subarray(M, M + n);
+}
+
 /** Quantise a block in place, today's way: peak in whole dB, q = round(9 √(|c|/A)), kMax strongest within relDb. */
 function quantise(blocks, kMax, relDb) {
   const peaks = blocks.map((b) => { const p = b.reduce((m, v) => Math.max(m, Math.abs(v)), 0); return p > 0 ? 10 ** (Math.round(20 * Math.log10(p)) / 20) : 0; });

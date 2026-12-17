@@ -122,7 +122,9 @@ export function trackToXml(tr, attrs = {}, sr = SR) {
     out.push(`<g at="${t3(g.frame, sr)}" gainDb="${g.gainDb}">`);
     for (const c of g.cos) {
       const bins = c.runs.map(([lo, v]) => `${lo}:${v.join(',')}`).join(' ');
-      out.push(`<cosine at="${t3(c.frame, sr)}" gainOffsetDb="${c.off}" bins="${bins}"/>`);
+      // a short frame: S short blocks, one gain offset each (spec/CODEAUDIO.md)
+      out.push(c.short ? `<cosine at="${t3(c.frame, sr)}" short="${c.short}" gainOffsetDb="${c.offs.join(',')}" bins="${bins}"/>`
+        : `<cosine at="${t3(c.frame, sr)}" gainOffsetDb="${c.off}" bins="${bins}"/>`);
     }
     out.push('</g>');
   }
@@ -140,10 +142,11 @@ export function domToModel(el) {
     lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
     groups: [...t.querySelectorAll('g')].map((g) => ({
       gainDb: +ga(g, 'gainDb'),
-      cos: [...g.querySelectorAll('cosine')].map((c) => ({
-        frame: fr(ga(c, 'at')), off: +ga(c, 'gainOffsetDb'),
-        runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }),
-      })),
+      cos: [...g.querySelectorAll('cosine')].map((c) => {
+        const offs = String(ga(c, 'gainOffsetDb')).split(',').map(Number), S = +(ga(c, 'short') || 0);
+        return { frame: fr(ga(c, 'at')), off: offs[0], ...(S ? { short: S, offs } : {}),
+          runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
+      }),
     })),
     bands: [...t.querySelectorAll('band')].map((b) => ({
       lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
@@ -167,8 +170,8 @@ export function xmlToModel(xml) {
       groups: [...body.matchAll(/<g\b([^>]*)>([\s\S]*?)<\/g>/g)].map(([, ga, gb]) => ({
         gainDb: +attrs(ga).gainDb,
         cos: [...gb.matchAll(/<cosine\b([^>]*)\/>/g)].map(([, ca]) => {
-          const c = attrs(ca);
-          return { frame: fr(c.at), off: +c.gainOffsetDb, runs: c.bins.trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
+          const c = attrs(ca), offs = c.gainOffsetDb.split(',').map(Number), S = +(c.short || 0);
+          return { frame: fr(c.at), off: offs[0], ...(S ? { short: S, offs } : {}), runs: c.bins.trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
         }),
       })),
       bands: [...body.matchAll(/<band\b([^>]*)\/>/g)].map(([, ba]) => {
@@ -192,11 +195,14 @@ export function decodeModel(model) {
   for (const tr of model.tracks) {
     const F = tr.frames;
     if (!F) continue;
-    const C = new Float32Array(F * M), main = new Uint8Array(F * M);
+    // short[i] = S when frame i is S short blocks of M / S coefficients (bin m j + k = coefficient k of block j)
+    const C = new Float32Array(F * M), main = new Uint8Array(F * M), short = new Uint8Array(F + 2);
     for (const g of tr.groups) for (const c of g.cos) {
-      const A = Math.pow(10, (g.gainDb + c.off) / 20);
+      const A = Math.pow(10, (g.gainDb + c.off) / 20), m = c.short ? M / c.short : M;
+      if (c.short && c.frame >= 0 && c.frame < F) short[c.frame] = c.short;
       for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
-        if (q) { C[c.frame * M + lo + j] = Math.sign(q) * A * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
+        const a = c.short ? Math.pow(10, (g.gainDb + c.offs[Math.floor((lo + j) / m)]) / 20) : A;
+        if (q) { C[c.frame * M + lo + j] = Math.sign(q) * a * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
       });
     }
     seed = 1;
@@ -208,12 +214,26 @@ export function decodeModel(model) {
         else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
         else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
         if (d <= -89) continue;
-        const rms = Math.pow(10, d / 20) * 0.7;
+        const rms = Math.pow(10, d / 20) * 0.7, S = short[i];
+        // in a short frame a band covers coefficients ceil(lo / S) … floor(hi / S) of every block
+        if (S) { const m = M / S; for (let j = 0; j < S; j++) for (let k = Math.ceil(b.lo / S); k <= Math.floor(b.hi / S); k++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + j * m + k]) C[i * M + j * m + k] += r * rms; } continue; }
         for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
       }
     }
     const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
+    // short blocks: sine window of 2m, hop m, block j at a + m j in the frame's span (a = (M - m) / 2);
+    // a long frame next to a short one is flat where the short blocks need room (start and stop windows)
+    const sw = (S) => { const m = M / S, w = new Float32Array(2 * m), c = new Float32Array(8 * m); for (let n = 0; n < 2 * m; n++) w[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * m)); for (let n = 0; n < 8 * m; n++) c[n] = Math.cos((2 * Math.PI * n) / (8 * m)); return { m, a: (M - m) / 2, w, c }; };
     for (let i = 0; i < F; i++) {
+      if (short[i]) {
+        const { m, a, w, c: cs } = sw(short[i]), f2 = new Float32Array(2 * m);
+        for (let j = 0; j < short[i]; j++) {
+          f2.fill(0);
+          for (let k = 0; k < m; k++) { const c = C[i * M + j * m + k]; if (!c) continue; const kk = 2 * k + 1; for (let n = 0; n < 2 * m; n++) f2[n] += c * cs[((2 * n + 1 + m) * kk) % (8 * m)]; }
+          for (let n = 0; n < 2 * m; n++) out[i * M + a + j * m + n] += w[n] * f2[n] * (2 / m);
+        }
+        continue;
+      }
       fr.fill(0);
       let any = false;
       for (let k = 0; k < M; k++) {
@@ -223,7 +243,13 @@ export function decodeModel(model) {
         const kk = 2 * k + 1;
         for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
       }
-      if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += win[n] * fr[n] * (2 / M);
+      let wl = win;
+      if (any && ((i > 0 && short[i - 1]) || short[i + 1])) {
+        wl = Float32Array.from(win);
+        if (i > 0 && short[i - 1]) { const { m, a, w } = sw(short[i - 1]); for (let n = 0; n < M; n++) wl[n] = n < a ? 0 : n < a + m ? w[n - a] : 1; }
+        if (short[i + 1]) { const { m, a, w } = sw(short[i + 1]); for (let n = 0; n < M; n++) wl[M + n] = n < a ? 1 : n < a + m ? w[m + n - a] : 0; }
+      }
+      if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += wl[n] * fr[n] * (2 / M);
     }
     const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
     for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
