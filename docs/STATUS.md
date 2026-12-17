@@ -43,7 +43,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | done | HASH |
+| [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | done | fa4220b |
 | [02-cover-hint](steps/phase-20/02-cover-hint.md) | pending | |
 | [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | pending | |
 
@@ -58,7 +58,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-20/01-agent-cover-fix — done (HASH)
+### phase-20/01-agent-cover-fix — done (fa4220b)
 - What exists: evals/agent-v5 (9 runs, judged), `covers` per build in tools/agent-eval.mjs, bench/AGENT.md phase-20 section, evals/AGENT-V5-NOTES.md.
 - Result: 9/9 end clean; covered text in 2 of 20 builds, both fixed next build. Gemini login ended as a blank button (judge 1.33): zero warnings by losing the scene.
 - Open: runs keep only the last scene, so how the content was lost cannot be seen; keeping every build's reel would show it. Left: none.
