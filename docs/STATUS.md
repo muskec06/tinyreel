@@ -42,7 +42,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-eval-v8](steps/phase-18/01-eval-v8.md) | done | efd817c |
-| [02-newest-run](steps/phase-18/02-newest-run.md) | done | HASH |
+| [02-newest-run](steps/phase-18/02-newest-run.md) | done | d2dd48f |
 | [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -56,7 +56,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-18/02-newest-run — done (HASH)
+### phase-18/02-newest-run — done (d2dd48f)
 - What exists: tools/models-page.mjs `TAG = 'v8'`, docs/MODELS.md on v8 (77 stills, looked at a sample), README "71 (v6), 72 (v7) and 73 (v8)" checked by readme-numbers.
 - Seen in stills: icons laid over text in a few answers (an ✕ on "Invalid password", a logo on "PYTHON"); no warning covers overlapping shapes and text.
 - Left: none.
