@@ -93,7 +93,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-player-cost](steps/phase-70/01-player-cost.md) | done | 4eb5fd1 |
-| [02-player-fix](steps/phase-70/02-player-fix.md) | done | HASH |
+| [02-player-fix](steps/phase-70/02-player-fix.md) | done | ee679b9 |
 | [03-phase70-gate](steps/phase-70/03-phase70-gate.md) | pending | |
 
 ## Tried and rejected
@@ -106,7 +106,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-70/02-player-fix — done (HASH)
+### phase-70/02-player-fix — done (ee679b9)
 - Decision: no change to the player (D-079): every scene is under the 4 ms bar slowed 4× (at most about 2 ms, passwords), 60 fps throughout.
 - Next step will use: docs/reports, PROJECT.md §5. Left: none.
 
