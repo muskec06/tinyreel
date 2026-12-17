@@ -9,3 +9,8 @@
 - What exists: ai/SYSTEM_PROMPT.md example with icon + `anchor=start` (1,298 tokens, D-054), evals/responses/*@v9 (80, full run instead of five briefs: same cap), evals/NOTES.md "v9", MODELS.md on v9.
 - Result: clean 66 → 71 of 80, covered texts 7 → 5, `anchor=start` 6 → 13 answers.
 - Next step will use: bench/EVAL.md, evals/NOTES.md v9 for the report. Left: none.
+
+### phase-20/03-phase20-gate — done (8ffc7b9)
+- What exists: report docs/reports/2026-12-17-phase-20.md, 0.21.0, phase-21 step files (build history, dropped-content note if it pays, gate).
+- Next step will use: tools/agent-eval.mjs (`run()`, `--plain`, `--dir`), tools/agent-judge.mjs, bin/tinyreel-mcp.js build result.
+- Left: none.
