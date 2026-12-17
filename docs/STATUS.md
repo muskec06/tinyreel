@@ -71,7 +71,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mp4-loudness](steps/phase-49/01-mp4-loudness.md) | done | HASH |
+| [01-mp4-loudness](steps/phase-49/01-mp4-loudness.md) | done | a8aff29 |
 | [02-phase49-gate](steps/phase-49/02-phase49-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-49/01-mp4-loudness — done (HASH)
+### phase-49/01-mp4-loudness — done (a8aff29)
 - What exists: tools/media.mjs `peakDb` (ffmpeg volumedetect) per MP4, in the log line and media/index.json; a scene with voice tracks below −30 dB sets exit 1. Tried: hello −1.8 dB, banner −8.6 dB, a voice-only scene built without an engine −91 dB → failed.
 - Open: a silent voice under music or tones still peaks loud; the SVG checks (phase 47) cover that case.
 - Next step will use: the phase-49 gate. Left: none.
