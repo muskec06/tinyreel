@@ -19,13 +19,14 @@ const K = [12, 16, 20, 24, 28], REL = [-24, -28, -32];
 const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
 /** One PCM per scene: its voice lines spoken fresh by Piper, one after another; null without Piper. */
-export async function fresh() {
+/** The voice lines of SCENES spoken by Piper, one Float32Array per scene, at sr Hz (default 16 kHz). */
+export async function fresh(sr) {
   if (!process.env.TINYREEL_PIPER_MODEL) return null;
   const say = piperVoice();
   return Promise.all(SCENES.map(async (n) => {
     const lines = [...readFileSync(`docs/gallery/${n}.svg`, 'utf8').matchAll(/<track [^>]*kind="voice"[^>]*text="([^"]*)"/g)].map((m) => unesc(m[1]));
     const parts = [];
-    for (const l of lines) parts.push(await say(l));
+    for (const l of lines) parts.push(await say(l, sr ? { sr } : {}));
     const out = new Float32Array(parts.reduce((a, p) => a + p.length, 0));
     let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
     return out;

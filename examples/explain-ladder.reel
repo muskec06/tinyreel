@@ -12,7 +12,7 @@ text k2t 106,89 "linear" anchor=start size=11 fill=#8fa3bf
 rect l1 90,258.9 18x21.1 fill=none stroke=#6b7a90 width=1
 rect s1 110,277.7 18x2.3 fill=#3cff9a
 text q1 109,296 "1" size=12 font=mono fill=#e8eef7
-text u1 119,271.7 "12%" size=9 fill=#8fa3bf
+text u1 119,271.7 "17%" size=9 fill=#8fa3bf
 rect l2 140,237.8 18x42.2 fill=none stroke=#6b7a90 width=1
 rect s2 160,270.6 18x9.4 fill=#3cff9a
 text q2 159,296 "2" size=12 font=mono fill=#e8eef7
@@ -20,19 +20,19 @@ text u2 169,264.6 "27%" size=9 fill=#8fa3bf
 rect l3 190,216.7 18x63.3 fill=none stroke=#6b7a90 width=1
 rect s3 210,258.9 18x21.1 fill=#3cff9a
 text q3 209,296 "3" size=12 font=mono fill=#e8eef7
-text u3 219,252.9 "16%" size=9 fill=#8fa3bf
+text u3 219,252.9 "13%" size=9 fill=#8fa3bf
 rect l4 240,195.6 18x84.4 fill=none stroke=#6b7a90 width=1
 rect s4 260,242.5 18x37.5 fill=#3cff9a
 text q4 259,296 "4" size=12 font=mono fill=#e8eef7
-text u4 269,236.5 "14%" size=9 fill=#8fa3bf
+text u4 269,236.5 "10%" size=9 fill=#8fa3bf
 rect l5 290,174.4 18x105.6 fill=none stroke=#6b7a90 width=1
 rect s5 310,221.4 18x58.6 fill=#3cff9a
 text q5 309,296 "5" size=12 font=mono fill=#e8eef7
-text u5 319,215.4 "12%" size=9 fill=#8fa3bf
+text u5 319,215.4 "13%" size=9 fill=#8fa3bf
 rect l6 340,153.3 18x126.7 fill=none stroke=#6b7a90 width=1
 rect s6 360,195.6 18x84.4 fill=#3cff9a
 text q6 359,296 "6" size=12 font=mono fill=#e8eef7
-text u6 369,189.6 "8%" size=9 fill=#8fa3bf
+text u6 369,189.6 "9%" size=9 fill=#8fa3bf
 rect l7 390,132.2 18x147.8 fill=none stroke=#6b7a90 width=1
 rect s7 410,165.1 18x114.9 fill=#3cff9a
 text q7 409,296 "7" size=12 font=mono fill=#e8eef7
@@ -45,7 +45,7 @@ rect l9 490,90 18x190 fill=none stroke=#6b7a90 width=1
 rect s9 510,90 18x190 fill=#3cff9a
 text q9 509,296 "9" size=12 font=mono fill=#e8eef7
 text u9 519,84 "2%" size=9 fill=#8fa3bf
-text uu 600,314 "% = how often each step is used in this voice (6784 values)" anchor=end size=10 fill=#6b7a90
+text uu 600,314 "% = how often each step is used in this voice (9319 values)" anchor=end size=10 fill=#6b7a90
 
 fade t 0s..0.4s
 fade f 0.4s..0.8s

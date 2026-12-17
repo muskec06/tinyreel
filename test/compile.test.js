@@ -31,7 +31,7 @@ test('compiles picture, motion, subtitles, sound and player', async () => {
 
 test('subtitle follows the voice length', async () => {
   const voice = async () => new Float32Array(16000 * 2).map((_, i) => Math.sin(i / 5) * 0.3);
-  const r = await compile(SRC, { voice });
+  const r = await compile(SRC, { voice, sr: 16000 });
   assert.match(r.svg, /data-t="0.50..2.55"/); // 2 s of voice -> 64 frames of 32 ms = 2.048 s
   const est = await compile(SRC, { voice: null });
   assert.match(est.svg, new RegExp(`data-t="0.50..${(0.5 + estimateSpeech('Hello there.')).toFixed(2)}"`));
@@ -110,11 +110,11 @@ test('music: chords in tone/notes, drums fill their span', async () => {
   assert.deepEqual(chord('A4', 0.2, 'sine', 0.45), tone(noteHz('A4'), 0.2, 'sine', 0.45), 'one note = the old tone');
   const c = chord('C4+E4+G4', 0.2, 'sine', 0.45);
   assert.ok(Math.max(...c.map(Math.abs)) < 0.45 * 3 / Math.sqrt(3) + 1e-6);
-  assert.equal(drums('k.s.', 0.25, 2).length, Math.round((6 * 0.25 + 0.2) * 16000), 'last hit (snare, 0.2 s) ends the buffer');
+  assert.equal(drums('k.s.', 0.25, 2).length, Math.round((6 * 0.25 + 0.2) * 22050), 'last hit (snare, 0.2 s) ends the buffer');
   assert.throws(() => drums('kx', 0.25), /unknown drum "x"/);
   const r = await compile('reel 200x100 4s audio=music\ndrums 0s..2s "khsh" bpm=120\ntone 1s C4+G4 0.5', { voice: null });
   assert.match(r.svg, /kind="drums" at="0\.000s"/);
-  assert.match(r.svg, /kind="drums"[^>]*frames="5[0-9]"/, "two bars of 1 s: 1.8 s of sound");
+  assert.match(r.svg, /kind="drums"[^>]*frames="7[5-9]"/, "two bars of 1 s: 1.8 s of sound (77 frames of 23 ms)");
 });
 
 test('shot: frames from a shot file play as a strip on the timeline, loop repeats', async () => {
@@ -358,13 +358,14 @@ test('voices keep more of the original than the scene preset, unless the scene a
   assert.ok(normal > 1.5 * small, `${normal} vs ${small}`);
 });
 
-test('a build at 22,050 Hz keeps pitch, length and voice timing; 16 kHz stays the default', async () => {
+test('22,050 Hz (the default) and 16 kHz builds keep pitch, length and voice timing; audio=small stays 16 kHz', async () => {
   const { xmlToModel, decodeModel, voiceCache } = await import('../src/index.js');
   const src = 'reel 320x180 2s\ntone 0s A4 1\nsay 1s "hi"';
   const seen = [];
   const voice = async (t, o) => { seen.push(o.sr); return new Float32Array(Math.round(0.5 * o.sr)).map((_, i) => 0.3 * Math.sin((2 * Math.PI * 300 * i) / o.sr)); };
-  const a = await compile(src, { voice }), b = await compile(src, { voice, sr: 22050 });
+  const a = await compile(src, { voice, sr: 16000 }), b = await compile(src, { voice });
   assert.match(a.svg, /<audio-code sr="16000"/);
+  assert.match((await compile(src.replace('2s', '2s audio=small'), { voice: null })).svg, /<audio-code sr="16000"/);
   assert.match(b.svg, /<audio-code sr="22050" hop="512" samples="44100"/);
   assert.deepEqual(seen, [16000, 22050]);
   const m = xmlToModel(b.svg), pcm = decodeModel(m);
@@ -377,7 +378,7 @@ test('a build at 22,050 Hz keeps pitch, length and voice timing; 16 kHz stays th
   // the voice track lasts as long at either rate, and reuse never crosses rates
   const t = (svg) => +/data-t="1\.00\.\.([\d.]+)"/.exec(svg)[1];
   assert.ok(Math.abs(t(a.svg) - t(b.svg)) < 0.05, `${t(a.svg)} vs ${t(b.svg)}`);
-  assert.ok([...voiceCache(b.svg).keys()].every((k) => k.endsWith('|22050')));
-  assert.ok([...voiceCache(a.svg).keys()].every((k) => !k.endsWith('|22050')));
+  assert.ok([...voiceCache(b.svg).keys()].every((k) => !k.includes('|16000')));
+  assert.ok([...voiceCache(a.svg).keys()].every((k) => k.endsWith('|16000')));
   await assert.rejects(() => compile(src, { sr: 1000 }), /8000 to 48000/);
 });

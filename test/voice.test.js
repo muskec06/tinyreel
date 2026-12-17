@@ -31,9 +31,9 @@ test('backend selection: auto prefers piper, then espeak, then none', () => {
   assert.equal(piperName('a/b/x.onnx'), 'piper:x');
 });
 
-test('piper backend: model, rate and resampling to 16 kHz', async () => {
+test('piper backend: model, rate and resampling to the build rate', async () => {
   const calls = [], voice = piperVoice({ env: { ...PIPER, TINYREEL_PIPER: '/bin/piper' }, run: fakeRun(calls) });
-  const pcm = await voice('Hello.', { voice: 'en-us', rate: 300 });
+  const pcm = await voice('Hello.', { voice: 'en-us', rate: 300, sr: 16000 });
   assert.equal(calls[0].bin, '/bin/piper');
   assert.equal(calls[0].input, 'Hello.');
   assert.deepEqual(calls[0].args.filter((a) => !a.endsWith('.wav')), ['-m', PIPER.TINYREEL_PIPER_MODEL, '-f', '--length-scale', '0.500']);
@@ -64,28 +64,28 @@ test('a rebuild that reuses voice tracks is byte-identical', async () => {
 });
 
 test('overlapping voices are warned about; a voice up to 1.5 s past the end lengthens the reel, a later one is a warning', async () => {
-  const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5));
-  let r = await compile('reel 100x100 2.5s\nsay 0s "One."\nsay 1s "Two."', { voice });
+  const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5)), sr = 16000; // timings below are 16 kHz frames
+  let r = await compile('reel 100x100 2.5s\nsay 0s "One."\nsay 1s "Two."', { voice, sr });
   const vw = r.warnings.filter((w) => /: voice /.test(w));
   assert.equal(vw.length, 1);
   assert.match(vw[0], /^line 3: voice starts at 1.00s while line 2 speaks until 2.05s; move it to 2.2s or later/);
   assert.match(r.notes.at(-1), /^line 3: voice ends at 3.05s, after the reel \(2.5s\), so the reel is now 3.4s/);
   assert.equal(r.stats.duration, 3.4);
   assert.match(r.svg, /data-duration="3.4"/);
-  r = await compile('reel 100x100 0.5s\nsay 0s "One."', { voice });
+  r = await compile('reel 100x100 0.5s\nsay 0s "One."', { voice, sr });
   assert.match(r.warnings.find((w) => /after the reel/.test(w)), /^line 2: voice ends at 2.05s, after the reel \(0.5s\)/);
   assert.equal(r.stats.duration, 0.5);
 });
 
 test('a last voice written say +… may lengthen the reel by up to 5 s; an absolute one by 1.5 s', async () => {
-  const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5));
+  const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5)), sr = 16000; // timings below are 16 kHz frames
   // three 2.05 s voices chained: the last ends at 6.74 s, 3.74 s after a 3 s reel
-  let r = await compile('reel 100x100 3s\nsay 0s "One."\nsay +0.3s "Two."\nsay +0.3s "Three."', { voice });
+  let r = await compile('reel 100x100 3s\nsay 0s "One."\nsay +0.3s "Two."\nsay +0.3s "Three."', { voice, sr });
   assert.deepEqual(r.warnings.filter((w) => /: voice /.test(w)), []);
   assert.match(r.notes.at(-1), /^line 4: voice ends at 6\.74s, after the reel \(3s\), so the reel is now 7\.1s/);
   assert.equal(r.stats.duration, 7.1);
   // the same end with an absolute time stays a warning
-  r = await compile('reel 100x100 3s\nsay 0s "One."\nsay 4.7s "Three."', { voice });
+  r = await compile('reel 100x100 3s\nsay 0s "One."\nsay 4.7s "Three."', { voice, sr });
   assert.match(r.warnings.find((w) => /after the reel/.test(w)), /^line 3: voice ends at 6\.75s, after the reel \(3s\)/);
   assert.equal(r.stats.duration, 3);
 });

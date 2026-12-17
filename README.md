@@ -75,17 +75,17 @@ Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats
 
 | | |
 |:-:|:-:|
-| <a href="https://muskec06.github.io/tinyreel/media/explain-windowing.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-windowing.jpg" width="400" alt="Windowing"></a><br>**1 · Windowing**: 64 ms sine windows, 32 ms apart; each is one `<cosine>` line | <a href="https://muskec06.github.io/tinyreel/media/explain-cosines.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-cosines.jpg" width="400" alt="Cosines"></a><br>**2 · Cosines**: one window is a sum of cosines, each a bin and a digit |
+| <a href="https://muskec06.github.io/tinyreel/media/explain-windowing.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-windowing.jpg" width="400" alt="Windowing"></a><br>**1 · Windowing**: 46 ms sine windows, 23 ms apart; each is one `<cosine>` line | <a href="https://muskec06.github.io/tinyreel/media/explain-cosines.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-cosines.jpg" width="400" alt="Cosines"></a><br>**2 · Cosines**: one window is a sum of cosines, each a bin and a digit |
 | <a href="https://muskec06.github.io/tinyreel/media/explain-ladder.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-ladder.jpg" width="400" alt="The q9 ladder"></a><br>**3 · The q9 ladder**: amplitude = A·(q/9)², finer steps for quiet parts | <a href="https://muskec06.github.io/tinyreel/media/explain-reconstruction.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-reconstruction.jpg" width="400" alt="Reconstruction"></a><br>**4 · Reconstruction**: the voice you hear, rebuilt from those numbers |
 
 ```xml
-<audio-code sr="16000" hop="512" samples="131200">
-<track id="s1" kind="voice" at="0.400s" text="Hello. …" voice="piper:en_US-ljspeech-medium" rate="150" frames="109">
-<g at="0.000s" gainDb="34">
-<cosine at="0.032s" gainOffsetDb="-3" bins="15:5,5 31:4,7,6 40:-3,0,3,-5,-3,5,3,-6,-9,-8,-4 …"/>
+<audio-code sr="22050" hop="512" samples="180810">
+<track id="s1" kind="voice" at="0.400s" text="Hello. …" voice="piper:en_US-ljspeech-medium" rate="150" frames="146">
+<g at="0.000s" gainDb="35">
+<cosine at="0.023s" gainOffsetDb="-12" bins="9:4,5,-4,-6,0,4,-3,-4,2 20:2,5,5,0,-4,0,4,0,-6,-5,3,4,5,8,9 …"/>
 ```
 
-- **Frames.** 512 real coefficients per 32 ms (MDCT, sine window). Bin *k* sits at (k + 0.5) × 15.6 Hz.
+- **Frames.** 512 real coefficients per 23 ms at 22,050 Hz (MDCT, sine window). Bin *k* sits at (k + 0.5) × 21.5 Hz. Files built before 0.56 (and `audio=small`) use 16 kHz: 32 ms, 15.6 Hz.
 - **Gains.** Every 16 frames share a `gainDb`; each frame stores a whole-dB `gainOffsetDb`.
 - **q9.** A coefficient becomes `round(9·√(|c|/A))` with its sign: −9…9. Runs are written as `start:q,q,q`.
 - **Noise bands.** What is left is stored as 11 band levels every 128 ms and filled back with seeded noise, so the browser and Node decode the same samples.
@@ -116,16 +116,16 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,474 | 4.5× | 62.7 KB |
-| app-tap | 764 | 2,072 | 2.7× | 48.7 KB |
-| countdown | 452 | 2,410 | 5.3× | 24.7 KB |
-| data-story | 431 | 2,708 | 6.3× | 54.7 KB |
-| greeting | 371 | 1,248 | 3.4× | 40.6 KB |
-| hello | 579 | 2,050 | 3.5× | 61.2 KB |
-| jingle | 679 | 2,248 | 3.3× | 55.3 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 56.1 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 213.2 KB |
-| request-flow | 514 | 2,373 | 4.6× | 61.3 KB |
+| agent-edit | 773 | 3,474 | 4.5× | 131.6 KB |
+| app-tap | 764 | 2,072 | 2.7× | 101.9 KB |
+| countdown | 452 | 2,410 | 5.3× | 70.7 KB |
+| data-story | 431 | 2,708 | 6.3× | 117.3 KB |
+| greeting | 371 | 1,248 | 3.4× | 88.9 KB |
+| hello | 579 | 2,050 | 3.5× | 139.8 KB |
+| jingle | 679 | 2,248 | 3.3× | 67.3 KB |
+| ohms-law | 746 | 2,652 | 3.6× | 129.8 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 498.7 KB |
+| request-flow | 514 | 2,373 | 4.6× | 129.2 KB |
 | **total** | **6,845** | **34,789** | **5.1×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
@@ -177,9 +177,9 @@ For Claude Desktop and other clients, add `"tinyreel": { "command": "node", "arg
 
 ## Honest limits
 
-- **Not a compression format.** A voice costs about 13 KB per second as text ([`bench/QUALITY.md`](bench/QUALITY.md)), about six times a 16 kbit/s Opus stream: it is encoded to stay close to the original voice ([`bench/VOICE-FIDELITY.md`](bench/VOICE-FIDELITY.md)). The point is that it is editable, diffable and lives in the same file.
-- **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns samples at the asked rate (16 kHz by default) can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
-- **16 kHz by default.** Fine for speech and effects; music above 8 kHz is cut unless built with `--sr 22050`.
+- **Not a compression format.** A voice costs about 17 KB per second as text ([`bench/QUALITY.md`](bench/QUALITY.md)), about eight times a 16 kbit/s Opus stream: it is encoded to stay close to the original voice ([`bench/VOICE-FIDELITY.md`](bench/VOICE-FIDELITY.md)). The point is that it is editable, diffable and lives in the same file.
+- **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns samples at the asked rate (22,050 Hz by default) can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
+- **22,050 Hz by default.** Sound above 11 kHz is cut; `audio=small` builds at 16 kHz (cut at 8 kHz) to save bytes.
 - **Flat shapes.** No bitmaps, filters or 3D yet. Typing uses an estimated character width for proportional fonts.
 
 ## Credits

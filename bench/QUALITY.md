@@ -6,13 +6,13 @@ The voice source has already been through the codec once (the committed gallery 
 
 | source | small B/s | small error | speech B/s | speech error | music B/s | music error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| voice (hello, Piper, decoded once; noise every frame) | 6,665 | 3.4 dB | 8,716 | 2.5 dB | 11,052 | 1.9 dB |
-| voice as built (VOICE: 64 coefficients within 45 dB; same in every column) | 12,678 | 2.0 dB | 12,678 | 2.0 dB | 12,678 | 2.0 dB |
-| notes (tri melody) | 3,447 | 6.7 dB | 4,119 | 5.0 dB | 5,244 | 2.5 dB |
-| chords (C+E+G, F+A+C, G+B+D) | 4,059 | 4.8 dB | 5,209 | 3.9 dB | 6,934 | 2.1 dB |
-| drums (khsh x4, 120 bpm), knot every frame as built | 5,156 | 2.8 dB | 6,401 | 2.6 dB | 7,988 | 2.2 dB |
-| drums, knot every 4 frames (before phase-4/04) | 3,211 | 9.7 dB | 4,436 | 8.3 dB | 5,999 | 6.9 dB |
-| sfx chime (knot 1) | 8,421 | 3.8 dB | 9,474 | 2.7 dB | 11,056 | 2.1 dB |
-| sfx whoosh (knot 1) | 7,430 | 3.0 dB | 9,653 | 3.4 dB | 12,112 | 2.7 dB |
+| voice (hello, Piper, decoded once; noise every frame) | 9,156 | 3.3 dB | 11,935 | 2.4 dB | 15,260 | 1.9 dB |
+| voice as built (VOICE: 64 coefficients within 45 dB; same in every column) | 17,474 | 1.9 dB | 17,474 | 1.9 dB | 17,474 | 1.9 dB |
+| notes (tri melody) | 4,483 | 6.1 dB | 5,295 | 5.0 dB | 6,610 | 2.5 dB |
+| chords (C+E+G, F+A+C, G+B+D) | 5,191 | 3.9 dB | 6,608 | 3.2 dB | 8,763 | 1.8 dB |
+| drums (khsh x4, 120 bpm), knot every frame as built | 6,592 | 2.9 dB | 8,190 | 2.6 dB | 10,330 | 2.2 dB |
+| drums, knot every 4 frames (before phase-4/04) | 4,240 | 10.9 dB | 5,833 | 9.5 dB | 7,944 | 7.6 dB |
+| sfx chime (knot 1) | 10,387 | 2.5 dB | 11,371 | 1.8 dB | 12,720 | 1.4 dB |
+| sfx whoosh (knot 1) | 9,758 | 3.0 dB | 12,603 | 3.1 dB | 15,915 | 3.5 dB |
 
 Presets (`reel … audio=small|speech|music`): small = 12 coefficients/frame, -24 dB floor; speech = 28 coefficients/frame, -32 dB floor; music = 48 coefficients/frame, -40 dB floor.

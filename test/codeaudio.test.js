@@ -7,10 +7,11 @@ import { SR, encodeTrack, trackToXml, xmlToModel, decodeModel, mdct } from '../s
 const sine = (hz, sec, amp = 0.5) => Float32Array.from({ length: Math.round(sec * SR) }, (_, i) => amp * Math.sin((2 * Math.PI * hz * i) / SR));
 const wrap = (xml, n) => `<audio-code sr="${SR}" hop="512" samples="${n}">\n${xml}\n</audio-code>`;
 
-test('MDCT bin of a 437.5 Hz tone is bin 27 or 28', () => {
+test('MDCT bin of a 437.5 Hz tone is where f / (sr / 2 / hop) puts it', () => {
   const C = mdct(sine(437.5, 0.3));
   const row = C[4], k = row.reduce((b, v, i) => (Math.abs(v) > Math.abs(row[b]) ? i : b), 0);
-  assert.ok(k === 27 || k === 28, `peak at bin ${k}`);
+  const want = 437.5 / (SR / 2 / 512) - 0.5;
+  assert.ok(Math.abs(k - want) <= 1, `peak at bin ${k}, want about ${want.toFixed(1)}`);
 });
 
 test('encode -> XML -> model -> decode keeps a tone', () => {

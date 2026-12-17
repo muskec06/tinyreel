@@ -5,7 +5,7 @@
 // timeline, subtitles, <audio-code> sound tracks and the player runtime.
 
 import { parse, num, pair, span } from './parse.js';
-import { SR, HOP, PRESETS, VOICE, encodeTrack, trackToXml } from './codeaudio.js';
+import { SR, SR_SMALL, HOP, PRESETS, VOICE, encodeTrack, trackToXml } from './codeaudio.js';
 import { sfx, tone, notes, chord, drums, noteHz, atRate } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
@@ -517,8 +517,7 @@ function countMotion(m, o, name, D, notes) {
   return { ln, name, css, clip, words, gap, x: X, pop };
 }
 
-async function soundPcm(s, opts, warnings) {
-  const sr = opts.sr ?? SR;
+async function soundPcm(s, opts, warnings, sr) {
   if (!['say', 'clip'].includes(s.kind)) return atRate(sr, () => synthPcm(s));
   const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
   const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
@@ -548,7 +547,7 @@ function synthPcm(s) {
 
 /**
  * Compile .reel source to an SVG string.
- * opts.sr: sample rate of the sound (default 16000); synths, track times and <audio-code sr> follow it
+ * opts.sr: sample rate of the sound (default SR = 22050, 16000 for audio=small); synths, track times and <audio-code sr> follow it
  * opts.voice(text, {voice, rate, sr}) -> Float32Array at sr Hz, or null
  * opts.clip(name, {sr}) -> Float32Array at sr Hz
  * opts.image(name) -> data URI string for `image` lines
@@ -660,7 +659,7 @@ async function compileOnce(src, opts = {}) {
   let soundBytes = 0;
   const dv = opts.defaultVoice ?? 'en-us', voices = [];
   if (!PRESETS[S.audio]) throw new Error(`line ${S.ln}: unknown audio="${S.audio}" (${Object.keys(PRESETS).join(', ')})`);
-  const sr = opts.sr ?? SR;
+  const sr = opts.sr ?? (S.audio === 'small' ? SR_SMALL : SR); // small keeps 16 kHz: fewer frames a second
   if (!Number.isInteger(sr) || sr < 8000 || sr > 48000) throw new Error(`sample rate ${sr}: use a whole number of Hz from 8000 to 48000`);
   const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them
   for (const s of ast.sounds) {
@@ -677,7 +676,7 @@ async function compileOnce(src, opts = {}) {
       xml = reused.replace(/ at="[^"]*"/, ` at="${s.at.toFixed(3)}s"`);
       dur = (+/frames="(\d+)"/.exec(reused)[1] * HOP) / sr;
     } else {
-      const pcm = await soundPcm(s, opts, warnings);
+      const pcm = await soundPcm(s, opts, warnings, sr);
       if (pcm) {
         // noise level every frame for voices, sfx and drums: set every 4 frames it carries speech into the pauses (bench/VOICE-FIDELITY.md)
         // opts.lint: warnings and timing only; the track keeps its length but no sound (the MDCT is most of the build time)

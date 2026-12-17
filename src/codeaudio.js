@@ -2,14 +2,17 @@
 // Copyright (c) 2026 Mustafa Keceli
 //
 // codeaudio: sound as editable text. Each track is a list of MDCT frames
-// (64 ms window, 32 ms hop at 16 kHz). Strong coefficients are written as
+// (512-sample hop: 23 ms at 22,050 Hz, 32 ms at 16 kHz). Strong coefficients are written as
 // signed q9 integers against a per-frame gain; the rest of the energy is a
 // per-band noise envelope. See spec/CODEAUDIO.md.
 //
 // decodeModel() and domToModel() are serialised with Function#toString into
 // every compiled SVG, so they must stay self-contained (no outer references).
 
-export const SR = 16000;
+/** Default build rate (D-071); files carry their own rate in <audio-code sr>, older ones 16000. */
+export const SR = 22050;
+/** The rate of audio=small scenes and of files built before 0.56. */
+export const SR_SMALL = 16000;
 export const HOP = 512;
 export const BANDS = [0, 4, 8, 16, 24, 32, 48, 64, 96, 128, 256, 512];
 const GROUP = 16, KNOT = 4, QMAX = 9;
@@ -44,7 +47,7 @@ export function mdct(x, M = HOP) {
 const db = (v) => 20 * Math.log10(v + 1e-12);
 
 /**
- * Encode mono PCM (16 kHz, about -1..1) into a track model.
+ * Encode mono PCM (at the track's rate, about -1..1) into a track model.
  * opts: preset (small|speech|music) or kMax (coefficients per frame), relDb (selection floor below
  * the frame peak), floorDb (silence gate).
  */

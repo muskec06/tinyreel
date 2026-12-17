@@ -17,7 +17,7 @@ Sound stored as readable XML inside an SVG. One `<audio-code>` element holds eve
 
 | element | attributes |
 |---|---|
-| `audio-code` | `sr` sample rate (16000 unless built with another rate; times in `at` and `knots` are seconds, decoders and the player follow `sr`), `hop` M = coefficients per frame (512), `samples` length of the mix |
+| `audio-code` | `sr` sample rate (22050 by default since 0.56; 16000 in older files and `audio=small`; times in `at` and `knots` are seconds, decoders and the player follow `sr`), `hop` M = coefficients per frame (512), `samples` length of the mix |
 | `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, drums, clip; a label: decoders mix every kind the same way), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang` (`voice` names the engine's voice: `en-us` for espeak-ng, `piper:<model>` for Piper; it is a label, decoders ignore it). `enc` names a non-default encoder preset (`small`, `music`); also a label for tools, ignored by decoders. `frames="0"` with `text` = voice not encoded; players may speak it |
 | `g` | group of up to 16 frames: `at` (first frame), `gainDb` (integer) |
 | `cosine` | one frame: `at`, `gainOffsetDb` (integer), `bins` = runs `start:q,q,…` separated by spaces |

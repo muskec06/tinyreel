@@ -3,10 +3,10 @@
 // Copyright (c) 2026 Mustafa Keceli
 //
 // What 16 kHz sampling does to a 22,050 Hz voice (Piper, espeak-ng): how much lies above 8 kHz, how much of it the
-// resampler folds back into the band (aliasing), and how the codec does at 22,050 Hz. No change to SR.
+// resampler folds back into the band (aliasing), and how the codec does at 22,050 Hz. Phase 55 made 22,050 Hz the default (bench/VOICE-FIDELITY.md).
 //   node tools/above-8k.mjs [--write]   (--write: bench/ABOVE-8K.md; the voice rows need Piper)
 import { writeFileSync } from 'node:fs';
-import { SR, HOP as M, VOICE, mdct, encodeTrack, decodeModel } from '../src/index.js';
+import { SR_SMALL as SR, HOP as M, VOICE, mdct, encodeTrack, decodeModel } from '../src/index.js'; // the 16 kHz of builds before 0.56 (and audio=small)
 import { resample } from '../src/node.js';
 import { compare } from './voice-fidelity.mjs';
 

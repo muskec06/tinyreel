@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname, basename } from 'node:path';
 import { SR } from './codeaudio.js';
 
-/** Read a 16-bit PCM or 32-bit float WAV; returns mono Float32Array resampled to `to` Hz (default 16 kHz). */
+/** Read a 16-bit PCM or 32-bit float WAV; returns mono Float32Array resampled to `to` Hz (default SR). */
 export function readWav(buf, to = SR) {
   if (typeof buf === 'string') buf = readFileSync(buf);
   if (buf.toString('ascii', 0, 4) !== 'RIFF') throw new Error('not a WAV file');
@@ -90,7 +90,7 @@ function withTmp(fn) {
   try { return fn(join(dir, 'v.wav')); } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-/** espeak-ng voice backend: trimmed, peak-normalised speech at 16 kHz, or null if unavailable. */
+/** espeak-ng voice backend: trimmed, peak-normalised speech at sr Hz, or null if unavailable. */
 export async function espeakVoice(text, { voice = 'en-us', rate = 150, sr = SR } = {}) {
   if (!hasEspeak()) return null;
   return withTmp((f) => {
