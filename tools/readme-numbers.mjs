@@ -132,6 +132,9 @@ export function launchNumbers() {
   const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
   const short = fmt(shortMean()), player = Math.round(runtimeSource().length / 1024);
   const voice = Math.round(+/\| voice[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000);
+  const rows = evalRows(), four = ['anthropic--claude-haiku-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash', 'qwen--qwen3.8-flash'];
+  const v13 = four.reduce((t, m) => t + (rows[`${m}@v13`]?.[2] ?? 0), 0), eight = Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((t, [, r]) => t + r[1], 0);
+  const edits = /(\d+) of (\d+) changes landed; the median edit took out (\d+) lines? and put in (\d+)/.exec(numbers().find(([k]) => k === 'edit eval')[1]);
   const prompt = getEncoding('o200k_base').encode(read('ai/SYSTEM_PROMPT.md')).length, about = prompt < 1300 && prompt > 1200 ? '1,300' : fmt(Math.round(prompt / 100) * 100);
   return [
     ['show-hn.md', 'title', `in ~${short} tokens`],
@@ -145,6 +148,11 @@ export function launchNumbers() {
     ['linkedin.md', 'scene', `A model writes about ${short} tokens`],
     ['linkedin.md', 'bench', `${word} scenes need ${x}× fewer tokens`],
     ['linkedin.md', 'prompt', `about ${about} tokens`],
+    ['show-hn.md', 'player', `${player} KB player`],
+    ...['show-hn.md', 'reddit-localllama.md', 'linkedin.md'].map((f) => [f, 'first eight models', `${eight} of 160 answers compile`]),
+    ['show-hn.md', 'clean', `give ${v13} of 80 answers with no warning`],
+    ['reddit-localllama.md', 'clean', `${v13} of 80 answers with no warning, Qwen ${rows['qwen--qwen3.8-flash@v13'][2]} of 20`],
+    ['show-hn.md', 'edits', `in ${edits[1]} of ${edits[2]} requested changes the edit landed, with a median diff of ${edits[3]} lines out and ${edits[4]} in`],
   ];
 }
 

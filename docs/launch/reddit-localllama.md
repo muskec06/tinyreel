@@ -9,6 +9,6 @@ Why it may interest this sub:
 - Fully local: voices come from Piper (offline neural TTS) or espeak-ng; no cloud service anywhere in the pipeline.
 - Errors come back as `file:line: message`, plus timing hints like "voice starts at 3.40s while line 29 speaks until 3.94s", which agents can fix without looking at pixels.
 
-I have not run a multi-model eval yet; that is the next phase (which models write valid scenes, at what token cost). Happy to hear which local models you would want in it.
+Eval: eight models wrote 20 scenes each from one-line briefs, given only the system prompt: 155 of 160 answers compile. Four of them (Claude Haiku 5.5, GPT-6.2 Sol, Gemini 3.8 Flash, Qwen 3.8 Flash) rerun on each prompt change: 74 of 80 answers with no warning, Qwen 18 of 20. Every answer is in the repo as a still you can open (docs/MODELS.md). Happy to hear which local models you would want in it.
 
 https://github.com/muskec06/tinyreel (Apache-2.0)
