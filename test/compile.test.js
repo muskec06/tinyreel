@@ -328,3 +328,14 @@ test('a preview loop holds its poster frame for people who ask for less motion; 
   assert.match(pv, /@media \(prefers-reduced-motion:reduce\)\{\.a\{animation-play-state:paused;animation-delay:-1\.5s\}\}/);
   assert.doesNotMatch((await compile(src, { voice: null })).svg, /prefers-reduced-motion/);
 });
+
+test('vtt: the subtitles of a compiled svg as WebVTT, in time order, lines and words kept', async () => {
+  const { toVtt } = await import('../src/index.js');
+  const r = await compile('reel 320x180 8s sub=words\nsay +0.2s "Second line, after the first one, which is quite a lot longer than one subtitle row can hold."\nsay 0.2s "First & <best>."', { voice: null });
+  const v = toVtt(r.svg);
+  assert.match(v, /^WEBVTT\n\n1\n00:00:00\.200 --> 00:00:0\d\.\d{3}\nFirst & <best>\.\n\n2\n/);
+  const cue2 = v.split('\n\n')[2].split('\n').filter(Boolean);
+  assert.ok(cue2.length >= 4, 'a long subtitle keeps its line break');
+  assert.equal(cue2.slice(2).join(' '), 'Second line, after the first one, which is quite a lot longer than one subtitle row can hold.');
+  assert.equal(toVtt((await compile('reel 320x180 2s\nrect r 0,0 9x9', { voice: null })).svg), 'WEBVTT\n');
+});

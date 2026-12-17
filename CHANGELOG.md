@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tinyreel vtt <in.svg> [-o out.vtt]`: the compiled subtitles as WebVTT, with the times the build gave them (src/vtt.js, `toVtt`).
 
 ## 0.40.0 — 2026-12-17 (Calm by request)
 - tools/svg-check.mjs also checks the committed gallery: role and title on every SVG, a description where there is a voice, the reduced-motion rule on every preview (38 files, all pass).
