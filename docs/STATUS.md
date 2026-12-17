@@ -65,7 +65,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | HASH |
+| [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | c11190f |
 | [02-playground-check](steps/phase-42/02-playground-check.md) | pending | |
 | [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | pending | |
 
@@ -81,7 +81,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-42/01-playground-vtt — done (HASH)
+### phase-42/01-playground-vtt — done (c11190f)
 - What exists: playground "Captions .vtt" button (toVtt on the last build, hidden without subtitles); tools/playground-still.mjs checks it shows/hides and saves one cue per subtitle (passwords 9, countdown 4, banner hidden).
 - Next step will use: tools/playground-still.mjs's capture trick (stub URL.createObjectURL + anchor click) for a test in test/ skipped without Chrome, as test/player.test.js. Left: README playground sentence.
 
