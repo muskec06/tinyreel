@@ -58,7 +58,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-repair-eval](steps/phase-35/01-repair-eval.md) | done | HASH |
+| [01-repair-eval](steps/phase-35/01-repair-eval.md) | done | eec2867 |
 | [02-repair-numbers](steps/phase-35/02-repair-numbers.md) | pending | |
 | [03-phase35-gate](steps/phase-35/03-phase35-gate.md) | pending | |
 
@@ -74,7 +74,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-35/01-repair-eval — done (HASH)
+### phase-35/01-repair-eval — done (eec2867)
 - What exists: tools/repair-eval.mjs (answers in evals/repair/<set>/, apart from one-pass runs), bench/REPAIR.md: 11 sent back, 11 compile, 9 clean, $0.18; 6 empty Qwen answers not sent. Spend $13.58 (readme-numbers counts repairs).
 - Next step will use: bench/REPAIR.md `**all**` row for a README and Show HN line.
 - Run: `node tools/repair-eval.mjs --write`. Left: none.
