@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-46/02-speech-preset](steps/phase-46/02-speech-preset.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-46/03-phase46-gate](steps/phase-46/03-phase46-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45
 
 ## Phases
@@ -70,20 +70,23 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-speech-sweep](steps/phase-46/01-speech-sweep.md) | done | ef1dd3d |
-| [02-speech-preset](steps/phase-46/02-speech-preset.md) | pending | |
+| [02-speech-preset](steps/phase-46/02-speech-preset.md) | done | HASH |
 | [03-phase46-gate](steps/phase-46/03-phase46-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
 ## Tried and rejected
 
-- Voice nudge above 0.5 s: would cascade through voices timed to motions (D-043).
 - Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
 - Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
 - The prompt's tables as lists (64 tokens shorter): v14 71 of 80 clean against 72–74, answers longer (D-067).
 
 ## Handoff notes (last 3)
+
+### phase-46/02-speech-preset — done (HASH)
+- What exists: no encoder change: PRESETS.speech stays (D-068, "Tried and rejected"); bench/SPEECH-SWEEP.md is the record.
+- Next step will use: the phase-46 gate. Open: smaller voices would need a codec change (e.g. band-limited coefficients), not a preset. Left: none.
 
 ### phase-46/01-speech-sweep — done (ef1dd3d)
 - What exists: tools/speech-sweep.mjs → bench/SPEECH-SWEEP.md: voice lines of hello, countdown, passwords, greeting spoken fresh by Piper, 15 kMax/relDb points. Mark (set first): ≤ 0.2 dB over today's 6.25 dB. Within it the best saves 9 % (kMax 24, relDb -28); ≥ 15 % costs 0.4 dB+.
@@ -93,7 +96,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-45/03-phase45-gate — done (598e12c)
 - What exists: report docs/reports/2026-12-17-phase-45.md, 0.46.0, phase-46 step files (sweep the speech preset against tools/quality.mjs; change it only if quality holds; gate).
 - Next step will use: src/codeaudio.js PRESETS and encodeTrack, tools/quality.mjs, the voice tracks in docs/gallery SVGs. Left: none.
-
-### phase-45/02-player-numbers — done (5eed54b)
-- What exists: nothing new: tools/readme-numbers.mjs already checked the player size in README and both launch posts, so 45/01 had to update them to stay green ("7 KB player"); a search of all docs found no other mention.
-- Next step will use: the phase-45 gate. Left: none.

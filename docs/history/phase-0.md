@@ -9,3 +9,4 @@
 
 ## Tried and rejected (moved from STATUS in phase 44)
 - Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
+- Voice nudge above 0.5 s: would cascade through voices timed to motions (D-043).
