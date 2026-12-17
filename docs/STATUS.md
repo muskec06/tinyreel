@@ -49,7 +49,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | HASH |
+| [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | 9884892 |
 | [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | pending | |
 | [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | pending | |
 
@@ -64,7 +64,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-26/01-overlap-causes — done (HASH)
+### phase-26/01-overlap-causes — done (9884892)
 - What exists: tools/overlap-causes.mjs (`causes()`), evals/VOICE-NOTES.md.
 - Result: 115 overlaps in 76 answers; 100 % absolute times (`say +` never overlaps), 97 % left less than 0.4 s a word (median 70 % of it); a motion starts with the late voice in 34 %.
 - Next step will use: ai/SYSTEM_PROMPT.md (1,297 tokens; style line and example), tools/eval.mjs v11 (cap $0.5). Left: none.
