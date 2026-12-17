@@ -8,3 +8,7 @@
 ### phase-31/02-show-it — done (c602e56)
 - What exists: the playground's example menu lists countdown (after data-story). AGENTS.md lists no examples (it says not to copy one), so it stays as is.
 - Next step will use: the phase-31 commits for the report. Left: none.
+
+### phase-31/03-phase31-gate — done (c3eb8cb)
+- What exists: report docs/reports/2026-12-17-phase-31.md, 0.32.0, phase-32 step files (cap model thinking in live evals, rerun Qwen, keep the cap only if it helps, gate).
+- Next step will use: the request body in tools/eval.mjs (line ~81), evals/responses/qwen--qwen3.8-flash@v13. Left: none.

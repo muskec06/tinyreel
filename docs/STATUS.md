@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-32/03-phase32-gate](steps/phase-32/03-phase32-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
+**Next step:** [phase-33/01-launch-numbers](steps/phase-33/01-launch-numbers.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
 
 ## Phases
 
@@ -41,15 +41,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 29 | What still covers text | 3 | done |
 | 30 | A fresh look | 3 | done |
 | 31 | A countdown in the gallery | 3 | done |
-| 32 | Room to answer | 3 | active |
-
-## Phase 31 — A countdown in the gallery
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | 976f5bd |
-| [02-show-it](steps/phase-31/02-show-it.md) | done | c602e56 |
-| [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | done | c3eb8cb |
+| 32 | Room to answer | 3 | done |
+| 33 | Launch texts that stay true | 3 | active |
 
 ## Phase 32 — Room to answer
 
@@ -57,7 +50,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-think-cap](steps/phase-32/01-think-cap.md) | done | 3518a34 |
 | [02-think-default](steps/phase-32/02-think-default.md) | done, not default | 28443d7 |
-| [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | pending | |
+| [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | done | HASH |
+
+## Phase 33 — Launch texts that stay true
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | pending | |
+| [02-launch-news](steps/phase-33/02-launch-news.md) | pending | |
+| [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -71,6 +72,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-32/03-phase32-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-32.md, 0.33.0, phase-33 step files (launch posts checked like the README, then brought up to date, gate).
+- Next step will use: the entries list in tools/readme-numbers.mjs, docs/launch/*.md. Left: none.
+
 ### phase-32/02-think-default — done, not default (28443d7)
 - What exists: D-064: live evals keep full thinking; `--think` stays for trials. "Tried and rejected" has the line.
 - Next step will use: phase-32 numbers (v13 vs v13b) for the report. Left: none.
@@ -79,7 +84,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/eval.mjs `--think N` (OpenRouter `reasoning.max_tokens`); Qwen v13b with 6,000: no empty answer, but valid 18, clean 14 (v13: 18, 18), $0.02. evals/NOTES.md "v13b"; spend $13.08.
 - Next step will use: those counts: the cap does not help, so 02 keeps runs as they are.
 - Run: `node tools/eval.mjs --live --model … --think 6000`. Left: none.
-
-### phase-31/03-phase31-gate — done (c3eb8cb)
-- What exists: report docs/reports/2026-12-17-phase-31.md, 0.32.0, phase-32 step files (cap model thinking in live evals, rerun Qwen, keep the cap only if it helps, gate).
-- Next step will use: the request body in tools/eval.mjs (line ~81), evals/responses/qwen--qwen3.8-flash@v13. Left: none.
