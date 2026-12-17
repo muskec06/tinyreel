@@ -54,7 +54,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | HASH |
+| [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | 976f5bd |
 | [02-show-it](steps/phase-31/02-show-it.md) | pending | |
 | [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | pending | |
 
@@ -69,7 +69,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-31/01-countdown-example — done (HASH)
+### phase-31/01-countdown-example — done (976f5bd)
 - What exists: examples/countdown.reel (6 s: `count n 0.4s..3.4s 3..1 pop`, tones on the beats, `say +0.5s`), in docs/gallery, stills (19 scenes), bench (452 vs 2,410 tokens, 5.3×) and the README gallery and bench tables.
 - Next step will use: `EXAMPLES` in playground/index.html, the examples list in AGENTS.md if any.
 - Run: `node bin/tinyreel.js check examples/countdown.reel`. Left: none.
