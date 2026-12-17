@@ -67,7 +67,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | HASH |
+| [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | 5568c13 |
 | [02-eval-v14](steps/phase-44/02-eval-v14.md) | pending | |
 | [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | pending | |
 
@@ -83,7 +83,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-44/01-prompt-usage — done (HASH)
+### phase-44/01-prompt-usage — done (5568c13)
 - What exists: tools/prompt-usage.mjs → bench/PROMPT-USAGE.md (184 v11+v13 answers; unused: image, say nosub; ≤ 3: sub, poly, drums). Draft ai/SYSTEM_PROMPT.trim.md: same text, tables as lists, 1,298 → 1,234 tokens.
 - Decision: D-066, no feature cut (low use follows the briefs).
 - Next step will use: tools/eval.mjs reads ai/SYSTEM_PROMPT.md: swap the trim in for v14 (or add a --prompt option), cap $0.60, keep if ≥ 72/80 clean. Left: none.
