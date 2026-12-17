@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/media.mjs` (Pages) reads each MP4's peak level and fails when a scene with voices peaks below −30 dB; media/index.json has `peakDb`.
 
 ## 0.49.0 — 2026-12-17 (One voice per language)
 - `tools/svg-check.mjs` fails when gallery scenes of one language use different voices (the old countdown: espeak-ng among Piper scenes).
