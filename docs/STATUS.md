@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-41/03-phase41-gate](steps/phase-41/03-phase41-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40
+**Next step:** [phase-42/01-playground-vtt](steps/phase-42/01-playground-vtt.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41
 
 ## Phases
 
@@ -50,15 +50,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 38 | Readable without eyes | 3 | done |
 | 39 | Calm by request | 3 | done |
 | 40 | Captions travel | 3 | done |
-| 41 | Agents hand over captions | 3 | active |
-
-## Phase 40 — Captions travel
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-vtt](steps/phase-40/01-vtt.md) | done | cecec01 |
-| [02-render-vtt](steps/phase-40/02-render-vtt.md) | done | f9bf7bd |
-| [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | done | a7c15bf |
+| 41 | Agents hand over captions | 3 | done |
+| 42 | Captions in the playground | 3 | active |
 
 ## Phase 41 — Agents hand over captions
 
@@ -66,7 +59,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | 16ae349 |
 | [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | done | e2bfbdf |
-| [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | pending | |
+| [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | done | HASH |
+
+## Phase 42 — Captions in the playground
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | pending | |
+| [02-playground-check](steps/phase-42/02-playground-check.md) | pending | |
+| [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -80,6 +81,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-41/03-phase41-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-41.md, 0.42.0, phase-42 step files (a captions download in the playground and a headless check of it; gate).
+- Next step will use: playground/index.html (`$('dl')`, `lastSvg`, the import from ../src/index.js), `toVtt`, tools/playground-still.mjs. Left: none.
+
 ### phase-41/02-mcp-docs — done (e2bfbdf)
 - What exists: README's MCP paragraph says build names the screen-reader title and render writes MP4 + .vtt; `tinyreel_render`'s description adds "plus its subtitles as .vtt" (7 words). AGENTS.md uses the CLI, already updated in phase 40.
 - Next step will use: the phase-41 commits for the report. Left: none.
@@ -87,7 +92,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-41/01-mcp-vtt — done (16ae349)
 - What exists: bin/tinyreel-mcp.js: render result adds "and its subtitles <name>.vtt" when tools/render.mjs wrote one; build result has a `title (what a screen reader says first): "…"; set it with reel title="…"` line. test/mcp.test.js covers both (render with a stub).
 - Next step will use: the MCP sections of README and AGENTS.md, tool descriptions in bin/tinyreel-mcp.js. Left: none.
-
-### phase-40/03-phase40-gate — done (a7c15bf)
-- What exists: report docs/reports/2026-12-17-phase-40.md, 0.41.0, phase-41 step files (MCP render reports the .vtt, build names the title; docs; gate).
-- Next step will use: `tinyreel_render` / `tinyreel_build` handlers and `renderMp4()` in bin/tinyreel-mcp.js, test/mcp.test.js. Left: none.

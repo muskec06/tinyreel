@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.42.0 — 2026-12-17 (Agents hand over captions)
 - MCP: `tinyreel_render` names the .vtt it wrote beside the MP4; `tinyreel_build` says the SVG's title (what a screen reader says first) and how to set it; README and the render tool's description say so.
 
 ## 0.41.0 — 2026-12-17 (Captions travel)
