@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.51.0 — 2026-12-17 (The first screen)
 - README overview and the Show HN post say what the file gives people without eyes and video sites (title and script, keyboard, `.vtt`, `--no-subs`).
 
 ## 0.50.0 — 2026-12-17 (Narration you can hear)

@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-50/02-phase50-gate](steps/phase-50/02-phase50-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49
+**Next step:** [phase-51/01-voice-bytes](steps/phase-51/01-voice-bytes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
 
 ## Phases
 
@@ -59,21 +59,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 47 | No silent narration | 3 | done |
 | 48 | One voice per language | 2 | done |
 | 49 | Narration you can hear | 2 | done |
-| 50 | The first screen | 2 | active |
-
-## Phase 49 — Narration you can hear
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-mp4-loudness](steps/phase-49/01-mp4-loudness.md) | done | a8aff29 |
-| [02-phase49-gate](steps/phase-49/02-phase49-gate.md) | done | 5fece32 |
+| 50 | The first screen | 2 | done |
+| 51 | Where voice bytes go | 2 | active |
 
 ## Phase 50 — The first screen
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-first-screen](steps/phase-50/01-first-screen.md) | done | eb1e1ea |
-| [02-phase50-gate](steps/phase-50/02-phase50-gate.md) | pending | |
+| [02-phase50-gate](steps/phase-50/02-phase50-gate.md) | done | HASH |
+
+## Phase 51 — Where voice bytes go
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-voice-bytes](steps/phase-51/01-voice-bytes.md) | pending | |
+| [02-phase51-gate](steps/phase-51/02-phase51-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -87,6 +88,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-50/02-phase50-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-50.md, 0.51.0, phase-51 step files (split voice track bytes by field and band, no change; gate).
+- Next step will use: spec/CODEAUDIO.md (track text layout), src/codeaudio.js trackToXml, gallery voice tracks. Left: none.
+
 ### phase-50/01-first-screen — done (eb1e1ea)
 - What exists: README "Overview" has one new paragraph (screen readers get title and voice script, keyboard, .vtt beside every MP4 and from the playground, --no-subs); Show HN one sentence. No new numbers.
 - Next step will use: the phase-50 gate. Left: none.
@@ -94,8 +99,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-49/02-phase49-gate — done (5fece32)
 - What exists: report docs/reports/2026-12-17-phase-49.md, 0.50.0, phase-50 step files (README first screen names captions, screen readers, keyboard, --no-subs; gate).
 - Next step will use: README "Overview" (line ~16-21), docs/launch/*.md feature lists, tools/readme-numbers.mjs. Left: none.
-
-### phase-49/01-mp4-loudness — done (a8aff29)
-- What exists: tools/media.mjs `peakDb` (ffmpeg volumedetect) per MP4, in the log line and media/index.json; a scene with voice tracks below −30 dB sets exit 1. Tried: hello −1.8 dB, banner −8.6 dB, a voice-only scene built without an engine −91 dB → failed.
-- Open: a silent voice under music or tones still peaks loud; the SVG checks (phase 47) cover that case.
-- Next step will use: the phase-49 gate. Left: none.
