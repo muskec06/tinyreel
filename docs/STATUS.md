@@ -81,6 +81,7 @@ States: pending · partial · done · skipped · deferred
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
 - Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
 - The prompt's tables as lists (64 tokens shorter): v14 71 of 80 clean against 72–74, answers longer (D-067).
+- A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
 
 ## Handoff notes (last 3)
 
