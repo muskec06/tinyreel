@@ -10,3 +10,7 @@
 - Result: hi-hat peak −3.8 → +0.6 dB, click −4.2 → −1.4, band error about 2.6 → 1.5 dB; jingle 67 → 88 KB.
 - Open: pre-echo (click −12, snare −11 dB in the 30 ms before) is a format limit (19-step values over a 46 ms window); notes tri at the speech preset has 5.4 dB band error (music 3.0).
 - Next step will use: the phase-56 gate. Left: none.
+
+### phase-56/03-phase56-gate — done (6d0fdd0)
+- What exists: report docs/reports/2026-12-17-phase-56.md, 0.57.0, phase-57 step files (tone/notes setting; listening pack; gate).
+- Next step will use: tools/sfx-fidelity.mjs (`sounds`, `run`), the encodeTrack call in src/compile.js, PRESETS. Left: none.

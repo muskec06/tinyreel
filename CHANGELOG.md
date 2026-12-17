@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.58.0 — 2026-12-17 (Notes and a listening pack)
+- tone and notes tracks are encoded like voices (64 coefficients within 45 dB, noise level every frame) unless `audio=small`: mean band error against the synth 3.0 → 1.2 dB (triangle 5.4 → 1.6). No format change.
+- `tools/listen.mjs --wav out/listen`: source and decoded WAV pairs of a Piper voice (when installed), every sfx, the drums and a note line per wave, with an index of band errors.
+
 ## 0.57.0 — 2026-12-17 (Effects and music against their source)
 - sfx and drum tracks keep up to 128 coefficients within 50 dB (`HITS`), unless the scene asks for `audio=small`: hits keep their peak (hi-hat −3.8 → +0.6 dB, click −4.2 → −1.4 dB) and band error falls from about 2.6 to 1.5 dB. Short hits cost little in a scene (jingle 67 → 88 KB). No format change.
 - `tools/sfx-fidelity.mjs` (bench/SFX-FIDELITY.md): every sfx, drum hit and note wave against its synth source: band error, peak, pre-echo, added sound after the tail. Nothing is added after tails; pre-echo before sharp attacks (about −12 dB in the 30 ms before a click) is a limit of the format's 46 ms windows.
