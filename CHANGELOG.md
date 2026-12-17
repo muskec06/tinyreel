@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- `tools/render.mjs --no-subs`: an MP4 (or still) without the drawn subtitles, for sites that show the .vtt as captions; the .vtt is still written.
+- `tools/render.mjs` no longer hangs when ffmpeg stops early, and tells ffmpeg the frames are JPEG (small renders failed to probe).
 
 ## 0.43.0 — 2026-12-17 (Captions in the playground)
 - Playground: a "Captions .vtt" button beside Download SVG saves the scene's subtitles (the same text as `tinyreel vtt`); hidden when the scene has none. `tools/playground-still.mjs` checks it, and test/playground.test.js runs that check (skipped without Chrome).

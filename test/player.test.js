@@ -40,3 +40,21 @@ test('the player works from the keyboard: Space plays and pauses, arrows seek 2 
     assert.ok((await clock()) > t, 'Enter plays too');
   } finally { await browser.close(); }
 });
+
+test('render --no-subs leaves the drawn subtitles out and still writes the .vtt', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { readFileSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-'));
+  const base = 'reel 320x180 4s poster=2\nrect r 20,20 60x60 fill=#38bdf8';
+  const run = (svg, name, ...flags) => {
+    writeFileSync(join(dir, `${name}.svg`), svg);
+    execFileSync(process.execPath, ['tools/render.mjs', join(dir, `${name}.svg`), '-o', join(dir, `${name}.png`), '--still', '2', '--scale', '1', ...flags], { env: { ...process.env, CHROME_PATH: chrome } });
+    return readFileSync(join(dir, `${name}.png`));
+  };
+  const said = (await compile(`${base}\nsay 0.5s "A short line."`, { voice: null })).svg;
+  const plain = (await compile(base, { voice: null })).svg;
+  assert.notDeepEqual(run(said, 'with'), run(plain, 'plain'), 'the subtitle is drawn by default');
+  assert.deepEqual(run(said, 'clean', '--no-subs'), run(plain, 'plain2'), 'with --no-subs the frame is the scene without its subtitle');
+  execFileSync(process.execPath, ['tools/render.mjs', join(dir, 'with.svg'), '-o', join(dir, 'v.mp4'), '--fps', '5', '--scale', '1', '--no-subs'], { env: { ...process.env, CHROME_PATH: chrome } });
+  assert.match(readFileSync(join(dir, 'v.vtt'), 'utf8'), /A short line\./);
+});
