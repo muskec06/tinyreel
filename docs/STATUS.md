@@ -66,7 +66,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | c11190f |
-| [02-playground-check](steps/phase-42/02-playground-check.md) | done | HASH |
+| [02-playground-check](steps/phase-42/02-playground-check.md) | done | 33e13d1 |
 | [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -81,7 +81,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-42/02-playground-check — done (HASH)
+### phase-42/02-playground-check — done (33e13d1)
 - What exists: test/playground.test.js runs tools/playground-still.mjs on countdown (4 cues) and banner (no button); skipped without Chrome. README's player paragraph says the playground saves captions as .vtt. Tests 80 → 81 (node --test).
 - Next step will use: the phase-42 gate. Decision: the phase-41 report's test count corrected to the measured 80. Left: none.
 
