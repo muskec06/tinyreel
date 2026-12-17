@@ -41,7 +41,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-judge](steps/phase-17/01-edit-judge.md) | done | 301251f |
-| [02-follow-fix](steps/phase-17/02-follow-fix.md) | done | HASH |
+| [02-follow-fix](steps/phase-17/02-follow-fix.md) | done | 98318d4 |
 | [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -55,7 +55,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-17/02-follow-fix — done (HASH)
+### phase-17/02-follow-fix — done (98318d4)
 - What exists: chart `trend=` (src/parse.js `chartParts`, D-051), draw on dashed shapes via mask (src/compile.js `render`, D-052), tools/svg-check.mjs (`repeatedAttribute`, check.sh, CI), frozen edit bases evals/edit-bases/, cases trend-q5/trend-orange, prompt 1,299 tokens.
 - Result: trend-q5 judged 5,5,5,5 (data-q5 was 2,2,2,3). 18 saved scenes that never opened now do. Spend $9.36.
 - Next step will use: bench/EDIT.md, evals/EDIT-NOTES.md for the report. Left: none.
