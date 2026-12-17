@@ -51,7 +51,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | done | 99810f0 |
-| [02-count-pop](steps/phase-27/02-count-pop.md) | done | HASH |
+| [02-count-pop](steps/phase-27/02-count-pop.md) | done | c601090 |
 | [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -65,7 +65,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-27/02-count-pop — done, prompt not kept (HASH)
+### phase-27/02-count-pop — done, prompt not kept (c601090)
 - What exists: `count … pop` (src/compile.js `countMotion()`), test, docs/LANGUAGE.md, D-061; eval v12 (80, prompt with `pop`), evals/NOTES.md "v12".
 - Result: no countdown used `pop` or `count` (0 of 4), clean 64 of 80 (v11 69, noise-sized kinds); the prompt is back to v11's text (1,298 tokens), README/MODELS stay on v11. Spend $0.40.
 - Next step will use: report numbers. Open: countdowns stay stacked texts; one more prompt line did not move them. Left: none.
