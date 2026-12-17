@@ -81,7 +81,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-notes-setting](steps/phase-57/01-notes-setting.md) | done | 898bea8 |
-| [02-listen-pack](steps/phase-57/02-listen-pack.md) | done | HASH |
+| [02-listen-pack](steps/phase-57/02-listen-pack.md) | done | 3cfeb59 |
 | [03-phase57-gate](steps/phase-57/03-phase57-gate.md) | pending | |
 
 ## Tried and rejected
@@ -94,7 +94,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-57/02-listen-pack — done (HASH)
+### phase-57/02-listen-pack — done (3cfeb59)
 - What exists: tools/listen.mjs (`writePairs`) → `--wav out/listen` writes 17 source/decoded pairs (+ a Piper voice when TINYREEL_PIPER_MODEL is set) and index.md with band errors; out/ is gitignored; test; README points to it.
 - Run: `TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx node tools/listen.mjs --wav out/listen`.
 - Next step will use: the phase-57 gate. Left: none.
