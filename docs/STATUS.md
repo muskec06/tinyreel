@@ -80,7 +80,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-sfx-fidelity](steps/phase-56/01-sfx-fidelity.md) | done | 98ca383 |
-| [02-sfx-fix](steps/phase-56/02-sfx-fix.md) | done | HASH |
+| [02-sfx-fix](steps/phase-56/02-sfx-fix.md) | done | 736f831 |
 | [03-phase56-gate](steps/phase-56/03-phase56-gate.md) | pending | |
 
 ## Tried and rejected
@@ -93,7 +93,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-56/02-sfx-fix — done (HASH)
+### phase-56/02-sfx-fix — done (736f831)
 - What exists: `HITS = { kMax: 128, relDb: -50, knot: 1 }` for sfx and drums unless audio=small (D-072); bench/SFX-FIDELITY.md shows as built and before; spec encoder bullet; test; gallery rebuilt (voices reused, deterministic).
 - Result: hi-hat peak −3.8 → +0.6 dB, click −4.2 → −1.4, band error about 2.6 → 1.5 dB; jingle 67 → 88 KB.
 - Open: pre-echo (click −12, snare −11 dB in the 30 ms before) is a format limit (19-step values over a 46 ms window); notes tri at the speech preset has 5.4 dB band error (music 3.0).
