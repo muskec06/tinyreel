@@ -82,7 +82,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-loudness](steps/phase-64/01-loudness.md) | done | 1e5dc8f |
 | [02-loudness-fix](steps/phase-64/02-loudness-fix.md) | done | c3284d1 |
-| [03-phase64-gate](steps/phase-64/03-phase64-gate.md) | done | HASH |
+| [03-phase64-gate](steps/phase-64/03-phase64-gate.md) | done | 31ac993 |
 
 ## Phase 65 — The sound, on one page
 
@@ -101,7 +101,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-64/03-phase64-gate — done (HASH)
+### phase-64/03-phase64-gate — done (31ac993)
 - What exists: report docs/reports/2026-12-17-phase-64.md, 0.65.0, phase-65 step files (docs/SOUND.md with checked numbers; gate).
 - Next step will use: bench/VOICE-FIDELITY.md, SFX-FIDELITY.md, SHORT-WINDOWS.md, LOUDNESS.md, DECODE-SPEED.md; tools/readme-numbers.mjs (how a number is registered). Left: none.
 
