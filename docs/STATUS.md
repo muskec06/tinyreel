@@ -53,7 +53,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | a2a40b3 |
-| [02-covers-fix](steps/phase-29/02-covers-fix.md) | done | HASH |
+| [02-covers-fix](steps/phase-29/02-covers-fix.md) | done | eb42487 |
 | [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -67,7 +67,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-29/02-covers-fix — done (HASH)
+### phase-29/02-covers-fix — done (eb42487)
 - What exists: `besideIcon()` lets the fix through when icon and text move only with the same parents (`movers()`); covers-text answers 42 → 25, covers warnings 70 → 50.
 - Next step will use: tools/covers-causes.mjs counts for the phase-29 report.
 - Run: `node tools/covers-causes.mjs` · `node --test test/compile.test.js`
