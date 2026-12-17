@@ -71,7 +71,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-one-voice](steps/phase-48/01-one-voice.md) | done | HASH |
+| [01-one-voice](steps/phase-48/01-one-voice.md) | done | 530377a |
 | [02-phase48-gate](steps/phase-48/02-phase48-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-48/01-one-voice — done (HASH)
+### phase-48/01-one-voice — done (530377a)
 - What exists: `mixedVoices(files)` in tools/svg-check.mjs (language from `<scene>.<lang>.svg`, else "main"; tracks do not all store `lang`); the gallery check fails on a language with two voices. Today 0; hello + the phase-31 countdown → main: Piper vs en-us. Test in eval.test.js.
 - Next step will use: the phase-48 gate. Left: none.
 
