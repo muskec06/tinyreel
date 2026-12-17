@@ -44,7 +44,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | 9884892 |
 | [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | done | d2dd7e2 |
-| [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | done | HASH |
+| [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | done | cb1387f |
 
 ## Phase 27 — Countdowns in one line
 
@@ -65,7 +65,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-26/03-phase26-gate — done (HASH)
+### phase-26/03-phase26-gate — done (cb1387f)
 - What exists: report docs/reports/2026-12-17-phase-26.md, 0.27.0, phase-27 step files (countdown digits, `count … pop` only if it pays, gate).
 - Next step will use: tools/counter-count.mjs `counters()` groups, src/compile.js `countMotion()`. Left: none.
 
