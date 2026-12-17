@@ -96,7 +96,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-build-time](steps/phase-78/01-build-time.md) | done | 72a2be4 |
 | [02-speed-up](steps/phase-78/02-speed-up.md) | done | 8c3ec28 |
-| [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | done | HASH |
+| [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | done | 28cc12e |
 
 ## Phase 79 — Every word documented
 
@@ -115,7 +115,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-78/03-phase78-gate — done (HASH)
+### phase-78/03-phase78-gate — done (28cc12e)
 - What exists: report docs/reports/2026-12-17-phase-78.md, 0.79.0, phase-79 step files (every word documented; gate).
 - Next step will use: `COMMANDS`, `KEYS` (src/parse.js), docs/LANGUAGE.md sections, tools/language-stills.mjs. Left: none.
 
