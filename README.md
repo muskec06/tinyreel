@@ -94,7 +94,7 @@ The decoder is 60 lines of JavaScript and lives inside every file. Details: [`sp
 
 ## Gallery
 
-Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser.
+Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser (keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers get its title and voice script).
 
 | | |
 |:-:|:-:|
@@ -114,16 +114,16 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,474 | 4.5× | 62.2 KB |
-| app-tap | 764 | 2,072 | 2.7× | 48.2 KB |
-| countdown | 452 | 2,410 | 5.3× | 24.2 KB |
-| data-story | 431 | 2,708 | 6.3× | 54.2 KB |
-| greeting | 371 | 1,248 | 3.4× | 40.1 KB |
-| hello | 579 | 2,050 | 3.5× | 60.7 KB |
-| jingle | 679 | 2,248 | 3.3× | 54.8 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 55.6 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 212.7 KB |
-| request-flow | 514 | 2,373 | 4.6× | 60.8 KB |
+| agent-edit | 773 | 3,474 | 4.5× | 62.7 KB |
+| app-tap | 764 | 2,072 | 2.7× | 48.7 KB |
+| countdown | 452 | 2,410 | 5.3× | 24.7 KB |
+| data-story | 431 | 2,708 | 6.3× | 54.7 KB |
+| greeting | 371 | 1,248 | 3.4× | 40.6 KB |
+| hello | 579 | 2,050 | 3.5× | 61.2 KB |
+| jingle | 679 | 2,248 | 3.3× | 55.3 KB |
+| ohms-law | 746 | 2,652 | 3.6× | 56.1 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 213.2 KB |
+| request-flow | 514 | 2,373 | 4.6× | 61.3 KB |
 | **total** | **6,845** | **34,789** | **5.1×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).

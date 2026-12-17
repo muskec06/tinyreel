@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-38/02-player-keys](steps/phase-38/02-player-keys.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-38/03-phase38-gate](steps/phase-38/03-phase38-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37
 
 ## Phases
@@ -62,7 +62,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-svg-title](steps/phase-38/01-svg-title.md) | done | 5304476 |
-| [02-player-keys](steps/phase-38/02-player-keys.md) | pending | |
+| [02-player-keys](steps/phase-38/02-player-keys.md) | done | HASH |
 | [03-phase38-gate](steps/phase-38/03-phase38-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -77,6 +77,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-38/02-player-keys — done (HASH)
+- What exists: attachPlayer: Space/Enter play-pause, Left/Right seek 2 s (restarting sound when playing), `aria-roledescription="video"`, `aria-keyshortcuts`; test/player.test.js in headless Chrome (skips without one). Player still 8 KB; gallery and bench rows rebuilt (+0.5 KB).
+- Decision: no separate button role: inside `role="img"` children are hidden from screen readers, so the root carries the name (title), the role description and the keys.
+- Left: none.
+
 ### phase-38/01-svg-title — done (5304476)
 - What exists: root `<svg role="img" aria-labelledby=…>` with `<title id="tinyreel.title">` (reel `title=`, else the first text line, else "tinyreel scene") and `<desc id="tinyreel.desc">` (say lines in time order, after `--lang`). Ids use a dot, which scene ids cannot. Gallery rebuilt, bench rows +0.2 KB.
 - Decision: the first text line in source order, not the first one shown (simpler, same in nearly every scene). Next step will use: `attachPlayer` keydown in src/runtime.js (Space works already).
@@ -85,7 +90,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-37/03-phase37-gate — done (6a1943b)
 - What exists: report docs/reports/2026-12-17-phase-37.md, 0.38.0, phase-38 step files (title, description and roles in the SVG; the player from the keyboard; gate).
 - Next step will use: the root `<svg>` writer in src/compile.js, `reel` options in src/parse.js, voice lines (ast.sounds). Left: none.
-
-### phase-37/02-models-v13 — done (cee29b0)
-- What exists: tools/models-page.mjs on v13; answers that one repair made clean (4) get a "fixed in one round" still and playground link; the Pages stills step renders them too (checked locally: 82 stills). README link says v13.
-- Next step will use: the phase-37 commits for the report. Left: none.

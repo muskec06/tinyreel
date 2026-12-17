@@ -423,8 +423,20 @@
     raf = requestAnimationFrame(tick);
   }
   root.addEventListener('click', () => (playing ? stop() : play()));
+  // keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers hear it is a video and its keys
   root.setAttribute('tabindex', '0');
-  root.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); playing ? stop() : play(); } });
+  root.setAttribute('aria-roledescription', 'video');
+  root.setAttribute('aria-keyshortcuts', 'Space Enter ArrowLeft ArrowRight');
+  root.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : play(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const was = playing, to = t + (e.key === 'ArrowRight' ? 2 : -2);
+      if (was) stop();
+      seek(to);
+      if (was) play();
+    }
+  });
   const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
   root.tinyreel = api; window.tinyreel = api;
   requestAnimationFrame(() => seek(poster));
