@@ -65,7 +65,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-one-voice](steps/phase-48/01-one-voice.md) | done | 530377a |
-| [02-phase48-gate](steps/phase-48/02-phase48-gate.md) | done | HASH |
+| [02-phase48-gate](steps/phase-48/02-phase48-gate.md) | done | 666773f |
 
 ## Phase 49 — Narration you can hear
 
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-48/02-phase48-gate — done (HASH)
+### phase-48/02-phase48-gate — done (666773f)
 - What exists: report docs/reports/2026-12-17-phase-48.md, 0.49.0, phase-49 step files (MP4 loudness check in the Pages media step; gate).
 - Next step will use: tools/media.mjs (`run`, per-scene log line), ffmpeg volumedetect. Left: none.
 
