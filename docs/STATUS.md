@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-15/03-phase15-gate](steps/phase-15/03-phase15-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14
+**Next step:** [phase-16/01-edit-eval](steps/phase-16/01-edit-eval.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 
 ## Phases
 
@@ -24,15 +24,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 12 | Fewer warnings left | 7 | done |
 | 13 | Silent mistakes | 4 | done |
 | 14 | Fixes in the loop | 3 | done |
-| 15 | Show what models make | 3 | active |
-
-## Phase 14 — Fixes in the loop
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | 86102ac |
-| [02-voice-lane](steps/phase-14/02-voice-lane.md) | done | 0fc8285 |
-| [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | done | 4f69ef6 |
+| 15 | Show what models make | 3 | done |
+| 16 | Edits, measured | 3 | active |
 
 ## Phase 15 — Show what models make
 
@@ -40,7 +33,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-models-page](steps/phase-15/01-models-page.md) | done | 5cf9692 |
 | [02-claims-check](steps/phase-15/02-claims-check.md) | done | 22518c8 |
-| [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | pending | |
+| [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | done | HASH |
+
+## Phase 16 — Edits, measured
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-edit-eval](steps/phase-16/01-edit-eval.md) | pending | |
+| [02-edit-showcase](steps/phase-16/02-edit-showcase.md) | pending | |
+| [03-phase16-gate](steps/phase-16/03-phase16-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -53,6 +54,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-15/03-phase15-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-15.md, 0.16.0, phase-16 step files (edit eval, edit showcase, gate).
+- Next step will use: examples/agent-edit.reel as a model case, tools/eval.mjs (OpenRouter, `--max-usd`), tools/readme-numbers.mjs.
+- Decision: phase 16 measures the README edit claim (one hand-made example so far). Left: none.
+
 ### phase-15/02-claims-check — done (22518c8)
 - What exists: tools/readme-numbers.mjs (`patterns()`, `spend()`, `savedAnswers()`; `--check` in check.sh and CI) covering 18 README numbers; README fixed where stale.
 - Not scripted, sourced in bench/AGENT.md and evals/NOTES.md: agent-run figures, the phase-3 prompt history, data-story 651 → 407 (git history). Rule: after an eval or compiler change, run it and fix README.
@@ -61,7 +67,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-15/01-models-page — done (5cf9692)
 - What exists: tools/models-page.mjs (`--write`, `--check` in check.sh and CI, `--stills` in Pages → media/models/*.jpg, 78 stills ≈ 0.9 MB), docs/MODELS.md (80 v7 answers, 78 compile, 72 clean), README link.
 - Looked at 16 stills locally; they match the answers (flaws included). Left: none.
-
-### phase-14/03-phase14-gate — done (4f69ef6)
-- What exists: report docs/reports/2026-12-17-phase-14.md, 0.15.0, phase-15 step files (models-page, claims-check, gate).
-- Next step will use: tools/language-stills.mjs (Pages stills pattern) and tools/share.mjs. Open: release (owner, last).
