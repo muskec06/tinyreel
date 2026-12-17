@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-note-live](steps/phase-23/01-note-live.md) | done | 0fb7adb |
-| [02-phase23-gate](steps/phase-23/02-phase23-gate.md) | done | HASH |
+| [02-phase23-gate](steps/phase-23/02-phase23-gate.md) | done | 2db7955 |
 
 ## Phase 24 — Numbers that count
 
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-23/02-phase23-gate — done (HASH)
+### phase-23/02-phase23-gate — done (2db7955)
 - What exists: report docs/reports/2026-12-17-phase-23.md, 0.24.0, phase-24 step files (count faked counters, a `count` motion only if it pays, gate).
 - Next step will use: evals/responses, evals/agent*, the bench token counter, src/parse.js text shapes. Left: none.
 
