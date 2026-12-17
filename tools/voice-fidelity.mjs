@@ -4,7 +4,7 @@
 //
 // How close is an encoded voice to the original, and does the codec add sound that was not there?
 // Speaks the voice lines of four gallery scenes fresh with Piper (with 0.4 s of real silence around each line),
-// encodes them as the compiler does (speech preset), decodes, and compares with the original:
+// encodes them as the compiler does (speech preset, noise level every frame), decodes, and compares with the original:
 //   SNR (waveform), band error (tools/quality.mjs), level in the silences, level in the pauses inside speech,
 //   and 4-8 kHz energy against the original (more = hiss added).
 // Variants show where a difference comes from: without the noise bands, and with more coefficients.
@@ -49,9 +49,9 @@ export function compare(orig, dec) {
 }
 
 export const VARIANTS = [
-  ['as built (speech preset)', (x) => encodeTrack(x, { preset: 'speech' })],
+  ['before phase 53 (noise level every 4 frames)', (x) => encodeTrack(x, { preset: 'speech' })],
   ['speech preset, noise bands off', (x) => ({ ...encodeTrack(x, { preset: 'speech' }), bands: [] })],
-  ['speech preset, noise level every frame (knot 1)', (x) => encodeTrack(x, { preset: 'speech', knot: 1 })],
+  ['as built (noise level every frame)', (x) => encodeTrack(x, { preset: 'speech', knot: 1 })],
   ['music preset (48 coefficients)', (x) => encodeTrack(x, { preset: 'music' })],
   ['96 coefficients, -50 dB floor', (x) => encodeTrack(x, { kMax: 96, relDb: -50 })],
 ];
@@ -67,7 +67,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const [name, enc] of VARIANTS) {
     const r = voices.map((x, i) => {
       const y = decode(enc(x), x.length);
-      if (wavDir && i === 0) writeWav(join(wavDir, `${SCENES[0]}-${['as-built', 'no-noise', 'knot1', 'music', 'k96'][VARIANTS.findIndex(([n]) => n === name)]}.wav`), y);
+      if (wavDir && i === 0) writeWav(join(wavDir, `${SCENES[0]}-${['before', 'no-noise', 'as-built', 'music', 'k96'][VARIANTS.findIndex(([n]) => n === name)]}.wav`), y);
       return compare(x, y);
     });
     const m = (f) => r.reduce((p, q) => p + f(q), 0) / r.length;

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-53/02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-53/03-phase53-gate](steps/phase-53/03-phase53-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52
 
 ## Phases
@@ -76,7 +76,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-fidelity](steps/phase-53/01-voice-fidelity.md) | done | a5b818e |
-| [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | pending | |
+| [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | done | HASH |
 | [03-phase53-gate](steps/phase-53/03-phase53-gate.md) | pending | |
 
 ## Tried and rejected
@@ -89,6 +89,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-53/02-voice-noise-every-frame — done (HASH)
+- What exists: explainer reels regenerated from the new hello voice (tools/explainers.mjs), stills updated. Compile encodes say tracks with `knot: 1` (noise level every frame); tools/build-gallery.mjs `TINYREEL_REVOICE=1` speaks every line again; gallery re-voiced with Piper (en LJSpeech, de Thorsten) and espeak-ng (tr); a plain rebuild is byte-identical. bench/VOICE-FIDELITY.md "as built": band error 3.1 dB, pauses −49 → −47 dBFS; bench/QUALITY.md voice row uses knot 1; README/Show HN "about 9 KB per second" (was 6; checked by readme-numbers).
+- Listen: out/listen/hello-original.wav vs hello-before.wav vs hello-as-built.wav (not committed).
+- Next step will use: the phase-53 gate. Open: more coefficients (k96: SNR 14.7 dB) is the next fidelity lever, measured but not chosen. Left: none.
+
 ### phase-53/01-voice-fidelity — done (a5b818e)
 - What exists: tools/voice-fidelity.mjs → bench/VOICE-FIDELITY.md (Piper originals with 0.4 s silence, 5 encodings). As built: SNR 9.8 dB, band error 6.6 dB, silence −178 → −117 dBFS (nothing audible added), pauses −48 → −39 dBFS (noise fill smeared into gaps), 4–8 kHz −1.3 dB (no hiss). Noise level every frame: error 3.1 dB, pauses −46; +44 % bytes (vf2 sweep in the handoff chat). WAVs: out/listen (not committed).
 - Decision: D-069 (compact frames not adopted). Phase 53 re-planned from the owner's note.
@@ -97,8 +102,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-52/02-phase52-gate — done (f04c25b)
 - What exists: report docs/reports/2026-12-17-phase-52.md, 0.53.0, phase-53 step files (compact frames: reader, writer, default, gate).
 - Open: phase 53 waits for the owner's yes on spec/proposals/compact-frames.md (a format decision). Next step will use: tools/compact-frames.mjs as the reference. Left: none.
-
-### phase-52/01-compact-frames — done (835aba4)
-- What exists: tools/compact-frames.mjs (writer + reader, tools only) → bench/COMPACT-FRAMES.md: gallery voice track text 743,802 → 571,411 bytes (−23.2 %), 45 of 45 tracks read back to the same model. spec/proposals/compact-frames.md: the form (`<g d>`, `<c o b [f]>`, `<n l h k>`, frames written only after gaps), `form="2"` for compatibility. Test in eval.test.js.
-- Open (owner): adopt it as a second form? It touches the spec and every player.
-- Next step will use: the phase-52 gate. Left: none.

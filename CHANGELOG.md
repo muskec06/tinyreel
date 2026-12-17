@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Voices: the noise-band level is now set every frame (as for sfx and drums): pauses between words stay near the original instead of filling with noise; band error against the original 6.6 → 3.1 dB, voice text about 44 % larger. No format change; the gallery was voiced again with Piper (`TINYREEL_REVOICE=1 npm run build`).
 - `tools/voice-fidelity.mjs` (bench/VOICE-FIDELITY.md): voices against their Piper original. No sound is added in silence (about −115 dBFS), but the pauses between words come out about 8 dB louder than the original: the noise bands are set every 4 frames and carry speech into the gaps; set every frame, the gap is about 2 dB.
 - The compact frame form (phase 52) is not adopted: small files are not the goal (D-069).
 

@@ -670,9 +670,10 @@ async function compileOnce(src, opts = {}) {
     } else {
       const pcm = await soundPcm(s, opts, warnings);
       if (pcm) {
+        // noise level every frame for voices, sfx and drums: set every 4 frames it carries speech into the pauses (bench/VOICE-FIDELITY.md)
         // opts.lint: warnings and timing only; the track keeps its length but no sound (the MDCT is most of the build time)
         const tr = opts.lint ? { frames: Math.floor((pcm.length + HOP) / HOP) + 1, groups: [], bands: [] }
-          : encodeTrack(pcm, { preset: S.audio, ...(s.kind === 'sfx' || s.kind === 'drums' ? { knot: 1 } : {}), ...opts.encode });
+          : encodeTrack(pcm, { preset: S.audio, ...(['sfx', 'drums', 'say'].includes(s.kind) ? { knot: 1 } : {}), ...opts.encode });
         xml = trackToXml(tr, attrs);
         dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
       } else {

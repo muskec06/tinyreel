@@ -14,7 +14,7 @@ Models: eight models each wrote 20 scenes from one-line briefs, given only that 
 
 The subtitles also leave as a `.vtt` beside every MP4, and screen readers get the scene's title and voice script.
 
-Limits: sound costs about 6 KB per second as text, so it is not a compression format; 16 kHz only; flat shapes.
+Limits: sound costs about 9 KB per second as text, so it is not a compression format; 16 kHz only; flat shapes.
 
 The codec idea comes from the Qwen-SVG report, which published no code; this is an independent Apache-2.0 implementation. Files you make are yours under any terms.
 

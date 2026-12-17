@@ -6,7 +6,7 @@ The voice source has already been through the codec once (the committed gallery 
 
 | source | small B/s | small error | speech B/s | speech error | music B/s | music error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| voice (hello, Piper, decoded once) | 4,086 | 3.6 dB | 6,030 | 3.1 dB | 8,541 | 2.9 dB |
+| voice (hello, Piper, decoded once; knot 1 as built) | 6,734 | 2.5 dB | 8,638 | 2.4 dB | 11,189 | 2.3 dB |
 | notes (tri melody) | 3,447 | 6.7 dB | 4,119 | 5.0 dB | 5,244 | 2.5 dB |
 | chords (C+E+G, F+A+C, G+B+D) | 4,059 | 4.8 dB | 5,209 | 3.9 dB | 6,934 | 2.1 dB |
 | drums (khsh x4, 120 bpm), knot every frame as built | 5,156 | 2.8 dB | 6,401 | 2.6 dB | 7,988 | 2.2 dB |
