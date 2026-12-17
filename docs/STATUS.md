@@ -84,7 +84,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | done | 34001e6 |
-| [02-phase67-gate](steps/phase-67/02-phase67-gate.md) | done | HASH |
+| [02-phase67-gate](steps/phase-67/02-phase67-gate.md) | done | 6575c4c |
 
 ## Phase 68 — Even voices
 
@@ -103,7 +103,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-67/02-phase67-gate — done (HASH)
+### phase-67/02-phase67-gate — done (6575c4c)
 - What exists: report docs/reports/2026-12-17-phase-67.md, 0.68.0, phase-68 step files (a peak limiter for voices, adopted only if fidelity holds; gate).
 - Next step will use: `voiceGain`/`VOICE_DB` in src/compile.js, tools/loudness.mjs, tools/voice-fidelity.mjs (needs Piper), tools/listen.mjs. Left: none.
 
