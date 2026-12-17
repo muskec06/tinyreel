@@ -1,0 +1,45 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,58 "The round trip" size=32 weight=700 anchor=middle fill=#f1f5f9
+text outbound 320,96 "REQUEST" size=14 weight=700 anchor=middle fill=#38bdf8
+text inbound 320,96 "RESPONSE" size=14 weight=700 anchor=middle fill=#6ee7b7
+line linkA 154,170 264,170 stroke=#475569 width=3 cap=round
+line linkB 376,170 486,170 stroke=#475569 width=3 cap=round
+rect userTile 46,122 108x98 r=18 fill=#1e293b
+rect serverTile 266,122 108x98 r=18 fill=#1e293b
+rect dbTile 486,122 108x98 r=18 fill=#1e293b
+icon user 100,170 user size=44 stroke=#e2e8f0
+icon server 320,170 server size=44 stroke=#e2e8f0
+icon db 540,170 database size=44 stroke=#e2e8f0
+text userLabel 100,251 "User" size=18 anchor=middle fill=#e2e8f0
+text serverLabel 320,251 "Server" size=18 anchor=middle fill=#e2e8f0
+text dbLabel 540,251 "Database" size=18 anchor=middle fill=#e2e8f0
+circle reqA 154,170 7 fill=#38bdf8
+circle reqB 376,170 7 fill=#38bdf8
+circle resB 486,170 7 fill=#6ee7b7
+circle resA 266,170 7 fill=#6ee7b7
+fade title 0s..0.4s 0..1
+fade outbound 0.2s..0.5s 0..1
+fade outbound 3.6s..3.9s 1..0
+fade inbound 3.9s..4.2s 0..1
+show reqA 0.6s
+move reqA 0.6s..1.7s from=0,0 to=112,0 ease=linear
+hide reqA 1.7s
+show reqB 2.2s
+move reqB 2.2s..3.5s from=0,0 to=110,0 ease=linear
+hide reqB 3.5s
+show resB 4s
+move resB 4s..5.2s from=0,0 to=-110,0 ease=linear
+hide resB 5.2s
+show resA 5.7s
+move resA 5.7s..7s from=0,0 to=-112,0 ease=linear
+hide resA 7s
+color serverTile 1.7s #1e293b>#164e63
+color dbTile 3.5s #1e293b>#164e63
+color dbTile 4s #164e63>#1e293b
+color serverTile 5.2s #164e63>#065f46
+color serverTile 5.7s #065f46>#1e293b
+color userTile 7s #1e293b>#065f46
+say 0.4s "The user's request reaches the server." rate=185
+say 2.4s "It queries the database." rate=185
+say 4s "The database sends back the data." rate=185
+say 6s "The server replies to the user." rate=195

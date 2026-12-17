@@ -1,0 +1,24 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 audio=speech
+rect cardA 60,70 220x190 r=14 fill=#1d2b4a
+rect cardB 360,70 220x190 r=14 fill=#1d2b4a
+rect glow 350,60 240x210 r=18 stroke=#3ddc97 width=3 fill=none
+text tA 170,120 "Plan A" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardA
+text fA1 170,165 "Lower upfront cost" size=15 anchor=middle fill=#9fb3d1 in=cardA
+text fA2 170,195 "Manual setup" size=15 anchor=middle fill=#9fb3d1 in=cardA
+text fA3 170,225 "Slower support" size=15 anchor=middle fill=#9fb3d1 in=cardA
+text badge 470,100 "RECOMMENDED" size=11 weight=700 anchor=middle fill=#3ddc97 in=cardB
+text tB 470,125 "Plan B" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardB
+text fB1 470,165 "Automatic setup" size=15 anchor=middle fill=#9fb3d1 in=cardB
+text fB2 470,195 "Faster support" size=15 anchor=middle fill=#9fb3d1 in=cardB
+text fB3 470,225 "Scales with you" size=15 anchor=middle fill=#9fb3d1 in=cardB
+move cardA 0s..0.8s from=-40,0
+fade cardA 0s..0.5s
+move cardB 0.2s..1s from=40,0
+fade cardB 0.2s..0.7s
+fade tA,fA1,fA2,fA3 0.6s..1.1s stagger=0.15
+fade tB,badge,fB1,fB2,fB3 0.8s..1.3s stagger=0.15
+fade glow 1.5s..2s
+pulse glow 2s..7s period=1 min=0.3
+say 1.5s "Plan B is the better pick: setup is automatic and support is faster."
+```

@@ -1,0 +1,10 @@
+reel 640x360 8s bg=#0e1726 poster=4 audio=speech
+text title 56,60 "PYTHON • QUICK DEMO" size=16 weight=700 fill=#91a9c8
+rect editor 56,82 528x146 r=14 fill=#192940
+code snippet 80,126 "apples = 3\npears = 2\nprint(apples + pears)" size=25 lh=1.4 fill=#e5efff
+type snippet 0.3s..3.1s cursor
+text label 80,278 "OUTPUT" size=14 weight=700 fill=#91a9c8
+text result 175,280 "5" size=28 weight=700 font=mono fill=#86f2bd
+fade label,result 3.2s..3.5s
+move result 3.2s..3.5s from=0,8
+say 3.5s "The code adds three and two, then prints five."

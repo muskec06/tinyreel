@@ -1,0 +1,61 @@
+reel 640x360 8s bg=#0e1726 poster=2 sub=dark,words audio=speech
+
+icon user 110,180 user size=56 stroke=#7dd3fc
+icon server 320,180 server size=56 stroke=#a78bfa
+icon database 530,180 database size=56 stroke=#34d399
+
+text userLabel 110,240 "User" size=16 anchor=middle fill=#e5e7eb
+text serverLabel 320,240 "Server" size=16 anchor=middle fill=#e5e7eb
+text dbLabel 530,240 "Database" size=16 anchor=middle fill=#e5e7eb
+
+line req1 145,165 285,165 stroke=#7dd3fc width=4 cap=round
+line req2 355,165 495,165 stroke=#a78bfa width=4 cap=round
+line res1 495,195 355,195 stroke=#34d399 width=4 cap=round
+line res2 285,195 145,195 stroke=#34d399 width=4 cap=round
+
+text reqLabel 215,145 "request" size=14 anchor=middle fill=#7dd3fc
+text queryLabel 425,145 "query" size=14 anchor=middle fill=#a78bfa
+text resultLabel 425,225 "result" size=14 anchor=middle fill=#34d399
+text responseLabel 215,225 "response" size=14 anchor=middle fill=#34d399
+
+hide req1 0s
+hide req2 0s
+hide res1 0s
+hide res2 0s
+hide reqLabel 0s
+hide queryLabel 0s
+hide resultLabel 0s
+hide responseLabel 0s
+
+fade user 0s..0.4s
+move user 0s..0.4s from=0,20
+fade userLabel 0.1s..0.5s
+
+fade server 0.5s..0.9s
+move server 0.5s..0.9s from=0,20
+fade serverLabel 0.6s..1.0s
+
+fade database 1.0s..1.4s
+move database 1.0s..1.4s from=0,20
+fade dbLabel 1.1s..1.5s
+
+say 0.4s "A user sends a request to the server."
+show req1 1.2s
+draw req1 1.2s..2.2s
+fade reqLabel 1.4s..1.8s
+pulse server 2.3s..3.1s period=0.4 min=0.7
+
+say 4.2s "The server queries the database."
+show req2 3.4s
+draw req2 3.4s..4.4s
+fade queryLabel 3.6s..4.0s
+pulse database 4.5s..5.3s period=0.4 min=0.7
+
+say 6.4s "The result comes back."
+show res1 5.2s
+draw res1 5.2s..6.0s
+fade resultLabel 5.4s..5.8s
+show res2 6.0s
+draw res2 6.0s..6.8s
+fade responseLabel 6.2s..6.6s
+pulse user 6.8s..7.6s period=0.4 min=0.8

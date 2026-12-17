@@ -9,3 +9,8 @@
 - What exists: emptyPoster picks the poster when none is set (D-045), names a better time when poster= is set, and warns "nothing is visible at any time".
 - Found: 45 of 485 answers write `hide x 0s … show x 1s` on one id; show/hide multiply (one opacity wrapper each), so x never shows. New step 02b makes them a state.
 - Run: `node tools/warning-counts.mjs --show empty-poster` · Left: none.
+
+### phase-12/02b-show-hide-state — done (a23dbe9)
+- What exists: `switches()` in compile.js; author show/hide on one id → one opacity wrapper, last switch wins (D-046); parse marks part-made show/hide `part: true` (separate gate); emptyPoster uses the same model.
+- Result: empty-poster answers 9 → 5; the qwen countdown that was blank now plays 3-2-1-Go. Gallery byte-identical.
+- Open: `op=0` on a shape plus `fade 0..1` stays invisible (op multiplies; 2 gemini jingles). Candidate for a later step.

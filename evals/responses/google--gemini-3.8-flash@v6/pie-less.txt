@@ -1,0 +1,31 @@
+reel 640x360 6.5s bg=#0b1320 poster=3.5 sub=words
+
+# Title
+text title 320,65 "Global Freshwater Use" size=24 weight=700 fill=#f8fafc anchor=middle
+text sub 320,92 "Where humanity's freshwater actually goes" size=13 weight=400 fill=#64748b anchor=middle
+fade title 0s..0.6s
+fade sub 0.2s..0.8s
+
+# Bar track (width 480px, 70% is 336px)
+rect track 80,150 480x44 r=22 fill=#13233a stroke=#1e3656 width=2
+text zero 80,216 "0%" size=13 weight=600 fill=#475569 anchor=start
+text max 560,216 "100%" size=13 weight=600 fill=#475569 anchor=end
+fade track,zero,max 0.3s..0.8s
+
+# 70% fill bar
+rect fill 80,150 336x44 r=22 fill=#38bdf8
+scale fill 0.8s..3.6s 0..1 axis=x origin=80,172 ease=out
+
+# 70% marker and percentage
+line mark 416,140 416,204 stroke=#ffffff width=2 op=0.35 dash=3,3
+text pct 416,126 "70%" size=34 weight=800 fill=#38bdf8 anchor=middle
+text desc 416,244 "Farming & Agriculture" size=16 weight=700 fill=#e2e8f0 anchor=middle
+fade mark 3s..3.4s
+scale pct 3.2s..3.6s 0..1 ease=back
+fade desc 3.4s..3.8s
+move desc 3.4s..3.8s from=0,8
+
+# Audio & narration
+say 0.5s "Seventy percent of all freshwater used globally goes directly to farming."
+sfx 0.8s whoosh vol=0.3
+sfx 3.4s chime vol=0.6

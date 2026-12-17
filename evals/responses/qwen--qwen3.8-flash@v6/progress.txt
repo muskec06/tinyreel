@@ -1,0 +1,65 @@
+reel 640x360 6s bg=#0e1726 poster=5
+
+rect card 120,120 400x120 r=16 fill=#1d2b4a
+line track 160,215 480,215 stroke=#2b3b63 width=16 cap=round in=card
+line fill 160,215 480,215 stroke=#4cc9f0 width=16 cap=round in=card
+
+text label 320,160 "Uploading" size=26 weight=700 anchor=middle fill=#e6f1ff in=card
+text p0 320,190 "0%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p10 320,190 "10%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p20 320,190 "20%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p30 320,190 "30%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p40 320,190 "40%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p50 320,190 "50%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p60 320,190 "60%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p70 320,190 "70%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p80 320,190 "80%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p90 320,190 "90%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+text p100 320,190 "100%" size=28 weight=700 anchor=middle fill=#4cc9f0 in=card
+
+move card 0s..0.8s from=0,20 ease=out
+fade card 0s..0.5s
+draw fill 0s..5s ease=linear
+
+hide p10 0s
+hide p20 0s
+hide p30 0s
+hide p40 0s
+hide p50 0s
+hide p60 0s
+hide p70 0s
+hide p80 0s
+hide p90 0s
+hide p100 0s
+
+show p10 0.5s
+hide p0 0.5s
+
+show p20 1s
+hide p10 1s
+
+show p30 1.5s
+hide p20 1.5s
+
+show p40 2s
+hide p30 2s
+
+show p50 2.5s
+hide p40 2.5s
+
+show p60 3s
+hide p50 3s
+
+show p70 3.5s
+hide p60 3.5s
+
+show p80 4s
+hide p70 4s
+
+show p90 4.5s
+hide p80 4.5s
+
+show p100 5s
+hide p90 5s
+
+sfx 5s success

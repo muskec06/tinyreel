@@ -1,0 +1,25 @@
+```
+reel 640x360 4s bg=#0e1726 poster=4 audio=music
+
+# ascending melody: six dots light up as each note plays
+circle d1 230,250 9 fill=#3a4a6b
+circle d2 266,250 9 fill=#3a4a6b
+circle d3 302,250 9 fill=#3a4a6b
+circle d4 338,250 9 fill=#3a4a6b
+circle d5 374,250 9 fill=#3a4a6b
+circle d6 410,250 9 fill=#3a4a6b
+
+color d1 0s #3a4a6b>#f5b942
+color d2 0.4s #3a4a6b>#f5b942
+color d3 0.8s #3a4a6b>#f5b942
+color d4 1.2s #3a4a6b>#f5b942
+color d5 1.6s #3a4a6b>#f5b942
+color d6 2.0s #3a4a6b>#f5b942
+
+notes 0s C4,E4,G4,C5,E5,G5 0.4 wave=tri
+notes 2.4s C5+E5+G5 1.2 wave=tri
+
+# check mark draws itself at the end
+path check "M280 170 L308 198 L360 146" stroke=#5ee2a0 width=12 cap=round join=round fill=none
+draw check 2.4s..3.2s
+```

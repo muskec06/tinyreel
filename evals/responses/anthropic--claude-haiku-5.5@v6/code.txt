@@ -1,0 +1,12 @@
+```
+reel 640x360 12s bg=#0e1726 poster=8 sub=words audio=speech
+text l1 120,120 "x = 3" size=18 font=mono anchor=start fill=#e6edf3
+text l2 120,150 "y = 4" size=18 font=mono anchor=start fill=#e6edf3
+text l3 120,180 "print(x * y + 2)" size=18 font=mono anchor=start fill=#e6edf3
+type l1 0.5s..1.5s
+type l2 1.8s..2.8s
+type l3 3s..4.8s cursor
+text out 120,240 "14" size=26 weight=700 font=mono anchor=start fill=#7ee787
+fade out 5s..5.5s
+say 5.2s "Three times four is twelve, plus two, so the program prints fourteen."
+```

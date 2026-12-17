@@ -1,0 +1,22 @@
+reel 640x360 10s bg=#0e1726 poster=5 sub=words
+text title 320,67 "Which plan should we pick?" size=28 weight=700 anchor=middle fill=#f1f5f9
+rect cardA 48,105 260x164 r=16 fill=#1b293d stroke=#475569 width=2
+rect cardB 332,105 260x164 r=16 fill=#123333
+rect highlight 332,105 260x164 r=16 fill=none stroke=#5eead4 width=3
+text nameA 72,147 "Plan A" size=25 weight=700 fill=#f1f5f9 in=cardA
+text timeA 72,191 "3 days" size=30 weight=700 fill=#e2e8f0 in=cardA
+text costA 72,230 "$200" size=20 fill=#cbd5e1 in=cardA
+text nameB 356,147 "Plan B" size=25 weight=700 fill=#f1f5f9 in=cardB
+text timeB 356,191 "1 day" size=30 weight=700 fill=#5eead4 in=cardB
+text costB 356,230 "$200" size=20 fill=#ccfbf1 in=cardB
+icon pick 556,138 check size=24 stroke=#5eead4
+fade title 0s..0.5s
+fade cardA,cardB 0.3s..0.8s stagger=0.15
+move cardA 0.3s..0.9s from=0,16
+move cardB 0.45s..1.05s from=0,16
+fade highlight 3.8s..4.15s
+pulse highlight 4.15s..9.7s period=1.2 min=0.35
+scale pick 3.8s..4.25s 0..1 ease=back
+say 1.05s "Both plans cost two hundred dollars." rate=150
+sfx 3.8s chime vol=0.18
+say 3.95s "Pick Plan B. It gets the same job done two days sooner." rate=150

@@ -1,0 +1,28 @@
+reel 640x360 5s bg=#0e1726 poster=3
+rect card 150,46 340x250 r=22 fill=#17243a stroke=#30425d width=1
+text title 320,110 "Good to see you" size=27 weight=700 anchor=middle fill=#f1f5ff
+text hint 320,140 "Sign in to your workspace" size=15 anchor=middle fill=#a6b6cf
+rect button 218,176 204x54 r=14 fill=#375bd2
+text label 320,210 "Log in" size=18 weight=700 anchor=middle fill=#ffffff
+circle ripple 320,203 24 fill=none stroke=#b4c7ff width=3
+circle tap 320,203 8 fill=#ffffff stroke=#375bd2 width=2
+rect toast 210,245 220x44 r=13 fill=#173c35 stroke=#327464 width=1
+icon checkmark 238,267 check size=19 stroke=#85e9bf
+text welcome 324,273 "Welcome back" size=17 weight=700 anchor=middle fill=#e2fff3
+fade card,title,hint,button,label 0s..0.45s
+fade tap 1s..1.15s
+move tap 1s..1.35s from=44,32 to=0,0
+scale tap 1.35s..1.48s 1..0.55
+fade tap 1.35s..1.55s 1..0
+color button 1.35s..1.48s #375bd2>#2747b1
+color button 1.48s..1.7s #2747b1>#375bd2
+scale ripple 1.36s..2s 0.2..2.8 ease=out
+fade ripple 1.36s..2s 0.9..0
+hide ripple 0s
+show ripple 1.36s
+sfx 1.36s click vol=0.4
+fade toast,checkmark,welcome 1.95s..2.25s
+move toast 1.95s..2.25s from=0,12
+move checkmark 1.95s..2.25s from=0,12
+move welcome 1.95s..2.25s from=0,12
+sfx 2s chime vol=0.35

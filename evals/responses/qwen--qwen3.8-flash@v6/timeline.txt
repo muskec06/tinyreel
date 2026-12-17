@@ -1,0 +1,23 @@
+reel 640x360 6s bg=#0e1726 poster=5 audio=speech sub=words
+text title 320,64 "Timeline" size=28 weight=700 anchor=middle fill=#e2e8f0
+fade title 0.2s..0.8s
+line tl 90,180 550,180 stroke=#334155 width=4 cap=round
+draw tl 0.3s..1.1s
+circle d1 110,180 r=11 fill=#60a5fa
+text l1 110,146 "2020" size=22 weight=700 anchor=middle fill=#e2e8f0
+scale d1 1.1s..1.6s 0..1 ease=back
+fade l1 1.2s..1.7s
+sfx 1.1s pop
+say 1.2s "2020"
+circle d2 320,180 r=11 fill=#34d399
+text l2 320,146 "2022" size=22 weight=700 anchor=middle fill=#e2e8f0
+scale d2 2.1s..2.6s 0..1 ease=back
+fade l2 2.2s..2.7s
+sfx 2.1s pop
+say 2.2s "2022"
+circle d3 530,180 r=11 fill=#f472b6
+text l3 530,146 "2024" size=22 weight=700 anchor=middle fill=#e2e8f0
+scale d3 3.1s..3.6s 0..1 ease=back
+fade l3 3.2s..3.7s
+sfx 3.1s pop
+say 3.2s "2024"

@@ -1,0 +1,38 @@
+reel 640x360 6s bg=#0e1726 poster=5.5
+rect card 72,100 496x148 r=22 fill=#17243a stroke=#293a54 width=1
+text label 104,152 "Uploading" size=26 weight=700 fill=#f1f5ff
+rect track 104,178 432x14 r=7 fill=#2b3c56
+rect progress 104,178 432x14 r=7 fill=#53dfbc
+scale progress 0s..5s 0..1 axis=x origin=104,185 ease=linear
+text p0 536,152 "0%" size=24 font=mono anchor=end fill=#53dfbc
+text p10 536,152 "10%" size=24 font=mono anchor=end fill=#53dfbc
+text p20 536,152 "20%" size=24 font=mono anchor=end fill=#53dfbc
+text p30 536,152 "30%" size=24 font=mono anchor=end fill=#53dfbc
+text p40 536,152 "40%" size=24 font=mono anchor=end fill=#53dfbc
+text p50 536,152 "50%" size=24 font=mono anchor=end fill=#53dfbc
+text p60 536,152 "60%" size=24 font=mono anchor=end fill=#53dfbc
+text p70 536,152 "70%" size=24 font=mono anchor=end fill=#53dfbc
+text p80 536,152 "80%" size=24 font=mono anchor=end fill=#53dfbc
+text p90 536,152 "90%" size=24 font=mono anchor=end fill=#53dfbc
+text p100 536,152 "100%" size=24 font=mono anchor=end fill=#53dfbc
+hide p0 0.5s
+show p10 0.5s
+hide p10 1s
+show p20 1s
+hide p20 1.5s
+show p30 1.5s
+hide p30 2s
+show p40 2s
+hide p40 2.5s
+show p50 2.5s
+hide p50 3s
+show p60 3s
+hide p60 3.5s
+show p70 3.5s
+hide p70 4s
+show p80 4s
+hide p80 4.5s
+show p90 4.5s
+hide p90 5s
+show p100 5s
+sfx 5s chime vol=0.25

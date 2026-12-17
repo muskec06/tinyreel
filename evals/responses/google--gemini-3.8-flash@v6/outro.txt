@@ -1,0 +1,26 @@
+reel 640x360 5s bg=#0b1120 poster=2.5 audio=speech
+
+circle glow 320,231 120 fill=#e11d48 op=0.1
+fade glow 0.8s..1.4s 0..0.12
+scale glow 0.8s..2.5s 0.6..1.2 ease=out
+
+text title 320,125 "Thanks for watching!" size=32 weight=700 fill=#f8fafc anchor=middle
+text sub 320,160 "See you in the next video" size=16 weight=400 fill=#94a3b8 anchor=middle
+
+rect btn 220,205 200x52 r=26 fill=#e11d48
+poly play_icon "252,223 252,239 266,231" fill=#ffffff
+text btn_txt 274,237 "SUBSCRIBE" size=15 weight=700 fill=#ffffff anchor=start
+
+move title,sub 0.2s..0.8s from=0,20
+fade title,sub 0.2s..0.7s
+
+scale btn,play_icon,btn_txt 0.8s..1.3s 0..1 origin=320,231 ease=back
+fade btn,play_icon,btn_txt 0.8s..1.1s
+
+sfx 2.0s whoosh
+scale btn,play_icon,btn_txt 2.0s..2.3s 1..1.2 origin=320,231 ease=out
+scale btn,play_icon,btn_txt 2.3s..2.6s 1.2..1 origin=320,231 ease=back
+sfx 2.6s pop
+color btn 2.6s..2.9s #e11d48>#22c55e
+
+say 0.4s "Thanks for watching! Don't forget to subscribe."

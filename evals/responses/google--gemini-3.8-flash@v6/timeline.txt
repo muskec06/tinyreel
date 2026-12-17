@@ -1,0 +1,71 @@
+```reel
+reel 640x360 8.2s bg=#0b1120 poster=4 sub=words
+
+# Header
+text title 320,55 "OUR TIMELINE" size=13 weight=700 fill=#64748b anchor=middle
+text subtitle 320,80 "Growth & Key Milestones" size=20 weight=700 fill=#f8fafc anchor=middle
+fade title,subtitle 0.1s..0.5s
+move title,subtitle 0.1s..0.5s from=0,-12
+
+# Timeline track
+line track 140,175 500,175 stroke=#1e293b width=4 cap=round
+fade track 0.2s..0.6s
+
+# Connecting path segments
+line line1 140,175 320,175 stroke=#38bdf8 width=4 cap=round
+draw line1 2.1s..2.8s
+
+line line2 320,175 500,175 stroke=#a855f7 width=4 cap=round
+draw line2 4.6s..5.3s
+
+# Node 1 - 2020
+circle glow1 140,175 20 fill=#38bdf8 op=0.25
+circle dot1 140,175 9 fill=#38bdf8 stroke=#0b1120 width=3
+text y2020 140,142 "2020" size=18 weight=700 fill=#38bdf8 anchor=middle
+rect c2020 70,200 140x50 r=10 fill=#111c33 stroke=#1e293b width=1
+text l2020 140,220 "Genesis" size=15 weight=600 fill=#f1f5f9 anchor=middle in=c2020
+text d2020 140,238 "First prototype" size=12 fill=#94a3b8 anchor=middle in=c2020
+
+scale glow1,dot1 0.5s..0.8s 0..1 ease=back
+fade glow1,dot1 0.5s..0.7s
+fade y2020 0.5s..0.8s
+move y2020 0.5s..0.8s from=0,-10
+fade c2020 0.6s..0.9s
+move c2020 0.6s..0.9s from=0,12
+sfx 0.5s pop
+say 0.5s "In 2020, we launched our first prototype."
+
+# Node 2 - 2022
+circle glow2 320,175 20 fill=#a855f7 op=0.25
+circle dot2 320,175 9 fill=#a855f7 stroke=#0b1120 width=3
+text y2022 320,142 "2022" size=18 weight=700 fill=#a855f7 anchor=middle
+rect c2022 250,200 140x50 r=10 fill=#1a142e stroke=#2e1c4a width=1
+text l2022 320,220 "Scale" size=15 weight=600 fill=#f1f5f9 anchor=middle in=c2022
+text d2022 320,238 "1M active users" size=12 fill=#94a3b8 anchor=middle in=c2022
+
+scale glow2,dot2 2.8s..3.1s 0..1 ease=back
+fade glow2,dot2 2.8s..3.0s
+fade y2022 2.8s..3.1s
+move y2022 2.8s..3.1s from=0,-10
+fade c2022 2.9s..3.2s
+move c2022 2.9s..3.2s from=0,12
+sfx 2.8s pop
+say 2.8s "By 2022, we scaled to one million active users."
+
+# Node 3 - 2024
+circle glow3 500,175 20 fill=#34d399 op=0.25
+circle dot3 500,175 9 fill=#34d399 stroke=#0b1120 width=3
+text y2024 500,142 "2024" size=18 weight=700 fill=#34d399 anchor=middle
+rect c2024 430,200 140x50 r=10 fill=#0f2324 stroke=#134e48 width=1
+text l2024 500,220 "Global" size=15 weight=600 fill=#f1f5f9 anchor=middle in=c2024
+text d2024 500,238 "Worldwide launch" size=12 fill=#94a3b8 anchor=middle in=c2024
+
+scale glow3,dot3 5.3s..5.6s 0..1 ease=back
+fade glow3,dot3 5.3s..5.5s
+fade y2024 5.3s..5.6s
+move y2024 5.3s..5.6s from=0,-10
+fade c2024 5.4s..5.7s
+move c2024 5.4s..5.7s from=0,12
+sfx 5.3s chime
+say 5.3s "In 2024, we expanded across the globe."
+```

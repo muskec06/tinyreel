@@ -1,0 +1,26 @@
+reel 640x360 7s bg=#0e1726 poster=5.5 sub=words audio=speech
+text title 48,55 "Four months at a glance" size=28 weight=700 fill=#f1f5f9
+line baseline 48,268 592,268 stroke=#52637a width=2
+rect jan 83,184 68x84 r=5 fill=#60a5fa
+rect feb 218,142 68x126 r=5 fill=#60a5fa
+rect mar 353,205 68x63 r=5 fill=#60a5fa
+rect apr 488,100 68x168 r=5 fill=#60a5fa
+text janval 117,174 "12" size=20 weight=700 anchor=middle fill=#f1f5f9
+text febval 252,132 "18" size=20 weight=700 anchor=middle fill=#f1f5f9
+text marval 387,195 "9" size=20 weight=700 anchor=middle fill=#f1f5f9
+text aprval 522,90 "24" size=20 weight=700 anchor=middle fill=#5eead4
+text janlabel 117,296 "Jan" size=17 anchor=middle fill=#cbd5e1
+text feblabel 252,296 "Feb" size=17 anchor=middle fill=#cbd5e1
+text marlabel 387,296 "Mar" size=17 anchor=middle fill=#cbd5e1
+text aprlabel 522,296 "Apr" size=17 anchor=middle fill=#cbd5e1
+scale jan 0.5s..1.2s 0..1 axis=y origin=117,268
+scale feb 1.35s..2.05s 0..1 axis=y origin=252,268
+scale mar 2.2s..2.9s 0..1 axis=y origin=387,268
+scale apr 3.05s..3.75s 0..1 axis=y origin=522,268
+fade janval 1s..1.2s 0..1
+fade febval 1.85s..2.05s 0..1
+fade marval 2.7s..2.9s 0..1
+fade aprval 3.55s..3.75s 0..1
+color apr 3.55s..3.85s #60a5fa>#5eead4
+color aprlabel 3.55s..3.85s #cbd5e1>#5eead4
+say 3.9s "April was the best month, at twenty-four."

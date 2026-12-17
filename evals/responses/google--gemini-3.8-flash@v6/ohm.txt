@@ -1,0 +1,105 @@
+```reel
+reel 640x360 11s bg=#0b1120 poster=3
+
+# Formula header at top
+rect formula_bg 200,18 240,46 r=10 fill=#1e293b stroke=#334155 width=1
+text f_v 240,48 "V" size=26 weight=800 fill=#f59e0b anchor=middle in=formula_bg
+text f_eq 275,48 "=" size=22 weight=700 fill=#94a3b8 anchor=middle in=formula_bg
+text f_i 310,48 "I" size=26 weight=800 fill=#38bdf8 anchor=middle in=formula_bg
+text f_mul 345,48 "×" size=20 weight=700 fill=#94a3b8 anchor=middle in=formula_bg
+text f_r 380,48 "R" size=26 weight=800 fill=#10b981 anchor=middle in=formula_bg
+
+scale formula_bg 0s..0.6s 0..1 ease=back
+fade formula_bg 0s..0.4s
+
+# Circuit wires
+line w_top 140,105 500,105 stroke=#475569 width=4 cap=round
+line w_r1 500,105 500,150 stroke=#475569 width=4 cap=round
+line w_r2 500,220 500,265 stroke=#475569 width=4 cap=round
+line w_bot 500,265 140,265 stroke=#475569 width=4 cap=round
+line w_l1 140,265 140,210 stroke=#475569 width=4 cap=round
+line w_l2 140,160 140,105 stroke=#475569 width=4 cap=round
+
+draw w_top,w_r1,w_r2,w_bot,w_l1,w_l2 0.2s..1s
+
+# Battery component (left branch)
+line bat_pos 115,160 165,160 stroke=#f59e0b width=5 cap=round
+line bat_neg 125,210 155,210 stroke=#f59e0b width=3 cap=round
+text bat_p 100,166 "+" size=18 weight=800 fill=#f59e0b
+text bat_m 102,215 "−" size=18 weight=800 fill=#f59e0b
+text bat_lbl 140,235 "Voltage (V)" size=12 weight=700 fill=#f59e0b anchor=middle
+
+scale bat_pos,bat_neg 0.4s..1s 0..1 ease=back
+fade bat_p,bat_m,bat_lbl 0.8s..1.2s
+
+# Resistor component (right branch)
+path res "M 500 150 L 515 160 L 485 172 L 515 184 L 485 196 L 515 208 L 500 220" fill=none stroke=#10b981 width=4 cap=round join=round
+text res_lbl 500,240 "Resistance (R)" size=12 weight=700 fill=#10b981 anchor=middle
+
+draw res 0.6s..1.4s
+fade res_lbl 1s..1.4s
+
+# Current direction indicator
+text cur_dir 320,128 "Current flow (I) →" size=12 weight=700 fill=#38bdf8 anchor=middle
+fade cur_dir 1.6s..2s
+
+# Current flow dots (Cycle 1: 1.8s .. 6.2s)
+circle dt1 200,105 4 fill=#38bdf8
+circle dt2 350,105 4 fill=#38bdf8
+circle dr1 500,135 4 fill=#38bdf8
+circle dr2 500,235 4 fill=#38bdf8
+circle db1 420,265 4 fill=#38bdf8
+circle db2 260,265 4 fill=#38bdf8
+circle dl1 140,240 4 fill=#38bdf8
+circle dl2 140,130 4 fill=#38bdf8
+
+fade dt1,dt2,dr1,dr2,db1,db2,dl1,dl2 1.8s..2.2s
+
+move dt1 1.8s..6.2s from=0,0 to=120,0 ease=linear
+move dt2 1.8s..6.2s from=0,0 to=120,0 ease=linear
+move dr1 1.8s..6.2s from=0,0 to=0,60 ease=linear
+move dr2 1.8s..6.2s from=0,0 to=0,30 ease=linear
+move db1 1.8s..6.2s from=0,0 to=-120,0 ease=linear
+move db2 1.8s..6.2s from=0,0 to=-120,0 ease=linear
+move dl1 1.8s..6.2s from=0,0 to=0=-30 ease=linear
+move dl2 1.8s..6.2s from=0,0 to=0=-25 ease=linear
+
+# Current flow dots (Cycle 2: 6.2s .. 10.6s)
+circle dt3 200,105 4 fill=#38bdf8
+circle dt4 350,105 4 fill=#38bdf8
+circle dr3 500,135 4 fill=#38bdf8
+circle dr4 500,235 4 fill=#38bdf8
+circle db3 420,265 4 fill=#38bdf8
+circle db4 260,265 4 fill=#38bdf8
+circle dl3 140,240 4 fill=#38bdf8
+circle dl4 140,130 4 fill=#38bdf8
+
+fade dt3,dt4,dr3,dr4,db3,db4,dl3,dl4 6.2s..6.5s
+
+move dt3 6.2s..10.6s from=0,0 to=120,0 ease=linear
+move dt4 6.2s..10.6s from=0,0 to=120,0 ease=linear
+move dr3 6.2s..10.6s from=0,0 to=0,60 ease=linear
+move dr4 6.2s..10.6s from=0,0 to=0,30 ease=linear
+move db3 6.2s..10.6s from=0,0 to=-120,0 ease=linear
+move db4 6.2s..10.6s from=0,0 to=-120,0 ease=linear
+move dl3 6.2s..10.6s from=0,0 to=0=-30 ease=linear
+move dl4 6.2s..10.6s from=0,0 to=0=-25 ease=linear
+
+# Voltage highlight & pulse
+pulse bat_pos,bat_neg 4s..6.5s period=0.8 min=0.3
+scale f_v 4s..4.5s 1..1.3 ease=back
+scale f_v 4.5s..4.9s 1.3..1 ease=out
+
+# Resistor highlight & pulse
+pulse res 7.2s..9.8s period=0.8 min=0.3
+scale f_r 7.2s..7.7s 1..1.3 ease=back
+scale f_r 7.7s..8.1s 1.3..1 ease=out
+
+# Audio & narration
+sfx 0.1s whoosh
+say 0.4s "Ohm's law defines the circuit: V equals I times R."
+sfx 3.9s chime
+say 3.8s "Voltage from the battery pushes electric charge, creating current I."
+sfx 7.2s pop
+say 7.4s "The resistor opposes that flow, limiting how much current can pass."
+```

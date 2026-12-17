@@ -1,0 +1,16 @@
+reel 640x360 4s bg=#0e1726 poster=2 audio=music
+rect card 220,115 200x130 r=20 fill=#1d2b4a stroke=#2c4066 width=2
+circle badge 320,180 r=46 fill=#14213a stroke=#7df9a7 width=4
+path check "M296 180 L312 196 L344 160" stroke=#7df9a7 width=8 cap=round join=round fill=none
+
+move card 0s..0.7s from=0,30
+fade card,badge 0s..0.6s stagger=0.15
+scale card 0.1s..0.9s 0.92..1 ease=back
+scale badge 0.2s..1s 0.92..1 ease=back
+
+notes 0.2s C4,D4,E4,G4,A4,C5 0.22 wave=bell
+
+fade check 2.7s..2.9s 0..1
+draw check 2.8s..3.6s
+sfx 3.6 success vol=0.6
+pulse badge 3.6s..3.9s period=0.15 min=0.7

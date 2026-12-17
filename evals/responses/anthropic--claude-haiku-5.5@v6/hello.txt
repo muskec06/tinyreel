@@ -1,0 +1,7 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text t 320,170 "Hello" size=48 weight=700 fill=#ffffff anchor=middle
+fade t 0s..1.2s
+move t 0s..1.2s from=0,20
+say 0.5s "Hello!"
+```

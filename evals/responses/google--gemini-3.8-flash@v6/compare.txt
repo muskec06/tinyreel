@@ -1,0 +1,49 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=4 audio=speech
+
+# Header
+text title 320,40 "Choose Your Plan" size=20 weight=700 fill=#f8fafc anchor=middle
+move title 0s..0.5s from=0,-20
+fade title 0s..0.4s
+
+# Plan A (Standard)
+rect cardA 75,68 230x232 r=14 fill=#131d36 stroke=#243256 width=2
+text nameA 190,102 "Plan A" size=18 weight=700 fill=#94a3b8 anchor=middle
+text priceA 190,136 "$29" size=30 weight=800 fill=#e2e8f0 anchor=middle
+text perA 190,156 "/ month" size=11 fill=#64748b anchor=middle
+line divA 100,172 280,172 stroke=#243256 width=1
+text featA1 105,198 "• 10 GB Cloud Storage" size=12 fill=#94a3b8
+text featA2 105,224 "• Standard Bandwidth" size=12 fill=#94a3b8
+text featA3 105,250 "• Manual Deployments" size=12 fill=#64748b
+
+fade cardA,nameA,priceA,perA,divA,featA1,featA2,featA3 0.3s..0.7s
+move cardA,nameA,priceA,perA,divA,featA1,featA2,featA3 0.3s..0.7s from=0,35
+
+# Plan B (Highlighted Option)
+rect glowB 331,64 238x240 r=18 fill=none stroke=#6366f1 width=4 op=0
+rect cardB 335,68 230x232 r=14 fill=#172142 stroke=#4f46e5 width=2
+rect badge 395,56 110x22 r=11 fill=#4f46e5
+text badgeTxt 450,71 "RECOMMENDED" size=9 weight=800 fill=#ffffff anchor=middle
+text nameB 450,102 "Plan B" size=18 weight=700 fill=#a5b4fc anchor=middle
+text priceB 450,136 "$49" size=30 weight=800 fill=#ffffff anchor=middle
+text perB 450,156 "/ month" size=11 fill=#818cf8 anchor=middle
+line divB 360,172 540,172 stroke=#334173 width=1
+text featB1 365,198 "✓ Unlimited Storage" size=12 weight=600 fill=#c7d2fe
+text featB2 365,224 "✓ 3x Faster Execution" size=12 weight=600 fill=#c7d2fe
+text featB3 365,250 "✓ Auto-Scaling Engine" size=12 weight=700 fill=#34d399
+
+fade cardB,badge,badgeTxt,nameB,priceB,perB,divB,featB1,featB2,featB3 0.4s..0.8s
+move cardB,badge,badgeTxt,nameB,priceB,perB,divB,featB1,featB2,featB3 0.4s..0.8s from=0,35
+
+# Plan B Highlight & Pulse
+fade glowB 2.8s..3.2s 0..0.9
+pulse glowB 3.2s..7.5s period=1.1 min=0.2
+color cardB 2.8s..3.2s #4f46e5>#818cf8 prop=stroke
+
+# Audio & Voiceover
+sfx 0.3s whoosh
+say 0.8s "While Plan A covers the basics..."
+sfx 2.9s chime
+say 3.2s "Plan B unlocks auto scaling, unlimited storage, and triple the speed."
+sfx 6.8s success
+```

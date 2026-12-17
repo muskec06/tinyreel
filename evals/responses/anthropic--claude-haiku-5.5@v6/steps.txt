@@ -1,0 +1,42 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 sub=dark,words audio=speech
+
+# Card 1
+rect card1 40,90 150x130 r=12 fill=#1d2b4a
+circle badge1 115,120 16 fill=#4f8cff in=card1
+text num1 115,126 "1" size=18 weight=700 anchor=middle fill=#ffffff in=card1
+text title1 115,176 "Sign up" size=16 weight=700 anchor=middle fill=#ffffff in=card1
+text sub1 115,198 "Make your account." size=12 anchor=middle fill=#9fb3d1 in=card1
+
+# Card 2
+rect card2 250,90 150x130 r=12 fill=#1d2b4a
+circle badge2 325,120 16 fill=#4f8cff in=card2
+text num2 325,126 "2" size=18 weight=700 anchor=middle fill=#ffffff in=card2
+text title2 325,176 "Pick workspace" size=16 weight=700 anchor=middle fill=#ffffff in=card2
+text sub2 325,198 "Name your team space." size=12 anchor=middle fill=#9fb3d1 in=card2
+
+# Card 3
+rect card3 460,90 150x130 r=12 fill=#1d2b4a
+circle badge3 535,120 16 fill=#4f8cff in=card3
+text num3 535,126 "3" size=18 weight=700 anchor=middle fill=#ffffff in=card3
+text title3 535,176 "Invite team" size=16 weight=700 anchor=middle fill=#ffffff in=card3
+text sub3 535,198 "Add your colleagues." size=12 anchor=middle fill=#9fb3d1 in=card3
+
+# Motion: cards arrive one after another
+fade card1 0.4s..0.9s
+move card1 0.4s..0.9s from=0,20
+scale badge1 0.8s..1.2s 0..1 ease=back
+
+fade card2 3.4s..3.9s
+move card2 3.4s..3.9s from=0,20
+scale badge2 3.8s..4.2s 0..1 ease=back
+
+fade card3 6.4s..6.9s
+move card3 6.4s..6.9s from=0,20
+scale badge3 6.8s..7.2s 0..1 ease=back
+
+# Narration with subtitles
+say 0.5s "Step one: sign up with your email."
+say 3.5s "Step two: pick your workspace."
+say 6.5s "Third, invite your team."
+```

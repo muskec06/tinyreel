@@ -1,0 +1,53 @@
+```reel
+reel 640x360 5s bg=#0b101b poster=3 sub=words
+
+# Login Card
+rect card 200,80 240x164 r=16 fill=#111827 stroke=#1f2937 width=1
+text brand 320,60 "ACME STUDIO" size=11 weight=700 fill=#64748b anchor=middle
+rect input 220,102 200x38 r=8 fill=#0b0f19 stroke=#374151 width=1
+icon user_ic 236,121 user size=14 stroke=#64748b
+text input_val 252,126 "alex@acme.com" size=13 fill=#e2e8f0
+
+# Button
+rect btn 220,154 200x42 r=10 fill=#3b82f6
+text btn_lbl 320,180 "Continue" size=14 weight=600 fill=#ffffff anchor=middle
+icon check_ic 320,175 check size=20 stroke=#ffffff op=0
+
+# Tap indicator & Ripple
+circle touch 320,175 14 fill=#ffffff op=0
+circle ripple 320,175 10 fill=#93c5fd op=0
+
+# Success Toast
+rect toast 195,16 250x42 r=21 fill=#1e293b stroke=#10b981 width=1.5 op=0
+icon toast_ic 219,37 check size=18 stroke=#10b981 op=0
+text toast_txt 238,42 "Welcome back, Alex!" size=13 weight=600 fill=#f8fafc op=0
+
+# Intro Animations
+fade card,brand,input,user_ic,input_val,btn,btn_lbl 0s..0.5s 1
+move card,brand,input,user_ic,input_val,btn,btn_lbl 0s..0.5s from=0,20
+
+# Tap Action (1.1s)
+fade touch 0.9s..1.1s 0.4
+fade touch 1.1s..1.3s 0
+scale touch 0.9s..1.3s 0.5..1.6
+sfx 1.1s click
+
+# Button React & Ripple
+scale btn 1.1s..1.25s 0.95 ease=out
+scale btn 1.25s..1.45s 1 ease=back
+fade ripple 1.1s..1.2s 0.45
+scale ripple 1.1s..1.6s 1..7 ease=out
+fade ripple 1.25s..1.6s 0
+
+# Button Success Transition
+fade btn_lbl 1.3s..1.5s 0
+color btn 1.4s..1.8s #3b82f6>#10b981
+fade check_ic 1.5s..1.7s 1
+scale check_ic 1.5s..1.8s 0..1 ease=back
+
+# Toast Appearance
+fade toast,toast_ic,toast_txt 2.0s..2.3s 1
+move toast,toast_ic,toast_txt 2.0s..2.4s from=0,-30 ease=back
+sfx 2.1s chime
+say 2.1s "Welcome back!"
+```

@@ -1,0 +1,51 @@
+reel 640x360 12s bg=#0e1726 poster=8 sub=words audio=speech
+text title 320,38 "Ohm’s law" size=27 weight=700 anchor=middle fill=#f1f5ff
+text equation 320,84 "V = I × R" size=42 weight=700 anchor=middle fill=#74e5ff
+path wire "M150 193 V143 H268 M372 143 H490 V247 H150 V211" fill=none stroke=#8da2bd width=4 cap=round join=round
+line positive 129,193 171,193 stroke=#ffce73 width=5 cap=round
+line negative 138,211 162,211 stroke=#ffce73 width=5 cap=round
+text plus 183,198 "+" size=18 weight=700 fill=#ffce73
+text minus 183,217 "−" size=18 weight=700 fill=#ffce73
+text battery 113,209 "Battery" size=16 anchor=end fill=#ffce73
+path resistor "M268 143 L277 132 L291 154 L305 132 L319 154 L333 132 L347 154 L361 132 L372 143" fill=none stroke=#ffa985 width=4 cap=round join=round
+text rlabel 320,122 "Resistor" size=16 anchor=middle fill=#ffa985
+text ilabel 320,202 "Conventional current  ↻" size=19 weight=700 anchor=middle fill=#74e5ff
+text example 320,298 "6 V ÷ 3 Ω = 2 A" size=30 weight=700 anchor=middle fill=#f1f5ff
+fade example 7.8s..8.2s
+move example 7.8s..8.2s from=0,12
+circle top1 156,143 4 fill=#74e5ff
+circle top2 378,143 4 fill=#74e5ff
+circle right1 490,150 4 fill=#74e5ff
+circle base1 484,247 4 fill=#74e5ff
+circle base2 376,247 4 fill=#74e5ff
+circle base3 268,247 4 fill=#74e5ff
+fade top1,top2,right1,base1,base2,base3 3.9s..4.1s
+move top1 4s..7.8s to=106,0 ease=linear
+move top2 4s..7.8s to=106,0 ease=linear
+move right1 4s..7.8s to=0,90 ease=linear
+move base1 4s..7.8s to=-106,0 ease=linear
+move base2 4s..7.8s to=-106,0 ease=linear
+move base3 4s..7.8s to=-106,0 ease=linear
+hide top1 7.8s
+hide top2 7.8s
+hide right1 7.8s
+hide base1 7.8s
+hide base2 7.8s
+hide base3 7.8s
+circle top3 156,143 4 fill=#74e5ff
+circle top4 378,143 4 fill=#74e5ff
+circle right2 490,150 4 fill=#74e5ff
+circle base4 484,247 4 fill=#74e5ff
+circle base5 376,247 4 fill=#74e5ff
+circle base6 268,247 4 fill=#74e5ff
+fade top3,top4,right2,base4,base5,base6 7.8s..8s
+move top3 7.8s..11.6s to=106,0 ease=linear
+move top4 7.8s..11.6s to=106,0 ease=linear
+move right2 7.8s..11.6s to=0,90 ease=linear
+move base4 7.8s..11.6s to=-106,0 ease=linear
+move base5 7.8s..11.6s to=-106,0 ease=linear
+move base6 7.8s..11.6s to=-106,0 ease=linear
+say 0.2s "Voltage equals current times resistance." rate=155
+say 2.5s "The battery supplies voltage, driving current around the closed loop." rate=155
+say 6.6s "The resistor limits the current." rate=155
+say 8.6s "Six volts divided by three ohms gives two amps." rate=170

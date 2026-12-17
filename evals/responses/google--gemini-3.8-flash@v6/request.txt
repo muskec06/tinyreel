@@ -1,0 +1,79 @@
+```reel
+reel 640x360 8s bg=#0b101b poster=3 sub=words
+
+text title 320,46 "CLIENT-SERVER ARCHITECTURE" size=12 weight=700 anchor=middle fill=#475569 font=mono
+
+line wire1 165,150 265,150 stroke=#1e293b width=2 dash=4,4
+line wire2 375,150 475,150 stroke=#1e293b width=2 dash=4,4
+draw wire1 0.2s..0.8s
+draw wire2 0.4s..1.0s
+
+rect box_user 55,95 110x110 r=16 fill=#111827 stroke=#223250 width=2
+icon ic_user 110,140 user size=36 stroke=#60a5fa width=2
+text txt_user 110,185 "Client" size=13 weight=600 anchor=middle fill=#94a3b8
+
+rect box_server 265,95 110x110 r=16 fill=#111827 stroke=#223250 width=2
+icon ic_server 320,140 server size=36 stroke=#38bdf8 width=2
+text txt_server 320,185 "Server" size=13 weight=600 anchor=middle fill=#94a3b8
+
+rect box_db 475,95 110x110 r=16 fill=#111827 stroke=#223250 width=2
+icon ic_db 530,140 database size=36 stroke=#a78bfa width=2
+text txt_db 530,185 "Database" size=13 weight=600 anchor=middle fill=#94a3b8
+
+fade box_user,ic_user,txt_user,box_server,ic_server,txt_server,box_db,ic_db,txt_db 0s..0.5s
+move box_user,ic_user,txt_user,box_server,ic_server,txt_server,box_db,ic_db,txt_db 0s..0.6s from=0,20 ease=out
+
+circle pkt1 110,135 7 fill=#38bdf8
+text req_lbl 215,118 "GET /user" size=11 weight=600 anchor=middle fill=#38bdf8 font=mono
+fade req_lbl 1.2s..1.4s 0..1
+fade req_lbl 2.0s..2.2s 1..0
+fade pkt1 1.0s..1.2s 0..1
+move pkt1 1.1s..2.1s to=210,0 ease=inout
+fade pkt1 2.0s..2.2s 1..0
+color box_server 2.1s..2.4s #223250>#38bdf8 prop=stroke
+color box_server 2.5s..2.8s #38bdf8>#223250 prop=stroke
+
+circle pkt2 320,135 7 fill=#c084fc
+text qry_lbl 425,118 "SELECT *" size=11 weight=600 anchor=middle fill=#c084fc font=mono
+fade qry_lbl 2.9s..3.1s 0..1
+fade qry_lbl 3.7s..3.9s 1..0
+fade pkt2 2.7s..2.9s 0..1
+move pkt2 2.8s..3.8s to=210,0 ease=inout
+fade pkt2 3.7s..3.9s 1..0
+color box_db 3.8s..4.1s #223250>#c084fc prop=stroke
+color box_db 4.2s..4.5s #c084fc>#223250 prop=stroke
+
+circle pkt3 530,165 7 fill=#34d399
+text res_lbl1 425,182 "Data Rows" size=11 weight=600 anchor=middle fill=#34d399 font=mono
+fade res_lbl1 4.6s..4.8s 0..1
+fade res_lbl1 5.4s..5.6s 1..0
+fade pkt3 4.4s..4.6s 0..1
+move pkt3 4.5s..5.5s to=-210,0 ease=inout
+fade pkt3 5.4s..5.6s 1..0
+color box_server 5.5s..5.8s #223250>#34d399 prop=stroke
+color box_server 5.9s..6.2s #34d399>#223250 prop=stroke
+
+circle pkt4 320,165 7 fill=#34d399
+text res_lbl2 215,182 "200 OK" size=11 weight=600 anchor=middle fill=#34d399 font=mono
+fade res_lbl2 6.2s..6.4s 0..1
+fade res_lbl2 7.0s..7.2s 1..0
+fade pkt4 6.0s..6.2s 0..1
+move pkt4 6.1s..7.1s to=-210,0 ease=inout
+fade pkt4 7.0s..7.2s 1..0
+color box_user 7.1s..7.4s #223250>#34d399 prop=stroke
+color box_user 7.5s..7.8s #34d399>#223250 prop=stroke
+
+say 0.8s "Your app sends a request to the server."
+sfx 1.1s whoosh
+sfx 2.1s pop
+
+say 2.8s "The server queries the database for records."
+sfx 2.8s whoosh
+sfx 3.8s pop
+
+say 5.2s "And the response streams all the way back."
+sfx 4.5s whoosh
+sfx 5.5s pop
+sfx 6.1s whoosh
+sfx 7.1s success
+```

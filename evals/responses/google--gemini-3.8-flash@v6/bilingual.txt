@@ -1,0 +1,38 @@
+```reel
+reel 640x360 6s bg=#0b1120 poster=2.5 langs=tr,de
+
+rect badge 270,28 100x24 r=12 fill=#1e293b stroke=#334155 width=1
+text badge_txt 320,44 "GREETINGS" size=11 weight=700 fill=#38bdf8 anchor=middle font=mono in=badge
+move badge 0s..0.5s from=0,-20
+fade badge 0s..0.4s
+
+rect main_card 100,68 440x160 r=16 fill=#1e293b stroke=#334155 width=1
+icon user_ic 320,102 user size=28 stroke=#38bdf8 in=main_card
+text greet_main 320,146 "Hello, welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo, willkommen!" size=26 weight=700 fill=#f8fafc anchor=middle in=main_card
+text greet_sub 320,182 "Great to see you here." tr="Sizi burada görmek harika." de="Schön, Sie hier zu sehen." size=15 fill=#94a3b8 anchor=middle in=main_card
+
+move main_card 0.2s..0.7s from=0,30 ease=back
+fade main_card 0.2s..0.6s
+
+rect c_en 110,248 130x52 r=10 fill=#0f172a stroke=#38bdf8 width=1.5
+text en_code 128,270 "EN" size=11 weight=700 fill=#38bdf8 font=mono in=c_en
+text en_word 128,288 "Hello" size=14 weight=600 fill=#f1f5f9 in=c_en
+move c_en 1.0s..1.4s from=0,20
+fade c_en 1.0s..1.3s
+
+rect c_tr 255,248 130x52 r=10 fill=#0f172a stroke=#f43f5e width=1.5
+text tr_code 273,270 "TR" size=11 weight=700 fill=#f43f5e font=mono in=c_tr
+text tr_word 273,288 "Merhaba" size=14 weight=600 fill=#f1f5f9 in=c_tr
+move c_tr 1.2s..1.6s from=0,20
+fade c_tr 1.2s..1.5s
+
+rect c_de 400,248 130x52 r=10 fill=#0f172a stroke=#fbbf24 width=1.5
+text de_code 418,270 "DE" size=11 weight=700 fill=#fbbf24 font=mono in=c_de
+text de_word 418,288 "Hallo" size=14 weight=600 fill=#f1f5f9 in=c_de
+move c_de 1.4s..1.8s from=0,20
+fade c_de 1.4s..1.7s
+
+sfx 0.2s pop
+say 0.5s "Hello, welcome! Great to see you here." tr="Merhaba, hoş geldiniz! Sizi burada görmek harika." de="Hallo, willkommen! Schön, Sie hier zu sehen."
+notes 1.1s C5,E5,G5 0.15 wave=bell vol=0.3
+```

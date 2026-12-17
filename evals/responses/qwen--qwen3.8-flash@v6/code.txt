@@ -1,0 +1,13 @@
+reel 640x360 8s bg=#0e1726 poster=3
+rect editor 40,70 560x160 r=14 fill=#12203c stroke=#2a3b5f width=2
+text title 60,45 "Python" size=22 weight=700 fill=#7dd3fc
+code py 70,100 "print('Hello')\nx = 3\nprint(x * 2)" size=22 fill=#e2e8f0 lh=1.4
+move editor 0s..0.6s from=0,30
+fade editor,title 0s..0.5s
+type py 0.8s..3s cursor
+say 3.4s "It prints Hello, then six."
+rect outbox 70,245 500x55 r=10 fill=#0b1526 stroke=#2a3b5f width=2
+code output 85,260 "Hello\n6" size=20 fill=#4ade80 lh=1.3
+fade outbox,output 5.2s..5.7s
+move outbox 5.2s..5.8s from=0,20
+sfx success 5.9s

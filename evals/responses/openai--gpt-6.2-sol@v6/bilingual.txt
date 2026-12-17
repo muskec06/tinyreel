@@ -1,0 +1,10 @@
+reel 640x360 5s bg=#0e1726 poster=2 langs=tr,de
+rect card 90,74 460x198 r=24 fill=#1d2b4a
+circle dot 320,118 6 fill=#5eead4
+text greeting 320,199 "Hello, and welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo und herzlich willkommen!" size=28 weight=700 anchor=middle fill=#ffffff
+fade card 0s..0.5s
+move card 0s..0.6s from=0,16
+scale dot 0.2s..0.6s 0..1 ease=back
+fade greeting 0.3s..0.7s
+move greeting 0.3s..0.7s from=0,10
+say 0.7s "Hello, and welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo und herzlich willkommen!"

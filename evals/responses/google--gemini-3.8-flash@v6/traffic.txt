@@ -1,0 +1,41 @@
+```reel
+reel 640x360 7s bg=#0b0f19 poster=1
+
+rect pole 315,240 10x120 fill=#1e293b r=3
+rect housing 275,50 90x195 r=22 fill=#1e293b stroke=#334155 width=3
+
+path hood_r "M298 83 C298 67 342 67 342 83" stroke=#0f172a width=4 cap=round
+path hood_y "M298 145 C298 129 342 129 342 145" stroke=#0f172a width=4 cap=round
+path hood_g "M298 208 C298 192 342 192 342 208" stroke=#0f172a width=4 cap=round
+
+circle glow_r 320,85 34 fill=#ef4444 op=0
+circle glow_y 320,147 34 fill=#f59e0b op=0
+circle glow_g 320,210 34 fill=#22c55e op=0
+
+circle lamp_r 320,85 20 fill=#451111
+circle lamp_y 320,147 20 fill=#451a03
+circle lamp_g 320,210 20 fill=#052e16
+
+ellipse hl_r 315,80 6,3 fill=#ffffff op=0.2
+ellipse hl_y 315,142 6,3 fill=#ffffff op=0.2
+ellipse hl_g 315,205 6,3 fill=#ffffff op=0.2
+
+color lamp_r 0.5s..0.55s #451111>#ef4444
+fade glow_r 0.5s..0.55s 0.35
+sfx 0.5s click
+sub 0.5s..2.5s "Red: Stop"
+
+color lamp_r 2.5s..2.55s #ef4444>#451111
+fade glow_r 2.5s..2.55s 0
+color lamp_y 2.5s..2.55s #451a03>#f59e0b
+fade glow_y 2.5s..2.55s 0.35
+sfx 2.5s click
+sub 2.5s..4.5s "Yellow: Ready"
+
+color lamp_y 4.5s..4.55s #f59e0b>#451a03
+fade glow_y 4.5s..4.55s 0
+color lamp_g 4.5s..4.55s #052e16>#22c55e
+fade glow_g 4.5s..4.55s 0.35
+sfx 4.5s click
+sub 4.5s..6.5s "Green: Go"
+```

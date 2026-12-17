@@ -1,0 +1,31 @@
+reel 640x360 8s bg=#0e1726 poster=5
+rect c1 120,55 400x70 r=14 fill=#1d2b4a stroke=#3b82f6 width=2
+circle n1 160,90 r=20 fill=#3b82f6 in=c1
+text num1 160,97 "1" size=22 weight=700 anchor=middle fill=#ffffff in=c1
+text t1 195,80 "Create account" size=20 weight=700 fill=#ffffff in=c1
+text s1 195,105 "Use email or SSO" size=14 fill=#9fb3d1 in=c1
+rect c2 120,140 400x70 r=14 fill=#1d2b4a stroke=#22c55e width=2
+circle n2 160,175 r=20 fill=#22c55e in=c2
+text num2 160,182 "2" size=22 weight=700 anchor=middle fill=#ffffff in=c2
+text t2 195,165 "Set your profile" size=20 weight=700 fill=#ffffff in=c2
+text s2 195,190 "Add name and photo" size=14 fill=#9fb3d1 in=c2
+rect c3 120,225 400x70 r=14 fill=#1d2b4a stroke=#f59e0b width=2
+circle n3 160,260 r=20 fill=#f59e0b in=c3
+text num3 160,267 "3" size=22 weight=700 anchor=middle fill=#ffffff in=c3
+text t3 195,250 "Start first task" size=20 weight=700 fill=#ffffff in=c3
+text s3 195,275 "Pick a template" size=14 fill=#9fb3d1 in=c3
+fade c1,n1,num1,t1,s1 0.3s..0.9s 0..1
+move c1 0.3s..0.9s from=0,25 to=0,0 ease=out
+scale c1 0.3s..0.9s 0.92..1 ease=back
+fade c2,n2,num2,t2,s2 1.8s..2.4s 0..1
+move c2 1.8s..2.4s from=0,25 to=0,0 ease=out
+scale c2 1.8s..2.4s 0.92..1 ease=back
+fade c3,n3,num3,t3,s3 3.3s..3.9s 0..1
+move c3 3.3s..3.9s from=0,25 to=0,0 ease=out
+scale c3 3.3s..3.9s 0.92..1 ease=back
+sub 0.5s..1.9s "Step 1: Create account"
+sub 2.0s..3.4s "Step 2: Set profile"
+sub 3.5s..4.9s "Step 3: Start task"
+sfx 0.3s pop
+sfx 1.8s pop
+sfx 3.3s pop

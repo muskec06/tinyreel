@@ -1,0 +1,11 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3 sub=dark,words audio=speech
+rect card 170,140 300x70 r=12 fill=#1d2b4a
+fade card 0.5s..0.8s
+move card 0.5s..0.9s from=-14,0 ease=back
+color card 1.2s..1.8s #1d2b4a>#b3261e
+text msg 320,182 "Wrong password" size=24 weight=600 anchor=middle fill=#ffffff
+fade msg 0.5s..0.8s
+move msg 0.5s..0.9s from=-14,0 ease=back
+say 0.6s "Check your password."
+```

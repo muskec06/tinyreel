@@ -1,0 +1,60 @@
+```reel
+reel 640x360 4.5s bg=#0b0f19 audio=music
+
+# Background glow and countdown frame
+circle glow 320,180 110 fill=#1e293b op=0.3
+circle frame 320,180 75 fill=#111827 stroke=#1e293b width=4
+
+# Countdown pulse rings
+circle ring3 320,180 75 fill=none stroke=#38bdf8 width=4 op=0
+circle ring2 320,180 75 fill=none stroke=#f59e0b width=4 op=0
+circle ring1 320,180 75 fill=none stroke=#ef4444 width=4 op=0
+circle wave_go 320,180 80 fill=none stroke=#22c55e width=8 op=0
+
+# Countdown numbers and GO text
+text num3 320,205 "3" size=76 weight=900 fill=#38bdf8 anchor=middle
+text num2 320,205 "2" size=76 weight=900 fill=#f59e0b anchor=middle
+text num1 320,205 "1" size=76 weight=900 fill=#ef4444 anchor=middle
+text go 320,210 "GO!" size=92 weight=900 fill=#22c55e anchor=middle
+
+# Animations - 3 (0s .. 1s)
+fade ring3 0.1s..0.2s 0..0.9
+scale ring3 0.1s..0.8s 1..1.4
+fade ring3 0.4s..0.8s 0.9..0
+fade num3 0.1s..0.25s
+scale num3 0.1s..0.45s 0..1 ease=back
+fade num3 0.8s..1s 1..0
+hide num3 1s
+
+# Animations - 2 (1s .. 2s)
+fade ring2 1.1s..1.2s 0..0.9
+scale ring2 1.1s..1.8s 1..1.4
+fade ring2 1.4s..1.8s 0.9..0
+fade num2 1.1s..1.25s
+scale num2 1.1s..1.45s 0..1 ease=back
+fade num2 1.8s..2s 1..0
+hide num2 2s
+
+# Animations - 1 (2s .. 3s)
+fade ring1 2.1s..2.2s 0..0.9
+scale ring1 2.1s..2.8s 1..1.4
+fade ring1 2.4s..2.8s 0.9..0
+fade num1 2.1s..2.25s
+scale num1 2.1s..2.45s 0..1 ease=back
+fade num1 2.8s..3s 1..0
+hide num1 3s
+
+# Animations - GO! (3s .. 4.5s)
+color frame 3s #1e293b>#22c55e prop=stroke
+fade wave_go 3s..3.1s 0..1
+scale wave_go 3s..3.9s 1..1.8 ease=out
+fade wave_go 3.4s..4s 1..0
+fade go 3s..3.15s
+scale go 3s..3.45s 0..1.15 ease=back
+
+# Sound effects
+sfx 0.1s beep
+sfx 1.1s beep
+sfx 2.1s beep
+sfx 3s success
+```

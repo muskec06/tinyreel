@@ -8,6 +8,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5 | 20/20 | 20 | 16 | 371 | 0.25 | $0.021 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
+| anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
 | anthropic--claude-opus-5.5 | 20/20 | 20 | 15 | 699 | 0.3 | $0.758 |
 | anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 17 | 530 | 0.2 | $0.366 |
@@ -19,17 +20,20 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 17 | 690 | 0.2 | $0.286 |
 | google--gemini-3.8-flash@v3 | 20/20 | 20 | 17 | 678 | 0.15 | $0.319 |
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 15 | 709 | 0.2 | $0.285 |
+| google--gemini-3.8-flash@v6 | 20/20 | 19 | 16 | 695 | 0.2 | $0.291 |
 | meta-llama--llama-4-maverick | 20/20 | 18 | 15 | 220 | 0.3 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.8 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
 | openai--gpt-6.2-sol | 20/20 | 20 | 18 | 387 | 0.1 | $0.086 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 18 | 416 | 0.1 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 19 | 370 | 0.05 | $0.086 |
+| openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 16 | 310 | 0.1 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
 | qwen--qwen3.8-flash@v5 | 19/20 | 18 | 16 | 314 | 0.11 | $0.065 |
+| qwen--qwen3.8-flash@v6 | 19/20 | 17 | 17 | 314 | 0 | $0.061 |
 
 ## Long videos in parts
 
@@ -69,6 +73,9 @@ A voice that starts at most 0.5 s before the previous one ends is now moved to 0
 
 ### v5 (phase-8/03)
 Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 20 short briefs, `--max-tokens 16000`, $0.46. Mean .reel tokens against each model's latest earlier run: Claude Haiku 5.5 359 → 300 (clean 19 → 20), GPT-6.2 Sol 416 → 370 (18 → 18), Qwen 3.8 Flash 346 → 314 (18 → 16; one answer ran out of thinking tokens), Gemini 3.8 Flash 678 → 709 (15 → 13; voice overlaps 2 → 4, inside its v1–v3 range of 2–5, and one `circle … 24` read as a size error). Mean of the four: 450 → 423 tokens (−6 %). Six answers use `stagger=` (Qwen 3, Gemini 2, Haiku 1); one uses `chart`. Short briefs rarely need parts, so none use them.
+
+### v6 (phase-12/04)
+Same four models and settings as v5, prompt changed by one line (`color` lines chain), $0.46. Without warnings: v6 72 of 80 (Haiku 20, GPT-6.2 Sol 19, Qwen 17, Gemini 16); v5 re-scored with today's compiler 70. Mean tokens 423 → 426 (noise). What 01–03b changed shows in what models write: in the 76 compiling v6 answers, 6 chain colours on one shape, 13 put several show/hide lines on one id and 5 set `op=0` on a shape they fade in; under the phase-11 compiler the last two kinds stayed hidden when the hide came first. Over all earlier short answers, clean 414 → 420 of 474 from re-scoring alone. Remaining warnings are voice overlaps over 0.5 s (D-043).
 
 ### Re-scored with the frame checks (phase-10/03)
 No new answers. Two checks came from the judge's findings (phase-9/03). Text past an edge: 23 of 523 compiling answers had it (99 texts, mostly titles at x = 24–92 left centred); every one fits when anchored at that side, so the compiler now does that with a note, and none is left as a warning. Empty poster frame: 10 answers (Qwen 7, Gemini 2, Haiku 1) and one agent run with no shapes; these are new warnings. Short briefs: clean 404 → 395 of 474 valid; long briefs: 30 → 30. tools/warning-counts.mjs counts each kind.
@@ -119,6 +126,10 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"
 - google--gemini-3.8-flash@v5/compare: line 64: voice starts at 4.80s while line 62 speaks until 6.14s; move it to 6.3s or later
 - google--gemini-3.8-flash@v5/timeline: line 60: voice starts at 2.50s while line 57 speaks until 3.52s; move it to 3.7s or later
+- google--gemini-3.8-flash@v6/ohm: line 63: expected an x,y pair, got "0=-30"
+- google--gemini-3.8-flash@v6/request: line 69: voice starts at 2.80s while line 65 speaks until 3.98s; move it to 4.2s or later
+- google--gemini-3.8-flash@v6/steps: line 45: voice starts at 4.00s while line 32 speaks until 4.95s; move it to 5.1s or later
+- google--gemini-3.8-flash@v6/timeline: line 52: voice starts at 2.80s while line 35 speaks until 3.32s; move it to 3.5s or later
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
@@ -147,6 +158,7 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later
 - openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later
+- openai--gpt-6.2-sol@v6/request: line 44: voice starts at 4.00s while line 43 speaks until 4.75s; move it to 5.0s or later
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
@@ -161,6 +173,8 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - qwen--qwen3.8-flash@v5/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v5/login: line 31: voice starts at 3.25s while line 28 speaks until 3.77s; move it to 4.0s or later
 - qwen--qwen3.8-flash@v5/request: line 40: voice starts at 4.30s while line 39 speaks until 4.95s; move it to 5.1s or later
+- qwen--qwen3.8-flash@v6/bars: no reel line in the answer
+- qwen--qwen3.8-flash@v6/ohm: no reel line in the answer
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (in part "bars", which starts at 0s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer

@@ -1,0 +1,8 @@
+reel 640x360 4s bg=#101827 poster=3.8 audio=music
+circle badge 320,164 66 fill=#1c2c40 stroke=#30465d width=2
+scale badge 0s..0.5s 0..1 ease=back
+notes 0.45s C5,D5,E5,G5 0.5 wave=bell vol=0.55
+tone 2.45s C6 1.15 wave=bell vol=0.65
+path tick "M289 164 L311 186 L353 141" fill=none stroke=#6ef0b0 width=10 cap=round join=round
+draw tick 2.45s..3.2s
+color badge 2.45s..3.2s #1c2c40>#153d36

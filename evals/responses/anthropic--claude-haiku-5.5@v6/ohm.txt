@@ -1,0 +1,59 @@
+```
+reel 640x360 10s bg=#0e1726 poster=5 audio=speech
+
+# title and caption
+text title 320,40 "V = I × R" size=28 weight=700 fill=#ffffff anchor=middle
+fade title 0s..0.8s
+text cap 320,300 "Voltage = current × resistance" size=16 fill=#9fb3c8 anchor=middle
+fade cap 0.8s..1.5s
+
+# wire loop
+line w_top1 100,100 280,100 stroke=#9fb3c8 width=3
+line w_top2 352,100 500,100 stroke=#9fb3c8 width=3
+line w_right 500,100 500,260 stroke=#9fb3c8 width=3
+line w_bot 500,260 100,260 stroke=#9fb3c8 width=3
+line w_left1 100,100 100,150 stroke=#9fb3c8 width=3
+line w_left2 100,172 100,260 stroke=#9fb3c8 width=3
+
+# battery (gap in left wire)
+line b1 88,156 112,156 stroke=#ffd166 width=3
+line b2 96,164 104,164 stroke=#ffd166 width=6
+text vb 62,160 "V" size=16 weight=700 fill=#ffd166 anchor=end
+fade vb 0s..0.6s
+
+# resistor (zigzag on top wire)
+path res "M280 100 L288 86 L296 114 L304 86 L312 114 L320 86 L328 114 L336 86 L344 100 L352 100" stroke=#ff6b6b width=3 fill=none
+draw res 0.5s..1.2s
+text lr 316,66 "R" size=16 weight=700 fill=#ff6b6b anchor=middle
+fade lr 1.2s..1.8s
+
+# current dots, one per side of the loop
+circle d1 100,100 5 fill=#ffd166
+circle d2 500,100 5 fill=#ffd166
+circle d3 500,260 5 fill=#ffd166
+circle d4 100,260 5 fill=#ffd166
+hide d1 0s
+hide d2 0s
+hide d3 0s
+hide d4 0s
+
+show d1 0.5s
+move d1 0.5s..1.5s from=0,0 to=400,0 ease=linear
+hide d1 1.5s
+
+show d2 1.5s
+move d2 1.5s..2.5s from=0,0 to=0,160 ease=linear
+hide d2 2.5s
+
+show d3 2.5s
+move d3 2.5s..3.5s from=0,0 to=-400,0 ease=linear
+hide d3 3.5s
+
+show d4 3.5s
+move d4 3.5s..4.5s from=0,0 to=0,-160 ease=linear
+hide d4 4.5s
+
+# voice
+say 0.5s "Ohm's law: voltage equals current times resistance."
+say 5.0s "Current flows round the loop. More resistance, less current."
+```

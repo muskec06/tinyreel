@@ -1,0 +1,55 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3
+
+# Card container
+rect card 140,105 360x150 r=16 fill=#1e293b stroke=#334155 width=1.5
+icon up_cloud 172,142 cloud size=26 stroke=#38bdf8 width=2
+icon check_icon 172,142 check size=26 stroke=#22c55e width=2 op=0
+
+# Status and percentage labels
+text status_up 202,147 "Uploading..." size=15 weight=600 fill=#f1f5f9
+text status_done 202,147 "Upload complete!" size=15 weight=600 fill=#22c55e op=0
+
+text pct_0 468,147 "0%" size=15 weight=700 fill=#38bdf8 anchor=end font=mono
+text pct_25 468,147 "25%" size=15 weight=700 fill=#38bdf8 anchor=end font=mono op=0
+text pct_50 468,147 "50%" size=15 weight=700 fill=#38bdf8 anchor=end font=mono op=0
+text pct_75 468,147 "75%" size=15 weight=700 fill=#38bdf8 anchor=end font=mono op=0
+text pct_100 468,147 "100%" size=15 weight=700 fill=#22c55e anchor=end font=mono op=0
+
+# Progress bar track and fill
+rect track 172,175 296x12 r=6 fill=#0f172a stroke=#334155 width=1
+rect bar 172,175 296x12 r=6 fill=#38bdf8
+text file_info 320,218 "data-archive.zip • 48.2 MB" size=12 weight=400 fill=#64748b anchor=middle font=mono
+
+# Entrance
+move card 0s..0.6s from=0,24
+fade card,up_cloud,status_up,pct_0,track,file_info 0s..0.5s
+
+# 5-second progress bar fill (1s to 6s)
+scale bar 1s..6s 0..1 axis=x origin=172,181 ease=linear
+
+# Updating percentage values
+hide pct_0 2.25s
+show pct_25 2.25s
+
+hide pct_25 3.5s
+show pct_50 3.5s
+
+hide pct_75 6s
+hide pct_50 4.75s
+show pct_75 4.75s
+
+show pct_100 6s
+
+# Completion state at 6s
+color bar 6s #38bdf8>#22c55e
+hide status_up 6s
+show status_done 6s
+hide up_cloud 6s
+show check_icon 6s
+scale check_icon 6s..6.3s 0..1 ease=back
+
+# Audio
+say 0.6s "Uploading file to server, please wait."
+sfx 6s success
+```

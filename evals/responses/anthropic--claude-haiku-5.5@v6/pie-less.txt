@@ -1,0 +1,11 @@
+```
+reel 640x360 6s bg=#0e1726 audio=speech poster=5 sub=words
+text title 320,110 "Water for farming" size=24 weight=700 anchor=middle fill=#e6edf7
+rect track 120,150 400x40 r=8 fill=#1d2b4a
+rect bar 120,150 400x40 r=8 fill=#4fc3f7
+scale bar 0.5s..3.5s 0..0.7 axis=x origin=120,170
+text pct 320,240 "70%" size=40 weight=700 anchor=middle fill=#4fc3f7
+fade title 0s..0.6s
+fade pct 3.5s..4s
+say 0.5s "Seventy percent of the water we use goes to farming."
+```
