@@ -62,7 +62,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | done | HASH |
+| [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | done | a162e3d |
 | [02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) | pending | |
 | [03-phase39-gate](steps/phase-39/03-phase39-gate.md) | pending | |
 
@@ -78,7 +78,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-39/01-reduced-motion — done (HASH)
+### phase-39/01-reduced-motion — done (a162e3d)
 - What exists: `--preview` CSS adds `@media (prefers-reduced-motion:reduce)` that pauses `.a` at the poster time (negative delay). Checked in headless Chrome with reduced motion emulated: hello's preview holds its poster frame, the normal one moves. Previews in docs/gallery rebuilt.
 - Next step will use: tools/svg-check.mjs for the gallery checks.
 - Run: `node --test test/compile.test.js`. Left: none.
