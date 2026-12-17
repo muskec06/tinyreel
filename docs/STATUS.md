@@ -60,7 +60,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | c11190f |
 | [02-playground-check](steps/phase-42/02-playground-check.md) | done | 33e13d1 |
-| [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | done | HASH |
+| [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | done | 82c517e |
 
 ## Phase 43 — A clean video for platforms
 
@@ -82,7 +82,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-42/03-phase42-gate — done (HASH)
+### phase-42/03-phase42-gate — done (82c517e)
 - What exists: report docs/reports/2026-12-17-phase-42.md, 0.43.0, phase-43 step files (render an MP4 without drawn subtitles; the MCP option; gate).
 - Next step will use: tools/render.mjs (frame loop, the .vtt write at the end), the `.sub` class on subtitle groups. Left: none.
 
