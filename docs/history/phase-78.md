@@ -9,3 +9,7 @@
 ### phase-78/02-speed-up — done (8c3ec28)
 - What exists: D-081 (no speed-up; builds ≤ 116 ms against a 450 ms debounce). No code change.
 - Next step will use: bench/BUILD-TIME.md numbers for the gate report. Left: none.
+
+### phase-78/03-phase78-gate — done (28cc12e)
+- What exists: report docs/reports/2026-12-17-phase-78.md, 0.79.0, phase-79 step files (every word documented; gate).
+- Next step will use: `COMMANDS`, `KEYS` (src/parse.js), docs/LANGUAGE.md sections, tools/language-stills.mjs. Left: none.

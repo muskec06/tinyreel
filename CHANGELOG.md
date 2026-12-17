@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Playground: a fix edits only its line through the browser's text input, so Ctrl+Z takes it back; Alt+Enter applies the fix for the cursor's line; each problem in the list is focusable and Enter selects its line. tools/playground-still.mjs checks the key and the undo.
 
 ## 0.80.0 — 2026-12-17 (Every word documented)
 - docs/LANGUAGE.md names every word the parser knows: new `shot` and `clip` entries, and `fit=cover` (image), `lang=none` (code), `values=` (chart), `lang=` (reel). A test keeps every command in `COMMANDS` and key in `KEYS` documented, and the forms given for files and rarer keys compile.

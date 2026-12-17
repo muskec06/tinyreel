@@ -67,7 +67,17 @@ if (await page.$('#err .fix')) {
   const line = await page.evaluate(() => document.getElementById('src').value.split('\n')[1]);
   if (line !== 'rect box 20,20 40x40') errors.push(`the fix button wrote "${line}"`);
 }
+// Alt+Enter on a line applies its fix; Ctrl+Z takes it back.
+await page.evaluate(() => { const s = document.getElementById('src'); s.value = 'reel 320x180 2s\nrect box 20,20 40x40\nfade bxo 0s..1s\n'; s.dispatchEvent(new Event('input')); });
+await page.waitForSelector('#err .fix', { timeout: 10000 }).catch(() => errors.push('no fix button for "bxo"'));
+await page.evaluate(() => { const s = document.getElementById('src'); s.focus(); s.setSelectionRange(s.value.indexOf('fade') + 2, s.value.indexOf('fade') + 2); });
+await page.keyboard.press('Alt+Enter');
+const after = await page.evaluate(() => document.getElementById('src').value.split('\n')[2]);
+if (after !== 'fade box 0s..1s') errors.push(`Alt+Enter wrote "${after}"`);
+await page.keyboard.press('Control+z');
+const undone = await page.evaluate(() => document.getElementById('src').value.split('\n')[2]);
+if (undone !== 'fade bxo 0s..1s') errors.push(`Ctrl+Z after a fix gave "${undone}"`);
 await browser.close();
 server.close();
 if (err || errors.length) { console.error(`playground: ${err || errors.join('; ')}`); process.exit(1); }
-console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; ${cap.hidden ? 'no subtitles, no captions button' : `captions button saves ${cap.cues} cues`}; a fix button mends a typo; a broken line is marked in the gutter`);
+console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; ${cap.hidden ? 'no subtitles, no captions button' : `captions button saves ${cap.cues} cues`}; a fix button and Alt+Enter mend a typo, Ctrl+Z undoes it; a broken line is marked in the gutter`);

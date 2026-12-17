@@ -68,7 +68,7 @@
   </div>
   <div class="right">
     <div id="stage"></div>
-    <div id="help">Click the picture or press <code>Space</code> to play. Shapes: <code>rect circle ellipse line path poly text code icon image shot chart</code> · <code>part 8s in=fade|slide|wipe</code> · <code>reel … sub=words</code> · motion: <code>move fade scale spin color pulse draw show hide type count</code> · sound: <code>say sfx tone notes drums clip</code> · <a href="https://github.com/muskec06/tinyreel/blob/main/ai/SYSTEM_PROMPT.md">language guide</a></div>
+    <div id="help">Click the picture or press <code>Space</code> to play. Shapes: <code>rect circle ellipse line path poly text code icon image shot chart</code> · <code>part 8s in=fade|slide|wipe</code> · <code>reel … sub=words</code> · motion: <code>move fade scale spin color pulse draw show hide type count</code> · sound: <code>say sfx tone notes drums clip</code> · <code>Alt+Enter</code> applies a suggested fix · <a href="https://github.com/muskec06/tinyreel/blob/main/ai/SYSTEM_PROMPT.md">language guide</a></div>
   </div>
 </main>
 <footer>
@@ -95,19 +95,29 @@ function gutter() {
   $('gut').innerHTML = Array.from({ length: n }, (_, i) => { const k = marks.get(i + 1); return k ? `<span class="${k}">${k === 'n' ? '•' : '●'} ${i + 1}</span>` : String(i + 1); }).join('\n');
   $('gut').scrollTop = src.scrollTop;
 }
+// A fix edits only the changed line through the browser's text input, so Ctrl+Z takes it back.
+function applyFix(fixed) {
+  const a = src.value.split('\n'), b = fixed.split('\n'), i = a.findIndex((l, k) => l !== b[k]);
+  if (i < 0 || a.length !== b.length) { src.value = fixed; } else {
+    selectLine(i + 1);
+    if (!document.execCommand('insertText', false, b[i])) src.setRangeText(b[i], src.selectionStart, src.selectionEnd, 'end');
+  }
+  gutter(); clearTimeout(timer); build();
+}
+let current = [];
 function problems(list) {
-  marks = new Map();
+  marks = new Map(); current = list.map(([, msg]) => msg);
   $('err').replaceChildren(...list.map(([k, msg]) => {
     const ln = +(/^line (\d+)/.exec(msg)?.[1] ?? 0), d = document.createElement('div');
     if (ln && (RANK[k] > (RANK[marks.get(ln)] ?? 0))) marks.set(ln, k);
     d.className = k; d.textContent = `${{ e: 'error', w: 'warning', n: 'note' }[k]}: ${msg}`;
-    if (ln) d.onclick = () => selectLine(ln);
-    // a "did you mean" becomes a fix button: one click edits the line and rebuilds
+    if (ln) { d.onclick = () => selectLine(ln); d.tabIndex = 0; d.setAttribute('role', 'button'); d.onkeydown = (ev) => { if (ev.key === 'Enter' && ev.target === d) selectLine(ln); }; }
+    // a "did you mean" becomes a fix button (or Alt+Enter on that line): it edits the line and rebuilds
     const fixed = quickFix(src.value, msg);
     if (fixed !== null) {
       const b = document.createElement('button');
-      b.className = 'fix'; b.textContent = 'fix'; b.title = 'apply the suggestion';
-      b.onclick = (ev) => { ev.stopPropagation(); src.value = fixed; gutter(); clearTimeout(timer); build(); };
+      b.className = 'fix'; b.textContent = 'fix'; b.title = 'apply the suggestion (Alt+Enter on its line)';
+      b.onclick = (ev) => { ev.stopPropagation(); applyFix(quickFix(src.value, msg) ?? src.value); };
       d.append(' ', b);
     }
     return d;
@@ -186,7 +196,14 @@ async function build() {
 
 src.addEventListener('input', () => { gutter(); clearTimeout(timer); timer = setTimeout(build, 450); });
 src.addEventListener('scroll', () => ($('gut').scrollTop = src.scrollTop));
-src.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); build(); } });
+src.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); build(); }
+  if (e.altKey && e.key === 'Enter') {
+    const ln = src.value.slice(0, src.selectionStart).split('\n').length;
+    const fixed = current.filter((m) => new RegExp(`(^|: )line ${ln}:`).test(m)).map((m) => quickFix(src.value, m)).find((x) => x !== null);
+    if (fixed) { e.preventDefault(); applyFix(fixed); }
+  }
+});
 $('run').onclick = build;
 $('lang').onchange = build;
 $('ex').onchange = () => { history.replaceState(null, '', location.pathname); loadExample($('ex').value); };
