@@ -43,7 +43,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-eval-v10](steps/phase-25/01-eval-v10.md) | done | 9978770 |
 | [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | skipped | 0494d25 |
-| [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | done | HASH |
+| [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | done | 2a962fc |
 
 ## Phase 26 — Voices that wait their turn
 
@@ -64,7 +64,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-25/03-phase25-gate — done (HASH)
+### phase-25/03-phase25-gate — done (2a962fc)
 - What exists: report docs/reports/2026-12-17-phase-25.md, 0.26.0, phase-26 step files (voice-overlap causes, one fix if it covers most, gate).
 - Next step will use: bench/WARNINGS.md (voice-overlap), tools/warning-counts.mjs `answers()`, src/compile.js voice timing (D-043). Left: none.
 
