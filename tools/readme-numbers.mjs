@@ -105,7 +105,7 @@ export function numbers() {
     ['short scene tokens in the intro', `a narrated video in about **${shortMean()} tokens**`],
     ['shot frames per second', `about ${shotKBs()} KB a second as WebP frames`],
     ['voice bytes per second', `A voice costs about ${Math.round(+/\| voice[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000)} KB per second as text`],
-    ['player size', `An ${Math.round(runtimeSource().length / 1024)} KB player`],
+    ['player size', ((n) => `${/^(8|11|18)$/.test(String(n)) ? 'An' : 'A'} ${n} KB player`)(Math.round(runtimeSource().length / 1024))],
     ['prompt tokens', prompt < 1300 && prompt > 1200 ? 'is about 1,300 tokens' : `is about ${fmt(Math.round(prompt / 100) * 100)} tokens`],
     ['icons', `one of ${ICON_NAMES.length} built-in line icons`],
     ['v6 to v14 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7), ${clean('v8')} (v8), ${clean('v9')} (v9), ${clean('v10')} (v10), ${clean('v11')} (v11), ${clean('v13')} (v13) and ${clean('v14')} (v14) of 80`],

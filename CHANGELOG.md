@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The player is embedded without its comment lines and indentation: 8.3 → 7.5 KB in every SVG, same behaviour (gallery rebuilt).
 
 ## 0.45.0 — 2026-12-17 (Room in the prompt)
 - Eval v14 (the draft prompt, $0.41): 71 of 80 clean against 74 (v13), so the prompt keeps its tables (D-067).

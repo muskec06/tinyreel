@@ -367,150 +367,148 @@
 </audio-code>
 <script><![CDATA[
 (function attachPlayer(root, decodeModel, domToModel) {
-  const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
-  const poster = parseFloat(root.getAttribute('data-poster') || String(D * 0.5));
-  const ac = root.querySelector('audio-code');
-  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
-  const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
-  const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
-  const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
-  // The pill sits over the subtitle row, so it fades out while playing and comes back on pause or when the pointer moves.
-  const knob = el('g', {}, ui);
-  const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
-  const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
-  let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
-  const showKnob = () => { const on = !playing || hover; knob.style.transition = on ? 'opacity .2s' : 'opacity .4s .8s'; knob.style.opacity = on ? '1' : '0'; };
-  let still = 0;
-  root.addEventListener('pointermove', () => { hover = true; showKnob(); clearTimeout(still); still = setTimeout(() => { hover = false; showKnob(); }, 1500); });
-  root.addEventListener('pointerleave', () => { hover = false; showKnob(); });
-  const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
-  const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
-  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
-  const decode = () => { if (!pcm && ac) pcm = decodeModel(domToModel(ac)); return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
-  const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
-  function tick() {
-    t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
-    if (t >= D) { stop(); seek(D); return; }
-    for (const a of anims()) a.currentTime = t * 1000;
-    draw();
-    raf = requestAnimationFrame(tick);
-  }
-  function stop() {
-    playing = false; cancelAnimationFrame(raf);
-    if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
-    timers.forEach(clearTimeout); timers = [];
-    if (window.speechSynthesis) speechSynthesis.cancel();
-    showKnob(); draw();
-  }
-  async function play() {
-    if (playing) return;
-    if (t >= D - 0.05 || t === poster) t = 0;
-    playing = true; hover = false; showKnob();
-    for (const a of anims()) a.pause();
-    const audio = decode();
-    if (audio && window.AudioContext) {
-      ctx = ctx || new AudioContext();
-      await ctx.resume();
-      const buf = ctx.createBuffer(1, audio.pcm.length, audio.sr);
-      buf.copyToChannel(audio.pcm, 0);
-      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-      t0 = ctx.currentTime - t; src.start(0, t);
-    } else { ctx = null; t0 = performance.now() / 1000 - t; }
-    for (const p of pending()) {
-      const at = parseFloat(p.getAttribute('at')) - t;
-      if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
-    }
-    raf = requestAnimationFrame(tick);
-  }
-  root.addEventListener('click', () => (playing ? stop() : play()));
-  // keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers hear it is a video and its keys
-  root.setAttribute('tabindex', '0');
-  root.setAttribute('aria-roledescription', 'video');
-  root.setAttribute('aria-keyshortcuts', 'Space Enter ArrowLeft ArrowRight');
-  root.addEventListener('keydown', (e) => {
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : play(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      const was = playing, to = t + (e.key === 'ArrowRight' ? 2 : -2);
-      if (was) stop();
-      seek(to);
-      if (was) play();
-    }
-  });
-  const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
-  root.tinyreel = api; window.tinyreel = api;
-  requestAnimationFrame(() => seek(poster));
-  return api;
+const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
+const poster = parseFloat(root.getAttribute('data-poster') || String(D * 0.5));
+const ac = root.querySelector('audio-code');
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
+const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
+const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
+const knob = el('g', {}, ui);
+const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
+const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
+let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+const showKnob = () => { const on = !playing || hover; knob.style.transition = on ? 'opacity .2s' : 'opacity .4s .8s'; knob.style.opacity = on ? '1' : '0'; };
+let still = 0;
+root.addEventListener('pointermove', () => { hover = true; showKnob(); clearTimeout(still); still = setTimeout(() => { hover = false; showKnob(); }, 1500); });
+root.addEventListener('pointerleave', () => { hover = false; showKnob(); });
+const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
+const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
+const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
+const decode = () => { if (!pcm && ac) pcm = decodeModel(domToModel(ac)); return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
+function tick() {
+t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
+if (t >= D) { stop(); seek(D); return; }
+for (const a of anims()) a.currentTime = t * 1000;
+draw();
+raf = requestAnimationFrame(tick);
+}
+function stop() {
+playing = false; cancelAnimationFrame(raf);
+if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
+timers.forEach(clearTimeout); timers = [];
+if (window.speechSynthesis) speechSynthesis.cancel();
+showKnob(); draw();
+}
+async function play() {
+if (playing) return;
+if (t >= D - 0.05 || t === poster) t = 0;
+playing = true; hover = false; showKnob();
+for (const a of anims()) a.pause();
+const audio = decode();
+if (audio && window.AudioContext) {
+ctx = ctx || new AudioContext();
+await ctx.resume();
+const buf = ctx.createBuffer(1, audio.pcm.length, audio.sr);
+buf.copyToChannel(audio.pcm, 0);
+src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+t0 = ctx.currentTime - t; src.start(0, t);
+} else { ctx = null; t0 = performance.now() / 1000 - t; }
+for (const p of pending()) {
+const at = parseFloat(p.getAttribute('at')) - t;
+if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
+}
+raf = requestAnimationFrame(tick);
+}
+root.addEventListener('click', () => (playing ? stop() : play()));
+root.setAttribute('tabindex', '0');
+root.setAttribute('aria-roledescription', 'video');
+root.setAttribute('aria-keyshortcuts', 'Space Enter ArrowLeft ArrowRight');
+root.addEventListener('keydown', (e) => {
+if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : play(); }
+else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+e.preventDefault();
+const was = playing, to = t + (e.key === 'ArrowRight' ? 2 : -2);
+if (was) stop();
+seek(to);
+if (was) play();
+}
+});
+const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
+root.tinyreel = api; window.tinyreel = api;
+requestAnimationFrame(() => seek(poster));
+return api;
 })(document.currentScript && document.currentScript.closest('svg') || document.documentElement, function decodeModel(model) {
-  const { sr, hop: M, samples: N } = model;
-  const L = 8 * M, cosT = new Float32Array(L), win = new Float32Array(2 * M);
-  for (let i = 0; i < L; i++) cosT[i] = Math.cos((2 * Math.PI * i) / L);
-  for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
-  const mix = new Float32Array(N);
-  let seed = 1;
-  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  for (const tr of model.tracks) {
-    const F = tr.frames;
-    if (!F) continue;
-    const C = new Float32Array(F * M), main = new Uint8Array(F * M);
-    for (const g of tr.groups) for (const c of g.cos) {
-      const A = Math.pow(10, (g.gainDb + c.off) / 20);
-      for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
-        if (q) { C[c.frame * M + lo + j] = Math.sign(q) * A * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
-      });
-    }
-    seed = 1;
-    for (const b of tr.bands) {
-      const ks = b.knots;
-      for (let i = 0; i < F; i++) {
-        let d;
-        if (i <= ks[0][0]) d = ks[0][1];
-        else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
-        else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
-        if (d <= -89) continue;
-        const rms = Math.pow(10, d / 20) * 0.7;
-        for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
-      }
-    }
-    const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
-    for (let i = 0; i < F; i++) {
-      fr.fill(0);
-      let any = false;
-      for (let k = 0; k < M; k++) {
-        const c = C[i * M + k];
-        if (!c) continue;
-        any = true;
-        const kk = 2 * k + 1;
-        for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
-      }
-      if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += win[n] * fr[n] * (2 / M);
-    }
-    const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
-    for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
-  }
-  let peak = 0;
-  for (const v of mix) peak = Math.max(peak, Math.abs(v));
-  if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;
-  return mix;
+const { sr, hop: M, samples: N } = model;
+const L = 8 * M, cosT = new Float32Array(L), win = new Float32Array(2 * M);
+for (let i = 0; i < L; i++) cosT[i] = Math.cos((2 * Math.PI * i) / L);
+for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
+const mix = new Float32Array(N);
+let seed = 1;
+const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+for (const tr of model.tracks) {
+const F = tr.frames;
+if (!F) continue;
+const C = new Float32Array(F * M), main = new Uint8Array(F * M);
+for (const g of tr.groups) for (const c of g.cos) {
+const A = Math.pow(10, (g.gainDb + c.off) / 20);
+for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
+if (q) { C[c.frame * M + lo + j] = Math.sign(q) * A * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
+});
+}
+seed = 1;
+for (const b of tr.bands) {
+const ks = b.knots;
+for (let i = 0; i < F; i++) {
+let d;
+if (i <= ks[0][0]) d = ks[0][1];
+else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
+else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
+if (d <= -89) continue;
+const rms = Math.pow(10, d / 20) * 0.7;
+for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
+}
+}
+const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
+for (let i = 0; i < F; i++) {
+fr.fill(0);
+let any = false;
+for (let k = 0; k < M; k++) {
+const c = C[i * M + k];
+if (!c) continue;
+any = true;
+const kk = 2 * k + 1;
+for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
+}
+if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += win[n] * fr[n] * (2 / M);
+}
+const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
+for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
+}
+let peak = 0;
+for (const v of mix) peak = Math.max(peak, Math.abs(v));
+if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;
+return mix;
 }, function domToModel(el) {
-  const ga = (e, n) => e.getAttribute(n) ?? e.getAttribute(n.toLowerCase());
-  const sr = +ga(el, 'sr'), hop = +ga(el, 'hop'), fr = (s) => Math.round(parseFloat(s) * sr / hop);
-  const tracks = [...el.querySelectorAll('track')].map((t) => ({
-    at: parseFloat(ga(t, 'at') || '0'), frames: +ga(t, 'frames'), kind: ga(t, 'kind'), text: ga(t, 'text'),
-    lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
-    groups: [...t.querySelectorAll('g')].map((g) => ({
-      gainDb: +ga(g, 'gainDb'),
-      cos: [...g.querySelectorAll('cosine')].map((c) => ({
-        frame: fr(ga(c, 'at')), off: +ga(c, 'gainOffsetDb'),
-        runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }),
-      })),
-    })),
-    bands: [...t.querySelectorAll('band')].map((b) => ({
-      lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
-      knots: ga(b, 'knots').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
-    })),
-  }));
-  return { sr, hop, samples: +ga(el, 'samples'), tracks };
+const ga = (e, n) => e.getAttribute(n) ?? e.getAttribute(n.toLowerCase());
+const sr = +ga(el, 'sr'), hop = +ga(el, 'hop'), fr = (s) => Math.round(parseFloat(s) * sr / hop);
+const tracks = [...el.querySelectorAll('track')].map((t) => ({
+at: parseFloat(ga(t, 'at') || '0'), frames: +ga(t, 'frames'), kind: ga(t, 'kind'), text: ga(t, 'text'),
+lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
+groups: [...t.querySelectorAll('g')].map((g) => ({
+gainDb: +ga(g, 'gainDb'),
+cos: [...g.querySelectorAll('cosine')].map((c) => ({
+frame: fr(ga(c, 'at')), off: +ga(c, 'gainOffsetDb'),
+runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }),
+})),
+})),
+bands: [...t.querySelectorAll('band')].map((b) => ({
+lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
+knots: ga(b, 'knots').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
+})),
+}));
+return { sr, hop, samples: +ga(el, 'samples'), tracks };
 });
 ]]></script>
 </svg>

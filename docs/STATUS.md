@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-45/01-player-strip](steps/phase-45/01-player-strip.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-45/02-player-numbers](steps/phase-45/02-player-numbers.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44
 
 ## Phases
@@ -68,7 +68,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-player-strip](steps/phase-45/01-player-strip.md) | pending | |
+| [01-player-strip](steps/phase-45/01-player-strip.md) | done | HASH |
 | [02-player-numbers](steps/phase-45/02-player-numbers.md) | pending | |
 | [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | pending | |
 
@@ -84,6 +84,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-45/01-player-strip — done (HASH)
+- What exists: `runtimeSource()` embeds attachPlayer/decodeModel/domToModel through `lean()` (no comment-only lines, no indentation): player 8.3 → 7.5 KB per SVG; gallery rebuilt; player, playground and compile tests pass. A test keeps template literals on one line each.
+- README and launch posts now say "7 KB player" (readme-numbers already checked it; it now picks "A"/"An"). Next step will use: tools/readme-numbers.mjs, bench/ for any other player-size mention. Left: none.
+
 ### phase-44/03-phase44-gate — done (29e8ca3)
 - What exists: report docs/reports/2026-12-17-phase-44.md, 0.45.0, phase-45 step files (embed the player without comments and indentation; its size checked in README; gate).
 - Next step will use: src/runtime.js `runtimeSource()`, test/player.test.js, `tinyreel stats` (player KB). Left: none.
@@ -92,8 +96,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: answers in evals/responses/*@v14 ($0.41; spend $14.04). v14 = the trim (tables as lists, 1,234 tokens): 71/80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18) vs v13 74 → not kept; ai/SYSTEM_PROMPT.md unchanged (1,298).
 - Decision: D-067. README eval line, NOTES "v14", bench/PROMPT-USAGE.md, Tried and rejected updated; README all-answer counts now over 1,251 answers.
 - Next step will use: the phase-44 gate. Open: room for a new language line still has to come from cutting a feature. Left: none.
-
-### phase-44/01-prompt-usage — done (5568c13)
-- What exists: tools/prompt-usage.mjs → bench/PROMPT-USAGE.md (184 v11+v13 answers; unused: image, say nosub; ≤ 3: sub, poly, drums). Draft ai/SYSTEM_PROMPT.trim.md: same text, tables as lists, 1,298 → 1,234 tokens.
-- Decision: D-066, no feature cut (low use follows the briefs).
-- Next step will use: tools/eval.mjs reads ai/SYSTEM_PROMPT.md: swap the trim in for v14 (or add a --prompt option), cap $0.60, keep if ≥ 72/80 clean. Left: none.

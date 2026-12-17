@@ -85,7 +85,10 @@ export function attachPlayer(root, decodeModel, domToModel) {
   return api;
 }
 
+/** A function's source without its comment-only lines and indentation (no string or template in it spans lines). */
+const lean = (f) => String(f).split('\n').filter((l) => !/^\s*\/\//.test(l)).map((l) => l.trimStart()).join('\n');
+
 /** Source text of the <script> placed inside compiled SVGs. */
 export function runtimeSource() {
-  return `(${attachPlayer})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, ${decodeModel}, ${domToModel});`;
+  return `(${lean(attachPlayer)})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, ${lean(decodeModel)}, ${lean(domToModel)});`;
 }

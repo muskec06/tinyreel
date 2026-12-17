@@ -18,7 +18,7 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 
 Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a project file. Change one word of the narration and everything is rendered again.
 
-tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. An 8 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
+tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 7 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
 
 ## One file for picture, motion, words and sound
 

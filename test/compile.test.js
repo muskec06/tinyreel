@@ -339,3 +339,11 @@ test('vtt: the subtitles of a compiled svg as WebVTT, in time order, lines and w
   assert.equal(cue2.slice(2).join(' '), 'Second line, after the first one, which is quite a lot longer than one subtitle row can hold.');
   assert.equal(toVtt((await compile('reel 320x180 2s\nrect r 0,0 9x9', { voice: null })).svg), 'WEBVTT\n');
 });
+
+test('the embedded player carries no comment lines or indentation, and no string in it spans lines', async () => {
+  const { attachPlayer, decodeModel, domToModel } = await import('../src/index.js');
+  for (const f of [attachPlayer, decodeModel, domToModel]) assert.ok(!String(f).split('\n').some((l) => (l.match(/`/g) || []).length % 2), `${f.name}: a template literal spans lines`);
+  const s = runtimeSource();
+  assert.ok(!s.split('\n').some((l) => /^\s/.test(l) || l.startsWith('//')), 'a line keeps its indentation or is a comment');
+  assert.ok(s.length < String(attachPlayer).length + String(decodeModel).length + String(domToModel).length);
+});
