@@ -89,7 +89,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-fuzz](steps/phase-71/01-fuzz.md) | done | 4ee20a5 |
 | [02-fuzz-fix](steps/phase-71/02-fuzz-fix.md) | done | 124f963 |
-| [03-phase71-gate](steps/phase-71/03-phase71-gate.md) | done | HASH |
+| [03-phase71-gate](steps/phase-71/03-phase71-gate.md) | done | 7073f73 |
 
 ## Phase 72 — Errors that show the fix
 
@@ -108,7 +108,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-71/03-phase71-gate — done (HASH)
+### phase-71/03-phase71-gate — done (7073f73)
 - What exists: report docs/reports/2026-12-17-phase-71.md, 0.72.0, phase-72 step files (error kinds and examples; gate).
 - Next step will use: tools/fuzz.mjs (`fuzz` returns counts; extend with named-error kinds), `num`/`span`/`pair` in src/parse.js, error sites in src/compile.js. Left: none.
 
