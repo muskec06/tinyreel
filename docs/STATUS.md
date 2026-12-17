@@ -56,7 +56,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | done | HASH |
+| [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | done | 3bb1501 |
 | [02-launch-news](steps/phase-33/02-launch-news.md) | pending | |
 | [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | pending | |
 
@@ -72,7 +72,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-33/01-launch-numbers — done (HASH)
+### phase-33/01-launch-numbers — done (3bb1501)
 - What exists: `launchNumbers()` in tools/readme-numbers.mjs: 11 numbers in the four posts checked like the README's (check.sh fails on a stale one). Fixed: nine → ten scenes, 6,393/32,379 → 6,845/34,789, 7 → 8 KB player.
 - Next step will use: docs/launch/*.md as they are now.
 - Run: `node tools/readme-numbers.mjs --check`. Left: none.
