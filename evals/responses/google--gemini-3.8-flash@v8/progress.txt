@@ -1,0 +1,49 @@
+```reel
+reel 640x360 6.5s bg=#0b0f19 poster=3 sub=words
+
+rect card 120,60 400x205 r=16 fill=#111827 stroke=#1f2937 width=2
+fade card 0s..0.4s
+move card 0s..0.5s from=0,20 ease=out
+
+icon icn_up 320,105 cloud size=36 stroke=#38bdf8
+icon icn_done 320,105 check size=36 stroke=#4ade80
+pulse icn_up 0.5s..5.5s period=1.2 min=0.4
+hide icn_up 5.5s
+show icn_done 5.5s
+
+text filename 320,140 "backup-archive.zip" size=14 weight=600 fill=#e2e8f0 anchor=middle
+text filesize 320,158 "128.0 MB" size=11 fill=#64748b anchor=middle
+
+text lbl_up 160,195 "Uploading..." size=12 weight=600 fill=#94a3b8
+text lbl_done 160,195 "Completed" size=12 weight=600 fill=#4ade80
+hide lbl_up 5.5s
+show lbl_done 5.5s
+
+text p0 480,195 "0%" size=12 weight=600 fill=#94a3b8 anchor=end
+text p20 480,195 "20%" size=12 weight=600 fill=#94a3b8 anchor=end
+text p40 480,195 "40%" size=12 weight=600 fill=#94a3b8 anchor=end
+text p60 480,195 "60%" size=12 weight=600 fill=#94a3b8 anchor=end
+text p80 480,195 "80%" size=12 weight=600 fill=#94a3b8 anchor=end
+text p100 480,195 "100%" size=12 weight=600 fill=#4ade80 anchor=end
+
+hide p0 1.5s
+show p20 1.5s
+hide p20 2.5s
+show p40 2.5s
+hide p40 3.5s
+show p60 3.5s
+hide p60 4.5s
+show p80 4.5s
+hide p80 5.5s
+show p100 5.5s
+
+rect track 160,210 320x10 r=5 fill=#1f2937
+rect bar 160,210 320x10 r=5 fill=#38bdf8
+
+scale bar 0.5s..5.5s 0..1 axis=x origin=160,215 ease=linear
+color bar 5.5s #38bdf8>#4ade80
+
+say 0.5s "Uploading files to cloud storage."
+sfx 5.5s success
+say 5.5s "Upload complete."
+```

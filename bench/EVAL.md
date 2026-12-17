@@ -10,6 +10,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
 | anthropic--claude-haiku-5.5@v7 | 20/20 | 20 | 19 | 304 | 0.05 | $0.020 |
+| anthropic--claude-haiku-5.5@v8 | 20/20 | 19 | 18 | 315 | 0.05 | $0.020 |
 | anthropic--claude-opus-5.5 | 20/20 | 20 | 15 | 699 | 0.3 | $0.758 |
 | anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 17 | 530 | 0.2 | $0.366 |
@@ -23,6 +24,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.25 | $0.285 |
 | google--gemini-3.8-flash@v6 | 20/20 | 19 | 15 | 695 | 0.25 | $0.291 |
 | google--gemini-3.8-flash@v7 | 20/20 | 19 | 16 | 691 | 0.25 | $0.275 |
+| google--gemini-3.8-flash@v8 | 20/20 | 20 | 18 | 673 | 0.25 | $0.270 |
 | meta-llama--llama-4-maverick | 20/20 | 18 | 15 | 220 | 0.3 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.8 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
@@ -31,6 +33,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 19 | 370 | 0.05 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
 | openai--gpt-6.2-sol@v7 | 20/20 | 20 | 19 | 362 | 0.05 | $0.082 |
+| openai--gpt-6.2-sol@v8 | 20/20 | 20 | 19 | 386 | 0.1 | $0.085 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
@@ -38,6 +41,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v5 | 19/20 | 18 | 16 | 314 | 0.11 | $0.065 |
 | qwen--qwen3.8-flash@v6 | 19/20 | 17 | 17 | 314 | 0 | $0.061 |
 | qwen--qwen3.8-flash@v7 | 20/20 | 19 | 18 | 367 | 0.1 | $0.064 |
+| qwen--qwen3.8-flash@v8 | 20/20 | 18 | 18 | 333 | 0 | $0.062 |
 
 ## Long videos in parts
 
@@ -81,6 +85,9 @@ Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 2
 ### v6 (phase-12/04)
 Same four models and settings as v5, prompt changed by one line (`color` lines chain), $0.46. Without warnings: v6 72 of 80 (Haiku 20, GPT-6.2 Sol 19, Qwen 17, Gemini 16); v5 re-scored with today's compiler 70. Mean tokens 423 → 426 (noise). What 01–03b changed shows in what models write: in the 76 compiling v6 answers, 6 chain colours on one shape, 13 put several show/hide lines on one id and 5 set `op=0` on a shape they fade in; under the phase-11 compiler the last two kinds stayed hidden when the hide came first. Over all earlier short answers, clean 414 → 420 of 474 from re-scoring alone. Remaining warnings are voice overlaps over 0.5 s (D-043).
 
+### v7 (phase-13/03)
+Same four models and settings, prompt with `say +0.3s` in the voice line (and the easing default and "End before the reel." cut), $0.44. Without warnings: 72 of 80 (Haiku 19, GPT-6.2 Sol 19, Qwen 18, Gemini 16); v6 re-scored 71. Mean tokens 426 → 431 (noise). No answer used `say +`: every model timed each voice to the moment its subject appears, as the same line asks first. Answers with a voice overlap: 6 of 78 (v6: 4 of 76); one more late voice than v6 (5 answers in all). One mention in a one-pass prompt does not change how voices are timed; the overlap warning now suggests `say +0.2s`, which is where an agent fixing its scene meets it.
+
 ### Shapes that never show (phase-13/01)
 A per-shape check (never above 2 % opacity during the reel) found 26 saved answers right after phase 12. 22 were fades written as a sequence (`fade x 0s..2.6s 0..0`, then `fade x 2.7s..3.1s 0..1`, or a fade to 0 then `show`): each fade multiplied, so the first held x at 0. With fade/show/hide on one id as one timeline (D-048) 4 remain: three glows with `op=0.1` times a fade to 0.12 (about 1 %) and one 1-px placeholder. v6 clean 72 → 71 (one of those glows).
 
@@ -101,6 +108,8 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - anthropic--claude-haiku-5.5/steps: line 37: voice starts at 2.40s while line 36 speaks until 3.26s; move it to 3.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5/compare: line 38: voice starts at 6.40s while line 37 speaks until 8.66s; move it to 8.9s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v7/steps: line 30: voice starts at 5.70s while line 21 speaks until 6.75s; move it to 7.0s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v8/request: line 18: no object "u"
+- anthropic--claude-haiku-5.5@v8/steps: line 31: voice starts at 5.50s while line 30 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
 - anthropic--claude-opus-5.5/ohm: line 119: voice starts at 10.40s while line 118 speaks until 11.22s; move it to 11.4s or later (or write say +0.2s)
 - anthropic--claude-opus-5.5/login: line 64: voice starts at 3.60s while line 59 speaks until 4.65s; move it to 4.8s or later (or write say +0.2s)
 - anthropic--claude-opus-5.5/request: line 81: voice starts at 5.00s while line 56 speaks until 5.73s; move it to 5.9s or later (or write say +0.2s)
@@ -144,6 +153,8 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - google--gemini-3.8-flash@v7/request: line 77: voice starts at 4.60s while line 73 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v7/compare: line 20: fade needs an id and a time
 - google--gemini-3.8-flash@v7/timeline: line 65: voice starts at 2.80s while line 64 speaks until 4.14s; move it to 4.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v8/ohm: line 89: voice starts at 6.60s while line 86 speaks until 7.60s; move it to 7.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v8/request: line 53: voice starts at 2.80s while line 49 speaks until 4.14s; move it to 4.3s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
@@ -174,6 +185,7 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v6/request: line 44: voice starts at 4.00s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v7/request: line 43: voice starts at 6.00s while line 42 speaks until 7.06s; move it to 7.3s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v8/request: line 43: voice starts at 2.65s while line 42 speaks until 3.43s; move it to 3.6s or later (or write say +0.2s)
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
@@ -191,6 +203,8 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - qwen--qwen3.8-flash@v6/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v7/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v7/steps: line 34: voice starts at 2.10s while line 33 speaks until 2.70s; move it to 2.9s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v8/ohm: line 26: fade needs an id and a time
+- qwen--qwen3.8-flash@v8/steps: no reel line in the answer
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-18/01-eval-v8](steps/phase-18/01-eval-v8.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-18/02-newest-run](steps/phase-18/02-newest-run.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 
 ## Phases
@@ -41,7 +41,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-eval-v8](steps/phase-18/01-eval-v8.md) | pending | |
+| [01-eval-v8](steps/phase-18/01-eval-v8.md) | done | HASH |
 | [02-newest-run](steps/phase-18/02-newest-run.md) | pending | |
 | [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | pending | |
 
@@ -56,6 +56,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-18/01-eval-v8 — done (HASH)
+- What exists: evals/responses/*@v8 (80 answers), bench/EVAL.md and bench/WARNINGS.md rewritten, evals/NOTES.md "v8".
+- Result: 77/80 compile, 73 clean (v7 78/72); 427 tokens a scene. No regression from the trimmed prompt; no answer used `trend=` (no brief asks for one).
+- Run: a full four-model run takes > 30 min (Qwen thinks long): start it in the background and rerun the same command for the rest. Next step will use: tools/models-page.mjs `TAG`, tools/readme-numbers.mjs `clean()`.
+- Left: none.
+
 ### phase-17/03-phase17-gate — done (b932432)
 - What exists: report docs/reports/2026-12-17-phase-17.md, 0.18.0, phase-18 step files (eval v8, pages on v8, gate).
 - Next step will use: tools/eval.mjs `--live --tag v8`, tools/warning-counts.mjs, tools/svg-check.mjs, tools/models-page.mjs `TAG`.
@@ -65,9 +71,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: chart `trend=` (src/parse.js `chartParts`, D-051), draw on dashed shapes via mask (src/compile.js `render`, D-052), tools/svg-check.mjs (`repeatedAttribute`, check.sh, CI), frozen edit bases evals/edit-bases/, cases trend-q5/trend-orange, prompt 1,299 tokens.
 - Result: trend-q5 judged 5,5,5,5 (data-q5 was 2,2,2,3). 18 saved scenes that never opened now do. Spend $9.36.
 - Next step will use: bench/EDIT.md, evals/EDIT-NOTES.md for the report. Left: none.
-
-### phase-17/01-edit-judge — done (301251f)
-- What exists: tools/edit-judge.mjs (Sonnet 5.5, 4 frames, `follow` 1–5 + cause), evals/edits/*/<id>.judge.json, judge columns and causes in bench/EDIT.md (edit-eval `scoreAll()` reads them), notes by hand in evals/EDIT-NOTES.md.
-- Result: 32/48 score 5, 8 ≤ 3: data-q5 arrow by fixed points (4, all models), flow-voice case contradicts its scene (3, my case), stale "three languages" (1).
-- Next step will use: the data-q5 answers, src/compile.js chart layout. Open: flow-voice request could be reworded (would need new answers).
-- Left: none.

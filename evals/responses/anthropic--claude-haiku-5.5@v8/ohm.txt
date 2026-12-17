@@ -1,0 +1,77 @@
+```
+reel 640x360 14s bg=#0e1726 poster=11 sub=words audio=speech
+
+text title 320,45 "Ohm's law" size=26 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+
+line w1 120,110 290,110 stroke=#8aa4c8 width=4 cap=round
+line w2 350,110 520,110 stroke=#8aa4c8 width=4 cap=round
+line w3 520,110 520,250 stroke=#8aa4c8 width=4 cap=round
+line w4 520,250 120,250 stroke=#8aa4c8 width=4 cap=round
+line w5 120,250 120,210 stroke=#8aa4c8 width=4 cap=round
+line w6 120,150 120,110 stroke=#8aa4c8 width=4 cap=round
+
+rect bat 106,150 28x60 r=3 fill=#f5c542
+text bp 120,142 "+" size=16 weight=700 anchor=middle fill=#ffffff
+text bm 120,228 "-" size=16 weight=700 anchor=middle fill=#ffffff
+text vl 84,190 "9 V" size=18 anchor=end fill=#f5c542
+
+rect res 290,100 60x20 r=4 fill=#e06c75
+text rl 320,90 "R" size=18 weight=700 anchor=middle fill=#e06c75
+
+fade w1,w2,w3,w4,w5,w6 0s..0.6s stagger=0.1
+fade bat,res 0s..0.6s
+fade vl,rl,bp,bm 0s..0.6s
+
+# current dots, top wire (left to right)
+circle a1 130,110 4 fill=#7ee787
+circle a2 130,110 4 fill=#7ee787
+circle a3 130,110 4 fill=#7ee787
+circle a4 130,110 4 fill=#7ee787
+hide a1 0s
+hide a2 0s
+hide a3 0s
+hide a4 0s
+show a1 4.6s
+move a1 4.6s..6.2s from=0,0 to=380,0
+hide a1 6.3s
+show a2 5.2s
+move a2 5.2s..6.8s from=0,0 to=380,0
+hide a2 6.9s
+show a3 5.8s
+move a3 5.8s..7.4s from=0,0 to=380,0
+hide a3 7.5s
+show a4 6.4s
+move a4 6.4s..8.0s from=0,0 to=380,0
+hide a4 8.1s
+
+# current dots, bottom wire (right to left)
+circle b1 520,250 4 fill=#7ee787
+circle b2 520,250 4 fill=#7ee787
+circle b3 520,250 4 fill=#7ee787
+circle b4 520,250 4 fill=#7ee787
+hide b1 0s
+hide b2 0s
+hide b3 0s
+hide b4 0s
+show b1 4.6s
+move b1 4.6s..6.2s from=0,0 to=-380,0
+hide b1 6.3s
+show b2 5.2s
+move b2 5.2s..6.8s from=0,0 to=-380,0
+hide b2 6.9s
+show b3 5.8s
+move b3 5.8s..7.4s from=0,0 to=-380,0
+hide b3 7.5s
+show b4 6.4s
+move b4 6.4s..8.0s from=0,0 to=-380,0
+hide b4 8.1s
+
+# Ohm's law equation
+text eq 320,195 "V = I × R" size=36 weight=700 anchor=middle fill=#7ee787
+fade eq 9.2s..10s
+
+say 0.5s "Ohm's law links three things: voltage, current and resistance."
+say 4.6s "Current flows from the battery, through the resistor, and back."
+say 9.2s "Voltage equals current times resistance. V equals I times R."
+```

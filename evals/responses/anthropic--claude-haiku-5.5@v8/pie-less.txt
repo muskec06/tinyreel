@@ -1,0 +1,13 @@
+```
+reel 640x360 8s bg=#0e1726 poster=7 audio=speech
+text title 320,80 "Water use" size=26 weight=700 anchor=middle fill=#e6edf7
+rect track 120,150 400x40 r=8 fill=#1d2b4a
+rect bar 120,150 280x40 r=8 fill=#3ba3ff
+fade track 0s..0.5s
+scale bar 0.5s..3.5s 0..1 axis=x origin=120,170 ease=inout
+text pct 320,230 "70%" size=32 weight=700 anchor=middle fill=#e6edf7
+fade pct 3.4s..4s
+text cap 320,275 "used for farming" size=18 anchor=middle fill=#9fb3c8
+fade cap 3.6s..4.2s
+say 0.5s "Seventy percent of the world's water is used for farming."
+```

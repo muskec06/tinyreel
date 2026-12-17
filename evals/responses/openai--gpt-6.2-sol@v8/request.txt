@@ -1,0 +1,45 @@
+reel 640x360 8s bg=#0e1726 poster=4.5 sub=words audio=speech
+text title 320,55 "There and Back" size=30 weight=700 anchor=middle fill=#f4f8ff
+line link1 141,158 279,158 stroke=#344862 width=2 dash=4,6
+line link2 361,158 499,158 stroke=#344862 width=2 dash=4,6
+circle userbg 100,158 38 fill=#1b2b43 stroke=#436080 width=2
+circle serverbg 320,158 38 fill=#1b2b43 stroke=#436080 width=2
+circle dbbg 540,158 38 fill=#1b2b43 stroke=#436080 width=2
+icon user 100,158 user size=38 stroke=#f4f8ff
+icon server 320,158 server size=38 stroke=#f4f8ff
+icon db 540,158 database size=38 stroke=#f4f8ff
+text userlabel 100,225 "User" size=17 anchor=middle fill=#cfddf0
+text serverlabel 320,225 "Server" size=17 anchor=middle fill=#cfddf0
+text dblabel 540,225 "Database" size=17 anchor=middle fill=#cfddf0
+text outbound 320,277 "REQUEST →" size=16 weight=700 anchor=middle fill=#62dcff
+text inbound 320,277 "← RESPONSE" size=16 weight=700 anchor=middle fill=#7ff0b6
+circle packet 141,158 7 fill=#62dcff
+circle reply 499,158 7 fill=#7ff0b6
+fade outbound 0.3s..0.6s 0..1
+hide outbound 4.25s
+fade inbound 4.25s..4.5s 0..1
+fade packet 0.55s..0.7s 0..1
+move packet 0.7s..1.85s from=0,0 to=138,0 ease=inout
+hide packet 1.85s
+show packet 2.55s
+move packet 2.54s..2.55s from=138,0 to=220,0
+move packet 2.55s..3.75s from=220,0 to=358,0 ease=inout
+hide packet 3.75s
+fade reply 4.35s..4.5s 0..1
+move reply 4.5s..5.55s from=0,0 to=-138,0 ease=inout
+hide reply 5.55s
+show reply 6.05s
+move reply 6.04s..6.05s from=-138,0 to=-220,0
+move reply 6.05s..7.35s from=-220,0 to=-358,0 ease=inout
+hide reply 7.35s
+color serverbg 1.85s..2.1s #1b2b43>#23506a
+color serverbg 2.55s..2.85s #23506a>#1b2b43
+color dbbg 3.75s..4s #1b2b43>#23506a
+color dbbg 4.5s..4.8s #23506a>#1b2b43
+color serverbg 5.55s..5.8s #1b2b43>#215140
+color serverbg 6.05s..6.35s #215140>#1b2b43
+color userbg 7.35s..7.6s #1b2b43>#215140
+say 0.25s "The user sends a request to the server."
+say 2.65s "The server queries the database."
+say 4.45s "The database sends data back."
+say 6.05s "The server replies to the user."

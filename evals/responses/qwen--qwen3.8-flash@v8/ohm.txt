@@ -1,0 +1,26 @@
+reel 640x360 11s bg=#0e1726 poster=3 sub=words audio=speech
+
+path wire "M120 120 L520 120 L520 240 L120 240 L120 120" stroke=#5f7fa6 width=4 fill=none
+rect batt 90,150 60x60 r=10 fill=#1d2b4a stroke=#4f6ea8 width=3
+text battLabel 120,180 "V" anchor=middle size=22 weight=700 fill=#ffd166
+rect res 280,100 80x40 r=8 fill=#1d2b4a op=0.8 stroke=#4f6ea8 width=3
+text resLabel 320,88 "R" anchor=middle size=20 weight=700 fill=#8fb8ff
+
+text eq 320,45 "V = I × R" anchor=middle size=30 weight=700 fill=#e6edf7
+icon dir 480,120 arrow-right size=28 stroke=#7ee081
+text iLabel 480,150 "I" anchor=middle size=18 weight=700 fill=#7ee081
+text capV 120,275 "voltage" anchor=middle size=16 fill=#ffd166
+text capR 320,75 "resistance" anchor=middle size=16 fill=#8fb8ff
+text capI 480,95 "current" anchor=middle size=16 fill=#7ee081
+
+circle d1 120,120 4 fill=#7ee081
+circle d2 120,120 4 fill=#7ee081
+circle d3 120,120 4 fill=#7ee081
+circle d4 120,120 4 fill=#7ee081
+
+draw wire 0s..1.2s ease=linear
+scale batt 0.2s..0.8s 0..1 ease=back
+scale res 0.6s..1.2s 0..1 ease=back
+fade battLabel 0.8s..1.3s 1
+fade resLabel 1.2s..1.7s 1
+fade eq

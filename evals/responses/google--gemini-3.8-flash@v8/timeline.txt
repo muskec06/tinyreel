@@ -1,0 +1,54 @@
+```
+reel 640x360 6.5s bg=#0b1120 poster=5 sub=words
+
+text title 320,70 "COMPANY TIMELINE" size=14 weight=700 fill=#38bdf8 anchor=middle
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-10
+
+# Base timeline axis
+line axis 110,180 530,180 stroke=#1e293b width=4 cap=round
+line prog 110,180 530,180 stroke=#38bdf8 width=4 cap=round
+draw prog 0.5s..4.5s
+
+# 2020 - Launch
+circle glow1 160,180 20 fill=#38bdf8 op=0.25
+circle dot1 160,180 9 fill=#38bdf8 stroke=#0b1120 width=3
+text y1 160,140 "2020" size=22 weight=700 fill=#f8fafc anchor=middle
+text l1 160,220 "Launch" size=15 weight=500 fill=#94a3b8 anchor=middle
+
+scale dot1,glow1 0.8s..1.1s 0..1 ease=back
+fade glow1 0.8s..1.1s 0..0.25
+fade y1,l1 0.8s..1.1s
+move y1 0.8s..1.1s from=0,10
+move l1 0.8s..1.1s from=0,-10
+sfx 0.8s pop
+say 0.8s "2020: The initial launch."
+
+# 2022 - Expansion
+circle glow2 320,180 20 fill=#818cf8 op=0.25
+circle dot2 320,180 9 fill=#818cf8 stroke=#0b1120 width=3
+text y2 320,140 "2022" size=22 weight=700 fill=#f8fafc anchor=middle
+text l2 320,220 "Expansion" size=15 weight=500 fill=#94a3b8 anchor=middle
+
+scale dot2,glow2 2.4s..2.7s 0..1 ease=back
+fade glow2 2.4s..2.7s 0..0.25
+fade y2,l2 2.4s..2.7s
+move y2 2.4s..2.7s from=0,10
+move l2 2.4s..2.7s from=0,-10
+sfx 2.4s pop
+say 2.4s "2022: Rapid market expansion."
+
+# 2024 - Global Scale
+circle glow3 480,180 20 fill=#34d399 op=0.25
+circle dot3 480,180 9 fill=#34d399 stroke=#0b1120 width=3
+text y3 480,140 "2024" size=22 weight=700 fill=#f8fafc anchor=middle
+text l3 480,220 "Global Scale" size=15 weight=500 fill=#94a3b8 anchor=middle
+
+scale dot3,glow3 4.0s..4.3s 0..1 ease=back
+fade glow3 4.0s..4.3s 0..0.25
+fade y3,l3 4.0s..4.3s
+move y3 4.0s..4.3s from=0,10
+move l3 4.0s..4.3s from=0,-10
+sfx 4.0s success
+say 4.0s "2024: Scaling to a global audience."
+```

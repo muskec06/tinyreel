@@ -1,0 +1,30 @@
+```
+reel 640x360 10s bg=#0f111a poster=6
+
+rect win 105,30 430x240 r=10 fill=#1e1e2e stroke=#313244 width=1
+circle dot1 125,48 4 fill=#f38ba8
+circle dot2 137,48 4 fill=#f9e2af
+circle dot3 149,48 4 fill=#a6e3a0
+text title 320,52 "main.py" size=11 fill=#6c7086 anchor=middle font=mono
+
+fade win,dot1,dot2,dot3,title 0s..0.5s
+move win,dot1,dot2,dot3,title 0s..0.5s from=0,15
+
+code l1 125,88 "fruits = [\"apple\", \"banana\", \"pear\"]" size=13 fill=#cdd6f4 font=mono
+code l2 125,114 "total = len(fruits)" size=13 fill=#cdd6f4 font=mono
+code l3 125,140 "print(f\"Total: {total}\")" size=13 fill=#cdd6f4 font=mono
+
+type l1 0.6s..2.0s cursor
+type l2 2.1s..3.2s cursor
+type l3 3.3s..4.7s cursor
+
+rect term 125,178 390x44 r=6 fill=#11111b stroke=#313244 width=1
+text prompt 140,205 ">" size=13 fill=#89b4fa font=mono weight=700
+text out 160,205 "Total: 3" size=13 fill=#a6e3a0 font=mono weight=700
+
+fade term,prompt,out 4.9s..5.2s
+scale term,prompt,out 4.9s..5.2s 0.95..1 ease=out
+sfx 4.9s chime
+
+say 5.2s "The len function counts the three list items, so it prints: Total: 3."
+```

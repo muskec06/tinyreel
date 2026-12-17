@@ -1,0 +1,12 @@
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+rect card 220,120 200x110 r=18 fill=#1d2b4a
+move card 0s..0.7s from=0,50 ease=out
+fade card 0s..0.5s
+circle disc 320,175 46 fill=#122419 stroke=#7ee787 width=3 op=0
+fade disc 2.8s..3.1s 1
+scale disc 2.8s..3.1s 0.8 ease=back
+path check 274,175 "M0 0 L20 20 L50 -25" fill=none stroke=#7ee787 width=10 cap=round join=round
+draw check 3s..3.75s ease=inout
+notes 0.25s C4,E4,G4,C5 0.25 wave=bell vol=0.8
+notes 1.8s E5,G5,C6 0.2 wave=bell vol=0.8
+sfx 3.1s success vol=0.8

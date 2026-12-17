@@ -1,0 +1,21 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=words
+text title 320,62 "Which plan fits?" size=30 weight=700 anchor=middle fill=#f4f7ff
+rect cardA 48,105 254x170 r=16 fill=#1c2940 stroke=#52647f width=2
+rect cardB 338,105 254x170 r=16 fill=#123632 stroke=#46dfb1 width=2
+rect glowB 332,99 266x182 r=21 fill=none stroke=#46dfb1 width=4
+text titleA 72,153 "Plan A" size=27 weight=700 fill=#f4f7ff
+text titleB 362,153 "Plan B" size=27 weight=700 fill=#f4f7ff
+text timeA 72,202 "4 weeks" size=22 weight=700 fill=#f4f7ff
+text timeB 362,202 "2 weeks" size=22 weight=700 fill=#a3ffe0
+text costA 72,241 "Same cost" size=17 fill=#b8c6db
+text costB 362,241 "Same cost" size=17 fill=#b8c6db
+icon checkB 552,144 check size=26 stroke=#46dfb1
+fade title,cardA,cardB,titleA,titleB,timeA,timeB,costA,costB 0s..0.5s
+hide glowB 0s
+hide checkB 0s
+show glowB 2.4s
+show checkB 2.4s
+pulse glowB 2.4s..7.8s period=1.3 min=0.25
+sfx 2.4s chime vol=0.2
+say 0.6s "Both plans cost the same."
+say 2.5s "Plan B is the better choice: it gets us there two weeks sooner." rate=178

@@ -1,0 +1,27 @@
+```
+reel 640x360 5s bg=#0b0f19 poster=3
+
+# Background glow
+circle glow 320,180 180 fill=#ef4444 op=0.08
+fade glow 0s..1s
+
+# Heading
+text thanks 320,135 "Thanks for watching" anchor=middle size=32 weight=700 fill=#ffffff
+move thanks 0.3s..1s from=0,-20 ease=out
+fade thanks 0.3s..0.9s
+
+# Subscribe Button
+rect btn 225,185 190x52 r=26 fill=#ef4444
+text label 320,217 "SUBSCRIBE" anchor=middle size=16 weight=700 fill=#ffffff in=btn
+
+# Button entrance
+move btn 0.7s..1.4s from=0,35 ease=back
+fade btn 0.7s..1.2s
+
+# Bounce with whoosh
+sfx 2.2s whoosh
+scale btn 2.2s..2.5s 1.2 ease=out
+sfx 2.5s pop
+scale btn 2.5s..2.9s 1 ease=back
+color btn 2.5s #ef4444>#dc2626
+```

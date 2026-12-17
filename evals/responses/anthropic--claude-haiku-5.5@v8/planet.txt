@@ -1,0 +1,16 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=music
+text title 320,50 "One orbit" size=22 anchor=middle fill=#cfe3ff
+circle orbit 320,180 120 fill=none stroke=#2a3c5c width=1.5 dash=4,6
+circle glow 320,180 56 fill=#f5c04a op=0.2
+circle sun 320,180 40 fill=#f5c04a
+circle planet 440,180 12 fill=#5ab0ff
+spin planet 0s..8s 360 origin=320,180 ease=linear
+fade glow 0s..0.8s
+fade sun 0s..0.8s
+fade planet 0s..0.5s
+fade orbit 0s..1s
+fade title 0s..1s
+sub 0s..8s "A small planet circles its sun."
+notes 0s C5,E5,G5,-,A5,G5,E5,-,D5,F5,A5,-,G5,E5,C5,- 0.5 wave=tri vol=0.3
+```

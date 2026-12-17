@@ -1,0 +1,30 @@
+reel 640x360 7s bg=#0e1726 poster=5.5 sub=words audio=speech
+text title 40,61 "Get started" size=32 weight=700 fill=#f4f7ff
+text eyebrow 41,89 "YOUR FIRST THREE STEPS" size=12 weight=700 fill=#a4bad5
+
+rect step1 40,119 176x169 r=16 fill=#1d2b4a
+circle badge1 70,149 15 fill=#8be6ce in=step1
+text num1 70,155 "1" size=17 weight=700 anchor=middle fill=#0e1726 in=step1
+text head1 55,204 "Create an account" size=16 weight=700 fill=#f4f7ff in=step1
+text desc1 55,231 "Sign up with your email." size=13 fill=#bbcbe1 in=step1
+fade step1 0.5s..0.9s
+move step1 0.5s..0.9s from=0,16 ease=out
+say 0.9s "Sign up with your email."
+
+rect step2 232,119 176x169 r=16 fill=#1d2b4a
+circle badge2 262,149 15 fill=#9fc1ff in=step2
+text num2 262,155 "2" size=17 weight=700 anchor=middle fill=#0e1726 in=step2
+text head2 247,204 "Set up your profile" size=16 weight=700 fill=#f4f7ff in=step2
+text desc2 247,231 "Add your name." size=13 fill=#bbcbe1 in=step2
+fade step2 2.7s..3.1s
+move step2 2.7s..3.1s from=0,16 ease=out
+say 3.1s "Add your name."
+
+rect step3 424,119 176x169 r=16 fill=#1d2b4a
+circle badge3 454,149 15 fill=#d4b8ff in=step3
+text num3 454,155 "3" size=17 weight=700 anchor=middle fill=#0e1726 in=step3
+text head3 439,204 "Start exploring" size=16 weight=700 fill=#f4f7ff in=step3
+text desc3 439,231 "Take a quick tour." size=13 fill=#bbcbe1 in=step3
+fade step3 4.5s..4.9s
+move step3 4.5s..4.9s from=0,16 ease=out
+say 4.9s "Take a quick tour."

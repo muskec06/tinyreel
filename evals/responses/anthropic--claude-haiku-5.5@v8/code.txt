@@ -1,0 +1,12 @@
+```
+reel 640x360 10s bg=#0e1726 audio=speech
+text l1 60,120 "x = 3" size=22 font=mono fill=#e6edf7 anchor=start
+type l1 0.5s..1.8s cursor
+text l2 60,160 "y = 4" size=22 font=mono fill=#e6edf7 anchor=start
+type l2 2s..3.2s cursor
+text l3 60,200 "print(x * y)" size=22 font=mono fill=#e6edf7 anchor=start
+type l3 3.5s..5s cursor
+text out 60,260 "12" size=28 weight=700 font=mono fill=#7ee787 anchor=start
+fade out 6s..6.6s
+say 5.5s "This code multiplies x by y and prints twelve."
+```

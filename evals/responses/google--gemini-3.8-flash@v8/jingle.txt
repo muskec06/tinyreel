@@ -1,0 +1,42 @@
+```reel
+reel 640x360 4s bg=#0a0f1d poster=2.5 audio=music
+
+# Sound: ascending melody leading into resolution chime
+notes 0.2s C4,E4,G4,B4 0.3 wave=bell
+notes 1.5s C5+E5+G5 0.8 wave=bell
+sfx 1.8s success
+
+# Ascending sound bars matching the melody
+rect bar1 268,130 14x30 r=7 fill=#38bdf8
+rect bar2 298,115 14x60 r=7 fill=#60a5fa
+rect bar3 328,100 14x90 r=7 fill=#818cf8
+rect bar4 358,85 14x120 r=7 fill=#a855f7
+
+scale bar1 0.2s..0.5s 0..1 ease=back
+scale bar2 0.5s..0.8s 0..1 ease=back
+scale bar3 0.8s..1.1s 0..1 ease=back
+scale bar4 1.1s..1.4s 0..1 ease=back
+fade bar1,bar2,bar3,bar4 1.4s..1.6s 0
+
+# Green resolution glow
+circle glow 320,135 80 fill=#22c55e op=0
+fade glow 1.7s..2.0s 0.25
+scale glow 1.7s..2.5s 0.7..1.3 ease=out
+fade glow 2.0s..3.0s 0
+
+# Checkmark badge & path
+circle badge 320,135 52 fill=#0f231e stroke=#22c55e width=3 op=0
+fade badge 1.5s..1.8s
+scale badge 1.5s..1.8s 0..1 ease=back
+
+path check "M298 135 L314 151 L344 120" fill=none stroke=#22c55e width=6 cap=round join=round
+show check 1.8s
+draw check 1.8s..2.4s ease=out
+
+# Confirmation label
+text label 320,225 "Complete" size=22 weight=700 fill=#f8fafc anchor=middle op=0
+text sub 320,250 "All tasks verified" size=13 fill=#64748b anchor=middle op=0
+
+fade label,sub 2.0s..2.4s
+move label,sub 2.0s..2.4s from=0,12
+```

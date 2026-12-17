@@ -1,0 +1,36 @@
+```
+reel 640x360 12s bg=#0e1726 poster=10 sub=words audio=speech
+
+# cards
+rect cardA 120,90 180x170 r=12 fill=#1d2b4a
+rect cardB 340,90 180x170 r=12 fill=#1d2b4a
+rect hl 336,86 188x178 r=16 fill=none stroke=#ffd166 width=3
+hide hl 0s
+show hl 5.4s
+pulse hl 5.4s..12s period=1 min=0.4
+
+# Plan A
+text titleA 210,130 "Plan A" size=22 weight=700 anchor=middle fill=#e6edf7
+text a1 150,175 "Low upfront cost" size=16 anchor=start fill=#c9d4e5
+text a2 150,205 "Manual setup" size=16 anchor=start fill=#c9d4e5
+text a3 150,235 "Limited support" size=16 anchor=start fill=#c9d4e5
+
+# Plan B
+text titleB 430,130 "Plan B" size=22 weight=700 anchor=middle fill=#ffffff
+text b1 370,175 "Automatic setup" size=16 anchor=start fill=#e6edf7
+text b2 370,205 "24/7 support" size=16 anchor=start fill=#e6edf7
+text b3 370,235 "Scales with you" size=16 anchor=start fill=#e6edf7
+
+# motion
+fade cardA,cardB 0s..0.5s
+move cardA 0s..0.6s from=-20,0
+move cardB 0s..0.6s from=20,0
+fade titleA,a1,a2,a3 0.4s..0.8s stagger=0.15
+fade titleB,b1,b2,b3 0.6s..1s stagger=0.15
+fade cardA 5.4s..5.9s 0.6
+color titleB 5.4s #ffffff>#ffd166
+
+# voice
+say 0.5s "Plan A is cheaper to start, but you set it up by hand."
+say +0.3s "Plan B is our pick: it sets itself up and supports you around the clock."
+```

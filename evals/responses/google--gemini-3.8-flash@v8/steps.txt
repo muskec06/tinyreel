@@ -1,0 +1,64 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=5 sub=words
+
+# Header
+text header 320,42 "GET STARTED IN THREE STEPS" size=12 weight=700 fill=#64748b anchor=middle font=mono
+fade header 0.2s..0.7s
+move header 0.2s..0.7s from=0,-10
+
+# Card 1
+rect c1 50,72 160x205 r=16 fill=#131d31 stroke=#1e293b width=1.5
+circle b1 130,112 16 fill=#2563eb
+text n1 130,118 "1" size=15 weight=700 fill=#ffffff anchor=middle
+icon i1 130,160 user size=30 stroke=#60a5fa width=2
+text t1 130,210 "Create Account" size=13 weight=700 fill=#f8fafc anchor=middle
+text s1 130,230 "Sign up in seconds" size=10 fill=#94a3b8 anchor=middle
+
+# Connector 1
+icon arr1 225,175 arrow-right size=16 stroke=#475569 width=2
+
+# Card 2
+rect c2 240,72 160x205 r=16 fill=#131d31 stroke=#1e293b width=1.5
+circle b2 320,112 16 fill=#7c3aed
+text n2 320,118 "2" size=15 weight=700 fill=#ffffff anchor=middle
+icon i2 320,160 server size=30 stroke=#c084fc width=2
+text t2 320,210 "Connect Tools" size=13 weight=700 fill=#f8fafc anchor=middle
+text s2 320,230 "Sync your workspace" size=10 fill=#94a3b8 anchor=middle
+
+# Connector 2
+icon arr2 415,175 arrow-right size=16 stroke=#475569 width=2
+
+# Card 3
+rect c3 430,72 160x205 r=16 fill=#131d31 stroke=#1e293b width=1.5
+circle b3 510,112 16 fill=#059669
+text n3 510,118 "3" size=15 weight=700 fill=#ffffff anchor=middle
+icon i3 510,160 check size=30 stroke=#34d399 width=2.5
+text t3 510,210 "Start Building" size=13 weight=700 fill=#f8fafc anchor=middle
+text s3 510,230 "You are ready to launch" size=10 fill=#94a3b8 anchor=middle
+
+# Step 1 entrance
+sfx 0.8s pop
+fade c1,b1,n1,i1,t1,s1 0.8s..1.2s
+move c1,b1,n1,i1,t1,s1 0.8s..1.3s from=0,35 ease=back
+say 1.0s "First, create your account."
+
+# Arrow 1
+fade arr1 2.3s..2.6s
+move arr1 2.3s..2.6s from=-10,0
+
+# Step 2 entrance
+sfx 2.7s pop
+fade c2,b2,n2,i2,t2,s2 2.7s..3.1s
+move c2,b2,n2,i2,t2,s2 2.7s..3.2s from=0,35 ease=back
+say 2.9s "Next, connect your workspace tools."
+
+# Arrow 2
+fade arr2 4.3s..4.6s
+move arr2 4.3s..4.6s from=-10,0
+
+# Step 3 entrance
+sfx 4.7s success
+fade c3,b3,n3,i3,t3,s3 4.7s..5.1s
+move c3,b3,n3,i3,t3,s3 4.7s..5.2s from=0,35 ease=back
+say 4.9s "And third, you are ready to start building!"
+```

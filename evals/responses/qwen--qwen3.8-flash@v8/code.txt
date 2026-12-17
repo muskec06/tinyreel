@@ -1,0 +1,11 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+rect card 80,80 480x150 r=14 fill=#17253d stroke=#2a3f66 width=2
+move card 0s..0.6s from=0,30 ease=out
+fade card 0s..0.5s
+code py 105,100 "greeting = \"Hello\"\nname = \"Ada\"\nprint(greeting + \", \" + name)" size=18 lh=1.6 fill=#dce6f2
+type py 0.6s..3.6s cursor
+say 3.8s "It prints Hello, Ada."
+text out 320,260 "Hello, Ada" size=28 weight=700 anchor=middle fill=#7ee787
+move out 5.6s..6.1s from=0,12 ease=out
+fade out 5.6s..6.1s
+sfx 5.6s chime

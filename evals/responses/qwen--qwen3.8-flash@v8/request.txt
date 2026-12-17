@@ -1,0 +1,43 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,58 "Request Flow" size=28 weight=700 anchor=middle fill=#e2e8f0
+icon user 110,175 user size=54 stroke=#7dd3fc width=3
+icon server 320,175 server size=64 stroke=#a78bfa width=3
+icon db 530,175 database size=58 stroke=#34d399 width=3
+text userLabel 110,230 "User" size=18 anchor=middle fill=#cbd5e1
+text serverLabel 320,250 "Server" size=18 anchor=middle fill=#cbd5e1
+text dbLabel 530,240 "Database" size=18 anchor=middle fill=#cbd5e1
+line req 145,175 285,175 stroke=#475569 width=4
+line query 360,175 500,175 stroke=#475569 width=4
+line result1 500,215 360,215 stroke=#34d399 width=4
+line result2 285,215 145,215 stroke=#34d399 width=4
+circle packet 145,175 r=8 fill=#fbbf24 op=0
+text done 320,300 "Response delivered" size=20 anchor=middle fill=#34d399 op=0
+
+fade title,user,server,db,userLabel,serverLabel,dbLabel,req,query,result1,result2 0s..0.7s stagger=0.08
+fade packet 0.6s..0.9s
+fade done 5.8s..6.4s
+
+say 0.5s "A user request goes to the server."
+say 3.5s "It asks the database, then returns the answer."
+
+sfx 0.8s pop
+sfx 1.6s click
+sfx 2.8s beep
+sfx 4.3s click
+sfx 5.8s success
+
+draw req 0.8s..1.6s ease=inout
+draw query 2.0s..2.8s ease=inout
+draw result1 3.5s..4.3s ease=inout
+draw result2 5.0s..5.8s ease=inout
+
+move packet 0.8s..1.6s from=0,0 to=140,0 ease=inout
+move packet 2.0s..2.8s from=140,0 to=355,0 ease=inout
+move packet 3.5s..4.3s from=355,0 to=215,40 ease=inout
+move packet 5.0s..5.8s from=215,40 to=0,40 ease=inout
+fade packet 5.9s..6.3s 0
+
+color server 1.6s..1.9s #a78bfa>#f0abfc prop=stroke
+color db 2.8s..3.1s #34d399>#6ee7b7 prop=stroke
+color server 4.3s..4.6s #f0abfc>#a78bfa prop=stroke
+color user 5.8s..6.1s #7dd3fc>#34d399 prop=stroke

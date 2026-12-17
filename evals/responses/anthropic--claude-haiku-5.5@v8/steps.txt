@@ -1,0 +1,33 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 sub=words
+text head 320,44 "Get started in three steps" size=20 weight=700 anchor=middle fill=#ffffff
+
+rect c1 50,80 160x150 r=12 fill=#1d2b4a
+circle n1 130,108 16 fill=#3b82f6
+text n1t 130,114 "1" size=16 weight=700 anchor=middle fill=#ffffff in=c1
+text h1 130,156 "Create profile" size=15 weight=700 anchor=middle fill=#ffffff in=c1
+text d1 130,184 "Add your name and photo" size=12 anchor=middle fill=#9fb3d1 in=c1
+
+rect c2 240,80 160x150 r=12 fill=#1d2b4a
+circle n2 320,108 16 fill=#3b82f6
+text n2t 320,114 "2" size=16 weight=700 anchor=middle fill=#ffffff in=c2
+text h2 320,156 "Invite your team" size=15 weight=700 anchor=middle fill=#ffffff in=c2
+text d2 320,184 "Send links by email" size=12 anchor=middle fill=#9fb3d1 in=c2
+
+rect c3 430,80 160x150 r=12 fill=#1d2b4a
+circle n3 510,108 16 fill=#3b82f6
+text n3t 510,114 "3" size=16 weight=700 anchor=middle fill=#ffffff in=c3
+text h3 510,156 "Start a project" size=15 weight=700 anchor=middle fill=#ffffff in=c3
+text d3 510,184 "Pick a template to begin" size=12 anchor=middle fill=#9fb3d1 in=c3
+
+move c1 0.5s..1.2s from=0,20
+fade c1,n1,n1t,h1,d1 0.5s..1.0s
+move c2 2.5s..3.2s from=0,20
+fade c2,n2,n2t,h2,d2 2.5s..3.0s
+move c3 4.5s..5.2s from=0,20
+fade c3,n3,n3t,h3,d3 4.5s..5.0s
+
+say 0.5s "Step one: add your name and photo."
+say 3.0s "Step two: invite your team by email."
+say 5.5s "Step three: pick a template to begin."
+```

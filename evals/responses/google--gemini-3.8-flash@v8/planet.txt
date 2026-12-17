@@ -1,0 +1,31 @@
+```reel
+reel 640x360 8s bg=#060913 audio=music poster=4
+
+circle star1 80,70 1.5 fill=#ffffff op=0.5
+circle star2 140,260 1.2 fill=#ffffff op=0.4
+circle star3 540,90 1.8 fill=#ffffff op=0.6
+circle star4 490,280 1.4 fill=#ffffff op=0.5
+circle star5 220,50 1 fill=#ffffff op=0.3
+circle star6 580,210 1.2 fill=#ffffff op=0.4
+
+pulse star1 0s..8s period=2.5 min=0.2
+pulse star3 0.5s..8s period=3 min=0.3
+pulse star4 1s..8s period=2 min=0.2
+
+circle sunglow2 320,180 54 fill=#ffaa00 op=0.15
+circle sunglow1 320,180 40 fill=#ff7700 op=0.3
+circle orbit 320,180 110 fill=none stroke=#4a607a op=0.25 dash=4,6
+circle sun 320,180 26 fill=#ffbb33
+
+pulse sunglow1 0s..8s period=3 min=0.18
+pulse sunglow2 0s..8s period=3 min=0.08
+
+circle planet 320,70 8 fill=#4da6ff stroke=#2060aa width=1.5
+circle atmosphere 320,70 10 fill=none stroke=#80c8ff op=0.4
+
+spin planet 0s..8s 360 origin=320,180 ease=linear
+spin atmosphere 0s..8s 360 origin=320,180 ease=linear
+
+notes 0s C4,-,E4,-,G4,-,B4,- 1 wave=bell vol=0.35
+notes 0.5s G5,E5,D5,C5,E5,D5,C5,B4 0.9 wave=sine vol=0.2
+```

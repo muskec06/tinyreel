@@ -1,0 +1,26 @@
+```reel
+reel 640x360 6.5s bg=#0b1329 poster=3.5 sub=words
+
+text title 320,48 "Global Freshwater Consumption" size=20 weight=700 fill=#f8fafc anchor=middle
+text pct 320,105 "70%" size=60 weight=800 fill=#38bdf8 anchor=middle
+text sublabel 320,138 "AGRICULTURE & FARMING" size=12 weight=700 fill=#94a3b8 anchor=middle
+
+rect track 70,175 500x38 r=19 fill=#162238 stroke=#233554 width=2
+rect fill 70,175 350x38 r=19 fill=#38bdf8
+line divider 420,168 420,220 stroke=#64748b width=2 dash=4,3
+
+text lbl_agri 245,240 "Farming (70%)" size=14 weight=600 fill=#38bdf8 anchor=middle
+text lbl_other 495,240 "Industry & Homes (30%)" size=13 weight=500 fill=#64748b anchor=middle
+
+fade title,track,divider 0s..0.5s
+fade pct,sublabel 0.4s..0.8s
+move pct 0.4s..0.8s from=0,12
+
+scale fill 0.8s..3.6s 0..1 axis=x origin=70,194 ease=out
+fade lbl_agri,lbl_other 3.2s..3.8s
+
+sfx 0.8s whoosh
+sfx 3.6s chime
+
+say 0.5s "Seventy percent of all freshwater used globally goes directly into agriculture."
+```

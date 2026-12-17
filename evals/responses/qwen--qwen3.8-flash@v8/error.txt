@@ -1,0 +1,16 @@
+reel 640x360 4s bg=#0e1726 poster=2 sub=dark,words audio=speech
+rect card 220,120 200x110 r=12 fill=#1d2b4a
+icon lock 320,155 lock size=40 stroke=#e6edf7 in=card
+text msg 320,195 "Invalid password" size=22 weight=700 anchor=middle in=card
+fade card 0s..0.4s
+scale card 0s..0.4s 0.9..1 ease=back
+move card 0.5s..0.55s from=0,0 to=-12,0 ease=linear
+move card 0.55s..0.6s from=-12,0 to=12,0 ease=linear
+move card 0.6s..0.65s from=12,0 to=-12,0 ease=linear
+move card 0.65s..0.7s from=-12,0 to=12,0 ease=linear
+move card 0.7s..0.75s from=12,0 to=0,0 ease=linear
+color card 0.5s #1d2b4a>#f44336
+color lock 0.5s #e6edf7>#ffffff prop=stroke
+color msg 0.5s #e6edf7>#ffffff
+sfx 0.5s error vol=0.5
+say 0.7s "Check your password."

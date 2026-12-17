@@ -42,3 +42,10 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 ### Voice overlaps by size (phase-11/02)
 80 overlaps over 0.5 s in 52 saved answers (estimated lengths): 25 up to 0.75 s, 43 up to 1 s, 61 up to 1.5 s, 19 larger. Read in context, the 0.5–0.8 s cases are mostly voices timed to the picture (one bar per second with a pop on each, a step per card): moving one by 0.6 s would push every later line too and lose the sync, so the compiler keeps the 0.5 s limit and warns above it (D-043).
 
+## v8 (phase-18/01): the prompt after phase 17
+Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt gained `trend=` on charts and lost three table words ("SVG path data", "polygon", "small picture").
+- 77 of 80 compile, 73 without warnings (v7: 78 and 72). Mean .reel tokens per scene 427 (v7: 431).
+- Not compiling: Qwen 3.8 Flash ran out of its 16,000 tokens while thinking twice (no scene, or one cut off mid-line), Claude Haiku 5.5 faded an id it never made ("u"). Gemini's `steps` answer first came back cut off by a provider error (no usage, finish "error"); it was asked again, as with earlier provider failures.
+- Warnings: voice overlaps only (5 answers), the kind the compiler names a fix for and agents fix in one rebuild (bench/AGENT.md).
+- The trimmed cells: answers using `path` 8 (v7: 10), `poly` 0 (1), `image` 0 (0). Two answers draw a chart, as in v7; neither used `trend=` (neither brief asks for a trend line).
+- Every saved scene opens in a browser (tools/svg-check.mjs: 814 of 814).

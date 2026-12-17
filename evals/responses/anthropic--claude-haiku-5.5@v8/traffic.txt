@@ -1,0 +1,19 @@
+```
+reel 640x360 6s bg=#0e1726 audio=small
+rect housing 270,50 100x260 r=24 fill=#1b1f2a
+circle redDim 320,105 36 fill=#3a1414
+circle yellowDim 320,185 36 fill=#3a3414
+circle greenDim 320,265 36 fill=#12331c
+circle redOn 320,105 36 fill=#ff3b30
+circle yellowOn 320,185 36 fill=#ffcc00
+circle greenOn 320,265 36 fill=#34c759
+hide yellowOn 0s
+hide greenOn 0s
+show yellowOn 2s
+hide yellowOn 4s
+show greenOn 4s
+hide redOn 2s
+sfx 0s click vol=0.5
+sfx 2s click vol=0.5
+sfx 4s click vol=0.5
+```

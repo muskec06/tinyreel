@@ -1,0 +1,26 @@
+reel 640x360 5s bg=#0e1726 poster=3.2
+rect card 150,54 340x252 r=22 fill=#18263b stroke=#2b3d56 width=1
+text title 320,103 "Sign in" size=27 weight=700 anchor=middle fill=#f5f8ff
+rect email 184,125 272x42 r=8 fill=#111d2f stroke=#344761 width=1
+text emailValue 200,151 "alex@example.com" size=14 fill=#c4d0e1
+rect password 184,177 272x42 r=8 fill=#111d2f stroke=#344761 width=1
+text passwordValue 200,203 "••••••••••" size=16 fill=#c4d0e1
+rect button 184,237 272x44 r=10 fill=#3665ed
+color button 1.55s..1.63s #3665ed>#254ccd
+color button 1.63s..1.83s #254ccd>#3665ed
+circle ripple 366,259 25 fill=none stroke=#b9d4ff width=2
+scale ripple 1.55s..2.2s 0.1..2.8 ease=out
+fade ripple 1.55s..1.61s 0..0.9
+fade ripple 1.61s..2.2s 0.9..0
+text login 320,265 "Log in" size=16 weight=700 anchor=middle fill=#ffffff
+circle tap 366,259 7 fill=#ffffff
+move tap 1.06s..1.55s from=45,33 to=0,0 ease=out
+fade tap 1.06s..1.23s 0..0.9
+fade tap 1.55s..1.76s 0.9..0
+sfx 1.55s click vol=0.35
+rect toast 204,24 232x48 r=13 fill=#d6f7e6 stroke=#a0dfbf width=1
+icon checkmark 230,48 check size=20 stroke=#176348 in=toast
+text welcome 250,54 "Welcome back" size=17 weight=700 fill=#124c39 in=toast
+move toast 2.14s..2.52s from=0,-16 to=0,0 ease=out
+fade toast 2.14s..2.42s 0..1
+sfx 2.24s success vol=0.45

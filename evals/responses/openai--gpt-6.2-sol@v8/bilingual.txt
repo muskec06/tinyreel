@@ -1,0 +1,12 @@
+reel 640x360 5s bg=#101a2e poster=2.5 langs=tr,de
+rect card 70,72 500x206 r=24 fill=#1e304d
+circle dot 320,115 6 fill=#6ee7cf
+text title 320,180 "Hello!" tr="Merhaba!" de="Hallo!" size=56 weight=700 anchor=middle fill=#ffffff
+text welcome 320,230 "Glad you're here." tr="İyi ki buradasın." de="Schön, dass du da bist." size=24 anchor=middle fill=#b9d6e9
+fade card 0s..0.45s
+fade dot 0.15s..0.55s
+fade title 0.25s..0.7s
+move title 0.25s..0.7s from=0,12 ease=out
+fade welcome 0.65s..1.1s
+sfx 0.25s chime vol=0.18
+say 0.75s "Hello! Glad you're here." tr="Merhaba! İyi ki buradasın." de="Hallo! Schön, dass du da bist."

@@ -1,0 +1,28 @@
+```
+reel 640x360 6s bg=#0e1726 poster=5
+text label 320,110 "Uploading" size=24 weight=600 fill=#cfd8e8 anchor=middle
+text p0 320,160 "0%" size=36 weight=700 fill=#ffffff anchor=middle
+text p25 320,160 "25%" size=36 weight=700 fill=#ffffff anchor=middle
+text p50 320,160 "50%" size=36 weight=700 fill=#ffffff anchor=middle
+text p75 320,160 "75%" size=36 weight=700 fill=#ffffff anchor=middle
+text p100 320,160 "100%" size=36 weight=700 fill=#ffffff anchor=middle
+rect track 170,172 300x16 r=8 fill=#1d2b4a
+rect bar 170,172 300x16 r=8 fill=#4ade80
+fade label 0s..0.5s
+fade track 0s..0.5s
+fade bar 0s..0.5s
+scale bar 0s..5s 0..1 axis=x origin=170,180 ease=linear
+hide p25 0s
+hide p50 0s
+hide p75 0s
+hide p100 0s
+show p0 0s
+hide p0 1.25s
+show p25 1.25s
+hide p25 2.5s
+show p50 2.5s
+hide p50 3.75s
+show p75 3.75s
+hide p75 5s
+show p100 5s
+```

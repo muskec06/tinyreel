@@ -1,0 +1,10 @@
+reel 640x360 9s bg=#0e1726 poster=6 sub=words audio=speech
+rect editor 68,46 504x192 r=16 fill=#182741 stroke=#314560 width=1
+circle dot 92,70 4 fill=#65e5ba
+text label 105,75 "PYTHON" size=13 weight=700 font=mono fill=#9fb4d3
+code script 94,115 "price = 7\nquantity = 3\nprint(price * quantity)" size=24 lh=1.55 fill=#edf4ff
+type script 0.5s..3.5s cursor
+rect output 68,254 504x54 r=12 fill=#123832
+text result 94,288 "OUTPUT  21" size=22 weight=700 font=mono fill=#65e5ba
+fade output,result 3.7s..4s
+say 4s "It multiplies the price, seven, by the quantity, three, and prints twenty-one." rate=165

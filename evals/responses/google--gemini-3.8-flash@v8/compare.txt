@@ -1,0 +1,61 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=4 sub=words
+
+# Title
+text header 320,38 "SELECT YOUR STRATEGY" size=12 weight=800 fill=#64748b anchor=middle
+fade header 0s..0.4s
+move header 0s..0.4s from=0,-10
+
+# Plan A (Standard)
+rect cardA 50,58 250x232 r=14 fill=#111827 stroke=#1f2937 width=1.5
+text titleA 80,92 "Plan A" size=20 weight=700 fill=#e2e8f0
+text subA 80,112 "Manual Starter" size=12 fill=#64748b
+line divA 75,126 275,126 stroke=#1f2937 width=1
+
+icon iA1 88,148 check size=14 stroke=#10b981
+text tA1 106,152 "Basic tracking" size=12 fill=#94a3b8
+icon iA2 88,176 x size=14 stroke=#ef4444
+text tA2 106,180 "Manual deploy" size=12 fill=#64748b
+icon iA3 88,204 x size=14 stroke=#ef4444
+text tA3 106,208 "Community support" size=12 fill=#64748b
+
+rect btnA 75,236 200x34 r=8 fill=#1f2937
+text pA 175,258 "$29 / mo" size=13 weight=600 fill=#94a3b8 anchor=middle
+
+fade cardA,titleA,subA,divA,iA1,tA1,iA2,tA2,iA3,tA3,btnA,pA 0.2s..0.6s
+move cardA,titleA,subA,divA,iA1,tA1,iA2,tA2,iA3,tA3,btnA,pA 0.2s..0.6s from=-20,0
+
+# Plan B (Recommended, Highlighted)
+rect glowB 334,52 262x244 r=18 fill=none stroke=#3b82f6 width=3 op=0
+rect cardB 340,58 250x232 r=14 fill=#131f37 stroke=#2563eb width=2
+rect badgeB 460,46 114x22 r=11 fill=#2563eb
+text badgeT 517,61 "BEST CHOICE" size=10 weight=800 fill=#ffffff anchor=middle
+
+text titleB 370,92 "Plan B" size=20 weight=700 fill=#ffffff
+text subB 370,112 "Full Automation" size=12 fill=#60a5fa
+line divB 365,126 565,126 stroke=#1e3a8a width=1
+
+icon iB1 378,148 check size=14 stroke=#10b981
+text tB1 396,152 "Realtime telemetry" size=12 weight=600 fill=#f8fafc
+icon iB2 378,176 check size=14 stroke=#10b981
+text tB2 396,180 "Instant auto-deploy" size=12 weight=600 fill=#f8fafc
+icon iB3 378,204 check size=14 stroke=#10b981
+text tB3 396,208 "24/7 Priority support" size=12 weight=600 fill=#f8fafc
+
+rect btnB 365,236 200x34 r=8 fill=#2563eb
+text pB 465,258 "$79 / mo" size=13 weight=700 fill=#ffffff anchor=middle
+
+fade cardB,badgeB,badgeT,titleB,subB,divB,iB1,tB1,iB2,tB2,iB3,tB3,btnB,pB 0.5s..0.9s
+move cardB,badgeB,badgeT,titleB,subB,divB,iB1,tB1,iB2,tB2,iB3,tB3,btnB,pB 0.5s..0.9s from=20,0
+
+# Highlighting Plan B
+fade glowB 3s..3.3s 0..0.8
+pulse glowB 3.3s..7.2s period=1.1 min=0.15
+scale cardB 3s..3.4s 1..1.03 ease=back
+color cardB 3s..3.4s #2563eb>#60a5fa prop=stroke
+sfx 3s success
+
+# Voiceover
+say 0.4s "While Plan A covers the bare essentials..."
+say 3.0s "Plan B automates your entire workflow, saving you hours every week."
+```

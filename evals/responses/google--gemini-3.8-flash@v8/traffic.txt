@@ -1,0 +1,61 @@
+```reel
+reel 640x360 6.2s bg=#0b1120 poster=1
+
+# Support and housing
+ellipse base 220,325 36,6 fill=#1e293b
+rect pole 214,240 12x85 r=3 fill=#334155
+rect body 175,35 90x210 r=22 fill=#1e293b stroke=#334155 width=3
+
+# Visors
+path visor_r "M198 68 A22 22 0 0 1 242 68" stroke=#475569 width=4 cap=round fill=none
+path visor_y "M198 136 A22 22 0 0 1 242 136" stroke=#475569 width=4 cap=round fill=none
+path visor_g "M198 204 A22 22 0 0 1 242 204" stroke=#475569 width=4 cap=round fill=none
+
+# Dim bulbs
+circle dim_r 220,72 21 fill=#381010
+circle dim_y 220,140 21 fill=#382c0c
+circle dim_g 220,208 21 fill=#0c2c18
+
+# Red lamp (0s..2s)
+circle glow_r 220,72 32 fill=#ef4444 op=0.35
+circle lit_r 220,72 21 fill=#ef4444
+hide glow_r 2s
+hide lit_r 2s
+
+# Yellow lamp (2s..4s)
+circle glow_y 220,140 32 fill=#eab308 op=0.35
+circle lit_y 220,140 21 fill=#facc15
+show glow_y 2s
+hide glow_y 4s
+show lit_y 2s
+hide lit_y 4s
+
+# Green lamp (4s..6s)
+circle glow_g 220,208 32 fill=#22c55e op=0.35
+circle lit_g 220,208 21 fill=#22c55e
+show glow_g 4s
+show lit_g 4s
+
+# Status labels
+text t_red 340,135 "RED" size=38 weight=800 fill=#ef4444
+text sub_red 340,168 "Stop" size=18 weight=600 fill=#94a3b8
+hide t_red 2s
+hide sub_red 2s
+
+text t_yel 340,135 "YELLOW" size=38 weight=800 fill=#facc15
+text sub_yel 340,168 "Wait" size=18 weight=600 fill=#94a3b8
+show t_yel 2s
+hide t_yel 4s
+show sub_yel 2s
+hide sub_yel 4s
+
+text t_grn 340,135 "GREEN" size=38 weight=800 fill=#22c55e
+text sub_grn 340,168 "Go" size=18 weight=600 fill=#94a3b8
+show t_grn 4s
+show sub_grn 4s
+
+# Click sound on each state and change
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

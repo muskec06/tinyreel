@@ -1,0 +1,26 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=dark,words audio=speech
+rect card 160,70 320x220 r=16 fill=#1d2b4a stroke=#2c3f66 width=2
+text title 320,100 "Sign in" size=22 weight=700 anchor=middle fill=#e5e7eb in=card
+rect field1 200,120 240x36 r=10 fill=#13203a stroke=#2c3f66 width=2 in=card
+text field1Text 212,142 "email" size=14 anchor=start fill=#64748b in=card
+rect field2 200,164 240x36 r=10 fill=#13203a stroke=#2c3f66 width=2 in=card
+text field2Text 212,186 "password" size=14 anchor=start fill=#64748b in=card
+rect btn 220,212 200x44 r=22 fill=#3b82f6 stroke=#60a5fa width=2 in=card
+text btnText 320,239 "Log in" size=18 weight=700 anchor=middle fill=#ffffff in=card
+circle ripple 320,234 110 fill=#ffffff op=0.35
+circle tapDot 320,234 18 fill=#ffffff op=0.9
+rect toast 170,28 300x56 r=28 fill=#16a34a stroke=#22c55e width=2
+icon toastIcon 198,56 check size=28 stroke=#ffffff in=toast
+text toastText 330,56 "Welcome back" size=18 weight=700 anchor=middle fill=#ffffff in=toast
+fade card 0s..0.7s
+move card 0s..0.7s from=0,24 ease=out
+say 0.4s "Tap the login button."
+sfx 1.7s click
+scale tapDot 1.75s..1.95s 0..1 ease=back
+fade tapDot 1.95s..2.25s 0
+scale ripple 1.8s..2.7s 0..1 ease=out
+fade ripple 2.7s..3.2s 0
+sfx 2.8s success
+move toast 2.9s..3.4s from=0,-18 ease=out
+fade toast 2.9s..3.4s
+say 3.1s "Welcome back."

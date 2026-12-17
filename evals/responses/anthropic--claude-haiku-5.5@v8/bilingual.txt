@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words langs=tr,de
+text en 320,150 "Hello" size=36 weight=700 anchor=middle fill=#ffffff
+move en 0s..0.8s from=0,20
+fade en 0s..0.5s
+text tr 320,200 "Merhaba" size=28 anchor=middle fill=#8fd3ff
+fade tr 1.5s..2s
+text de 320,245 "Hallo" size=28 anchor=middle fill=#ffd07a
+fade de 2.8s..3.3s
+say 0.5s "Hello!" tr="Merhaba!" de="Hallo!"
+say 3s "Welcome, nice to see you." tr="Hoş geldiniz, tanıştığımıza memnun oldum." de="Willkommen, schön, dich zu sehen."
+```

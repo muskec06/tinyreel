@@ -1,0 +1,64 @@
+reel 640x360 13s bg=#0e1726 poster=10 sub=dark,words audio=speech
+text title 32,48 "Ohm’s law" size=31 weight=700 fill=#f1f5f9
+text legend 608,46 "•  Conventional current" size=15 anchor=end fill=#5eead4
+rect panel 402,82 206x211 r=16 fill=#18283e
+path wire "M194 122 H92 V175 M92 193 V267 H351 V122 H274" fill=none stroke=#94a9c4 width=4 cap=round join=round
+path resistor "M194 122 L204 109 L214 135 L224 109 L234 135 L244 109 L254 135 L264 109 L274 122" fill=none stroke=#ffbf69 width=4 cap=round join=round
+line positive 74,175 110,175 stroke=#93c5fd width=4 cap=round
+line negative 82,193 102,193 stroke=#93c5fd width=4 cap=round
+text plus 59,180 "+" size=18 anchor=middle fill=#93c5fd
+text minus 59,199 "−" size=18 anchor=middle fill=#93c5fd
+text battery 121,190 "6 V battery" size=16 fill=#93c5fd
+text resistance 234,95 "3 Ω resistor" size=16 anchor=middle fill=#ffbf69
+text copper 224,291 "Wire" size=15 anchor=middle fill=#b8c8db
+text equation 505,133 "V = I × R" size=33 weight=700 anchor=middle fill=#f1f5f9
+text volts 425,169 "V  Voltage (volts)" size=16 fill=#93c5fd
+text amps 425,193 "I   Current (amps)" size=16 fill=#5eead4
+text ohms 425,217 "R  Resistance (ohms)" size=16 fill=#ffbf69
+line divider 425,234 585,234 stroke=#405777 width=1
+text answer 505,266 "6 V ÷ 3 Ω = 2 A" size=20 weight=700 anchor=middle fill=#5eead4
+fade equation,volts,amps,ohms 4s..4.4s stagger=0.3
+fade divider,answer 8.7s..9.2s
+move answer 8.7s..9.2s from=0,10 ease=out
+circle a1 92,167 5 fill=#5eead4
+circle a2 100,122 5 fill=#5eead4
+circle a3 280,122 5 fill=#5eead4
+circle a4 351,130 5 fill=#5eead4
+circle a5 344,267 5 fill=#5eead4
+circle a6 92,260 5 fill=#5eead4
+fade a1 1.4s..1.55s
+move a1 1.4s..2s to=0,-45 ease=linear
+fade a1 1.9s..2s 0
+fade a2 2s..2.1s
+move a2 2s..3.2s to=87,0 ease=linear
+fade a2 3.1s..3.2s 0
+fade a3 4.3s..4.4s
+move a3 4.3s..5.2s to=71,0 ease=linear
+fade a3 5.1s..5.2s 0
+fade a4 5.2s..5.35s
+move a4 5.2s..7s to=0,137 ease=linear
+fade a4 6.9s..7s 0
+fade a5 7s..7.15s
+move a5 7s..10.2s to=-252,0 ease=linear
+fade a5 10.1s..10.2s 0
+fade a6 10.2s..10.35s
+move a6 10.2s..11s to=0,-60 ease=linear
+fade a6 10.9s..11s 0
+circle b1 100,122 5 fill=#5eead4
+circle b2 280,122 5 fill=#5eead4
+circle b3 351,130 5 fill=#5eead4
+circle b4 344,267 5 fill=#5eead4
+fade b1 5s..5.1s
+move b1 5s..6.2s to=87,0 ease=linear
+fade b1 6.1s..6.2s 0
+fade b2 7.3s..7.4s
+move b2 7.3s..8.2s to=71,0 ease=linear
+fade b2 8.1s..8.2s 0
+fade b3 8.2s..8.35s
+move b3 8.2s..10s to=0,137 ease=linear
+fade b3 9.9s..10s 0
+fade b4 10s..10.15s
+move b4 10s..13s to=-236,0 ease=linear
+say 0.3s "The battery’s voltage drives current around the closed loop."
+say 4s "Voltage equals current times resistance. More resistance means less current at the same voltage."
+say 9s "Six volts divided by three ohms gives two amps."

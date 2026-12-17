@@ -1,0 +1,66 @@
+```reel
+reel 640x360 6s bg=#0b1120 poster=2 audio=small
+
+# Background glow
+circle glow 320,180 180 fill=#1e1b4b op=0.4
+
+# Login card
+rect card 200,70 240x200 r=16 fill=#111827 stroke=#1f2937 width=1
+circle avatar_bg 320,105 18 fill=#1f2937
+icon user_ic 320,105 user size=18 stroke=#818cf8 width=2
+
+# Input fields
+rect input_email 220,132 200x32 r=8 fill=#0b0f19 stroke=#1f2937 width=1
+text email_val 232,152 "alex@company.com" size=11 fill=#e2e8f0
+
+rect input_pass 220,172 200x32 r=8 fill=#0b0f19 stroke=#1f2937 width=1
+text pass_val 232,194 "••••••••••••" size=14 fill=#64748b
+
+# Sign In button
+rect btn 220,216 200x36 r=8 fill=#4f46e5
+text btn_txt 320,238 "Sign In" size=13 weight=600 fill=#ffffff anchor=middle
+
+# Tap ripple effect
+circle ripple 320,234 60 fill=#ffffff op=0
+
+# Cursor indicator
+circle cursor 390,290 14 fill=#ffffff op=0
+circle cursor_core 390,290 4 fill=#4f46e5 op=0
+
+# Toast notification (appears after tap)
+rect toast 210,18 220x40 r=20 fill=#111827 stroke=#22c55e width=1.5 op=0
+circle toast_bg 230,38 12 fill=#14532d op=0
+icon toast_ic 230,38 check size=14 stroke=#22c55e width=2 op=0
+text toast_txt 250,43 "Welcome back!" size=12 weight=600 fill=#f8fafc op=0
+
+# Card intro
+fade card,avatar_bg,user_ic,input_email,email_val,input_pass,pass_val,btn,btn_txt 0s..0.5s
+move card,avatar_bg,user_ic,input_email,email_val,input_pass,pass_val,btn,btn_txt 0s..0.5s from=0,20
+
+# Cursor moves to button
+fade cursor,cursor_core 0.8s..1.1s 0..0.8
+move cursor,cursor_core 0.9s..1.5s to=-70,-56 ease=out
+
+# Tap action
+sfx 1.6s click
+scale btn,btn_txt 1.6s..1.75s 1..0.95
+scale btn,btn_txt 1.75s..1.9s 0.95..1
+color btn 1.6s..2.0s #4f46e5>#4338ca
+
+# Ripple expansion
+scale ripple 1.6s..2.2s 0..1 ease=out
+fade ripple 1.6s..1.7s 0..0.35
+fade ripple 1.7s..2.2s 0.35..0
+
+# Cursor fades out after tap
+fade cursor,cursor_core 1.8s..2.1s 0.8..0
+
+# Toast alert pops in
+sfx 2.2s success
+fade toast,toast_bg,toast_ic,toast_txt 2.1s..2.4s 0..1
+move toast,toast_bg,toast_ic,toast_txt 2.1s..2.5s from=0,-24 ease=back
+
+# Voiceover
+say 0.4s "Tap to sign in."
+say 2.3s "Welcome back!"
+```

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Eval v8 with the prompt after phase 17 ($0.44): 77 of 80 compile, 73 without warnings (v7: 78, 72); 427 tokens per scene (431). README pattern counts and spend ($9.79) follow the new answers.
 
 ## 0.18.0 — 2026-12-17 (Edits that follow through)
 - `chart … bars … trend=#color`: a dashed `id-trend` line over the bar tops, laid out with the bars, so it follows when the data changes (data-story uses it). In the edit eval, "add a fifth quarter" went from judge scores 2, 2, 2, 3 (hand-placed arrow) to 5, 5, 5, 5. Prompt names it (1,299 tokens).

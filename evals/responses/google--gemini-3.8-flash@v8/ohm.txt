@@ -1,0 +1,94 @@
+```reel
+reel 640x360 12s bg=#0b1120 poster=3 sub=words
+
+# --- Circuit Wire Loop ---
+rect wire 140,70 360x160 r=16 fill=none stroke=#334155 width=6
+draw wire 0s..1.2s ease=out
+
+# --- Battery (Voltage Source) ---
+rect bat_body 118,120 44x60 r=8 fill=#1e293b stroke=#38bdf8 width=2
+text bat_p 140,140 "+" size=18 weight=800 fill=#38bdf8 anchor=middle in=bat_body
+text bat_v 140,158 "V" size=14 weight=700 fill=#e2e8f0 anchor=middle in=bat_body
+text bat_m 140,172 "−" size=18 weight=800 fill=#64748b anchor=middle in=bat_body
+scale bat_body 0.4s..1s 0..1 ease=back
+fade bat_body 0.4s..0.8s
+
+# --- Resistor ---
+rect res_body 275,54 90x32 r=6 fill=#1e293b stroke=#f59e0b width=2
+path res_zigzag "M287 70 L295 62 L303 78 L311 62 L319 78 L327 62 L335 78 L343 62 L353 70" fill=none stroke=#f59e0b width=2.5 cap=round join=round in=res_body
+text res_lbl 320,44 "Resistor (R)" size=12 weight=700 fill=#f59e0b anchor=middle
+scale res_body 0.6s..1.2s 0..1 ease=back
+fade res_body 0.6s..1s
+fade res_lbl 0.6s..1s
+
+# --- Current Flow Indicator (I) ---
+text cur_lbl 520,155 "Current (I)" size=12 weight=700 fill=#22c55e anchor=start
+icon cur_arrow 508,150 arrow-right size=18 stroke=#22c55e width=2.5
+fade cur_lbl 1s..1.5s
+fade cur_arrow 1s..1.5s
+
+# --- Flowing Electrons / Current Dots ---
+circle dt1 200,70 5 fill=#4ade80
+circle dt2 380,70 5 fill=#4ade80
+circle dr1 500,110 5 fill=#4ade80
+circle dr2 500,190 5 fill=#4ade80
+circle db1 420,230 5 fill=#4ade80
+circle db2 240,230 5 fill=#4ade80
+circle dl1 140,195 5 fill=#4ade80
+circle dl2 140,105 5 fill=#4ade80
+
+fade dt1,dt2,dr1,dr2,db1,db2,dl1,dl2 1.2s..1.8s
+move dt1 1.2s..11.8s from=-60,0 to=120,0 ease=linear
+move dt2 1.2s..11.8s from=-40,0 to=100,0 ease=linear
+move dr1 1.2s..11.8s from=0,-40 to=0,60 ease=linear
+move dr2 1.2s..11.8s from=0,-30 to=0,40 ease=linear
+move db1 1.2s..11.8s from=80,0 to=-100,0 ease=linear
+move db2 1.2s..11.8s from=60,0 to=-80,0 ease=linear
+move dl1 1.2s..11.8s from=0,40 to=0,-60 ease=linear
+move dl2 1.2s..11.8s from=0,30 to=0,-35 ease=linear
+
+# --- Center Formula: V = I × R ---
+rect f_card 210,132 220x68 r=12 fill=#0f172a stroke=#334155 width=1.5
+fade f_card 0.8s..1.3s
+scale f_card 0.8s..1.3s 0..1 ease=back
+
+text f_v 245,164 "V" size=32 weight=800 fill=#38bdf8 anchor=middle
+text f_eq 280,164 "=" size=26 weight=600 fill=#94a3b8 anchor=middle
+text f_i 315,164 "I" size=32 weight=800 fill=#22c55e anchor=middle
+text f_mul 350,164 "×" size=24 weight=600 fill=#94a3b8 anchor=middle
+text f_r 385,164 "R" size=32 weight=800 fill=#f59e0b anchor=middle
+
+text desc_v 245,188 "Voltage" size=10 weight=600 fill=#38bdf8 anchor=middle
+text desc_i 315,188 "Current" size=10 weight=600 fill=#22c55e anchor=middle
+text desc_r 385,188 "Resistance" size=10 weight=600 fill=#f59e0b anchor=middle
+
+fade f_v,f_eq,f_i,f_mul,f_r,desc_v,desc_i,desc_r 1s..1.4s
+
+# --- Dynamic Emphasis during Voiceover ---
+scale bat_body 3.6s..4.2s 1..1.15 ease=back
+scale bat_body 4.2s..4.7s 1.15..1 ease=out
+scale f_v 3.6s..4.2s 1..1.25 ease=back
+scale f_v 4.2s..4.7s 1.25..1 ease=out
+
+scale res_body 6.5s..7.1s 1..1.15 ease=back
+scale res_body 7.1s..7.6s 1.15..1 ease=out
+scale f_r 6.5s..7.1s 1..1.25 ease=back
+scale f_r 7.1s..7.6s 1.25..1 ease=out
+
+scale f_i 9.2s..9.8s 1..1.25 ease=back
+scale f_i 9.8s..10.3s 1.25..1 ease=out
+pulse dt1,dt2,dr1,dr2,db1,db2,dl1,dl2 9.2s..11.8s period=0.5 min=0.3
+
+# --- Audio Narration ---
+sfx 0.2s whoosh
+say 0.4s "Ohm's law connects voltage, current, and resistance."
+
+sfx 3.6s chime
+say 3.7s "Voltage V is the electrical push supplied by the battery."
+
+sfx 6.5s pop
+say 6.6s "Resistance R opposes and limits the flow of charges."
+
+sfx 9.2s chime
+say 9.3s "The resulting charge flowing through the wire is current I."
+```

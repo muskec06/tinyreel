@@ -1,0 +1,64 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=4.5
+
+# Header
+text title 320,40 "Monthly Sales (k)" size=18 weight=700 anchor=middle fill=#f8fafc
+fade title 0.1s..0.5s
+move title 0.1s..0.5s from=0,-10
+
+# Grid and axis
+line grid2 110,106 530,106 stroke=#1e293b width=1 dash=4,4
+line grid1 110,178 530,178 stroke=#1e293b width=1 dash=4,4
+line base 110,250 530,250 stroke=#334155 width=2
+
+# Month labels
+text m1 164,272 "JAN" size=12 weight=600 anchor=middle fill=#64748b
+text m2 268,272 "FEB" size=12 weight=600 anchor=middle fill=#64748b
+text m3 372,272 "MAR" size=12 weight=600 anchor=middle fill=#64748b
+text m4 476,272 "APR" size=12 weight=700 anchor=middle fill=#94a3b8
+
+# Bars
+rect b1 132,178 64x72 r=8 fill=#38bdf8
+rect b2 236,142 64x108 r=8 fill=#38bdf8
+rect b3 340,196 64x54 r=8 fill=#38bdf8
+rect b4 444,106 64x144 r=8 fill=#38bdf8
+
+# Values
+text v1 164,166 "12" size=15 weight=700 anchor=middle fill=#94a3b8
+text v2 268,130 "18" size=15 weight=700 anchor=middle fill=#94a3b8
+text v3 372,184 "9" size=15 weight=700 anchor=middle fill=#94a3b8
+text v4 476,94 "24" size=16 weight=800 anchor=middle fill=#38bdf8
+
+# Winner badge
+rect badge 448,52 56x22 r=11 fill=#f59e0b
+text badge_t 476,67 "BEST" size=11 weight=800 anchor=middle fill=#0f172a
+
+# Bar animations
+scale b1 0.8s..1.3s 0..1 axis=y origin=164,250 ease=back
+fade v1 1.0s..1.3s
+sfx 0.8s pop
+
+scale b2 1.5s..2.0s 0..1 axis=y origin=268,250 ease=back
+fade v2 1.7s..2.0s
+sfx 1.5s pop
+
+scale b3 2.2s..2.7s 0..1 axis=y origin=372,250 ease=back
+fade v3 2.4s..2.7s
+sfx 2.2s pop
+
+scale b4 2.9s..3.5s 0..1 axis=y origin=476,250 ease=back
+fade v4 3.1s..3.5s
+sfx 2.9s chime
+
+# Highlight best month (April)
+color b4 3.8s..4.2s #38bdf8>#10b981
+color v4 3.8s..4.2s #38bdf8>#34d399
+color m4 3.8s..4.2s #94a3b8>#34d399
+fade badge,badge_t 3.8s..4.1s
+move badge,badge_t 3.8s..4.1s from=0,10
+sfx 3.9s success
+
+# Voiceover
+say 0.4s "Tracking our performance across the first four months..."
+say 3.5s "April takes the lead with an all-time high of twenty-four!"
+```

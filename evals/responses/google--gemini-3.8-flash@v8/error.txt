@@ -1,0 +1,42 @@
+```
+reel 640x360 4s bg=#0c1222 poster=1.2
+
+# Login card
+rect card 170,70 300x190 r=16 fill=#131d31 stroke=#1e293b width=1.5
+circle avatar_bg 320,105 18 fill=#1e293b
+icon lock_top 320,105 lock size=16 stroke=#94a3b8
+
+# Password field
+rect input 200,135 240x40 r=8 fill=#0c1222 stroke=#334155 width=1.5
+text dots 214,160 "••••••••••••" size=18 weight=700 fill=#f8fafc
+
+# Error message banner
+rect err_box 200,190 240x36 r=8 fill=#1e293b stroke=#334155 width=1
+icon err_ico 218,208 x size=14 stroke=#64748b width=2
+text err_txt 234,213 "Check your password" size=12 weight=600 fill=#94a3b8
+
+# Intro animation
+fade card,avatar_bg,lock_top,input,dots 0s..0.4s
+move card,avatar_bg,lock_top,input,dots 0s..0.4s from=0,20
+fade err_box,err_ico,err_txt 0.3s..0.6s
+move err_box,err_ico,err_txt 0.3s..0.6s from=0,10
+
+# Error triggers: turns red
+color err_box 1s..1.2s #1e293b>#450a0a
+color err_box 1s..1.2s #334155>#ef4444 prop=stroke
+color input 1s..1.2s #334155>#ef4444 prop=stroke
+color err_ico 1s..1.2s #64748b>#ef4444 prop=stroke
+color err_txt 1s..1.2s #94a3b8>#fca5a5
+
+# Error shake motion
+move err_box,err_ico,err_txt 1.00s..1.07s to=-10,0
+move err_box,err_ico,err_txt 1.07s..1.14s from=-10,0 to=10,0
+move err_box,err_ico,err_txt 1.14s..1.21s from=10,0 to=-8,0
+move err_box,err_ico,err_txt 1.21s..1.28s from=-8,0 to=8,0
+move err_box,err_ico,err_txt 1.28s..1.35s from=8,0 to=-4,0
+move err_box,err_ico,err_txt 1.35s..1.42s from=-4,0 to=0,0
+
+# Sound and voice
+sfx 1s error
+say 1.1s "Check your password."
+```

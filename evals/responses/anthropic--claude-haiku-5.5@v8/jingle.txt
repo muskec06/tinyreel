@@ -1,0 +1,9 @@
+```
+reel 640x360 4s bg=#0e1726 audio=music
+circle ring 320,170 80 stroke=#2dd4bf width=6 fill=none
+fade ring 0s..0.5s
+path check "M286 178 L310 202 L356 150" stroke=#2dd4bf width=14 cap=round join=round fill=none
+draw check 2.5s..3.5s
+notes 0s C4,E4,G4,C5,E5,G5,C6,C5+E5+G5 0.25 wave=tri
+sfx 2.5s chime
+```

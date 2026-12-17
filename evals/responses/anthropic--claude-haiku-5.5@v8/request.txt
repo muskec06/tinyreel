@@ -1,0 +1,49 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 audio=speech sub=words
+
+icon user 100,130 user size=48 stroke=#cfe3ff
+icon server 320,130 server size=48 stroke=#cfe3ff
+icon database 540,130 database size=48 stroke=#cfe3ff
+text tu 100,200 "User" size=16 anchor=middle fill=#cfe3ff
+text ts 320,200 "Server" size=16 anchor=middle fill=#cfe3ff
+text td 540,200 "Database" size=16 anchor=middle fill=#cfe3ff
+
+line l1 150,130 280,130 stroke=#5b7bb0 width=3 dash=4,6
+line l2 360,130 510,130 stroke=#5b7bb0 width=3 dash=4,6
+
+circle q1 100,130 r=6 fill=#f5b942
+circle q2 320,130 r=6 fill=#f5b942
+circle q3 540,130 r=6 fill=#7fd3a6
+circle q4 320,130 r=6 fill=#7fd3a6
+
+fade u 0s..0.5s
+fade s 0.3s..0.8s
+fade d 0.6s..1.1s
+fade tu,ts,td 0.5s..1s stagger=0.3
+draw l1 1s..1.6s
+draw l2 1.6s..2.2s
+
+hide q1 0s
+show q1 2s
+move q1 2s..3s from=0,0 to=220,0
+hide q1 3s
+
+hide q2 0s
+show q2 3s
+move q2 3.5s..4.5s from=0,0 to=220,0
+hide q2 4.5s
+
+hide q3 0s
+show q3 5s
+move q3 5s..6s from=0,0 to=-220,0
+hide q3 6s
+
+hide q4 0s
+show q4 6.5s
+move q4 6.5s..7.5s from=0,0 to=-220,0
+hide q4 7.5s
+
+say 0.5s "A user sends a request to the server."
+say 3.8s "The database looks up the answer."
+say 6.3s "The response travels back."
+```

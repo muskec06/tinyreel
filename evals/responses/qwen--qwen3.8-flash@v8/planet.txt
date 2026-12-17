@@ -1,0 +1,17 @@
+reel 640x360 8s bg=#050914 poster=4 audio=music
+circle orbit 320,180 92 fill=none stroke=#22345a width=2 dash=4,8
+circle glow 320,180 34 fill=#ffd166 op=.18
+circle sun 320,180 24 fill=#ffd166
+circle planet 412,180 9 fill=#60a5fa
+circle star1 70,60 2 fill=#ffffff op=.7
+circle star2 540,80 1.5 fill=#ffffff op=.5
+circle star3 120,280 2 fill=#ffffff op=.6
+circle star4 520,250 1.5 fill=#ffffff op=.5
+fade glow 0s..1.2s
+pulse glow 0.5s..8s period=2 min=.1
+fade sun 0s..0.8s
+fade orbit 0s..1s
+fade planet 0s..1s
+spin planet 0s..8s 360 origin=320,180 ease=linear
+notes 0s C4+E4,-,G4+B4,-,C5+E5,-,G4+B4,- 0.5 wave=sine vol=0.1
+notes 4s C4+E4,-,F4+A4,-,G4+B4,-,C5+E5,- 0.5 wave=sine vol=0.1
