@@ -64,7 +64,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-vtt](steps/phase-40/01-vtt.md) | done | cecec01 |
-| [02-render-vtt](steps/phase-40/02-render-vtt.md) | done | HASH |
+| [02-render-vtt](steps/phase-40/02-render-vtt.md) | done | f9bf7bd |
 | [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -79,7 +79,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-40/02-render-vtt — done (HASH)
+### phase-40/02-render-vtt — done (f9bf7bd)
 - What exists: tools/render.mjs writes `<name>.vtt` (toVtt) beside an MP4 when the SVG has subtitles; tools/media.mjs calls render, so Pages media get `media/<name>.vtt` with no change. Checked locally: hello.mp4 + hello.vtt. README render line and AGENTS.md step 6 name it.
 - Next step will use: the phase-40 commits for the report. Left: none.
 
