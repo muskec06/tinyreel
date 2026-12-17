@@ -11,3 +11,7 @@
 - Run: `node --test test/compile.test.js` · `node tools/warning-counts.mjs --check`
 - Decision: D-062. Gallery and stills unchanged.
 - Open: texts laid over texts stay a warning. Left: none.
+
+### phase-28/03-phase28-gate — done (721a31e)
+- What exists: report docs/reports/2026-12-17-phase-28.md, 0.29.0, phase-29 step files (sort the covers-text answers left by cause, fix the largest group only if right, gate).
+- Next step will use: `coverText(..., found)` in src/compile.js, tools/reanchor-count.mjs and tools/overlap-causes.mjs patterns, `answers()` in tools/warning-counts.mjs. Left: none.

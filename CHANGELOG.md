@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.30.0 — 2026-12-17 (What still covers text)
 - Compiler: the icon-beside-text fix also applies when icon and text move only with the same parent (an error card that shakes); covers-text answers 42 → 25 (D-063). tools/covers-causes.mjs sorts what is left by cause.
 
 ## 0.29.0 — 2026-12-17 (Icons beside words)
