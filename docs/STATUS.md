@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-never-seen](steps/phase-13/01-never-seen.md) | done | ba70ba4 |
 | [02-say-after](steps/phase-13/02-say-after.md) | done | b585add |
 | [03-eval-v7](steps/phase-13/03-eval-v7.md) | done | f7e2ce2 |
-| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | HASH |
+| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | 36c6100 |
 
 ## Phase 14 — Fixes in the loop
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-13/04-phase13-gate — done (HASH)
+### phase-13/04-phase13-gate — done (36c6100)
 - What exists: report docs/reports/2026-12-17-phase-13.md, 0.14.0, phase-14 step files (agent-voice-fix, voice-lane, gate).
 - Next step will use: tools/agent-eval.mjs `--dir evals/agent-v4`. Open: release (owner, last).
 
