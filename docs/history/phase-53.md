@@ -14,3 +14,7 @@
 - What exists: `VOICE = { kMax: 64, relDb: -45, knot: 1 }` in src/codeaudio.js for say tracks unless audio=small (D-070); gallery re-voiced, explainers regenerated, stills updated, build deterministic. Sweep (fresh Piper, noise every frame): 0–4 kHz left to noise 28: 5.6 %, 48: 3.6, 64: 2.9, 96: 2.2, 128: 1.9; segSNR 9.8 / 12.0 / 13.1 / 14.5 / 15.3 dB; bytes 8.0 / 10.2 / 11.8 / 15.0 / 17.9 KB/s.
 - bench/VOICE-FIDELITY.md "as built": SNR 12.4 dB, band error 2.37 dB, pauses −49 → −47 dBFS; bench/QUALITY.md has a "voice as built" row, which README's "13 KB per second" now reads. Listen: out/listen/hello-*.wav.
 - Next step will use: the phase-53 gate. Left: none.
+
+### phase-53/03-phase53-gate — done (e550153)
+- What exists: report docs/reports/2026-12-17-phase-53.md, 0.54.0, phase-54 step files (what 16 kHz loses from Piper's 22 kHz voices; whether decoders follow `sr`; gate).
+- Next step will use: tools/voice-fidelity.mjs, src/node.js (Piper WAV read and resample), `SR` in src/codeaudio.js, decodeModel and attachPlayer. Left: none.

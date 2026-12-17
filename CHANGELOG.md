@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.55.0 — 2026-12-17 (Above 8 kHz, measured)
 - `resample` (src/node.js) is a windowed-sinc low-pass (Kaiser, 64 zero crossings): tones above 8 kHz now leave below −90 dB instead of folding back at −4 dB; 1 kHz passes at 101 dB SNR. Gallery voiced again; the codec now gets 13.9 dB SNR against the original voice (was 12.4).
 - `tools/above-8k.mjs` (bench/ABOVE-8K.md): the resampler that brings 22,050 Hz voices (Piper, espeak-ng) to 16 kHz did not filter: a tone above 8 kHz came through at about −4 dB, folded down to 5–7.5 kHz, sound the original does not have. 7.7 % of a Piper voice lies above 8 kHz.
 
