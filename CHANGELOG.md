@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.38.0 — 2026-12-17 (Write, check, fix)
 - docs/MODELS.md shows eval v13 (the current prompt's newest run) and, for the 4 answers one repair made clean, the repaired still beside the first.
 - bench/REPAIR.md has the loop, write, check, fix once: 74 → 78 of 80 short v13 answers clean (2 empty), long 13 → 18 of 24; README and Show HN say so, checked.
 

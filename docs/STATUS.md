@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-37/03-phase37-gate](steps/phase-37/03-phase37-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36
+**Next step:** [phase-38/01-svg-title](steps/phase-38/01-svg-title.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37
 
 ## Phases
 
@@ -46,15 +46,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 34 | Long videos today | 3 | done |
 | 35 | One round of repair | 3 | done |
 | 36 | Warnings that say where | 3 | done |
-| 37 | Write, check, fix | 3 | active |
-
-## Phase 36 — Warnings that say where
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-covers-baseline](steps/phase-36/01-covers-baseline.md) | done | 0e2190a |
-| [02-covers-where](steps/phase-36/02-covers-where.md) | skipped | e1cd1a6 |
-| [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | done | 443c70c |
+| 37 | Write, check, fix | 3 | done |
+| 38 | Readable without eyes | 3 | active |
 
 ## Phase 37 — Write, check, fix
 
@@ -62,7 +55,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-loop-number](steps/phase-37/01-loop-number.md) | done | 84b83e0 |
 | [02-models-v13](steps/phase-37/02-models-v13.md) | done | cee29b0 |
-| [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | pending | |
+| [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | done | HASH |
+
+## Phase 38 — Readable without eyes
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-svg-title](steps/phase-38/01-svg-title.md) | pending | |
+| [02-player-keys](steps/phase-38/02-player-keys.md) | pending | |
+| [03-phase38-gate](steps/phase-38/03-phase38-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -76,6 +77,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-37/03-phase37-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-37.md, 0.38.0, phase-38 step files (title, description and roles in the SVG; the player from the keyboard; gate).
+- Next step will use: the root `<svg>` writer in src/compile.js, `reel` options in src/parse.js, voice lines (ast.sounds). Left: none.
+
 ### phase-37/02-models-v13 — done (cee29b0)
 - What exists: tools/models-page.mjs on v13; answers that one repair made clean (4) get a "fixed in one round" still and playground link; the Pages stills step renders them too (checked locally: 82 stills). README link says v13.
 - Next step will use: the phase-37 commits for the report. Left: none.
@@ -84,7 +89,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: `loop()` in tools/repair-eval.mjs and a "The loop" table in bench/REPAIR.md: short v13 74 → 78 of 80 clean after one repair (2 empty), long 13 → 18 of 24. README and Show HN lines, checked by readme-numbers.
 - Next step will use: evals/repair/short/<model>@v13/ for the MODELS page.
 - Run: `node tools/repair-eval.mjs --write`. Left: none.
-
-### phase-36/03-phase36-gate — done (443c70c)
-- What exists: report docs/reports/2026-12-17-phase-36.md, 0.37.0, phase-37 step files (the write-check-fix loop as one number; MODELS page on v13 with repairs shown; gate).
-- Next step will use: `evalRows()` and the 'repair' entry in tools/readme-numbers.mjs, evals/repair/short/, tools/models-page.mjs. Left: none.
