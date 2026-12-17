@@ -34,3 +34,10 @@ long videos 29 → 27 of 30. bench/WARNINGS.md: covers-text in 52 answers.
 - 106 such warnings in 58 answers; every covered text was centred (the default anchor). The icon is on the left in 104, on the right in 2.
 - Re-anchored, the warning goes away in all 106, with no new warning in 105, and the text stays inside its parent rect in 102 (96 %).
 - Ten answers rendered before and after at their poster frame: in eight the fixed frame is plainly what the author meant ("✓ Welcome back", "☁ Uploading", "✕ Incorrect password", a lock beside the password dots); in two the pair is not on screen at the poster. In comparison tables the tool fixed one row per run, leaving its siblings covered: a compiler fix must take every pair.
+
+## What is left (phase-29/01)
+`node tools/covers-causes.mjs` (no model calls) sorts every covers warning left after D-062 by cause from the two lines.
+- 70 warnings in 42 answers. Icon on a centred text inside one moving parent (a card that shakes or slides in): 22 warnings in 19 answers, the largest group. D-062 skipped them because a parent moves, though both move together.
+- Then: one text stacked on another at the same point (16 warnings, 3 answers: faked tickers that hold two values at once); text rows that touch inside a moving card (12, 4); same-row texts inside a moving card (7, 5) or not (5, 5); pairs that move apart (7, 5); rows that touch (1).
+- The re-anchor of tools/reanchor-count.mjs on the 25 icon warnings left: gone in all 25, no new warning in 24, inside the parent in 21 (84 %). Rendered 4 (Sonnet, Gemini ×2, GPT error cards): each moved text reads "✕ Login failed", "🔒 ••••", "🔒 Access Denied", "✕ Incorrect password" and shakes with its card.
+- So 02 lets the fix through when icon and text move only with the same parents.

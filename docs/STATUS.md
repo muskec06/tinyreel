@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-29/01-covers-causes](steps/phase-29/01-covers-causes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-29/02-covers-fix](steps/phase-29/02-covers-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28
 
 ## Phases
@@ -52,7 +52,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-covers-causes](steps/phase-29/01-covers-causes.md) | pending | |
+| [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | HASH |
 | [02-covers-fix](steps/phase-29/02-covers-fix.md) | pending | |
 | [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | pending | |
 
@@ -67,6 +67,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-29/01-covers-causes — done (HASH)
+- What exists: tools/covers-causes.mjs (covers warnings by cause), evals/OVERLAP-NOTES.md "What is left": 70 warnings in 42 answers; largest group icon on centred text inside one moving parent (22 in 19).
+- Next step will use: `besideIcon()` in src/compile.js: let the fix through when icon and text move only with the same parents (21 of 25 stay inside).
+- Run: `node tools/covers-causes.mjs [--list icon-centred-in-moving-parent]`. Left: none.
+
 ### phase-28/03-phase28-gate — done (721a31e)
 - What exists: report docs/reports/2026-12-17-phase-28.md, 0.29.0, phase-29 step files (sort the covers-text answers left by cause, fix the largest group only if right, gate).
 - Next step will use: `coverText(..., found)` in src/compile.js, tools/reanchor-count.mjs and tools/overlap-causes.mjs patterns, `answers()` in tools/warning-counts.mjs. Left: none.
@@ -77,8 +82,3 @@ States: pending · partial · done · skipped · deferred
 - Run: `node --test test/compile.test.js` · `node tools/warning-counts.mjs --check`
 - Decision: D-062. Gallery and stills unchanged.
 - Open: texts laid over texts stay a warning. Left: none.
-
-### phase-28/01-icon-text-count — done (8f60c92)
-- What exists: tools/reanchor-count.mjs (`reanchor()`, `count()`), evals/OVERLAP-NOTES.md "Re-anchor".
-- Result: 106 icon-on-centred-text warnings in 58 answers; re-anchoring clears all, 105 with no new warning, 102 inside the parent (96 %); 8 of 10 stills plainly intended, 2 not on screen at the poster.
-- Next step will use: `coverText()` (collect pairs), `offFrame()` note pattern (D-040). Left: none.
