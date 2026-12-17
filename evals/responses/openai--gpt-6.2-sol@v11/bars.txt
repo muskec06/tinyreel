@@ -1,0 +1,9 @@
+reel 640x360 7s bg=#0e1726 poster=5 sub=words audio=speech
+text title 56,58 "Four months at a glance" size=28 weight=700 fill=#f8fafc
+chart months 56,91 528x203 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#60a5fa
+scale months-1 0.5s..1.2s 0..1 axis=y ease=out
+scale months-2 1.3s..2s 0..1 axis=y ease=out
+scale months-3 2.1s..2.8s 0..1 axis=y ease=out
+scale months-4 2.9s..3.7s 0..1 axis=y ease=out
+color months-4 3.7s..4s #60a5fa>#34d399
+say 3.85s "April led the way with twenty-four."

@@ -1,0 +1,69 @@
+```reel
+reel 640x360 8.5s bg=#0b1120 poster=3
+
+rect card 90,40 460,255 r=16 fill=#131d31 stroke=#1e2e4a width=1.5
+fade card 0s..0.4s
+move card 0s..0.5s from=0,15
+
+text title 120,72 "Monthly Revenue" size=17 weight=700 fill=#f8fafc anchor=start
+text subtitle 120,90 "Units in thousands" size=12 fill=#64748b anchor=start
+
+line g20 120,120 520,120 stroke=#1e293b width=1 dash=4,4
+line g10 120,180 520,180 stroke=#1e293b width=1 dash=4,4
+text t20 114,124 "20" size=10 fill=#475569 anchor=end
+text t10 114,184 "10" size=10 fill=#475569 anchor=end
+line base 120,240 520,240 stroke=#334155 width=1.5
+
+text l1 165,258 "Jan" size=13 weight=600 fill=#94a3b8 anchor=middle
+text l2 260,258 "Feb" size=13 weight=600 fill=#94a3b8 anchor=middle
+text l3 355,258 "Mar" size=13 weight=600 fill=#94a3b8 anchor=middle
+text l4 450,258 "Apr" size=13 weight=600 fill=#94a3b8 anchor=middle
+
+fade title,subtitle,base,g10,g20,t10,t20,l1,l2,l3,l4 0.2s..0.5s
+
+# Jan (12)
+rect b1 141,168 48x72 r=6 fill=#3b82f6
+text v1 165,156 "12" size=13 weight=700 fill=#60a5fa anchor=middle
+scale b1 0.5s..1.0s 0..1 axis=y origin=165,240 ease=out
+fade v1 0.8s..1.1s
+move v1 0.8s..1.1s from=0,8
+sfx 0.5s pop
+say 0.5s "January opens at twelve,"
+
+# Feb (18)
+rect b2 236,132 48x108 r=6 fill=#3b82f6
+text v2 260,120 "18" size=13 weight=700 fill=#60a5fa anchor=middle
+scale b2 1.8s..2.3s 0..1 axis=y origin=260,240 ease=out
+fade v2 2.1s..2.4s
+move v2 2.1s..2.4s from=0,8
+sfx 1.8s pop
+say 1.8s "February climbs to eighteen,"
+
+# Mar (9)
+rect b3 331,186 48x54 r=6 fill=#3b82f6
+text v3 355,174 "9" size=13 weight=700 fill=#60a5fa anchor=middle
+scale b3 3.2s..3.7s 0..1 axis=y origin=355,240 ease=out
+fade v3 3.5s..3.8s
+move v3 3.5s..3.8s from=0,8
+sfx 3.2s pop
+say 3.2s "March dips to nine,"
+
+# Apr (24) - Best Month
+rect b4 426,96 48x144 r=6 fill=#3b82f6
+text v4 450,84 "24" size=13 weight=700 fill=#60a5fa anchor=middle
+rect badge 415,50 70x22 r=11 fill=#10b981
+text badge_txt 450,65 "BEST" size=11 weight=800 fill=#ffffff anchor=middle
+
+scale b4 4.6s..5.2s 0..1 axis=y origin=450,240 ease=out
+fade v4 5.0s..5.3s
+move v4 5.0s..5.3s from=0,8
+sfx 4.6s pop
+say 4.6s "and April takes the lead as our best month with twenty-four!"
+
+color b4 5.6s..6.0s #3b82f6>#10b981
+color v4 5.6s..6.0s #60a5fa>#34d399
+scale badge 5.7s..6.1s 0..1 ease=back
+fade badge 5.7s..5.9s
+fade badge_txt 5.7s..5.9s
+sfx 5.8s chime
+```

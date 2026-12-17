@@ -1,0 +1,32 @@
+```reel
+reel 640x360 7.5s bg=#0f172a poster=3.5
+
+# Card container
+rect card 110,105 420x150 r=16 fill=#1e293b stroke=#334155 width=1
+fade card 0s..0.6s
+move card 0s..0.6s from=0,20 ease=out
+
+# Header: icon, label, and percentage
+icon up_icon 146,145 cloud size=22 stroke=#38bdf8 in=card
+text label 170,152 "Uploading..." size=16 weight=600 fill=#f8fafc anchor=start in=card
+text pct 494,152 "0%" size=16 weight=600 font=mono fill=#38bdf8 anchor=end in=card
+
+# Progress bar track and fill
+rect track 146,175 348x10 r=5 fill=#334155 in=card
+rect bar 146,175 348x10 r=5 fill=#38bdf8 in=card
+
+# File details
+text file_info 146,212 "assets_backup.zip  •  128 MB" size=12 fill=#64748b font=mono anchor=start in=card
+
+# Audio effects
+sfx 1s pop
+sfx 6s success
+
+# Progress animation (0% to 100% in 5 seconds)
+scale bar 1s..6s 0..1 axis=x origin=146,180 ease=inout
+count pct 1s..6s 0..100 ease=inout
+
+# Completion state
+color bar 6s..6.4s #38bdf8>#10b981
+color pct 6s..6.4s #38bdf8>#10b981
+```

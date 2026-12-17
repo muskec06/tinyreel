@@ -1,0 +1,48 @@
+```
+reel 640x360 14s bg=#0e1726 poster=7 audio=speech
+text title 320,50 "V = I × R" size=32 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-10
+path wire "M140 160 L140 110 L500 110 L500 260 L140 260 L140 210" stroke=#9fb3c8 width=4 fill=none cap=round join=round
+draw wire 0.5s..1.5s
+rect res 360,250 80x20 r=3 fill=#1d2b4a stroke=#f2c14e width=2
+text resl 400,300 "R = 30 Ω" size=16 anchor=middle fill=#f2c14e
+fade resl 8s..8.5s
+line bl 120,168 160,168 stroke=#ffffff width=4
+line bs 130,180 150,180 stroke=#ffffff width=2
+text bat 100,178 "9 V" size=18 weight=700 anchor=end fill=#ffffff
+fade bl 3.8s..4.3s
+fade bs 3.8s..4.3s
+fade bat 3.8s..4.3s
+text ilab 320,98 "current I →" size=14 anchor=middle fill=#ffd166
+fade ilab 4s..4.5s
+text ieq 575,185 "I = V / R" size=20 weight=700 anchor=middle fill=#ffffff
+fade ieq 11.5s..12s
+text ians 575,225 "0.3 A" size=28 weight=700 anchor=middle fill=#ffd166
+fade ians 12s..12.5s
+circle d1 160,110 5 fill=#ffd166
+hide d1 0s
+show d1 4s
+move d1 4s..5s from=0,0 to=340,0
+move d1 5s..6s from=340,0 to=340,150
+move d1 6s..7s from=340,150 to=-20,150
+move d1 7s..8s from=-20,150 to=-20,0
+circle d2 160,110 5 fill=#ffd166
+hide d2 0s
+show d2 5.3s
+move d2 5.3s..6.3s from=0,0 to=340,0
+move d2 6.3s..7.3s from=340,0 to=340,150
+move d2 7.3s..8.3s from=340,150 to=-20,150
+move d2 8.3s..9.3s from=-20,150 to=-20,0
+circle d3 160,110 5 fill=#ffd166
+hide d3 0s
+show d3 6.6s
+move d3 6.6s..7.6s from=0,0 to=340,0
+move d3 7.6s..8.6s from=340,0 to=340,150
+move d3 8.6s..9.6s from=340,150 to=-20,150
+move d3 9.6s..10.6s from=-20,150 to=-20,0
+say 0.5s "Ohm's law ties together voltage, current, and resistance."
+say +0.3s "The battery pushes charge around the loop. That push is the voltage."
+say +0.3s "The resistor slows the flow: thirty ohms."
+say +0.3s "Current equals voltage divided by resistance: nine over thirty, 0.3 amps."
+```

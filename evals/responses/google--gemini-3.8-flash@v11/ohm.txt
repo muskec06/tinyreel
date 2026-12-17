@@ -1,0 +1,95 @@
+```reel
+reel 640x360 12.5s bg=#0b1329 poster=4
+
+# Circuit wire loop
+rect wire 120,55 400x160 r=16 fill=none stroke=#334155 width=4
+draw wire 0.2s..1.2s
+
+# Battery component (left side)
+rect bat_cap 115,105 10x5 r=2 fill=#38bdf8
+rect bat 105,110 30x50 r=5 fill=#0f172a stroke=#38bdf8 width=2
+text bat_plus 120,128 "+" size=14 weight=700 fill=#38bdf8 anchor=middle
+text bat_label 120,147 "V" size=14 weight=800 fill=#38bdf8 anchor=middle
+scale bat,bat_cap,bat_plus,bat_label 0.5s..0.9s 0..1 ease=back
+sfx 0.5s pop
+
+# Resistor component (right side)
+rect res 505,110 30x50 r=5 fill=#0f172a stroke=#f59e0b width=2
+line b1 506,122 534,122 stroke=#ef4444 width=3
+line b2 506,132 534,132 stroke=#38bdf8 width=3
+line b3 506,142 534,142 stroke=#eab308 width=3
+text res_lbl 546,138 "R" size=16 weight=800 fill=#f59e0b anchor=start
+scale res,b1,b2,b3,res_lbl 0.7s..1.1s 0..1 ease=back
+sfx 0.7s pop
+
+# Formula V = I × R in the center
+text f_v 255,140 "V" size=42 weight=800 fill=#38bdf8 anchor=middle
+text f_eq 290,138 "=" size=34 weight=600 fill=#64748b anchor=middle
+text f_i 325,140 "I" size=42 weight=800 fill=#4ade80 anchor=middle
+text f_x 358,138 "×" size=28 weight=600 fill=#64748b anchor=middle
+text f_r 390,140 "R" size=42 weight=800 fill=#f59e0b anchor=middle
+scale f_v 0.9s..1.3s 0..1 ease=back
+scale f_eq 1.0s..1.3s 0..1
+scale f_i 1.1s..1.4s 0..1 ease=back
+scale f_x 1.2s..1.4s 0..1
+scale f_r 1.3s..1.6s 0..1 ease=back
+sfx 1.3s chime
+
+# Bottom explanatory cards
+rect card_v 80,245 145x46 r=8 fill=#0f172a stroke=#38bdf8 width=1.5
+text cv1 152,263 "V · Voltage" size=12 weight=700 fill=#38bdf8 anchor=middle
+text cv2 152,279 "Electrical push (Volts)" size=9 fill=#94a3b8 anchor=middle
+
+rect card_i 247,245 145x46 r=8 fill=#0f172a stroke=#4ade80 width=1.5
+text ci1 320,263 "I · Current" size=12 weight=700 fill=#4ade80 anchor=middle
+text ci2 320,279 "Flow of charge (Amps)" size=9 fill=#94a3b8 anchor=middle
+
+rect card_r 415,245 145x46 r=8 fill=#0f172a stroke=#f59e0b width=1.5
+text cr1 487,263 "R · Resistance" size=12 weight=700 fill=#f59e0b anchor=middle
+text cr2 487,279 "Opposition to flow (Ω)" size=9 fill=#94a3b8 anchor=middle
+
+fade card_v,cv1,cv2,card_i,ci1,ci2,card_r,cr1,cr2 1.5s..2.0s
+move card_v,cv1,cv2,card_i,ci1,ci2,card_r,cr1,cr2 1.5s..2.0s from=0,15
+
+# Flowing current dots along the wire
+circle d1 180,55 4 fill=#4ade80
+circle d2 270,55 4 fill=#4ade80
+circle d3 360,55 4 fill=#4ade80
+circle d4 450,55 4 fill=#4ade80
+circle d5 520,85 4 fill=#4ade80
+circle d6 520,185 4 fill=#4ade80
+circle d7 450,215 4 fill=#4ade80
+circle d8 350,215 4 fill=#4ade80
+circle d9 250,215 4 fill=#4ade80
+circle d10 120,185 4 fill=#4ade80
+circle d11 120,85 4 fill=#4ade80
+
+fade d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11 3.2s..3.6s
+sfx 3.2s whoosh
+
+# Current motion along each segment
+move d1 3.2s..12.0s to=80,0
+move d2 3.2s..12.0s to=80,0
+move d3 3.2s..12.0s to=80,0
+move d4 3.2s..12.0s to=60,0
+move d5 3.2s..12.0s to=0,60
+move d6 3.2s..12.0s to=0,25
+move d7 3.2s..12.0s to=-80,0
+move d8 3.2s..12.0s to=-80,0
+move d9 3.2s..12.0s to=-80,0
+move d10 3.2s..12.0s to=0,-50
+move d11 3.2s..12.0s to=0,-25
+
+# Highlighting effects timed with narration
+scale card_v 3.2s..3.6s 1..1.06 ease=back
+scale card_v 3.9s..4.3s 1.06..1
+scale card_r 6.4s..6.8s 1..1.06 ease=back
+scale card_r 7.2s..7.6s 1.06..1
+scale f_i 8.8s..9.2s 1..1.15 ease=back
+
+# Voiceover explanation
+say 0.4s "Ohm's Law connects voltage, current, and resistance."
+say +0.4s "Voltage from the battery pushes electrical charge through the wire."
+say +0.3s "The resistor restricts that flow, creating resistance."
+say +0.3s "Increase voltage to get more current, or increase resistance to slow it down."
+```

@@ -1,0 +1,10 @@
+reel 640x360 5s bg=#0e1726 poster=2
+rect track 160,168 320x24 r=12 fill=#1d2b4a stroke=#2f4470 width=2
+rect fill 160,168 320x24 r=12 fill=#4ade80
+text status 320,130 "Uploading 0%" size=32 weight=700 anchor=middle fill=#e5e7eb
+scale fill 0s..5s 0..1 axis=x origin=160,180 ease=linear
+count status 0s..5s 0..100 ease=linear
+fade track 0s..0.4s
+fade fill 0s..0.2s
+fade status 0s..0.6s
+move status 0s..0.7s from=0,18 to=0,0 ease=out

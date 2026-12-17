@@ -1,0 +1,58 @@
+```reel
+reel 640x360 6.5s bg=#0b0f19 poster=3 sub=words
+
+# Card and Login Form
+rect card 200,96 240x184 r=16 fill=#111827 stroke=#1f2937 width=1
+circle avatar 320,132 18 fill=#1f2937 stroke=#374151 width=1.2
+icon user-ic 320,132 user size=18 stroke=#9ca3af width=1.5
+rect input 224,162 192x26 r=6 fill=#1f2937 stroke=#374151 width=1
+text input-val 234,179 "alex@acme.com" size=11 fill=#9ca3af anchor=start
+
+# Button and Effects
+rect btn 224,204 192x36 r=8 fill=#4f46e5
+text btn-txt 320,226 "Sign in" size=13 weight=600 fill=#ffffff anchor=middle
+circle ripple 320,222 5 fill=#a5b4fc op=0
+circle touch 320,222 14 fill=#ffffff op=0
+icon btn-ok 320,222 check size=18 stroke=#ffffff width=2.5 op=0
+
+# Toast Notification
+rect toast 196,22 248x50 r=12 fill=#111827 stroke=#22c55e width=1.5 op=0
+icon toast-ic 220,47 check size=18 stroke=#22c55e width=2.5 op=0
+text toast-title 238,41 "Welcome back!" size=13 weight=700 fill=#f8fafc anchor=start op=0
+text toast-sub 238,57 "Logged in successfully" size=10 fill=#94a3b8 anchor=start op=0
+
+# Card Entrance
+move card,avatar,user-ic,input,input-val,btn,btn-txt 0s..0.5s from=0,24 ease=out
+fade card,avatar,user-ic,input,input-val,btn,btn-txt 0s..0.4s
+
+# Audio Voiceover 1
+say 0.4s "Tap to sign in."
+
+# Tap interaction
+fade touch 1.2s..1.4s 0..0.35
+scale touch 1.2s..1.5s 1.3..0.8 ease=out
+sfx 1.5s click
+scale btn 1.5s..1.62s 0.95 ease=in
+scale btn 1.62s..1.8s 1 ease=back
+color btn 1.5s..1.75s #4f46e5>#4338ca
+hide touch 1.55s
+
+# Ripple expansion
+fade ripple 1.5s..1.6s 0..0.45
+scale ripple 1.5s..2.1s 0..14 ease=out
+fade ripple 1.65s..2.1s 0.45..0
+
+# Button success transition
+color btn 1.9s..2.2s #4338ca>#16a34a
+fade btn-txt 1.9s..2.1s 1..0
+fade btn-ok 2.05s..2.25s 0..1
+scale btn-ok 2.05s..2.35s 0.6..1 ease=back
+
+# Toast enters
+sfx 2.3s chime
+move toast,toast-ic,toast-title,toast-sub 2.3s..2.7s from=0,-40 ease=back
+fade toast,toast-ic,toast-title,toast-sub 2.3s..2.5s 0..1
+
+# Audio Voiceover 2
+say +0.4s "And instantly, welcome back."
+```

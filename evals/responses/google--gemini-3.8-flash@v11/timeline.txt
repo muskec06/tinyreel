@@ -1,0 +1,72 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 sub=words
+
+text title 320,60 "MILESTONES" anchor=middle size=13 weight=700 fill=#64748b
+fade title 0s..0.6s
+
+line base 120,180 520,180 stroke=#1e293b width=4 cap=round
+fade base 0.2s..0.7s
+
+line conn1 140,180 320,180 stroke=#38bdf8 width=4 cap=round
+draw conn1 1.9s..2.5s
+
+line conn2 320,180 500,180 stroke=#38bdf8 width=4 cap=round
+draw conn2 4.1s..4.7s
+
+circle ring1 140,180 r=18 stroke=#38bdf8 width=2 fill=none
+scale ring1 0.5s..1.1s 0.5..1.4
+fade ring1 0.5s..1.1s 1..0
+
+circle c1 140,180 r=9 fill=#38bdf8 stroke=#0b1120 width=3
+scale c1 0.5s..0.8s 0..1 ease=back
+fade c1 0.5s..0.7s
+
+text y1 140,135 "2020" anchor=middle size=22 weight=700 fill=#f8fafc
+fade y1 0.6s..0.9s
+move y1 0.6s..0.9s from=0,-10
+
+text l1 140,215 "Launch" anchor=middle size=15 weight=500 fill=#94a3b8
+fade l1 0.7s..1.0s
+move l1 0.7s..1.0s from=0,10
+
+sfx 0.5s pop
+say 0.6s "In 2020, we launched."
+
+circle ring2 320,180 r=18 stroke=#38bdf8 width=2 fill=none
+scale ring2 2.5s..3.1s 0.5..1.4
+fade ring2 2.5s..3.1s 1..0
+
+circle c2 320,180 r=9 fill=#38bdf8 stroke=#0b1120 width=3
+scale c2 2.5s..2.8s 0..1 ease=back
+fade c2 2.5s..2.7s
+
+text y2 320,135 "2022" anchor=middle size=22 weight=700 fill=#f8fafc
+fade y2 2.6s..2.9s
+move y2 2.6s..2.9s from=0,-10
+
+text l2 320,215 "Global Scale" anchor=middle size=15 weight=500 fill=#94a3b8
+fade l2 2.7s..3.0s
+move l2 2.7s..3.0s from=0,10
+
+sfx 2.5s pop
+say 2.7s "In 2022, we scaled globally."
+
+circle ring3 500,180 r=18 stroke=#38bdf8 width=2 fill=none
+scale ring3 4.7s..5.3s 0.5..1.4
+fade ring3 4.7s..5.3s 1..0
+
+circle c3 500,180 r=9 fill=#38bdf8 stroke=#0b1120 width=3
+scale c3 4.7s..5.0s 0..1 ease=back
+fade c3 4.7s..4.9s
+
+text y3 500,135 "2024" anchor=middle size=22 weight=700 fill=#f8fafc
+fade y3 4.8s..5.1s
+move y3 4.8s..5.1s from=0,-10
+
+text l3 500,215 "AI Era" anchor=middle size=15 weight=500 fill=#94a3b8
+fade l3 4.9s..5.2s
+move l3 4.9s..5.2s from=0,10
+
+sfx 4.7s chime
+say 4.9s "And in 2024, our AI era began."
+```

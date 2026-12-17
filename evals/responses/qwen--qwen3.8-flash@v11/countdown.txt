@@ -1,0 +1,25 @@
+reel 640x360 5s bg=#0e1726 poster=4
+text n3 320,180 "3" size=150 weight=800 anchor=middle fill=#ffffff
+text n2 320,180 "2" size=150 weight=800 anchor=middle fill=#ffffff
+text n1 320,180 "1" size=150 weight=800 anchor=middle fill=#ffffff
+text go 320,180 "Go!" size=110 weight=900 anchor=middle fill=#7ef9c8
+
+fade n3 0s..0.2s
+scale n3 0s..0.35s 0..1 ease=back
+hide n3 1s
+sfx 0s beep
+
+fade n2 1s..1.2s
+scale n2 1s..1.35s 0..1 ease=back
+hide n2 2s
+sfx 1s beep
+
+fade n1 2s..2.2s
+scale n1 2s..2.35s 0..1 ease=back
+hide n1 3s
+sfx 2s beep
+
+fade go 3s..3.2s
+scale go 3s..3.5s 0..1 ease=back
+move go 3s..3.5s from=0,30 ease=back
+sfx 3s pop

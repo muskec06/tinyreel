@@ -1,0 +1,14 @@
+```
+reel 640x360 10s bg=#0e1726 poster=9 sub=dark,words audio=speech
+text l1 40,120 "name = 'tiny'" font=mono size=20 fill=#e6edf7
+text l2 40,150 "for i in range(3):" font=mono size=20 fill=#e6edf7
+text l3 40,180 "    print(name, i)" font=mono size=20 fill=#e6edf7
+type l1 0.3s..1.2s cursor
+type l2 1.4s..2.6s cursor
+type l3 2.8s..4.2s cursor
+text o1 40,230 "tiny 0" font=mono size=20 fill=#7ee787
+text o2 40,258 "tiny 1" font=mono size=20 fill=#7ee787
+text o3 40,286 "tiny 2" font=mono size=20 fill=#7ee787
+fade o1,o2,o3 4.5s..5s stagger=0.3
+say 4.6s "This loop prints tiny three times, with the counter going from 0 to 2."
+```

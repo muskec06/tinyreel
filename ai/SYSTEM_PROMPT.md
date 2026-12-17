@@ -52,7 +52,7 @@ Waves: `sine tri square saw bell`. `sub 1s..3s "text"`: subtitle, no voice.
 ## Style that works
 - Keep the bottom 40 px clear (subtitles).
 - Bring things in: `fade` + `move from=0,20` or `scale 0..1 ease=back`; rows: `fade a,b,c 0s..0.5s stagger=0.3`.
-- Start a voice line when its subject appears, or `say +0.3s` after the voice before; it lasts about 0.4 s per word (10 words: 4 s).
+- First voice when its subject appears; each next: `say +0.3s` (after the one before). Fixed times need 0.4 s per word.
 
 ## Example
 ```
@@ -62,5 +62,6 @@ icon ok 252,175 check in=card
 text t 282,185 "Hello" size=30 weight=700 anchor=start in=card
 move card 0s..0.8s from=0,60
 fade card 0s..0.5s
-say 0.6s "Hello! This card has a voice."
+say 0.6s "Hello!"
+say +0.3s "This card has a voice."
 ```

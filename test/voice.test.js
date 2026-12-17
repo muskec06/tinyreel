@@ -76,3 +76,16 @@ test('overlapping voices are warned about; a voice up to 1.5 s past the end leng
   assert.match(r.warnings.find((w) => /after the reel/.test(w)), /^line 2: voice ends at 2.05s, after the reel \(0.5s\)/);
   assert.equal(r.stats.duration, 0.5);
 });
+
+test('a last voice written say +… may lengthen the reel by up to 5 s; an absolute one by 1.5 s', async () => {
+  const voice = async () => new Float32Array(16000 * 2).map((_, i) => 0.3 * Math.sin(i / 5));
+  // three 2.05 s voices chained: the last ends at 6.74 s, 3.74 s after a 3 s reel
+  let r = await compile('reel 100x100 3s\nsay 0s "One."\nsay +0.3s "Two."\nsay +0.3s "Three."', { voice });
+  assert.deepEqual(r.warnings.filter((w) => /: voice /.test(w)), []);
+  assert.match(r.notes.at(-1), /^line 4: voice ends at 6\.74s, after the reel \(3s\), so the reel is now 7\.1s/);
+  assert.equal(r.stats.duration, 7.1);
+  // the same end with an absolute time stays a warning
+  r = await compile('reel 100x100 3s\nsay 0s "One."\nsay 4.7s "Three."', { voice });
+  assert.match(r.warnings.find((w) => /after the reel/.test(w)), /^line 3: voice ends at 6\.75s, after the reel \(3s\)/);
+  assert.equal(r.stats.duration, 3);
+});

@@ -1,0 +1,29 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+rect cardA 60,70 240x200 r=12 fill=#1d2b4a
+rect cardB 340,70 240x200 r=12 fill=#1d2b4a
+text ta 180,115 "Plan A" size=24 weight=700 anchor=middle fill=#ffffff in=cardA
+text tb 460,115 "Plan B" size=24 weight=700 anchor=middle fill=#ffffff in=cardB
+text a1 90,160 "Lower upfront cost" size=16 fill=#cbd5e1 in=cardA
+text a2 90,190 "Slower setup" size=16 fill=#cbd5e1 in=cardA
+text a3 90,220 "Limited support" size=16 fill=#cbd5e1 in=cardA
+text b1 370,160 "Faster setup" size=16 fill=#cbd5e1 in=cardB
+text b2 370,190 "Full support" size=16 fill=#cbd5e1 in=cardB
+text b3 370,220 "Scales as you grow" size=16 fill=#cbd5e1 in=cardB
+rect hl 336,66 248x208 r=16 fill=none stroke=#ffd166 width=3
+
+move cardA 0s..0.8s from=-40,0
+move cardB 0.2s..1s from=40,0
+fade cardA 0s..0.6s
+fade cardB 0.2s..0.8s
+fade ta,tb 0.5s..1s stagger=0.2
+fade a1,a2,a3,b1,b2,b3 1s..1.6s stagger=0.15
+color tb 3s..3.6s #ffffff>#ffd166
+fade hl 3s..3.5s
+pulse hl 3.5s..8s period=1 min=0.5
+
+say 0.5s "Here are two plans."
+say +0.3s "Plan A is cheaper to start."
+say +0.3s "Plan B is my pick, because it grows with you."
+```

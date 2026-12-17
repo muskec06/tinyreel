@@ -1,0 +1,10 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=words
+text title 320,84 "Global freshwater withdrawals" size=26 weight=700 anchor=middle fill=#eaf4ff
+text percent 320,166 "70%" size=64 weight=700 anchor=middle fill=#5eead4
+rect track 60,194 520x30 r=8 fill=#29405a
+rect farming 60,194 364x30 r=8 fill=#5eead4
+text label 320,266 "Used for farming" size=22 anchor=middle fill=#eaf4ff
+scale farming 0.6s..3s 0..1 axis=x origin=60,209 ease=in
+fade percent 2.7s..3s 0..1
+fade label 2.7s..3s 0..1
+say 0.6s "Farming accounts for about seventy percent of global freshwater withdrawals."

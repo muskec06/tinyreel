@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-26/02-overlap-fix](steps/phase-26/02-overlap-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-26/03-phase26-gate](steps/phase-26/03-phase26-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
 
 ## Phases
@@ -50,7 +50,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | 9884892 |
-| [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | pending | |
+| [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | done | HASH |
 | [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -64,6 +64,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-26/02-overlap-fix — done (HASH)
+- What exists: prompt style line + two-voice example with `say +0.3s` (1,298 tokens), `LATE_CHAIN` 5 s for a last `say +…` voice (src/compile.js), parse error for backward spans, pulse span error, tests, D-060, eval v11 (80), MODELS.md on v11.
+- Result: `say +` 0 → 13 answers, overlapping answers 5 → 3, clean 65 → 69 of 80. Spend $0.46.
+- Next step will use: evals/NOTES.md v10/v11 for the report. Left: none.
+
 ### phase-26/01-overlap-causes — done (9884892)
 - What exists: tools/overlap-causes.mjs (`causes()`), evals/VOICE-NOTES.md.
 - Result: 115 overlaps in 76 answers; 100 % absolute times (`say +` never overlaps), 97 % left less than 0.4 s a word (median 70 % of it); a motion starts with the late voice in 34 %.
@@ -72,7 +77,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-25/03-phase25-gate — done (2a962fc)
 - What exists: report docs/reports/2026-12-17-phase-25.md, 0.26.0, phase-26 step files (voice-overlap causes, one fix if it covers most, gate).
 - Next step will use: bench/WARNINGS.md (voice-overlap), tools/warning-counts.mjs `answers()`, src/compile.js voice timing (D-043). Left: none.
-
-### phase-25/02-stacked-warning — skipped (0494d25)
-- Why: 0 answers show stacked numbers at once once scale and parts are read (01); covered-text already warns on that case. D-059.
-- Left: none.

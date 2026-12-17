@@ -1,0 +1,31 @@
+reel 640x360 8s bg=#0e1726 poster=5 sub=words
+text title 320,45 "Monthly Results" size=30 weight=700 anchor=middle fill=#e6edf7
+line axis 100,270 540,270 stroke=#4a5f80 width=2
+rect b1 120,180 70x90 r=8 fill=#4f8cff
+rect b2 220,135 70x135 r=8 fill=#4f8cff
+rect b3 320,202 70x68 r=8 fill=#4f8cff
+rect b4 420,90 70x180 r=8 fill=#4f8cff
+text m1 155,292 "Jan" size=16 anchor=middle fill=#aab6c8
+text m2 255,292 "Feb" size=16 anchor=middle fill=#aab6c8
+text m3 355,292 "Mar" size=16 anchor=middle fill=#aab6c8
+text m4 455,292 "Apr" size=16 anchor=middle fill=#ffd166
+text v1 155,165 "12" size=18 anchor=middle fill=#e6edf7
+text v2 255,120 "18" size=18 anchor=middle fill=#e6edf7
+text v3 355,187 "9" size=18 anchor=middle fill=#e6edf7
+text v4 455,75 "24" size=20 weight=700 anchor=middle fill=#ffd166
+text best 320,72 "Best: April" size=22 weight=700 anchor=middle fill=#ffd166
+fade title 0s..0.4s ease=out
+fade axis 0s..0.5s ease=out
+fade m1,m2,m3,m4 0.2s..0.7s stagger=0.1 ease=out
+scale b1 0.6s..1.2s 0..1 axis=y origin=155,270 ease=out
+scale b2 1.3s..1.9s 0..1 axis=y origin=255,270 ease=out
+scale b3 2.0s..2.6s 0..1 axis=y origin=355,270 ease=out
+scale b4 2.7s..3.5s 0..1 axis=y origin=455,270 ease=back
+fade v1,v2,v3 1.2s..1.6s stagger=0.3 ease=out
+fade v4 3.5s..3.8s ease=out
+color b4 3.5s..4.0s #4f8cff>#ffd166
+fade best 3.6s..4.0s ease=out
+move best 3.6s..4.0s from=0,10 to=0,0 ease=out
+say 0.5s "Four months of results."
+say 3.7s "April is the best month."
+sfx 3.6s success

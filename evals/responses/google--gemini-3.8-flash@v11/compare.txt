@@ -1,0 +1,55 @@
+```reel
+reel 640x360 8.5s bg=#0b1120 poster=4.5 sub=words
+
+# Header
+text head 320,38 "Compare Your Options" size=20 weight=800 fill=#f8fafc anchor=middle
+fade head 0s..0.5s
+move head 0s..0.6s from=0,-20
+
+# Plan A (Standard)
+rect card_a 65,65 240x225 r=14 fill=#131c31 stroke=#334155 width=1.5
+text title_a 185,98 "Plan A" size=20 weight=700 fill=#94a3b8 anchor=middle in=card_a
+text price_a 185,128 "$29 / mo" size=16 weight=600 fill=#64748b anchor=middle in=card_a
+line div_a 95,145 275,145 stroke=#1e293b width=1 in=card_a
+icon chk_a1 105,172 check size=16 stroke=#64748b in=card_a
+text txt_a1 125,177 "5 Team Members" size=13 fill=#94a3b8 anchor=start in=card_a
+icon chk_a2 105,207 check size=16 stroke=#64748b in=card_a
+text txt_a2 125,212 "Standard Analytics" size=13 fill=#94a3b8 anchor=start in=card_a
+icon chk_a3 105,242 x size=16 stroke=#ef4444 in=card_a
+text txt_a3 125,247 "Dedicated Support" size=13 fill=#475569 anchor=start in=card_a
+
+move card_a 0.2s..0.8s from=0,40 ease=out
+fade card_a 0.2s..0.6s
+
+# Plan B (Highlighted)
+rect glow_b 331,61 248x233 r=18 fill=#38bdf8 op=0
+rect card_b 335,65 240x225 r=14 fill=#172554 stroke=#38bdf8 width=2
+rect badge_b 405,53 100x24 r=12 fill=#38bdf8 in=card_b
+text badge_t 455,69 "BEST VALUE" size=11 weight=800 fill=#0f172a anchor=middle in=card_b
+text title_b 455,98 "Plan B" size=20 weight=700 fill=#f8fafc anchor=middle in=card_b
+text price_b 455,128 "$49 / mo" size=16 weight=600 fill=#38bdf8 anchor=middle in=card_b
+line div_b 365,145 545,145 stroke=#1e3a8a width=1 in=card_b
+icon chk_b1 375,172 check size=16 stroke=#38bdf8 in=card_b
+text txt_b1 395,177 "Unlimited Members" size=13 weight=600 fill=#e2e8f0 anchor=start in=card_b
+icon chk_b2 375,207 check size=16 stroke=#38bdf8 in=card_b
+text txt_b2 395,212 "Real-time Analytics" size=13 weight=600 fill=#e2e8f0 anchor=start in=card_b
+icon chk_b3 375,242 check size=16 stroke=#38bdf8 in=card_b
+text txt_b3 395,247 "24/7 Dedicated Support" size=13 weight=600 fill=#e2e8f0 anchor=start in=card_b
+
+move card_b 0.35s..0.95s from=0,40 ease=out
+fade card_b 0.35s..0.75s
+
+sfx 0.3s whoosh
+
+# Plan B Pulse Highlight
+fade glow_b 3s..3.4s 0..0.35
+pulse glow_b 3.4s..8.5s period=1.1 min=0.1
+scale card_b 3s..3.5s 1..1.04 ease=back
+color card_a 3s..3.6s #131c31>#0d1424
+fade card_a 3s..3.6s 1..0.6
+sfx 3.1s chime
+
+# Narration
+say 0.6s "Plan A gives you the essentials to get started."
+say +0.4s "Plan B delivers unlimited scale and priority support, making it the clear winner."
+```

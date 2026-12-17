@@ -1,0 +1,30 @@
+```reel
+reel 640x360 6s bg=#0a0f1d poster=4
+
+# Ambient background glow
+circle glow 240,180 110 fill=#38bdf8 op=0.08
+scale glow 0.6s..2.2s 0..1 ease=out
+fade glow 0.6s..1.6s
+
+# Central circle emblem
+circle ring 240,180 34 fill=none stroke=#38bdf8 width=4 cap=round
+draw ring 0.8s..2.1s ease=inout
+sfx 0.8s whoosh
+
+# Inner core accent
+circle core 240,180 12 fill=#0ea5e9
+scale core 1.6s..2.1s 0..1 ease=back
+fade core 1.6s..1.9s
+
+circle dot 240,180 5 fill=#f0f9ff
+scale dot 1.8s..2.2s 0..1 ease=back
+fade dot 1.8s..2.0s
+
+# Brand name slides in from the left
+text brand 295,195 "Nova" size=46 weight=700 fill=#ffffff anchor=start
+move brand 2.1s..3.0s from=-60,0 ease=out
+fade brand 2.1s..2.6s
+
+# Logo chime
+notes 2.1s E5,B5,E6 0.2 wave=bell vol=0.8
+```

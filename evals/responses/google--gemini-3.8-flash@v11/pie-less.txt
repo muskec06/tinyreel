@@ -1,0 +1,29 @@
+```reel
+reel 640x360 6s bg=#0b1329 poster=3.5
+
+# Header
+text title 320,95 "Global Freshwater Use" size=22 weight=700 anchor=middle fill=#f8fafc
+fade title 0.3s..0.8s
+move title 0.3s..0.8s from=0,-12
+
+# Bar Track & Fill (480px total, 70% = 336px)
+rect track 80,140 480x36 r=18 fill=#1e293b
+rect bar_fill 80,140 336x36 r=18 fill=#38bdf8
+fade track 0.5s..0.9s
+scale bar_fill 1.1s..3.3s 0..1 axis=x origin=80,158 ease=out
+
+# Metric & Label
+text pct 320,228 "0%" size=52 weight=800 anchor=middle fill=#38bdf8
+text label 320,268 "Used for Agriculture & Farming" size=15 weight=600 anchor=middle fill=#94a3b8
+
+fade pct 0.9s..1.2s
+count pct 1.1s..3.3s 0..70
+
+fade label 1.6s..2.2s
+move label 1.6s..2.2s from=0,10
+
+# Audio & Voiceover
+sfx 1.1s whoosh
+say 0.5s "Seventy percent of all the world's freshwater is used just for farming."
+sfx 3.3s chime
+```

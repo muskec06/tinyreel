@@ -1,0 +1,29 @@
+```reel
+reel 640x360 4.5s bg=#0b1120 poster=2 sub=words
+
+icon lock 320,105 lock size=32 stroke=#475569
+fade lock 0s..0.4s
+scale lock 0s..0.4s 0.8..1 ease=back
+
+rect box 160,145 320x64 r=14 fill=#131d31 stroke=#334155 width=2
+icon err_ic 195,177 x size=22 stroke=#64748b in=box
+text msg 225,183 "Check your password" size=17 weight=600 fill=#cbd5e1 in=box
+
+fade box 0.1s..0.5s
+scale box 0.1s..0.5s 0.9..1 ease=back
+
+color box 1.0s..1.2s #131d31>#2d1217
+color box 1.0s..1.2s #334155>#ef4444 prop=stroke
+color err_ic 1.0s..1.2s #64748b>#ef4444 prop=stroke
+color msg 1.0s..1.2s #cbd5e1>#fca5a5
+color lock 1.0s..1.2s #475569>#ef4444 prop=stroke
+
+move box 1.00s..1.08s from=0,0 to=-10,0
+move box 1.08s..1.16s from=-10,0 to=10,0
+move box 1.16s..1.24s from=10,0 to=-7,0
+move box 1.24s..1.32s from=-7,0 to=7,0
+move box 1.32s..1.40s from=7,0 to=0,0
+
+sfx 1.0s error
+say 1.4s "Check your password."
+```

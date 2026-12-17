@@ -1,0 +1,16 @@
+```reel
+reel 640x360 4s bg=#0f172a poster=2 sub=words
+
+rect card 170,85 300x160 r=20 fill=#1e293b stroke=#334155 width=2
+icon cloud_ico 235,160 cloud size=54 stroke=#93c5fd width=2 in=card
+text temp 295,152 "18°C" size=44 weight=700 fill=#f8fafc anchor=start in=card
+text label 297,184 "Cloudy" size=16 weight=500 fill=#94a3b8 anchor=start in=card
+
+fade card 0s..0.4s
+scale card 0s..0.6s 0..1 ease=back
+sfx 0.1s pop
+
+move cloud_ico 1.2s..2.8s from=0,0 to=0,-6 ease=inout
+
+say 0.6s "Mild and cloudy today."
+```

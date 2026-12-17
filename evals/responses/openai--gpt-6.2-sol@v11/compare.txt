@@ -1,0 +1,15 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+text title 320,60 "Two plans, same scope" size=30 weight=700 anchor=middle fill=#f3f7ff
+rect cardA 48,94 256x174 r=16 fill=#1d2b40
+rect cardB 336,94 256x174 r=16 fill=#153530
+rect ringB 336,94 256x174 r=16 fill=#153530 stroke=#5ef2b2 width=3
+text labelA 72,141 "Plan A" size=27 weight=700 fill=#f3f7ff in=cardA
+text detailA 72,189 "3 handoffs" size=23 fill=#b9c7d9 in=cardA
+text labelB 360,141 "Plan B" size=27 weight=700 fill=#f3f7ff in=cardB
+text detailB 360,189 "1 handoff" size=23 fill=#a7f7d3 in=cardB
+text pick 360,234 "RECOMMENDED" size=14 weight=700 fill=#5ef2b2 in=cardB
+fade title,cardA,cardB 0s..0.45s
+fade ringB,pick 3.3s..3.7s
+pulse ringB 3.7s..7.9s period=1.4 min=0.35
+say 0.6s "Both plans deliver the same work."
+say 3.35s "Plan B wins: one handoff instead of three means less coordination."

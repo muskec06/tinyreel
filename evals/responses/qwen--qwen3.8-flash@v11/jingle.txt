@@ -1,0 +1,10 @@
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+circle halo 320,180 95 fill=#16243f stroke=#2b3d5f width=4
+path check "M238 184 L286 232 L372 132" fill=none stroke=#4ade80 width=14 cap=round join=round
+fade halo 0s..0.5s
+scale halo 0s..0.7s 0.85..1 ease=back
+notes 0s C4,E4,G4,C5 0.25 wave=bell vol=0.8
+notes 1.25s D4,F4,A4,D5 0.25 wave=bell vol=0.8
+notes 2.5s E4,G4,B4,E5 0.25 wave=bell vol=0.8
+notes 3.25s C5+E5+G5 0.75 wave=bell vol=0.9
+draw check 3.25s..3.85s ease=out

@@ -1,0 +1,9 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+rect card 60,60 520x180 r=12 fill=#141f38 stroke=#2a3f66 width=2
+move card 0s..0.8s from=0,20 ease=out
+fade card 0s..0.5s
+text title 90,42 "Python" size=18 weight=700 fill=#7aa2ff
+fade title 0.2s..0.7s
+code py 90,95 "print('Hi')\nn = 3 * 2\nprint(n)" size=22 lh=1.8 fill=#d7e7ff
+type py 0.3s..2.8s cursor
+say 3.2s "It prints Hi, then six."

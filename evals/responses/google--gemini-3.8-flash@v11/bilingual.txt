@@ -1,0 +1,30 @@
+```reel
+reel 640x360 5s bg=#0b1329 poster=2.5 langs=tr,de sub=words
+
+rect card 110,55 420x230 r=16 fill=#16223f stroke=#2e4374 width=1.5
+circle iconBg 320,110 26 fill=#223561
+icon person 320,110 user size=26 stroke=#60a5fa width=2
+
+text title 320,165 "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen." size=26 weight=700 anchor=middle fill=#ffffff
+text desc 320,200 "Wishing you a wonderful day." tr="Harika bir gün dileriz." de="Wir wünschen einen schönen Tag." size=15 weight=400 anchor=middle fill=#94a3b8
+
+rect pillEN 202,228 68x24 r=12 fill=#1e293b stroke=#334155 width=1
+text tagEN 236,244 "English" size=11 weight=600 anchor=middle fill=#93c5fd
+
+rect pillTR 286,228 68x24 r=12 fill=#1e293b stroke=#334155 width=1
+text tagTR 320,244 "Türkçe" size=11 weight=600 anchor=middle fill=#93c5fd
+
+rect pillDE 370,228 68x24 r=12 fill=#1e293b stroke=#334155 width=1
+text tagDE 404,244 "Deutsch" size=11 weight=600 anchor=middle fill=#93c5fd
+
+scale card 0s..0.6s 0..1 ease=back
+fade card 0s..0.4s
+scale iconBg,person 0.3s..0.7s 0..1 ease=back
+fade title,desc 0.4s..0.8s
+move title,desc 0.4s..0.8s from=0,12
+fade pillEN,tagEN,pillTR,tagTR,pillDE,tagDE 0.6s..1s stagger=0.15
+
+sfx 0.3s chime
+say 0.6s "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen."
+say +0.4s "Wishing you a wonderful day." tr="Harika bir gün dileriz." de="Wir wünschen einen schönen Tag."
+```

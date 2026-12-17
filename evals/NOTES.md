@@ -74,3 +74,15 @@ to one SVG…", "(`2` = `2s`)", "degrees"); 1,297 tokens. Same four models and 2
   progress answers take 850 tokens (v9: 2,167). The four countdowns still stack "3", "2", "1": each digit pops in on
   its own `scale`, which a counting text does not do.
 - Shorter answers overall (mean tokens: Haiku 313 → 278, GPT 423 → 340, Qwen 379 → 306, Gemini 680 → 670).
+
+## v11 (phase-26/02): every next voice as `say +0.3s`
+All 115 saved voice overlaps had absolute times (evals/VOICE-NOTES.md). The style line now says "each next: `say +0.3s`"
+and the example's voice is two lines, the second `say +0.3s`; "(10 words: 4 s)" went to stay at 1,298 tokens. Same four
+models and briefs, $0.46.
+- `say +` in 13 answers (v9, v10: 0). Answers with an overlap: 3 (v10 5, v9 3).
+- Three answers chained voices 2–3.4 s past a short reel (Claude Haiku ohm, Gemini ohm and request), which D-042's
+  1.5 s would have cut; a last voice written `say +…` now lengthens the reel by up to 5 s (D-060).
+- Without warnings, with that: 69 of 80 (v10 65, v9 71). Claude Haiku 5.5 19, Gemini 3.8 Flash 15, GPT-6.2 Sol 17,
+  Qwen 3.8 Flash 18.
+- One Qwen answer crashed the compiler: `pulse db 4.4s..1.0s` (start and length, not start and end). A span that ends
+  before it starts is now a parse error that shows the right form.

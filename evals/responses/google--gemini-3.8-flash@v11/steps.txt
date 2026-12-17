@@ -1,0 +1,62 @@
+```reel
+reel 640x360 8s bg=#0b101b poster=4 words
+
+circle glow1 160,80 140 fill=#1e3a8a op=0.15
+circle glow2 480,260 160 fill=#4c1d95 op=0.12
+
+text title 320,40 "Get Started in 3 Simple Steps" size=18 weight=700 anchor=middle fill=#f8fafc
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-15
+
+rect c1 55,75 160x200 r=16 fill=#131c31 stroke=#1e293b width=1.5
+circle c1_num 135,115 18 fill=#2563eb in=c1
+text c1_n 135,121 "1" size=16 weight=700 anchor=middle fill=#ffffff in=c1
+text c1_title 135,158 "Create Account" size=14 weight=700 anchor=middle fill=#ffffff in=c1
+text c1_sub 135,185 "Sign up in 30 seconds" size=11 weight=400 anchor=middle fill=#94a3b8 in=c1
+rect c1_tag 95,214 80x26 r=13 fill=#1e293b in=c1
+icon c1_ic 113,227 user size=13 stroke=#60a5fa in=c1
+text c1_tagt 142,231 "Profile" size=11 weight=600 anchor=middle fill=#93c5fd in=c1
+
+icon arr1 227,175 arrow-right size=16 stroke=#475569
+fade arr1 2.3s..2.7s
+
+rect c2 240,75 160x200 r=16 fill=#131c31 stroke=#1e293b width=1.5
+circle c2_num 320,115 18 fill=#7c3aed in=c2
+text c2_n 320,121 "2" size=16 weight=700 anchor=middle fill=#ffffff in=c2
+text c2_title 320,158 "Connect Tools" size=14 weight=700 anchor=middle fill=#ffffff in=c2
+text c2_sub 320,185 "Link your workspace" size=11 weight=400 anchor=middle fill=#94a3b8 in=c2
+rect c2_tag 280,214 80x26 r=13 fill=#1e293b in=c2
+icon c2_ic 298,227 cloud size=13 stroke=#a78bfa in=c2
+text c2_tagt 327,231 "Sync" size=11 weight=600 anchor=middle fill=#c4b5fd in=c2
+
+icon arr2 412,175 arrow-right size=16 stroke=#475569
+fade arr2 4.2s..4.6s
+
+rect c3 425,75 160x200 r=16 fill=#131c31 stroke=#1e293b width=1.5
+circle c3_num 505,115 18 fill=#059669 in=c3
+text c3_n 505,121 "3" size=16 weight=700 anchor=middle fill=#ffffff in=c3
+text c3_title 505,158 "Start Building" size=14 weight=700 anchor=middle fill=#ffffff in=c3
+text c3_sub 505,185 "Launch your project" size=11 weight=400 anchor=middle fill=#94a3b8 in=c3
+rect c3_tag 465,214 80x26 r=13 fill=#1e293b in=c3
+icon c3_ic 483,227 check size=13 stroke=#34d399 in=c3
+text c3_tagt 512,231 "Ready" size=11 weight=600 anchor=middle fill=#6ee7b7 in=c3
+
+move c1 0.8s..1.4s from=0,40 ease=out
+fade c1 0.8s..1.2s
+sfx 0.8s pop
+say 0.9s "Step one: create your account in seconds."
+
+move c2 2.5s..3.1s from=0,40 ease=out
+fade c2 2.5s..2.9s
+sfx 2.5s pop
+say 2.6s "Step two: connect your tools and sync."
+
+move c3 4.4s..5.0s from=0,40 ease=out
+fade c3 4.4s..4.8s
+sfx 4.4s pop
+say 4.5s "Step three: start building and launch your project."
+
+color c3 6.3s..6.8s #1e293b>#059669 prop=stroke
+sfx 6.4s chime
+say 6.5s "You're all set to go!"
+```

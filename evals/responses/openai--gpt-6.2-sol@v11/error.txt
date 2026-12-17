@@ -1,0 +1,14 @@
+reel 640x360 4s bg=#0e1726 poster=2 audio=speech
+rect card 98,115 444x104 r=16 fill=#1d2b4a
+icon warning 144,167 x size=28 stroke=#cbd5e1 in=card
+text message 179,177 "Incorrect password" size=28 weight=700 fill=#e2e8f0 in=card
+move card 0.6s..0.68s from=0,0 to=-12,0
+move card 0.68s..0.8s from=-12,0 to=12,0
+move card 0.8s..0.91s from=12,0 to=-8,0
+move card 0.91s..1.01s from=-8,0 to=5,0
+move card 1.01s..1.12s from=5,0 to=0,0 ease=out
+color card 0.6s..1.12s #1d2b4a>#4a1926
+color message 0.6s..1.12s #e2e8f0>#ff707f
+color warning 0.6s..1.12s #cbd5e1>#ff707f prop=stroke
+sfx 0.6s error vol=0.25
+say 1.15s "Check your password"

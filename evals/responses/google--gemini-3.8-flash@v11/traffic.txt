@@ -1,0 +1,49 @@
+```reel
+reel 640x360 6.5s bg=#0b0f17 poster=1
+
+# Sounds on each change
+sfx 0s click
+sfx 2s click
+sfx 4s click
+
+# Traffic light mounting pole
+rect pole 312,298 16x62 fill=#1f2937
+
+# Main housing and visors
+rect housing 265,38 110x264 r=28 fill=#18181b stroke=#27272a width=4
+path v1 "M282 82 Q320 60 358 82" fill=none stroke=#3f3f46 width=4 cap=round
+path v2 "M282 166 Q320 144 358 166" fill=none stroke=#3f3f46 width=4 cap=round
+path v3 "M282 250 Q320 228 358 250" fill=none stroke=#3f3f46 width=4 cap=round
+
+# Dark unlit lenses
+circle r_base 320,86 28 fill=#261010 stroke=#111827 width=2
+circle y_base 320,170 28 fill=#26200c stroke=#111827 width=2
+circle g_base 320,254 28 fill=#0c2417 stroke=#111827 width=2
+
+# Red light (lit 0s..2s)
+circle r_glow 320,86 48 fill=#ef4444 op=0.35
+circle r_lit 320,86 28 fill=#ef4444
+ellipse r_hi 312,78 10,6 fill=#fff op=0.4
+hide r_glow 2s
+hide r_lit 2s
+hide r_hi 2s
+
+# Yellow light (lit 2s..4s)
+circle y_glow 320,170 48 fill=#facc15 op=0.35
+circle y_lit 320,170 28 fill=#facc15
+ellipse y_hi 312,162 10,6 fill=#fff op=0.4
+show y_glow 2s
+hide y_glow 4s
+show y_lit 2s
+hide y_lit 4s
+show y_hi 2s
+hide y_hi 4s
+
+# Green light (lit 4s..6.5s)
+circle g_glow 320,254 48 fill=#22c55e op=0.35
+circle g_lit 320,254 28 fill=#22c55e
+ellipse g_hi 312,246 10,6 fill=#fff op=0.4
+show g_glow 4s
+show g_lit 4s
+show g_hi 4s
+```

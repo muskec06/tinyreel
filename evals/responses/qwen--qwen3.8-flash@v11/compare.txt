@@ -1,0 +1,20 @@
+reel 640x360 8s bg=#f5f7fb poster=3 sub=dark,words audio=speech
+text title 320,55 "Compare Plans" size=28 weight=700 anchor=middle fill=#122035
+rect cardA 60,100 220x150 r=14 fill=#ffffff stroke=#d8e0ee width=2
+rect ringB 354,94 232x162 r=20 fill=#f5f7fb stroke=#4f8ff7 width=5 op=0
+rect cardB 360,100 220x150 r=14 fill=#eaf3ff stroke=#4f8ff7 width=3
+text planA 170,145 "Plan A" size=26 weight=700 anchor=middle fill=#263a55 in=cardA
+text planA_note 170,190 "Standard" size=18 anchor=middle fill=#6b7f98 in=cardA
+text planB 470,145 "Plan B" size=26 weight=700 anchor=middle fill=#123a68 in=cardB
+text planB_note 470,190 "Recommended" size=18 anchor=middle fill=#2b6cc4 in=cardB
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+move cardA 0.2s..0.9s from=0,30
+fade cardA 0.2s..0.7s
+move cardB 0.4s..1.1s from=0,30
+fade cardB 0.4s..0.9s
+show ringB 1.2s
+pulse ringB 1.2s..6.2s period=1 min=0.2
+say 0.7s "Plan A is standard."
+say +0.3s "Plan B is recommended."
+say +0.3s "It includes faster delivery and priority support."

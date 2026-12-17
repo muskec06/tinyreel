@@ -1,0 +1,26 @@
+reel 640x360 10s bg=#0e1726 poster=6
+line axis 80,180 560,180 stroke=#455a7a width=3 cap=round
+draw axis 0s..0.9s
+
+circle d1 130,180 9 fill=#7aa2ff
+text y1 130,148 "2020" size=20 weight=700 anchor=middle fill=#e6edf7
+text l1 130,214 "Pandemic" size=14 anchor=middle fill=#b7c4dd
+scale d1 1.0s..1.6s 0..1 ease=back
+fade y1,l1 1.2s..1.8s
+
+circle d2 320,180 9 fill=#7aa2ff
+text y2 320,148 "2022" size=20 weight=700 anchor=middle fill=#e6edf7
+text l2 320,214 "War" size=14 anchor=middle fill=#b7c4dd
+scale d2 2.4s..3.0s 0..1 ease=back
+fade y2,l2 2.6s..3.2s
+
+circle d3 510,180 9 fill=#7aa2ff
+text y3 510,148 "2024" size=20 weight=700 anchor=middle fill=#e6edf7
+text l3 510,214 "AI boom" size=14 anchor=middle fill=#b7c4dd
+scale d3 3.8s..4.4s 0..1 ease=back
+fade y3,l3 4.0s..4.6s
+
+say 0.3s "A timeline of 2020, 2022, and 2024."
+say +0.3s "2020: Pandemic."
+say +0.3s "2022: War."
+say +0.3s "2024: AI boom."

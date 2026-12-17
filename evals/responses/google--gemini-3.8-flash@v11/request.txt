@@ -1,0 +1,73 @@
+reel 640x360 8.5s bg=#090d16 poster=3
+
+# Title
+text title 320,48 "Client-Server Request Cycle" size=16 weight=700 anchor=middle fill=#f8fafc
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+# Connecting lines
+line conn1 160,160 270,160 stroke=#334155 width=2 dash=4,4
+line conn2 370,160 480,160 stroke=#334155 width=2 dash=4,4
+draw conn1 0.4s..1.0s
+draw conn2 0.6s..1.2s
+
+# Nodes: Client, Server, Database
+rect card_usr 60,105 100x110 r=16 fill=#131c2e stroke=#1e293b width=1.5
+icon ico_usr 110,145 user size=32 stroke=#38bdf8
+text txt_usr 110,192 "Client" size=13 weight=600 anchor=middle fill=#94a3b8
+
+rect card_srv 270,105 100x110 r=16 fill=#131c2e stroke=#1e293b width=1.5
+icon ico_srv 320,145 server size=32 stroke=#a855f7
+text txt_srv 320,192 "Server" size=13 weight=600 anchor=middle fill=#94a3b8
+
+rect card_db 480,105 100x110 r=16 fill=#131c2e stroke=#1e293b width=1.5
+icon ico_db 530,145 database size=32 stroke=#10b981
+text txt_db 530,192 "Database" size=13 weight=600 anchor=middle fill=#94a3b8
+
+# Entrance animation for cards
+fade card_usr,card_srv,card_db 0s..0.5s
+fade ico_usr,ico_srv,ico_db 0.2s..0.6s
+fade txt_usr,txt_srv,txt_db 0.3s..0.7s
+move card_usr,card_srv,card_db 0s..0.6s from=0,20 ease=out
+
+# Packet 1: Client -> Server
+circle pkt1 160,160 5 fill=#38bdf8
+fade pkt1 1.0s..1.2s
+move pkt1 1.2s..2.1s from=0,0 to=110,0 ease=inout
+hide pkt1 2.1s
+sfx 2.1s pop
+color card_srv 2.1s..2.4s #131c2e>#251a4a
+color card_srv 2.6s..2.9s #251a4a>#131c2e
+
+# Packet 2: Server -> DB
+circle pkt2 370,160 5 fill=#c084fc
+fade pkt2 2.6s..2.8s
+move pkt2 2.8s..3.7s from=0,0 to=110,0 ease=inout
+hide pkt2 3.7s
+sfx 3.7s pop
+color card_db 3.7s..4.0s #131c2e>#064e3b
+color card_db 4.2s..4.5s #064e3b>#131c2e
+
+# Packet 3: DB -> Server
+circle pkt3 480,160 5 fill=#34d399
+fade pkt3 4.3s..4.5s
+move pkt3 4.5s..5.4s from=0,0 to=-110,0 ease=inout
+hide pkt3 5.4s
+sfx 5.4s pop
+color card_srv 5.4s..5.7s #131c2e>#251a4a
+color card_srv 5.7s..6.0s #251a4a>#131c2e
+
+# Packet 4: Server -> Client
+circle pkt4 270,160 5 fill=#34d399
+fade pkt4 5.6s..5.8s
+move pkt4 5.8s..6.7s from=0,0 to=-110,0 ease=inout
+hide pkt4 6.7s
+sfx 6.7s chime
+color card_usr 6.7s..7.0s #131c2e>#0f3b2d
+scale card_usr 6.7s..6.9s 1..1.06 ease=out
+scale card_usr 6.9s..7.2s 1.06..1 ease=in
+
+# Narration
+say 0.5s "A client sends a request to the server."
+say +0.4s "The server queries the database for data."
+say +0.4s "And returns the response back to the user."

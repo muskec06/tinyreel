@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Prompt: every voice after the first is `say +0.3s` (style line and a two-line example), 1,298 tokens. Eval v11 ($0.46): `say +` in 13 answers (v10: 0), answers with overlapping voices 5 → 3, 69 of 80 without warnings (v10: 65). docs/MODELS.md shows v11.
+- A last voice written `say +…` lengthens the reel by up to 5 s (absolute times: 1.5 s, D-042), so a chain of voices is not cut off.
+- Errors instead of a crash: a motion span that ends before it starts (`pulse a 4.4s..1.0s`), and a pulse with an empty span.
+- tools/overlap-causes.mjs, evals/VOICE-NOTES.md: all 115 saved voice overlaps had absolute times; 97 % left less than the prompt's 0.4 s a word.
 
 ## 0.26.0 — 2026-12-17 (Counting, measured)
 - Eval v10 ($0.43, evals/NOTES.md): with `count` in the prompt, all four progress bars use it (2,167 → 850 tokens); countdowns still stack digits that each pop in. 65 of 80 without warnings (v9 71): Gemini back at its usual 12 of 20 from v9's 18; nothing traced to the cut phrases. docs/MODELS.md shows v10.

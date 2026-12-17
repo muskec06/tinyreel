@@ -1,0 +1,47 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+text title 320,69 "A request’s round trip" size=31 weight=700 anchor=middle fill=#f8fafc
+line linkA 156,170 274,170 stroke=#475569 width=3 dash=4,6 cap=round
+line linkB 366,170 484,170 stroke=#475569 width=3 dash=4,6 cap=round
+circle userCard 110,170 44 fill=#1e293b stroke=#334155 width=2
+circle serverCard 320,170 44 fill=#1e293b stroke=#334155 width=2
+circle dbCard 530,170 44 fill=#1e293b stroke=#334155 width=2
+icon person 110,170 user size=38 stroke=#e2e8f0
+icon host 320,170 server size=38 stroke=#e2e8f0
+icon data 530,170 database size=38 stroke=#e2e8f0
+text userLabel 110,238 "User" size=20 anchor=middle fill=#e2e8f0
+text serverLabel 320,238 "Server" size=20 anchor=middle fill=#e2e8f0
+text dbLabel 530,238 "Database" size=20 anchor=middle fill=#e2e8f0
+text requestLabel 320,290 "REQUEST →" size=17 weight=700 anchor=middle fill=#67e8f9
+text replyLabel 320,290 "← RESPONSE" size=17 weight=700 anchor=middle fill=#86efac
+fade requestLabel 0.5s..0.8s 0..1
+hide requestLabel 4.1s
+fade replyLabel 4.1s..4.4s 0..1
+icon requestA 270,170 arrow-right size=25 stroke=#67e8f9
+icon requestB 480,170 arrow-right size=25 stroke=#67e8f9
+icon replyA 370,170 arrow-right size=25 stroke=#86efac
+icon replyB 160,170 arrow-right size=25 stroke=#86efac
+show requestA 0.8s
+move requestA 0.8s..2.1s from=-110,0 to=0,0
+hide requestA 2.1s
+show requestB 2.7s
+move requestB 2.7s..3.9s from=-110,0 to=0,0
+hide requestB 3.9s
+show replyA 4.2s
+spin replyA 4.1s..4.2s 180
+move replyA 4.2s..5.3s from=110,0 to=0,0
+hide replyA 5.3s
+show replyB 5.8s
+spin replyB 5.7s..5.8s 180
+move replyB 5.8s..7.1s from=110,0 to=0,0
+hide replyB 7.1s
+color serverCard 2.1s #334155>#67e8f9 prop=stroke
+color serverCard 2.7s #67e8f9>#334155 prop=stroke
+color dbCard 3.9s #334155>#67e8f9 prop=stroke
+color dbCard 4.2s #67e8f9>#334155 prop=stroke
+color serverCard 5.3s #334155>#86efac prop=stroke
+color serverCard 5.8s #86efac>#334155 prop=stroke
+color userCard 7.1s #334155>#86efac prop=stroke
+say 0.3s "The user asks the server." rate=168
+say 2.3s "The server queries the database." rate=168
+say 4.2s "The database sends data back." rate=175
+say 6.1s "The server answers the user." rate=175

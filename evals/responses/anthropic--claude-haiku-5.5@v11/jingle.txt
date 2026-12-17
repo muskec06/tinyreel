@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726 poster=4 audio=music
+notes 0s C4,E4,G4,C5 0.5 wave=tri vol=0.6
+icon ok 320,170 check size=96 stroke=#7ee787 width=8 cap=round join=round
+draw ok 3s..4s
+sfx 3s chime
+```

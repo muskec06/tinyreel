@@ -1,0 +1,11 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=dark,words
+text thanks 320,135 "Thanks for watching" size=38 weight=700 anchor=middle fill=#ffffff
+rect btn 225,210 190x58 r=14 fill=#ff3b30 stroke=#ffffff width=2
+text sub 95,29 "Subscribe" size=24 weight=700 anchor=middle fill=#ffffff in=btn
+move thanks 0s..0.7s from=0,20 to=0,0 ease=out
+fade thanks 0s..0.5s
+move btn 0.8s..1.4s from=0,24 to=0,0 ease=out
+fade btn 0.8s..1.2s
+move btn 1.7s..2.0s from=0,0 to=0,-16 ease=out
+move btn 2.0s..2.35s from=0,-16 to=0,0 ease=in
+sfx 1.7s whoosh vol=0.8

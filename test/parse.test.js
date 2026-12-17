@@ -157,3 +157,11 @@ test('chart trend= adds id-trend over the bar tops; draw on a dashed path keeps 
   const plain = await compile('reel 9x9 1s\npath p "M0 0 L9 9" stroke=#fff\ndraw p 0s..1s', { voice: null });
   assert.doesNotMatch(plain.svg, /<mask/);
 });
+
+test('a motion span that ends before it starts is an error that shows the right form', async () => {
+  const { parse } = await import('../src/parse.js');
+  assert.throws(() => parse('reel 320x180 8s\ncircle a 10,10 5\npulse a 4.4s..1.0s period=0.5'), /line 3: 4\.4s\.\.1\.0s ends before it starts; a span is start\.\.end \(4\.4s\.\.5\.4s lasts 1 s\)/);
+  assert.doesNotThrow(() => parse('reel 320x180 8s\ncircle a 10,10 5\nfade a 1s..2s 1..0'));
+  const { compile } = await import('../src/index.js');
+  await assert.rejects(compile('reel 320x180 8s\ncircle a 10,10 5\npulse a 2s..2s', { voice: null }), /line 3: pulse needs a span that lasts, e\.g\. 2s\.\.4s/);
+});

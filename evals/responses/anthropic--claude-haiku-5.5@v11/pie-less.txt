@@ -1,0 +1,13 @@
+```
+reel 640x360 8s bg=#0e1726 poster=5 sub=dark,words audio=speech
+text lab 60,118 "Farming" size=16 weight=600 anchor=start fill=#9fb3d1
+rect track 60,140 520x44 r=8 fill=#1d2b4a
+rect bar 60,140 364x44 r=8 fill=#4cc9f0 in=track
+move track 0s..0.6s from=0,20
+fade track 0s..0.5s
+fade lab 0.3s..0.8s
+scale bar 0.5s..4s 0..1 origin=60,162
+text pct 320,250 "70%" size=44 weight=700 anchor=middle fill=#ffffff
+fade pct 3.5s..4.2s
+say 0.5s "Seventy percent of the water we use goes to farming."
+```

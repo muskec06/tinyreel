@@ -1,0 +1,25 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+
+text title 320,70 "Our Timeline" size=28 weight=700 anchor=middle fill=#e2e8f0
+line axis 80,180 560,180 stroke=#3a4a6b width=4 cap=round
+draw axis 0s..1s
+
+circle d1 120,180 10 fill=#4fd1c5
+text y1 120,140 "2020" size=22 weight=700 anchor=middle fill=#4fd1c5
+text l1 120,215 "Launched" size=16 anchor=middle fill=#cbd5e1
+fade d1,y1,l1 1s..1.5s
+move y1,l1 1s..1.5s from=0,12
+
+circle d2 320,180 10 fill=#4fd1c5
+text y2 320,140 "2022" size=22 weight=700 anchor=middle fill=#4fd1c5
+text l2 320,215 "Grew fast" size=16 anchor=middle fill=#cbd5e1
+fade d2,y2,l2 3s..3.5s
+move y2,l2 3s..3.5s from=0,12
+
+circle d3 520,180 10 fill=#4fd1c5
+text y3 520,140 "2024" size=22 weight=700 anchor=middle fill=#4fd1c5
+text l3 520,215 "Went global" size=16 anchor=middle fill=#cbd5e1
+fade d3,y3,l3 5s..5.5s
+move y3,l3 5s..5.5s from=0,12
+```

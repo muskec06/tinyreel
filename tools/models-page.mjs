@@ -17,7 +17,7 @@ import { loadBriefs, extractReel, modelDir } from './eval.mjs';
 import { shareLink } from './share.mjs';
 import { posterStills } from './poster-stills.mjs';
 
-const TAG = 'v10';
+const TAG = 'v11';
 const MODELS = [['anthropic/claude-haiku-5.5', 'Claude Haiku 5.5'], ['openai/gpt-6.2-sol', 'GPT-6.2 Sol'], ['google/gemini-3.8-flash', 'Gemini 3.8 Flash'], ['qwen/qwen3.8-flash', 'Qwen 3.8 Flash']];
 const MEDIA = 'https://muskec06.github.io/tinyreel/media/models';
 const enc = getEncoding('o200k_base');

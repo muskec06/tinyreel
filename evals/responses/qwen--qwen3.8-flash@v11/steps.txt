@@ -1,0 +1,31 @@
+reel 640x360 8s bg=#0e1726 poster=3
+
+rect card1 30,90 180x150 r=12 fill=#1d2b4a
+circle badge1 120,125 20 fill=#3b82f6 in=card1
+text num1 120,125 "1" size=20 weight=700 fill=#fff anchor=middle in=card1
+text step1 120,170 "Create account" size=16 weight=700 fill=#fff anchor=middle in=card1
+text sub1 120,195 "Sign up in seconds" size=12 fill=#9fb3d1 anchor=middle in=card1
+
+move card1 0.2s..1s from=0,30 ease=out
+fade card1 0.2s..0.8s
+sfx 0.2s pop
+
+rect card2 230,90 180x150 r=12 fill=#1d2b4a
+circle badge2 320,125 20 fill=#3b82f6 in=card2
+text num2 320,125 "2" size=20 weight=700 fill=#fff anchor=middle in=card2
+text step2 320,170 "Connect tools" size=16 weight=700 fill=#fff anchor=middle in=card2
+text sub2 320,195 "Add your apps" size=12 fill=#9fb3d1 anchor=middle in=card2
+
+move card2 2s..2.8s from=0,30 ease=out
+fade card2 2s..2.6s
+sfx 2s pop
+
+rect card3 430,90 180x150 r=12 fill=#1d2b4a
+circle badge3 520,125 20 fill=#3b82f6 in=card3
+text num3 520,125 "3" size=20 weight=700 fill=#fff anchor=middle in=card3
+text step3 520,170 "Invite team" size=16 weight=700 fill=#fff anchor=middle in=card3
+text sub3 520,195 "Work together" size=12 fill=#9fb3d1 anchor=middle in=card3
+
+move card3 3.8s..4.6s from=0,30 ease=out
+fade card3 3.8s..4.4s
+sfx 3.8s pop

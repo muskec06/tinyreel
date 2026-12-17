@@ -148,6 +148,10 @@ export function parse(src) {
       }
     } else if (MOTIONS.includes(cmd)) {
       need(2, 'an id and a time');
+      if (String(pos[1]).includes('..')) {
+        const [t0, t1] = span(pos[1], ln);
+        if (t1 < t0) throw new Error(`line ${ln}: ${pos[1]} ends before it starts; a span is start..end (${r6(t0)}s..${r6(t0 + 1)}s lasts 1 s)`);
+      }
       // `fade a,b,c 0s..0.5s stagger=0.2`: one line for many ids, each next one later by stagger
       const list = String(pos[0]).split(','), st = kw.stagger !== undefined ? num(kw.stagger, ln, 'stagger') : 0;
       if (kw.stagger !== undefined) delete kw.stagger;
