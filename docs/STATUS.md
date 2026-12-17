@@ -78,7 +78,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-fast-imdct](steps/phase-61/01-fast-imdct.md) | done | 397aeca |
-| [02-phase61-gate](steps/phase-61/02-phase61-gate.md) | done | HASH |
+| [02-phase61-gate](steps/phase-61/02-phase61-gate.md) | done | 1811cad |
 
 ## Phase 62 — Faster encoding and a sound showcase
 
@@ -98,7 +98,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-61/02-phase61-gate — done (HASH)
+### phase-61/02-phase61-gate — done (1811cad)
 - What exists: report docs/reports/2026-12-17-phase-61.md, 0.62.0, phase-62 step files (forward MDCT through the FFT; a sound-check gallery scene; gate).
 - Next step will use: `mdct`/`mdctAt` and `tables` in src/codeaudio.js, the `imdct` construction inside `decodeModel`, tools/decode-speed.mjs. Left: none.
 
