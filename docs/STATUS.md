@@ -100,7 +100,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-build-time](steps/phase-78/01-build-time.md) | done | HASH |
+| [01-build-time](steps/phase-78/01-build-time.md) | done | 72a2be4 |
 | [02-speed-up](steps/phase-78/02-speed-up.md) | pending | |
 | [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | pending | |
 
@@ -114,7 +114,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-78/01-build-time — done (HASH)
+### phase-78/01-build-time — done (72a2be4)
 - What exists: tools/build-time.mjs (`nodeTimes`, `median`; Chromium page build; `--no-browser`), bench/BUILD-TIME.md.
 - Result: rebuilds 13–116 ms in Node, 15–116 ms in Chromium (slowest passwords); lint ≤ 28 ms; playground debounce 450 ms.
 - Decision: no per-stage timing option in `compile`: the slowest build is a quarter of the debounce, so a split would not change what to do (02 records D-081).
