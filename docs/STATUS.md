@@ -54,7 +54,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-covers-baseline](steps/phase-36/01-covers-baseline.md) | done | 0e2190a |
 | [02-covers-where](steps/phase-36/02-covers-where.md) | skipped | e1cd1a6 |
-| [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | done | HASH |
+| [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | done | 443c70c |
 
 ## Phase 37 — Write, check, fix
 
@@ -76,7 +76,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-36/03-phase36-gate — done (HASH)
+### phase-36/03-phase36-gate — done (443c70c)
 - What exists: report docs/reports/2026-12-17-phase-36.md, 0.37.0, phase-37 step files (the write-check-fix loop as one number; MODELS page on v13 with repairs shown; gate).
 - Next step will use: `evalRows()` and the 'repair' entry in tools/readme-numbers.mjs, evals/repair/short/, tools/models-page.mjs. Left: none.
 
