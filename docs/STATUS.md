@@ -50,7 +50,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | 9884892 |
-| [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | done | HASH |
+| [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | done | d2dd7e2 |
 | [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -64,7 +64,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-26/02-overlap-fix — done (HASH)
+### phase-26/02-overlap-fix — done (d2dd7e2)
 - What exists: prompt style line + two-voice example with `say +0.3s` (1,298 tokens), `LATE_CHAIN` 5 s for a last `say +…` voice (src/compile.js), parse error for backward spans, pulse span error, tests, D-060, eval v11 (80), MODELS.md on v11.
 - Result: `say +` 0 → 13 answers, overlapping answers 5 → 3, clean 65 → 69 of 80. Spend $0.46.
 - Next step will use: evals/NOTES.md v10/v11 for the report. Left: none.
