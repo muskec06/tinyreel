@@ -49,7 +49,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-eval-v10](steps/phase-25/01-eval-v10.md) | done | 9978770 |
-| [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | skipped | HASH |
+| [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | skipped | 0494d25 |
 | [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -63,7 +63,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-25/02-stacked-warning — skipped (HASH)
+### phase-25/02-stacked-warning — skipped (0494d25)
 - Why: 0 answers show stacked numbers at once once scale and parts are read (01); covered-text already warns on that case. D-059.
 - Left: none.
 
