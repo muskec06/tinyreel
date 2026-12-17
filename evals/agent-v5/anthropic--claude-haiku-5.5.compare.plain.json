@@ -1,0 +1,32 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "compare",
+ "still": false,
+ "turns": 4,
+ "cost": 0.003,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reel": "reel 640x360 9s bg=#0e1726 poster=3 sub=words\ntext tA 170,90 \"Plan A\" size=28 weight=700 anchor=middle fill=#e6edf7\ntext tB 470,90 \"Plan B (recommended)\" size=28 weight=700 anchor=middle fill=#f5b942\nrect cardA 40,120 260x190 r=12 fill=#1d2b4a\nrect cardB 340,120 260x190 r=12 fill=#1d2b4a\nrect glowB 332,112 276x206 r=16 stroke=#f5b942 width=4 fill=none\ntext a1 170,165 \"Lower upfront cost\" size=18 anchor=middle fill=#e6edf7\ntext a2 170,205 \"Slower rollout\" size=18 anchor=middle fill=#e6edf7\ntext a3 170,245 \"More manual steps\" size=18 anchor=middle fill=#e6edf7\ntext b1 470,165 \"Automated setup\" size=18 anchor=middle fill=#e6edf7\ntext b2 470,205 \"Ships in 2 weeks\" size=18 anchor=middle fill=#e6edf7\ntext b3 470,245 \"Scales with demand\" size=18 anchor=middle fill=#e6edf7\nmove cardA 0s..0.8s from=0,30\nmove cardB 0.2s..1s from=0,30\nfade cardA,cardB 0s..0.6s\nfade tA,tB 0.2s..0.8s\nfade a1,a2,a3,b1,b2,b3 1s..1.5s stagger=0.25\nfade glowB 2.5s..3s\npulse glowB 3s..8s period=1 min=0.3\nsay 2.5s \"Plan B is our pick. It ships in two weeks and scales with demand.\"",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Plan A and Plan B sit side by side with B highlighted by a pulsing border, and the subtitle explains why; the subtitle sits close to the bottom of the cards and the 'Plan B (recommended)' heading is nearly as wide as its column.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   7.2
+  ],
+  "cost": 0.00279
+ }
+}

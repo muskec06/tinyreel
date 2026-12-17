@@ -1,0 +1,34 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "compare",
+ "still": false,
+ "turns": 7,
+ "cost": 0.04593,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reel": "reel 640x360 10s bg=#0f172a poster=4 sub=words\n\n# Header\ntext title 320,42 \"Comparing Options\" size=22 weight=700 fill=#f8fafc anchor=middle\nfade title 0s..0.5s\nmove title 0s..0.5s from=0,-10\n\n# Plan A card\nrect card_a 60,68 240,216 r=14 fill=#1e293b stroke=#334155 width=1.5\nfade card_a 0.3s..0.8s\nmove card_a 0.3s..0.8s from=-20,0\n\ntext name_a 180,102 \"Plan A\" size=18 weight=700 fill=#94a3b8 anchor=middle in=card_a\ntext price_a 180,126 \"$19 / mo\" size=14 weight=600 fill=#64748b anchor=middle in=card_a\nline div_a 80,142 280,142 stroke=#334155 width=1 in=card_a\n\nicon check_a1 88,166 check size=14 stroke=#94a3b8 in=card_a\ntext feat_a1 106,171 \"Standard speed\" size=13 fill=#94a3b8 anchor=start in=card_a\n\nicon check_a2 88,198 check size=14 stroke=#94a3b8 in=card_a\ntext feat_a2 106,203 \"Manual backups\" size=13 fill=#94a3b8 anchor=start in=card_a\n\nicon check_a3 88,230 check size=14 stroke=#94a3b8 in=card_a\ntext feat_a3 106,235 \"Email support\" size=13 fill=#94a3b8 anchor=start in=card_a\n\n# Plan B card (highlighted)\nrect card_b_glow 336,64 248,224 r=18 fill=none stroke=#6366f1 width=3\nrect card_b 340,68 240,216 r=14 fill=#1e293b stroke=#6366f1 width=2\nfade card_b 0.5s..1.0s\nmove card_b 0.5s..1.0s from=20,0\n\nrect badge 415,58 90,22 r=11 fill=#6366f1\ntext badge_t 460,73 \"RECOMMENDED\" size=9 weight=700 fill=#ffffff anchor=middle\nfade badge,badge_t 0.8s..1.2s\n\ntext name_b 460,102 \"Plan B\" size=18 weight=700 fill=#818cf8 anchor=middle in=card_b\ntext price_b 460,126 \"$39 / mo\" size=14 weight=600 fill=#a5b4fc anchor=middle in=card_b\nline div_b 360,142 560,142 stroke=#334155 width=1 in=card_b\n\nicon check_b1 368,166 check size=14 stroke=#38bdf8 in=card_b\ntext feat_b1 386,171 \"5x ultra speed\" size=13 fill=#f1f5f9 anchor=start in=card_b\n\nicon check_b2 368,198 check size=14 stroke=#38bdf8 in=card_b\ntext feat_b2 386,203 \"Auto daily backups\" size=13 weight=600 fill=#38bdf8 anchor=start in=card_b\n\nicon check_b3 368,230 check size=14 stroke=#38bdf8 in=card_b\ntext feat_b3 386,235 \"24/7 priority support\" size=13 weight=600 fill=#38bdf8 anchor=start in=card_b\n\n# Highlight and pulse on Plan B\nfade card_b_glow 2.2s..2.8s\npulse card_b_glow 2.8s..9.2s period=1.2 min=0.25\npulse badge 2.8s..9.2s period=1.2 min=0.6\n\n# Audio & Voice\nsfx 0.3s whoosh\nsfx 2.4s chime\n\nsay 0.6s \"While Plan A covers the basics, Plan B is the clear winner.\"\nsay +0.4s \"It gives you automated backups and round-the-clock priority support.\"\n",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 5,
+  "score": 4.67,
+  "note": "Two cards sit side by side with Plan B highlighted by a glowing border and a Recommended badge, and the subtitles explain why. Plan A's dim grey text is low contrast, though that is intentional.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   8
+  ],
+  "cost": 0.00263
+ }
+}

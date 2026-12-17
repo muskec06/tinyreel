@@ -1,0 +1,44 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "login",
+ "still": false,
+ "turns": 12,
+ "cost": 0.07007,
+ "builds": 7,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0
+ ],
+ "reel": "reel 640x360 4s bg=#0e1726\nrect btn 210,246 220x38 r=8 fill=#2563eb\ncircle rip 320,265 60 fill=#ffffff op=0.3 in=btn\nscale btn 1.4s..1.5s 1..0.96\nscale btn 1.5s..1.6s 0.96..1\nscale rip 1.4s..2.0s 0..1\nfade rip 1.4s..2.0s 0.3..0\nhide rip 2.0s\n",
+ "judge": {
+  "layout": 2,
+  "text": 1,
+  "brief": 1,
+  "score": 1.33,
+  "note": "Both frames show only a blank blue button with no label, ripple, or 'Welcome back' toast, and it sits low and off-balance in the frame.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   1.3333333333333333,
+   3.2
+  ],
+  "cost": 0.00242
+ }
+}

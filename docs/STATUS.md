@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-20/01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-20/02-cover-hint](steps/phase-20/02-cover-hint.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 
 ## Phases
@@ -43,7 +43,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | pending | |
+| [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | done | HASH |
 | [02-cover-hint](steps/phase-20/02-cover-hint.md) | pending | |
 | [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | pending | |
 
@@ -58,6 +58,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-20/01-agent-cover-fix — done (HASH)
+- What exists: evals/agent-v5 (9 runs, judged), `covers` per build in tools/agent-eval.mjs, bench/AGENT.md phase-20 section, evals/AGENT-V5-NOTES.md.
+- Result: 9/9 end clean; covered text in 2 of 20 builds, both fixed next build. Gemini login ended as a blank button (judge 1.33): zero warnings by losing the scene.
+- Open: runs keep only the last scene, so how the content was lost cannot be seen; keeping every build's reel would show it. Left: none.
+
 ### phase-19/03-phase19-gate — done (e2e4e77)
 - What exists: report docs/reports/2026-12-17-phase-19.md, 0.20.0, phase-20 step files (agent fix runs, prompt hint if it pays, gate).
 - Next step will use: tools/agent-eval.mjs `--plain` (as evals/agent-v4), bench/AGENT.md, tools/poster-stills.mjs.
@@ -67,9 +72,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: src/compile.js `coverText()` (D-053), test, warning kind covers-text in tools/warning-counts.mjs, README sentences checked by readme-numbers (long videos clean, covers-text count).
 - Result: 106 of 110 warned pairs confirmed by the browser count, 76 % of browser pairs found; no example warns. Clean answers: v8 66/80, long 27/30.
 - Compare script: compile each answer and match warnings to `overlap-count --json` pairs (kept in OVERLAP-NOTES.md as numbers only). Left: none.
-
-### phase-19/01-overlap-count — done (ca1b97f)
-- What exists: tools/overlap-count.mjs (browser, `--min`, `--json`; boxes per line, typed text after typing), evals/OVERLAP-NOTES.md.
-- Result: 140 pairs in 62/752 scenes, none in examples; 17 of 20 sampled pairs are mistakes (icons at a row's left on centred text, number badges on titles, crossfading labels).
-- Decision: measured in the browser rather than estimated, so it is ground truth for a compiler estimate. Next step will use: the JSON (`--json`) to compare a compiler-side warning against it; src/compile.js `textLines`.
-- Left: none.

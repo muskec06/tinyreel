@@ -1,0 +1,34 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "steps",
+ "still": false,
+ "turns": 4,
+ "cost": 0.02625,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reel": "reel 960x540 8s bg=#0C1220 poster=7\nrect rule 48,48 28x4 r=2 fill=#73E4C3\ntext kicker 88,55 \"QUICK START\" size=15 weight=700 anchor=start fill=#73E4C3\ntext title 48,119 \"Get started in three steps\" size=44 weight=700 anchor=start fill=#F4F7FC\nrect track 48,158 864x4 r=2 fill=#25334A\nrect prog1 48,158 280x4 r=2 fill=#73E4C3\nrect prog2 340,158 280x4 r=2 fill=#73E4C3\nrect prog3 632,158 280x4 r=2 fill=#73E4C3\nrect card1 48,206 280x234 r=20 fill=#172338 stroke=#344762 width=1\ncircle badge1 95,253 22 fill=#73E4C3 in=card1\ntext num1 95,260 \"01\" size=18 weight=700 anchor=middle fill=#0C1220 in=card1\ntext head1 73,326 \"Create an account\" size=24 weight=700 anchor=start fill=#F4F7FC in=card1\ntext desc1 73,362 \"Sign up with your email.\" size=17 anchor=start fill=#C0CBDE in=card1\nrect card2 340,206 280x234 r=20 fill=#172338 stroke=#344762 width=1\ncircle badge2 387,253 22 fill=#73E4C3 in=card2\ntext num2 387,260 \"02\" size=18 weight=700 anchor=middle fill=#0C1220 in=card2\ntext head2 365,326 \"Set up your profile\" size=24 weight=700 anchor=start fill=#F4F7FC in=card2\ntext desc2 365,362 \"Add your name and photo.\" size=17 anchor=start fill=#C0CBDE in=card2\nrect card3 632,206 280x234 r=20 fill=#172338 stroke=#344762 width=1\ncircle badge3 679,253 22 fill=#73E4C3 in=card3\ntext num3 679,260 \"03\" size=18 weight=700 anchor=middle fill=#0C1220 in=card3\ntext head3 657,326 \"Take a tour\" size=24 weight=700 anchor=start fill=#F4F7FC in=card3\ntext desc3 657,362 \"Find your way around.\" size=17 anchor=start fill=#C0CBDE in=card3\nfade card1 0.4s..0.95s 0..1\nmove card1 0.4s..0.95s from=0,24 ease=out\nfade prog1 0.4s..0.95s 0..1\nfade card2 2.5s..3.05s 0..1\nmove card2 2.5s..3.05s from=0,24 ease=out\nfade prog2 2.5s..3.05s 0..1\nfade card3 4.6s..5.15s 0..1\nmove card3 4.6s..5.15s from=0,24 ease=out\nfade prog3 4.6s..5.15s 0..1",
+ "judge": {
+  "layout": 4,
+  "text": 5,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Three numbered cards with short subtitles are clean and legible, but the poster frame already shows all cards, so the one-after-another reveal isn't visible; the bottom of the frame is empty.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7,
+   6.4
+  ],
+  "cost": 0.00416
+ }
+}

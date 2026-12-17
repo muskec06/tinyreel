@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Agent eval v5 (evals/agent-v5, bench/AGENT.md): nine build-only runs on compare, login and steps, $0.32 with the judge. All ended without warnings; the two builds with a covered text were fixed in the next build. One run (Gemini, login) reached zero warnings by cutting the scene to a blank button (judge 1.33). tools/agent-eval.mjs records `covers` per build.
 
 ## 0.20.0 — 2026-12-17 (Shapes on top of words)
 - Warning: an icon or text that covers part of another text while both show (`icon "x" covers text "msg" … anchor=start after the icon, or move one`). Estimated from the source where shapes rest; 96 % of its pairs are also found by measuring in the browser. Clean saved answers drop where it fires (v8 73 → 66 of 80); README and bench tables follow.

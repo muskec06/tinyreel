@@ -1,0 +1,32 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "login",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00258,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reel": "reel 640x360 8s bg=#0e1726 poster=3 sub=words\nrect btn 240,150 160x52 r=26 fill=#3b82f6\ntext btnlabel 320,182 \"Log in\" size=20 weight=600 anchor=middle fill=#ffffff\ncircle ripple 320,176 150 fill=#93c5fd op=0.5\nhide ripple 0s\nshow ripple 0.4s\nscale ripple 0.4s..1.4s 0..1 ease=out origin=320,176\nfade ripple 0.4s..1.4s 0.5..0\ncolor btn 0.4s #3b82f6>#1d4ed8\nsfx 0.4s click\nrect toast 170,250 300x48 r=24 fill=#22c55e\ntext toasttext 320,280 \"Welcome back\" size=20 weight=600 anchor=middle fill=#0e1726 in=toast\nfade toast 2s..2.5s\nmove toast 2s..2.5s from=0,20\nsfx 2s success\nsay 2.1s \"Welcome back!\"",
+ "judge": {
+  "layout": 3,
+  "text": 4,
+  "brief": 3,
+  "score": 3.33,
+  "note": "The Log in button and the Welcome back toast are clear and legible, but the frames show no ripple or tap. The layout is bottom-heavy with empty space above, and the toast is already visible in the poster frame.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   6.4
+  ],
+  "cost": 0.00261
+ }
+}

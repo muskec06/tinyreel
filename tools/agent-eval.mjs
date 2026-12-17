@@ -5,7 +5,8 @@
 // Agent loop eval: models drive the tinyreel MCP server (OpenRouter tool calling), with and without tinyreel_still.
 // Records turns, cost, builds, frames looked at and warnings left in the last build; writes bench/AGENT.md.
 //   NODE_USE_ENV_PROXY=1 node tools/agent-eval.mjs [--max-usd 1] [--models a/b,c/d] [--briefs bars,timeline] [--dir evals/agent] [--plain]
-// --plain: build-only runs (no tinyreel_still). Each run records the voice overlaps of every build (`overlaps`).
+// --plain: build-only runs (no tinyreel_still). Each run records the voice overlaps (`overlaps`) and covered texts
+// (`covers`) of every build.
 // Runs keep the last scene that built (`reel`), so tools/agent-judge.mjs can score it.
 //   node tools/agent-eval.mjs --write        (table from saved runs in evals/agent/)
 import { spawn } from 'node:child_process';
@@ -31,7 +32,7 @@ async function run(model, brief, withStill) {
   const allowed = tools.filter((t) => t.name !== 'tinyreel_render' && (withStill || t.name !== 'tinyreel_still'));
   const otools = allowed.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.inputSchema } }));
   const ask = `${brief.brief} Use the tinyreel tools; name it "${brief.id}". Fix any warnings${withStill ? ', then look at two frames with tinyreel_still and fix what looks wrong' : ''}.`;
-  const messages = [{ role: 'user', content: ask }], r = { turns: 0, cost: 0, builds: 0, stills: 0, warnings: null, built: false, error: null, overlaps: [] };
+  const messages = [{ role: 'user', content: ask }], r = { turns: 0, cost: 0, builds: 0, stills: 0, warnings: null, built: false, error: null, overlaps: [], covers: [] };
   try {
     for (let turn = 0; turn < 12; turn++) {
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY || 'proxy-injected'}`, 'Content-Type': 'application/json' },
@@ -49,7 +50,7 @@ async function run(model, brief, withStill) {
         const img = res2.content.find((x) => x.type === 'image'), txt = res2.content.filter((x) => x.type === 'text').map((x) => x.text).join('\n');
         if (c.function.name === 'tinyreel_build') {
           r.builds++;
-          if (!res2.isError) { r.built = true; r.reel = String(args.reel ?? ''); const w = /\nwarnings:\n([\s\S]*?)(\nnotes|\nvoice times|$)/.exec(txt); r.warnings = w ? w[1].split('\n').filter((l) => /^line \d+/.test(l) && !/no voice engine/.test(l)).length : 0; r.overlaps.push((txt.match(/^line \d+: voice starts at/gm) || []).length); }
+          if (!res2.isError) { r.built = true; r.reel = String(args.reel ?? ''); const w = /\nwarnings:\n([\s\S]*?)(\nnotes|\nvoice times|$)/.exec(txt); r.warnings = w ? w[1].split('\n').filter((l) => /^line \d+/.test(l) && !/no voice engine/.test(l)).length : 0; r.overlaps.push((txt.match(/^line \d+: voice starts at/gm) || []).length); r.covers.push((txt.match(/^line \d+: \w+ "[^"]+" covers (text|code) "/gm) || []).length); }
         }
         if (c.function.name === 'tinyreel_still' && img) r.stills++;
         messages.push({ role: 'tool', tool_call_id: c.id, content: txt + (img ? '\n(the frame follows as an image)' : '') });
@@ -90,7 +91,10 @@ function table(dir) {
   }
   return runs.length ? rows.join('\n') : '';
 }
-const md = table('evals/agent'), md2 = table('evals/agent-v2'), md3 = table('evals/agent-v3'), md4 = table('evals/agent-v4');
+const md = table('evals/agent'), md2 = table('evals/agent-v2'), md3 = table('evals/agent-v3'), md4 = table('evals/agent-v4'), md5 = table('evals/agent-v5');
+// per run of evals/agent-v5: covered texts in each build
+const v5 = existsSync('evals/agent-v5') ? readdirSync('evals/agent-v5').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(join('evals/agent-v5', f), 'utf8'))) : [];
+const md5runs = v5.length ? ['| model | brief | builds | covered texts per build | warnings left |', '| --- | --- | ---: | --- | ---: |', ...v5.map((r) => `| ${r.model} | ${r.brief} | ${r.builds} | ${(r.covers || []).join(' → ') || '–'} | ${r.warnings ?? '–'} |`)].join('\n') : '';
 console.log(DIR === 'evals/agent' ? md : table(DIR));
 const notes = (f) => (existsSync(f) ? `\n${readFileSync(f, 'utf8')}` : '');
-if (a.includes('--write') || !a.includes('--no-write')) writeFileSync('bench/AGENT.md', `# Agent loop eval\n\nModels drive the tinyreel MCP server through OpenRouter tool calling (temperature 0, up to 12 turns), once with build/check/guide only and once also with \`tinyreel_still\`, which returns a frame as an image. Briefs: bars, timeline, request from evals/prompts.jsonl. "Warnings left" counts warnings in the last successful build. Regenerate: \`node tools/agent-eval.mjs --write\`.\n\n## Phase 7 runs (evals/agent/)\n\n${md}\n${notes('evals/AGENT-NOTES.md')}${md2 ? `\n## Phase 9 runs with a judge (evals/agent-v2/)\n\nSame setup; each run keeps its last built scene, and tools/agent-judge.mjs scores two frames of it.\n\n${md2}\n${notes('evals/AGENT-JUDGE-NOTES.md')}` : ''}${md3 ? `\n## Phase 11 runs after the frame checks (evals/agent-v3/)\n\nSame setup and judge, with the compiler of phase 11 (cut-off titles anchored, empty posters warned, late voices lengthen the reel).\n\n${md3}\n${notes('evals/AGENT-V3-NOTES.md')}` : ''}${md4 ? `\n## Phase 14 runs on voice-heavy briefs (evals/agent-v4/)\n\nBuild only, briefs request, steps and timeline; each run records the voice overlaps of every build (warnings now list every voice's real times and suggest \`say +0.2s\`).\n\n${md4}\n${notes('evals/AGENT-V4-NOTES.md')}` : ''}`);
+if (a.includes('--write') || !a.includes('--no-write')) writeFileSync('bench/AGENT.md', `# Agent loop eval\n\nModels drive the tinyreel MCP server through OpenRouter tool calling (temperature 0, up to 12 turns), once with build/check/guide only and once also with \`tinyreel_still\`, which returns a frame as an image. Briefs: bars, timeline, request from evals/prompts.jsonl. "Warnings left" counts warnings in the last successful build. Regenerate: \`node tools/agent-eval.mjs --write\`.\n\n## Phase 7 runs (evals/agent/)\n\n${md}\n${notes('evals/AGENT-NOTES.md')}${md2 ? `\n## Phase 9 runs with a judge (evals/agent-v2/)\n\nSame setup; each run keeps its last built scene, and tools/agent-judge.mjs scores two frames of it.\n\n${md2}\n${notes('evals/AGENT-JUDGE-NOTES.md')}` : ''}${md3 ? `\n## Phase 11 runs after the frame checks (evals/agent-v3/)\n\nSame setup and judge, with the compiler of phase 11 (cut-off titles anchored, empty posters warned, late voices lengthen the reel).\n\n${md3}\n${notes('evals/AGENT-V3-NOTES.md')}` : ''}${md4 ? `\n## Phase 14 runs on voice-heavy briefs (evals/agent-v4/)\n\nBuild only, briefs request, steps and timeline; each run records the voice overlaps of every build (warnings now list every voice's real times and suggest \`say +0.2s\`).\n\n${md4}\n${notes('evals/AGENT-V4-NOTES.md')}` : ''}${md5 ? `\n## Phase 20 runs on briefs with covered words (evals/agent-v5/)\n\nBuild only, briefs compare, login and steps; each run records the covered-text warnings of every build (D-053).\n\n${md5}\n\n${md5runs}\n${notes('evals/AGENT-V5-NOTES.md')}` : ''}`);

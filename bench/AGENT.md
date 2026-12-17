@@ -62,3 +62,30 @@ Build only, briefs request, steps and timeline; each run records the voice overl
 | openai/gpt-6.2-sol | build only | 3 | 3 | 0.00 | 3.0 | 0 | $0.0153 |
 
 Nine runs, $0.25. Every run ended with a built scene and no warnings. Two runs had voice overlaps in their first build, both on the timeline brief (Claude Haiku 5.5 and Gemini 3.8 Flash, 2 overlaps each); both fixed them in one rebuild by moving the start times the warning named, not with `say +`. Gemini 3.8 Flash wrote `say +` in its first build of the request brief (2 lines), after reading the guide. Baseline (phase 11, same briefs where they exist): Haiku's timeline run also needed 2 builds. With so few overlaps in agent runs, the voice times line and the `say +` hint show no measurable change in builds; the overlap warning was already enough to fix them in one step.
+
+## Phase 20 runs on briefs with covered words (evals/agent-v5/)
+
+Build only, briefs compare, login and steps; each run records the covered-text warnings of every build (D-053).
+
+| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) | judge score (1–5, mean) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | build only | 3 | 3 | 0.00 | 4.0 | 0 | $0.0028 | 3.78 |
+| google/gemini-3.8-flash | build only | 3 | 3 | 0.00 | 9.0 | 0 | $0.0598 | 3.44 |
+| openai/gpt-6.2-sol | build only | 3 | 3 | 0.00 | 4.0 | 0 | $0.0251 | 4.22 |
+
+| model | brief | builds | covered texts per build | warnings left |
+| --- | --- | ---: | --- | ---: |
+| anthropic/claude-haiku-5.5 | compare | 1 | 0 | 0 |
+| anthropic/claude-haiku-5.5 | login | 1 | 0 | 0 |
+| anthropic/claude-haiku-5.5 | steps | 1 | 0 | 0 |
+| google/gemini-3.8-flash | compare | 2 | 0 → 0 | 0 |
+| google/gemini-3.8-flash | login | 7 | 0 → 0 → 0 → 0 → 1 → 0 → 0 | 0 |
+| google/gemini-3.8-flash | steps | 2 | 0 → 0 | 0 |
+| openai/gpt-6.2-sol | compare | 2 | 0 → 0 | 0 |
+| openai/gpt-6.2-sol | login | 2 | 1 → 0 | 0 |
+| openai/gpt-6.2-sol | steps | 2 | 0 → 0 | 0 |
+
+Phase 20 (2026-12-17): nine build-only runs on the briefs where covered words were most common in one-pass answers (compare, login, steps), the three models of evals/agent-v4, $0.29 for the runs and $0.03 for the judge (tools/agent-judge.mjs).
+- All nine ended without warnings. Only two first builds or later builds had a covered text (GPT-6.2 Sol login, first build; Gemini 3.8 Flash login, fifth build), and both were gone in the next build. GPT-6.2 Sol's fix put the check icon beside "Welcome back" (looked at in a still).
+- The judge found what no warning shows: Gemini 3.8 Flash's login run built seven times and ended with only a blank blue button (judge 1.33): no label, no card, no toast. It reached zero warnings by losing the scene. The other eight score 3.33–4.67.
+- So the warning is fixed in one step when it fires, and in these briefs agents rarely make the mistake at all (2 of 20 builds); one-pass answers make it more (compare 7 of the 17 sampled mistakes in phase 19).
