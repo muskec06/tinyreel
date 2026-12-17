@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-44/03-phase44-gate](steps/phase-44/03-phase44-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43
+**Next step:** [phase-45/01-player-strip](steps/phase-45/01-player-strip.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44
 
 ## Phases
 
@@ -53,15 +53,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 41 | Agents hand over captions | 3 | done |
 | 42 | Captions in the playground | 3 | done |
 | 43 | A clean video for platforms | 3 | done |
-| 44 | Room in the prompt | 3 | active |
-
-## Phase 43 — A clean video for platforms
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | done | 5f19086 |
-| [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | done | d874103 |
-| [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | done | 9372647 |
+| 44 | Room in the prompt | 3 | done |
+| 45 | A smaller player | 3 | active |
 
 ## Phase 44 — Room in the prompt
 
@@ -69,7 +62,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | 5568c13 |
 | [02-eval-v14](steps/phase-44/02-eval-v14.md) | done | 130c11d |
-| [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | pending | |
+| [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | done | HASH |
+
+## Phase 45 — A smaller player
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-player-strip](steps/phase-45/01-player-strip.md) | pending | |
+| [02-player-numbers](steps/phase-45/02-player-numbers.md) | pending | |
+| [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -83,6 +84,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-44/03-phase44-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-44.md, 0.45.0, phase-45 step files (embed the player without comments and indentation; its size checked in README; gate).
+- Next step will use: src/runtime.js `runtimeSource()`, test/player.test.js, `tinyreel stats` (player KB). Left: none.
+
 ### phase-44/02-eval-v14 — done (130c11d)
 - What exists: answers in evals/responses/*@v14 ($0.41; spend $14.04). v14 = the trim (tables as lists, 1,234 tokens): 71/80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18) vs v13 74 → not kept; ai/SYSTEM_PROMPT.md unchanged (1,298).
 - Decision: D-067. README eval line, NOTES "v14", bench/PROMPT-USAGE.md, Tried and rejected updated; README all-answer counts now over 1,251 answers.
@@ -92,7 +97,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/prompt-usage.mjs → bench/PROMPT-USAGE.md (184 v11+v13 answers; unused: image, say nosub; ≤ 3: sub, poly, drums). Draft ai/SYSTEM_PROMPT.trim.md: same text, tables as lists, 1,298 → 1,234 tokens.
 - Decision: D-066, no feature cut (low use follows the briefs).
 - Next step will use: tools/eval.mjs reads ai/SYSTEM_PROMPT.md: swap the trim in for v14 (or add a --prompt option), cap $0.60, keep if ≥ 72/80 clean. Left: none.
-
-### phase-43/03-phase43-gate — done (9372647)
-- What exists: report docs/reports/2026-12-17-phase-43.md, 0.44.0, phase-44 step files (prompt line usage over saved answers; eval v14 with a trim, cap $0.60; gate).
-- Next step will use: ai/SYSTEM_PROMPT.md, evals/ answers for v11 and v13, tools/tokens (prompt count). Left: none.

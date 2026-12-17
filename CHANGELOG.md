@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.45.0 — 2026-12-17 (Room in the prompt)
 - Eval v14 (the draft prompt, $0.41): 71 of 80 clean against 74 (v13), so the prompt keeps its tables (D-067).
 - `tools/prompt-usage.mjs` (bench/PROMPT-USAGE.md): which prompt features 184 saved answers use; a draft prompt `ai/SYSTEM_PROMPT.trim.md` with the same lines as lists, 1,298 → 1,234 tokens.
 

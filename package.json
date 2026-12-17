@@ -1,6 +1,6 @@
 {
   "name": "tinyreel",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "description": "Picture, motion, subtitles and sound in one self-contained SVG, written by AI in a few hundred tokens.",
   "type": "module",
   "main": "src/index.js",
