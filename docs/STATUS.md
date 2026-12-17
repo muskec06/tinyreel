@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-18/03-phase18-gate](steps/phase-18/03-phase18-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+**Next step:** [phase-19/01-overlap-count](steps/phase-19/01-overlap-count.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 
 ## Phases
 
@@ -27,15 +27,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 15 | Show what models make | 3 | done |
 | 16 | Edits, measured | 3 | done |
 | 17 | Edits that follow through | 3 | done |
-| 18 | Today's prompt, measured | 3 | active |
-
-## Phase 17 — Edits that follow through
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-edit-judge](steps/phase-17/01-edit-judge.md) | done | 301251f |
-| [02-follow-fix](steps/phase-17/02-follow-fix.md) | done | 98318d4 |
-| [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | done | b932432 |
+| 18 | Today's prompt, measured | 3 | done |
+| 19 | Shapes on top of words | 3 | active |
 
 ## Phase 18 — Today's prompt, measured
 
@@ -43,7 +36,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-eval-v8](steps/phase-18/01-eval-v8.md) | done | efd817c |
 | [02-newest-run](steps/phase-18/02-newest-run.md) | done | d2dd48f |
-| [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | pending | |
+| [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | done | HASH |
+
+## Phase 19 — Shapes on top of words
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-overlap-count](steps/phase-19/01-overlap-count.md) | pending | |
+| [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | pending | |
+| [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -56,6 +57,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-18/03-phase18-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-18.md, 0.19.0, phase-19 step files (overlap count, warning if right, gate).
+- Next step will use: src/compile.js `textLines`, `showing()` and the off-frame warning; tools/poster-stills.mjs; evals/responses*/.
+- Left: none.
+
 ### phase-18/02-newest-run — done (d2dd48f)
 - What exists: tools/models-page.mjs `TAG = 'v8'`, docs/MODELS.md on v8 (77 stills, looked at a sample), README "71 (v6), 72 (v7) and 73 (v8)" checked by readme-numbers.
 - Seen in stills: icons laid over text in a few answers (an ✕ on "Invalid password", a logo on "PYTHON"); no warning covers overlapping shapes and text.
@@ -65,9 +71,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: evals/responses/*@v8 (80 answers), bench/EVAL.md and bench/WARNINGS.md rewritten, evals/NOTES.md "v8".
 - Result: 77/80 compile, 73 clean (v7 78/72); 427 tokens a scene. No regression from the trimmed prompt; no answer used `trend=` (no brief asks for one).
 - Run: a full four-model run takes > 30 min (Qwen thinks long): start it in the background and rerun the same command for the rest. Next step will use: tools/models-page.mjs `TAG`, tools/readme-numbers.mjs `clean()`.
-- Left: none.
-
-### phase-17/03-phase17-gate — done (b932432)
-- What exists: report docs/reports/2026-12-17-phase-17.md, 0.18.0, phase-18 step files (eval v8, pages on v8, gate).
-- Next step will use: tools/eval.mjs `--live --tag v8`, tools/warning-counts.mjs, tools/svg-check.mjs, tools/models-page.mjs `TAG`.
 - Left: none.
