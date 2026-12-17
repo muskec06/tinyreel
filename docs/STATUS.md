@@ -93,7 +93,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-quick-fix](steps/phase-76/01-quick-fix.md) | done | b155c67 |
-| [02-phase76-gate](steps/phase-76/02-phase76-gate.md) | done | HASH |
+| [02-phase76-gate](steps/phase-76/02-phase76-gate.md) | done | 8b334ea |
 
 ## Phase 77 — Fix through MCP
 
@@ -112,7 +112,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-76/02-phase76-gate — done (HASH)
+### phase-76/02-phase76-gate — done (8b334ea)
 - What exists: report docs/reports/2026-12-17-phase-76.md, 0.77.0, phase-77 step files (fix through MCP; gate).
 - Next step will use: `quickFix` (src/near.js), the `check --fix` loop in bin/tinyreel.js, `tinyreel_check` in bin/tinyreel-mcp.js and its tests. Left: none.
 
