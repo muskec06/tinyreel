@@ -70,7 +70,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-silent-check](steps/phase-47/01-silent-check.md) | done | HASH |
+| [01-silent-check](steps/phase-47/01-silent-check.md) | done | 090685b |
 | [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | pending | |
 | [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | pending | |
 
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-47/01-silent-check — done (HASH)
+### phase-47/01-silent-check — done (090685b)
 - What exists: `silentVoices(svg)` in tools/svg-check.mjs; the gallery check fails on any non-preview SVG with a silent voice and says to rebuild with TINYREEL_PIPER_MODEL. Today's gallery: 0; the phase-31 countdown: 4. Test in eval.test.js.
 - Next step will use: tools/build-gallery.mjs (`selectVoice`, `reuse`, `kept`), so a new line with no engine stops the build. Left: none.
 
