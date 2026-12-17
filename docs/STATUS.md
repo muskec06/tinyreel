@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-36/03-phase36-gate](steps/phase-36/03-phase36-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35
+**Next step:** [phase-37/01-loop-number](steps/phase-37/01-loop-number.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36
 
 ## Phases
 
@@ -45,15 +45,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 33 | Launch texts that stay true | 3 | done |
 | 34 | Long videos today | 3 | done |
 | 35 | One round of repair | 3 | done |
-| 36 | Warnings that say where | 3 | active |
-
-## Phase 35 — One round of repair
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-repair-eval](steps/phase-35/01-repair-eval.md) | done | eec2867 |
-| [02-repair-numbers](steps/phase-35/02-repair-numbers.md) | done | 527e708 |
-| [03-phase35-gate](steps/phase-35/03-phase35-gate.md) | done | cce3846 |
+| 36 | Warnings that say where | 3 | done |
+| 37 | Write, check, fix | 3 | active |
 
 ## Phase 36 — Warnings that say where
 
@@ -61,7 +54,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-covers-baseline](steps/phase-36/01-covers-baseline.md) | done | 0e2190a |
 | [02-covers-where](steps/phase-36/02-covers-where.md) | skipped | e1cd1a6 |
-| [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | pending | |
+| [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | done | HASH |
+
+## Phase 37 — Write, check, fix
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-loop-number](steps/phase-37/01-loop-number.md) | pending | |
+| [02-models-v13](steps/phase-37/02-models-v13.md) | pending | |
+| [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -75,6 +76,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-36/03-phase36-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-36.md, 0.37.0, phase-37 step files (the write-check-fix loop as one number; MODELS page on v13 with repairs shown; gate).
+- Next step will use: `evalRows()` and the 'repair' entry in tools/readme-numbers.mjs, evals/repair/short/, tools/models-page.mjs. Left: none.
+
 ### phase-36/02-covers-where — skipped (e1cd1a6)
 - Why: 01 found today's message already fixes 12 of 12 covered-text answers in one round; a message that names a place cannot do better on them, and adds tokens to every warning.
 - Decision: D-065. Next step will use: the phase-36 numbers for the report. Left: none.
@@ -83,7 +88,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/repair-eval.mjs `--covers N --label L` (answers in evals/repair/covers/); today's message fixes 12 of 12 covered-text answers in one round, content kept, $0.055. evals/NOTES.md "Covered text, repaired".
 - Next step will use: that 12 of 12 is the ceiling, so a message that names a place cannot fix more on these.
 - Run: `node tools/repair-eval.mjs --covers 12 --label today`. Left: none.
-
-### phase-35/03-phase35-gate — done (cce3846)
-- What exists: report docs/reports/2026-12-17-phase-35.md, 0.36.0, phase-36 step files (repair rate of covered texts today, then a warning that names a free place, kept only if it fixes more, gate).
-- Next step will use: tools/repair-eval.mjs (`feedback()`, request code), `coverText()` in src/compile.js, tools/covers-causes.mjs. Left: none.

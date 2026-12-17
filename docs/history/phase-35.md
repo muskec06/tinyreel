@@ -8,3 +8,7 @@
 ### phase-35/02-repair-numbers — done (527e708)
 - What exists: README (after the MODELS link) and docs/launch/show-hn.md give the repair result; readme-numbers checks both from bench/REPAIR.md. evals/NOTES.md "Repair (v13)" says what the two Gemini scenes still warn about.
 - Next step will use: the phase-35 commits for the report. Left: none.
+
+### phase-35/03-phase35-gate — done (cce3846)
+- What exists: report docs/reports/2026-12-17-phase-35.md, 0.36.0, phase-36 step files (repair rate of covered texts today, then a warning that names a free place, kept only if it fixes more, gate).
+- Next step will use: tools/repair-eval.mjs (`feedback()`, request code), `coverText()` in src/compile.js, tools/covers-causes.mjs. Left: none.

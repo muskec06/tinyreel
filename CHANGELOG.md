@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.37.0 — 2026-12-17 (Warnings that say where)
 - tools/repair-eval.mjs `--covers N`: today's covered-text message fixes 12 of 12 short answers in one round, content kept ($0.055).
 
 ## 0.36.0 — 2026-12-17 (One round of repair)
