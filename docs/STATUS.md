@@ -56,7 +56,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-think-cap](steps/phase-32/01-think-cap.md) | done | 3518a34 |
-| [02-think-default](steps/phase-32/02-think-default.md) | done, not default | HASH |
+| [02-think-default](steps/phase-32/02-think-default.md) | done, not default | 28443d7 |
 | [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -71,7 +71,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-32/02-think-default — done, not default (HASH)
+### phase-32/02-think-default — done, not default (28443d7)
 - What exists: D-064: live evals keep full thinking; `--think` stays for trials. "Tried and rejected" has the line.
 - Next step will use: phase-32 numbers (v13 vs v13b) for the report. Left: none.
 
