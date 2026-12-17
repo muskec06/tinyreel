@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-55/01-rate-option](steps/phase-55/01-rate-option.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-55/02-rate-measure](steps/phase-55/02-rate-measure.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54
 
 ## Phases
@@ -78,7 +78,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-rate-option](steps/phase-55/01-rate-option.md) | pending | |
+| [01-rate-option](steps/phase-55/01-rate-option.md) | done | b39567c |
 | [02-rate-measure](steps/phase-55/02-rate-measure.md) | pending | |
 | [03-phase55-gate](steps/phase-55/03-phase55-gate.md) | pending | |
 
@@ -92,6 +92,13 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-55/01-rate-option — done (b39567c)
+- What exists: `compile(src, { sr })` and `tinyreel build --sr 22050`; synths render at the rate (`atRate`), `trackToXml(tr, attrs, sr)`, voice/clip loaders get `{ sr }` (readWav(buf, to)), voice reuse keys carry the rate when it is not 16 kHz.
+- Default 16 kHz: gallery rebuilds byte-identical. Test: a 22,050 Hz build keeps 440 Hz, length and voice timing.
+- Next step will use: `--sr 22050` (and `TINYREEL_REVOICE=1` for the gallery) to measure size and fidelity per scene.
+- Decision: no language keyword (say already has rate=; a build value, not a scene value). Playground clips stay 16 kHz.
+- Run: `node bin/tinyreel.js build examples/hello.reel --sr 22050 -o /tmp/h.svg`.
+
 ### phase-54/02-phase54-gate — done (cef688b)
 - What exists: report docs/reports/2026-12-17-phase-54.md, 0.55.0, phase-55 step files (sample rate as a build value; measure 22,050 Hz; gate).
 - Next step will use: every use of `SR` (grep -n "\bSR\b" src/*.js), trackToXml times, synths in src/, readWav/resample. Left: none.
@@ -100,8 +107,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `resample` in src/node.js: windowed-sinc low-pass at 94 % of the lower Nyquist, 64 zero crossings, Kaiser β 8, normalised taps; 22,050 → 16,000: 7 kHz −0.0 dB, 7.5 kHz −4.8, 8–11 kHz −90 to −120 dB; about 0.34 s per second of audio. Test in eval.test.js.
 - Gallery re-voiced, explainers regenerated, build deterministic, stills match. bench/ABOVE-8K.md, VOICE-FIDELITY.md (as built: SNR 13.9 dB, band error 2.46), QUALITY.md rewritten. Listen: out/listen/.
 - Next step will use: the phase-54 gate. Open: raising SR keeps the 7.7 % above 8 kHz but needs a writer change (times use SR). Left: none.
-
-### phase-54/01-above-8k — done (8e957d0)
-- What exists: tools/above-8k.mjs → bench/ABOVE-8K.md. Piper voice: 16.0 % of energy above 7 kHz, 7.7 % above 8 kHz. src/node.js `resample` 22,050 → 16,000: the box pre-filter rounds to length 1 (no filter), so tones at 8.5–11 kHz come through at −3.8 to −4.8 dB as aliases (a good resampler: below −60 dB). Against soxr the voice differs by 12.3 dB SNR, as much as the codec's own error.
-- Decoders follow `sr` (test); trackToXml writes times with the 16 kHz SR, so a higher rate also needs a writer change.
-- Next step will use: a windowed-sinc low-pass in `resample` (new step 01b), gallery re-voiced. Left: none.
