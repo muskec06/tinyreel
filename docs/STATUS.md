@@ -94,7 +94,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-fix](steps/phase-77/01-mcp-fix.md) | done | b666d2b |
-| [02-phase77-gate](steps/phase-77/02-phase77-gate.md) | done | HASH |
+| [02-phase77-gate](steps/phase-77/02-phase77-gate.md) | done | f5d4c6d |
 
 ## Phase 78 — Build time
 
@@ -114,7 +114,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-77/02-phase77-gate — done (HASH)
+### phase-77/02-phase77-gate — done (f5d4c6d)
 - What exists: report docs/reports/2026-12-17-phase-77.md, 0.78.0, phase-78 step files (build time; speed-up; gate).
 - Next step will use: `compile` in src/compile.js (stages), the voice cache the gallery build uses (tools/build-gallery.mjs), tools/decode-speed.mjs as a timing pattern. Left: none.
 
