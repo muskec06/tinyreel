@@ -1,0 +1,42 @@
+```reel
+reel 640x360 8.5s bg=#090d16 poster=5 sub=dark,words
+
+rect win 45,40 550x240 r=10 fill=#111827 stroke=#1e293b width=1.5
+rect winhead 45,40 550x36 r=10 fill=#172033
+circle dot1 68,58 5 fill=#ef4444
+circle dot2 84,58 5 fill=#f59e0b
+circle dot3 100,58 5 fill=#10b981
+text fname 320,62 "main.py" size=12 fill=#64748b anchor=middle font=mono
+
+fade win,winhead,dot1,dot2,dot3,fname 0s..0.4s
+move win,winhead,dot1,dot2,dot3,fname 0s..0.4s from=0,20
+
+text ln1 70,108 "1" size=13 fill=#475569 font=mono anchor=start
+text ln2 70,138 "2" size=13 fill=#475569 font=mono anchor=start
+text ln3 70,168 "3" size=13 fill=#475569 font=mono anchor=start
+fade ln1,ln2,ln3 0.3s..0.6s
+
+code l1 95,98 "nums = [1, 2, 3]" size=14 fill=#e2e8f0
+type l1 0.5s..1.6s cursor
+sfx 0.5s click
+
+code l2 95,128 "doubled = [x * 2 for x in nums]" size=14 fill=#cbd5e1
+type l2 1.8s..3.4s cursor
+sfx 1.8s click
+
+code l3 95,158 "print(doubled)" size=14 fill=#38bdf8
+type l3 3.6s..4.4s cursor
+sfx 3.6s click
+
+line sep 45,190 595,190 stroke=#1e293b width=1
+fade sep 4.3s..4.6s
+
+text pmt 70,225 ">" size=14 fill=#38bdf8 font=mono weight=700 anchor=start
+text res 100,225 "[2, 4, 6]" size=14 fill=#4ade80 font=mono weight=600 anchor=start
+
+fade pmt,res 4.6s..4.8s
+scale res 4.6s..4.9s 0.8..1 ease=back
+sfx 4.6s chime
+
+say 4.8s "The code doubles each number and prints two, four, six."
+```

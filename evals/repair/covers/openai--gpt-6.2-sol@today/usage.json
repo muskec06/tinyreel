@@ -1,0 +1,29 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "answers": {
+  "v12-code": {
+   "prompt": 1647,
+   "completion": 297,
+   "cost": 0.003964,
+   "finish": "stop"
+  },
+  "v12-steps": {
+   "prompt": 2023,
+   "completion": 626,
+   "cost": 0.008194,
+   "finish": "stop"
+  },
+  "v10-code": {
+   "prompt": 1613,
+   "completion": 229,
+   "cost": 0.003199,
+   "finish": "stop"
+  },
+  "v10-steps": {
+   "prompt": 1983,
+   "completion": 549,
+   "cost": 0.007324,
+   "finish": "stop"
+  }
+ }
+}

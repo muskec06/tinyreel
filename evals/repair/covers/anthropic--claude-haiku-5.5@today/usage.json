@@ -1,0 +1,29 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "answers": {
+  "v12-countdown": {
+   "prompt": 2254,
+   "completion": 1228,
+   "cost": 0.000839,
+   "finish": "stop"
+  },
+  "v12-timeline": {
+   "prompt": 2470,
+   "completion": 1503,
+   "cost": 0.000999,
+   "finish": "stop"
+  },
+  "v11-countdown": {
+   "prompt": 2262,
+   "completion": 988,
+   "cost": 0.00072,
+   "finish": "stop"
+  },
+  "v8-error": {
+   "prompt": 2135,
+   "completion": 570,
+   "cost": 0.000499,
+   "finish": "stop"
+  }
+ }
+}

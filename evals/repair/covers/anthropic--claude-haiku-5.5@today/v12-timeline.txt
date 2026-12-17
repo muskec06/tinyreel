@@ -1,0 +1,30 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,70 "Milestones" size=28 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+line base 80,180 560,180 stroke=#3a4a6b width=3 cap=round
+draw base 0s..1s
+circle d1 120,180 10 fill=#4fc3f7
+circle d2 320,180 10 fill=#4fc3f7
+circle d3 520,180 10 fill=#4fc3f7
+scale d1 1s..1.4s 0..1 ease=back
+scale d2 3s..3.4s 0..1 ease=back
+scale d3 5s..5.4s 0..1 ease=back
+text y1 120,215 "2020" size=24 weight=700 anchor=middle fill=#ffffff
+text y2 320,215 "2022" size=24 weight=700 anchor=middle fill=#ffffff
+text y3 520,215 "2024" size=24 weight=700 anchor=middle fill=#ffffff
+fade y1 1s..1.5s
+fade y2 3s..3.5s
+fade y3 5s..5.5s
+text l1 120,250 "Remote work begins" size=16 anchor=middle fill=#c9d6ea
+text l2 320,250 "Generative AI boom" size=16 anchor=middle fill=#c9d6ea
+text l3 520,250 "Open-weight models" size=16 anchor=middle fill=#c9d6ea
+fade l1 1.4s..1.9s
+fade l2 3.4s..3.9s
+fade l3 5.4s..5.9s
+say 1.2s "2020: remote work begins."
+say 3.2s "2022: generative AI goes mainstream."
+say 5.2s "2024: open-weight models surge."
+```
+
+I shortened the two middle and right labels so they no longer overlap. "Generative AI goes mainstream" became "Generative AI boom" and "Open-weight models surge" became "Open-weight models". The narration still says the full sentences.

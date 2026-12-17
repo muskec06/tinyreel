@@ -1,0 +1,11 @@
+{
+ "model": "qwen/qwen3.8-flash",
+ "answers": {
+  "v9-error": {
+   "prompt": 1974,
+   "completion": 3445,
+   "cost": 0.001915,
+   "finish": "stop"
+  }
+ }
+}

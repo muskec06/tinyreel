@@ -1,0 +1,14 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3 sub=words
+rect card 200,120 240x100 r=12 fill=#1d2b4a
+icon warn 230,170 x size=32 stroke=#ffffff in=card
+text msg 262,178 "Invalid password" size=20 weight=600 anchor=start fill=#ffffff in=card
+fade card 0s..0.4s
+move card 0s..0.4s from=0,30
+move card 0.6s..0.68s from=-8,0 to=8,0
+move card 0.68s..0.76s from=8,0 to=-8,0
+move card 0.76s..0.84s from=-8,0 to=8,0
+move card 0.84s..0.92s from=-8,0 to=0,0
+color card 0.6s..1s #1d2b4a>#7a1c1c
+say 0.6s "Check your password."
+```

@@ -1,0 +1,23 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "answers": {
+  "v12-code": {
+   "prompt": 2194,
+   "completion": 1993,
+   "cost": 0.009119,
+   "finish": "stop"
+  },
+  "v11-code": {
+   "prompt": 1957,
+   "completion": 2238,
+   "cost": 0.00986,
+   "finish": "stop"
+  },
+  "v8-code": {
+   "prompt": 2039,
+   "completion": 1700,
+   "cost": 0.007904,
+   "finish": "stop"
+  }
+ }
+}

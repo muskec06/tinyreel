@@ -1,0 +1,23 @@
+reel 640x360 8s bg=#0e1726 poster=6
+text heading 32,55 "Let’s get you set up" size=30 weight=700 anchor=start fill=#f8fafc
+rect card1 32,88 576x64 r=14 fill=#1b2b44
+circle badge1 66,120 18 fill=#a5f3fc in=card1
+text number1 66,126 "1" size=18 weight=700 anchor=middle fill=#0e1726 in=card1
+text title1 112,116 "Create your account" size=20 weight=700 anchor=start fill=#f8fafc in=card1
+text detail1 112,138 "Sign up with your email." size=15 anchor=start fill=#becde1 in=card1
+rect card2 32,166 576x64 r=14 fill=#1b2b44
+circle badge2 66,198 18 fill=#a5f3fc in=card2
+text number2 66,204 "2" size=18 weight=700 anchor=middle fill=#0e1726 in=card2
+text title2 112,194 "Set up your profile" size=20 weight=700 anchor=start fill=#f8fafc in=card2
+text detail2 112,216 "Add your name and a photo." size=15 anchor=start fill=#becde1 in=card2
+rect card3 32,244 576x64 r=14 fill=#1b2b44
+circle badge3 66,276 18 fill=#a5f3fc in=card3
+text number3 66,282 "3" size=18 weight=700 anchor=middle fill=#0e1726 in=card3
+text title3 112,272 "Take a quick tour" size=20 weight=700 anchor=start fill=#f8fafc in=card3
+text detail3 112,294 "See where to find the essentials." size=15 anchor=start fill=#becde1 in=card3
+fade card1 0.4s..0.9s
+move card1 0.4s..0.9s from=0,14 ease=out
+fade card2 2.3s..2.8s
+move card2 2.3s..2.8s from=0,14 ease=out
+fade card3 4.2s..4.7s
+move card3 4.2s..4.7s from=0,14 ease=out

@@ -222,6 +222,13 @@ covered-text warnings is left; in the sales scene the error (`trend=` on a line 
 which the error had hidden, now shows. The 6 empty Qwen answers
 had nothing to send back.
 
+## Covered text, repaired (phase-36/01)
+`node tools/repair-eval.mjs --covers 12 --label today`: the 12 newest short answers of the four models whose only
+warnings are covered texts (runs v8–v12), sent back once with today's message and today's prompt, $0.055.
+- 12 of 12 come back with no warning and still compile. They keep their content: the same shapes in 10, one shape
+  fewer in 2 (Gemini code scenes), and text kept word for word in 11 (one timeline label got shorter).
+- So the short-scene message is already enough; the one covered text a repair left (phase 35) was in a 50-second scene.
+
 ## First problem per answer
 
 - anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-36/01-covers-baseline](steps/phase-36/01-covers-baseline.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-36/02-covers-where](steps/phase-36/02-covers-where.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35
 
 ## Phases
@@ -59,7 +59,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-covers-baseline](steps/phase-36/01-covers-baseline.md) | pending | |
+| [01-covers-baseline](steps/phase-36/01-covers-baseline.md) | done | HASH |
 | [02-covers-where](steps/phase-36/02-covers-where.md) | pending | |
 | [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | pending | |
 
@@ -75,6 +75,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-36/01-covers-baseline — done (HASH)
+- What exists: tools/repair-eval.mjs `--covers N --label L` (answers in evals/repair/covers/); today's message fixes 12 of 12 covered-text answers in one round, content kept, $0.055. evals/NOTES.md "Covered text, repaired".
+- Next step will use: that 12 of 12 is the ceiling, so a message that names a place cannot fix more on these.
+- Run: `node tools/repair-eval.mjs --covers 12 --label today`. Left: none.
+
 ### phase-35/03-phase35-gate — done (cce3846)
 - What exists: report docs/reports/2026-12-17-phase-35.md, 0.36.0, phase-36 step files (repair rate of covered texts today, then a warning that names a free place, kept only if it fixes more, gate).
 - Next step will use: tools/repair-eval.mjs (`feedback()`, request code), `coverText()` in src/compile.js, tools/covers-causes.mjs. Left: none.
@@ -82,8 +87,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-35/02-repair-numbers — done (527e708)
 - What exists: README (after the MODELS link) and docs/launch/show-hn.md give the repair result; readme-numbers checks both from bench/REPAIR.md. evals/NOTES.md "Repair (v13)" says what the two Gemini scenes still warn about.
 - Next step will use: the phase-35 commits for the report. Left: none.
-
-### phase-35/01-repair-eval — done (eec2867)
-- What exists: tools/repair-eval.mjs (answers in evals/repair/<set>/, apart from one-pass runs), bench/REPAIR.md: 11 sent back, 11 compile, 9 clean, $0.18; 6 empty Qwen answers not sent. Spend $13.58 (readme-numbers counts repairs).
-- Next step will use: bench/REPAIR.md `**all**` row for a README and Show HN line.
-- Run: `node tools/repair-eval.mjs --write`. Left: none.

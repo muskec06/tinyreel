@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/repair-eval.mjs `--covers N`: today's covered-text message fixes 12 of 12 short answers in one round, content kept ($0.055).
 
 ## 0.36.0 — 2026-12-17 (One round of repair)
 - tools/repair-eval.mjs: every failed or warned v13 answer sent back once with its compiler messages; 11 of 11 then compile, 9 clean, $0.18 (bench/REPAIR.md); the README and the Show HN post say so, checked by readme-numbers.
