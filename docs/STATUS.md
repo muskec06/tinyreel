@@ -84,7 +84,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-fast-imdct](steps/phase-61/01-fast-imdct.md) | done | HASH |
+| [01-fast-imdct](steps/phase-61/01-fast-imdct.md) | done | 397aeca |
 | [02-phase61-gate](steps/phase-61/02-phase61-gate.md) | pending | |
 
 ## Tried and rejected
@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-61/01-fast-imdct — done (HASH)
+### phase-61/01-fast-imdct — done (397aeca)
 - What exists: `decodeModel` does each inverse MDCT (long 512 and short 64) as a DCT-IV through an N/2-point complex FFT, inside the function; tools/decode-speed.mjs keeps the plain-sum decoder (`decodePlain`) as the reference → bench/DECODE-SPEED.md; test: every gallery file within 1e-5 of it.
 - Numbers (Node): 10–50× faster, passwords 36 s of sound 1,810 → 39 ms, hello 498 → 12 ms. Player 8.6 → 10.5 KB (README "10 KB").
 - Gallery rebuilt (player changed), deterministic, stills unchanged.
