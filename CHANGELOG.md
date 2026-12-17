@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.43.0 — 2026-12-17 (Captions in the playground)
 - Playground: a "Captions .vtt" button beside Download SVG saves the scene's subtitles (the same text as `tinyreel vtt`); hidden when the scene has none. `tools/playground-still.mjs` checks it, and test/playground.test.js runs that check (skipped without Chrome).
 
 ## 0.42.0 — 2026-12-17 (Agents hand over captions)

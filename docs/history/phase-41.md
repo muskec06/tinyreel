@@ -7,3 +7,7 @@
 ### phase-41/02-mcp-docs — done (e2bfbdf)
 - What exists: README's MCP paragraph says build names the screen-reader title and render writes MP4 + .vtt; `tinyreel_render`'s description adds "plus its subtitles as .vtt" (7 words). AGENTS.md uses the CLI, already updated in phase 40.
 - Next step will use: the phase-41 commits for the report. Left: none.
+
+### phase-41/03-phase41-gate — done (82e8dd3)
+- What exists: report docs/reports/2026-12-17-phase-41.md, 0.42.0, phase-42 step files (a captions download in the playground and a headless check of it; gate).
+- Next step will use: playground/index.html (`$('dl')`, `lastSvg`, the import from ../src/index.js), `toVtt`, tools/playground-still.mjs. Left: none.

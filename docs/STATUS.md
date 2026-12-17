@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-42/03-phase42-gate](steps/phase-42/03-phase42-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41
+**Next step:** [phase-43/01-render-no-subs](steps/phase-43/01-render-no-subs.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42
 
 ## Phases
 
@@ -51,15 +51,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 39 | Calm by request | 3 | done |
 | 40 | Captions travel | 3 | done |
 | 41 | Agents hand over captions | 3 | done |
-| 42 | Captions in the playground | 3 | active |
-
-## Phase 41 — Agents hand over captions
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | 16ae349 |
-| [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | done | e2bfbdf |
-| [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | done | 82e8dd3 |
+| 42 | Captions in the playground | 3 | done |
+| 43 | A clean video for platforms | 3 | active |
 
 ## Phase 42 — Captions in the playground
 
@@ -67,7 +60,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | c11190f |
 | [02-playground-check](steps/phase-42/02-playground-check.md) | done | 33e13d1 |
-| [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | pending | |
+| [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | done | HASH |
+
+## Phase 43 — A clean video for platforms
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | pending | |
+| [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | pending | |
+| [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -81,6 +82,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-42/03-phase42-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-42.md, 0.43.0, phase-43 step files (render an MP4 without drawn subtitles; the MCP option; gate).
+- Next step will use: tools/render.mjs (frame loop, the .vtt write at the end), the `.sub` class on subtitle groups. Left: none.
+
 ### phase-42/02-playground-check — done (33e13d1)
 - What exists: test/playground.test.js runs tools/playground-still.mjs on countdown (4 cues) and banner (no button); skipped without Chrome. README's player paragraph says the playground saves captions as .vtt. Tests 80 → 81 (node --test).
 - Next step will use: the phase-42 gate. Decision: the phase-41 report's test count corrected to the measured 80. Left: none.
@@ -88,7 +93,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-42/01-playground-vtt — done (c11190f)
 - What exists: playground "Captions .vtt" button (toVtt on the last build, hidden without subtitles); tools/playground-still.mjs checks it shows/hides and saves one cue per subtitle (passwords 9, countdown 4, banner hidden).
 - Next step will use: tools/playground-still.mjs's capture trick (stub URL.createObjectURL + anchor click) for a test in test/ skipped without Chrome, as test/player.test.js. Left: README playground sentence.
-
-### phase-41/03-phase41-gate — done (82e8dd3)
-- What exists: report docs/reports/2026-12-17-phase-41.md, 0.42.0, phase-42 step files (a captions download in the playground and a headless check of it; gate).
-- Next step will use: playground/index.html (`$('dl')`, `lastSvg`, the import from ../src/index.js), `toVtt`, tools/playground-still.mjs. Left: none.
