@@ -69,7 +69,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-player-strip](steps/phase-45/01-player-strip.md) | done | 1aad862 |
-| [02-player-numbers](steps/phase-45/02-player-numbers.md) | done | HASH |
+| [02-player-numbers](steps/phase-45/02-player-numbers.md) | done | 5eed54b |
 | [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -84,7 +84,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-45/02-player-numbers — done (HASH)
+### phase-45/02-player-numbers — done (5eed54b)
 - What exists: nothing new: tools/readme-numbers.mjs already checked the player size in README and both launch posts, so 45/01 had to update them to stay green ("7 KB player"); a search of all docs found no other mention.
 - Next step will use: the phase-45 gate. Left: none.
 
