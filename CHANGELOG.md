@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.62.0 — 2026-12-17 (Faster decoding)
+- The embedded decoder computes each inverse MDCT through an N/2-point complex FFT instead of a plain sum: 10–50× faster in Node (36 s of sound in 39 ms instead of 1.8 s), so the first sound comes sooner on phones. Output within 1e-5 of before. The player grows to about 10.5 KB. `tools/decode-speed.mjs` (bench/DECODE-SPEED.md).
+
 ## 0.61.0 — 2026-12-17 (A fair band error)
 - tools/quality.mjs `bandError` no longer counts frames more than 40 dB below the signal's loudest as loud ones (a quiet frame just before an onset scored 22 dB for a chime with short windows); bench/QUALITY.md, SFX-FIDELITY.md, SHORT-WINDOWS.md and VOICE-FIDELITY.md regenerated.
 - tone and notes tracks use short frames for attacks too: pre-echo before note onsets −29 → −42 dB on average, band error unchanged (+0.03 dB), bytes −0.8 %.
