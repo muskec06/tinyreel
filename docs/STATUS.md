@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-color-chain](steps/phase-12/01-color-chain.md) | done | 4b8dd5f |
 | [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | 733a9d8 |
-| [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | done | HASH |
+| [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | done | a23dbe9 |
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | pending | |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
 | [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | pending | |
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-12/02b-show-hide-state — done (HASH)
+### phase-12/02b-show-hide-state — done (a23dbe9)
 - What exists: `switches()` in compile.js; author show/hide on one id → one opacity wrapper, last switch wins (D-046); parse marks part-made show/hide `part: true` (separate gate); emptyPoster uses the same model.
 - Result: empty-poster answers 9 → 5; the qwen countdown that was blank now plays 3-2-1-Go. Gallery byte-identical.
 - Open: `op=0` on a shape plus `fade 0..1` stays invisible (op multiplies; 2 gemini jingles). Candidate for a later step.
