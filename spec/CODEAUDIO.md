@@ -43,7 +43,7 @@ Times are `frame × hop / sr` seconds with three decimals; frame index = round(t
 - Per frame: the 28 largest coefficients that are within 32 dB of the frame peak become `q = sign · min(9, round(9·√(|c|/A)))`; zeros are dropped. Bins closer than 3 apart share a run (gaps written as 0).
 - Residual (coefficient minus its quantised value) energy per band, averaged over 4 frames (every frame for `sfx`, `drums` and voice tracks: it keeps attacks sharp and keeps speech out of the pauses), rounded to whole dB; a knot is written only when the level changes. Knots carry their own times, so the spacing is the encoder's choice.
 
-- Presets (encoder side only): `small` keeps 12 coefficients within 24 dB, `speech` (default) 28 within 32 dB, `music` 48 within 40 dB. Voice tracks keep 64 within 45 dB unless the scene asks for `small`. Measured in `bench/QUALITY.md` and `bench/VOICE-FIDELITY.md`.
+- Presets (encoder side only): `small` keeps 12 coefficients within 24 dB, `speech` (default) 28 within 32 dB, `music` 48 within 40 dB. Voice tracks keep 64 within 45 dB and `sfx` and `drums` tracks 128 within 50 dB, unless the scene asks for `small`. Measured in `bench/QUALITY.md`, `bench/VOICE-FIDELITY.md` and `bench/SFX-FIDELITY.md`.
 
 Other encoders may choose coefficients differently; any file that follows the decoding rules is valid.
 

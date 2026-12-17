@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-56/02-sfx-fix](steps/phase-56/02-sfx-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-56/03-phase56-gate](steps/phase-56/03-phase56-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55
 
 ## Phases
@@ -80,7 +80,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-sfx-fidelity](steps/phase-56/01-sfx-fidelity.md) | done | 98ca383 |
-| [02-sfx-fix](steps/phase-56/02-sfx-fix.md) | pending | |
+| [02-sfx-fix](steps/phase-56/02-sfx-fix.md) | done | HASH |
 | [03-phase56-gate](steps/phase-56/03-phase56-gate.md) | pending | |
 
 ## Tried and rejected
@@ -93,6 +93,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-56/02-sfx-fix — done (HASH)
+- What exists: `HITS = { kMax: 128, relDb: -50, knot: 1 }` for sfx and drums unless audio=small (D-072); bench/SFX-FIDELITY.md shows as built and before; spec encoder bullet; test; gallery rebuilt (voices reused, deterministic).
+- Result: hi-hat peak −3.8 → +0.6 dB, click −4.2 → −1.4, band error about 2.6 → 1.5 dB; jingle 67 → 88 KB.
+- Open: pre-echo (click −12, snare −11 dB in the 30 ms before) is a format limit (19-step values over a 46 ms window); notes tri at the speech preset has 5.4 dB band error (music 3.0).
+- Next step will use: the phase-56 gate. Left: none.
+
 ### phase-56/01-sfx-fidelity — done (98ca383)
 - What exists: tools/sfx-fidelity.mjs (`measure`, `padded`, `sounds`, `run`) → bench/SFX-FIDELITY.md, deterministic; test on a made-up burst before a click.
 - Found: no added sound after tails (−51 dB or lower); pre-echo is the issue: click −9.4, snare −8.7, hi-hat −9.3, pop −15 dB against the sound's loudest 5 ms (46 ms windows spread an attack backwards); click and hi-hat lose about 4 dB of peak; notes tri at speech preset 5.4 dB band error (music 3.0).
@@ -101,9 +107,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-55/03-phase55-gate — done (92bb83e)
 - What exists: report docs/reports/2026-12-17-phase-55.md, 0.56.0, phase-56 step files (effects and music against their synth source; fix only what is clearly audible; gate).
 - Next step will use: src/synth.js (sfx, drums, notes), compile's encodeTrack options per kind, tools/voice-fidelity.mjs `compare`. Left: none.
-
-### phase-55/02-rate-measure — done (6250525)
-- What exists: SR = 22050 (D-071), SR_SMALL = 16000 for audio=small; bench/VOICE-FIDELITY.md "Sample rate" table (band error 16.2 → 2.7 dB, 8–11 kHz kept, 11.5 → 15.7 KB/s); gallery re-voiced with Piper at 22,050 Hz (deterministic, svg-check clean).
-- Explainers follow the file's rate (46 ms windows, 23 ms apart; spoken line updated); README codec notes, bench table (was stale since phase 53) and KB/s from tools.
-- Old 16 kHz files decode as before; voice reuse never crosses rates (key carries |16000).
-- Next step will use: the phase-55 gate (report, 0.56.0, phase 56 plan). Open: media/ MP4s on Pages are rebuilt by CI. Left: none.

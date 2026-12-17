@@ -382,3 +382,11 @@ test('22,050 Hz (the default) and 16 kHz builds keep pitch, length and voice tim
   assert.ok([...voiceCache(a.svg).keys()].every((k) => k.endsWith('|16000')));
   await assert.rejects(() => compile(src, { sr: 1000 }), /8000 to 48000/);
 });
+
+test('sfx and drum tracks keep up to 128 coefficients a frame (HITS), audio=small keeps its 12', async () => {
+  const { xmlToModel, HITS } = await import('../src/index.js');
+  const most = async (src) => Math.max(...xmlToModel((await compile(src, { voice: null })).svg).tracks.flatMap((t) => t.groups.flatMap((g) => g.cos.map((c) => c.runs.reduce((n, [, v]) => n + v.filter((q) => q).length, 0)))));
+  assert.equal(HITS.kMax, 128);
+  assert.ok(await most('reel 100x100 1s\nsfx 0s click\ndrums 0.2s "kshh"') > 28);
+  assert.ok(await most('reel 100x100 1s audio=small\nsfx 0s click') <= 12);
+});
