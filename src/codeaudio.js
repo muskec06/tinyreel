@@ -235,8 +235,31 @@ export function xmlToModel(xml) {
 /** Decode a model into one mono Float32Array mix. Self-contained: embedded in every SVG. */
 export function decodeModel(model) {
   const { sr, hop: M, samples: N } = model;
-  const L = 8 * M, cosT = new Float32Array(L), win = new Float32Array(2 * M);
-  for (let i = 0; i < L; i++) cosT[i] = Math.cos((2 * Math.PI * i) / L);
+  const win = new Float32Array(2 * M);
+  // inverse MDCT of N coefficients (X from o) into y (2N, before window and 2/N): a DCT-IV of N points through an
+  // N/2-point complex FFT (pre-twiddle, radix-2 FFT, post-twiddle), then unfolded by the DCT-IV's symmetries
+  const plans = {};
+  const imdct = (X, o, N, y) => {
+    let p = plans[N];
+    if (!p) {
+      const H = N / 2, bits = Math.round(Math.log2(H)), pre = new Float64Array(N), post = new Float64Array(N), tw = new Float64Array(H), rev = new Uint16Array(H);
+      for (let k = 0; k < H; k++) { pre[2 * k] = Math.cos((-Math.PI * k) / N); pre[2 * k + 1] = Math.sin((-Math.PI * k) / N); post[2 * k] = Math.cos((-Math.PI * (k + 0.25)) / N); post[2 * k + 1] = Math.sin((-Math.PI * (k + 0.25)) / N); }
+      for (let j = 0; j < H / 2; j++) { tw[2 * j] = Math.cos((-2 * Math.PI * j) / H); tw[2 * j + 1] = Math.sin((-2 * Math.PI * j) / H); }
+      for (let i = 0; i < H; i++) { let r = 0; for (let b = 0; b < bits; b++) r = (r << 1) | ((i >> b) & 1); rev[i] = r; }
+      p = plans[N] = { H, pre, post, tw, rev, re: new Float64Array(H), im: new Float64Array(H), u: new Float64Array(N) };
+    }
+    const { H, pre, post, tw, rev, re, im, u } = p;
+    for (let k = 0; k < H; k++) { const a = X[o + 2 * k], b = X[o + N - 1 - 2 * k], c = pre[2 * k], s = pre[2 * k + 1], r = rev[k]; re[r] = a * c - b * s; im[r] = a * s + b * c; }
+    for (let len = 2; len <= H; len <<= 1) {
+      const half = len >> 1, step = H / len;
+      for (let i = 0; i < H; i += len) for (let j = 0; j < half; j++) {
+        const wr = tw[2 * j * step], wi = tw[2 * j * step + 1], a = i + j, b = a + half, tr = re[b] * wr - im[b] * wi, ti = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+      }
+    }
+    for (let n = 0; n < H; n++) { const c = post[2 * n], s = post[2 * n + 1]; u[2 * n] = re[n] * c - im[n] * s; u[N - 1 - 2 * n] = -(re[n] * s + im[n] * c); }
+    for (let n = 0; n < 2 * N; n++) { const m = n + N / 2; y[n] = m < N ? u[m] : m < 2 * N ? -u[2 * N - 1 - m] : -u[m - 2 * N]; }
+  };
   for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
   const mix = new Float32Array(N);
   let seed = 1;
@@ -269,29 +292,25 @@ export function decodeModel(model) {
         for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
       }
     }
-    const out = new Float32Array((F + 2) * M), fr = new Float32Array(2 * M);
+    const out = new Float32Array((F + 2) * M), fr = new Float64Array(2 * M);
     // short blocks: sine window of 2m, hop m, block j at a + m j in the frame's span (a = (M - m) / 2);
     // a long frame next to a short one is flat where the short blocks need room (start and stop windows)
-    const sw = (S) => { const m = M / S, w = new Float32Array(2 * m), c = new Float32Array(8 * m); for (let n = 0; n < 2 * m; n++) w[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * m)); for (let n = 0; n < 8 * m; n++) c[n] = Math.cos((2 * Math.PI * n) / (8 * m)); return { m, a: (M - m) / 2, w, c }; };
+    const sw = (S) => { const m = M / S, w = new Float32Array(2 * m); for (let n = 0; n < 2 * m; n++) w[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * m)); return { m, a: (M - m) / 2, w }; };
     for (let i = 0; i < F; i++) {
       if (short[i]) {
-        const { m, a, w, c: cs } = sw(short[i]), f2 = new Float32Array(2 * m);
+        const { m, a, w } = sw(short[i]), f2 = new Float64Array(2 * m);
         for (let j = 0; j < short[i]; j++) {
-          f2.fill(0);
-          for (let k = 0; k < m; k++) { const c = C[i * M + j * m + k]; if (!c) continue; const kk = 2 * k + 1; for (let n = 0; n < 2 * m; n++) f2[n] += c * cs[((2 * n + 1 + m) * kk) % (8 * m)]; }
+          let any = false;
+          for (let k = 0; k < m && !any; k++) any = C[i * M + j * m + k] !== 0;
+          if (!any) continue;
+          imdct(C, i * M + j * m, m, f2);
           for (let n = 0; n < 2 * m; n++) out[i * M + a + j * m + n] += w[n] * f2[n] * (2 / m);
         }
         continue;
       }
-      fr.fill(0);
       let any = false;
-      for (let k = 0; k < M; k++) {
-        const c = C[i * M + k];
-        if (!c) continue;
-        any = true;
-        const kk = 2 * k + 1;
-        for (let n = 0; n < 2 * M; n++) fr[n] += c * cosT[((2 * n + 1 + M) * kk) % L];
-      }
+      for (let k = 0; k < M && !any; k++) any = C[i * M + k] !== 0;
+      if (any) imdct(C, i * M, M, fr);
       let wl = win;
       if (any && ((i > 0 && short[i - 1]) || short[i + 1])) {
         wl = Float32Array.from(win);

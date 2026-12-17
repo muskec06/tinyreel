@@ -235,3 +235,16 @@ test('band error: a quiet frame before an onset does not count like a loud one',
   const loud = Float32Array.from(a, (v, i) => (i >= 3000 && i < 6000 ? v * 100 : v)), loudB = Float32Array.from(b, (v, i) => (i >= 3000 && i < 6000 ? v * 100 : v));
   assert.ok(bandError(loud, loudB) > 5, 'the same mistake in a lead-in as loud as the sound counts');
 });
+
+test('the FFT decoder plays every gallery file within 1e-5 of the plain-sum decoder it replaced', async () => {
+  const { decodePlain } = await import('../tools/decode-speed.mjs');
+  const { xmlToModel, decodeModel } = await import('../src/index.js');
+  const { readFileSync, readdirSync } = await import('node:fs');
+  for (const f of readdirSync('docs/gallery').filter((f) => /^[a-z0-9-]+(\.[a-z]{2})?\.svg$/.test(f))) {
+    const m = xmlToModel(readFileSync(`docs/gallery/${f}`, 'utf8'));
+    if (!m) continue;
+    const a = decodePlain(m), b = decodeModel(m);
+    let e = 0; for (let i = 0; i < a.length; i++) e = Math.max(e, Math.abs(a[i] - b[i]));
+    assert.ok(a.length === b.length && e < 1e-5, `${f}: max difference ${e}`);
+  }
+});
