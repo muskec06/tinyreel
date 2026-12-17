@@ -86,7 +86,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-chapters](steps/phase-69/01-chapters.md) | done | 72b8e3a |
-| [02-phase69-gate](steps/phase-69/02-phase69-gate.md) | done | HASH |
+| [02-phase69-gate](steps/phase-69/02-phase69-gate.md) | done | ddcf32b |
 
 ## Phase 70 — Player cost per frame
 
@@ -106,7 +106,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-69/02-phase69-gate — done (HASH)
+### phase-69/02-phase69-gate — done (ddcf32b)
 - What exists: report docs/reports/2026-12-17-phase-69.md, 0.70.0, phase-70 step files (player cost per frame: measure, fix or record; gate).
 - Next step will use: src/runtime.js (`anims`, `tick`, `seek`), test/player.test.js (how Chromium is found), playwright CDP throttling. Left: none.
 
