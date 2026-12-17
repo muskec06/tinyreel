@@ -1,0 +1,42 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt": "39687a2b26f9",
+ "answers": {
+  "coffee": {
+   "prompt": 1784,
+   "completion": 2790,
+   "cost": 0.001573,
+   "finish": "stop"
+  },
+  "photosynthesis": {
+   "prompt": 1792,
+   "completion": 5977,
+   "cost": 0.003168,
+   "finish": "stop"
+  },
+  "launch": {
+   "prompt": 1781,
+   "completion": 3378,
+   "cost": 0.001867,
+   "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1800,
+   "completion": 2631,
+   "cost": 0.001496,
+   "finish": "stop"
+  },
+  "lyric": {
+   "prompt": 1787,
+   "completion": 2331,
+   "cost": 0.001344,
+   "finish": "stop"
+  },
+  "tutorial": {
+   "prompt": 1793,
+   "completion": 4588,
+   "cost": 0.002473,
+   "finish": "stop"
+  }
+ }
+}

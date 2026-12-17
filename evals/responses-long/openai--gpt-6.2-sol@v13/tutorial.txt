@@ -1,0 +1,54 @@
+reel 640x360 auto bg=#0e1726 poster=3 sub=words audio=speech
+text series 36,30 "GIT BASICS  /  YOUR FIRST COMMIT" size=13 weight=700 fill=#7dd3fc
+rect terminal 36,109 568x157 r=12 fill=#101b2d stroke=#334762 width=1
+rect bar 37,110 566x34 r=11 fill=#1c2b43
+circle dot1 54,127 4 fill=#fb7185
+circle dot2 68,127 4 fill=#fbbf24
+circle dot3 82,127 4 fill=#5eead4
+text shell 104,131 "project  /  main" size=12 font=mono fill=#b9c9df
+part 10s edit
+text title1 36,79 "01 / Edit a file" size=32 weight=700 fill=#f1f5f9
+text prompt1 54,176 "$" size=17 font=mono fill=#5eead4
+code cmd1 76,176 "echo '## Setup' >> README.md" size=17 fill=#f1f5f9
+type cmd1 2.8s..5.1s cursor
+text hint1 36,300 "WORKING TREE   /   README.md changed" size=14 font=mono fill=#7dd3fc
+fade hint1 5.2s..5.6s
+say 0.4s "Start in an existing Git repository. This command adds a Setup heading to the end of your readme."
+part 10s add in=fade
+text title2 36,79 "02 / Stage the change" size=32 weight=700 fill=#f1f5f9
+text prompt2 54,176 "$" size=17 font=mono fill=#5eead4
+code cmd2 76,176 "git add README.md" size=17 fill=#f1f5f9
+type cmd2 0.9s..2.7s cursor
+text hint2 36,300 "STAGING AREA   /   README.md ready to commit" size=14 font=mono fill=#7dd3fc
+fade hint2 2.8s..3.2s
+say 0.5s "Run git add with the file name. That stages the current version of the file for your next commit."
+part 10s commit in=fade
+text title3 36,79 "03 / Make the commit" size=32 weight=700 fill=#f1f5f9
+text prompt3 54,176 "$" size=17 font=mono fill=#5eead4
+code cmd3 76,176 "git commit -m \"Add setup heading\"" size=17 fill=#f1f5f9
+type cmd3 0.9s..3.9s cursor
+code out3 54,211 "[main a1b2c3d] Add setup heading\n 1 file changed, 1 insertion(+)" size=15 lh=1.5 fill=#b9c9df
+fade out3 4s..4.4s
+text hint3 36,300 "LOCAL HISTORY   /   Commit created" size=14 font=mono fill=#7dd3fc
+fade hint3 4.2s..4.6s
+say 0.5s "Git commit saves the staged changes locally. Use dash M to give the commit a short message describing what changed."
+part 10s log in=fade
+text title4 36,79 "04 / Check the log" size=32 weight=700 fill=#f1f5f9
+text prompt4 54,176 "$" size=17 font=mono fill=#5eead4
+code cmd4 76,176 "git log -1 --oneline" size=17 fill=#f1f5f9
+type cmd4 0.9s..2.9s cursor
+code out4 54,211 "a1b2c3d Add setup heading" size=17 fill=#fbbf24
+fade out4 3s..3.4s
+text hint4 36,300 "LATEST COMMIT   /   Short ID + message" size=14 font=mono fill=#7dd3fc
+fade hint4 3.2s..3.6s
+say 0.5s "Git log shows your history. These options show just the latest commit on one line, with its short ID and message."
+part 10s push in=fade
+text title5 36,79 "05 / Push to the remote" size=32 weight=700 fill=#f1f5f9
+text prompt5 54,176 "$" size=17 font=mono fill=#5eead4
+code cmd5 76,176 "git push origin main" size=17 fill=#f1f5f9
+type cmd5 1.4s..3.4s cursor
+code out5 54,211 "To origin\n   e4f5a6b..a1b2c3d  main -> main" size=15 lh=1.5 fill=#b9c9df
+fade out5 4.3s..4.7s
+text hint5 36,300 "REMOTE   /   origin/main updated" size=14 font=mono fill=#5eead4
+fade hint5 4.5s..4.9s
+say 0.5s "If your remote is named origin, git push origin main sends your new commits on main to that remote."

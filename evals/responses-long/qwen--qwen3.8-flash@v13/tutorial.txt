@@ -1,0 +1,62 @@
+reel 640x360 auto bg=#0e1726 sub=words audio=speech
+
+rect term 30,50 580x260 r=12 fill=#0b1220 stroke=#263552 width=2
+circle dot1 55,72 4 fill=#ef4444
+circle dot2 70,72 4 fill=#f59e0b
+circle dot3 85,72 4 fill=#22c55e
+text title 105,78 "git commit tutorial" size=14 weight=700 fill=#7f8ea3
+line sep 30,92 610,92 stroke=#263552 width=1
+text prompt 60,120 "$" size=18 weight=700 fill=#4ade80
+
+part 10s edit in=slide
+code cmd1 90,120 "echo 'fix: update readme' >> notes.txt" size=18 fill=#e2e8f0
+move cmd1 0s..0.6s from=0,20 ease=out
+fade cmd1 0s..0.5s
+type cmd1 0.8s..3.6s cursor
+text hint1 90,160 "notes.txt updated" size=14 fill=#4ade80
+fade hint1 4s..4.6s
+say 0.8s "Edit a file and save your change."
+say +0.3s "Here, append a note to notes.txt."
+
+part 10s add in=slide
+code cmd2 90,120 "git add notes.txt" size=18 fill=#e2e8f0
+move cmd2 0s..0.6s from=0,20 ease=out
+fade cmd2 0s..0.5s
+type cmd2 0.8s..2.8s cursor
+text hint2 90,160 "staged: notes.txt" size=14 fill=#4ade80
+fade hint2 3.2s..3.8s
+say 0.8s "Stage the file with git add."
+say +0.3s "Only staged changes will be committed."
+
+part 10s commit in=slide
+code cmd3 90,120 "git commit -m 'fix: update readme'" size=18 fill=#e2e8f0
+move cmd3 0s..0.6s from=0,20 ease=out
+fade cmd3 0s..0.5s
+type cmd3 0.8s..3.8s cursor
+text hint3 90,160 "[main 9f2c1ab] fix: update readme" size=14 fill=#cbd5e1
+fade hint3 4.2s..4.8s
+say 0.8s "Commit with a clear message."
+say +0.3s "Use imperative, concise text."
+
+part 10s log in=slide
+code cmd4 90,120 "git log --oneline" size=18 fill=#e2e8f0
+move cmd4 0s..0.6s from=0,20 ease=out
+fade cmd4 0s..0.5s
+type cmd4 0.8s..2.8s cursor
+text hint4 90,160 "9f2c1ab fix: update readme" size=14 fill=#4ade80
+fade hint4 3.2s..3.8s
+say 0.8s "Show history with git log."
+say +0.3s "Your new commit is on top."
+
+part 10s push in=slide
+code cmd5 90,120 "git push origin main" size=18 fill=#e2e8f0
+move cmd5 0s..0.6s from=0,20 ease=out
+fade cmd5 0s..0.5s
+type cmd5 0.8s..2.8s cursor
+text hint5 90,160 "To github.com:team/app.git" size=14 fill=#cbd5e1
+fade hint5 3.2s..3.8s
+text ok5 90,190 "main -> main" size=14 fill=#4ade80
+fade ok5 4s..4.6s
+say 0.8s "Push the commit to origin."
+say +0.3s "Now teammates can pull it."
+sfx 5.2s success

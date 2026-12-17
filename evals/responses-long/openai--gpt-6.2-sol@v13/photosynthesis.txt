@@ -1,0 +1,74 @@
+reel 640x360 auto bg=#10271f poster=3 sub=dark,words audio=speech
+rect backdrop 0,0 640x360 fill=#eff9df
+circle hill 320,540 270 fill=#e0f0ce
+rect band 0,320 640x40 fill=#eff9df
+text series 32,30 "PLANT SCIENCE  /  PHOTOSYNTHESIS" size=14 weight=700 fill=#34654d
+
+part 11s sunlight
+text title1 32,73 "1 / Catch sunlight" size=34 weight=700 fill=#173f30
+circle sun 116,164 32 fill=#ffc84a
+line ray1 116,115 116,104 stroke=#db8a17 width=4 cap=round
+line ray2 67,164 56,164 stroke=#db8a17 width=4 cap=round
+line ray3 165,164 176,164 stroke=#db8a17 width=4 cap=round
+line ray4 81,129 73,121 stroke=#db8a17 width=4 cap=round
+line ray5 151,129 159,121 stroke=#db8a17 width=4 cap=round
+path stem1 "M397 285 Q398 235 429 198" stroke=#27774b width=7 cap=round fill=none
+path leaf1 "M414 226 C347 201 362 133 506 131 C489 206 459 235 414 226 Z" fill=#48a95f
+path vein1 "M414 226 Q438 185 482 154" stroke=#d2f6a9 width=4 cap=round fill=none
+path beam "M169 179 Q249 196 354 182 M340 172 L354 182 L341 192" stroke=#cc8116 width=5 cap=round join=round fill=none
+text light1 259,158 "light energy" size=21 weight=700 fill=#805019 anchor=middle
+fade sun,ray1,ray2,ray3,ray4,ray5 0s..0.5s
+fade stem1,leaf1,vein1 0s..0.6s
+draw beam 1.6s..2.5s
+fade light1 2.1s..2.7s
+say 0.5s "Plants make their own food using light. That's called photosynthesis."
+say 5.3s "A green pigment called chlorophyll helps leaves catch energy from sunlight."
+
+part 11s roots in=fade
+text title2 32,73 "2 / Take up water" size=34 weight=700 fill=#173f30
+rect soil 32,230 576x79 r=14 fill=#916644
+path stem2 "M321 233 L321 147" stroke=#347a4b width=10 cap=round fill=none
+path leaf2 "M321 174 Q326 116 399 119 Q383 175 321 174 Z" fill=#48a95f
+path roots2 "M321 230 Q325 265 304 294 M321 246 Q288 252 253 280 M321 249 Q357 254 387 282 M288 261 L282 287 M356 261 L362 290" stroke=#f1d3a2 width=6 cap=round fill=none
+path water2 "M194 247 C188 257 181 265 181 273 A13 13 0 0 0 207 273 C207 265 200 257 194 247 Z" fill=#8ddcff
+text label2 150,225 "water" size=20 weight=700 fill=#175d83
+path flow2 "M223 276 Q266 276 301 249 Q318 237 318 211 L318 163 M309 175 L318 163 L327 175" stroke=#209bd0 width=5 cap=round join=round fill=none
+fade water2,label2 0.2s..0.8s
+draw flow2 2.5s..5.1s
+say 0.5s "The roots soak up water from the soil."
+say 4.7s "The water travels up through the stem and into the leaves."
+
+part 11s air in=fade
+text title3 32,73 "3 / Bring in carbon dioxide" size=34 weight=700 fill=#173f30
+path leaf3 "M380 239 C348 196 406 119 562 129 C537 214 466 263 380 239 Z" fill=#48a95f
+path vein3 "M353 266 Q409 204 532 150" stroke=#27774b width=5 cap=round fill=none
+ellipse pore3 449,201 24,12 fill=#def5b8 stroke=#236745 width=2
+ellipse opening3 449,201 11,4 fill=#236745
+rect badge3 58,148 110x58 r=29 fill=#d8ccf4
+text gas3 113,186 "CO₂" size=31 weight=700 fill=#473574 anchor=middle
+path flow3 "M183 178 C268 157 334 160 416 195 M402 182 L416 195 L398 196" stroke=#6945a0 width=5 cap=round join=round fill=none
+text label3 465,282 "tiny opening (zoomed in)" size=17 weight=700 fill=#24543d anchor=middle
+fade badge3,gas3 0s..0.5s
+draw flow3 2.2s..3.5s
+fade pore3,opening3,label3 3s..3.8s
+say 0.5s "Air contains a gas called carbon dioxide, or C O two."
+say 5.2s "It enters leaves through tiny openings, mostly on their undersides."
+
+part 12s outputs in=fade
+text title4 32,73 "4 / Make sugar, release oxygen" size=33 weight=700 fill=#173f30
+text recap 320,113 "Light energy + water + carbon dioxide" size=19 weight=700 anchor=middle fill=#34654d
+path leaf4 "M267 214 C243 166 316 135 385 146 C365 210 311 236 267 214 Z" fill=#48a95f
+path vein4 "M259 226 Q300 185 367 156" stroke=#26764a width=5 cap=round fill=none
+path sugararrow "M266 220 Q228 239 204 246 M213 235 L204 246 L218 251" stroke=#a45d20 width=4 cap=round join=round fill=none
+path oxygenarrow "M373 202 Q410 190 442 174 M429 174 L442 174 L435 185" stroke=#2875a7 width=4 cap=round join=round fill=none
+rect sugarbox 32,244 163x51 r=13 fill=#ffe1a5
+text sugar4 113,276 "Sugar → growth" size=17 weight=700 fill=#763f13 anchor=middle
+rect oxygenbox 451,134 157x51 r=13 fill=#cceaff
+text oxygen4 529,166 "Oxygen → air" size=17 weight=700 fill=#184f76 anchor=middle
+fade recap,leaf4,vein4 0s..0.6s
+draw sugararrow 2.5s..3.2s
+fade sugarbox,sugar4 3s..3.6s
+draw oxygenarrow 6s..6.7s
+fade oxygenbox,oxygen4 6.5s..7.1s
+say 0.4s "Leaves use light energy to turn water and carbon dioxide into sugar."
+say 5.5s "The plant uses sugar to grow, and oxygen goes back into the air we breathe."

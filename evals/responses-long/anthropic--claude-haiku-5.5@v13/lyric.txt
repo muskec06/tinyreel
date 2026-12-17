@@ -1,0 +1,39 @@
+```
+reel 640x360 auto bg=#2a1b12 poster=3 sub=words audio=music
+circle sun 540,60 26 fill=#ffb347
+fade sun 0s..1s
+
+part 7.5s verse1 in=fade
+rect cup 270,170 120x90 r=10 fill=#e8d5b7
+path steam "M300 150 Q290 130 300 110 T300 70" stroke=#f5e6d3 width=4 cap=round
+draw steam 0.3s..1.5s
+fade cup 0s..0.5s
+move cup 0s..0.8s from=0,30
+say 0.5s "Good morning, the sun is up!"
+notes 0.5s C5,E5,G5,E5,C5,-,G4,C5 0.3 wave=tri vol=0.4
+drums 0s..7.5s "khsh khsh khsh khsh" bpm=120 vol=0.3
+
+part 7.5s verse2 in=slide
+rect cup 270,170 120x90 r=10 fill=#e8d5b7
+text line 320,300 "Pour the coffee, fill my cup." size=20 anchor=middle fill=#f5e6d3
+fade cup 0s..0.5s
+say 0.5s "Pour the coffee, fill my cup."
+notes 0.5s G4,A4,C5,A4,G4,-,E4,G4 0.3 wave=tri vol=0.4
+drums 0s..7.5s "khsh khsh khsh khsh" bpm=120 vol=0.3
+
+part 7.5s verse3 in=wipe
+rect cup 270,170 120x90 r=10 fill=#e8d5b7
+path steam "M300 150 Q290 130 300 110 T300 70" stroke=#f5e6d3 width=4 cap=round
+draw steam 0.3s..1.5s
+fade cup 0s..0.5s
+say 0.5s "Steam is rising, sip it slow."
+notes 0.5s C5,D5,E5,G5,E5,-,D5,C5 0.3 wave=tri vol=0.4
+drums 0s..7.5s "khsh khsh khsh khsh" bpm=120 vol=0.3
+
+part 7.5s verse4 in=fade
+circle sun 320,170 60 fill=#ffb347
+scale sun 0s..0.8s 0..1 ease=back
+say 0.5s "Morning sings, let's go!"
+notes 0.5s E5,G5,C6,G5,E5,C5,G4,C5 0.3 wave=tri vol=0.4
+drums 0s..7.5s "khsh khsh khsh khsh" bpm=120 vol=0.3
+```

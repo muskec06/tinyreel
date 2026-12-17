@@ -1,0 +1,93 @@
+reel 640x360 auto bg=#0e1726 poster=3 sub=dark,words audio=music
+part 6s problem in=fade
+rect n1 90,110 70x50 r=6 fill=#2b3b55 stroke=#4d6590 width=2
+rect n2 170,90 70x50 r=6 fill=#2b3b55 stroke=#4d6590 width=2
+rect n3 250,130 70x50 r=6 fill=#2b3b55 stroke=#4d6590 width=2
+rect n4 330,95 70x50 r=6 fill=#2b3b55 stroke=#4d6590 width=2
+rect n5 410,135 70x50 r=6 fill=#2b3b55 stroke=#4d6590 width=2
+line mess 100,170 540,120 stroke=#ff6b7a width=4 op=0.65
+text problem 320,220 "Notes everywhere. Ideas get lost." size=26 weight=700 anchor=middle fill=#eaf2ff
+fade n1,n2,n3,n4,n5 0s..0.7s stagger=0.12
+move n1 0s..0.8s from=0,20 ease=out
+move n2 0s..0.8s from=0,20 ease=out
+move n3 0s..0.8s from=0,20 ease=out
+move n4 0s..0.8s from=0,20 ease=out
+move n5 0s..0.8s from=0,20 ease=out
+fade mess 0.5s..1.1s
+draw mess 0.5s..1.4s
+fade problem 0.9s..1.5s
+move problem 0.9s..1.7s from=0,16 ease=out
+say 0.6s "Notes everywhere. Ideas get lost."
+sfx 1.2s whoosh
+part 7s app in=slide
+rect phone 250,60 140x240 r=22 fill=#0f1b31 stroke=#6aa9ff width=4
+rect screen 262,78 116x204 r=12 fill=#11223f
+rect notch 300,66 40x8 r=4 fill=#0a1220
+text appname 320,100 "Quill" size=28 weight=800 anchor=middle fill=#7ef2d0
+line underline 290,118 350,118 stroke=#7ef2d0 width=2
+rect note1 274,136 92x24 r=6 fill=#1d2b4a
+rect note2 274,168 92x24 r=6 fill=#1d2b4a
+rect note3 274,200 92x24 r=6 fill=#1d2b4a
+text n1t 282,152 "Meeting notes" size=12 anchor=start fill=#dce7ff
+text n2t 282,184 "Project ideas" size=12 anchor=start fill=#dce7ff
+text n3t 282,216 "Daily thoughts" size=12 anchor=start fill=#dce7ff
+fade phone 0s..0.5s
+scale phone 0s..0.8s 0.8..1 ease=back
+fade screen,notch,underline 0.3s..0.9s stagger=0.1
+type appname 0.8s..1.6s cursor
+fade note1,note2,note3 1.0s..1.6s stagger=0.15
+fade n1t,n2t,n3t 1.2s..1.8s stagger=0.15
+say 0.4s "This is Quill."
+say 2.0s "One calm place for every note."
+sfx 0.2s pop
+part 10s features in=wipe
+text ftitle 320,40 "Three simple features" size=26 weight=700 anchor=middle fill=#eaf2ff
+rect c1 70,100 140x150 r=14 fill=#1d2b4a stroke=#3a5b8c width=2
+icon cloud1 140,140 cloud size=48 stroke=#7ef2d0
+text c1t 140,195 "Sync everywhere" size=16 weight=700 anchor=middle fill=#eaf2ff
+text c1s 140,220 "Phone, tablet, laptop" size=12 anchor=middle fill=#9fb7d8
+rect c2 250,100 140x150 r=14 fill=#1d2b4a stroke=#3a5b8c width=2
+icon lock2 320,140 lock size=48 stroke=#ffd166
+text c2t 320,195 "Private by default" size=16 weight=700 anchor=middle fill=#eaf2ff
+text c2s 320,220 "Your notes stay yours" size=12 anchor=middle fill=#9fb7d8
+rect c3 430,100 140x150 r=14 fill=#1d2b4a stroke=#3a5b8c width=2
+icon gear3 500,140 gear size=48 stroke=#ff6b7a
+text c3t 500,195 "Find notes fast" size=16 weight=700 anchor=middle fill=#eaf2ff
+text c3s 500,220 "Smart search and tags" size=12 anchor=middle fill=#9fb7d8
+fade ftitle 0s..0.5s
+move ftitle 0s..0.7s from=0,18 ease=out
+fade c1 0.6s..1.0s
+scale c1 0.6s..1.1s 0.9..1 ease=back
+fade cloud1 1.0s..1.6s
+draw cloud1 1.0s..1.7s
+fade c1t,c1s 1.5s..2.1s
+fade c2 2.4s..2.8s
+scale c2 2.4s..2.9s 0.9..1 ease=back
+fade lock2 2.8s..3.4s
+draw lock2 2.8s..3.5s
+fade c2t,c2s 3.3s..3.9s
+fade c3 4.2s..4.6s
+scale c3 4.2s..4.7s 0.9..1 ease=back
+fade gear3 4.6s..4.9s
+spin gear3 4.9s..6.5s 360
+fade c3t,c3s 5.1s..5.7s
+say 0.4s "Three features."
+sfx 1.0s chime
+say 1.4s "Sync everywhere."
+sfx 2.4s chime
+say 2.8s "Keep notes private."
+sfx 4.2s chime
+say 4.6s "Find anything fast."
+part 7s cta in=fade
+rect cta 180,120 280x110 r=18 fill=#1d2b4a stroke=#7ef2d0 width=4
+icon ok 320,90 check size=48 stroke=#7ef2d0
+text quill 320,155 "Quill" size=44 weight=900 anchor=middle fill=#7ef2d0
+text tag 320,190 "Write clearer. Think faster." size=18 anchor=middle fill=#eaf2ff
+rect button 250,240 140x44 r=22 fill=#7ef2d0
+text bt 320,267 "Try Quill" size=18 weight=800 anchor=middle fill=#0e1726
+fade cta 0s..0.5s
+scale cta 0s..0.8s 0.9..1 ease=back
+fade ok 0.8s..1.3s
+fade quill 0.3s..0.8s
+fade tag 0.7s..1.2s
+fade button,bt 1

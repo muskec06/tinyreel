@@ -1,0 +1,64 @@
+reel 640x360 auto bg=#0e1726 audio=speech
+
+part 10s edit in=fade
+rect e_pane 40,70 560x240 r=10 fill=#111a2b
+text e_h 60,44 "1 · Edit a file" size=18 weight=700 fill=#ffffff
+text e_c 64,104 "$ nano notes.txt" size=16 font=mono fill=#9ee493
+type e_c 0.5s..2s cursor
+text e_l 64,150 "Hello, git" size=16 font=mono fill=#e6edf3
+fade e_l 3s..3.5s
+text e_s 64,190 "saved notes.txt" size=14 font=mono fill=#8b98a9
+fade e_s 4s..4.5s
+say 0.5s "First, edit a file. Here I add a line to notes dot t x t."
+say +0.3s "Save it, and git will notice the change."
+
+part 10s stage in=fade
+rect s_pane 40,70 560x240 r=10 fill=#111a2b
+text s_h 60,44 "2 · Stage the change" size=18 weight=700 fill=#ffffff
+text s_c1 64,104 "$ git status" size=16 font=mono fill=#9ee493
+type s_c1 0.5s..1.5s cursor
+text s_o1 64,138 "modified:   notes.txt" size=16 font=mono fill=#e5c07b
+fade s_o1 2s..2.5s
+text s_c2 64,186 "$ git add notes.txt" size=16 font=mono fill=#9ee493
+type s_c2 3s..4.5s cursor
+text s_o2 64,220 "ready to commit" size=16 font=mono fill=#7fd1ae
+fade s_o2 5.5s..6s
+say 0.5s "Next, stage the change with git add."
+say +0.3s "Staging puts it in a waiting area, ready for the commit."
+
+part 10s commit in=fade
+rect c_pane 40,70 560x240 r=10 fill=#111a2b
+text c_h 60,44 "3 · Commit with a message" size=18 weight=700 fill=#ffffff
+text c_c 64,104 "$ git commit -m \"Add greeting to notes\"" size=16 font=mono fill=#9ee493
+type c_c 0.5s..3.5s cursor
+text c_o1 64,146 "[main 3f2a1c9] Add greeting to notes" size=16 font=mono fill=#7fd1ae
+fade c_o1 4s..4.5s
+text c_o2 64,178 "1 file changed, 1 insertion(+)" size=14 font=mono fill=#8b98a9
+fade c_o2 4.7s..5.2s
+say 0.5s "Now commit. The message describes what changed."
+say +0.3s "Git saves a snapshot with an ID, the hash, at the top."
+
+part 10s log in=fade
+rect l_pane 40,70 560x240 r=10 fill=#111a2b
+text l_h 60,44 "4 · Check the history" size=18 weight=700 fill=#ffffff
+text l_c 64,104 "$ git log --oneline" size=16 font=mono fill=#9ee493
+type l_c 0.5s..2.5s cursor
+text l_1 64,146 "3f2a1c9 (HEAD -> main) Add greeting to notes" size=16 font=mono fill=#e5c07b
+text l_2 64,178 "9b1e0d4 Initial commit" size=16 font=mono fill=#8b98a9
+fade l_1,l_2 3s..3.6s stagger=0.4
+say 0.5s "Check the history with git log."
+say +0.3s "Your new commit sits at the top, marked HEAD."
+
+part 10s push in=fade
+rect p_pane 40,70 560x240 r=10 fill=#111a2b
+text p_h 60,44 "5 · Push to the remote" size=18 weight=700 fill=#ffffff
+text p_c 64,104 "$ git push origin main" size=16 font=mono fill=#9ee493
+type p_c 0.5s..2.5s cursor
+text p_o1 64,146 "To github.com:you/notes.git" size=16 font=mono fill=#8b98a9
+fade p_o1 3s..3.5s
+text p_o2 64,178 "main -> main" size=16 font=mono fill=#7fd1ae
+fade p_o2 3.6s..4.1s
+text p_done 64,236 "Your commit is now on the remote." size=16 fill=#ffffff
+fade p_done 5s..5.5s
+say 0.5s "Last step: push the commit to the remote."
+say +0.3s "Now your teammates and your backups can see it too."

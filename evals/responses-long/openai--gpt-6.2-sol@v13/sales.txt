@@ -1,0 +1,38 @@
+reel 640x360 auto bg=#0e1726 audio=speech
+text series 36,29 "SALES REPORT" size=12 weight=700 fill=#7dd3fc
+line rule 36,39 604,39 stroke=#304158 width=1
+part 11s The monthly numbers
+text step1 604,29 "01 / 03" size=12 font=mono anchor=end fill=#a9bdd2
+text title1 36,75 "Six months of sales" size=31 weight=700 fill=#f4f8fc
+rect panel1 36,93 568x217 r=14 fill=#16243a
+chart bars1 62,111 516x145 bars 40,52,47,63,71,90 labels=M1,M2,M3,M4,M5,M6 fill=#38bdf8
+scale bars1-1 0.6s..1.4s 0..1 axis=y ease=out
+scale bars1-2 1s..1.8s 0..1 axis=y ease=out
+scale bars1-3 1.4s..2.2s 0..1 axis=y ease=out
+scale bars1-4 1.8s..2.6s 0..1 axis=y ease=out
+scale bars1-5 2.2s..3s 0..1 axis=y ease=out
+scale bars1-6 2.6s..3.4s 0..1 axis=y ease=out
+text values1 320,290 "40  ·  52  ·  47  ·  63  ·  71  ·  90" size=19 font=mono anchor=middle fill=#e6f4ff
+fade values1 3s..3.6s 0..1
+say 0.7s "Sales started at 40 and rose to 52 in month two. Month three broke that early climb, slipping back to 47." rate=145
+part 12s The trend in one line in=fade
+text step2 604,29 "02 / 03" size=12 font=mono anchor=end fill=#a9bdd2
+text title2 36,75 "One dip, then three gains" size=31 weight=700 fill=#f4f8fc
+rect panel2 36,93 568x217 r=14 fill=#16243a
+chart line2 62,111 516x145 line 40,52,47,63,71,90 labels=M1,M2,M3,M4,M5,M6 fill=#38bdf8 stroke=#38bdf8 width=3
+fade line2 0s..0.9s 0..1
+text values2 320,290 "40  →  52  →  47  →  63  →  71  →  90" size=19 font=mono anchor=middle fill=#e6f4ff
+fade values2 0.5s..1.2s 0..1
+say 0.7s "Connect the same six numbers and the rebound is easier to see. After that dip, sales climbed to 63, then 71, then 90." rate=145
+part 12s The takeaway in=fade
+text step3 604,29 "03 / 03" size=12 font=mono anchor=end fill=#a9bdd2
+text title3 36,75 "Sales more than doubled" size=31 weight=700 fill=#f4f8fc
+rect panel3 36,93 568x217 r=14 fill=#16243a
+chart line3 62,118 300x150 line 40,52,47,63,71,90 labels=M1,M2,M3,M4,M5,M6 fill=#38bdf8 stroke=#38bdf8 width=3
+line divider 383,118 383,283 stroke=#304158 width=1
+text gain 493,193 "+125%" size=50 weight=700 anchor=middle fill=#7dd3fc
+text caption 493,224 "MONTH 1 TO MONTH 6" size=12 weight=700 anchor=middle fill=#a9bdd2
+text endpoints 493,253 "40 → 90" size=20 font=mono anchor=middle fill=#e6f4ff
+fade gain,caption,endpoints 0.4s..1s 0..1 stagger=0.2
+move gain 0.4s..1s from=0,12 ease=out
+say 0.8s "From 40 to 90, that's a 125 percent increase. The final month also delivered the biggest jump, up 19 from month five." rate=145

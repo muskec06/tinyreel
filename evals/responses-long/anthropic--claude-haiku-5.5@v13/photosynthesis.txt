@@ -1,0 +1,78 @@
+```
+reel 640x360 auto bg=#0e1726 poster=3 audio=speech
+
+# Part 1: Sunlight
+part 11s sunlight in=fade
+circle sun 120,110 36 fill=#ffd23f
+scale sun 0s..0.8s 0..1 ease=back
+line r1 120,60 120,42 stroke=#ffd23f width=4 cap=round
+line r2 170,70 182,58 stroke=#ffd23f width=4 cap=round
+line r3 70,70 58,58 stroke=#ffd23f width=4 cap=round
+line r4 176,110 194,110 stroke=#ffd23f width=4 cap=round
+line r5 64,110 46,110 stroke=#ffd23f width=4 cap=round
+fade r1,r2,r3,r4,r5 0.6s..1.2s stagger=0.2
+path leaf "M380 170 Q410 130 450 170 Q410 210 380 170" fill=#3fbf6a
+fade leaf 1s..1.6s
+line beam 170,120 360,160 stroke=#ffd23f width=3 dash=4,6 cap=round
+draw beam 1.5s..2.5s
+text t1 320,60 "1. Sunlight" size=26 weight=700 anchor=middle
+fade t1 0s..0.6s
+say 0.5s "Plants need sunlight to make their own food."
+say +0.3s "This is called photosynthesis."
+
+# Part 2: Water from the roots
+part 11s water in=fade
+rect soil 0,292 640x28 fill=#5b4636
+rect stem 316,200 8x92 fill=#3fbf6a
+path leaf2 "M320 210 Q350 170 380 200 Q350 230 320 210" fill=#3fbf6a
+path roots "M320 300 Q300 315 285 308 M320 300 Q340 315 355 308" stroke=#8b6b4a width=4 cap=round
+circle d1 265,305 5 fill=#4cc9f0
+circle d2 245,300 5 fill=#4cc9f0
+line up 280,300 316,255 stroke=#4cc9f0 width=3 cap=round dash=4,6
+draw up 1s..2s
+fade d1,d2 0.5s..1s stagger=0.3
+text t2 320,60 "2. Water from roots" size=26 weight=700 anchor=middle
+fade t2 0s..0.6s
+say 0.5s "Roots drink water from the soil."
+say +0.3s "The water travels up the stem to the leaves."
+
+# Part 3: CO2 from the air
+part 11s co2 in=fade
+path leaf3 "M300 150 Q340 100 390 150 Q340 200 300 150" fill=#3fbf6a
+circle m1 90,118 26 fill=#1d2b4a
+circle m2 90,190 26 fill=#1d2b4a
+circle m3 60,250 22 fill=#1d2b4a
+text c1 90,126 "CO2" size=20 weight=700 anchor=middle fill=#cfd8e3
+text c2 90,198 "CO2" size=20 weight=700 anchor=middle fill=#cfd8e3
+line a1 130,130 270,150 stroke=#cfd8e3 width=3 dash=4,6 cap=round
+line a2 130,195 270,160 stroke=#cfd8e3 width=3 dash=4,6 cap=round
+fade m1,m2,m3 0s..0.6s stagger=0.3
+fade c1,c2 0.3s..0.9s stagger=0.3
+draw a1 1s..2s
+draw a2 1.5s..2.5s
+text t3 320,60 "3. Carbon dioxide from the air" size=24 weight=700 anchor=middle
+fade t3 0s..0.6s
+say 0.5s "Leaves breathe in a gas called carbon dioxide."
+say +0.3s "It comes from the air all around us."
+
+# Part 4: Sugar and oxygen out
+part 12s output in=fade
+rect sugar 280,140 70x60 r=8 fill=#f5f5f5
+text sl 315,176 "Sugar" size=16 weight=700 anchor=middle fill=#0e1726 in=sugar
+scale sugar 0s..0.6s 0..1 ease=back
+circle o1 180,250 8 fill=#9be7ff op=0.8
+circle o2 220,262 6 fill=#9be7ff op=0.8
+circle o3 430,255 7 fill=#9be7ff op=0.8
+circle o4 470,265 9 fill=#9be7ff op=0.8
+move o1 0.8s..2.8s from=0,40 to=0,0 ease=out
+move o2 1s..3s from=0,40 to=0,0 ease=out
+move o3 1s..3s from=0,40 to=0,0 ease=out
+move o4 1.2s..3.2s from=0,40 to=0,0 ease=out
+text ox 470,232 "O2" size=16 weight=700 anchor=middle fill=#9be7ff
+fade ox 2s..2.6s
+text t4 320,60 "4. Sugar and oxygen out" size=24 weight=700 anchor=middle
+fade t4 0s..0.6s
+say 0.5s "Sugar gives the plant energy to grow."
+say +0.3s "The plant also lets out oxygen, the air we breathe."
+say +0.3s "Sunlight, water and carbon dioxide make photosynthesis happen."
+```

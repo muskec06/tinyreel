@@ -1,0 +1,52 @@
+reel 640x360 auto bg=#fff3dc poster=3 sub=dark,words audio=music
+circle sun 320,177 108 fill=#ffdc82
+text title 320,45 "THE MORNING COFFEE SONG" size=26 weight=700 anchor=middle fill=#492c2b
+ellipse shadow 320,275 115,12 fill=#492c2b op=0.12
+ellipse saucer 320,263 111,13 fill=#fffaf0 stroke=#492c2b width=3
+ellipse handle 389,213 29,23 fill=#ffdc82 stroke=#492c2b width=9
+rect mug 251,178 138x83 r=25 fill=#f57960 stroke=#492c2b width=3
+ellipse rim 320,180 68,16 fill=#fffaf0 stroke=#492c2b width=3
+ellipse coffee 320,183 58,10 fill=#75412d
+path smile "M306 221 Q320 237 334 221" fill=none stroke=#492c2b width=3 cap=round
+circle eyeL 299,215 3 fill=#492c2b
+circle eyeR 341,215 3 fill=#492c2b
+part 7.5s warm
+text verse1 320,300 "01 / 04" size=14 weight=700 anchor=middle fill=#75412d
+path steam1 "M305 157 C283 140 322 131 304 111 M337 151 C321 134 356 124 341 105" fill=none stroke=#fffaf0 width=6 cap=round
+draw steam1 0.2s..1.3s
+pulse steam1 1.3s..7.5s period=2 min=0.45
+drums 0s..7.5s "khsh" bpm=120 vol=0.16
+notes 0s C4+E4,G4,A4,G4,C5,-,A4,G4,E4,G4,C5,-,G4,E4,- 0.5 wave=tri vol=0.14
+say 1.5s "Morning coffee, warm and bright!" rate=135 vol=0.95
+part 7.5s wake
+text verse2 320,300 "02 / 04" size=14 weight=700 anchor=middle fill=#75412d
+path rays2 "M198 148 L182 143 M206 120 L193 108 M442 148 L458 143 M434 120 L447 108" fill=none stroke=#d06a38 width=4 cap=round
+draw rays2 0.2s..1.2s
+pulse rays2 1.2s..7.5s period=2 min=0.4
+path steam2 "M305 157 C283 140 322 131 304 111 M337 151 C321 134 356 124 341 105" fill=none stroke=#fffaf0 width=6 cap=round
+drums 0s..7.5s "khsh" bpm=120 vol=0.16
+notes 0s G3+D4,G4,A4,B4,D5,-,B4,A4,G4,A4,B4,-,A4,G4,- 0.5 wave=tri vol=0.14
+say 1.5s "Chase away the sleepy night!" rate=135 vol=0.95
+part 7.5s sip
+text verse3 320,300 "03 / 04" size=14 weight=700 anchor=middle fill=#75412d
+path steam3 "M305 157 C283 140 322 131 304 111 M337 151 C321 134 356 124 341 105" fill=none stroke=#fffaf0 width=6 cap=round
+text noteL 199,194 "♪" size=34 anchor=middle fill=#ad4b34
+text noteR 454,186 "♫" size=32 anchor=middle fill=#ad4b34
+fade noteL,noteR 0.3s..0.7s 0..1 stagger=0.5
+move noteL 0.3s..1s from=0,16 ease=out
+move noteR 0.8s..1.5s from=0,16 ease=out
+pulse noteL 1.5s..7.5s period=1 min=0.4
+pulse noteR 2s..7.5s period=1 min=0.4
+drums 0s..7.5s "khsh" bpm=120 vol=0.16
+notes 0s F3+A3,A4,C5,A4,F4,-,A4,C5,D5,C5,A4,-,G4,F4,- 0.5 wave=tri vol=0.14
+say 1.5s "Sip by sip, I find my beat!" rate=135 vol=0.95
+part 7.5s sunshine
+text verse4 320,300 "04 / 04" size=14 weight=700 anchor=middle fill=#75412d
+path rays4 "M198 148 L182 143 M206 120 L193 108 M442 148 L458 143 M434 120 L447 108 M209 209 L193 215 M431 209 L447 215" fill=none stroke=#d06a38 width=4 cap=round
+draw rays4 0.2s..1.2s
+path heart "M320 151 C313 145 296 132 296 121 C296 108 312 104 320 116 C328 104 344 108 344 121 C344 132 327 145 320 151 Z" fill=#fffaf0
+fade heart 0.8s..1.4s 0..1
+scale heart 0.8s..1.4s 0..1 ease=back
+drums 0s..7s "khsh" bpm=120 vol=0.16
+notes 0s G3+B3,G4,B4,D5,C5,-,A4,G4,E4,G4,A4,G4,E4,C4+E4+C5,- 0.5 wave=tri vol=0.14
+say 1.5s "Hello, sunshine, life is sweet!" rate=135 vol=0.95

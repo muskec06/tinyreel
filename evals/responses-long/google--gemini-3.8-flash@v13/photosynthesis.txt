@@ -1,0 +1,134 @@
+```reel
+reel 640x360 auto bg=#e0f2fe poster=3 sub=dark,words
+
+# Shared scenery: soil, stem, leaves, and sunflower
+rect soil 0,260 640x100 fill=#e2c499
+rect grass 0,250 640x14 r=7 fill=#4ade80
+path stem "M320 255 Q318 190 320 130" stroke=#22c55e width=12 cap=round fill=none
+path leaf_l "M318 195 C265 195 235 165 225 145 C255 140 305 170 318 185" fill=#86efac stroke=#22c55e width=2
+path leaf_r "M322 175 C375 175 405 145 415 125 C385 120 335 150 322 165" fill=#86efac stroke=#22c55e width=2
+circle flower_c 320 115 18 fill=#f59e0b
+circle petal_t 320 88 12 fill=#fde047
+circle petal_b 320 142 12 fill=#fde047
+circle petal_l 293 115 12 fill=#fde047
+circle petal_r 347 115 12 fill=#fde047
+
+# ================= PART 1: SUNLIGHT =================
+part 10s sunlight in=fade
+rect card1 20,20 170x38 r=19 fill=#ffffff op=0.95
+text title1 105,44 "1. Sunlight" size=18 weight=700 anchor=middle fill=#b45309
+scale card1 0s..0.5s 0..1 ease=back
+fade title1 0.2s..0.5s
+
+circle sun 90,95 32 fill=#fde047 stroke=#f59e0b width=5
+scale sun 0s..0.6s 0..1 ease=back
+pulse sun 1s..9s period=2 min=0.85
+
+line ray1 125,115 225,150 stroke=#f59e0b width=4 cap=round dash=6,6
+line ray2 135,100 280,135 stroke=#f59e0b width=5 cap=round dash=6,6
+line ray3 120,130 210,185 stroke=#f59e0b width=4 cap=round dash=6,6
+fade ray1,ray2,ray3 0.6s..1.2s
+move ray1 1.5s..5s to=15,10
+move ray2 1.5s..5s to=20,10
+move ray3 1.5s..5s to=10,12
+
+circle glow1 265,165 28 fill=#fef08a op=0.45
+scale glow1 1.5s..2.5s 0..1
+pulse glow1 2.5s..9s period=1.5 min=0.3
+
+sfx 0.2s chime
+say 0.4s "Photosynthesis is how plants make food using sunlight!"
+say +0.4s "First, green leaves catch the warm golden light from above."
+
+# ================= PART 2: WATER =================
+part 10s water in=fade
+rect card2 20,20 170x38 r=19 fill=#ffffff op=0.95
+text title2 105,44 "2. Water (H2O)" size=18 weight=700 anchor=middle fill=#0284c7
+scale card2 0s..0.5s 0..1 ease=back
+fade title2 0.2s..0.5s
+
+path root_c "M320 260 Q320 285 320 315" stroke=#b45309 width=5 cap=round fill=none
+path root_l "M320 270 Q280 285 240 310" stroke=#b45309 width=4 cap=round fill=none
+path root_r "M320 275 Q360 290 400 310" stroke=#b45309 width=4 cap=round fill=none
+draw root_c,root_l,root_r 0.2s..1s
+
+circle w1 240,305 8 fill=#38bdf8 stroke=#0284c7 width=2
+circle w2 400,305 8 fill=#38bdf8 stroke=#0284c7 width=2
+circle w3 320,312 8 fill=#38bdf8 stroke=#0284c7 width=2
+fade w1,w2,w3 0.8s..1.2s
+move w1 1.5s..4.5s to=78,-115
+move w2 1.5s..4.5s to=-78,-135
+move w3 1.5s..4.5s to=0,-125
+
+circle stream 320,210 6 fill=#38bdf8 op=0.8
+move stream 3s..7s to=0,-70
+pulse stream 3s..8s period=0.8 min=0.3
+
+sfx 0.2s whoosh
+say 0.4s "Next, roots drink up fresh water stored deep in the soil."
+say +0.4s "The water travels straight up the stem and into the leaves."
+
+# ================= PART 3: CO2 =================
+part 10s co2 in=fade
+rect card3 20,20 190x38 r=19 fill=#ffffff op=0.95
+text title3 115,44 "3. Carbon Dioxide" size=18 weight=700 anchor=middle fill=#475569
+scale card3 0s..0.5s 0..1 ease=back
+fade title3 0.2s..0.5s
+
+circle pore1 265,168 5 fill=#16a34a
+circle pore2 285,180 5 fill=#16a34a
+circle pore3 365,150 5 fill=#16a34a
+pulse pore1,pore2,pore3 0.5s..9s period=1 min=0.2
+
+rect co2_a 70,135 56x26 r=13 fill=#ffffff stroke=#64748b width=2
+text co2_at 98,153 "CO2" size=13 weight=700 anchor=middle fill=#334155
+rect co2_b 510,120 56x26 r=13 fill=#ffffff stroke=#64748b width=2
+text co2_bt 538,138 "CO2" size=13 weight=700 anchor=middle fill=#334155
+rect co2_c 140,80 56x26 r=13 fill=#ffffff stroke=#64748b width=2
+text co2_ct 168,98 "CO2" size=13 weight=700 anchor=middle fill=#334155
+
+scale co2_a,co2_at,co2_b,co2_bt,co2_c,co2_ct 0.3s..0.8s 0..1 ease=back
+move co2_a,co2_at 1.2s..5.5s to=170,25
+move co2_b,co2_bt 1.2s..5.5s to=-145,25
+move co2_c,co2_ct 1.5s..6s to=115,75
+fade co2_a,co2_at,co2_b,co2_bt,co2_c,co2_ct 5.5s..6.5s 0
+
+sfx 0.2s pop
+say 0.4s "Leaves have tiny breathing pores called stomata."
+say +0.4s "They take in invisible carbon dioxide gas right from the air!"
+
+# ================= PART 4: SUGAR & OXYGEN =================
+part 14s food_and_air in=fade
+rect card4 20,20 180x38 r=19 fill=#ffffff op=0.95
+text title4 110,44 "4. Food & Air!" size=18 weight=700 anchor=middle fill=#16a34a
+scale card4 0s..0.5s 0..1 ease=back
+fade title4 0.2s..0.5s
+
+circle burst 320,175 35 fill=#fef08a op=0.8
+scale burst 0.4s..1.6s 0..2
+fade burst 1.1s..2s 0
+
+rect sugar_card 200,190 92x32 r=16 fill=#f59e0b stroke=#b45309 width=2
+text sugar_txt 246,212 "Sugar" size=15 weight=700 anchor=middle fill=#ffffff
+scale sugar_card,sugar_txt 1.8s..2.4s 0..1 ease=back
+move sugar_card,sugar_txt 2.8s..6s to=0,45
+
+circle o2_1 385,125 20 fill=#38bdf8 op=0.9 stroke=#0284c7 width=2
+text o2_1t 385,131 "O2" size=14 weight=700 anchor=middle fill=#ffffff
+circle o2_2 445,95 16 fill=#38bdf8 op=0.9 stroke=#0284c7 width=2
+text o2_2t 445,100 "O2" size=12 weight=700 anchor=middle fill=#ffffff
+scale o2_1,o2_1t 2.4s..3s 0..1 ease=back
+scale o2_2,o2_2t 2.9s..3.5s 0..1 ease=back
+move o2_1,o2_1t 3.5s..8s to=30,-70
+move o2_2,o2_2t 4s..8.5s to=40,-50
+
+rect fin_card 160,75 320x44 r=22 fill=#ffffff op=0.95 stroke=#22c55e width=2
+text fin_txt 320,103 "Photosynthesis Complete!" size=18 weight=700 anchor=middle fill=#15803d
+scale fin_card,fin_txt 7.5s..8.1s 0..1 ease=back
+
+sfx 0.2s chime
+say 0.4s "Inside the leaf, light transforms water and CO2 into sweet sugar!"
+say +0.3s "Sugar gives the plant energy to grow big and strong."
+sfx +0.2s success
+say +0.3s "And it releases clean oxygen into the air for us to breathe!"
+```

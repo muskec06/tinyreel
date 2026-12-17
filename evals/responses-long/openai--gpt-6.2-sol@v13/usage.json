@@ -1,0 +1,42 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "prompt": "39687a2b26f9",
+ "answers": {
+  "coffee": {
+   "prompt": 1343,
+   "completion": 1528,
+   "cost": 0.018636,
+   "finish": "stop"
+  },
+  "photosynthesis": {
+   "prompt": 1345,
+   "completion": 1771,
+   "cost": 0.017949,
+   "finish": "stop"
+  },
+  "launch": {
+   "prompt": 1347,
+   "completion": 1633,
+   "cost": 0.016574,
+   "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1362,
+   "completion": 1150,
+   "cost": 0.011781,
+   "finish": "stop"
+  },
+  "lyric": {
+   "prompt": 1344,
+   "completion": 1641,
+   "cost": 0.016646,
+   "finish": "stop"
+  },
+  "tutorial": {
+   "prompt": 1354,
+   "completion": 1308,
+   "cost": 0.013341,
+   "finish": "stop"
+  }
+ }
+}

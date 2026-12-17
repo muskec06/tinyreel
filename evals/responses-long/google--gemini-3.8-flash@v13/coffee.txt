@@ -1,0 +1,170 @@
+```reel
+reel 640x360 auto bg=#111318 poster=18 sub=words
+
+# --- PART 1: HEATING ---
+part 13s heating in=fade
+
+# Header tag
+rect tag1 245,28 150x26 r=13 fill=#1d222e stroke=#2c3446 width=1
+text tag1_t 320,44 "STEP 1 • HEATING" size=11 weight=700 anchor=middle fill=#38bdf8
+
+# Cold water reservoir (left)
+rect res_box 90,80 110x180 r=10 fill=#181c26 stroke=#2b3244 width=2
+rect res_water 96,120 98x134 r=6 fill=#0284c7 op=0.35
+text res_lbl 145,280 "RESERVOIR" size=11 weight=600 anchor=middle fill=#64748b
+
+# Transfer pipe
+rect pipe1 200,165 70x10 fill=#252d3d
+rect pipe_flow 200,167 70x6 fill=#38bdf8 op=0.6
+
+# Boiler chamber (center-right)
+rect boiler 270,95 210x150 r=18 fill=#1a1f2b stroke=#333c52 width=2
+rect boiler_in 282,107 186x126 r=12 fill=#10141e
+
+# Heating coil element
+poly coil "310,170 330,140 350,170 370,140 390,170 410,140 430,170" fill=none stroke=#475569 width=6 cap=round join=round
+rect heat_glow 290,115 170x110 r=10 fill=#ea580c op=0
+
+# Temperature badge & readout
+rect badge 325,195 100x32 r=16 fill=#1e2536 stroke=#ef4444 width=1 op=0
+text temp_val 365,216 "20°C" size=16 weight=700 anchor=middle fill=#f87171 font=mono op=0
+icon flame 340,211 zap size=14 stroke=#ef4444 op=0
+
+# Steam vapor particles
+circle stm1 375,100 6 fill=#f1f5f9 op=0
+circle stm2 355,90 8 fill=#f1f5f9 op=0
+
+# Animations
+fade tag1,tag1_t 0s..0.5s
+fade res_box,res_water,res_lbl 0.2s..0.8s
+fade boiler,boiler_in,coil 0.4s..1s
+scale pipe_flow 0.8s..1.8s 0..1 axis=x origin=200,170
+color coil 2s..4.5s #475569>#ef4444 prop=stroke
+fade heat_glow 2s..4.5s 0.25
+fade badge,temp_val,flame 2s..2.5s
+count temp_val 2s..5.5s 20..93
+pulse heat_glow 5.5s..12s period=1.2 min=0.15
+fade stm1 5.8s..6.6s 0.6
+move stm1 5.8s..8.5s to=5,-30
+fade stm2 6.5s..7.3s 0.5
+move stm2 6.5s..9.2s to=-8,-35
+
+# Voiceover
+sfx 0.2s whoosh
+say 0.5s "First, fresh cold water is drawn from the reservoir into the boiler chamber."
+sfx 2s pop
+say +0.4s "A high-powered heating element rapidly brings the water to ninety-three degrees."
+sfx 5.5s chime
+
+# --- PART 2: PRESSURE & EXTRACTION ---
+part 14s pressure in=fade
+
+# Header tag
+rect tag2 225,28 190x26 r=13 fill=#2a1d17 stroke=#452c20 width=1
+text tag2_t 320,44 "STEP 2 • NINE BARS OF PRESSURE" size=11 weight=700 anchor=middle fill=#f59e0b
+
+# Pressure Gauge (Left)
+circle gauge_bg 140,165 58 fill=#191d28 stroke=#333c52 width=3
+circle gauge_inner 140,165 48 fill=#0f131a
+text gauge_title 140,140 "PRESSURE" size=9 weight=700 anchor=middle fill=#64748b
+text p_val 140,192 "0 BAR" size=15 weight=800 anchor=middle fill=#f59e0b font=mono
+line gauge_needle 140,165 140,130 stroke=#ef4444 width=3 cap=round
+circle gauge_pin 140,165 5 fill=#f87171
+
+# Water conduit into group head
+rect conduit 198,160 82x10 fill=#0284c7 op=0.8
+
+# Group head & Portafilter (Right)
+rect grouphead 280,105 190x30 r=6 fill=#334155 stroke=#475569 width=2
+rect basket 305,135 140x80 r=8 fill=#1e293b stroke=#64748b width=2
+rect handle 445,150 100x18 r=9 fill=#0f172a stroke=#334155 width=2
+
+# Coffee Puck inside basket
+rect puck 315,160 120x45 r=4 fill=#3e2312
+text puck_lbl 375,187 "TAMPED COFFEE" size=10 weight=700 anchor=middle fill=#a16207
+
+# Pressurized hot water jets penetrating grounds
+line jet1 335,135 335,160 stroke=#38bdf8 width=4 cap=round
+line jet2 360,135 360,160 stroke=#38bdf8 width=4 cap=round
+line jet3 375,135 375,160 stroke=#38bdf8 width=4 cap=round
+line jet4 390,135 390,160 stroke=#38bdf8 width=4 cap=round
+line jet5 415,135 415,160 stroke=#38bdf8 width=4 cap=round
+
+# Saturated puck color change
+rect saturated 315,160 120x45 r=4 fill=#1c0d02 op=0
+
+# Animations
+fade tag2,tag2_t 0s..0.4s
+fade gauge_bg,gauge_inner,gauge_title,p_val,gauge_needle,gauge_pin 0.2s..0.6s
+fade grouphead,basket,handle,puck,puck_lbl 0.3s..0.7s
+scale conduit 0.8s..1.8s 0..1 axis=x origin=198,165
+spin gauge_needle 1.5s..4.5s 125 origin=140,165
+count p_val 1.5s..4.5s 0..9 suffix=" BAR"
+draw jet1,jet2,jet3,jet4,jet5 2.2s..3.2s
+fade saturated 3.5s..6.5s 0.85
+color puck_lbl 4s..6s #a16207>#e2e8f0
+
+# Voiceover
+sfx 0.2s whoosh
+say 0.5s "Next, an electric pump forces heated water forward under nine bars of pressure."
+say +0.4s "This immense force penetrates the finely ground, tightly tamped coffee puck evenly."
+sfx 4.5s success
+say +0.3s "Extracting sugars, oils, and intense flavors within seconds."
+
+# --- PART 3: THE CUP FILLS ---
+part 13s extraction in=fade
+
+# Header tag
+rect tag3 235,28 170x26 r=13 fill=#271d10 stroke=#4a361c width=1
+text tag3_t 320,44 "STEP 3 • LIQUID GOLD" size=11 weight=700 anchor=middle fill=#f59e0b
+
+# Bottom spout of portafilter
+rect spout_base 290,75 60x14 r=3 fill=#334155
+rect spout_l 305,89 8x20 r=2 fill=#475569
+rect spout_r 327,89 8x20 r=2 fill=#475569
+
+# Liquid Streams
+rect stream_l 307,109 4x95 r=2 fill=#78350f
+rect stream_r 329,109 4x95 r=2 fill=#78350f
+
+# Glass Espresso Cup
+rect cup_outer 275,190 90x100 r=14 fill=#1e2536 stroke=#475569 width=2 op=0.7
+path cup_handle "M365 215 C390 215 390 260 365 260" fill=none stroke=#475569 width=3
+rect saucer 255,288 130x10 r=5 fill=#334155
+
+# Coffee Layers inside cup
+rect espresso_body 281,225 78x60 r=6 fill=#200f04 op=0
+rect crema_layer 281,215 78x14 r=4 fill=#d97706 op=0
+
+# Flavor indicator tags
+rect tag_c 385,212 95x22 r=11 fill=#241708 stroke=#d97706 width=1 op=0
+text tag_c_t 432,227 "GOLDEN CREMA" size=9 weight=700 anchor=middle fill=#fbbf24 op=0
+
+rect tag_e 385,246 95x22 r=11 fill=#17120e stroke=#78350f width=1 op=0
+text tag_e_t 432,261 "RICH BODY" size=9 weight=700 anchor=middle fill=#d97706 op=0
+
+# Aroma lines rising
+path aroma1 "M295 180 Q290 160 300 145 T295 125" fill=none stroke=#fbbf24 width=2 cap=round op=0
+path aroma2 "M345 180 Q350 160 340 145 T345 125" fill=none stroke=#fbbf24 width=2 cap=round op=0
+
+# Animations
+fade tag3,tag3_t 0s..0.4s
+fade spout_base,spout_l,spout_r,cup_outer,cup_handle,saucer 0.1s..0.6s
+draw stream_l,stream_r 0.8s..1.8s
+fade espresso_body 1.6s..4s 1
+scale espresso_body 1.6s..5s 0..1 axis=y origin=320,285
+fade crema_layer 3.5s..5.5s 1
+scale crema_layer 3.5s..5.5s 0.2..1 axis=y origin=320,225
+fade stream_l,stream_r 6.8s..7.5s 0
+fade tag_c,tag_c_t,tag_e,tag_e_t 5.5s..6.2s
+move tag_c,tag_c_t,tag_e,tag_e_t 5.5s..6.2s from=15,0
+fade aroma1,aroma2 6.5s..7.5s 0.6
+move aroma1 6.5s..10.5s to=-5,-20
+move aroma2 7s..11s to=5,-20
+
+# Voiceover
+sfx 0.5s pop
+say 0.5s "Finally, rich espresso streams into the cup, crowning itself with aromatic golden crema."
+say +0.4s "In just thirty seconds, heat and pressure deliver the perfect shot of espresso."
+sfx 7.5s chime
+```

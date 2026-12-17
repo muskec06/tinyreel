@@ -117,3 +117,16 @@ sends OpenRouter `reasoning: {max_tokens: 6000}`; Qwen only, the 20 briefs, v11'
 - No empty answer: traffic and ohm now come back (1,561 and 4,321 tokens).
 - But valid 18 (v13: 18) and clean 14 (v13: 18): an unknown icon "water", a span written `1..1.25..1`, two voices that
   overlap and two past the end. Less thinking, more slips: the cap trades two empty answers for four worse ones.
+
+## Long videos, v13 (phase-34/01): today's prompt on the six long briefs
+Four rerun models, `--set long --tag v13`, $0.32. Against phase 6's run (an older prompt, same briefs), today's
+compiler: valid 15 of 24 (phase 6: 19), clean 13 (17). Claude Haiku 5.5 5 / 5 (6 / 6), GPT-6.2 Sol 5 / 5 (6 / 6),
+Gemini 3.8 Flash 3 / 1 (6 / 4), Qwen 3.8 Flash 2 / 2 (1 / 1).
+- Every answer that came back used parts (all 6 for Haiku, GPT and Gemini); `say +` in 11 of them (none for GPT).
+- Qwen thought to the 16,000-token cap and answered nothing in 4 of 6, as in phase 6.
+- The 7 other failures are each different and each one line: a shared id used again inside a part (`sun`), icons that
+  do not exist (`zap`, `tag`), `circle c 320 115 18` (x,y written as two numbers), `trend=` on a line chart; and two
+  warnings, a voice 0.9 s early and two texts at one place. Across all 1,218 saved answers unknown icons are 3 failures
+  and a split x,y pair 3: no single cause is big enough for a fix.
+- Six briefs a model is a small sample: one slip is a sixth of a score. The drop is real for Gemini (3 errors), not
+  a pattern.

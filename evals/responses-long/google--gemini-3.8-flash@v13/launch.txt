@@ -1,0 +1,140 @@
+```reel
+reel 640x360 auto bg=#080d1a poster=3 sub=words audio=music
+
+# -----------------------------------------------------------------------------
+# Part 1: The Problem (6s)
+# -----------------------------------------------------------------------------
+part 6s problem
+circle bg_glow1 320,150 180 fill=#1e1b4b op=0.35
+
+rect card1 100,70 180x100 r=10 fill=#0f172a stroke=#334155 width=1
+text c1_msg 120,105 "Idea for app..." size=13 weight=600 fill=#94a3b8 in=card1
+line c1_strike 118,102 210,102 stroke=#ef4444 width=2 in=card1
+line c1_sub 120,125 240,125 stroke=#334155 width=2 cap=round in=card1
+line c1_sub2 120,140 200,140 stroke=#1e293b width=2 cap=round in=card1
+
+rect card2 360,60 180x110 r=10 fill=#0f172a stroke=#334155 width=1
+text c2_msg 380,95 "Where did I save it?" size=13 weight=600 fill=#94a3b8 in=card2
+icon c2_warn 505,95 x stroke=#ef4444 size=16 in=card2
+line c2_sub 380,120 480,120 stroke=#334155 width=2 cap=round in=card2
+line c2_sub2 380,135 450,135 stroke=#1e293b width=2 cap=round in=card2
+
+rect card3 220,165 200x85 r=10 fill=#0f172a stroke=#475569 width=1
+text c3_msg 240,195 "27 open browser tabs" size=13 weight=600 fill=#f87171 in=card3
+line c3_sub 240,218 360,218 stroke=#334155 width=2 cap=round in=card3
+
+move card1 0s..0.8s from=-30,-20 ease=out
+fade card1 0s..0.5s
+move card2 0.4s..1.2s from=30,-20 ease=out
+fade card2 0.4s..0.9s
+move card3 0.8s..1.6s from=0,30 ease=out
+fade card3 0.8s..1.3s
+
+sfx 0.3s whoosh
+say 0.4s "Ideas strike quickly. But capturing them is pure friction."
+say +0.4s "Lost notes, forgotten thoughts, and cluttered apps."
+
+# -----------------------------------------------------------------------------
+# Part 2: Product Showcase (8s)
+# -----------------------------------------------------------------------------
+part 8s showcase in=fade
+circle bg_glow2 320,150 190 fill=#0369a1 op=0.2
+
+rect phone 230,25 180x250 r=22 fill=#111827 stroke=#38bdf8 width=1.5
+rect screen 238,33 164x234 r=16 fill=#0b0f19 in=phone
+rect notch 285,41 70x4 r=2 fill=#1f2937 in=phone
+
+text app_badge 254,64 "QUILL" size=10 weight=700 fill=#38bdf8 font=mono in=phone
+text doc_title 254,84 "Project Launch" size=14 weight=700 fill=#f8fafc in=phone
+line ph_div 254,96 386,96 stroke=#1e293b width=1 in=phone
+
+line l1 254,112 375,112 stroke=#64748b width=2 cap=round in=phone
+line l2 254,126 350,126 stroke=#475569 width=2 cap=round in=phone
+line l3 254,140 380,140 stroke=#334155 width=2 cap=round in=phone
+
+icon chk1 262,170 check stroke=#38bdf8 size=14 in=phone
+text t1 278,174 "Zero distraction editor" size=10 fill=#cbd5e1 in=phone
+icon chk2 262,192 check stroke=#38bdf8 size=14 in=phone
+text t2 278,196 "Instant offline search" size=10 fill=#cbd5e1 in=phone
+icon chk3 262,214 check stroke=#38bdf8 size=14 in=phone
+text t3 278,218 "Bi-directional links" size=10 fill=#cbd5e1 in=phone
+
+move phone 0s..0.9s from=0,60 ease=out
+fade phone 0s..0.5s
+
+sfx 0.2s whoosh
+sfx 2.4s chime
+say 0.3s "Meet Quill. A calm, distraction-free space for your thoughts."
+say +0.4s "Engineered from the ground up for total focus and speed."
+
+# -----------------------------------------------------------------------------
+# Part 3: Three Features (10s)
+# -----------------------------------------------------------------------------
+part 10s features in=fade
+
+rect f1 55,60 160x190 r=14 fill=#0f172a stroke=#1e293b width=1.5
+circle f1_bg 135,105 24 fill=#1e293b in=f1
+icon f1_ico 135,105 check stroke=#38bdf8 size=24 in=f1
+text f1_t 135,155 "Markdown Native" size=13 weight=700 fill=#f8fafc anchor=middle in=f1
+text f1_d1 135,180 "Keyboard-driven speed." size=10 fill=#94a3b8 anchor=middle in=f1
+text f1_d2 135,196 "Zero loading delay." size=10 fill=#64748b anchor=middle in=f1
+
+rect f2 240,60 160x190 r=14 fill=#0f172a stroke=#38bdf8 width=1.5
+circle f2_bg 320,105 24 fill=#1e293b in=f2
+icon f2_ico 320,105 database stroke=#60a5fa size=24 in=f2
+text f2_t 320,155 "Smart Graph" size=13 weight=700 fill=#f8fafc anchor=middle in=f2
+text f2_d1 320,180 "Connect every insight" size=10 fill=#94a3b8 anchor=middle in=f2
+text f2_d2 320,196 "with natural links." size=10 fill=#64748b anchor=middle in=f2
+
+rect f3 425,60 160x190 r=14 fill=#0f172a stroke=#1e293b width=1.5
+circle f3_bg 505,105 24 fill=#1e293b in=f3
+icon f3_ico 505,105 cloud stroke=#818cf8 size=24 in=f3
+text f3_t 505,155 "Instant Sync" size=13 weight=700 fill=#f8fafc anchor=middle in=f3
+text f3_d1 505,180 "End-to-end encrypted" size=10 fill=#94a3b8 anchor=middle in=f3
+text f3_d2 505,196 "across all screens." size=10 fill=#64748b anchor=middle in=f3
+
+move f1 0.2s..0.8s from=0,35 ease=out
+fade f1 0.2s..0.6s
+sfx 0.3s pop
+
+move f2 3.0s..3.6s from=0,35 ease=out
+fade f2 3.0s..3.4s
+sfx 3.1s pop
+
+move f3 6.0s..6.6s from=0,35 ease=out
+fade f3 6.0s..6.4s
+sfx 6.1s pop
+
+say 0.3s "Capture with fast, seamless markdown."
+say +0.4s "Weave thoughts together with bi-directional backlinks."
+say +0.4s "And sync securely across all your devices in real time."
+
+# -----------------------------------------------------------------------------
+# Part 4: Call to Action (6s)
+# -----------------------------------------------------------------------------
+part 6s cta in=fade
+circle bg_glow3 320,140 160 fill=#2563eb op=0.25
+
+circle logo_bg 320,70 26 fill=#1e293b stroke=#38bdf8 width=2
+icon logo_icon 320,70 check stroke=#38bdf8 size=24
+move logo_bg 0s..0.7s from=0,-20 ease=out
+fade logo_bg 0s..0.5s
+
+text brand 320,125 "Quill" size=36 weight=700 fill=#f8fafc anchor=middle
+text tagline 320,152 "Write at the speed of thought." size=13 fill=#94a3b8 anchor=middle
+fade brand 0.2s..0.8s
+fade tagline 0.4s..1.0s
+
+rect btn 225,180 190x44 r=22 fill=#2563eb
+text btn_text 320,207 "Download Free" size=14 weight=700 fill=#ffffff anchor=middle in=btn
+text url 320,248 "quillnotes.app" size=12 fill=#64748b anchor=middle font=mono
+move btn 0.6s..1.2s from=0,25 ease=out
+fade btn 0.6s..1.0s
+fade url 0.8s..1.2s
+
+say 0.3s "Quill. Write at the speed of thought."
+say +0.3s "Start writing free today."
+
+notes 2.8s F4,A4,C5,E5 0.18 wave=bell
+sfx 3.9s success
+```

@@ -1,0 +1,60 @@
+reel 640x360 auto bg=#151210 poster=22 audio=speech sub=words
+part 13s Heat in=fade
+text h_step 38,43 "01 / HEAT" size=15 weight=700 fill=#f2a56f
+text h_title 38,87 "Water heats up" size=36 weight=700 fill=#fff5e9
+rect h_tank 52,143 130x122 r=16 fill=#252728 stroke=#a1aeb3 width=2
+rect h_water 61,190 112x66 r=9 fill=#4a9eb6
+path h_pipe "M182 208 H412" stroke=#4a9eb6 width=8 cap=round fill=none
+rect h_block 412,143 168x122 r=16 fill=#34261e stroke=#f2a56f width=2
+path h_coil "M432 208 H448 V179 H472 V229 H496 V179 H520 V229 H544 V208 H560" stroke=#ffae73 width=5 cap=round join=round fill=none
+text h_tank_label 117,295 "Reservoir" size=17 anchor=middle fill=#e4d7cb
+text h_block_label 496,295 "Heater" size=17 anchor=middle fill=#e4d7cb
+circle h_dot 189,208 7 fill=#b6effb
+fade h_tank,h_water,h_pipe,h_block,h_coil,h_tank_label,h_block_label 0s..0.65s
+fade h_dot 3s..3.25s
+move h_dot 3.2s..6.3s from=0,0 to=222,0 ease=inout
+fade h_dot 6.3s..6.5s 1..0
+pulse h_coil 6.3s..11.5s period=1.5 min=0.45
+say 0.65s "First, the machine draws water from its reservoir. A heater brings it to brewing temperature, typically around ninety to ninety-six degrees Celsius. The water is hot, but it doesn't need to boil."
+part 14s Pressure in=slide
+text p_step 38,43 "02 / PRESSURE" size=15 weight=700 fill=#f2a56f
+text p_title 38,87 "Pressure drives the brew" size=36 weight=700 fill=#fff5e9
+rect p_pump 54,157 134x72 r=14 fill=#252728 stroke=#a1aeb3 width=2
+text p_pump_label 121,200 "Pump" size=21 weight=700 anchor=middle fill=#fff5e9
+path p_pipe "M188 193 H365 V216" stroke=#4a9eb6 width=8 cap=round join=round fill=none
+rect p_group 290,215 150x19 r=5 fill=#a1aeb3
+path p_basket "M300 234 L309 272 H421 L430 234" stroke=#a1aeb3 width=3 join=round fill=#252728
+path p_puck "M306 243 H424 L419 264 H311 Z" fill=#996443
+line p_handle 429,242 547,242 stroke=#a1aeb3 width=9 cap=round
+text p_label 365,302 "Packed coffee grounds" size=17 anchor=middle fill=#e4d7cb
+path p_flow "M188 193 H365 V243" stroke=#b6effb width=4 cap=round join=round fill=none
+path p_extract "M365 243 V286" stroke=#e7a063 width=5 cap=round fill=none
+fade p_pump,p_pump_label,p_pipe,p_group,p_basket,p_puck,p_handle,p_label 0s..0.65s
+fade p_flow 1.4s..1.6s
+draw p_flow 1.4s..4.2s
+fade p_extract 4.3s..4.5s
+draw p_extract 4.3s..6.4s
+say 0.65s "Next, the pump pushes hot water into the basket. The finely ground, packed coffee resists the flow, so pressure builds. As water passes through the grounds, it dissolves flavor compounds and carries them into the shot."
+part 13s Cup in=slide
+text c_step 38,43 "03 / POUR" size=15 weight=700 fill=#f2a56f
+text c_title 38,87 "The cup fills" size=36 weight=700 fill=#fff5e9
+rect c_head 261,125 118x24 r=7 fill=#a1aeb3
+rect c_spout 309,145 22x19 r=4 fill=#a1aeb3
+ellipse c_handle 386,241 24,20 fill=none stroke=#fff5e9 width=5
+path c_cup "M252 208 H388 L376 267 Q374 277 364 277 H276 Q266 277 264 267 Z" stroke=#fff5e9 width=4 join=round fill=#252728
+path c_coffee "M259 226 H381 L373 267 Q371 272 364 272 H276 Q269 272 267 267 Z" fill=#9e5736
+line c_crema 259,226 381,226 stroke=#efbd7c width=5 cap=round
+ellipse c_saucer 320,287 93,4 fill=#a1aeb3
+line c_stream 320,164 320,226 stroke=#dd9259 width=6 cap=round
+text c_label 437,229 "Crema" size=17 fill=#efbd7c
+line c_pointer 390,226 426,226 stroke=#efbd7c width=2
+fade c_head,c_spout,c_handle,c_cup,c_saucer 0s..0.65s
+fade c_stream 1s..1.25s
+draw c_stream 1s..1.75s
+fade c_stream 8.4s..8.7s 1..0
+fade c_coffee,c_crema 1.9s..2.15s
+scale c_coffee 1.9s..8.6s 0.04..1 axis=y origin=320,272 ease=linear
+move c_crema 1.9s..8.6s from=0,44 to=0,0 ease=linear
+scale c_crema 1.9s..8.6s 0.8..1 axis=x origin=320,226 ease=linear
+fade c_label,c_pointer 8.7s..9.1s
+say 0.65s "Finally, espresso flows from the spout into the cup. As the shot collects, tiny bubbles can form a golden foam on top called crema. The flow stops, and your espresso is ready."

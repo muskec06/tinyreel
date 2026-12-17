@@ -71,11 +71,15 @@ Regenerate with `node tools/eval.mjs --write`.
 | model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic--claude-haiku-5.5 | 6/6 | 6 | 6 | 921 | 0 | $0.013 |
+| anthropic--claude-haiku-5.5@v13 | 6/6 | 5 | 5 | 919 | 0 | $0.012 |
 | anthropic--claude-opus-5.5 | 6/6 | 6 | 6 | 2039 | 0 | $0.529 |
 | anthropic--claude-sonnet-5.5 | 6/6 | 6 | 5 | 2078 | 0.17 | $0.443 |
 | google--gemini-3.8-flash | 6/6 | 6 | 4 | 2368 | 0.5 | $0.175 |
+| google--gemini-3.8-flash@v13 | 6/6 | 3 | 1 | 2000 | 0.5 | $0.170 |
 | openai--gpt-6.2-sol | 6/6 | 6 | 6 | 1693 | 0 | $0.114 |
+| openai--gpt-6.2-sol@v13 | 6/6 | 5 | 5 | 1432 | 0 | $0.095 |
 | qwen--qwen3.8-flash | 6/6 | 1 | 1 | 308 | 0 | $0.044 |
+| qwen--qwen3.8-flash@v13 | 6/6 | 2 | 2 | 466 | 0 | $0.043 |
 
 ## Runs
 
@@ -196,6 +200,19 @@ sends OpenRouter `reasoning: {max_tokens: 6000}`; Qwen only, the 20 briefs, v11'
 - No empty answer: traffic and ohm now come back (1,561 and 4,321 tokens).
 - But valid 18 (v13: 18) and clean 14 (v13: 18): an unknown icon "water", a span written `1..1.25..1`, two voices that
   overlap and two past the end. Less thinking, more slips: the cap trades two empty answers for four worse ones.
+
+## Long videos, v13 (phase-34/01): today's prompt on the six long briefs
+Four rerun models, `--set long --tag v13`, $0.32. Against phase 6's run (an older prompt, same briefs), today's
+compiler: valid 15 of 24 (phase 6: 19), clean 13 (17). Claude Haiku 5.5 5 / 5 (6 / 6), GPT-6.2 Sol 5 / 5 (6 / 6),
+Gemini 3.8 Flash 3 / 1 (6 / 4), Qwen 3.8 Flash 2 / 2 (1 / 1).
+- Every answer that came back used parts (all 6 for Haiku, GPT and Gemini); `say +` in 11 of them (none for GPT).
+- Qwen thought to the 16,000-token cap and answered nothing in 4 of 6, as in phase 6.
+- The 7 other failures are each different and each one line: a shared id used again inside a part (`sun`), icons that
+  do not exist (`zap`, `tag`), `circle c 320 115 18` (x,y written as two numbers), `trend=` on a line chart; and two
+  warnings, a voice 0.9 s early and two texts at one place. Across all 1,218 saved answers unknown icons are 3 failures
+  and a split x,y pair 3: no single cause is big enough for a fix.
+- Six briefs a model is a small sample: one slip is a sixth of a score. The drop is real for Gemini (3 errors), not
+  a pattern.
 
 ## First problem per answer
 
@@ -363,11 +380,22 @@ sends OpenRouter `reasoning: {max_tokens: 6000}`; Qwen only, the 20 briefs, v11'
 - qwen--qwen3.8-flash@v9/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v9/steps: line 31: voice starts at 1.50s while line 30 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v9/error: line 3: icon "err" covers text "msg" (line 4) at 1.31s; text is centred on x: anchor=start after the icon, or move one
+- long: anthropic--claude-haiku-5.5@v13/lyric: line 33: duplicate id "sun"
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - long: google--gemini-3.8-flash/photosynthesis: line 110: text "wt1" covers text "wt2" (line 111) at 17.81s; both show at once; hide one first or move it (in part "roots", which starts at 10s)
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)
+- long: google--gemini-3.8-flash@v13/coffee: line 30: unknown icon "zap" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
+- long: google--gemini-3.8-flash@v13/photosynthesis: line 9: expected an x,y pair, got "320"
+- long: google--gemini-3.8-flash@v13/launch: line 66: voice starts at 6.30s while line 34 speaks until 7.16s; move it to 7.4s or later (or write say +0.2s) (in part "showcase", which starts at 6s)
+- long: google--gemini-3.8-flash@v13/sales: line 40: trend= is for bars charts (a line chart is its own trend)
+- long: google--gemini-3.8-flash@v13/tutorial: line 61: text "l1_h" covers text "l1_t" (line 62) at 33s; both show at once; hide one first or move it (in part "step4", which starts at 30s)
+- long: openai--gpt-6.2-sol@v13/launch: line 44: unknown icon "tag" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer
 - long: qwen--qwen3.8-flash/sales: no reel line in the answer
 - long: qwen--qwen3.8-flash/lyric: no reel line in the answer
 - long: qwen--qwen3.8-flash/tutorial: no reel line in the answer
+- long: qwen--qwen3.8-flash@v13/coffee: no reel line in the answer
+- long: qwen--qwen3.8-flash@v13/photosynthesis: no reel line in the answer
+- long: qwen--qwen3.8-flash@v13/sales: no reel line in the answer
+- long: qwen--qwen3.8-flash@v13/lyric: no reel line in the answer

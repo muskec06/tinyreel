@@ -1,0 +1,30 @@
+```
+reel 640x360 auto bg=#0e1726 poster=3 sub=words audio=speech
+
+part 12s bars in=fade
+text title 320,36 "Monthly sales" size=22 weight=700 anchor=middle fill=#ffffff
+chart sales 60,80 520x220 bars 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun fill=#4fa3ff
+scale sales 0.5s..2.5s 0..1 axis=y origin=60,300
+fade title 0s..0.6s
+say 0.4s "Monthly sales rose from forty in January to ninety in June."
+say +0.3s "The only dip came in March."
+
+part 12s line in=slide
+text title2 320,36 "The same numbers as a trend" size=22 weight=700 anchor=middle fill=#ffffff
+chart trend 60,80 520x220 line 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun stroke=#ffb84d width=3
+fade trend 0s..1.2s
+move trend 0s..1.2s from=0,20
+fade title2 0s..0.6s
+say 0.4s "Plotted as a line, the climb is steady."
+say +0.3s "Growth picked up after April and kept going."
+
+part 11s growth in=wipe
+text big 240,150 "0" size=72 weight=700 anchor=middle fill=#ffb84d
+count big 0.3s..2s 0..125
+text unit 320,215 "% growth since January" size=22 anchor=middle fill=#ffffff
+fade big 0s..0.5s
+fade unit 1.5s..2.2s
+say 0.4s "Sales grew about 125 percent over the six months."
+say +0.3s "Three things drove it: steady demand, the spring push, and repeat buyers."
+say +0.3s "Keep an eye on March, but the trend points up."
+```
