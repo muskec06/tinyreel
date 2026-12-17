@@ -155,6 +155,8 @@ export function parse(src) {
       if (/^\d/.test(String(pos[1] ?? '')) && !/^\d/.test(String(pos[0] ?? '')) && cmd !== 'say') pos.splice(0, 2, pos[1], pos[0]); // "sfx click 1s" -> "sfx 1s click"
       if (cmd === 'say' && pos.length === 1 && typeof kw[scene?.lang ?? 'en'] === 'string') pos.push(kw[scene?.lang ?? 'en']); // say 1s en="…"
       need(2, 'a start time and an argument');
+      // say +0.3s: 0.3 s after the voice before ends (worked out when the voices are made); never before its part
+      if (cmd === 'say' && /^\+/.test(String(pos[0]))) { sounds.push({ kind: cmd, at: part ? part.t0 : 0, after: num(String(pos[0]).slice(1), ln, 'time'), until: null, args: pos.slice(1), kw, ln }); return; }
       const [at, until] = cmd === 'drums' && String(pos[0]).includes('..') ? span(shift(pos[0], ln), ln) : [num(shift(pos[0], ln), ln, 'time'), null];
       sounds.push({ kind: cmd, at, until, args: pos.slice(1), kw, ln });
     } else if (cmd === 'sub') {

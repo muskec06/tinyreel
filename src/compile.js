@@ -494,6 +494,7 @@ async function compileOnce(src, opts = {}) {
   if (!PRESETS[S.audio]) throw new Error(`line ${S.ln}: unknown audio="${S.audio}" (${Object.keys(PRESETS).join(', ')})`);
   const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them
   for (const s of ast.sounds) {
+    if (s.after !== undefined) { const p = voices.at(-1); s.at = +(Math.max(p ? p.t1 : 0, s.at) + s.after).toFixed(3); }
     const vname = s.kw.voice ?? dv;
     const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}${enc && `|${enc}`}` : null;
     const reused = key && opts.reuse && opts.reuse.get(key);
@@ -536,7 +537,7 @@ async function compileOnce(src, opts = {}) {
       if (v.sub >= 0) subs[v.sub] = { ...subs[v.sub], t0, t1: subs[v.sub].t1 + d };
       v.t0 = t0; v.t1 += d;
     }
-    if (p && v.t0 < p.t1 - 0.05) warnings.push(`line ${v.ln}: voice starts at ${v.t0.toFixed(2)}s while line ${p.ln} speaks until ${p.t1.toFixed(2)}s; move it to ${(p.t1 + 0.2).toFixed(1)}s or later`);
+    if (p && v.t0 < p.t1 - 0.05) warnings.push(`line ${v.ln}: voice starts at ${v.t0.toFixed(2)}s while line ${p.ln} speaks until ${p.t1.toFixed(2)}s; move it to ${(p.t1 + 0.2).toFixed(1)}s or later (or write say +0.2s)`);
     if (v.t1 > D + 0.05) warnings.push(`line ${v.ln}: voice ends at ${v.t1.toFixed(2)}s, after the reel (${D}s)`);
   });
   const last = voices.reduce((a, v) => (!a || v.t1 > a.t1 ? v : a), null);

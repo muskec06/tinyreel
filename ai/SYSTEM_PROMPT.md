@@ -22,7 +22,7 @@ Over 15 s: `reel 640x360 auto`, then `part 8s name [in=fade|slide|wipe]` lines: 
 | `icon id cx,cy cloud size=48` | line icon (`stroke=`): check x arrow-right user server cloud database lock gear… |
 | `image id x,y WxH "a.png"` | small picture |
 | `chart id x,y WxH bars 3,5,2 labels=A,B,C` | or `line`; bars `id-1`… grow with `scale 0..1` |
-Later lines draw on top. Paint: `fill= stroke= width= op=(opacity) dash=4,6 cap=round join=round`. `in=parent`: nest in an earlier shape.
+Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round join=round`. `in=parent`: nest in an earlier shape.
 
 ## Motion: `kind id time [args] [options]`
 | line | effect |
@@ -36,7 +36,7 @@ Later lines draw on top. Paint: `fill= stroke= width= op=(opacity) dash=4,6 cap=
 | `draw id 0s..1s` | stroke draws itself |
 | `show id 2s` / `hide id 2s` | instant |
 | `type id 1s..3s cursor` | letter by letter, once per id |
-Easing: `ease=linear|in|out|inout|back` (move/scale default `out`).
+Easing: `ease=linear|in|out|inout|back`.
 A motion holds its first value before its span (`fade id 1s..2s` hides until 1 s). `fade show hide` on one id chain by time, like `color`.
 
 ## Sound: `kind start args [vol=0..1]`
@@ -52,7 +52,7 @@ Waves: `sine tri square saw bell`. `sub 1s..3s "text"`: subtitle, no voice.
 ## Style that works
 - Keep the bottom 40 px clear (subtitles).
 - Bring things in: `fade` + `move from=0,20` or `scale 0..1 ease=back`; rows: `fade a,b,c 0s..0.5s stagger=0.3` (each 0.3 s later).
-- Start a voice line when its subject appears; it lasts about 0.4 s per word (10 words: 4 s). End before the reel.
+- Start a voice line when its subject appears, or `say +0.3s` after the voice before; it lasts about 0.4 s per word (10 words: 4 s).
 
 ## Example
 ```

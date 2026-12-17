@@ -22,3 +22,7 @@
 ### phase-12/03b-op-zero — done (a9e6a07)
 - What exists: compileOnce drops `op=0` from a shape that its own fade-in, show or pulse brings in, with a note (D-047). 100 shapes in 28 of 487 answers were invisible; empty-poster answers 5 → 4.
 - Gallery byte-identical. Left: none.
+
+### phase-12/04-eval-v6 — done (4fc3fac)
+- What exists: evals/responses/*@v6 (4 models × 20), bench/EVAL.md and WARNINGS.md regenerated, NOTES v6, README eval paragraph (three silent traps, v6 72/80, total $8.11).
+- Result: v6 72 of 80 clean vs v5 re-scored 70; tokens 423 → 426 (noise). Spend $0.46. Left: none.

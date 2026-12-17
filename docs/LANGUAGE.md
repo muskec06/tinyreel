@@ -263,15 +263,17 @@ Sound has no picture; the stills show the subtitles it makes. Hear it in the [pl
 
 ### say
 `say 0.5s "Text to speak."` adds a voice and its subtitle (`voice=en-us rate=150 nosub`). Speech takes about
-0.4 s a word; a voice that starts up to 0.5 s early is moved after the previous one.
+0.4 s a word; a voice that starts up to 0.5 s early is moved after the previous one. `say +0.3s "…"` starts 0.3 s
+after the voice before it ends (in a part, never before the part starts), so lines never overlap whatever their length.
 
 ```reel
-reel 320x180 4s bg=#0e1726 poster=1.5 sub=words
+reel 320x180 6s bg=#0e1726 poster=1.5 sub=words
 icon m 160,70 chat size=56 stroke=#38bdf8
 say 0.3s "Every line you write is spoken."
+say +0.3s "The next one waits its turn."
 ```
 ![say](https://muskec06.github.io/tinyreel/media/lang/say.png)
-[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcFBDoMgEAXQPaf40W1DQCq6YelBRKct0YJhsJaevu9loh2mU189KtwZ_ulaRXroLI7EhbLTsgef3l0pryzCkiLe0FbdBoXlNRdw-JHrLbjktJFrzejXxyh4rlDSMJrpQ7liD5FQ04krh0IIDD7SRlE24g8)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JcpNDoIwEAbQPaf4AksNaSEUNl16Ay_AzygN2CGdIuDpDbp4uxeIZpSF2nWjYATd02aKdF0YLCyRgtV5BVk7u3EYJHE9e7ygjbrWCv3YRoj7kK0MJAaeyGZl0w2PJpH2gMpLQXp7UzgwO084eMUWXCQ4gSw8kc_TX738730keNoj2BO21kXBKa7hjF8)
 
 ### sub
 `sub 1s..3s "text"`: a subtitle without a voice.

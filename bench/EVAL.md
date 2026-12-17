@@ -77,6 +77,9 @@ Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 2
 ### v6 (phase-12/04)
 Same four models and settings as v5, prompt changed by one line (`color` lines chain), $0.46. Without warnings: v6 72 of 80 (Haiku 20, GPT-6.2 Sol 19, Qwen 17, Gemini 16); v5 re-scored with today's compiler 70. Mean tokens 423 → 426 (noise). What 01–03b changed shows in what models write: in the 76 compiling v6 answers, 6 chain colours on one shape, 13 put several show/hide lines on one id and 5 set `op=0` on a shape they fade in; under the phase-11 compiler the last two kinds stayed hidden when the hide came first. Over all earlier short answers, clean 414 → 420 of 474 from re-scoring alone. Remaining warnings are voice overlaps over 0.5 s (D-043).
 
+### Shapes that never show (phase-13/01)
+A per-shape check (never above 2 % opacity during the reel) found 26 saved answers right after phase 12. 22 were fades written as a sequence (`fade x 0s..2.6s 0..0`, then `fade x 2.7s..3.1s 0..1`, or a fade to 0 then `show`): each fade multiplied, so the first held x at 0. With fade/show/hide on one id as one timeline (D-048) 4 remain: three glows with `op=0.1` times a fade to 0.12 (about 1 %) and one 1-px placeholder. v6 clean 72 → 71 (one of those glows).
+
 ### Re-scored with the frame checks (phase-10/03)
 No new answers. Two checks came from the judge's findings (phase-9/03). Text past an edge: 23 of 523 compiling answers had it (99 texts, mostly titles at x = 24–92 left centred); every one fits when anchored at that side, so the compiler now does that with a note, and none is left as a warning. Empty poster frame: 10 answers (Qwen 7, Gemini 2, Haiku 1) and one agent run with no shapes; these are new warnings. Short briefs: clean 404 → 395 of 474 valid; long briefs: 30 → 30. tools/warning-counts.mjs counts each kind.
 
@@ -89,78 +92,78 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 
 ## First problem per answer
 
-- anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later
+- anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5/code: line 15: voice ends at 12.26s, after the reel (8s)
-- anthropic--claude-haiku-5.5/steps: line 37: voice starts at 2.40s while line 36 speaks until 3.26s; move it to 3.5s or later
-- anthropic--claude-haiku-5.5/compare: line 38: voice starts at 6.40s while line 37 speaks until 8.66s; move it to 8.9s or later
-- anthropic--claude-opus-5.5/ohm: line 119: voice starts at 10.40s while line 118 speaks until 11.22s; move it to 11.4s or later
-- anthropic--claude-opus-5.5/login: line 64: voice starts at 3.60s while line 59 speaks until 4.65s; move it to 4.8s or later
-- anthropic--claude-opus-5.5/request: line 81: voice starts at 5.00s while line 56 speaks until 5.73s; move it to 5.9s or later
-- anthropic--claude-opus-5.5/compare: line 52: voice starts at 3.70s while line 40 speaks until 5.12s; move it to 5.3s or later
-- anthropic--claude-opus-5.5/timeline: line 50: voice starts at 3.60s while line 49 speaks until 4.38s; move it to 4.6s or later
-- anthropic--claude-opus-5.5@v2/timeline: line 54: voice starts at 4.70s while line 45 speaks until 5.36s; move it to 5.6s or later
-- anthropic--claude-sonnet-5.5/bars: line 49: voice starts at 2.40s while line 48 speaks until 3.06s; move it to 3.3s or later
-- anthropic--claude-sonnet-5.5/request: line 57: voice starts at 3.60s while line 56 speaks until 4.59s; move it to 4.8s or later
-- anthropic--claude-sonnet-5.5/compare: line 39: voice starts at 5.20s while line 38 speaks until 6.10s; move it to 6.3s or later
+- anthropic--claude-haiku-5.5/steps: line 37: voice starts at 2.40s while line 36 speaks until 3.26s; move it to 3.5s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5/compare: line 38: voice starts at 6.40s while line 37 speaks until 8.66s; move it to 8.9s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/ohm: line 119: voice starts at 10.40s while line 118 speaks until 11.22s; move it to 11.4s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/login: line 64: voice starts at 3.60s while line 59 speaks until 4.65s; move it to 4.8s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/request: line 81: voice starts at 5.00s while line 56 speaks until 5.73s; move it to 5.9s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/compare: line 52: voice starts at 3.70s while line 40 speaks until 5.12s; move it to 5.3s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/timeline: line 50: voice starts at 3.60s while line 49 speaks until 4.38s; move it to 4.6s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5@v2/timeline: line 54: voice starts at 4.70s while line 45 speaks until 5.36s; move it to 5.6s or later (or write say +0.2s)
+- anthropic--claude-sonnet-5.5/bars: line 49: voice starts at 2.40s while line 48 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- anthropic--claude-sonnet-5.5/request: line 57: voice starts at 3.60s while line 56 speaks until 4.59s; move it to 4.8s or later (or write say +0.2s)
+- anthropic--claude-sonnet-5.5/compare: line 39: voice starts at 5.20s while line 38 speaks until 6.10s; move it to 6.3s or later (or write say +0.2s)
 - deepseek--deepseek-v4.1-flash/ohm: no reel line in the answer
-- deepseek--deepseek-v4.1-flash/request: line 55: voice starts at 3.60s while line 54 speaks until 4.65s; move it to 4.8s or later
-- deepseek--deepseek-v4.1-flash/steps: line 55: voice starts at 1.80s while line 54 speaks until 3.06s; move it to 3.3s or later
-- deepseek--deepseek-v4.1-flash/compare: line 42: voice starts at 4.60s while line 41 speaks until 5.47s; move it to 5.7s or later
-- deepseek--deepseek-v4.1-flash/timeline: line 52: voice starts at 2.20s while line 51 speaks until 3.10s; move it to 3.3s or later
+- deepseek--deepseek-v4.1-flash/request: line 55: voice starts at 3.60s while line 54 speaks until 4.65s; move it to 4.8s or later (or write say +0.2s)
+- deepseek--deepseek-v4.1-flash/steps: line 55: voice starts at 1.80s while line 54 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- deepseek--deepseek-v4.1-flash/compare: line 42: voice starts at 4.60s while line 41 speaks until 5.47s; move it to 5.7s or later (or write say +0.2s)
+- deepseek--deepseek-v4.1-flash/timeline: line 52: voice starts at 2.20s while line 51 speaks until 3.10s; move it to 3.3s or later (or write say +0.2s)
 - deepseek--deepseek-v4.1-flash@v2/traffic: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v2/ohm: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v2/request: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v3/bars: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v3/ohm: no reel line in the answer
-- google--gemini-3.8-flash/request: line 37: voice starts at 2.60s while line 30 speaks until 3.58s; move it to 3.8s or later
-- google--gemini-3.8-flash/steps: line 43: voice starts at 5.00s while line 30 speaks until 5.67s; move it to 5.9s or later
-- google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later
+- google--gemini-3.8-flash/request: line 37: voice starts at 2.60s while line 30 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash/steps: line 43: voice starts at 5.00s while line 30 speaks until 5.67s; move it to 5.9s or later (or write say +0.2s)
+- google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
-- google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later
-- google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later
-- google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later
-- google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later
-- google--gemini-3.8-flash@v3/steps: line 43: voice starts at 5.40s while line 38 speaks until 6.03s; move it to 6.2s or later
+- google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v3/steps: line 43: voice starts at 5.40s while line 38 speaks until 6.03s; move it to 6.2s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v5/hello: line 2: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
-- google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later
-- google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later
+- google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"
-- google--gemini-3.8-flash@v5/compare: line 64: voice starts at 4.80s while line 62 speaks until 6.14s; move it to 6.3s or later
-- google--gemini-3.8-flash@v5/timeline: line 60: voice starts at 2.50s while line 57 speaks until 3.52s; move it to 3.7s or later
+- google--gemini-3.8-flash@v5/compare: line 64: voice starts at 4.80s while line 62 speaks until 6.14s; move it to 6.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v5/timeline: line 60: voice starts at 2.50s while line 57 speaks until 3.52s; move it to 3.7s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v6/ohm: line 63: expected an x,y pair, got "0=-30"
-- google--gemini-3.8-flash@v6/request: line 69: voice starts at 2.80s while line 65 speaks until 3.98s; move it to 4.2s or later
-- google--gemini-3.8-flash@v6/steps: line 45: voice starts at 4.00s while line 32 speaks until 4.95s; move it to 5.1s or later
-- google--gemini-3.8-flash@v6/timeline: line 52: voice starts at 2.80s while line 35 speaks until 3.32s; move it to 3.5s or later
+- google--gemini-3.8-flash@v6/request: line 69: voice starts at 2.80s while line 65 speaks until 3.98s; move it to 4.2s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v6/steps: line 45: voice starts at 4.00s while line 32 speaks until 4.95s; move it to 5.1s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v6/timeline: line 52: voice starts at 2.80s while line 35 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v6/outro: line 3: "glow" is never visible: op=0.1 multiplies its fades (up to 0.12), so it shows at most 1.2 %; drop op= or fade to 1
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
-- meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later
+- meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
-- meta-llama--llama-4-maverick/request: line 23: voice starts at 2.20s while line 16 speaks until 2.80s; move it to 3.0s or later
+- meta-llama--llama-4-maverick/request: line 23: voice starts at 2.20s while line 16 speaks until 2.80s; move it to 3.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/code: line 4: voice ends at 7.62s, after the reel (6s)
 - meta-llama--llama-4-maverick@v2/countdown: line 4: duplicate id "count"
-- meta-llama--llama-4-maverick@v2/bars: line 20: voice starts at 1.60s while line 19 speaks until 3.68s; move it to 3.9s or later
-- meta-llama--llama-4-maverick@v2/ohm: line 51: voice starts at 2.50s while line 50 speaks until 4.02s; move it to 4.2s or later
-- meta-llama--llama-4-maverick@v2/request: line 21: voice starts at 2.00s while line 17 speaks until 3.10s; move it to 3.3s or later
+- meta-llama--llama-4-maverick@v2/bars: line 20: voice starts at 1.60s while line 19 speaks until 3.68s; move it to 3.9s or later (or write say +0.2s)
+- meta-llama--llama-4-maverick@v2/ohm: line 51: voice starts at 2.50s while line 50 speaks until 4.02s; move it to 4.2s or later (or write say +0.2s)
+- meta-llama--llama-4-maverick@v2/request: line 21: voice starts at 2.00s while line 17 speaks until 3.10s; move it to 3.3s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/code: line 4: "c" is already typed by line 3
-- meta-llama--llama-4-maverick@v2/steps: line 25: voice starts at 1.30s while line 24 speaks until 3.32s; move it to 3.5s or later
+- meta-llama--llama-4-maverick@v2/steps: line 25: voice starts at 1.30s while line 24 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/compare: line 3: duplicate id "a"
-- meta-llama--llama-4-maverick@v2/timeline: line 17: voice starts at 1.80s while line 12 speaks until 2.40s; move it to 2.6s or later
+- meta-llama--llama-4-maverick@v2/timeline: line 17: voice starts at 1.80s while line 12 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/countdown: line 5: duplicate id "count"
-- meta-llama--llama-4-maverick@v3/bars: line 17: voice starts at 2.00s while line 15 speaks until 2.74s; move it to 2.9s or later
-- meta-llama--llama-4-maverick@v3/ohm: line 87: voice starts at 2.00s while line 86 speaks until 4.50s; move it to 4.7s or later
-- meta-llama--llama-4-maverick@v3/request: line 41: voice starts at 2.10s while line 40 speaks until 2.70s; move it to 2.9s or later
+- meta-llama--llama-4-maverick@v3/bars: line 17: voice starts at 2.00s while line 15 speaks until 2.74s; move it to 2.9s or later (or write say +0.2s)
+- meta-llama--llama-4-maverick@v3/ohm: line 87: voice starts at 2.00s while line 86 speaks until 4.50s; move it to 4.7s or later (or write say +0.2s)
+- meta-llama--llama-4-maverick@v3/request: line 41: voice starts at 2.10s while line 40 speaks until 2.70s; move it to 2.9s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/code: line 4: "c" is already typed by line 3
-- meta-llama--llama-4-maverick@v3/steps: line 29: voice starts at 3.80s while line 28 speaks until 4.99s; move it to 5.2s or later
+- meta-llama--llama-4-maverick@v3/steps: line 29: voice starts at 3.80s while line 28 speaks until 4.99s; move it to 5.2s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/bilingual: line 4: unknown command "Merhaba"
-- meta-llama--llama-4-maverick@v3/compare: line 12: voice starts at 2.50s while line 11 speaks until 3.10s; move it to 3.3s or later
-- meta-llama--llama-4-maverick@v3/timeline: line 13: voice starts at 1.60s while line 10 speaks until 2.14s; move it to 2.3s or later
+- meta-llama--llama-4-maverick@v3/compare: line 12: voice starts at 2.50s while line 11 speaks until 3.10s; move it to 3.3s or later (or write say +0.2s)
+- meta-llama--llama-4-maverick@v3/timeline: line 13: voice starts at 1.60s while line 10 speaks until 2.14s; move it to 2.3s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/outro: line 2: bad number ""
-- openai--gpt-6.2-sol/ohm: line 42: voice starts at 6.80s while line 41 speaks until 7.89s; move it to 8.1s or later
-- openai--gpt-6.2-sol/request: line 44: voice starts at 4.20s while line 43 speaks until 4.75s; move it to 5.0s or later
-- openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later
-- openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later
-- openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later
-- openai--gpt-6.2-sol@v6/request: line 44: voice starts at 4.00s while line 43 speaks until 4.75s; move it to 5.0s or later
+- openai--gpt-6.2-sol/ohm: line 42: voice starts at 6.80s while line 41 speaks until 7.89s; move it to 8.1s or later (or write say +0.2s)
+- openai--gpt-6.2-sol/request: line 44: voice starts at 4.20s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v6/request: line 44: voice starts at 4.00s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
@@ -170,14 +173,14 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
 - qwen--qwen3.8-flash@v4/ohm: no reel line in the answer
-- qwen--qwen3.8-flash@v4/request: line 67: voice starts at 2.60s while line 66 speaks until 3.22s; move it to 3.4s or later
+- qwen--qwen3.8-flash@v4/request: line 67: voice starts at 2.60s while line 66 speaks until 3.22s; move it to 3.4s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v5/ohm: no reel line in the answer
-- qwen--qwen3.8-flash@v5/login: line 31: voice starts at 3.25s while line 28 speaks until 3.77s; move it to 4.0s or later
-- qwen--qwen3.8-flash@v5/request: line 40: voice starts at 4.30s while line 39 speaks until 4.95s; move it to 5.1s or later
+- qwen--qwen3.8-flash@v5/login: line 31: voice starts at 3.25s while line 28 speaks until 3.77s; move it to 4.0s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v5/request: line 40: voice starts at 4.30s while line 39 speaks until 4.95s; move it to 5.1s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v6/bars: no reel line in the answer
 - qwen--qwen3.8-flash@v6/ohm: no reel line in the answer
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
-- long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (in part "bars", which starts at 0s)
+- long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer
 - long: qwen--qwen3.8-flash/sales: no reel line in the answer

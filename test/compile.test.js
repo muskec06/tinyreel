@@ -217,6 +217,15 @@ test('an empty poster frame is a warning; a poster on a part boundary is not', a
   assert.deepEqual(await w('reel 320x180 auto poster=2\npart 2s one\nrect a 0,0 10x10\npart 2s two in=fade\nrect b 0,0 10x10'), []);
 });
 
+test('say +0.3s starts after the voice before ends; in a part never before the part', async () => {
+  const r = await compile('reel 320x180 auto\npart 6s a\nrect a 0,0 10x10\nsay 0.5s "This first sentence is long enough to run on."\nsay +0.3s "Second line."\npart 4s b\nrect b 0,0 10x10\nsay +0.2s "Third."', { voice: null });
+  assert.deepEqual(r.voices, [{ ln: 4, t0: 0.5, t1: 4.04, part: 'a' }, { ln: 5, t0: 4.34, t1: 5.36, part: 'a' }, { ln: 8, t0: 0.2, t1: 0.86, part: 'b' }]);
+  assert.match(r.svg, /data-t="4\.34\.\.5\.36"/);
+  assert.deepEqual(r.warnings.filter((w) => !/no voice engine/.test(w)), []);
+  assert.equal((await compile('reel 320x180 3s\nrect a 0,0 10x10\nsay +0.4s "First."', { voice: null })).voices[0].t0, 0.4);
+  await assert.rejects(compile('reel 320x180 3s\nsay +x "Bad."', { voice: null }), /line 2: /);
+});
+
 test('a late voice in an auto reel lengthens the last part', async () => {
   const r = await compile('reel 320x180 auto\npart 2s a\nrect a 0,0 10x10\npart 2s b\nrect b 0,0 10x10\nsay 0.5s "One two three four five six."', { voice: null });
   assert.match(r.notes.at(-1), /part "b" is now [\d.]+s and the reel is now [\d.]+s/);
