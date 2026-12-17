@@ -77,6 +77,17 @@
   "sourceBytes": 910
  },
  {
+  "name": "explain-attacks",
+  "title": "Codec 5: attacks. A snare hit coded with one long window and with eight short ones; the faint copy before the hit is pre-echo.",
+  "bytes": 320370,
+  "visualBytes": 17425,
+  "audioBytes": 291558,
+  "runtimeBytes": 10780,
+  "tracks": 5,
+  "duration": 17.5,
+  "sourceBytes": 11968
+ },
+ {
   "name": "explain-cosines",
   "title": "Codec 2: one window is a sum of cosines; each is a frequency bin and a digit q from -9 to 9.",
   "bytes": 160638,

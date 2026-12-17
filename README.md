@@ -71,12 +71,13 @@ One scene can carry several languages: `reel … langs=tr,de`, then `tr="…" de
 
 ### Sound
 
-Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats (`drums 1s..5s "khsh"`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs) (to hear every effect, drum and note against its source, made in your browser: [listen](https://muskec06.github.io/tinyreel/playground/listen.html); how close each kind of sound is to its source, on one page: [docs/SOUND.md](docs/SOUND.md)):
+Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats (`drums 1s..5s "khsh"`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These five scenes explain how, and are tinyreel scenes themselves, generated from real codec data (the hello voice; a snare hit) by [`tools/explainers.mjs`](tools/explainers.mjs) (to hear every effect, drum and note against its source, made in your browser: [listen](https://muskec06.github.io/tinyreel/playground/listen.html); how close each kind of sound is to its source, on one page: [docs/SOUND.md](docs/SOUND.md)):
 
 | | |
 |:-:|:-:|
 | <a href="https://muskec06.github.io/tinyreel/media/explain-windowing.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-windowing.jpg" width="400" alt="Windowing"></a><br>**1 · Windowing**: 46 ms sine windows, 23 ms apart; each is one `<cosine>` line | <a href="https://muskec06.github.io/tinyreel/media/explain-cosines.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-cosines.jpg" width="400" alt="Cosines"></a><br>**2 · Cosines**: one window is a sum of cosines, each a bin and a digit |
 | <a href="https://muskec06.github.io/tinyreel/media/explain-ladder.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-ladder.jpg" width="400" alt="The q9 ladder"></a><br>**3 · The q9 ladder**: amplitude = A·(q/9)², finer steps for quiet parts | <a href="https://muskec06.github.io/tinyreel/media/explain-reconstruction.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-reconstruction.jpg" width="400" alt="Reconstruction"></a><br>**4 · Reconstruction**: the voice you hear, rebuilt from those numbers |
+| <a href="https://muskec06.github.io/tinyreel/media/explain-attacks.mp4"><img src="https://muskec06.github.io/tinyreel/media/explain-attacks.jpg" width="400" alt="Attacks"></a><br>**5 · Attacks**: one long window smears a snare hit before it starts (pre-echo); eight short windows keep it sharp | |
 
 ```xml
 <audio-code sr="22050" hop="512" samples="180810">

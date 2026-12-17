@@ -36,7 +36,8 @@ below −70 dB).
 **Attacks** ([bench/SHORT-WINDOWS.md](../bench/SHORT-WINDOWS.md), [bench/SFX-FIDELITY.md](../bench/SFX-FIDELITY.md)):
 pre-echo is the faint copy of a hit that a long window spreads before it. With short windows and more cosines it fell
 for every hit, for example click -9.4 → -24.0 dB, snare -8.7 → -25.3 dB (the loudest 5 ms in the 30 ms before the
-onset, against the hit).
+onset, against the hit). The fifth explainer scene, [explain-attacks](gallery/explain-attacks.svg), draws
+both from the coded data.
 
 **Loudness** ([bench/LOUDNESS.md](../bench/LOUDNESS.md)): across the gallery, voices play at -21.3 to -18.9 dBFS (spread 2.4 dB);
 what is left of the spread is two voices whose peaks would clip if raised. Effects and music sit under the voice
