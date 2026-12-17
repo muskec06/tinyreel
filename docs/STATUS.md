@@ -83,7 +83,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-fair-band-error](steps/phase-60/01-fair-band-error.md) | done | HASH |
+| [01-fair-band-error](steps/phase-60/01-fair-band-error.md) | done | 88052ad |
 | [02-tonal-short](steps/phase-60/02-tonal-short.md) | pending | |
 | [03-phase60-gate](steps/phase-60/03-phase60-gate.md) | pending | |
 
@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-60/01-fair-band-error — done (HASH)
+### phase-60/01-fair-band-error — done (88052ad)
 - What exists: `bandError` (tools/quality.mjs) skips frames more than 40 dB below the signal's loudest (and below −50 dB, as before); QUALITY, SFX-FIDELITY, SHORT-WINDOWS and VOICE-FIDELITY regenerated with a note; test (a wrong faint lead-in no longer counts; the same mistake when loud does).
 - Changes: chime with short frames 3.97 → 1.16 dB, voices as built 2.59 → 2.55; SPEECH-SWEEP (a closed record, D-068) not regenerated. README numbers unchanged.
 - Next step will use: tools/sfx-fidelity.mjs rows for tone and notes with `short: true`; `short: false` in src/compile.js. Left: none.
