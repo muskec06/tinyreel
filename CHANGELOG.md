@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.53.0 — 2026-12-17 (A compact frame form, measured)
 - `tools/compact-frames.mjs` (bench/COMPACT-FRAMES.md) and spec/proposals/compact-frames.md: a lossless compact form for voice tracks would cut their text by 23.2 %; a proposal for the owner, the codec is unchanged.
 
 ## 0.52.0 — 2026-12-17 (Where voice bytes go)
