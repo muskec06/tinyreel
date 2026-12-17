@@ -121,6 +121,7 @@ export function numbers() {
     ['long videos clean', (() => { const t = read('bench/EVAL.md'), s = t.slice(t.indexOf('## Long videos in parts')), five = ['anthropic--claude-haiku-5.5', 'anthropic--claude-sonnet-5.5', 'anthropic--claude-opus-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash']; return `${five.reduce((n, m) => n + +new RegExp(`\\| ${m} \\| [^|]+ \\| \\d+ \\| (\\d+) \\|`).exec(s)[1], 0)} of 30 without warnings`; })()],
     ['covers-text answers', `An icon or text laid over other text is a warning too (${/\| covers-text \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers`],
     ['faked counters', (() => { const l = counterScan(), g = l.flatMap((r) => r.groups), all = l.reduce((x, r) => x + r.answerTokens, 0); return `${l.filter((r) => r.groups.length).length} of ${l.length} answers build a counting number from a stack of texts that take turns (${(100 * g.reduce((x, y) => x + y.saved, 0) / all).toFixed(1)} % of all answer tokens)`; })()],
+    ['repair', (() => { const m = /\| \*\*all\*\* \| (\d+) \(\d+ failed, \d+ warned\) \| (\d+) \| (\d+) \|/.exec(read('bench/REPAIR.md')); return `${m[2]} of ${m[1]} failed or warned v13 answers then compile and ${m[3]} have no warning`; })()],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
   ];
 }
@@ -149,6 +150,7 @@ export function launchNumbers() {
     ['linkedin.md', 'bench', `${word} scenes need ${x}× fewer tokens`],
     ['linkedin.md', 'prompt', `about ${about} tokens`],
     ['show-hn.md', 'player', `${player} KB player`],
+    ['show-hn.md', 'repair', numbers().find(([k]) => k === 'repair')[1].replace(' v13', '')],
     ...['show-hn.md', 'reddit-localllama.md', 'linkedin.md'].map((f) => [f, 'first eight models', `${eight} of 160 answers compile`]),
     ['show-hn.md', 'clean', `give ${v13} of 80 answers with no warning`],
     ['reddit-localllama.md', 'clean', `${v13} of 80 answers with no warning, Qwen ${rows['qwen--qwen3.8-flash@v13'][2]} of 20`],

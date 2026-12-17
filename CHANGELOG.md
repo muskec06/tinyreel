@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- tools/repair-eval.mjs: every failed or warned v13 answer sent back once with its compiler messages; 11 of 11 then compile, 9 clean, $0.18 (bench/REPAIR.md).
+- tools/repair-eval.mjs: every failed or warned v13 answer sent back once with its compiler messages; 11 of 11 then compile, 9 clean, $0.18 (bench/REPAIR.md); the README and the Show HN post say so, checked by readme-numbers.
 
 ## 0.35.0 — 2026-12-17 (Long videos today)
 - Eval: the six long briefs on four models with today's prompt ($0.32): 15 of 24 valid, 13 clean, every answer in parts; the failures are seven different one-line slips (evals/NOTES.md).
