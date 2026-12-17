@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Playground: a "Captions .vtt" button beside Download SVG saves the scene's subtitles (the same text as `tinyreel vtt`); hidden when the scene has none. `tools/playground-still.mjs` checks it.
+- Playground: a "Captions .vtt" button beside Download SVG saves the scene's subtitles (the same text as `tinyreel vtt`); hidden when the scene has none. `tools/playground-still.mjs` checks it, and test/playground.test.js runs that check (skipped without Chrome).
 
 ## 0.42.0 — 2026-12-17 (Agents hand over captions)
 - MCP: `tinyreel_render` names the .vtt it wrote beside the MP4; `tinyreel_build` says the SVG's title (what a screen reader says first) and how to set it; README and the render tool's description say so.

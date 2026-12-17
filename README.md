@@ -94,7 +94,7 @@ The decoder is 60 lines of JavaScript and lives inside every file. Details: [`sp
 
 ## Gallery
 
-Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser (keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers get its title and voice script).
+Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser (keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers get its title and voice script). The [playground](https://muskec06.github.io/tinyreel/) saves the SVG and, for a scene with subtitles, its captions as `.vtt`.
 
 | | |
 |:-:|:-:|

@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+
+const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
+const dir = chrome ? mkdtempSync(join(tmpdir(), 'tinyreel-pg-')) : '';
+const still = (ex) => execFileSync(process.execPath, ['tools/playground-still.mjs', ex, '-o', join(dir, `${ex}.png`)], { encoding: 'utf8', env: { ...process.env, CHROME_PATH: chrome } });
+
+test('the playground offers captions only for a scene with subtitles, one cue per subtitle', { skip: !chrome && 'no Chrome', timeout: 120000 }, () => {
+  assert.match(still('countdown'), /captions button saves 4 cues/);
+  assert.match(still('banner'), /no subtitles, no captions button/);
+});
