@@ -56,7 +56,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-svg-title](steps/phase-38/01-svg-title.md) | done | 5304476 |
 | [02-player-keys](steps/phase-38/02-player-keys.md) | done | 587f140 |
-| [03-phase38-gate](steps/phase-38/03-phase38-gate.md) | done | HASH |
+| [03-phase38-gate](steps/phase-38/03-phase38-gate.md) | done | 79a3ee1 |
 
 ## Phase 39 — Calm by request
 
@@ -78,7 +78,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-38/03-phase38-gate — done (HASH)
+### phase-38/03-phase38-gate — done (79a3ee1)
 - What exists: report docs/reports/2026-12-17-phase-38.md, 0.39.0, phase-39 step files (previews hold still under reduced motion; svg-check keeps the gallery named and described; gate).
 - Next step will use: `opts.preview` in src/compile.js (the `base` CSS), tools/svg-check.mjs. Left: none.
 
