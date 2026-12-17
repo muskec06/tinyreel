@@ -77,7 +77,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-voice-fidelity](steps/phase-53/01-voice-fidelity.md) | done | a5b818e |
 | [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | done | 38ed5bd |
-| [02b-voice-coefficients](steps/phase-53/02b-voice-coefficients.md) | done | HASH |
+| [02b-voice-coefficients](steps/phase-53/02b-voice-coefficients.md) | done | d9617f8 |
 | [03-phase53-gate](steps/phase-53/03-phase53-gate.md) | pending | |
 
 ## Tried and rejected
@@ -90,7 +90,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-53/02b-voice-coefficients — done (HASH)
+### phase-53/02b-voice-coefficients — done (d9617f8)
 - What exists: `VOICE = { kMax: 64, relDb: -45, knot: 1 }` in src/codeaudio.js for say tracks unless audio=small (D-070); gallery re-voiced, explainers regenerated, stills updated, build deterministic. Sweep (fresh Piper, noise every frame): 0–4 kHz left to noise 28: 5.6 %, 48: 3.6, 64: 2.9, 96: 2.2, 128: 1.9; segSNR 9.8 / 12.0 / 13.1 / 14.5 / 15.3 dB; bytes 8.0 / 10.2 / 11.8 / 15.0 / 17.9 KB/s.
 - bench/VOICE-FIDELITY.md "as built": SNR 12.4 dB, band error 2.37 dB, pauses −49 → −47 dBFS; bench/QUALITY.md has a "voice as built" row, which README's "13 KB per second" now reads. Listen: out/listen/hello-*.wav.
 - Next step will use: the phase-53 gate. Left: none.
