@@ -67,7 +67,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-first-screen](steps/phase-50/01-first-screen.md) | done | eb1e1ea |
-| [02-phase50-gate](steps/phase-50/02-phase50-gate.md) | done | HASH |
+| [02-phase50-gate](steps/phase-50/02-phase50-gate.md) | done | 1adbd73 |
 
 ## Phase 51 — Where voice bytes go
 
@@ -88,7 +88,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-50/02-phase50-gate — done (HASH)
+### phase-50/02-phase50-gate — done (1adbd73)
 - What exists: report docs/reports/2026-12-17-phase-50.md, 0.51.0, phase-51 step files (split voice track bytes by field and band, no change; gate).
 - Next step will use: spec/CODEAUDIO.md (track text layout), src/codeaudio.js trackToXml, gallery voice tracks. Left: none.
 
