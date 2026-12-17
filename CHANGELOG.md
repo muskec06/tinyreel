@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/build-time.mjs (bench/BUILD-TIME.md): a rebuild with voices reused takes 13–116 ms per gallery scene in Node and 15–116 ms in Chromium (median of 5); a lint check at most 28 ms. The playground waits 450 ms after a keystroke, so build time is not what an edit waits for.
 
 ## 0.78.0 — 2026-12-17 (Fix through MCP)
 - MCP `tinyreel_check` takes `fix: true`: it applies every `did you mean` first and replies with the changes and the mended scene in a reel block, then the check of that scene. The CLI and MCP share one loop, `fixScene(src, check)` (src/near.js, exported).

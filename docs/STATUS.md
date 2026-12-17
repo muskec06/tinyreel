@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-78/01-build-time](steps/phase-78/01-build-time.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-78/02-speed-up](steps/phase-78/02-speed-up.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77
 
 ## Phases
@@ -100,7 +100,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-build-time](steps/phase-78/01-build-time.md) | pending | |
+| [01-build-time](steps/phase-78/01-build-time.md) | done | HASH |
 | [02-speed-up](steps/phase-78/02-speed-up.md) | pending | |
 | [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | pending | |
 
@@ -114,6 +114,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-78/01-build-time — done (HASH)
+- What exists: tools/build-time.mjs (`nodeTimes`, `median`; Chromium page build; `--no-browser`), bench/BUILD-TIME.md.
+- Result: rebuilds 13–116 ms in Node, 15–116 ms in Chromium (slowest passwords); lint ≤ 28 ms; playground debounce 450 ms.
+- Decision: no per-stage timing option in `compile`: the slowest build is a quarter of the debounce, so a split would not change what to do (02 records D-081).
+- Run: `node tools/build-time.mjs --write`. Left: none.
+
 ### phase-77/02-phase77-gate — done (f5d4c6d)
 - What exists: report docs/reports/2026-12-17-phase-77.md, 0.78.0, phase-78 step files (build time; speed-up; gate).
 - Next step will use: `compile` in src/compile.js (stages), the voice cache the gallery build uses (tools/build-gallery.mjs), tools/decode-speed.mjs as a timing pattern. Left: none.
@@ -122,7 +128,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `fixScene(src, check, max=20)` in src/near.js (exported); `tinyreel check --fix` uses it; MCP `tinyreel_check { fix: true }` replies `fixed N lines:` + changes + the mended scene in a reel block, then the usual result (or `nothing to fix`).
 - Tests: test/mcp.test.js (fix, nothing to fix, error after fix, `fixScene` unit). README MCP line names it.
 - Decision: no fix inside `tinyreel_build` (the agent should see the change first). Left: none.
-
-### phase-76/02-phase76-gate — done (8b334ea)
-- What exists: report docs/reports/2026-12-17-phase-76.md, 0.77.0, phase-77 step files (fix through MCP; gate).
-- Next step will use: `quickFix` (src/near.js), the `check --fix` loop in bin/tinyreel.js, `tinyreel_check` in bin/tinyreel-mcp.js and its tests. Left: none.

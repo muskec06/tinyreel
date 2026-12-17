@@ -296,3 +296,9 @@ test('reach: unknown commands, keys and values in an answer; languages are not u
   assert.deepEqual(u.keys.map((x) => x[0]), ['fil']);
   assert.deepEqual(u.values.map((x) => x[0]), ['anchor=left']);
 });
+
+test('build-time: median of odd and even runs', async () => {
+  const { median } = await import('../tools/build-time.mjs');
+  assert.equal(median([5, 1, 3]), 3);
+  assert.equal(median([4, 1, 3, 2]), 2.5);
+});
