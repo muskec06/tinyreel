@@ -52,7 +52,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-long-v13](steps/phase-34/01-long-v13.md) | done | 343accf |
 | [02-long-causes](steps/phase-34/02-long-causes.md) | done, no fix | e9b47ab |
-| [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | done | HASH |
+| [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | done | f8df4bb |
 
 ## Phase 35 — One round of repair
 
@@ -74,7 +74,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-34/03-phase34-gate — done (HASH)
+### phase-34/03-phase34-gate — done (f8df4bb)
 - What exists: report docs/reports/2026-12-17-phase-34.md, 0.35.0, phase-35 step files (send each failing or warned v13 answer back once, count fixes, put the number where people read it, gate).
 - Next step will use: `live()` request code and `extractReel` in tools/eval.mjs, evals/responses*/<model>@v13/. Left: none.
 
