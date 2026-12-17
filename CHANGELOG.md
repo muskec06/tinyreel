@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.39.0 — 2026-12-17 (Readable without eyes)
 - Player: Enter plays and pauses like Space, Left and Right seek 2 s (also while playing); the SVG says it is a video and lists its keys (`aria-roledescription`, `aria-keyshortcuts`). test/player.test.js drives it in headless Chrome (skipped without Chrome).
 - SVG output: `role="img"`, a `<title>` (`reel … title="…"`, else the first text line) and a `<desc>` with the voice script in time order, for screen readers; about 0.2 KB a scene.
 
