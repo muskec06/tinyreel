@@ -72,7 +72,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-voice-fidelity](steps/phase-53/01-voice-fidelity.md) | done | a5b818e |
 | [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | done | 38ed5bd |
 | [02b-voice-coefficients](steps/phase-53/02b-voice-coefficients.md) | done | d9617f8 |
-| [03-phase53-gate](steps/phase-53/03-phase53-gate.md) | done | HASH |
+| [03-phase53-gate](steps/phase-53/03-phase53-gate.md) | done | e550153 |
 
 ## Phase 54 — Above 8 kHz, measured
 
@@ -91,7 +91,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-53/03-phase53-gate — done (HASH)
+### phase-53/03-phase53-gate — done (e550153)
 - What exists: report docs/reports/2026-12-17-phase-53.md, 0.54.0, phase-54 step files (what 16 kHz loses from Piper's 22 kHz voices; whether decoders follow `sr`; gate).
 - Next step will use: tools/voice-fidelity.mjs, src/node.js (Piper WAV read and resample), `SR` in src/codeaudio.js, decodeModel and attachPlayer. Left: none.
 
