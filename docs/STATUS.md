@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-78/03-phase78-gate](steps/phase-78/03-phase78-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77
+**Next step:** [phase-79/01-every-word](steps/phase-79/01-every-word.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78
 
 ## Phases
 
@@ -87,14 +87,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 75 | What models reach for | 2 | done |
 | 76 | One-click fix | 2 | done |
 | 77 | Fix through MCP | 2 | done |
-| 78 | Build time | 3 | active |
-
-## Phase 77 — Fix through MCP
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-mcp-fix](steps/phase-77/01-mcp-fix.md) | done | b666d2b |
-| [02-phase77-gate](steps/phase-77/02-phase77-gate.md) | done | f5d4c6d |
+| 78 | Build time | 3 | done |
+| 79 | Every word documented | 2 | active |
 
 ## Phase 78 — Build time
 
@@ -102,7 +96,14 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-build-time](steps/phase-78/01-build-time.md) | done | 72a2be4 |
 | [02-speed-up](steps/phase-78/02-speed-up.md) | done | 8c3ec28 |
-| [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | pending | |
+| [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | done | HASH |
+
+## Phase 79 — Every word documented
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-every-word](steps/phase-79/01-every-word.md) | pending | |
+| [02-phase79-gate](steps/phase-79/02-phase79-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -114,6 +115,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-78/03-phase78-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-78.md, 0.79.0, phase-79 step files (every word documented; gate).
+- Next step will use: `COMMANDS`, `KEYS` (src/parse.js), docs/LANGUAGE.md sections, tools/language-stills.mjs. Left: none.
+
 ### phase-78/02-speed-up — done (8c3ec28)
 - What exists: D-081 (no speed-up; builds ≤ 116 ms against a 450 ms debounce). No code change.
 - Next step will use: bench/BUILD-TIME.md numbers for the gate report. Left: none.
@@ -123,7 +128,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Result: rebuilds 13–116 ms in Node, 15–116 ms in Chromium (slowest passwords); lint ≤ 28 ms; playground debounce 450 ms.
 - Decision: no per-stage timing option in `compile`: the slowest build is a quarter of the debounce, so a split would not change what to do (02 records D-081).
 - Run: `node tools/build-time.mjs --write`. Left: none.
-
-### phase-77/02-phase77-gate — done (f5d4c6d)
-- What exists: report docs/reports/2026-12-17-phase-77.md, 0.78.0, phase-78 step files (build time; speed-up; gate).
-- Next step will use: `compile` in src/compile.js (stages), the voice cache the gallery build uses (tools/build-gallery.mjs), tools/decode-speed.mjs as a timing pattern. Left: none.

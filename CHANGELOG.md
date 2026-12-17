@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.79.0 — 2026-12-17 (Build time)
 - tools/build-time.mjs (bench/BUILD-TIME.md): a rebuild with voices reused takes 13–116 ms per gallery scene in Node and 15–116 ms in Chromium (median of 5); a lint check at most 28 ms. The playground waits 450 ms after a keystroke, so build time is not what an edit waits for.
 
 ## 0.78.0 — 2026-12-17 (Fix through MCP)
