@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.66.0 — 2026-12-17 (The sound, on one page)
 - docs/SOUND.md: what happens to a sound line and how close it is to its source, on one page; its numbers come from the bench files and `tools/readme-numbers.mjs --check` checks them.
 
 ## 0.65.0 — 2026-12-17 (Loudness across scenes)
