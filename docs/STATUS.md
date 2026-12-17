@@ -55,7 +55,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-think-cap](steps/phase-32/01-think-cap.md) | done | HASH |
+| [01-think-cap](steps/phase-32/01-think-cap.md) | done | 3518a34 |
 | [02-think-default](steps/phase-32/02-think-default.md) | pending | |
 | [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | pending | |
 
@@ -70,7 +70,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-32/01-think-cap — done (HASH)
+### phase-32/01-think-cap — done (3518a34)
 - What exists: tools/eval.mjs `--think N` (OpenRouter `reasoning.max_tokens`); Qwen v13b with 6,000: no empty answer, but valid 18, clean 14 (v13: 18, 18), $0.02. evals/NOTES.md "v13b"; spend $13.08.
 - Next step will use: those counts: the cap does not help, so 02 keeps runs as they are.
 - Run: `node tools/eval.mjs --live --model … --think 6000`. Left: none.
