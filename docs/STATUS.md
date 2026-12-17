@@ -78,7 +78,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-fair-band-error](steps/phase-60/01-fair-band-error.md) | done | 88052ad |
 | [02-tonal-short](steps/phase-60/02-tonal-short.md) | done | 75df90a |
-| [03-phase60-gate](steps/phase-60/03-phase60-gate.md) | done | HASH |
+| [03-phase60-gate](steps/phase-60/03-phase60-gate.md) | done | f4d545d |
 
 ## Phase 61 — Faster decoding
 
@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-60/03-phase60-gate — done (HASH)
+### phase-60/03-phase60-gate — done (f4d545d)
 - What exists: report docs/reports/2026-12-17-phase-60.md, 0.61.0, phase-61 step files (FFT-based inverse MDCT in the embedded decoder; gate).
 - Next step will use: `decodeModel` in src/codeaudio.js (synthesis loop, long and short frames), test/compile.test.js player-size and self-containment tests. Left: none.
 
