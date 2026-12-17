@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-32/02-think-default](steps/phase-32/02-think-default.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-32/03-phase32-gate](steps/phase-32/03-phase32-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
 
 ## Phases
@@ -56,7 +56,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-think-cap](steps/phase-32/01-think-cap.md) | done | 3518a34 |
-| [02-think-default](steps/phase-32/02-think-default.md) | pending | |
+| [02-think-default](steps/phase-32/02-think-default.md) | done, not default | HASH |
 | [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -67,8 +67,13 @@ States: pending · partial · done · skipped · deferred
 - Voice nudge above 0.5 s: would cascade through voices timed to motions (D-043).
 - Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
+- Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
 
 ## Handoff notes (last 3)
+
+### phase-32/02-think-default — done, not default (HASH)
+- What exists: D-064: live evals keep full thinking; `--think` stays for trials. "Tried and rejected" has the line.
+- Next step will use: phase-32 numbers (v13 vs v13b) for the report. Left: none.
 
 ### phase-32/01-think-cap — done (3518a34)
 - What exists: tools/eval.mjs `--think N` (OpenRouter `reasoning.max_tokens`); Qwen v13b with 6,000: no empty answer, but valid 18, clean 14 (v13: 18, 18), $0.02. evals/NOTES.md "v13b"; spend $13.08.
@@ -78,7 +83,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-31/03-phase31-gate — done (c3eb8cb)
 - What exists: report docs/reports/2026-12-17-phase-31.md, 0.32.0, phase-32 step files (cap model thinking in live evals, rerun Qwen, keep the cap only if it helps, gate).
 - Next step will use: the request body in tools/eval.mjs (line ~81), evals/responses/qwen--qwen3.8-flash@v13. Left: none.
-
-### phase-31/02-show-it — done (c602e56)
-- What exists: the playground's example menu lists countdown (after data-story). AGENTS.md lists no examples (it says not to copy one), so it stays as is.
-- Next step will use: the phase-31 commits for the report. Left: none.

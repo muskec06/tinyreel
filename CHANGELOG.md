@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/eval.mjs `--think N` caps a model's thinking (OpenRouter `reasoning.max_tokens`). Qwen with 6,000: no empty answer, but 14 clean of 20 against 18; not the default (D-064).
 
 ## 0.32.0 — 2026-12-17 (A countdown in the gallery)
 - Gallery: examples/countdown.reel, a release countdown in one `count … pop` line with a tone on each beat and a last voice written `say +0.5s`; also in the playground's example menu.
