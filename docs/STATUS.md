@@ -92,7 +92,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-reach](steps/phase-75/01-reach.md) | done | 5ea466d |
-| [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | done | HASH |
+| [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | done | 8d47a9d |
 
 ## Phase 76 — One-click fix
 
@@ -111,7 +111,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-75/02-phase75-gate — done (HASH)
+### phase-75/02-phase75-gate — done (8d47a9d)
 - What exists: report docs/reports/2026-12-17-phase-75.md, 0.76.0, phase-76 step files (one-click fix; gate).
 - Next step will use: `didYouMean` (src/near.js), `problems()` in playground/index.html, the `check` command in bin/tinyreel.js, `typos` in tools/fuzz.mjs. Left: none.
 
