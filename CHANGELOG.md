@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.36.0 — 2026-12-17 (One round of repair)
 - tools/repair-eval.mjs: every failed or warned v13 answer sent back once with its compiler messages; 11 of 11 then compile, 9 clean, $0.18 (bench/REPAIR.md); the README and the Show HN post say so, checked by readme-numbers.
 
 ## 0.35.0 — 2026-12-17 (Long videos today)
