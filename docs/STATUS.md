@@ -55,7 +55,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | 976f5bd |
-| [02-show-it](steps/phase-31/02-show-it.md) | done | HASH |
+| [02-show-it](steps/phase-31/02-show-it.md) | done | c602e56 |
 | [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -69,7 +69,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-31/02-show-it — done (HASH)
+### phase-31/02-show-it — done (c602e56)
 - What exists: the playground's example menu lists countdown (after data-story). AGENTS.md lists no examples (it says not to copy one), so it stays as is.
 - Next step will use: the phase-31 commits for the report. Left: none.
 
