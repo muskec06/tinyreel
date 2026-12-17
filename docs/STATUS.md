@@ -88,7 +88,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-sound-page](steps/phase-65/01-sound-page.md) | done | HASH |
+| [01-sound-page](steps/phase-65/01-sound-page.md) | done | 3de1b32 |
 | [02-phase65-gate](steps/phase-65/02-phase65-gate.md) | pending | |
 
 ## Tried and rejected
@@ -101,7 +101,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-65/01-sound-page — done (HASH)
+### phase-65/01-sound-page — done (3de1b32)
 - What exists: docs/SOUND.md (path of a sound line in five steps; voices, effects, attacks, loudness, cost and speed), linked from README Sound; `soundNumbers()` in tools/readme-numbers.mjs checks its 11 numbers against bench/VOICE-FIDELITY, SFX-FIDELITY, LOUDNESS, DECODE-SPEED and QUALITY.
 - Next step will use: docs/reports, PROJECT.md §5. Left: none.
 
