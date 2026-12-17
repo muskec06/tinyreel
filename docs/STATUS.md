@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-14/03-phase14-gate](steps/phase-14/03-phase14-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13
+**Next step:** [phase-15/01-models-page](steps/phase-15/01-models-page.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14
 
 ## Phases
 
@@ -23,16 +23,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 11 | Voices that fit | 5 | done |
 | 12 | Fewer warnings left | 7 | done |
 | 13 | Silent mistakes | 4 | done |
-| 14 | Fixes in the loop | 3 | active |
-
-## Phase 13 — Silent mistakes
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-never-seen](steps/phase-13/01-never-seen.md) | done | ba70ba4 |
-| [02-say-after](steps/phase-13/02-say-after.md) | done | b585add |
-| [03-eval-v7](steps/phase-13/03-eval-v7.md) | done | f7e2ce2 |
-| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | 36c6100 |
+| 14 | Fixes in the loop | 3 | done |
+| 15 | Show what models make | 3 | active |
 
 ## Phase 14 — Fixes in the loop
 
@@ -40,7 +32,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | 86102ac |
 | [02-voice-lane](steps/phase-14/02-voice-lane.md) | done | 0fc8285 |
-| [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | pending | |
+| [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | done | HASH |
+
+## Phase 15 — Show what models make
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-models-page](steps/phase-15/01-models-page.md) | pending | |
+| [02-claims-check](steps/phase-15/02-claims-check.md) | pending | |
+| [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -53,6 +53,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-14/03-phase14-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-14.md, 0.15.0, phase-15 step files (models-page, claims-check, gate).
+- Next step will use: tools/language-stills.mjs (Pages stills pattern) and tools/share.mjs. Open: release (owner, last).
+
 ### phase-14/02-voice-lane — done (0fc8285)
 - What exists: playground `#lane` + `lane()` (bars from `r.voices[].abs`, red from overlap warnings, click → selectLine); tools/playground-still.mjs checks bars = say lines and the click.
 - Run: `node tools/playground-still.mjs passwords -o /tmp/pg.png` (9 voices). Left: none.
@@ -61,7 +65,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: evals/agent-v4 (9 build-only runs: Haiku, GPT-6.2 Sol, Gemini × request, steps, timeline), AGENT-V4-NOTES.md, bench/AGENT.md section; agent-eval `--plain`, `overlaps` per build.
 - Result: all end clean; 2 runs had 2 overlaps each, fixed in one rebuild by moving times; 1 run used `say +` from the start. No measurable change vs phase 11. Spend $0.25 (total $8.80). README unchanged (result not clear).
 - Left: none.
-
-### phase-13/04-phase13-gate — done (36c6100)
-- What exists: report docs/reports/2026-12-17-phase-13.md, 0.14.0, phase-14 step files (agent-voice-fix, voice-lane, gate).
-- Next step will use: tools/agent-eval.mjs `--dir evals/agent-v4`. Open: release (owner, last).

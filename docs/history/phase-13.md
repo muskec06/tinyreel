@@ -14,3 +14,16 @@
 - What exists: evals/responses/*@v7, EVAL.md, WARNINGS.md, NOTES v7, README eval paragraph (v6 71, v7 72 of 80; total $8.55).
 - Result: 0 of 80 answers use `say +`; overlaps 4 → 6 (noise). Gemini hit the $0.25 cap at 19; one answer run again ($0.02). Spend $0.44.
 - Open: whether agents use `say +` when fixing an overlap (needs an agent run). Left: none.
+
+## Phase 13 — Silent mistakes
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-never-seen](steps/phase-13/01-never-seen.md) | done | ba70ba4 |
+| [02-say-after](steps/phase-13/02-say-after.md) | done | b585add |
+| [03-eval-v7](steps/phase-13/03-eval-v7.md) | done | f7e2ce2 |
+| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | done | 36c6100 |
+
+### phase-13/04-phase13-gate — done (36c6100)
+- What exists: report docs/reports/2026-12-17-phase-13.md, 0.14.0, phase-14 step files (agent-voice-fix, voice-lane, gate).
+- Next step will use: tools/agent-eval.mjs `--dir evals/agent-v4`. Open: release (owner, last).
