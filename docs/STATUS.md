@@ -50,7 +50,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | done | HASH |
+| [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | done | 99810f0 |
 | [02-count-pop](steps/phase-27/02-count-pop.md) | pending | |
 | [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | pending | |
 
@@ -65,7 +65,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-27/01-countdown-digits — done (HASH)
+### phase-27/01-countdown-digits — done (99810f0)
 - What exists: `--effects` in tools/counter-count.mjs (per-value pop, colour, pulse, sound; falling vs rising), evals/COUNTER-NOTES.md "Countdowns".
 - Result: 46 countdowns; a pop on every digit in 28 (61 %), a sound on every digit in 41; 5,718 + 2,254 tokens.
 - Next step will use: `countMotion()` in src/compile.js, EASE.back, ai/SYSTEM_PROMPT.md count row (1,298 tokens). Left: none.
