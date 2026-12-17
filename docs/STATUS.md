@@ -74,7 +74,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-sfx-fidelity](steps/phase-56/01-sfx-fidelity.md) | done | 98ca383 |
 | [02-sfx-fix](steps/phase-56/02-sfx-fix.md) | done | 736f831 |
-| [03-phase56-gate](steps/phase-56/03-phase56-gate.md) | done | HASH |
+| [03-phase56-gate](steps/phase-56/03-phase56-gate.md) | done | 6d0fdd0 |
 
 ## Phase 57 — Notes and a listening pack
 
@@ -94,7 +94,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-56/03-phase56-gate — done (HASH)
+### phase-56/03-phase56-gate — done (6d0fdd0)
 - What exists: report docs/reports/2026-12-17-phase-56.md, 0.57.0, phase-57 step files (tone/notes setting; listening pack; gate).
 - Next step will use: tools/sfx-fidelity.mjs (`sounds`, `run`), the encodeTrack call in src/compile.js, PRESETS. Left: none.
 
