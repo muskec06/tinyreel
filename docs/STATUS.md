@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-25/03-phase25-gate](steps/phase-25/03-phase25-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
+**Next step:** [phase-26/01-overlap-causes](steps/phase-26/01-overlap-causes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
 
 ## Phases
 
@@ -34,15 +34,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 22 | The note, checked offline | 3 | done |
 | 23 | The note, live | 2 | done |
 | 24 | Numbers that count | 3 | done |
-| 25 | Counting, measured | 3 | active |
-
-## Phase 24 — Numbers that count
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-counter-count](steps/phase-24/01-counter-count.md) | done | 0ae2f3f |
-| [02-count-motion](steps/phase-24/02-count-motion.md) | done | 960acb3 |
-| [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | done | 915a8bf |
+| 25 | Counting, measured | 3 | done |
+| 26 | Voices that wait their turn | 3 | active |
 
 ## Phase 25 — Counting, measured
 
@@ -50,7 +43,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-eval-v10](steps/phase-25/01-eval-v10.md) | done | 9978770 |
 | [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | skipped | 0494d25 |
-| [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | pending | |
+| [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | done | HASH |
+
+## Phase 26 — Voices that wait their turn
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | pending | |
+| [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | pending | |
+| [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -63,6 +64,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-25/03-phase25-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-25.md, 0.26.0, phase-26 step files (voice-overlap causes, one fix if it covers most, gate).
+- Next step will use: bench/WARNINGS.md (voice-overlap), tools/warning-counts.mjs `answers()`, src/compile.js voice timing (D-043). Left: none.
+
 ### phase-25/02-stacked-warning — skipped (0494d25)
 - Why: 0 answers show stacked numbers at once once scale and parts are read (01); covered-text already warns on that case. D-059.
 - Left: none.
@@ -72,7 +77,3 @@ States: pending · partial · done · skipped · deferred
 - Result: clean 65 of 80 (v9 71; Gemini 18 → 12, its usual range); `count` in all 4 progress answers (2,167 → 850 tokens), countdowns still stacked. Spend $0.43.
 - Correction: "10 answers show two numbers at once" (phase 24) was a tool error; it is 0, and covered-text already warns on stacked texts that show at once → 02 has no case.
 - Next step will use: 02 skipped with these counts. Left: none.
-
-### phase-24/03-phase24-gate — done (915a8bf)
-- What exists: report docs/reports/2026-12-17-phase-24.md, 0.25.0, phase-25 step files (eval v10, stacked-text warning, gate); launch texts carry the refreshed bench numbers.
-- Next step will use: tools/eval.mjs (`--live --tag v10`), tools/counter-count.mjs, tools/models-page.mjs `TAG`. Left: none.

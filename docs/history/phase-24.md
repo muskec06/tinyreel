@@ -9,3 +9,7 @@
 - What exists: `count id t0..t1 a..b [step=]` (`countMotion()` in src/compile.js: values as stacked tspans under a one-line clip, one steps() keyframe), prompt row (1,297 tokens), LANGUAGE.md section, playground help, data-story "+100%", test, D-058.
 - Result: one line replaces 74 answers' stacks of texts (3.2 % of answer tokens).
 - Next step will use: phase report; a later eval (live) would show whether models use `count`. Open: stacked texts at one place still not warned. Left: none.
+
+### phase-24/03-phase24-gate — done (915a8bf)
+- What exists: report docs/reports/2026-12-17-phase-24.md, 0.25.0, phase-25 step files (eval v10, stacked-text warning, gate); launch texts carry the refreshed bench numbers.
+- Next step will use: tools/eval.mjs (`--live --tag v10`), tools/counter-count.mjs, tools/models-page.mjs `TAG`. Left: none.

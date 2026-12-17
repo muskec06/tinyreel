@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.26.0 — 2026-12-17 (Counting, measured)
 - Eval v10 ($0.43, evals/NOTES.md): with `count` in the prompt, all four progress bars use it (2,167 → 850 tokens); countdowns still stack digits that each pop in. 65 of 80 without warnings (v9 71): Gemini back at its usual 12 of 20 from v9's 18; nothing traced to the cut phrases. docs/MODELS.md shows v10.
 - Fix: tools/counter-count.mjs read visibility as the compiler does (each `scale` holds its first value; texts in different parts never pair), and counts only fade/show/hide lines as saved. Two numbers at once: 0 answers, not 10; README, notes and D-058 corrected.
 
