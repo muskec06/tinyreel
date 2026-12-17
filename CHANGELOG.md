@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.40.0 — 2026-12-17 (Calm by request)
 - tools/svg-check.mjs also checks the committed gallery: role and title on every SVG, a description where there is a voice, the reduced-motion rule on every preview (38 files, all pass).
 - Preview SVGs (`--preview`, the silent loops in the README) hold the poster frame under `prefers-reduced-motion: reduce`.
 

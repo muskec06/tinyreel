@@ -9,3 +9,7 @@
 - What exists: attachPlayer: Space/Enter play-pause, Left/Right seek 2 s (restarting sound when playing), `aria-roledescription="video"`, `aria-keyshortcuts`; test/player.test.js in headless Chrome (skips without one). Player still 8 KB; gallery and bench rows rebuilt (+0.5 KB).
 - Decision: no separate button role: inside `role="img"` children are hidden from screen readers, so the root carries the name (title), the role description and the keys.
 - Left: none.
+
+### phase-38/03-phase38-gate — done (79a3ee1)
+- What exists: report docs/reports/2026-12-17-phase-38.md, 0.39.0, phase-39 step files (previews hold still under reduced motion; svg-check keeps the gallery named and described; gate).
+- Next step will use: `opts.preview` in src/compile.js (the `base` CSS), tools/svg-check.mjs. Left: none.

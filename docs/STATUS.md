@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-39/03-phase39-gate](steps/phase-39/03-phase39-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38
+**Next step:** [phase-40/01-vtt](steps/phase-40/01-vtt.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39
 
 ## Phases
 
@@ -48,15 +48,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 36 | Warnings that say where | 3 | done |
 | 37 | Write, check, fix | 3 | done |
 | 38 | Readable without eyes | 3 | done |
-| 39 | Calm by request | 3 | active |
-
-## Phase 38 — Readable without eyes
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-svg-title](steps/phase-38/01-svg-title.md) | done | 5304476 |
-| [02-player-keys](steps/phase-38/02-player-keys.md) | done | 587f140 |
-| [03-phase38-gate](steps/phase-38/03-phase38-gate.md) | done | 79a3ee1 |
+| 39 | Calm by request | 3 | done |
+| 40 | Captions travel | 3 | active |
 
 ## Phase 39 — Calm by request
 
@@ -64,7 +57,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | done | a162e3d |
 | [02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) | done | 84eb048 |
-| [03-phase39-gate](steps/phase-39/03-phase39-gate.md) | pending | |
+| [03-phase39-gate](steps/phase-39/03-phase39-gate.md) | done | HASH |
+
+## Phase 40 — Captions travel
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-vtt](steps/phase-40/01-vtt.md) | pending | |
+| [02-render-vtt](steps/phase-40/02-render-vtt.md) | pending | |
+| [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -78,6 +79,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-39/03-phase39-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-39.md, 0.40.0, phase-40 step files (subtitles as WebVTT from the compiled SVG; a .vtt beside every MP4; gate).
+- Next step will use: the subtitle `<g class="a sub">` markup in src/compile.js, bin/tinyreel.js commands, tools/render.mjs. Left: none.
+
 ### phase-39/02-svg-check-a11y — done (84eb048)
 - What exists: `a11yMissing()` in tools/svg-check.mjs; check.sh's svg-check now fails a gallery SVG without role/title, a voiced one without a description, a preview without the reduced-motion rule (38 files pass). Test in test/eval.test.js.
 - Next step will use: the phase-39 commits for the report. Left: none.
@@ -86,7 +91,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: `--preview` CSS adds `@media (prefers-reduced-motion:reduce)` that pauses `.a` at the poster time (negative delay). Checked in headless Chrome with reduced motion emulated: hello's preview holds its poster frame, the normal one moves. Previews in docs/gallery rebuilt.
 - Next step will use: tools/svg-check.mjs for the gallery checks.
 - Run: `node --test test/compile.test.js`. Left: none.
-
-### phase-38/03-phase38-gate — done (79a3ee1)
-- What exists: report docs/reports/2026-12-17-phase-38.md, 0.39.0, phase-39 step files (previews hold still under reduced motion; svg-check keeps the gallery named and described; gate).
-- Next step will use: `opts.preview` in src/compile.js (the `base` CSS), tools/svg-check.mjs. Left: none.
