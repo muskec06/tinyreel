@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Errors show a line that works: every command has one example line (`EXAMPLE` in src/parse.js, each tested to compile), and the common errors (unknown id, bad number or time, missing arguments, x,y pair, WxH size, unclosed quote, bad id) end with `e.g. …`. In the fuzz, 99 % of errors that name their line now show the expected form (3 % before); bench/FUZZ.md groups them by kind.
 
 ## 0.72.0 — 2026-12-17 (Errors that always name a line)
 - Every broken line the fuzz found now fails with an error that names its line and what is expected: a reel length of 0 or less, a `pulse` period under 0.05 s (it hung the compiler), a tone length or note step of 0 or less (or over 60 s), a bpm outside 20–400, a bad note name. bench/FUZZ.md: 0 crashes, 0 hangs in 5,777 broken scenes.

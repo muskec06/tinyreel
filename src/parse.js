@@ -6,6 +6,18 @@
 export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart'];
 export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type', 'count'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
+/** One line that compiles, per command: error messages show it as the expected form. */
+export const EXAMPLE = {
+  rect: 'rect box 20,20 120x60 fill=#38bdf8', circle: 'circle dot 160,90 20 fill=#f43f5e', ellipse: 'ellipse e 160,90 60,30',
+  line: 'line l 20,90 300,90 stroke=#ffffff', path: 'path p "M20 90 L300 90" stroke=#ffffff', poly: 'poly tri 20,150 80,40 140,150',
+  text: 'text t 160,40 "Hello"', code: 'code c 20,20 "let x = 1"', icon: 'icon i 160,90 star size=48', image: 'image img 20,20 120x80 logo.png',
+  shot: 'shot s 20,20 320x180 atom.shot.svg', chart: 'chart q 20,20 280x140 bars 1,2,3',
+  move: 'move box 0s..1s to=100,0', fade: 'fade box 0s..0.5s', scale: 'scale box 0s..0.5s 0..1', spin: 'spin box 0s..2s 360',
+  color: 'color box 1s..2s #38bdf8>#f43f5e', pulse: 'pulse box 0s..3s period=0.8s', draw: 'draw p 0s..1s', show: 'show box 1s', hide: 'hide box 2s',
+  type: 'type c 0s..2s', count: 'count t 0s..2s 0..100',
+  say: 'say 0.5s "Hello."', sfx: 'sfx 1s click', tone: 'tone 1s C4+E4+G4 0.5s', notes: 'notes 1s C5,E5,G5 0.2s', drums: 'drums 0s..2s "khsh" bpm=120', clip: 'clip 0s intro.wav',
+  sub: 'sub 1s..3s "A caption"',
+};
 
 function tokenize(line, ln) {
   const out = [];
@@ -16,18 +28,18 @@ function tokenize(line, ln) {
     const val = m[2] !== undefined ? m[2].replace(/\\"/g, '"') : m[3];
     out.push(m[1] ? { key: m[1], val } : { val, quoted: m[2] !== undefined });
   }
-  if (/"/.test(line) && (line.match(/(?<!\\)"/g) || []).length % 2) throw new Error(`line ${ln}: unclosed quote`);
+  if (/"/.test(line) && (line.match(/(?<!\\)"/g) || []).length % 2) throw new Error(`line ${ln}: unclosed quote: text goes between two quotes, e.g. text t 160,40 "Hello"`);
   return out;
 }
 
 export const num = (s, ln, what = 'number') => {
   const v = parseFloat(String(s).replace(/s$/, ''));
-  if (!Number.isFinite(v)) throw new Error(`line ${ln}: bad ${what} "${s}"`);
+  if (!Number.isFinite(v)) throw new Error(`line ${ln}: bad ${what} "${s}", e.g. ${{ time: '1.5s', duration: '8s', length: '8s' }[what] ?? '12'}`);
   return v;
 };
 export const pair = (s, ln, sep = ',') => {
   const p = String(s).split(sep);
-  if (p.length !== 2) throw new Error(`line ${ln}: expected a${sep === 'x' ? ' WxH size' : 'n x,y pair'}, got "${s}"`);
+  if (p.length !== 2) throw new Error(`line ${ln}: expected a${sep === 'x' ? ' WxH size, e.g. 120x60' : 'n x,y pair, e.g. 120,80'}, got "${s}"`);
   return p.map((v) => num(v, ln));
 };
 export const span = (s, ln) => {
@@ -114,7 +126,7 @@ export function parse(src) {
     if (!line) return;
     const toks = tokenize(line, ln), cmd = toks[0].val, pos = [], kw = {};
     for (const t of toks.slice(1)) (t.key ? (kw[t.key] = t.val) : pos.push(t.val));
-    const need = (n, usage) => { if (pos.length < n) throw new Error(`line ${ln}: ${cmd} needs ${usage}`); };
+    const need = (n, usage) => { if (pos.length < n) throw new Error(`line ${ln}: ${cmd} needs ${usage}${EXAMPLE[cmd] ? `, e.g. ${EXAMPLE[cmd]}` : ''}`); };
     if (cmd === 'reel') {
       need(2, 'WxH and a duration, e.g. reel 640x360 6s');
       const [w, h] = pair(pos[0], ln, 'x');
@@ -130,7 +142,7 @@ export function parse(src) {
     } else if (SHAPES.includes(cmd)) {
       need(2, 'an id and a position');
       const u = pos[0];
-      if (!/^[A-Za-z_][\w-]*$/.test(u)) throw new Error(`line ${ln}: bad id "${u}"`);
+      if (!/^[A-Za-z_][\w-]*$/.test(u)) throw new Error(`line ${ln}: bad id "${u}": an id is a word written before the position, e.g. ${EXAMPLE[cmd]}`);
       // an id from an earlier part may be used again in a later part: it names the new shape from here on
       let id = u;
       if (ids.has(alias.get(u) ?? u)) {
@@ -190,6 +202,6 @@ export function parse(src) {
     if (p.t0 > 0) motions.push({ kind: 'show', id, args: [`${p.t0}s`], kw: {}, ln: p.ln, part: true });
     if (p !== parts.at(-1) || p.t0 + p.len < scene.dur - 1e-6) motions.push({ kind: 'hide', id, args: [`${r6(p.t0 + p.len)}s`], kw: {}, ln: p.ln, part: true });
   }
-  for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}"`);
+  for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}": write the shape first, e.g. rect ${/^[A-Za-z_][\w-]*$/.test(m.id) ? m.id : 'box'} 20,20 120x60${ids.size ? ` (ids so far: ${[...ids].filter((i) => !i.startsWith('_')).slice(0, 8).join(', ')})` : ''}`);
   return { scene, objects, motions, sounds, subs, parts, warnings };
 }

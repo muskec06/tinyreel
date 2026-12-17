@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-72/01-error-examples](steps/phase-72/01-error-examples.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-72/02-phase72-gate](steps/phase-72/02-phase72-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71
 
 ## Phases
@@ -95,7 +95,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-error-examples](steps/phase-72/01-error-examples.md) | pending | |
+| [01-error-examples](steps/phase-72/01-error-examples.md) | done | HASH |
 | [02-phase72-gate](steps/phase-72/02-phase72-gate.md) | pending | |
 
 ## Tried and rejected
@@ -108,6 +108,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-72/01-error-examples — done (HASH)
+- What exists: `EXAMPLE` (one working line per command) in src/parse.js; `need`, `num`, `pair`, unclosed quote, bad id and unknown id errors end with `e.g. …`; bench/FUZZ.md has "Errors that name their line, by kind".
+- Fuzz: 2550 errors in 56 kinds, 99 % show the expected form (was 3 %); still 0 crash, 0 hang. Test: every example line parses and compiles.
+- Run: `node tools/fuzz.mjs --write` · Next step will use: FUZZ.md numbers for the gate report.
+- Decision: examples live next to the command lists so the parser and the docs can share them. Left: none.
+
 ### phase-71/03-phase71-gate — done (7073f73)
 - What exists: report docs/reports/2026-12-17-phase-71.md, 0.72.0, phase-72 step files (error kinds and examples; gate).
 - Next step will use: tools/fuzz.mjs (`fuzz` returns counts; extend with named-error kinds), `num`/`span`/`pair` in src/parse.js, error sites in src/compile.js. Left: none.
@@ -116,8 +122,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: line-naming checks for reel length, pulse period (≥ 0.05 s), tone length / note step (0 < x ≤ 60 s), bpm (20–400); synth errors (bad note) get their line (`synthPcm` wraps `synthLine`). Test with one case per class; a fuzz test on countdown.reel (0 crashes, 0 hangs).
 - Numbers: bench/FUZZ.md 5,777 broken scenes: 24 crashes + 15 hangs → 0; 2,550 name their line.
 - Left: none.
-
-### phase-71/01-fuzz — done (4ee20a5)
-- What exists: tools/fuzz.mjs (`mutations`, `fuzz`, `handWritten`; each compile in a worker with 5 s and 512 MB, so hangs are counted; `--list`), bench/FUZZ.md.
-- Numbers: 5,777 broken scenes: 2,504 compile, 728 with warnings, 2,506 name their line, 24 crash, 15 hang (4 kinds: negative pulse period hangs; negative reel length → TypeError 'ln'; bad note name without a line; negative notes/tone length → RangeError).
-- Next step will use: the kinds above; src/compile.js `motionCss` (pulse), `synthPcm`, src/synth.js `noteHz`, src/parse.js reel line. Left: none.

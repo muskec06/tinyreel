@@ -165,3 +165,22 @@ test('a motion span that ends before it starts is an error that shows the right 
   const { compile } = await import('../src/index.js');
   await assert.rejects(compile('reel 320x180 8s\ncircle a 10,10 5\npulse a 2s..2s', { voice: null }), /line 3: pulse needs a span that lasts, e\.g\. 2s\.\.4s/);
 });
+
+test('every example an error shows is a line that parses and compiles', async () => {
+  const { EXAMPLE } = await import('../src/parse.js');
+  const { compile } = await import('../src/index.js');
+  const holder = { draw: 'path p "M20 90 L300 90"', type: 'code c 20,20 "let x = 1"', count: 'text t 160,40 "0"' };
+  const needsFile = new Set(['image', 'shot', 'clip']);
+  for (const [cmd, line] of Object.entries(EXAMPLE)) {
+    assert.ok(line.startsWith(`${cmd} `), cmd);
+    const head = /^(move|fade|scale|spin|color|pulse|draw|show|hide|type|count)$/.test(cmd) ? `${holder[cmd] ?? 'rect box 20,20 120x60'}\n` : '';
+    const src = `reel 320x180 4s\n${head}${line}\n`;
+    const model = parse(src);
+    assert.ok(model, cmd);
+    if (!needsFile.has(cmd) && cmd !== 'say') await compile(src);
+  }
+  assert.throws(() => parse('reel 320x180 4s\nfade box 1s..2s\n'), /no object "box": write the shape first, e\.g\. rect box/);
+  assert.throws(() => parse('reel 320x180 4s\nfade box\n'), /fade needs .*, e\.g\. fade box 0s\.\.0\.5s/);
+  await assert.rejects(compile('reel 320x180 4s\ncircle dot 160 20\n'), /e\.g\. 120,80/);
+  assert.throws(() => parse('reel 320x180 4s\ntext t 1,2 "Hi\n'), /unclosed quote: .*e\.g\./);
+});
