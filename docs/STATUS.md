@@ -68,7 +68,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-player-strip](steps/phase-45/01-player-strip.md) | done | HASH |
+| [01-player-strip](steps/phase-45/01-player-strip.md) | done | 1aad862 |
 | [02-player-numbers](steps/phase-45/02-player-numbers.md) | pending | |
 | [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | pending | |
 
@@ -84,7 +84,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-45/01-player-strip — done (HASH)
+### phase-45/01-player-strip — done (1aad862)
 - What exists: `runtimeSource()` embeds attachPlayer/decodeModel/domToModel through `lean()` (no comment-only lines, no indentation): player 8.3 → 7.5 KB per SVG; gallery rebuilt; player, playground and compile tests pass. A test keeps template literals on one line each.
 - README and launch posts now say "7 KB player" (readme-numbers already checked it; it now picks "A"/"An"). Next step will use: tools/readme-numbers.mjs, bench/ for any other player-size mention. Left: none.
 
