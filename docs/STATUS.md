@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-never-seen](steps/phase-13/01-never-seen.md) | done | HASH |
+| [01-never-seen](steps/phase-13/01-never-seen.md) | done | ba70ba4 |
 | [02-say-after](steps/phase-13/02-say-after.md) | pending | |
 | [03-eval-v7](steps/phase-13/03-eval-v7.md) | pending | |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
@@ -55,7 +55,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-13/01-never-seen — done (HASH)
+### phase-13/01-never-seen — done (ba70ba4)
 - What exists: `showing(ast, chains)` per-shape levels; `neverSeen()` warning (kind `never-seen` in warning-counts); `opacityChains()` makes fade/show/hide on one id one timeline (D-048, replaces D-046/D-047); parse marks part transition fades `part: true`.
 - Result: never-seen 26 → 4 answers, empty poster 4 → 2; gallery bytes changed (one animation less per fade-in/out shape), stills match. Prompt line 40 rewritten (1,299 tokens).
 - Left: none.
