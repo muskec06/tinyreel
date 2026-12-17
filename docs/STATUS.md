@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-note-replay](steps/phase-22/01-note-replay.md) | done | 96f2c95 |
 | [02-note-threshold](steps/phase-22/02-note-threshold.md) | skipped | 48dd0c1 |
-| [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | done | HASH |
+| [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | done | d47a631 |
 
 ## Phase 23 — The note, live
 
@@ -60,7 +60,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-22/03-phase22-gate — done (HASH)
+### phase-22/03-phase22-gate — done (d47a631)
 - What exists: report docs/reports/2026-12-17-phase-22.md, 0.23.0, phase-23 step files (live re-runs with the note, gate).
 - Next step will use: tools/agent-eval.mjs `--plain --dir evals/agent-v6b`, tools/agent-judge.mjs. Open: 01 needs OpenRouter credit (owner). Left: none.
 
