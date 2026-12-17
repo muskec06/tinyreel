@@ -61,7 +61,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-loop-number](steps/phase-37/01-loop-number.md) | done | 84b83e0 |
-| [02-models-v13](steps/phase-37/02-models-v13.md) | done | HASH |
+| [02-models-v13](steps/phase-37/02-models-v13.md) | done | cee29b0 |
 | [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -76,7 +76,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-37/02-models-v13 — done (HASH)
+### phase-37/02-models-v13 — done (cee29b0)
 - What exists: tools/models-page.mjs on v13; answers that one repair made clean (4) get a "fixed in one round" still and playground link; the Pages stills step renders them too (checked locally: 82 stills). README link says v13.
 - Next step will use: the phase-37 commits for the report. Left: none.
 
