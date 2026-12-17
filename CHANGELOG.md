@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.81.0 — 2026-12-17 (Playground fixes you can undo)
 - Playground: a fix edits only its line through the browser's text input, so Ctrl+Z takes it back; Alt+Enter applies the fix for the cursor's line; each problem in the list is focusable and Enter selects its line. tools/playground-still.mjs checks the key and the undo.
 
 ## 0.80.0 — 2026-12-17 (Every word documented)
