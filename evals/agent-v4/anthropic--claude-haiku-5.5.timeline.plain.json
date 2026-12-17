@@ -1,0 +1,17 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "timeline",
+ "still": false,
+ "turns": 5,
+ "cost": 0.00349,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  2,
+  0
+ ],
+ "reel": "reel 640x360 12s bg=#0e1726 poster=11\nline axis 80,170 560,170 stroke=#3a4a6b width=4 cap=round\ndraw axis 0s..1s\ncircle d1 160,170 12 fill=#4fc3f7\ncircle d2 320,170 12 fill=#4fc3f7\ncircle d3 480,170 12 fill=#4fc3f7\ntext y1 160,120 \"2020\" size=26 weight=700 anchor=middle fill=#ffffff\ntext y2 320,120 \"2022\" size=26 weight=700 anchor=middle fill=#ffffff\ntext y3 480,120 \"2024\" size=26 weight=700 anchor=middle fill=#ffffff\ntext l1 160,210 \"Project started\" size=18 anchor=middle fill=#cfd8e3\ntext l2 320,210 \"Version 2 launched\" size=18 anchor=middle fill=#cfd8e3\ntext l3 480,210 \"Major update\" size=18 anchor=middle fill=#cfd8e3\nscale d1 1s..1.4s 0..1 ease=back\nfade y1 1s..1.5s\nfade l1 1.2s..1.7s\nscale d2 4s..4.4s 0..1 ease=back\nfade y2 4s..4.5s\nfade l2 4.2s..4.7s\nscale d3 7s..7.4s 0..1 ease=back\nfade y3 7s..7.5s\nfade l3 7.2s..7.7s\nsay 1s \"2020: the project started.\"\nsay 4.3s \"In 2022, version 2 launched.\"\nsay 7.6s \"In 2024, a major update followed.\""
+}

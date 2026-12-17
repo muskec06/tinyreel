@@ -1,0 +1,16 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "steps",
+ "still": false,
+ "turns": 3,
+ "cost": 0.01529,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "reel": "reel 640x360 9s bg=#0e1726 poster=5\ntext label 320,64 \"GETTING STARTED\" size=15 weight=700 anchor=middle fill=#91a6c4\nrect card1 80,95 480x178 r=20 fill=#192941 stroke=#324968 width=1\ncircle badge1 140,184 29 fill=#b9adff in=card1\ntext num1 140,193 \"1\" size=25 weight=700 anchor=middle fill=#171d36 in=card1\ntext title1 192,175 \"Create your account\" size=29 weight=700 fill=#f4f7ff in=card1\ntext subtitle1 192,212 \"Sign up with your email.\" size=19 fill=#b9c7de in=card1\nrect card2 80,95 480x178 r=20 fill=#192941 stroke=#324968 width=1\ncircle badge2 140,184 29 fill=#b9adff in=card2\ntext num2 140,193 \"2\" size=25 weight=700 anchor=middle fill=#171d36 in=card2\ntext title2 192,175 \"Set up your profile\" size=29 weight=700 fill=#f4f7ff in=card2\ntext subtitle2 192,212 \"Add your name and photo.\" size=19 fill=#b9c7de in=card2\nrect card3 80,95 480x178 r=20 fill=#192941 stroke=#324968 width=1\ncircle badge3 140,184 29 fill=#b9adff in=card3\ntext num3 140,193 \"3\" size=25 weight=700 anchor=middle fill=#171d36 in=card3\ntext title3 192,175 \"Take a quick tour\" size=29 weight=700 fill=#f4f7ff in=card3\ntext subtitle3 192,212 \"See where to find the essentials.\" size=19 fill=#b9c7de in=card3\nrect track 266,300 108x5 r=2.5 fill=#324968\nrect progress1 266,300 32x5 r=2.5 fill=#b9adff\nrect progress2 304,300 32x5 r=2.5 fill=#b9adff\nrect progress3 342,300 32x5 r=2.5 fill=#b9adff\nfade card1 0s..0.4s 0..1\nmove card1 0s..0.45s from=0,15 ease=out\nfade card1 2.75s..3s 1..0\nfade card2 3s..3.4s 0..1\nmove card2 3s..3.45s from=0,15 ease=out\nfade card2 5.75s..6s 1..0\nfade card3 6s..6.4s 0..1\nmove card3 6s..6.45s from=0,15 ease=out\nfade progress1 0s..0.4s 0..1\nfade progress2 3s..3.4s 0..1\nfade progress3 6s..6.4s 0..1"
+}

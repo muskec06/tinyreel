@@ -50,3 +50,15 @@ Runs $0.61, judging $0.05. One Gemini build-only run never built (12 turns, no s
 Build-only runs now score 4.38 against 4.04 with frames (phase 9: 3.56 and 4.22). That gap is mostly run-to-run variation: this time GPT-6.2 Sol did not place its titles at a margin, so the compiler's anchor fix did not fire in any run; voices were moved or the reel lengthened in two GPT runs. With three runs per cell, read the table as a direction.
 
 The cleaner test of the compiler alone: phase 9's three GPT-6.2 Sol build-only scenes (judged 2.67 each, titles cut off) compiled with today's compiler and judged again with the same judge: 4.67, 5 and 4, mean 4.56, the same as GPT with frames in phase 9 (4.56), with no extra turns ($0.01).
+
+## Phase 14 runs on voice-heavy briefs (evals/agent-v4/)
+
+Build only, briefs request, steps and timeline; each run records the voice overlaps of every build (warnings now list every voice's real times and suggest `say +0.2s`).
+
+| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | build only | 3 | 3 | 0.00 | 4.3 | 0 | $0.0034 |
+| google/gemini-3.8-flash | build only | 3 | 3 | 0.00 | 9.3 | 0 | $0.0632 |
+| openai/gpt-6.2-sol | build only | 3 | 3 | 0.00 | 3.0 | 0 | $0.0153 |
+
+Nine runs, $0.25. Every run ended with a built scene and no warnings. Two runs had voice overlaps in their first build, both on the timeline brief (Claude Haiku 5.5 and Gemini 3.8 Flash, 2 overlaps each); both fixed them in one rebuild by moving the start times the warning named, not with `say +`. Gemini 3.8 Flash wrote `say +` in its first build of the request brief (2 lines), after reading the guide. Baseline (phase 11, same briefs where they exist): Haiku's timeline run also needed 2 builds. With so few overlaps in agent runs, the voice times line and the `say +` hint show no measurable change in builds; the overlap warning was already enough to fix them in one step.

@@ -1,0 +1,16 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "steps",
+ "still": false,
+ "turns": 3,
+ "cost": 0.00173,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "reel": "reel 640x360 10s bg=#0e1726 poster=3 sub=words\nrect c1 60,100 160x150 r=14 fill=#1d2b4a\ntext n1 140,150 \"1\" size=34 weight=700 anchor=middle fill=#7dd3fc in=c1\ntext h1 140,200 \"Sign up\" size=18 weight=700 anchor=middle fill=#ffffff in=c1\ntext s1 140,228 \"Create your account\" size=13 anchor=middle fill=#94a3b8 in=c1\nrect c2 240,100 160x150 r=14 fill=#1d2b4a\ntext n2 320,150 \"2\" size=34 weight=700 anchor=middle fill=#7dd3fc in=c2\ntext h2 320,200 \"Personalize\" size=18 weight=700 anchor=middle fill=#ffffff in=c2\ntext s2 320,228 \"Pick the topics you like\" size=13 anchor=middle fill=#94a3b8 in=c2\nrect c3 420,100 160x150 r=14 fill=#1d2b4a\ntext n3 500,150 \"3\" size=34 weight=700 anchor=middle fill=#7dd3fc in=c3\ntext h3 500,200 \"Invite\" size=18 weight=700 anchor=middle fill=#ffffff in=c3\ntext s3 500,228 \"Bring your team along\" size=13 anchor=middle fill=#94a3b8 in=c3\nmove c1 0.5s..1.2s from=0,30\nfade c1 0.5s..1.0s\nmove c2 3.5s..4.2s from=0,30\nfade c2 3.5s..4.0s\nmove c3 6.5s..7.2s from=0,30\nfade c3 6.5s..7.0s\nsay 0.6s \"Step one: sign up with your email.\"\nsay 3.6s \"Step two: pick the topics you like.\"\nsay 6.6s \"Step three: invite your team.\""
+}

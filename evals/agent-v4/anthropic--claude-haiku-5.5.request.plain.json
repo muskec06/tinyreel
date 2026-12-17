@@ -1,0 +1,16 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": false,
+ "turns": 5,
+ "cost": 0.00508,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "reel": "reel 640x360 8s bg=#0e1726 audio=speech\nline l1 160,135 290,135 stroke=#4a5d80 width=3\nline l2 355,135 495,135 stroke=#4a5d80 width=3\nline l3 495,165 355,165 stroke=#4a5d80 width=3\nline l4 290,165 160,165 stroke=#4a5d80 width=3\nicon user 110,150 user size=56 stroke=#e6edf7\nicon server 320,150 server size=56 stroke=#e6edf7\nicon database 530,150 database size=56 stroke=#e6edf7\ntext tu 110,230 \"User\" size=16 fill=#e6edf7 anchor=middle\ntext ts 320,230 \"Server\" size=16 fill=#e6edf7 anchor=middle\ntext td 530,230 \"Database\" size=16 fill=#e6edf7 anchor=middle\nfade server 2.2s..2.6s\nfade database 4.4s..4.8s\nfade ts 2.2s..2.6s\nfade td 4.4s..4.8s\ncircle p1 160,135 6 fill=#f5b942\ncircle p2 355,135 6 fill=#f5b942\ncircle p3 495,165 6 fill=#7fd1ae\ncircle p4 355,165 6 fill=#7fd1ae\nhide p2 0s\nhide p3 0s\nhide p4 0s\nshow p2 3.4s\nshow p3 5.0s\nshow p4 5.8s\nmove p1 1.2s..2.2s from=0,0 to=130,0\nmove p2 3.4s..4.4s from=0,0 to=130,0\nmove p3 5.0s..5.8s from=0,0 to=-140,0\nmove p4 5.8s..6.8s from=0,0 to=-200,0\nhide p1 2.2s\nhide p2 4.4s\nhide p3 5.8s\nhide p4 6.8s\nsay 0.3s \"A user's request goes to a server, then to a database and back.\""
+}

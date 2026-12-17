@@ -1,0 +1,17 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "steps",
+ "still": false,
+ "turns": 12,
+ "cost": 0.07928,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "reel": "reel 640x360 3s bg=#0e1726\nrect card1 35,85 170x195 r=16 fill=#141e33\nicon ic1 120,130 user size=32 stroke=#3b82f6 in=card1\nmove card1 0s..0.8s from=0,30\nfade card1 0s..0.5s"
+}

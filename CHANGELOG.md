@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Agent eval v4 (evals/agent-v4, bench/AGENT.md): three voice-heavy briefs, three models, build only, $0.25. All nine runs ended without warnings; the two with overlaps fixed them in one rebuild. `tools/agent-eval.mjs --plain` and per-build overlap counts.
+
 ## 0.14.0 — 2026-12-17 (Silent mistakes)
 - Eval v7 (four models, 20 briefs, $0.44): 72 of 80 without warnings (v6 re-scored 71). No one-pass answer used `say +`; the overlap warning suggests it for fixes.
 - `say +0.3s "…"` starts a voice 0.3 s after the voice before it ends (in a part, never before the part), so lines cannot overlap whatever their real length or language. Of 83 overlapping voices in saved answers, 40 started at no motion and could use it. The overlap warning suggests it. Prompt: the line on voices names it; the easing default and "end before the reel" went to stay under 1,300 tokens.

@@ -1,0 +1,16 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "timeline",
+ "still": false,
+ "turns": 3,
+ "cost": 0.01031,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "reel": "reel 640x360 6s bg=#101a2b poster=4.5\ntext heading 320,92 \"Timeline\" anchor=middle size=36 weight=700 fill=#f3f7ff\nline track 120,180 520,180 stroke=#526684 width=3 cap=round\ndraw track 0.15s..0.65s\ncircle dot20 120,180 9 fill=#65e4cf\ncircle dot22 320,180 9 fill=#65e4cf\ncircle dot24 520,180 9 fill=#65e4cf\ntext year20 120,226 \"2020\" anchor=middle size=24 weight=700 fill=#f3f7ff\ntext year22 320,226 \"2022\" anchor=middle size=24 weight=700 fill=#f3f7ff\ntext year24 520,226 \"2024\" anchor=middle size=24 weight=700 fill=#f3f7ff\nfade dot20,year20 0.8s..1.15s\nfade dot22,year22 2.0s..2.35s\nfade dot24,year24 3.2s..3.55s\nscale dot20 0.8s..1.15s 0..1 ease=back\nscale dot22 2.0s..2.35s 0..1 ease=back\nscale dot24 3.2s..3.55s 0..1 ease=back"
+}

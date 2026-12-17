@@ -1,0 +1,16 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "request",
+ "still": false,
+ "turns": 3,
+ "cost": 0.02017,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "reel": "reel 640x360 8s bg=#101827 poster=3.1 audio=speech\ntext title 320,62 \"The request round trip\" size=30 weight=700 anchor=middle fill=#f8fafc\nline rail1 170,166 266,166 stroke=#51627a width=2 dash=4,6\nline rail2 374,166 470,166 stroke=#51627a width=2 dash=4,6\nrect usercard 62,112 108x108 r=19 fill=#1d2a40 stroke=#344860 width=2\nrect servercard 266,112 108x108 r=19 fill=#1d2a40 stroke=#344860 width=2\nrect dbcard 470,112 108x108 r=19 fill=#1d2a40 stroke=#344860 width=2\nicon person 116,166 user size=52 stroke=#f1f5f9\nicon host 320,166 server size=52 stroke=#f1f5f9\nicon store 524,166 database size=52 stroke=#f1f5f9\ntext ul 116,250 \"User\" size=17 weight=700 anchor=middle fill=#dbeafe\ntext sl 320,250 \"Server\" size=17 weight=700 anchor=middle fill=#dbeafe\ntext dl 524,250 \"Database\" size=17 weight=700 anchor=middle fill=#dbeafe\ncircle request1 180,166 13 fill=#66e5fa\npath tip1 \"M177 161 L182 166 L177 171\" fill=none stroke=#101827 width=2 cap=round join=round\nmove request1 0.45s..1.95s from=0,0 to=76,0 ease=inout\nmove tip1 0.45s..1.95s from=0,0 to=76,0 ease=inout\nfade request1,tip1 0.35s..0.45s 0..1\nfade request1,tip1 1.95s..2.08s 1..0\ncircle request2 384,166 13 fill=#66e5fa\npath tip2 \"M381 161 L386 166 L381 171\" fill=none stroke=#101827 width=2 cap=round join=round\nmove request2 2.35s..3.67s from=0,0 to=76,0 ease=inout\nmove tip2 2.35s..3.67s from=0,0 to=76,0 ease=inout\nfade request2,tip2 2.25s..2.35s 0..1\nfade request2,tip2 3.67s..3.80s 1..0\ncircle reply1 460,166 13 fill=#a6f5bb\npath tip3 \"M463 161 L458 166 L463 171\" fill=none stroke=#101827 width=2 cap=round join=round\nmove reply1 4.12s..5.53s from=0,0 to=-76,0 ease=inout\nmove tip3 4.12s..5.53s from=0,0 to=-76,0 ease=inout\nfade reply1,tip3 4.02s..4.12s 0..1\nfade reply1,tip3 5.53s..5.68s 1..0\ncircle reply2 256,166 13 fill=#a6f5bb\npath tip4 \"M259 161 L254 166 L259 171\" fill=none stroke=#101827 width=2 cap=round join=round\nmove reply2 6.02s..7.40s from=0,0 to=-76,0 ease=inout\nmove tip4 6.02s..7.40s from=0,0 to=-76,0 ease=inout\nfade reply2,tip4 5.92s..6.02s 0..1\nfade reply2,tip4 7.40s..7.53s 1..0\ncolor servercard 1.95s #344860>#66e5fa prop=stroke\ncolor servercard 2.35s #66e5fa>#344860 prop=stroke\ncolor dbcard 3.67s #344860>#66e5fa prop=stroke\ncolor dbcard 4.12s #66e5fa>#344860 prop=stroke\ncolor servercard 5.53s #344860>#a6f5bb prop=stroke\ncolor servercard 6.02s #a6f5bb>#344860 prop=stroke\ncolor usercard 7.40s #344860>#a6f5bb prop=stroke\nsay 0.22s \"You send a request.\" rate=166\nsay 2.13s \"The server queries the database.\" rate=166\nsay 4.02s \"The database returns data.\" rate=166\nsay 5.93s \"The server sends your reply.\" rate=172"
+}
