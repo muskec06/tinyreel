@@ -66,7 +66,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mp4-loudness](steps/phase-49/01-mp4-loudness.md) | done | a8aff29 |
-| [02-phase49-gate](steps/phase-49/02-phase49-gate.md) | done | HASH |
+| [02-phase49-gate](steps/phase-49/02-phase49-gate.md) | done | 5fece32 |
 
 ## Phase 50 — The first screen
 
@@ -87,7 +87,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-49/02-phase49-gate — done (HASH)
+### phase-49/02-phase49-gate — done (5fece32)
 - What exists: report docs/reports/2026-12-17-phase-49.md, 0.50.0, phase-50 step files (README first screen names captions, screen readers, keyboard, --no-subs; gate).
 - Next step will use: README "Overview" (line ~16-21), docs/launch/*.md feature lists, tools/readme-numbers.mjs. Left: none.
 
