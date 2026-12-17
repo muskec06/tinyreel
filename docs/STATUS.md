@@ -83,7 +83,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-explain-attacks](steps/phase-66/01-explain-attacks.md) | done | 35f3b1b |
-| [02-phase66-gate](steps/phase-66/02-phase66-gate.md) | done | HASH |
+| [02-phase66-gate](steps/phase-66/02-phase66-gate.md) | done | cf8659b |
 
 ## Phase 67 — The first screen, sound
 
@@ -102,7 +102,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-66/02-phase66-gate — done (HASH)
+### phase-66/02-phase66-gate — done (cf8659b)
 - What exists: report docs/reports/2026-12-17-phase-66.md, 0.67.0, phase-67 step files (README overview and launch posts on sound, numbers checked; gate).
 - Next step will use: README top section, docs/launch/*.md, tools/readme-numbers.mjs `numbers()`/`launchNumbers()`/`soundNumbers()`. Left: none.
 
