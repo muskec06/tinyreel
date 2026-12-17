@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.25.0 — 2026-12-17 (Numbers that count)
 - Language: `count id 1s..4s 0..100 [step=5]`: the number in a text counts to the second value by the end of the span, keeping the words around it (`"0%"` → `"40%"`, `"T-3"` counts down). One text and one keyframe animation, whatever the count. Prompt row added (1,297 tokens); docs/LANGUAGE.md section; data-story counts "+100%" as the narrator says "doubled".
 - tools/counter-count.mjs, evals/COUNTER-NOTES.md: 74 of 821 saved answers fake a counter with stacked texts (3.2 % of answer tokens); in 10 two numbers show at once.
 

@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-24/03-phase24-gate](steps/phase-24/03-phase24-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+**Next step:** [phase-25/01-eval-v10](steps/phase-25/01-eval-v10.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
 
 ## Phases
 
@@ -33,14 +33,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 21 | Agents that keep the scene | 3 | done |
 | 22 | The note, checked offline | 3 | done |
 | 23 | The note, live | 2 | done |
-| 24 | Numbers that count | 3 | active |
-
-## Phase 23 — The note, live
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-note-live](steps/phase-23/01-note-live.md) | done | 0fb7adb |
-| [02-phase23-gate](steps/phase-23/02-phase23-gate.md) | done | 2db7955 |
+| 24 | Numbers that count | 3 | done |
+| 25 | Counting, measured | 3 | active |
 
 ## Phase 24 — Numbers that count
 
@@ -48,7 +42,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-counter-count](steps/phase-24/01-counter-count.md) | done | 0ae2f3f |
 | [02-count-motion](steps/phase-24/02-count-motion.md) | done | 960acb3 |
-| [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | pending | |
+| [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | done | HASH |
+
+## Phase 25 — Counting, measured
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-eval-v10](steps/phase-25/01-eval-v10.md) | pending | |
+| [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | pending | |
+| [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -61,6 +63,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-24/03-phase24-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-24.md, 0.25.0, phase-25 step files (eval v10, stacked-text warning, gate); launch texts carry the refreshed bench numbers.
+- Next step will use: tools/eval.mjs (`--live --tag v10`), tools/counter-count.mjs, tools/models-page.mjs `TAG`. Left: none.
+
 ### phase-24/02-count-motion — done (960acb3)
 - What exists: `count id t0..t1 a..b [step=]` (`countMotion()` in src/compile.js: values as stacked tspans under a one-line clip, one steps() keyframe), prompt row (1,297 tokens), LANGUAGE.md section, playground help, data-story "+100%", test, D-058.
 - Result: one line replaces 74 answers' stacks of texts (3.2 % of answer tokens).
@@ -70,7 +76,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/counter-count.mjs (`counters()`, `scan()`, `agentScan()`), evals/COUNTER-NOTES.md.
 - Result: 74 of 821 answers fake a counter; one counting line would save 3.18 % of answer tokens (bar: 1 %); 10 answers stack numbers that show at once, none warned.
 - Next step will use: src/parse.js MOTIONS, src/compile.js text output and motionCss, decodeModel/domToModel for the format, ai/SYSTEM_PROMPT.md (1,298 tokens). Open: stacked texts at one place are not a covered-text warning. Left: none.
-
-### phase-23/02-phase23-gate — done (2db7955)
-- What exists: report docs/reports/2026-12-17-phase-23.md, 0.24.0, phase-24 step files (count faked counters, a `count` motion only if it pays, gate).
-- Next step will use: evals/responses, evals/agent*, the bench token counter, src/parse.js text shapes. Left: none.
