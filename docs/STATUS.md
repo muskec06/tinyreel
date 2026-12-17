@@ -38,7 +38,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | done | fa4220b |
 | [02-cover-hint](steps/phase-20/02-cover-hint.md) | done | 23aeba1 |
-| [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | done | HASH |
+| [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | done | 8ffc7b9 |
 
 ## Phase 21 — Agents that keep the scene
 
@@ -59,7 +59,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-20/03-phase20-gate — done (HASH)
+### phase-20/03-phase20-gate — done (8ffc7b9)
 - What exists: report docs/reports/2026-12-17-phase-20.md, 0.21.0, phase-21 step files (build history, dropped-content note if it pays, gate).
 - Next step will use: tools/agent-eval.mjs (`run()`, `--plain`, `--dir`), tools/agent-judge.mjs, bin/tinyreel-mcp.js build result.
 - Left: none.
