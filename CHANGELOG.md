@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.71.0 — 2026-12-17 (Player cost per frame)
 - tools/player-cost.mjs (bench/PLAYER-COST.md): the player's work per frame on every gallery scene with the CPU slowed 4×: at most about 2 ms a frame (passwords, 174 animations), 60 frames a second throughout.
 
 ## 0.70.0 — 2026-12-17 (Parts as chapters)
