@@ -53,7 +53,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | HASH |
+| [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | 07a90c0 |
 | [02-v13-causes](steps/phase-30/02-v13-causes.md) | pending | |
 | [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | pending | |
 
@@ -68,7 +68,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-30/01-eval-v13 — done (HASH)
+### phase-30/01-eval-v13 — done (07a90c0)
 - What exists: eval v13 (v11 prompt, $0.41): 74 of 80 without warnings; v11 rebuilt today 72. evals/NOTES.md "v13"; README runs line lists v6–v13 with today's compiler; spend $13.06.
 - Next step will use: bench/EVAL.md v13 failures: 3 voice overlaps, 1 late voice, 2 Qwen answers with no reel line (16,000-token cap).
 - Run: `node tools/eval.mjs --write` · `node tools/readme-numbers.mjs --check`. Left: none.
