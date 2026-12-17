@@ -1,0 +1,38 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=3 sub=words langs=tr,de
+
+circle glow 320,150 140 fill=#1d4ed8 op=0.2
+rect card 120,45 400x240 r=20 fill=#0f172a stroke=#1e293b width=2
+
+circle icon_bg 320,95 24 fill=#1e293b stroke=#38bdf8 width=2 in=card
+icon avatar 320,95 user size=22 stroke=#38bdf8 in=card
+
+text badge 320,140 "GLOBAL GREETING" tr="KÜRESEL SELAMLAMA" de="GLOBALE BEGRÜSSUNG" size=11 weight=700 anchor=middle fill=#38bdf8 in=card
+text greet 320,180 "Hello!" tr="Merhaba!" de="Hallo!" size=38 weight=800 anchor=middle fill=#ffffff in=card
+text subtext 320,215 "Welcome to our community." tr="Topluluğumuza hoş geldiniz." de="Willkommen in unserer Community." size=16 weight=500 anchor=middle fill=#94a3b8 in=card
+
+rect chip_en 210,248 56x22 r=11 fill=#1e293b stroke=#334155 in=card
+text tag_en 238,263 "EN" size=11 weight=700 anchor=middle fill=#f8fafc in=card
+
+rect chip_tr 292,248 56x22 r=11 fill=#1e293b stroke=#334155 in=card
+text tag_tr 320,263 "TR" size=11 weight=700 anchor=middle fill=#f43f5e in=card
+
+rect chip_de 374,248 56x22 r=11 fill=#1e293b stroke=#334155 in=card
+text tag_de 402,263 "DE" size=11 weight=700 anchor=middle fill=#fbbf24 in=card
+
+scale card 0s..0.7s 0..1 ease=back
+fade card 0s..0.5s
+fade glow 0s..1s
+scale icon_bg 0.4s..0.9s 0..1 ease=back
+move badge 0.4s..0.8s from=0,15
+fade badge 0.4s..0.8s
+move greet 0.5s..0.9s from=0,20
+fade greet 0.5s..0.9s
+move subtext 0.6s..1s from=0,20
+fade subtext 0.6s..1s
+fade chip_en,chip_tr,chip_de 0.8s..1.2s stagger=0.1
+
+sfx 0.2s pop
+say 0.8s "Hello! Welcome to our community." tr="Merhaba! Topluluğumuza hoş geldiniz." de="Hallo! Willkommen in unserer Community."
+say +0.4s "We are happy to have you here." tr="Burada olmanızdan mutluluk duyuyoruz." de="Wir freuen uns, dich hier zu haben."
+```

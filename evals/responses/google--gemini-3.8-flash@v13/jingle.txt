@@ -1,0 +1,33 @@
+```reel
+reel 640x360 4s bg=#090d16 audio=music poster=2.4
+
+# Audio: Ascending melody into resolution
+notes 0.4s C5,E5,G5,B5 0.2 wave=bell vol=0.7
+tone 1.5s C6+E6 1.2 wave=bell vol=0.8
+sfx 1.5s success vol=0.7
+
+# Visual elements
+circle ring_pulse 320,150 48 fill=none stroke=#34d399 width=4 op=0
+circle badge 320,150 48 fill=#0e241f stroke=#10b981 width=3 op=0
+path check "M298 150 L313 165 L346 133" fill=none stroke=#34d399 width=6 cap=round join=round
+text label 320,230 "Complete" size=22 weight=700 fill=#f8fafc anchor=middle op=0
+
+# Badge entrance
+fade badge 0.4s..0.9s
+scale badge 0.4s..1.0s 0..1 ease=back
+
+# Check mark draws
+draw check 1.3s..1.9s ease=out
+
+# Impact ring and pop
+fade ring_pulse 1.5s..1.6s 0..0.8
+fade ring_pulse 1.6s..2.4s 0.8..0
+scale ring_pulse 1.5s..2.4s 1..1.7 ease=out
+
+scale badge 1.5s..1.8s 1..1.12 ease=out
+scale badge 1.8s..2.1s 1.12..1 ease=inout
+
+# Label fades up
+fade label 1.7s..2.2s
+move label 1.7s..2.2s from=0,10
+```

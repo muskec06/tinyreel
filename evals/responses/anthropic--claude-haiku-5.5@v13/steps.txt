@@ -1,0 +1,31 @@
+```
+reel 640x360 8s bg=#0e1726 poster=7 audio=speech
+
+# Step 1
+rect c1 40,100 160x140 r=12 fill=#1d2b4a
+circle n1 120,130 20 fill=#4f8cff in=c1
+text t1 120,138 "1" size=22 weight=700 anchor=middle in=c1
+text l1 120,200 "Create profile" size=16 anchor=middle fill=#e6edf7 in=c1
+fade c1 0.5s..1s
+move c1 0.5s..1s from=0,20
+
+# Step 2
+rect c2 240,100 160x140 r=12 fill=#1d2b4a
+circle n2 320,130 20 fill=#4f8cff in=c2
+text t2 320,138 "2" size=22 weight=700 anchor=middle in=c2
+text l2 320,200 "Invite team" size=16 anchor=middle fill=#e6edf7 in=c2
+fade c2 3s..3.5s
+move c2 3s..3.5s from=0,20
+
+# Step 3
+rect c3 440,100 160x140 r=12 fill=#1d2b4a
+circle n3 520,130 20 fill=#4f8cff in=c3
+text t3 520,138 "3" size=22 weight=700 anchor=middle in=c3
+text l3 520,200 "First project" size=16 anchor=middle fill=#e6edf7 in=c3
+fade c3 5.5s..6s
+move c3 5.5s..6s from=0,20
+
+say 0.6s "Step one: create your profile."
+say 3.1s "Step two: invite your team."
+say 5.6s "Step three: start your first project."
+```

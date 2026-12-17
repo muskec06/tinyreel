@@ -1,0 +1,27 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 audio=small
+line axis 80,180 560,180 stroke=#3a4a6b width=3
+draw axis 0s..1s
+
+circle d1 140,180 10 fill=#4fd1c5
+circle d2 320,180 10 fill=#4fd1c5
+circle d3 500,180 10 fill=#4fd1c5
+
+text y1 140,140 "2020" size=26 weight=700 anchor=middle fill=#ffffff
+text l1 140,225 "First release" size=16 anchor=middle fill=#9fb3d1
+text y2 320,140 "2022" size=26 weight=700 anchor=middle fill=#ffffff
+text l2 320,225 "Major redesign" size=16 anchor=middle fill=#9fb3d1
+text y3 500,140 "2024" size=26 weight=700 anchor=middle fill=#ffffff
+text l3 500,225 "Global expansion" size=16 anchor=middle fill=#9fb3d1
+
+scale d1 0.5s..0.9s 0..1 ease=back
+fade y1,l1 0.9s..1.3s
+scale d2 2.0s..2.4s 0..1 ease=back
+fade y2,l2 2.4s..2.8s
+scale d3 3.5s..3.9s 0..1 ease=back
+fade y3,l3 3.9s..4.3s
+
+sfx 0.5s pop
+sfx 2.0s pop
+sfx 3.5s pop
+```

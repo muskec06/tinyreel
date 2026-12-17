@@ -1,0 +1,86 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=3 sub=words
+
+# Connection lines
+line l1 150,160 270,160 stroke=#334155 width=2 dash=4,4
+line l2 370,160 490,160 stroke=#334155 width=2 dash=4,4
+
+# Client card
+rect client 50,105 100x110 r=16 fill=#1e293b stroke=#334155 width=1
+icon client_ico 100,145 user size=36 stroke=#38bdf8
+text client_lbl 100,192 "Client" size=14 weight=600 anchor=middle fill=#94a3b8
+
+# Server card
+rect server 270,105 100x110 r=16 fill=#1e293b stroke=#334155 width=1
+icon server_ico 320,145 server size=36 stroke=#818cf8
+text server_lbl 320,192 "Server" size=14 weight=600 anchor=middle fill=#94a3b8
+
+# Database card
+rect db 490,105 100x110 r=16 fill=#1e293b stroke=#334155 width=1
+icon db_ico 540,145 database size=36 stroke=#34d399
+text db_lbl 540,192 "Database" size=14 weight=600 anchor=middle fill=#94a3b8
+
+# Moving request & response packets
+circle req1 150,160 6 fill=#38bdf8
+circle req2 370,160 6 fill=#818cf8
+circle res1 490,160 6 fill=#34d399
+circle res2 270,160 6 fill=#38bdf8
+
+# Success badge
+circle ok_bg 130,120 14 fill=#10b981
+icon ok_ico 130,120 check size=16 stroke=#ffffff
+
+# Intro appearances
+move client 0.1s..0.6s from=0,20 ease=out
+fade client 0.1s..0.6s
+move server 0.3s..0.8s from=0,20 ease=out
+fade server 0.3s..0.8s
+move db 0.5s..1.0s from=0,20 ease=out
+fade db 0.5s..1.0s
+
+# Request: Client -> Server
+hide req1 0s
+show req1 1.7s
+move req1 1.7s..2.6s from=0,0 to=120,0 ease=inout
+hide req1 2.6s
+sfx 1.7s click
+color server 2.6s..2.8s #1e293b>#312e81
+sfx 2.6s pop
+color server 3.2s..3.5s #312e81>#1e293b
+
+# Query: Server -> Database
+hide req2 0s
+show req2 3.4s
+move req2 3.4s..4.3s from=0,0 to=120,0 ease=inout
+hide req2 4.3s
+color db 4.3s..4.5s #1e293b>#064e3b
+sfx 4.3s chime
+color db 4.8s..5.1s #064e3b>#1e293b
+
+# Response: Database -> Server
+hide res1 0s
+show res1 4.9s
+move res1 4.9s..5.8s from=0,0 to=-120,0 ease=inout
+hide res1 5.8s
+color server 5.8s..6.0s #1e293b>#312e81
+color server 6.1s..6.4s #312e81>#1e293b
+
+# Response: Server -> Client
+hide res2 0s
+show res2 6.0s
+move res2 6.0s..6.9s from=0,0 to=-120,0 ease=inout
+hide res2 6.9s
+
+# Delivered confirmation
+hide ok_bg 0s
+hide ok_ico 0s
+show ok_bg 6.9s
+show ok_ico 6.9s
+scale ok_bg,ok_ico 6.9s..7.3s 0..1 ease=back
+sfx 6.9s success
+
+# Voice narration
+say 0.6s "Your client sends a request to the server."
+say +0.4s "The server queries the database for your data,"
+say +0.3s "which returns the record and delivers it right back."
+```

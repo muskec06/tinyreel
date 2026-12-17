@@ -1,0 +1,19 @@
+```
+reel 640x360 6s bg=#0e1726 audio=small
+rect body 250,60 140x240 r=20 fill=#1d2b4a
+circle off_r 320,100 36 fill=#3a1f24
+circle off_y 320,180 36 fill=#3a331c
+circle off_g 320,260 36 fill=#1c3a27
+circle red 320,100 36 fill=#ff3b30
+circle yellow 320,180 36 fill=#ffcc00
+circle green 320,260 36 fill=#34c759
+fade body 0s..0.5s
+hide yellow 0s
+hide green 0s
+hide red 2s
+show yellow 2s
+hide yellow 4s
+show green 4s
+sfx 2s click
+sfx 4s click
+```

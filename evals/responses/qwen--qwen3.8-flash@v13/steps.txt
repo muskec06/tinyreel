@@ -1,0 +1,25 @@
+reel 640x360 8s bg=#f6f8fb poster=3 sub=dark
+rect card1 150,68 340x70 r=16 fill=#ffffff stroke=#d9e2f0 width=2
+circle badge1 186,103 r=18 fill=#4f8cff in=card1
+text n1 186,110 "1" size=22 weight=800 anchor=middle fill=#ffffff in=card1
+text t1 218,110 "Create account" size=22 weight=700 anchor=start fill=#1f2a44 in=card1
+rect card2 150,148 340x70 r=16 fill=#ffffff stroke=#d9e2f0 width=2
+circle badge2 186,183 r=18 fill=#4f8cff in=card2
+text n2 186,190 "2" size=22 weight=800 anchor=middle fill=#ffffff in=card2
+text t2 218,190 "Set preferences" size=22 weight=700 anchor=start fill=#1f2a44 in=card2
+rect card3 150,228 340x70 r=16 fill=#ffffff stroke=#d9e2f0 width=2
+circle badge3 186,263 r=18 fill=#4f8cff in=card3
+text n3 186,270 "3" size=22 weight=800 anchor=middle fill=#ffffff in=card3
+text t3 218,270 "Start building" size=22 weight=700 anchor=start fill=#1f2a44 in=card3
+fade card1 0s..0.5s
+move card1 0s..0.8s from=0,28 ease=out
+fade card2 2.4s..2.9s
+move card2 2.4s..3.2s from=0,28 ease=out
+fade card3 4.8s..5.3s
+move card3 4.8s..5.6s from=0,28 ease=out
+sub 0s..2.2s "Sign up in seconds"
+sub 2.4s..4.6s "Personalize your workspace"
+sub 4.8s..7.8s "Launch your first project"
+sfx 0s pop
+sfx 2.4s pop
+sfx 4.8s pop

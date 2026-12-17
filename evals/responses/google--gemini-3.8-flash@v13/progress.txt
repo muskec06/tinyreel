@@ -1,0 +1,33 @@
+```reel
+reel 640x360 7s bg=#090d16 poster=3.5
+
+# Card container
+rect card 140,75 360x195 r=16 fill=#0f172a stroke=#1e293b width=1
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20
+
+# Cloud icon & title
+icon cld 320,115 cloud size=36 stroke=#38bdf8 width=2 in=card
+fade cld 0.2s..0.6s
+pulse cld 1s..6s period=1.2 min=0.4
+
+text status 320,152 "Uploading" size=20 weight=600 anchor=middle fill=#f8fafc in=card
+fade status 0.3s..0.7s
+
+# Progress track & fill
+rect bar_bg 170,185 300x8 r=4 fill=#1e293b
+rect bar_fill 170,185 300x8 r=4 fill=#38bdf8
+fade bar_bg,bar_fill 0.4s..0.8s
+scale bar_fill 1s..6s 0..1 axis=x origin=170,189 ease=linear
+
+# Percentage display
+text pct 320,222 "0%" size=15 weight=600 anchor=middle fill=#94a3b8 font=mono in=card
+fade pct 0.4s..0.8s
+count pct 1s..6s 0..100 ease=linear
+
+# Completion state
+color bar_fill 6s #38bdf8>#22c55e
+color pct 6s #94a3b8>#22c55e
+sfx 1s pop
+sfx 6s success
+```

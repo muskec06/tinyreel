@@ -1,0 +1,63 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=5 sub=words
+
+# Title & background track
+text title 320,55 "Milestones" size=22 weight=700 anchor=middle fill=#f8fafc
+line track 100,160 540,160 stroke=#1e293b width=4 cap=round
+
+# Progress connectors
+line seg1 140,160 320,160 stroke=#38bdf8 width=4 cap=round
+line seg2 320,160 500,160 stroke=#38bdf8 width=4 cap=round
+
+# Milestone 1 (2020)
+circle ring1 140,160 18 fill=#0284c7 op=0.25
+circle dot1 140,160 8 fill=#38bdf8
+text yr1 140,125 "2020" size=18 weight=700 anchor=middle fill=#38bdf8
+text lbl1 140,205 "Launch" size=15 weight=600 anchor=middle fill=#f1f5f9
+text desc1 140,225 "First release" size=12 anchor=middle fill=#94a3b8
+
+# Milestone 2 (2022)
+circle ring2 320,160 18 fill=#0284c7 op=0.25
+circle dot2 320,160 8 fill=#38bdf8
+text yr2 320,125 "2022" size=18 weight=700 anchor=middle fill=#38bdf8
+text lbl2 320,205 "Expansion" size=15 weight=600 anchor=middle fill=#f1f5f9
+text desc2 320,225 "Going global" size=12 anchor=middle fill=#94a3b8
+
+# Milestone 3 (2024)
+circle ring3 500,160 18 fill=#0284c7 op=0.25
+circle dot3 500,160 8 fill=#38bdf8
+text yr3 500,125 "2024" size=18 weight=700 anchor=middle fill=#38bdf8
+text lbl3 500,205 "Next-Gen" size=15 weight=600 anchor=middle fill=#f1f5f9
+text desc3 500,225 "New platform" size=12 anchor=middle fill=#94a3b8
+
+# Intro animations
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,-12
+draw track 0.3s..0.8s
+
+# Step 1: 2020
+sfx 0.8s pop
+scale ring1,dot1 0.8s..1.2s 0..1 ease=back
+fade yr1,lbl1,desc1 0.9s..1.3s
+move yr1 0.9s..1.3s from=0,8
+move lbl1,desc1 0.9s..1.3s from=0,-8
+say 0.8s "Twenty twenty: initial launch."
+
+# Step 2: 2022
+draw seg1 1.9s..2.6s
+sfx 2.6s pop
+scale ring2,dot2 2.6s..3.0s 0..1 ease=back
+fade yr2,lbl2,desc2 2.7s..3.1s
+move yr2 2.7s..3.1s from=0,8
+move lbl2,desc2 2.7s..3.1s from=0,-8
+say 2.6s "Twenty twenty-two: global expansion."
+
+# Step 3: 2024
+draw seg2 3.7s..4.4s
+sfx 4.4s chime
+scale ring3,dot3 4.4s..4.8s 0..1 ease=back
+fade yr3,lbl3,desc3 4.5s..4.9s
+move yr3 4.5s..4.9s from=0,8
+move lbl3,desc3 4.5s..4.9s from=0,-8
+say 4.4s "Twenty twenty-four: the next-generation platform."
+```

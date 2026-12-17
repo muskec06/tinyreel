@@ -1,0 +1,9 @@
+reel 640x360 6s bg=#0e1726 poster=4.5
+text title 48,57 "Four months at a glance" size=28 weight=700 fill=#ffffff
+chart months 48,94 544x204 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#60a5fa
+scale months-1 0.4s..1s 0..1 axis=y ease=out
+scale months-2 1s..1.6s 0..1 axis=y ease=out
+scale months-3 1.6s..2.2s 0..1 axis=y ease=out
+scale months-4 2.2s..2.8s 0..1 axis=y ease=out
+color months-4 2.8s..3.1s #60a5fa>#34d399
+say 3s "April leads with twenty-four."

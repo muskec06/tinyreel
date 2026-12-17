@@ -1,0 +1,38 @@
+reel 640x360 8s bg=#f8fafc poster=6 sub=dark,words
+
+text title 320,55 "Monthly Results" size=28 weight=700 anchor=middle fill=#0f172a
+fade title 0.1s..0.5s 1
+move title 0.1s..0.6s from=0,-12 ease=out
+
+line axis 140,260 500,260 stroke=#94a3b8 width=3
+draw axis 0.2s..0.7s
+
+rect b1 160,170 60x90 r=6 fill=#3b82f6
+rect b2 260,125 60x135 r=6 fill=#3b82f6
+rect b3 360,192 60x68 r=6 fill=#3b82f6
+rect b4 460,80 60x180 r=6 fill=#3b82f6
+
+scale b1 0.4s..1.1s 0..1 axis=y origin=190,260 ease=out
+scale b2 1.2s..1.9s 0..1 axis=y origin=290,260 ease=out
+scale b3 2.0s..2.7s 0..1 axis=y origin=390,260 ease=out
+scale b4 2.8s..3.6s 0..1 axis=y origin=490,260 ease=out
+
+text m1 190,285 "Jan" size=16 weight=600 anchor=middle fill=#334155
+text m2 290,285 "Feb" size=16 weight=600 anchor=middle fill=#334155
+text m3 390,285 "Mar" size=16 weight=600 anchor=middle fill=#334155
+text m4 490,285 "Apr" size=16 weight=600 anchor=middle fill=#334155
+fade m1,m2,m3,m4 1.1s..1.4s stagger=0.8
+
+text v1 190,150 "12" size=18 weight=700 anchor=middle fill=#1e293b
+text v2 290,105 "18" size=18 weight=700 anchor=middle fill=#1e293b
+text v3 390,172 "9" size=18 weight=700 anchor=middle fill=#1e293b
+text v4 490,60 "24" size=18 weight=700 anchor=middle fill=#1e293b
+fade v1,v2,v3,v4 1.3s..1.6s stagger=0.8
+
+text best 490,40 "Best" size=18 weight=700 anchor=middle fill=#f97316
+fade best 3.7s..4.0s 1
+color b4 3.7s..4.2s #3b82f6>#f97316
+pulse b4 4.3s..5.3s period=0.8 min=0.55
+
+sfx 3.7s chime
+say 3.8s "The best month was April."

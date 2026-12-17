@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+icon check 320,170 check size=96 stroke=#7ee787 width=8
+notes 0s C5,E5,G5,C6 0.3 wave=tri
+draw check 2.4s..3.4s
+sfx 2.4s success
+```

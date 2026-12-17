@@ -1,0 +1,103 @@
+```reel
+reel 640x360 14s bg=#0b1120 sub=words
+
+# Formula banner at top
+rect f_card 200,16 240,46 r=10 fill=#111827 stroke=#1f2937 width=1.5
+text f_v 250,44 "V" size=22 weight=800 fill=#f59e0b anchor=middle
+text f_eq 285,43 "=" size=18 weight=600 fill=#64748b anchor=middle
+text f_i 320,44 "I" size=22 weight=800 fill=#06b6d4 anchor=middle
+text f_mul 355,43 "×" size=16 weight=600 fill=#64748b anchor=middle
+text f_r 390,44 "R" size=22 weight=800 fill=#f43f5e anchor=middle
+fade f_card,f_v,f_eq,f_i,f_mul,f_r 0.2s..0.6s
+
+# Circuit wire path
+path wire "M140 130 L140 100 L265 100 M375 100 L500 100 L500 260 L140 260 L140 210" fill=none stroke=#334155 width=4 cap=round join=round
+draw wire 0.3s..1.4s
+
+# Resistor (top wire)
+path res "M265 100 L278 84 L294 116 L310 84 L326 116 L342 84 L358 116 L375 100" fill=none stroke=#f43f5e width=4 cap=round join=round
+draw res 0.8s..1.6s
+
+rect res_badge 298,42 44x26 r=6 fill=#1e293b stroke=#f43f5e width=1.5
+text res_sym 320,60 "R" size=16 weight=800 fill=#f43f5e anchor=middle
+text res_lbl 320,28 "Resistance" size=11 weight=600 fill=#fda4af anchor=middle
+fade res_badge,res_sym,res_lbl 0.8s..1.2s
+
+# Battery (left wire)
+line bat_t 140,130 140,150 stroke=#334155 width=4 cap=round
+line bat_b 140,180 140,210 stroke=#334155 width=4 cap=round
+line bat_pos 118,150 162,150 stroke=#f59e0b width=5 cap=round
+line bat_neg 128,180 152,180 stroke=#94a3b8 width=7 cap=round
+text bat_p 140,140 "+" size=14 weight=800 fill=#f59e0b anchor=middle
+text bat_m 140,198 "−" size=16 weight=800 fill=#94a3b8 anchor=middle
+draw bat_t,bat_b,bat_pos,bat_neg 0.5s..1.2s
+fade bat_p,bat_m 0.8s..1.2s
+
+rect bat_badge 42,148 48x34 r=6 fill=#1e293b stroke=#f59e0b width=1.5
+text bat_sym 66,171 "V" size=18 weight=800 fill=#f59e0b anchor=middle
+text bat_lbl 66,136 "Voltage" size=11 weight=600 fill=#fcd34d anchor=middle
+fade bat_badge,bat_sym,bat_lbl 0.8s..1.2s
+
+# Current indicator (right wire)
+rect cur_badge 522,160 48x34 r=6 fill=#1e293b stroke=#06b6d4 width=1.5
+text cur_sym 546,183 "I" size=18 weight=800 fill=#06b6d4 anchor=middle
+text cur_lbl 546,148 "Current" size=11 weight=600 fill=#67e8f9 anchor=middle
+path cur_arr "M500 185 L506 172 M500 185 L494 172" fill=none stroke=#06b6d4 width=3 cap=round join=round
+fade cur_badge,cur_sym,cur_lbl,cur_arr 0.8s..1.2s
+
+# Flowing current charge dots (hidden initially, appear during current explanation)
+circle d1 160,100 4 fill=#38bdf8
+circle d2 215,100 4 fill=#38bdf8
+circle d3 395,100 4 fill=#38bdf8
+circle d4 450,100 4 fill=#38bdf8
+circle d5 500,135 4 fill=#38bdf8
+circle d6 500,210 4 fill=#38bdf8
+circle d7 455,260 4 fill=#38bdf8
+circle d8 385,260 4 fill=#38bdf8
+circle d9 270,260 4 fill=#38bdf8
+circle d10 190,260 4 fill=#38bdf8
+circle d11 140,235 4 fill=#38bdf8
+fade d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11 6.8s..7.4s
+
+# Dot motion along the circuit
+move d1 7.2s..13.8s to=55,0 ease=linear
+move d2 7.2s..13.8s to=50,0 ease=linear
+move d3 7.2s..13.8s to=55,0 ease=linear
+move d4 7.2s..13.8s to=50,0 ease=linear
+move d5 7.2s..13.8s to=0,70 ease=linear
+move d6 7.2s..13.8s to=0,45 ease=linear
+move d7 7.2s..13.8s to=-65,0 ease=linear
+move d8 7.2s..13.8s to=-65,0 ease=linear
+move d9 7.2s..13.8s to=-65,0 ease=linear
+move d10 7.2s..13.8s to=-45,0 ease=linear
+move d11 7.2s..13.8s to=0,-25 ease=linear
+
+# Audio & narration
+sfx 0.3s whoosh
+say 0.4s "Ohm's law defines how voltage, current, and resistance interact."
+
+say +0.4s "The battery provides voltage V, the electrical push."
+sfx 3.8s pop
+scale bat_badge 3.8s..4.3s 1.15 ease=back
+scale bat_badge 4.3s..4.7s 1.0 ease=out
+scale f_v 3.8s..4.2s 1.3 ease=back
+scale f_v 4.2s..4.6s 1.0 ease=out
+
+say +0.4s "Current I is the rate of electric charge flowing along the wire."
+sfx 7.2s chime
+scale cur_badge 7.2s..7.7s 1.15 ease=back
+scale cur_badge 7.7s..8.1s 1.0 ease=out
+scale f_i 7.2s..7.6s 1.3 ease=back
+scale f_i 7.6s..8.0s 1.0 ease=out
+
+say +0.4s "The resistor R resists this flow, giving V equals I times R."
+sfx 10.6s click
+scale res_badge 10.6s..11.1s 1.15 ease=back
+scale res_badge 11.1s..11.5s 1.0 ease=out
+scale f_r 10.6s..11.0s 1.3 ease=back
+scale f_r 11.0s..11.4s 1.0 ease=out
+
+sfx 12.2s success
+scale f_card 12.2s..12.6s 1.08 ease=back
+scale f_card 12.6s..13.0s 1.0 ease=out
+```

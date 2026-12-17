@@ -1,0 +1,12 @@
+```
+reel 640x360 10s bg=#0e1726 poster=9 audio=speech
+text a 60,120 "x = 3" size=26 font=mono fill=#e6edf7
+type a 0.2s..1.2s cursor
+text b 60,165 "y = 4" size=26 font=mono fill=#e6edf7
+type b 1.4s..2.4s cursor
+text c 60,210 "print(x * y)" size=26 font=mono fill=#e6edf7
+type c 2.6s..3.8s cursor
+text out 60,270 "12" size=30 weight=700 font=mono fill=#7ee787
+fade out 6.5s..7s
+say 4.2s "Python multiplies x and y, so this prints twelve."
+```

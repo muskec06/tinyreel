@@ -1,0 +1,33 @@
+```reel
+reel 640x360 7s bg=#0f172a poster=3.5 sub=words audio=speech
+
+text title 320,45 "Monthly Units Sold" size=20 weight=700 fill=#f8fafc anchor=middle
+fade title 0.2s..0.6s
+move title 0.2s..0.6s from=0,-10
+
+chart sales 120,80 400x180 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#3b82f6
+fade sales 0.4s..0.8s
+
+scale sales-1 0.8s..1.2s 0..1 axis=y ease=out
+sfx 0.8s pop
+
+scale sales-2 1.2s..1.6s 0..1 axis=y ease=out
+sfx 1.2s pop
+
+scale sales-3 1.6s..2.0s 0..1 axis=y ease=out
+sfx 1.6s pop
+
+scale sales-4 2.0s..2.5s 0..1 axis=y ease=back
+sfx 2.0s whoosh
+
+color sales-4 2.6s..3.0s #3b82f6>#10b981
+
+rect badge 440,54 60x24 r=12 fill=#10b981
+text badge-t 470,70 "BEST" size=12 weight=700 fill=#ffffff anchor=middle
+fade badge,badge-t 2.6s..2.9s
+scale badge,badge-t 2.6s..2.9s 0..1 ease=back
+sfx 2.7s chime
+
+say 0.4s "Tracking performance across the first four months..."
+say +0.3s "...April was by far our best month yet."
+```

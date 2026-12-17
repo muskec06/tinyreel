@@ -1,0 +1,34 @@
+reel 640x360 14s bg=#0e1726 poster=4 audio=speech sub=words
+text title 320,36 "OHM’S LAW" size=18 weight=700 anchor=middle fill=#80a3c7
+text eq 320,83 "V = I × R" size=40 weight=700 anchor=middle fill=#ffffff
+path wire "M274 144 H156 V241 H307 M328 241 H484 V144 H366" stroke=#7895b5 width=4 cap=round join=round fill=none
+line neg 307,231 307,251 stroke=#ffd166 width=4 cap=round
+line pos 328,223 328,259 stroke=#ffd166 width=4 cap=round
+text minus 291,221 "−" size=18 anchor=middle fill=#ffd166
+text plus 345,221 "+" size=18 anchor=middle fill=#ffd166
+text battery 320,282 "Battery · 6 V" size=17 anchor=middle fill=#ffd166
+path resistor "M274 144 L281 135 L294 153 L307 135 L320 153 L333 135 L346 153 L359 135 L366 144" stroke=#ff9e73 width=4 cap=round join=round fill=none
+text load 320,180 "Resistor · 3 Ω" size=17 anchor=middle fill=#ff9e73
+text flow 500,190 "I" size=22 weight=700 fill=#66f2ce
+circle a 484,234 5 fill=#66f2ce
+circle b 484,234 5 fill=#66f2ce
+circle c 484,234 5 fill=#66f2ce
+circle d 156,151 5 fill=#66f2ce
+circle e 156,151 5 fill=#66f2ce
+circle f 156,151 5 fill=#66f2ce
+fade a,d 3.8s..4s
+move a 3.8s..13.6s from=0,0 to=0,-85 ease=linear
+move d 3.8s..13.6s from=0,0 to=0,85 ease=linear
+fade b,e 6.1s..6.3s
+move b 6.1s..13.6s from=0,0 to=0,-65 ease=linear
+move e 6.1s..13.6s from=0,0 to=0,65 ease=linear
+fade c,f 8.4s..8.6s
+move c 8.4s..13.6s from=0,0 to=0,-45 ease=linear
+move f 8.4s..13.6s from=0,0 to=0,45 ease=linear
+text result 320,310 "I = 6 V ÷ 3 Ω = 2 A" size=23 weight=700 anchor=middle fill=#66f2ce
+fade result 9s..9.5s
+move result 9s..9.5s from=0,8
+say 0.3s "The battery provides voltage."
+say 2.1s "The resistor limits the current flowing around the loop."
+say 5.7s "Voltage equals current times resistance."
+say 8.3s "So six volts divided by three ohms gives two amps."

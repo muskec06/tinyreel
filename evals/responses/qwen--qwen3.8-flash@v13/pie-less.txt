@@ -1,0 +1,24 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,70 "Water use" size=30 weight=700 anchor=middle
+rect track 60,170 520x44 r=10 fill=#1d2b4a
+rect fill 60,170 520x44 r=10 fill=#3b82f6
+text label 60,232 "Farming" size=24 anchor=start
+text pctnum 535,232 "0" size=24 weight=700 anchor=end
+text pctsym 540,232 "%" size=24 weight=700 anchor=start
+
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-20
+fade track 0s..0.5s
+move track 0s..0.6s from=0,20
+fade fill 0s..0.5s
+move fill 0s..0.6s from=0,20
+fade label 0s..0.5s
+move label 0s..0.6s from=0,20
+fade pctnum 0s..0.5s
+move pctnum 0s..0.6s from=0,20
+fade pctsym 0s..0.5s
+move pctsym 0s..0.6s from=0,20
+
+scale fill 1s..4.5s 0..0.7 axis=x origin=60,192 ease=out
+count pctnum 1s..4.5s 0..70
+say 1.0s "Seventy percent of water is used for farming."

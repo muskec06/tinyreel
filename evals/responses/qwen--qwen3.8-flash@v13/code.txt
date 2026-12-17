@@ -1,0 +1,12 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech sub=words
+rect editor 20,30 600x230 r=16 fill=#111827 stroke=#1f2937 width=2
+circle dot1 42,50 r=5 fill=#ef4444
+circle dot2 60,50 r=5 fill=#f59e0b
+circle dot3 78,50 r=5 fill=#22c55e
+code src 40,72 "print('Hello')\nx = 5\nprint(x * 2)" size=18 lh=1.6 fill=#e2e8f0
+type src 0.3s..2.8s cursor
+text out1 40,168 "Hello" size=18 weight=700 fill=#86efac op=0
+text out2 40,196 "10" size=18 weight=700 fill=#86efac op=0
+fade out1 3.1s..3.4s
+fade out2 3.7s..4.0s
+say 3.1s "These three lines print Hello, then ten."

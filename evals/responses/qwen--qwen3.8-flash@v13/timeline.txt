@@ -1,0 +1,33 @@
+reel 640x360 8s bg=#0e1726 poster=6
+line tl 120,180 520,180 stroke=#3a4b6b width=4 cap=round
+circle d1 160,180 r=10 fill=#7aa2ff stroke=#ffffff width=3
+circle d2 320,180 r=10 fill=#7aa2ff stroke=#ffffff width=3
+circle d3 480,180 r=10 fill=#7aa2ff stroke=#ffffff width=3
+text title 320,70 "Timeline" size=30 weight=700 anchor=middle fill=#ffffff
+text y1 160,146 "2020" size=24 weight=700 anchor=middle fill=#ffffff
+text s1 160,214 "Start" size=16 anchor=middle fill=#a9c1ff
+text y2 320,146 "2022" size=24 weight=700 anchor=middle fill=#ffffff
+text s2 320,214 "Build" size=16 anchor=middle fill=#a9c1ff
+text y3 480,146 "2024" size=24 weight=700 anchor=middle fill=#ffffff
+text s3 480,214 "Launch" size=16 anchor=middle fill=#a9c1ff
+draw tl 0s..1.2s ease=inout
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,12 ease=out
+scale d1 1.4s..2.0s 0..1 ease=back
+fade y1 1.5s..2.0s
+move y1 1.5s..2.0s from=0,10 ease=out
+fade s1 1.7s..2.2s
+move s1 1.7s..2.2s from=0,10 ease=out
+sfx 1.4s pop vol=0.55
+scale d2 3.0s..3.6s 0..1 ease=back
+fade y2 3.1s..3.6s
+move y2 3.1s..3.6s from=0,10 ease=out
+fade s2 3.3s..3.8s
+move s2 3.3s..3.8s from=0,10 ease=out
+sfx 3.0s pop vol=0.55
+scale d3 4.6s..5.2s 0..1 ease=back
+fade y3 4.7s..5.2s
+move y3 4.7s..5.2s from=0,10 ease=out
+fade s3 4.9s..5.4s
+move s3 4.9s..5.4s from=0,10 ease=out
+sfx 4.6s pop vol=0.55

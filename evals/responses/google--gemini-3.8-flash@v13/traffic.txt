@@ -1,0 +1,61 @@
+```reel
+reel 640x360 6.5s bg=#0b0f19 poster=1
+
+# Pole
+rect pole 314,260 12x100 fill=#111827 stroke=#1f2937 width=2
+
+# Traffic light backing plate & housing
+rect backplate 264,24 112x242 r=26 fill=#111827 stroke=#374151 width=2
+rect housing 272,32 96x226 r=20 fill=#1f2937
+
+# Light sockets
+circle bz_r 320,74 28 fill=#111827 stroke=#374151 width=2
+circle bz_y 320,146 28 fill=#111827 stroke=#374151 width=2
+circle bz_g 320,218 28 fill=#111827 stroke=#374151 width=2
+
+# Unlit bulb bases
+circle off_r 320,74 24 fill=#3b1414
+circle off_y 320,146 24 fill=#382d0d
+circle off_g 320,218 24 fill=#0d2e1a
+
+# Active glowing lights
+circle glow_r 320,74 38 fill=#ef4444 op=0.35
+circle lit_r 320,74 24 fill=#ef4444
+
+circle glow_y 320,146 38 fill=#f59e0b op=0.35
+circle lit_y 320,146 24 fill=#f59e0b
+
+circle glow_g 320,218 38 fill=#10b981 op=0.35
+circle lit_g 320,218 24 fill=#10b981
+
+# Status labels
+text stop_lbl 390,81 "STOP" size=20 weight=800 fill=#ef4444
+text wait_lbl 390,153 "WAIT" size=20 weight=800 fill=#f59e0b
+text go_lbl 390,225 "GO" size=20 weight=800 fill=#10b981
+
+# Initial state (0s..2s: Red lit)
+hide glow_y 0s
+hide lit_y 0s
+hide wait_lbl 0s
+hide glow_g 0s
+hide lit_g 0s
+hide go_lbl 0s
+
+# Transition to Yellow at 2s
+sfx 2s click
+hide glow_r 2s
+hide lit_r 2s
+hide stop_lbl 2s
+show glow_y 2s
+show lit_y 2s
+show wait_lbl 2s
+
+# Transition to Green at 4s
+sfx 4s click
+hide glow_y 4s
+hide lit_y 4s
+hide wait_lbl 4s
+show glow_g 4s
+show lit_g 4s
+show go_lbl 4s
+```

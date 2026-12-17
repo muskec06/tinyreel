@@ -1,0 +1,48 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+icon user 90,170 user size=64 stroke=#7dd3fc
+text userLabel 90,225 "User" size=18 anchor=middle fill=#94a3b8
+
+icon server 320,170 server size=72 stroke=#a78bfa
+text serverLabel 320,225 "Server" size=18 anchor=middle fill=#94a3b8
+
+icon db 550,170 database size=64 stroke=#34d399
+text dbLabel 550,225 "Database" size=18 anchor=middle fill=#94a3b8
+
+line req1 145,170 285,170 stroke=#7dd3fc width=4 cap=round
+line req2 355,170 505,170 stroke=#a78bfa width=4 cap=round
+line res1 505,200 355,200 stroke=#34d399 width=4 cap=round
+line res2 285,200 145,200 stroke=#7dd3fc width=4 cap=round
+
+icon check 90,110 check size=40 stroke=#34d399
+
+fade user 0s..0.4s
+move user 0s..0.6s from=-30,0
+fade userLabel 0.1s..0.5s
+move userLabel 0.1s..0.7s from=-30,0
+say 0.5s "User sends request."
+
+fade server 0.8s..1.1s
+move server 0.8s..1.2s from=0,20
+fade serverLabel 0.9s..1.2s
+move serverLabel 0.9s..1.3s from=0,20
+draw req1 1.1s..1.8s
+pulse server 1.8s..2.2s period=0.4 min=0.6
+
+say +0.3s "Server queries database."
+fade db 2.2s..2.5s
+move db 2.2s..2.6s from=30,0
+fade dbLabel 2.3s..2.6s
+move dbLabel 2.3s..2.7s from=30,0
+draw req2 2.5s..3.2s
+pulse db 3.2s..3.6s period=0.4 min=0.6
+
+say +0.3s "Database returns data."
+draw res1 3.8s..4.5s
+pulse server 4.5s..4.9s period=0.4 min=0.6
+
+say +0.3s "Server responds back."
+draw res2 5.2s..5.9s
+fade check 6.2s..6.6s
+scale check 6.2s..6.7s 0..1 ease=back
+pulse user 6.5s..6.9s period=0.4 min=0.6

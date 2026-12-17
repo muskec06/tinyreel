@@ -1,0 +1,12 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3 audio=speech
+rect err 120,130 400x90 r=12 fill=#1d2b4a
+text msg 320,185 "Check your password" size=22 weight=600 anchor=middle fill=#ffffff in=err
+fade err 0s..0.4s
+color err 1s..1.4s #1d2b4a>#8b1e2b
+move err 1s..1.08s from=0,0 to=-10,0
+move err 1.08s..1.16s from=-10,0 to=10,0
+move err 1.16s..1.24s from=10,0 to=-10,0
+move err 1.24s..1.32s from=-10,0 to=0,0
+say 0.5s "Check your password."
+```

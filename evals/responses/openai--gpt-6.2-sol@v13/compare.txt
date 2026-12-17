@@ -1,0 +1,19 @@
+reel 640x360 9s bg=#0e1726 poster=5 sub=words audio=speech
+text title 320,64 "Two plans, one deadline" size=30 weight=700 anchor=middle fill=#f4f7ff
+rect cardA 40,104 268x184 r=18 fill=#19253a stroke=#465675 width=2
+rect cardB 332,104 268x184 r=18 fill=#16332f stroke=#389883 width=2
+rect halo 328,100 276x192 r=22 fill=none stroke=#62ebc5 width=3
+text nameA 64,146 "Plan A" size=25 weight=700 fill=#f4f7ff
+text nameB 356,146 "Plan B" size=25 weight=700 fill=#f4f7ff
+text speedA 64,207 "3 weeks" size=36 weight=700 fill=#f4f7ff
+text speedB 356,207 "2 weeks" size=36 weight=700 fill=#8ff5d7
+text costA 64,251 "$5,000" size=20 fill=#b9c7df
+text costB 356,251 "$5,000" size=20 fill=#c2e5da
+icon checkB 564,138 check size=22 stroke=#8ff5d7
+fade title 0s..0.4s 0..1
+fade cardA,nameA,speedA,costA 0.2s..0.7s 0..1
+fade cardB,nameB,speedB,costB 0.4s..0.9s 0..1
+fade halo,checkB 4s..4.3s 0..1
+pulse halo 4.3s..9s period=1.2 min=0.3
+say 1s "Both plans cost five thousand dollars."
+say 4s "Choose Plan B. It finishes a week sooner at the same cost."

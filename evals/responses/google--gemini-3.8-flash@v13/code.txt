@@ -1,0 +1,33 @@
+```reel
+reel 640x360 9.5s bg=#0f111a poster=4
+
+rect win 100,35 440,245 r=10 fill=#181825 stroke=#313244 width=1
+rect bar 100,35 440,30 r=10 fill=#11111b
+circle dot_r 120,50 5 fill=#f38ba8
+circle dot_y 134,50 5 fill=#f9e2af
+circle dot_g 148,50 5 fill=#a6e3a1
+text title 320,54 "main.py" size=12 fill=#a6adc8 anchor=middle font=mono
+
+code lnums 124,82 "1\n2\n3" size=14 lh=1.8 fill=#585b70
+code py 150,82 "nums = [1, 2, 3, 4]\nsquares = [n * n for n in nums]\nprint(sum(squares))" size=14 lh=1.8 fill=#cdd6f4 font=mono
+
+line div 100,185 540,185 stroke=#313244 width=1
+text term_cmd 124,212 "$ python main.py" size=12 fill=#6c7086 font=mono
+text term_prompt 124,242 ">" size=14 weight=700 fill=#89b4fa font=mono
+rect badge 142,228 42x24 r=6 fill=#a6e3a1 op=0.18
+text term_out 163,245 "30" size=15 weight=700 fill=#a6e3a1 font=mono anchor=middle
+
+fade win,bar,dot_r,dot_y,dot_g,title,div 0s..0.4s
+move win,bar,dot_r,dot_y,dot_g,title,div 0s..0.4s from=0,15 ease=out
+fade lnums 0.3s..0.6s
+type py 0.5s..3.2s cursor
+
+fade term_cmd 3.2s..3.4s
+fade term_prompt 3.4s..3.6s
+fade badge,term_out 3.5s..3.7s
+scale badge,term_out 3.5s..3.8s 0..1 ease=back
+sfx 3.5s pop
+
+say 3.7s "This list comprehension squares one through four,"
+say +0.2s "and sum totals them up to print 30."
+```

@@ -1,0 +1,63 @@
+```reel
+reel 640x360 8s bg=#0b132b poster=4 sub=words
+
+# Header
+text title 320,40 "Compare Options" size=20 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+# Plan A Card (Left)
+rect cardA 60,70 240x210 r=12 fill=#1c2541 stroke=#3a506b width=1.5
+text planA_tag 180,102 "PLAN A" size=16 weight=700 anchor=middle fill=#94a3b8 in=cardA
+text priceA 180,132 "$19" size=26 weight=800 anchor=middle fill=#ffffff in=cardA
+text priceA_sub 180,150 "per month" size=11 fill=#64748b anchor=middle in=cardA
+
+icon x1 95,182 x size=16 stroke=#ef4444 in=cardA
+text fA1 115,186 "Limited storage (5 GB)" size=12 fill=#94a3b8 in=cardA
+
+icon x2 95,212 x size=16 stroke=#ef4444 in=cardA
+text fA2 115,216 "Standard support" size=12 fill=#94a3b8 in=cardA
+
+icon x3 95,242 x size=16 stroke=#ef4444 in=cardA
+text fA3 115,246 "Manual data backups" size=12 fill=#94a3b8 in=cardA
+
+fade cardA 0.2s..0.8s
+move cardA 0.2s..0.8s from=0,30 ease=out
+
+# Plan B Card (Right - Recommended)
+rect glowB 336,66 248x218 r=16 fill=#00b4d8 op=0.15
+rect cardB 340,70 240x210 r=12 fill=#16284d stroke=#00b4d8 width=2
+
+rect badgeB 460,70 100x22 r=6 fill=#00b4d8 in=cardB
+text badgeText 510,85 "BEST VALUE" size=10 weight=800 anchor=middle fill=#0b132b in=cardB
+
+text planB_tag 460,102 "PLAN B" size=16 weight=700 anchor=middle fill=#38bdf8 in=cardB
+text priceB 460,132 "$29" size=26 weight=800 anchor=middle fill=#ffffff in=cardB
+text priceB_sub 460,150 "per month" size=11 fill=#94a3b8 anchor=middle in=cardB
+
+icon c1 375,182 check size=16 stroke=#22c55e in=cardB
+text fB1 395,186 "Unlimited cloud sync" size=12 weight=600 fill=#f8fafc in=cardB
+
+icon c2 375,212 check size=16 stroke=#22c55e in=cardB
+text fB2 395,216 "24/7 priority support" size=12 weight=600 fill=#f8fafc in=cardB
+
+icon c3 375,242 check size=16 stroke=#22c55e in=cardB
+text fB3 395,246 "Automated daily backups" size=12 weight=600 fill=#f8fafc in=cardB
+
+fade cardB,glowB 0.4s..1s
+move cardB,glowB 0.4s..1s from=0,30 ease=out
+
+# Highlight & Pulse on Plan B
+sfx 2.4s chime
+scale cardB 2.4s..2.8s 1..1.04 ease=back
+scale cardB 2.8s..3.1s 1.04..1 ease=out
+pulse glowB 2.4s..7s period=1.2 min=0.08
+
+# Dim Plan A slightly to focus on B
+fade cardA 2.5s..3.2s 1..0.65
+
+# Voice narration
+say 0.6s "Plan A covers the basics for nineteen dollars."
+say +0.3s "Plan B unlocks unlimited sync and automated backups."
+say +0.2s "Making it the clear winner for growing teams."
+```

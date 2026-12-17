@@ -1,0 +1,8 @@
+reel 640x360 5s bg=#0e1726 poster=2
+line track 120,178 520,178 stroke=#1d2b4a width=16 cap=round
+line fill 120,178 520,178 stroke=#4cc9f0 width=16 cap=round
+text status 320,140 "Uploading" size=24 weight=700 anchor=middle fill=#fff
+text pct 320,215 "0%" size=28 weight=700 anchor=middle fill=#fff
+fade track,fill,status,pct 0s..0.4s
+draw fill 0s..5s ease=linear
+count pct 0s..5s 0..100 ease=linear

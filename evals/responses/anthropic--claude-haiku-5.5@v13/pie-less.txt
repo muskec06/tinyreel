@@ -1,0 +1,10 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 audio=speech
+text head 320,90 "Farming uses most of our water" size=26 weight=700 anchor=middle
+rect track 100,160 440x40 r=20 fill=#1d2b4a
+rect water 100,160 308x40 r=20 fill=#3aa7ff
+scale water 0.5s..3s 0..1 axis=x origin=100,180 ease=out
+text pct 320,245 "70%" size=48 weight=700 anchor=middle
+fade pct 2.5s..3s
+say 0.3s "Seventy percent of all the water we use goes to farming."
+```

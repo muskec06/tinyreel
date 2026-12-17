@@ -1,0 +1,29 @@
+```
+reel 640x360 12s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text title 320,52 "Plan A vs Plan B" size=28 weight=700 anchor=middle
+rect a 60,95 240x200 r=14 fill=#1d2b4a
+rect b 360,95 240x200 r=14 fill=#1d2b4a
+rect glow 352,87 256x216 r=18 stroke=#f5b942 width=3 fill=none
+text ah 180,135 "Plan A" size=22 weight=700 anchor=middle in=a
+text bh 480,135 "Plan B" size=22 weight=700 anchor=middle fill=#f5b942 in=b
+text a1 90,185 "Lower upfront cost" size=16 anchor=start in=a
+text a2 90,215 "Manual setup" size=16 anchor=start in=a
+text a3 90,245 "Slower updates" size=16 anchor=start in=a
+text b1 390,185 "Automatic setup" size=16 anchor=start in=b
+text b2 390,215 "Faster updates" size=16 anchor=start in=b
+text b3 390,245 "Scales with growth" size=16 anchor=start in=b
+text rec 480,278 "RECOMMENDED" size=12 weight=700 anchor=middle fill=#f5b942 in=b
+move a 0s..0.8s from=-30,0
+move b 0.2s..1s from=30,0
+fade a 0s..0.8s
+fade b 0.2s..1s
+fade a1,a2,a3 1s..1.5s stagger=0.2
+fade b1,b2,b3 2s..2.5s stagger=0.2
+fade rec 2.5s..3s
+fade glow 4.5s..5s
+pulse glow 5s..12s period=1 min=0.4
+say 0.5s "Here are two plans."
+say +0.3s "Plan A costs less up front, but takes manual setup."
+say +0.3s "Plan B is our pick."
+say +0.3s "It sets itself up and updates faster, so it saves time as you grow."
+```

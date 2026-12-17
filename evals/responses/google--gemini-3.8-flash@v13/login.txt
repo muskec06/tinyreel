@@ -1,0 +1,51 @@
+```reel
+reel 640x360 5.5s bg=#0b1120 poster=2.6
+
+# Login card
+rect card 210,65 220x215 r=16 fill=#111827 stroke=#1f293d width=1.5
+icon lock_ico 320,96 lock size=22 stroke=#60a5fa in=card
+rect in1 232,126 176x32 r=8 fill=#1e293b in=card
+text t_email 244,146 "alex@design.co" size=11 fill=#94a3b8 anchor=start in=card
+rect in2 232,168 176x32 r=8 fill=#1e293b in=card
+text t_pass 244,188 "••••••••••••" size=11 fill=#64748b anchor=start in=card
+
+# Button & ripple
+rect btn 232,214 176x36 r=8 fill=#2563eb in=card
+text btn_txt 320,237 "Log In" size=13 weight=600 fill=#ffffff anchor=middle in=card
+circle rip 320,232 10 fill=#bfdbfe op=0 in=card
+
+# Toast notification
+rect toast 200,16 240x44 r=12 fill=#064e3b stroke=#10b981 width=1.5
+icon toast_ico 22,22 check size=18 stroke=#34d399 in=toast
+text toast_t1 44,18 "Welcome back!" size=12 weight=700 fill=#f0fdf4 anchor=start in=toast
+text toast_t2 44,32 "Signed in as Alex" size=10 fill=#a7f3d0 anchor=start in=toast
+
+# Pointer cursor
+path cur "M320,232 l0,18 l5,-4 l5,8 l4,-2 l-5,-8 l7,0 Z" fill=#ffffff stroke=#0f172a width=1.5
+
+# Animations
+fade card 0s..0.5s
+move card 0s..0.6s from=0,24 ease=out
+
+move cur 0.8s..1.7s from=70,55 to=0,0 ease=out
+scale cur 1.75s..1.85s 1..0.85 ease=in
+scale cur 1.85s..1.95s 0.85..1 ease=out
+fade cur 2.2s..2.5s 1..0
+
+sfx 1.8s click
+scale btn 1.8s..1.9s 1..0.94 ease=out
+scale btn 1.9s..2.05s 0.94..1 ease=back
+color btn 1.8s..2.1s #2563eb>#059669
+
+fade rip 1.8s..1.85s 0..0.55
+scale rip 1.8s..2.3s 0.3..3.5 ease=out
+fade rip 1.85s..2.3s 0.55..0 ease=out
+
+sfx 2.2s chime
+fade toast 2.1s..2.4s 0..1
+move toast 2.1s..2.5s from=0,-40 to=0,0 ease=back
+
+# Voiceover
+say 0.4s "A single tap to authenticate."
+say 2.2s "And welcome back."
+```

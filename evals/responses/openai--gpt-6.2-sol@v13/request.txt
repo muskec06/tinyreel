@@ -1,0 +1,35 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=dark,words audio=speech
+text title 320,64 "A request’s round trip" size=32 weight=700 anchor=middle fill=#f1f5ff
+line leftLink 148,174 277,174 stroke=#3d4e66 width=3 cap=round
+line rightLink 363,174 492,174 stroke=#3d4e66 width=3 cap=round
+circle userCard 105,174 43 fill=#1c2c44
+circle serverCard 320,174 43 fill=#1c2c44
+circle dbCard 535,174 43 fill=#1c2c44
+icon userIcon 105,174 user size=38 stroke=#e4edff
+icon serverIcon 320,174 server size=38 stroke=#e4edff
+icon dbIcon 535,174 database size=38 stroke=#e4edff
+text userLabel 105,244 "User" size=19 anchor=middle fill=#e4edff
+text serverLabel 320,244 "Server" size=19 anchor=middle fill=#e4edff
+text dbLabel 535,244 "Database" size=19 anchor=middle fill=#e4edff
+fade title 0s..0.5s 0..1
+circle packet 148,174 7 fill=#64d8ff
+fade packet 0.5s..0.7s 0..1
+move packet 0.7s..2.1s from=0,0 to=129,0 ease=inout
+hide packet 2.15s
+circle query 363,174 7 fill=#64d8ff
+fade query 2.6s..2.8s 0..1
+move query 2.8s..4s from=0,0 to=129,0 ease=inout
+hide query 4.05s
+circle result 492,174 7 fill=#80efb2
+fade result 4.5s..4.7s 0..1
+move result 4.7s..5.7s from=0,0 to=-129,0 ease=inout
+hide result 5.75s
+circle response 277,174 7 fill=#80efb2
+fade response 6s..6.2s 0..1
+move response 6.2s..7.45s from=0,0 to=-129,0 ease=inout
+hide response 7.5s
+color userCard 7.45s #1c2c44>#245947
+say 0.5s "The user asks the server."
+say 2.55s "The server queries the database."
+say 4.5s "The data comes back."
+say 6s "The server answers the user."
