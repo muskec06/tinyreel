@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Playground: a voice lane under the editor, one bar per `say` on the reel's clock (red when it talks over the one before); a click selects the line. `compile()` voices carry `abs` times.
 - Agent eval v4 (evals/agent-v4, bench/AGENT.md): three voice-heavy briefs, three models, build only, $0.25. All nine runs ended without warnings; the two with overlaps fixed them in one rebuild. `tools/agent-eval.mjs --plain` and per-build overlap counts.
 
 ## 0.14.0 — 2026-12-17 (Silent mistakes)

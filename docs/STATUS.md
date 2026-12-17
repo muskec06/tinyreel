@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-14/02-voice-lane](steps/phase-14/02-voice-lane.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-14/03-phase14-gate](steps/phase-14/03-phase14-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13
 
 ## Phases
@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | 86102ac |
-| [02-voice-lane](steps/phase-14/02-voice-lane.md) | pending | |
+| [02-voice-lane](steps/phase-14/02-voice-lane.md) | done | HASH |
 | [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -53,6 +53,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-14/02-voice-lane — done (HASH)
+- What exists: playground `#lane` + `lane()` (bars from `r.voices[].abs`, red from overlap warnings, click → selectLine); tools/playground-still.mjs checks bars = say lines and the click.
+- Run: `node tools/playground-still.mjs passwords -o /tmp/pg.png` (9 voices). Left: none.
+
 ### phase-14/01-agent-voice-fix — done (86102ac)
 - What exists: evals/agent-v4 (9 build-only runs: Haiku, GPT-6.2 Sol, Gemini × request, steps, timeline), AGENT-V4-NOTES.md, bench/AGENT.md section; agent-eval `--plain`, `overlaps` per build.
 - Result: all end clean; 2 runs had 2 overlaps each, fixed in one rebuild by moving times; 1 run used `say +` from the start. No measurable change vs phase 11. Spend $0.25 (total $8.80). README unchanged (result not clear).
@@ -61,8 +65,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-13/04-phase13-gate — done (36c6100)
 - What exists: report docs/reports/2026-12-17-phase-13.md, 0.14.0, phase-14 step files (agent-voice-fix, voice-lane, gate).
 - Next step will use: tools/agent-eval.mjs `--dir evals/agent-v4`. Open: release (owner, last).
-
-### phase-13/03-eval-v7 — done (f7e2ce2)
-- What exists: evals/responses/*@v7, EVAL.md, WARNINGS.md, NOTES v7, README eval paragraph (v6 71, v7 72 of 80; total $8.55).
-- Result: 0 of 80 answers use `say +`; overlaps 4 → 6 (noise). Gemini hit the $0.25 cap at 19; one answer run again ($0.02). Spend $0.44.
-- Open: whether agents use `say +` when fixing an overlap (needs an agent run). Left: none.

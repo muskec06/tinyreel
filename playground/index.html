@@ -23,6 +23,10 @@
   #gut { margin:0; padding:14px 6px 14px 10px; min-width:34px; text-align:right; color:#4b5675; background:var(--bg); border-right:1px solid var(--line);
     font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow:hidden; user-select:none; white-space:pre; }
   #gut .e { color:var(--bad); font-weight:700; } #gut .w { color:#f0b429; font-weight:700; } #gut .n { color:var(--accent); }
+  #lane { position:relative; height:20px; margin:0 16px; border-top:1px solid var(--line); }
+  #lane:empty { display:none; }
+  #lane div { position:absolute; top:4px; height:12px; border-radius:3px; background:#38bdf8; color:#06121f; font:10px/12px ui-monospace, monospace; padding-left:3px; overflow:hidden; white-space:nowrap; cursor:pointer; box-sizing:border-box; }
+  #lane div.bad { background:var(--bad); } #lane div:hover { outline:1px solid var(--text); }
   #err { padding:0 16px; font:12.5px ui-monospace, monospace; white-space:pre-wrap; max-height:30%; overflow:auto; }
   #err:not(:empty) { padding:8px 16px; border-top:1px solid var(--line); }
   #err div { cursor:pointer; } #err div:hover { text-decoration:underline; } #err .e { color:var(--bad); } #err .w { color:#f0b429; } #err .n { color:var(--dim); }
@@ -54,6 +58,7 @@
 <main>
   <div class="left">
     <div class="ed"><pre id="gut" aria-hidden="true"></pre><textarea id="src" spellcheck="false" aria-label="tinyreel source"></textarea></div>
+    <div id="lane" title="Voices on the reel's clock: one bar per say line (red: it talks over the one before)"></div>
     <div id="err"></div>
     <div id="note">Drop a WAV or MP3 here to add it as a <code>clip</code> track. New <code>say</code> lines play with your browser's voice until built with the CLI.</div>
     <div id="drop">Drop audio to encode it into the SVG</div>
@@ -98,6 +103,17 @@ function problems(list) {
   }));
   gutter();
 }
+// One bar per voice on the reel's clock; red when its line has an overlap warning; a click selects the say line.
+function lane(voices, D, warnings) {
+  const bad = new Set(warnings.filter((w) => /: voice starts at/.test(w)).map((w) => +/^line (\d+)/.exec(w)[1]));
+  $('lane').replaceChildren(...voices.map((v) => {
+    const d = document.createElement('div'), [a, b] = v.abs;
+    d.style.left = `${(100 * a) / D}%`; d.style.width = `${Math.max(0.5, (100 * (Math.min(b, D) - a)) / D)}%`;
+    d.className = bad.has(v.ln) ? 'bad' : ''; d.textContent = v.ln; d.title = `line ${v.ln}: ${a.toFixed(2)}–${b.toFixed(2)} s`;
+    d.onclick = () => selectLine(v.ln);
+    return d;
+  }));
+}
 function selectLine(ln) {
   const lines = src.value.split('\n'), start = lines.slice(0, ln - 1).reduce((s, l) => s + l.length + 1, 0);
   src.focus(); src.setSelectionRange(start, start + (lines[ln - 1] ?? '').length);
@@ -141,6 +157,7 @@ async function build() {
       shot: async (name) => { const r = await fetch(`../examples/${name}`); if (!r.ok) throw new Error(`shot "${name}": only files in examples/ can be loaded here`); return r.text(); },
     });
     problems([...r.warnings.filter((w) => !/no voice engine/.test(w)).map((w) => ['w', w]), ...(r.notes ?? []).map((n) => ['n', n])]);
+    lane(r.voices ?? [], r.stats.duration, r.warnings);
     stage.innerHTML = r.svg;
     const svg = stage.querySelector('svg');
     svg.querySelector('script')?.remove();
@@ -151,7 +168,7 @@ async function build() {
     $('s-pic').textContent = kb(r.stats.visualBytes);
     $('s-snd').textContent = `${kb(r.stats.audioBytes)} in ${r.stats.tracks} tracks`;
     $('s-time').textContent = `built in ${Math.round(performance.now() - t0)} ms`;
-  } catch (e) { problems([['e', e.message]]); }
+  } catch (e) { problems([['e', e.message]]); $('lane').replaceChildren(); }
 }
 
 src.addEventListener('input', () => { gutter(); clearTimeout(timer); timer = setTimeout(build, 450); });

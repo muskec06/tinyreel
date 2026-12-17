@@ -634,8 +634,8 @@ ${script}
   }
   return {
     svg, warnings, notes, late,
-    // voice times as the author wrote them: inside a part, from the part's start
-    voices: voices.map(({ ln, t0, t1 }) => { const p = partOf(ln), o = p ? p.t0 : 0; return { ln, t0: +(t0 - o).toFixed(2), t1: +(t1 - o).toFixed(2), ...(p ? { part: p.name } : {}) }; }),
+    // voice times as the author wrote them (inside a part, from the part's start) and on the reel's clock (abs)
+    voices: voices.map(({ ln, t0, t1 }) => { const p = partOf(ln), o = p ? p.t0 : 0; return { ln, t0: +(t0 - o).toFixed(2), t1: +(t1 - o).toFixed(2), ...(p ? { part: p.name } : {}), abs: [+t0.toFixed(2), +t1.toFixed(2)] }; }),
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },
   };
 }

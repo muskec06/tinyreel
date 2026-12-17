@@ -29,6 +29,15 @@ await page.waitForFunction(() => document.querySelector('#stage svg') && documen
 const err = (await page.$$eval('#err .e', (d) => d.map((x) => x.textContent))).join('; ');
 const sound = await page.textContent('#s-snd');
 await page.screenshot({ path: out });
+// The voice lane: one bar per say line; clicking a bar selects its line.
+const bars = await page.$$eval('#lane div', (d) => d.map((x) => +x.textContent));
+const says = await page.evaluate(() => document.getElementById('src').value.split('\n').map((l, i) => (/^\s*say\b/.test(l) ? i + 1 : 0)).filter(Boolean));
+if ([...bars].sort((x, y) => x - y).join() !== says.join()) errors.push(`the voice lane shows lines ${bars} but the say lines are ${says}`);
+if (bars.length) {
+  await page.click(`#lane div >> nth=${bars.length - 1}`);
+  const sel = await page.evaluate(() => { const s = document.getElementById('src'); return s.value.slice(0, s.selectionStart).split('\n').length; });
+  if (sel !== bars.at(-1)) errors.push(`clicking the voice bar of line ${bars.at(-1)} selected line ${sel}`);
+}
 // A broken line must show as an error mark on that line in the gutter.
 const n = await page.evaluate(() => { const s = document.getElementById('src'); s.value += '\nrect broken 0,0'; s.dispatchEvent(new Event('input')); return s.value.split('\n').length; });
 await page.waitForFunction((ln) => document.querySelector('#gut .e')?.textContent.endsWith(` ${ln}`), n, { timeout: 10000 })
@@ -40,4 +49,4 @@ if (picked !== n) errors.push(`clicking the error selected line ${picked}, not $
 await browser.close();
 server.close();
 if (err || errors.length) { console.error(`playground: ${err || errors.join('; ')}`); process.exit(1); }
-console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; a broken line is marked in the gutter`);
+console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; a broken line is marked in the gutter`);
