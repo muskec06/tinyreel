@@ -58,7 +58,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-vtt](steps/phase-40/01-vtt.md) | done | cecec01 |
 | [02-render-vtt](steps/phase-40/02-render-vtt.md) | done | f9bf7bd |
-| [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | done | HASH |
+| [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | done | a7c15bf |
 
 ## Phase 41 — Agents hand over captions
 
@@ -80,7 +80,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-40/03-phase40-gate — done (HASH)
+### phase-40/03-phase40-gate — done (a7c15bf)
 - What exists: report docs/reports/2026-12-17-phase-40.md, 0.41.0, phase-41 step files (MCP render reports the .vtt, build names the title; docs; gate).
 - Next step will use: `tinyreel_render` / `tinyreel_build` handlers and `renderMp4()` in bin/tinyreel-mcp.js, test/mcp.test.js. Left: none.
 
