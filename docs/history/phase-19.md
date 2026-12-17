@@ -5,3 +5,8 @@
 - Result: 140 pairs in 62/752 scenes, none in examples; 17 of 20 sampled pairs are mistakes (icons at a row's left on centred text, number badges on titles, crossfading labels).
 - Decision: measured in the browser rather than estimated, so it is ground truth for a compiler estimate. Next step will use: the JSON (`--json`) to compare a compiler-side warning against it; src/compile.js `textLines`.
 - Left: none.
+
+### phase-19/02-overlap-warning — done (60c88cd)
+- What exists: src/compile.js `coverText()` (D-053), test, warning kind covers-text in tools/warning-counts.mjs, README sentences checked by readme-numbers (long videos clean, covers-text count).
+- Result: 106 of 110 warned pairs confirmed by the browser count, 76 % of browser pairs found; no example warns. Clean answers: v8 66/80, long 27/30.
+- Compare script: compile each answer and match warnings to `overlap-count --json` pairs (kept in OVERLAP-NOTES.md as numbers only). Left: none.

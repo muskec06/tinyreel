@@ -1,0 +1,27 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+text title 320,48 "Compare Plans" size=32 weight=700 anchor=middle fill=#e2e8f0
+rect cardA 90,100 200x150 r=14 fill=#1d2b4a
+text a1 190,138 "Plan A" size=26 weight=700 anchor=middle in=cardA
+text a2 190,178 "Basic features" size=16 anchor=middle fill=#9fb0c8 in=cardA
+text a3 190,206 "Fixed capacity" size=16 anchor=middle fill=#9fb0c8 in=cardA
+
+rect cardB 350,100 200x150 r=14 fill=#14324f
+text b1 450,138 "Plan B" size=26 weight=700 anchor=middle in=cardB
+text b2 450,178 "Faster scaling" size=16 anchor=middle fill=#9fb0c8 in=cardB
+text b3 450,206 "Lower cost" size=16 anchor=middle fill=#9fb0c8 in=cardB
+
+rect ringB 344,94 212x162 r=18 fill=none stroke=#4cc9f0 width=4
+text badge 450,238 "Recommended" size=14 weight=700 anchor=middle fill=#4cc9f0 in=cardB
+
+move title 0s..0.6s from=0,-20
+fade title 0s..0.6s
+fade cardA,cardB 0.4s..1.0s stagger=0.2
+move cardA,cardB 0.4s..1.0s from=0,30 stagger=0.2
+move ringB 0.4s..1.0s from=0,30
+fade badge 1.6s..2.0s
+sfx 1.6s pop vol=0.4
+pulse ringB 1.6s..6.8s period=0.8 min=0
+say 1.8s "Plan B is better because it scales faster and costs less."
+sub 6.8s..7.6s "Choose Plan B."
+sfx 6.8s success vol=0.4

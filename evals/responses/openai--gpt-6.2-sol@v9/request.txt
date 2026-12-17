@@ -1,0 +1,38 @@
+reel 640x360 8s bg=#0e1726 poster=3.8 sub=words audio=speech
+text title 320,65 "A request’s round trip" size=31 weight=700 anchor=middle fill=#f1f5f9
+line leftlink 139,181 285,181 stroke=#405470 width=3
+line rightlink 355,181 501,181 stroke=#405470 width=3
+circle userbg 105,181 34 fill=#1d2b42 stroke=#405470 width=2
+circle serverbg 320,181 34 fill=#1d2b42 stroke=#405470 width=2
+circle databasebg 535,181 34 fill=#1d2b42 stroke=#405470 width=2
+icon user 105,181 user size=34 stroke=#f1f5f9
+icon server 320,181 server size=34 stroke=#f1f5f9
+icon database 535,181 database size=34 stroke=#f1f5f9
+text userlabel 105,240 "User" size=18 anchor=middle fill=#cbd5e1
+text serverlabel 320,240 "Server" size=18 anchor=middle fill=#cbd5e1
+text databaselabel 535,240 "Database" size=18 anchor=middle fill=#cbd5e1
+text outbound 320,111 "REQUEST →" size=15 weight=700 anchor=middle fill=#60a5fa
+text inbound 320,111 "← RESPONSE" size=15 weight=700 anchor=middle fill=#5eead4
+fade outbound 0.2s..0.5s
+fade outbound 3.8s..4.05s 1..0
+fade inbound 4.05s..4.3s
+circle request1 148,181 6 fill=#60a5fa
+fade request1 0.45s..0.65s
+move request1 0.65s..2.15s from=0,0 to=128,0 ease=inout
+fade request1 2.15s..2.3s 1..0
+circle request2 364,181 6 fill=#60a5fa
+fade request2 2.35s..2.55s
+move request2 2.55s..3.8s from=0,0 to=128,0 ease=inout
+fade request2 3.8s..3.95s 1..0
+circle reply1 492,181 6 fill=#5eead4
+fade reply1 4.15s..4.35s
+move reply1 4.35s..5.65s from=0,0 to=-128,0 ease=inout
+fade reply1 5.65s..5.8s 1..0
+circle reply2 276,181 6 fill=#5eead4
+fade reply2 5.85s..6.05s
+move reply2 6.05s..7.35s from=0,0 to=-128,0 ease=inout
+fade reply2 7.35s..7.5s 1..0
+color userbg 7.35s..7.6s #405470>#5eead4 prop=stroke
+say 0.3s "The user sends a request."
+say 2.4s "The server queries the database."
+say 4.5s "Data comes back. The server replies to the user."

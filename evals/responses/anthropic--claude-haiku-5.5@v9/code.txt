@@ -1,0 +1,8 @@
+```
+reel 640x360 11s bg=#0e1726 poster=10 audio=speech
+code src 60,110 "x = 2 + 3\ny = x * 4\nprint(y)" size=20 lh=1.5 fill=#e6edf3
+type src 0.5s..3s cursor
+text out 60,250 "20" size=26 weight=700 font=mono anchor=start fill=#7ee787
+fade out 3.2s..3.6s
+say 3.8s "First, x becomes two plus three. Then y is x times four. The print line shows twenty."
+```

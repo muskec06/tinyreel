@@ -1,0 +1,19 @@
+reel 640x360 9s bg=#0e1726 poster=3 sub=words audio=speech
+
+rect card 60,80 520x160 r=14 fill=#16233c stroke=#2b3f63 width=2
+text title 90,60 "Python" size=22 weight=700 fill=#8ab4ff in=card
+code l1 90,110 "print('Hello')" size=22 fill=#d6e6ff in=card
+code l2 90,140 "print('TinyReel')" size=22 fill=#d6e6ff in=card
+code l3 90,170 "print('Bye')" size=22 fill=#d6e6ff in=card
+
+move card 0s..0.6s from=0,40
+fade card 0s..0.6s
+hide l1,l2,l3 0s
+show l1 0.8s
+type l1 0.8s..1.6s cursor
+show l2 1.7s
+type l2 1.7s..2.8s cursor
+show l3 2.9s
+type l3 2.9s..3.9s cursor
+sfx 4s pop
+say 4.2s "The program prints Hello, TinyReel, and Bye on three lines."

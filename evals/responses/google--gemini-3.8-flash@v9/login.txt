@@ -1,0 +1,48 @@
+```reel
+reel 640x360 5.5s bg=#0f172a poster=3.2 audio=speech
+
+# Login Card
+rect card 200,80 240x190 r=16 fill=#1e293b stroke=#334155 width=1
+text title 320,114 "Account Login" size=16 weight=700 fill=#f8fafc anchor=middle
+
+# Mock input field
+rect input 220,132 200x34 r=8 fill=#0f172a stroke=#334155 width=1
+text email 232,154 "alex@example.com" size=12 fill=#94a3b8 anchor=start
+
+# Button
+rect btn 220,182 200x40 r=8 fill=#2563eb
+text btn_txt 320,207 "Sign In" size=14 weight=600 fill=#ffffff anchor=middle
+
+# Tap ripple
+circle ripple 320,202 r=6 fill=#93c5fd op=0
+
+# Toast Notification
+rect toast 200,22 240x44 r=22 fill=#111827 stroke=#22c55e width=1.5 op=0
+circle toast_bg 222,44 r=11 fill=#22c55e op=0
+icon toast_chk 222,44 check size=14 stroke=#ffffff op=0
+text toast_msg 242,49 "Welcome back, Alex!" size=13 weight=600 fill=#f8fafc anchor=start op=0
+
+# Card entrance
+fade card,title,input,email,btn,btn_txt 0s..0.5s
+move card,title,input,email,btn,btn_txt 0s..0.6s from=0,25 ease=out
+
+say 0.4s "Tap the sign in button."
+
+# Tap interaction at 1.8s
+sfx 1.8s click
+scale btn 1.8s..1.92s 1..0.95
+scale btn 1.92s..2.1s 0.95..1
+color btn 1.8s..2.2s #2563eb>#16a34a
+
+# Ripple expands and fades
+fade ripple 1.8s..1.85s 0..0.5
+scale ripple 1.8s..2.4s 1..14
+fade ripple 2.0s..2.4s 0.5..0
+
+# Success chime and Toast appearance
+sfx 2.5s success
+fade toast,toast_bg,toast_chk,toast_msg 2.5s..2.8s
+move toast,toast_bg,toast_chk,toast_msg 2.5s..2.9s from=0,-30 ease=back
+
+say 2.8s "Welcome back!"
+```

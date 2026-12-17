@@ -1,0 +1,31 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3 sub=words audio=small
+text title 320,80 "Timeline" size=22 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+line base 100,180 540,180 stroke=#3a4a6b width=4 cap=round
+draw base 0s..1s
+
+circle d1 160,180 10 fill=#4fd1c5
+scale d1 1s..1.4s 0..1 ease=back
+sfx 1s pop
+text y1 160,148 "2020" size=20 weight=700 anchor=middle fill=#ffffff
+fade y1 1.2s..1.6s
+text l1 160,218 "Remote work starts" size=14 anchor=middle fill=#9fb3d1
+fade l1 1.2s..1.6s
+
+circle d2 320,180 10 fill=#4fd1c5
+scale d2 2s..2.4s 0..1 ease=back
+sfx 2s pop
+text y2 320,148 "2022" size=20 weight=700 anchor=middle fill=#ffffff
+fade y2 2.2s..2.6s
+text l2 320,218 "Generative AI boom" size=14 anchor=middle fill=#9fb3d1
+fade l2 2.2s..2.6s
+
+circle d3 480,180 10 fill=#4fd1c5
+scale d3 3s..3.4s 0..1 ease=back
+sfx 3s pop
+text y3 480,148 "2024" size=20 weight=700 anchor=middle fill=#ffffff
+fade y3 3.2s..3.6s
+text l3 480,218 "Mainstream adoption" size=14 anchor=middle fill=#9fb3d1
+fade l3 3.2s..3.6s
+```

@@ -1,0 +1,23 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=2 audio=speech
+circle glow 320,212 90 fill=#ef4444 op=0.15
+text title 320,118 "Thanks for watching" size=34 weight=800 fill=#f8fafc anchor=middle
+text sub 320,150 "Like & subscribe for more videos" size=14 weight=500 fill=#94a3b8 anchor=middle
+rect btn 210,185 220x54 r=27 fill=#ef4444
+text btn_txt 320,219 "SUBSCRIBE" size=18 weight=800 fill=#ffffff anchor=middle in=btn
+
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,20
+fade sub 0.4s..0.9s
+move sub 0.4s..0.9s from=0,15
+
+fade btn 0.6s..1.0s
+scale btn 0.6s..1.1s 0..1 ease=back
+
+say 0.3s "Thanks for watching!"
+
+sfx 2.2s whoosh
+scale btn 2.2s..2.5s 1..1.25 ease=out
+scale btn 2.5s..2.9s 1.25..1 ease=back
+sfx 2.5s click
+```

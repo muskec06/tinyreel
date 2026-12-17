@@ -1,0 +1,59 @@
+```reel
+reel 640x360 6.5s bg=#0c1222 langs=tr,de poster=2.5 audio=speech sub=words
+
+# Ambient glowing backdrops
+circle glow_a 160,90 110 fill=#3b82f6 op=0.12
+circle glow_b 480,180 120 fill=#8b5cf6 op=0.12
+fade glow_a,glow_b 0s..1.2s
+
+# Top category badge
+rect badge 270,32 100x26 r=13 fill=#1e293b stroke=#334155 width=1
+text badge_txt 320,49 "WELCOME" tr="HOŞ GELDİNİZ" de="WILLKOMMEN" size=11 weight=700 fill=#94a3b8 anchor=middle
+fade badge,badge_txt 0.1s..0.5s
+move badge,badge_txt 0.1s..0.5s from=0,-10
+
+# Main header title & translation
+text title 320,96 "Hello & Welcome" tr="Merhaba ve Hoş Geldiniz" de="Hallo & Willkommen" size=30 weight=800 fill=#f8fafc anchor=middle
+text subtitle 320,126 "Nice to see you here today" tr="Bugün sizi burada görmek harika" de="Schön, dass Sie heute hier sind" size=14 weight=500 fill=#94a3b8 anchor=middle
+fade title,subtitle 0.2s..0.7s
+move title,subtitle 0.2s..0.7s from=0,15 ease=out
+
+# Language Card 1: English
+rect card_en 48,162 160x112 r=12 fill=#162032 stroke=#2a3854 width=1
+rect tag_en 64,178 36x20 r=6 fill=#2563eb
+text tag_en_txt 82,192 "EN" size=11 weight=700 fill=#ffffff anchor=middle
+text greet_en 128,228 "Hello!" size=20 weight=700 fill=#f8fafc anchor=middle
+text sub_en 128,252 "Have a great day" size=12 weight=500 fill=#64748b anchor=middle
+
+# Language Card 2: Turkish
+rect card_tr 240,162 160x112 r=12 fill=#162032 stroke=#2a3854 width=1
+rect tag_tr 256,178 36x20 r=6 fill=#dc2626
+text tag_tr_txt 274,192 "TR" size=11 weight=700 fill=#ffffff anchor=middle
+text greet_tr 320,228 "Merhaba!" size=20 weight=700 fill=#f8fafc anchor=middle
+text sub_tr 320,252 "İyi günler dileriz" size=12 weight=500 fill=#64748b anchor=middle
+
+# Language Card 3: German
+rect card_de 432,162 160x112 r=12 fill=#162032 stroke=#2a3854 width=1
+rect tag_de 448,178 36x20 r=6 fill=#d97706
+text tag_de_txt 466,192 "DE" size=11 weight=700 fill=#ffffff anchor=middle
+text greet_de 512,228 "Hallo!" size=20 weight=700 fill=#f8fafc anchor=middle
+text sub_de 512,252 "Einen schönen Tag" size=12 weight=500 fill=#64748b anchor=middle
+
+# Card entry animations
+fade card_en,tag_en,tag_en_txt,greet_en,sub_en 0.6s..1s
+move card_en,tag_en,tag_en_txt,greet_en,sub_en 0.6s..1.1s from=0,25 ease=back
+
+fade card_tr,tag_tr,tag_tr_txt,greet_tr,sub_tr 0.8s..1.2s
+move card_tr,tag_tr,tag_tr_txt,greet_tr,sub_tr 0.8s..1.3s from=0,25 ease=back
+
+fade card_de,tag_de,tag_de_txt,greet_de,sub_de 1.0s..1.4s
+move card_de,tag_de,tag_de_txt,greet_de,sub_de 1.0s..1.5s from=0,25 ease=back
+
+# Sound effects & Voiceover
+sfx 0.2s chime vol=0.6
+sfx 0.6s pop vol=0.4
+sfx 0.8s pop vol=0.4
+sfx 1.0s pop vol=0.4
+
+say 0.6s "Hello and welcome! It is wonderful to see you here today." tr="Merhaba ve hoş geldiniz! Bugün sizi burada görmek harika." de="Hallo und herzlich willkommen! Schön, dass Sie heute hier sind."
+```

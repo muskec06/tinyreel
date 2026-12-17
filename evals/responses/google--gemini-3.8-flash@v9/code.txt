@@ -1,0 +1,27 @@
+```reel
+reel 640x360 8.5s bg=#090d16 poster=4.5 audio=speech sub=words
+
+rect win 80,35 480x260 r=10 fill=#161b22 stroke=#30363d width=1
+circle dot1 104,54 5 fill=#ff5f56
+circle dot2 118,54 5 fill=#ffbd2e
+circle dot3 132,54 5 fill=#27c93f
+text title 320,58 "main.py" size=12 fill=#8b949e anchor=middle font=mono
+line div 80,72 560,72 stroke=#30363d width=1
+
+code py 105,100 "numbers = [1, 2, 3]\ndoubled = [n * 2 for n in numbers]\nprint(doubled)" size=14 lh=1.7 fill=#79c0ff
+
+rect out 105,182 430x68 r=6 fill=#0d1117 stroke=#30363d width=1
+text out_label 122,203 "TERMINAL" size=10 weight=700 fill=#8b949e font=mono
+text out_txt 122,230 ">>> [2, 4, 6]" size=15 weight=700 fill=#3fb950 font=mono
+
+fade win,dot1,dot2,dot3,title,div 0s..0.4s
+move win,dot1,dot2,dot3,title,div 0s..0.5s from=0,15 ease=out
+
+type py 0.6s..3.4s cursor
+
+fade out,out_label,out_txt 3.7s..4.0s
+move out,out_label,out_txt 3.7s..4.0s from=0,10 ease=out
+sfx 3.7s chime
+
+say 4.1s "The list comprehension doubles every number, printing 2, 4, 6."
+```

@@ -1,0 +1,15 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3 audio=speech
+rect box 190,120 260x100 r=12 fill=#1d2b4a
+icon warn 320,158 x size=32 stroke=#fff in=box
+text msg 320,205 "Check your password" size=18 weight=600 anchor=middle fill=#fff in=box
+fade box 0s..0.4s
+move box 0s..0.4s from=0,20
+move box 0.5s..0.6s from=0,0 to=-10,0 ease=linear
+move box 0.6s..0.7s from=-10,0 to=10,0 ease=linear
+move box 0.7s..0.8s from=10,0 to=-10,0 ease=linear
+move box 0.8s..0.9s from=-10,0 to=10,0 ease=linear
+move box 0.9s..1s from=10,0 to=0,0 ease=linear
+color box 1.2s..2s #1d2b4a>#b3261e
+say 0.5s "Check your password."
+```

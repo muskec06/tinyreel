@@ -1,0 +1,33 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=small
+text title 320,50 "Get started in three steps" size=22 weight=700 anchor=middle
+
+rect c1 50,90 170x160 r=14 fill=#1d2b4a
+circle n1 135,125 18 fill=#4f8cff in=c1
+text k1 135,132 "1" size=18 weight=700 anchor=middle in=c1
+text h1 135,180 "Sign up" size=16 weight=700 anchor=middle in=c1
+text d1 135,208 "Create an account" size=12 anchor=middle fill=#9fb3d1 in=c1
+
+rect c2 235,90 170x160 r=14 fill=#1d2b4a
+circle n2 320,125 18 fill=#4f8cff in=c2
+text k2 320,132 "2" size=18 weight=700 anchor=middle in=c2
+text h2 320,180 "Set up" size=16 weight=700 anchor=middle in=c2
+text d2 320,208 "Pick your preferences" size=12 anchor=middle fill=#9fb3d1 in=c2
+
+rect c3 420,90 170x160 r=14 fill=#1d2b4a
+circle n3 505,125 18 fill=#4f8cff in=c3
+text k3 505,132 "3" size=18 weight=700 anchor=middle in=c3
+text h3 505,180 "Explore" size=16 weight=700 anchor=middle in=c3
+text d3 505,208 "Try your first project" size=12 anchor=middle fill=#9fb3d1 in=c3
+
+move c1 0.5s..1.2s from=0,20
+fade c1 0.5s..1.2s
+move c2 2.5s..3.2s from=0,20
+fade c2 2.5s..3.2s
+move c3 4.5s..5.2s from=0,20
+fade c3 4.5s..5.2s
+
+sub 0.5s..2.4s "Step one: create your account."
+sub 2.5s..4.4s "Step two: set up your preferences."
+sub 4.5s..7.5s "Step three: explore your first project."
+```

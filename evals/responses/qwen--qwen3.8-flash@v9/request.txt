@@ -1,0 +1,54 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+icon user 100,180 user size=64 stroke=#7dd3fc
+icon server 320,180 server size=64 stroke=#a78bfa
+icon db 540,180 database size=64 stroke=#34d399
+text userLabel 100,240 "User" size=18 anchor=middle fill=#94a3b8
+text serverLabel 320,240 "Server" size=18 anchor=middle fill=#94a3b8
+text dbLabel 540,240 "Database" size=18 anchor=middle fill=#94a3b8
+line req1 140,160 280,160 stroke=#7dd3fc width=4 cap=round
+line req2 360,160 500,160 stroke=#a78bfa width=4 cap=round
+line resp2 500,200 360,200 stroke=#34d399 width=4 cap=round
+line resp1 280,200 140,200 stroke=#34d399 width=4 cap=round
+circle dot1 140,160 r=6 fill=#7dd3fc
+circle dot2 360,160 r=6 fill=#a78bfa
+circle dot3 500,200 r=6 fill=#34d399
+circle dot4 280,200 r=6 fill=#34d399
+text reqLabel 210,135 "Request" size=16 anchor=middle fill=#7dd3fc
+text queryLabel 430,135 "Query" size=16 anchor=middle fill=#a78bfa
+text resultLabel 430,225 "Result" size=16 anchor=middle fill=#34d399
+text responseLabel 210,225 "Response" size=16 anchor=middle fill=#34d399
+hide dot1 0s
+hide dot2 0s
+hide dot3 0s
+hide dot4 0s
+hide reqLabel 0s
+hide queryLabel 0s
+hide resultLabel 0s
+hide responseLabel 0s
+show reqLabel 0.8s
+show dot1 0.8s
+draw req1 0.8s..1.8s
+move dot1 0.8s..1.8s to=140,0 ease=inout
+fade dot1 1.8s..2.2s 0
+pulse server 1.8s..2.4s period=0.25 min=0.4
+show queryLabel 2.2s
+show dot2 2.2s
+draw req2 2.2s..3.2s
+move dot2 2.2s..3.2s to=140,0 ease=inout
+fade dot2 3.2s..3.6s 0
+pulse db 3.2s..4.2s period=0.25 min=0.4
+show resultLabel 4.2s
+show dot3 4.2s
+draw resp2 4.2s..5.2s
+move dot3 4.2s..5.2s to=-140,0 ease=inout
+fade dot3 5.2s..5.6s 0
+pulse server 5.2s..5.8s period=0.25 min=0.4
+show responseLabel 5.6s
+show dot4 5.6s
+draw resp1 5.6s..6.6s
+move dot4 5.6s..6.6s to=-140,0 ease=inout
+fade dot4 6.6s..7.0s 0
+pulse user 6.6s..7.4s period=0.25 min=0.4
+say 0.6s "A user sends a request to the server."
+say 4.3s "The server queries the database and returns the result."
+sfx 6.8s success

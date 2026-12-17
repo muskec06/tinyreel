@@ -1,0 +1,10 @@
+reel 640x360 8s bg=#0e1726 poster=6 sub=words audio=speech
+text title 48,61 "Python in three lines" size=29 weight=700 fill=#f1f5f9
+rect editor 48,85 544x148 r=14 fill=#19263b
+code source 72,125 "apples = 3\noranges = 2\nprint(apples + oranges)" size=23 lh=1.5 fill=#a5f3fc
+type source 0.35s..3.4s cursor
+rect output 48,249 544x57 r=12 fill=#21354b
+text label 72,284 "OUTPUT" size=15 weight=700 fill=#b6c8db
+text result 171,287 "5" size=28 font=mono fill=#86efac
+fade output,label,result 3.5s..3.8s
+say 3.9s "This prints five: three apples plus two oranges."

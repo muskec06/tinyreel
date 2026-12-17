@@ -11,6 +11,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
 | anthropic--claude-haiku-5.5@v7 | 20/20 | 20 | 19 | 304 | 0.05 | $0.020 |
 | anthropic--claude-haiku-5.5@v8 | 20/20 | 19 | 17 | 315 | 0.1 | $0.020 |
+| anthropic--claude-haiku-5.5@v9 | 20/20 | 20 | 20 | 313 | 0 | $0.019 |
 | anthropic--claude-opus-5.5 | 20/20 | 20 | 14 | 699 | 0.7 | $0.758 |
 | anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 16 | 694 | 0.5 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 15 | 530 | 0.3 | $0.366 |
@@ -25,6 +26,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v6 | 20/20 | 19 | 12 | 695 | 0.5 | $0.291 |
 | google--gemini-3.8-flash@v7 | 20/20 | 19 | 13 | 691 | 0.55 | $0.275 |
 | google--gemini-3.8-flash@v8 | 20/20 | 20 | 14 | 673 | 0.7 | $0.270 |
+| google--gemini-3.8-flash@v9 | 20/20 | 20 | 18 | 680 | 0.2 | $0.281 |
 | meta-llama--llama-4-maverick | 20/20 | 18 | 14 | 220 | 0.35 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 11 | 209 | 0.85 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
@@ -34,6 +36,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
 | openai--gpt-6.2-sol@v7 | 20/20 | 20 | 18 | 362 | 0.1 | $0.082 |
 | openai--gpt-6.2-sol@v8 | 20/20 | 20 | 17 | 386 | 0.2 | $0.085 |
+| openai--gpt-6.2-sol@v9 | 20/20 | 20 | 16 | 423 | 0.25 | $0.095 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
@@ -42,6 +45,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v6 | 19/20 | 17 | 16 | 314 | 0.16 | $0.061 |
 | qwen--qwen3.8-flash@v7 | 20/20 | 19 | 18 | 367 | 0.1 | $0.064 |
 | qwen--qwen3.8-flash@v8 | 20/20 | 18 | 18 | 333 | 0 | $0.062 |
+| qwen--qwen3.8-flash@v9 | 20/20 | 19 | 17 | 379 | 0.15 | $0.061 |
 
 ## Long videos in parts
 
@@ -107,6 +111,18 @@ Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt 
 - Warnings: voice overlaps only (5 answers), the kind the compiler names a fix for and agents fix in one rebuild (bench/AGENT.md).
 - The trimmed cells: answers using `path` 8 (v7: 10), `poly` 0 (1), `image` 0 (0). Two answers draw a chart, as in v7; neither used `trend=` (neither brief asks for a trend line).
 - Every saved scene opens in a browser (tools/svg-check.mjs: 814 of 814).
+
+## v9 (phase-20/02): an icon beside its text in the prompt's example
+The covered-text warning (D-053) fired in 7 v8 answers, 6 of them an icon at the left of a centred text. The prompt's
+example now has `icon ok 252,175 check` and `text … anchor=start` beside it; to stay under 1,300 tokens (1,298) three
+cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later)" on stagger). Same four models and
+20 briefs, $0.46.
+- Without warnings: 71 of 80 (v8 66, re-scored with the warning). Claude Haiku 5.5 20 of 20 (17), Gemini 3.8 Flash
+  18 (14), GPT-6.2 Sol 16 (17), Qwen 3.8 Flash 17 (18). Compile: 79 (77).
+- Answers with a covered text: 5 (7); `anchor=start` in 13 answers (6). The error brief still trips three models (an
+  alert icon left of a centred message), and GPT-6.2 Sol's weather and login.
+- The two models with one clean answer fewer lost it to a covered text (GPT, weather) and to a thinking run that hit
+  16,000 tokens (Qwen, ohm), not to the cut words: no answer misused spin, type or stagger.
 
 ## First problem per answer
 
@@ -193,6 +209,8 @@ Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt 
 - google--gemini-3.8-flash@v8/code: line 21: text "prompt" covers text "out" (line 22) at 5.21s; both show at once; hide one first or move it
 - google--gemini-3.8-flash@v8/compare: line 14: icon "iA1" covers text "tA1" (line 15) at 0.61s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v8/error: line 14: icon "err_ico" covers text "err_txt" (line 15) at 1.43s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v9/request: line 83: voice starts at 2.50s while line 82 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v9/error: line 11: icon "lock_icon" covers text "dots" (line 12) at 1.59s; text is centred on x: anchor=start after the icon, or move one
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
@@ -235,6 +253,10 @@ Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt 
 - openai--gpt-6.2-sol@v8/login: line 22: icon "checkmark" covers text "welcome" (line 23) at 2.53s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol@v8/request: line 43: voice starts at 2.65s while line 42 speaks until 3.43s; move it to 3.6s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v8/error: line 3: icon "mark" covers text "message" (line 4) at 1.19s; text is centred on x: anchor=start after the icon, or move one
+- openai--gpt-6.2-sol@v9/login: line 17: this color starts at 1.25s while line 16 is still changing "button" until 1.32s; start it later
+- openai--gpt-6.2-sol@v9/weather: line 3: icon "cloud" covers text "temp" (line 4) at 0.61s; text is centred on x: anchor=start after the icon, or move one
+- openai--gpt-6.2-sol@v9/compare: line 17: voice starts at 3.30s while line 16 speaks until 3.88s; move it to 4.1s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v9/error: line 3: icon "alert" covers text "msg" (line 4) at 1.07s; text is centred on x: anchor=start after the icon, or move one
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
@@ -257,6 +279,9 @@ Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt 
 - qwen--qwen3.8-flash@v7/steps: line 34: voice starts at 2.10s while line 33 speaks until 2.70s; move it to 2.9s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v8/ohm: line 26: fade needs an id and a time
 - qwen--qwen3.8-flash@v8/steps: no reel line in the answer
+- qwen--qwen3.8-flash@v9/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v9/steps: line 31: voice starts at 1.50s while line 30 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v9/error: line 3: icon "err" covers text "msg" (line 4) at 1.31s; text is centred on x: anchor=start after the icon, or move one
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - long: google--gemini-3.8-flash/photosynthesis: line 110: text "wt1" covers text "wt2" (line 111) at 17.81s; both show at once; hide one first or move it (in part "roots", which starts at 10s)
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)

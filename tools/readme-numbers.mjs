@@ -105,7 +105,7 @@ export function numbers() {
     ['player size', `An ${Math.round(runtimeSource().length / 1024)} KB player`],
     ['prompt tokens', prompt < 1300 && prompt > 1200 ? 'is about 1,300 tokens' : `is about ${fmt(Math.round(prompt / 100) * 100)} tokens`],
     ['icons', `one of ${ICON_NAMES.length} built-in line icons`],
-    ['v6 to v8 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7) and ${clean('v8')} (v8) of 80`],
+    ['v6 to v9 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7), ${clean('v8')} (v8) and ${clean('v9')} (v9) of 80`],
     ['first eight models', `${Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((s, [, r]) => s + r[1], 0)} of ${Object.keys(rows).filter((k) => !k.includes('@')).length * 20} answers compile`],
     ['Haiku 5.5 v5 clean', `Claude Haiku 5.5: ${rows['anthropic--claude-haiku-5.5@v5']?.[2]} of 20 without warnings`],
     ['hide then show', `a shape hidden and later shown again (${p.hideShow} of ${p.answers} answers)`],

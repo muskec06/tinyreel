@@ -1,0 +1,39 @@
+reel 640x360 6s bg=#f8fafc poster=3 sub=dark,words audio=speech
+rect btn 230,150 180x56 r=14 fill=#2563eb
+text btnText 320,185 "Login" size=22 weight=700 anchor=middle fill=#ffffff
+circle tap 320,178 r=7 fill=#1e3a8a op=0.95
+circle ripple1 320,178 r=12 fill=#2563eb op=0.35
+circle ripple2 320,178 r=12 fill=#2563eb op=0.22
+rect toast 170,240 300x64 r=16 fill=#ffffff stroke=#22c55e width=2 op=0
+icon toastIcon 204,272 check size=30 stroke=#16a34a in=toast
+text toastText 246,280 "Welcome back" size=24 weight=700 anchor=start fill=#0f172a in=toast
+scale btn 0s..1.1s 1
+move btn 0s..0.7s from=0,24 to=0,0 ease=out
+fade btn 0s..0.5s
+fade btnText 0.15s..0.65s
+hide tap 0s
+fade tap 0.7s..0.95s
+move tap 0.85s..1.1s from=0,-18 to=0,0 ease=in
+scale tap 0s..1.1s 1
+scale tap 1.1s..1.25s 0.45 ease=in
+hide tap 1.6s
+hide ripple1 0s
+hide ripple2 0s
+scale ripple1 1.1s..2.1s 5 ease=out
+show ripple1 1.1s
+hide ripple1 2.1s
+scale ripple2 1.25s..2.35s 4.2 ease=out
+show ripple2 1.25s
+hide ripple2 2.35s
+scale btn 1.1s..1.25s 0.94 ease=in
+scale btn 1.25s..1.55s 1 ease=back
+fade toast 1.9s..2.35s
+move toast 1.9s..2.45s from=0,28 to=0,0 ease=out
+fade toastIcon 2.1s..2.5s
+fade toastText 2.15s..2.55s
+pulse toastIcon 2.6s..4.6s period=0.8 min=0.25
+sfx 1.05s click vol=0.7
+sfx 1.1s pop vol=0.45
+sfx 1.15s whoosh vol=0.35
+sfx 2.1s success vol=0.55
+say 2.4s "Welcome back." voice=en-us rate=140

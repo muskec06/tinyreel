@@ -1,0 +1,52 @@
+```
+reel 640x360 6s bg=#0b1120 poster=1
+
+# Audio clicks on each change
+sfx 0s click
+sfx 2s click
+sfx 4s click
+
+# Pole and mounting
+rect pole 263,270 14x80 fill=#1e293b stroke=#0f172a width=2
+rect base 240,340 60x10 r=4 fill=#1e293b
+
+# Traffic light body
+rect housing 215,45 110x230 r=22 fill=#0f172a stroke=#334155 width=4
+
+# Visors above lights
+path hood_r "M 244 86 C 244 64, 296 64, 296 86" fill=none stroke=#334155 width=4 cap=round
+path hood_y "M 244 151 C 244 129, 296 129, 296 151" fill=none stroke=#334155 width=4 cap=round
+path hood_g "M 244 216 C 244 194, 296 194, 296 216" fill=none stroke=#334155 width=4 cap=round
+
+# Glow circles
+circle glow_r 270,95 42 fill=#ef4444 op=0.35
+circle glow_y 270,160 42 fill=#facc15 op=0
+circle glow_g 270,225 42 fill=#22c55e op=0
+
+# Light lenses
+circle red 270,95 26 fill=#ef4444 stroke=#1e293b width=3
+circle yellow 270,160 26 fill=#31240c stroke=#1e293b width=3
+circle green 270,225 26 fill=#0c2617 stroke=#1e293b width=3
+
+# State labels
+text lbl_r 355,104 "STOP" size=26 weight=800 fill=#ef4444 anchor=start
+text lbl_y 355,169 "WAIT" size=26 weight=800 fill=#facc15 anchor=start op=0
+text lbl_g 355,234 "GO" size=26 weight=800 fill=#22c55e anchor=start op=0
+
+# Light state transitions
+color red 2s #ef4444>#3a1313
+fade glow_r 2s..2.05s 0
+fade lbl_r 2s..2.05s 0
+
+color yellow 2s #31240c>#facc15
+fade glow_y 2s..2.05s 0.35
+fade lbl_y 2s..2.05s 1
+
+color yellow 4s #facc15>#31240c
+fade glow_y 4s..4.05s 0
+fade lbl_y 4s..4.05s 0
+
+color green 4s #0c2617>#22c55e
+fade glow_g 4s..4.05s 0.35
+fade lbl_g 4s..4.05s 1
+```

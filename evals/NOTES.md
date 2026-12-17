@@ -49,3 +49,15 @@ Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt 
 - Warnings: voice overlaps only (5 answers), the kind the compiler names a fix for and agents fix in one rebuild (bench/AGENT.md).
 - The trimmed cells: answers using `path` 8 (v7: 10), `poly` 0 (1), `image` 0 (0). Two answers draw a chart, as in v7; neither used `trend=` (neither brief asks for a trend line).
 - Every saved scene opens in a browser (tools/svg-check.mjs: 814 of 814).
+
+## v9 (phase-20/02): an icon beside its text in the prompt's example
+The covered-text warning (D-053) fired in 7 v8 answers, 6 of them an icon at the left of a centred text. The prompt's
+example now has `icon ok 252,175 check` and `text … anchor=start` beside it; to stay under 1,300 tokens (1,298) three
+cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later)" on stagger). Same four models and
+20 briefs, $0.46.
+- Without warnings: 71 of 80 (v8 66, re-scored with the warning). Claude Haiku 5.5 20 of 20 (17), Gemini 3.8 Flash
+  18 (14), GPT-6.2 Sol 16 (17), Qwen 3.8 Flash 17 (18). Compile: 79 (77).
+- Answers with a covered text: 5 (7); `anchor=start` in 13 answers (6). The error brief still trips three models (an
+  alert icon left of a centred message), and GPT-6.2 Sol's weather and login.
+- The two models with one clean answer fewer lost it to a covered text (GPT, weather) and to a thinking run that hit
+  16,000 tokens (Qwen, ohm), not to the cut words: no answer misused spin, type or stagger.

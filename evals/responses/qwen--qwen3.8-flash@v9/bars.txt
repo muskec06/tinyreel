@@ -1,0 +1,48 @@
+reel 640x360 8s bg=#f8fafc poster=7 sub=dark,words
+text title 320,45 "Monthly Results" size=26 weight=700 anchor=middle fill=#1e293b
+line axis 110,280 530,280 stroke=#cbd5e1 width=2
+line grid1 110,235 530,235 stroke=#e2e8f0 width=1
+line grid2 110,190 530,190 stroke=#e2e8f0 width=1
+line grid3 110,145 530,145 stroke=#e2e8f0 width=1
+line grid4 110,100 530,100 stroke=#e2e8f0 width=1
+rect jan 155,190 60x90 fill=#60a5fa r=6
+rect feb 245,145 60x135 fill=#34d399 r=6
+rect mar 335,212 60x68 fill=#f59e0b r=6
+rect apr 425,100 60x180 fill=#ef4444 r=6
+text l1 185,300 "Jan" size=16 anchor=middle fill=#475569
+text l2 275,300 "Feb" size=16 anchor=middle fill=#475569
+text l3 365,300 "Mar" size=16 anchor=middle fill=#475569
+text l4 455,300 "Apr" size=16 anchor=middle fill=#475569
+text v1 185,175 "12" size=16 anchor=middle fill=#1e293b
+text v2 275,130 "18" size=16 anchor=middle fill=#1e293b
+text v3 365,197 "9" size=16 anchor=middle fill=#1e293b
+text v4 455,85 "24" size=16 anchor=middle fill=#1e293b
+text best 455,62 "Best!" size=18 weight=700 anchor=middle fill=#ef4444
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-20 to=0,0
+fade axis 0s..0.5s
+fade grid1 0s..0.5s
+fade grid2 0.05s..0.55s
+fade grid3 0.1s..0.6s
+fade grid4 0.15s..0.65s
+scale jan 0.4s..1.0s 0..1 axis=y origin=185,280 ease=out
+fade l1 0.4s..0.9s
+fade v1 0.7s..1.1s
+scale feb 1.1s..1.7s 0..1 axis=y origin=275,280 ease=out
+fade l2 1.1s..1.6s
+fade v2 1.4s..1.8s
+scale mar 1.8s..2.4s 0..1 axis=y origin=365,280 ease=out
+fade l3 1.8s..2.3s
+fade v3 2.1s..2.5s
+scale apr 2.5s..3.2s 0..1 axis=y origin=455,280 ease=back
+fade l4 2.5s..3.0s
+fade v4 2.8s..3.2s
+sfx 0.4s pop vol=0.35
+sfx 1.1s pop vol=0.35
+sfx 1.8s pop vol=0.35
+sfx 2.5s pop vol=0.4
+sfx 3.3s success vol=0.5
+fade best 3.4s..3.9s
+move best 3.4s..3.9s from=0,10 to=0,0 ease=back
+say 3.4s "April is the best month, with 24."
+pulse apr 3.6s..5.6s period=1 min=0.7

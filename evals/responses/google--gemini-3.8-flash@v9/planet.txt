@@ -1,0 +1,38 @@
+```reel
+reel 640x360 8s bg=#060913 poster=4 audio=music
+
+circle star1 110,65 1.5 fill=#ffffff op=0.5
+circle star2 530,75 2 fill=#ffe4b5 op=0.6
+circle star3 75,255 1.5 fill=#bde0fe op=0.4
+circle star4 565,285 1 fill=#ffffff op=0.7
+circle star5 225,45 1 fill=#ffffff op=0.4
+circle star6 415,310 1.5 fill=#ffffff op=0.5
+circle star7 175,295 1 fill=#ffe8cc op=0.5
+circle star8 475,40 1.2 fill=#cce3de op=0.4
+
+circle orbit 320,180 115 fill=none stroke=#ffffff width=1 op=0.15 dash=3,6
+fade orbit 0s..1s 0..0.15
+
+circle sun_corona 320,180 50 fill=#ff9900 op=0.12
+circle sun_glow 320,180 34 fill=#ffaa00 op=0.28
+circle sun 320,180 20 fill=#fff1a8
+scale sun 0s..1s 0..1 ease=back
+pulse sun_glow 0s..8s period=2.5 min=0.4
+pulse sun_corona 0s..8s period=4 min=0.3
+
+circle planet 435,180 8 fill=#5dade2
+circle planet_light 433,178 3 fill=#aed6f1 op=0.8
+scale planet 0s..0.8s 0..1 ease=out origin=435,180
+scale planet_light 0s..0.8s 0..1 ease=out origin=433,178
+
+spin planet 0s..8s 360 origin=320,180 ease=linear
+spin planet_light 0s..8s 360 origin=320,180 ease=linear
+
+pulse star2 0s..8s period=2.8 min=0.2
+pulse star4 0s..8s period=2 min=0.2
+
+sub 1s..7s "One quiet orbit around the sun."
+
+notes 0.5s C4,E4,G4,B4,C5,G4,E4,C4 0.9 wave=bell vol=0.35
+notes 0.5s C3,-,G3,-,A3,-,F3,- 1.8 wave=sine vol=0.2
+```

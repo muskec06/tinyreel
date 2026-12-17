@@ -1,0 +1,17 @@
+reel 640x360 8s bg=#0e1726 poster=5 sub=words audio=speech
+text title 320,62 "Two plans, one choice" size=30 weight=700 anchor=middle fill=#f8fafc
+rect cardA 48,105 256x176 r=16 fill=#1d2b42
+rect cardB 336,105 256x176 r=16 fill=#10392f
+rect glowB 336,105 256x176 r=16 fill=none stroke=#5ee7af width=3
+text labelA 72,151 "Plan A" size=28 weight=700 fill=#f8fafc
+text labelB 360,151 "Plan B" size=28 weight=700 fill=#f8fafc
+text scopeA 72,197 "Full rollout" size=21 fill=#cbd5e1
+text scopeB 360,197 "Small pilot" size=21 fill=#d1fae5
+text detailA 72,240 "Everyone at once" size=17 fill=#aab9ce
+text detailB 360,240 "Test before scaling" size=17 fill=#a7f3d0
+fade cardA,labelA,scopeA,detailA 0s..0.5s
+fade cardB,labelB,scopeB,detailB 0.2s..0.7s
+fade glowB 3.1s..3.25s 0..1
+pulse glowB 3.25s..8s period=1.25 min=0.35
+say 0.7s "Plan A rolls out to everyone at once." rate=175
+say 3.3s "Plan B starts small, so we can fix issues before rolling it out to everyone." rate=200

@@ -29,12 +29,12 @@ Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round joi
 | `move id 0s..1s from=dx,dy to=dx,dy` | offset from its place (`to=0,0` default) |
 | `fade id 0s..1s [0..1]` | opacity (one number: 1 to it) |
 | `scale id 0s..1s 0..1 [axis=x|y] [origin=x,y]` | from the center |
-| `spin id 0s..2s 360 [origin=x,y]` | degrees |
+| `spin id 0s..2s 360 [origin=x,y]` | |
 | `color id 1s #a>#b` or `1s..2s` | fill (`prop=stroke` for stroke) |
 | `pulse id 1s..5s period=1 min=0.2` | blinking |
 | `draw id 0s..1s` | stroke draws itself |
 | `show id 2s` / `hide id 2s` | instant |
-| `type id 1s..3s cursor` | letter by letter, once per id |
+| `type id 1s..3s cursor` | letter by letter |
 Easing: `ease=linear|in|out|inout|back`.
 A motion holds its first value before its span (`fade id 1s..2s` hides until 1 s). `fade show hide` on one id chain by time, like `color`.
 
@@ -50,14 +50,15 @@ Waves: `sine tri square saw bell`. `sub 1s..3s "text"`: subtitle, no voice.
 
 ## Style that works
 - Keep the bottom 40 px clear (subtitles).
-- Bring things in: `fade` + `move from=0,20` or `scale 0..1 ease=back`; rows: `fade a,b,c 0s..0.5s stagger=0.3` (each 0.3 s later).
+- Bring things in: `fade` + `move from=0,20` or `scale 0..1 ease=back`; rows: `fade a,b,c 0s..0.5s stagger=0.3`.
 - Start a voice line when its subject appears, or `say +0.3s` after the voice before; it lasts about 0.4 s per word (10 words: 4 s).
 
 ## Example
 ```
 reel 640x360 6s bg=#0e1726 poster=3
 rect card 220,120 200x110 r=12 fill=#1d2b4a
-text t 320,185 "Hello" size=30 weight=700 in=card
+icon ok 252,175 check in=card
+text t 282,185 "Hello" size=30 weight=700 anchor=start in=card
 move card 0s..0.8s from=0,60
 fade card 0s..0.5s
 say 0.6s "Hello! This card has a voice."

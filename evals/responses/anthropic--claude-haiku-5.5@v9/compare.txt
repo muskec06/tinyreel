@@ -1,0 +1,30 @@
+```
+reel 640x360 13s bg=#0e1726 poster=10 sub=words audio=speech
+
+rect a 60,80 220x200 r=14 fill=#1d2b4a
+rect b 360,80 220x200 r=14 fill=#1d2b4a
+rect glow 352,72 236x216 r=18 stroke=#4ade80 width=3 fill=none op=0
+
+text ta 170,124 "Plan A" size=24 weight=700 anchor=middle fill=#e2e8f0
+text ba1 170,170 "Cheaper up front" size=16 anchor=middle fill=#cbd5e1
+text ba2 170,200 "Manual setup" size=16 anchor=middle fill=#cbd5e1
+text ba3 170,230 "Slow updates" size=16 anchor=middle fill=#cbd5e1
+
+text tb 470,124 "Plan B" size=24 weight=700 anchor=middle fill=#4ade80
+text bb1 470,170 "Sets up itself" size=16 anchor=middle fill=#e2e8f0
+text bb2 470,200 "Fast updates" size=16 anchor=middle fill=#e2e8f0
+text bb3 470,230 "Grows with you" size=16 anchor=middle fill=#e2e8f0
+text rec 470,262 "Recommended" size=13 weight=700 anchor=middle fill=#4ade80
+
+move a 0s..0.6s from=0,20
+fade a 0s..0.6s
+move b 0.2s..0.8s from=0,20
+fade b 0.2s..0.8s
+fade ta,ba1,ba2,ba3 0s..0.5s stagger=0.2
+fade tb,bb1,bb2,bb3,rec 0.4s..1s stagger=0.2
+
+fade glow 5.5s..6s
+pulse glow 6s..13s period=1.2 min=0.3
+
+say 0.5s "Plan A is cheaper up front, but setup is manual. Plan B costs more, yet it runs itself and grows with you. That's why I recommend it."
+```

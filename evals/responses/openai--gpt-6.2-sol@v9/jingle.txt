@@ -1,0 +1,8 @@
+reel 640x360 4s bg=#0e1726 poster=3.9 audio=music
+circle badge 320,164 64 fill=#172e33 stroke=#28514b width=2
+path check "M287 165 L309 187 L354 140" fill=none stroke=#6cf2b5 width=10 cap=round join=round
+fade badge 0s..0.5s 0..1
+scale badge 0s..0.6s 0..1 ease=out
+notes 0.3s C5,D5,E5,G5,A5 0.5 wave=tri vol=0.32
+draw check 2.8s..3.55s ease=inout
+tone 2.8s C6 1 wave=bell vol=0.45

@@ -1,0 +1,51 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3 sub=words
+
+rect card 140,70 360x190 r=16 fill=#1e293b stroke=#334155 width=1
+icon icn 320,112 cloud size=40 stroke=#38bdf8 in=card
+icon done 320,112 check size=40 stroke=#22c55e in=card op=0
+
+text status 180,160 "Uploading..." size=14 weight=600 fill=#94a3b8 anchor=start in=card
+text finished 180,160 "Upload Complete" size=14 weight=600 fill=#22c55e anchor=start in=card op=0
+
+text p0 460,160 "0%" size=14 weight=700 fill=#38bdf8 anchor=end in=card
+text p20 460,160 "20%" size=14 weight=700 fill=#38bdf8 anchor=end in=card op=0
+text p40 460,160 "40%" size=14 weight=700 fill=#38bdf8 anchor=end in=card op=0
+text p60 460,160 "60%" size=14 weight=700 fill=#38bdf8 anchor=end in=card op=0
+text p80 460,160 "80%" size=14 weight=700 fill=#38bdf8 anchor=end in=card op=0
+text p100 460,160 "100%" size=14 weight=700 fill=#22c55e anchor=end in=card op=0
+
+rect bar-bg 180,175 280x12 r=6 fill=#334155 in=card
+rect bar-fill 180,175 280x12 r=6 fill=#38bdf8 in=card
+
+text info 320,218 "project-assets.zip" size=12 weight=500 fill=#64748b anchor=middle in=card
+
+fade card 0s..0.5s
+move card 0s..0.6s from=0,30 ease=out
+
+say 0.4s "Uploading your file, please wait."
+
+scale bar-fill 1s..6s 0..1 axis=x origin=180,181 ease=linear
+pulse icn 1s..6s period=1 min=0.5
+
+hide p0 2s
+show p20 2s
+hide p20 3s
+show p40 3s
+hide p40 4s
+show p60 4s
+hide p60 5s
+show p80 5s
+hide p80 6s
+show p100 6s
+
+color bar-fill 6s #38bdf8>#22c55e
+fade icn 5.8s..6s 0
+fade done 5.8s..6.1s 1
+scale done 5.8s..6.1s 0.8..1 ease=back
+fade status 5.8s..6s 0
+fade finished 5.8s..6s 1
+
+sfx 6s success
+say 6.2s "Upload complete!"
+```

@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=4 audio=music
+circle glow 320,170 60 fill=#f5b942 op=0.25
+circle sun 320,170 36 fill=#f5b942
+circle orbit 320,170 110 stroke=#3a4a6b width=1.5 dash=4,6 fill=none
+circle planet 320,60 12 fill=#4fc3f7 in=orbit
+spin orbit 0s..8s 360 origin=320,170 ease=linear
+fade glow 0s..1s 1
+scale sun 0s..0.8s 0..1 ease=back
+notes 0s C4,E4,G4,-,C5,G4,E4,- 0.5 wave=tri
+notes 4s C5,E5,G5,-,C6,G5,E5,- 0.5 wave=tri
+```

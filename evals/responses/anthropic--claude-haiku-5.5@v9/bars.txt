@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=6 sub=words
+text title 320,40 "Monthly sales" size=22 weight=700 anchor=middle fill=#e8eef8
+chart sales 110,70 420x200 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#4a9eff
+fade title 0s..0.5s
+scale sales-1 0.8s..1.4s 0..1 axis=y
+scale sales-2 1.6s..2.2s 0..1 axis=y
+scale sales-3 2.4s..3.0s 0..1 axis=y
+scale sales-4 3.2s..3.8s 0..1 axis=y
+color sales-4 4.2s..5s #4a9eff>#ffb020
+say 0.5s "Sales grew each month, and April was the best, at 24 units."
+```

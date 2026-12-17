@@ -1,0 +1,60 @@
+```
+reel 640x360 11s bg=#0e1726 poster=7 sub=words
+
+# wires
+line w1 120,120 290,120 stroke=#9fb3c8 width=3
+line w2 350,120 520,120 stroke=#9fb3c8 width=3
+line w3 520,120 520,260 stroke=#9fb3c8 width=3
+line w4 120,120 120,186 stroke=#9fb3c8 width=3
+line w5 120,196 120,260 stroke=#9fb3c8 width=3
+line w6 520,260 120,260 stroke=#9fb3c8 width=3
+
+# battery
+line bp1 104,186 136,186 stroke=#ffd166 width=4
+line bp2 112,196 128,196 stroke=#ffd166 width=2
+text bat 92,192 "battery" size=14 anchor=end fill=#cbd5e1
+
+# resistor
+rect res 290,111 60x18 r=3 fill=#1d2b4a stroke=#ef476f width=2
+text rl 320,100 "R" size=16 anchor=middle fill=#ef476f
+
+# equation
+text eq 320,60 "V = I × R" size=30 weight=700 anchor=middle fill=#ffffff
+fade eq 7s..8s
+
+fade bat 0s..0.5s
+fade res 0.5s..1s
+fade rl 0.5s..1s
+
+# current dots, three laps
+circle d1 120,120 4 fill=#ffd166
+move d1 0s..1.2s from=0,0 to=400,0 ease=linear
+move d1 1.2s..2.2s from=400,0 to=400,140 ease=linear
+move d1 2.2s..3.4s from=400,140 to=0,140 ease=linear
+move d1 3.4s..4.4s from=0,140 to=0,0 ease=linear
+
+circle d2 120,120 4 fill=#ffd166
+hide d2 0s
+show d2 1.5s
+move d2 1.5s..2.7s from=0,0 to=400,0 ease=linear
+move d2 2.7s..3.7s from=400,0 to=400,140 ease=linear
+move d2 3.7s..4.9s from=400,140 to=0,140 ease=linear
+move d2 4.9s..5.9s from=0,140 to=0,0 ease=linear
+
+circle d3 120,120 4 fill=#ffd166
+hide d3 0s
+show d3 3s
+move d3 3s..4.2s from=0,0 to=400,0 ease=linear
+move d3 4.2s..5.2s from=400,0 to=400,140 ease=linear
+move d3 5.2s..6.4s from=400,140 to=0,140 ease=linear
+move d3 6.4s..7.4s from=0,140 to=0,0 ease=linear
+
+hide d1 8s
+hide d2 8s
+hide d3 8s
+
+# narration
+say 0.3s "A battery pushes current around a loop of wire."
+say 4.2s "The resistor slows the current down."
+say 7s "Ohm's law: voltage equals current times resistance."
+```

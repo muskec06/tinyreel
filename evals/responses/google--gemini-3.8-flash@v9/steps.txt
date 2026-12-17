@@ -1,0 +1,49 @@
+```reel
+reel 640x360 8.5s bg=#0f172a poster=6 sub=words
+
+# Header
+text title 320,46 "Get Started in 3 Steps" size=22 weight=700 fill=#f1f5f9 anchor=middle
+text subtitle 320,68 "Fast, simple onboarding to set you up for success" size=12 weight=400 fill=#94a3b8 anchor=middle
+fade title,subtitle 0.1s..0.5s
+move title,subtitle 0.1s..0.5s from=0,-12 ease=out
+
+# Step 1 Card
+rect card1 60,92 160x184 r=14 fill=#1e293b stroke=#334155 width=1.5
+circle num1_bg 140,126 16 fill=#3b82f6
+text num1 140,132 "1" size=15 weight=700 fill=#ffffff anchor=middle
+icon ic1 140,172 user size=32 stroke=#60a5fa width=2
+text t1 140,216 "Create Account" size=14 weight=700 fill=#f8fafc anchor=middle
+text s1 140,238 "Sign up in seconds" size=11 weight=400 fill=#94a3b8 anchor=middle
+
+fade card1,num1_bg,num1,ic1,t1,s1 0.5s..0.9s
+move card1,num1_bg,num1,ic1,t1,s1 0.5s..0.9s from=0,30 ease=back
+sfx 0.5s pop
+say 0.6s "First, create your free account."
+
+# Step 2 Card
+rect card2 240,92 160x184 r=14 fill=#1e293b stroke=#334155 width=1.5
+circle num2_bg 320,126 16 fill=#8b5cf6
+text num2 320,132 "2" size=15 weight=700 fill=#ffffff anchor=middle
+icon ic2 320,172 cloud size=32 stroke=#c084fc width=2
+text t2 320,216 "Connect Data" size=14 weight=700 fill=#f8fafc anchor=middle
+text s2 320,238 "Sync your workspace" size=11 weight=400 fill=#94a3b8 anchor=middle
+
+fade card2,num2_bg,num2,ic2,t2,s2 2.8s..3.2s
+move card2,num2_bg,num2,ic2,t2,s2 2.8s..3.2s from=0,30 ease=back
+sfx 2.8s pop
+say 2.9s "Next, connect your workspace data."
+
+# Step 3 Card
+rect card3 420,92 160x184 r=14 fill=#1e293b stroke=#334155 width=1.5
+circle num3_bg 500,126 16 fill=#10b981
+text num3 500,132 "3" size=15 weight=700 fill=#ffffff anchor=middle
+icon ic3 500,172 check size=32 stroke=#34d399 width=2
+text t3 500,216 "Start Building" size=14 weight=700 fill=#f8fafc anchor=middle
+text s3 500,238 "Launch your project" size=11 weight=400 fill=#94a3b8 anchor=middle
+
+fade card3,num3_bg,num3,ic3,t3,s3 5.1s..5.5s
+move card3,num3_bg,num3,ic3,t3,s3 5.1s..5.5s from=0,30 ease=back
+sfx 5.1s pop
+say 5.2s "Finally, start building and launch your project!"
+sfx 7.4s chime
+```

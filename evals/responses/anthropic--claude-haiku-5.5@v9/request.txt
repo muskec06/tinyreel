@@ -1,0 +1,47 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,48 "One request, three stops" size=22 weight=700 anchor=middle fill=#e6edf7
+fade title 0s..0.5s
+rect ucard 60,130 100x100 r=12 fill=#1d2b4a
+rect scard 270,130 100x100 r=12 fill=#1d2b4a
+rect dcard 480,130 100x100 r=12 fill=#1d2b4a
+icon uico 110,170 user size=48 stroke=#7dd3fc
+icon sico 320,170 server size=48 stroke=#a7f3d0
+icon dico 530,170 database size=48 stroke=#fde68a
+text ul 110,260 "User" size=16 anchor=middle fill=#e6edf7
+text sl 320,260 "Server" size=16 anchor=middle fill=#e6edf7
+text dl 530,260 "Database" size=16 anchor=middle fill=#e6edf7
+fade ucard,scard,dcard 0s..0.5s stagger=0.3
+move ucard,scard,dcard 0s..0.6s from=0,20
+fade uico,sico,dico 0.3s..0.8s stagger=0.3
+fade ul,sl,dl 0.5s..1s stagger=0.3
+line t1 160,200 270,200 stroke=#334155 width=2 dash=4,6
+line t2 370,200 480,200 stroke=#334155 width=2 dash=4,6
+line t3 480,222 370,222 stroke=#334155 width=2 dash=4,6
+line t4 270,222 160,222 stroke=#334155 width=2 dash=4,6
+icon a1 215,185 arrow-right size=24 stroke=#94a3b8
+icon a2 425,185 arrow-right size=24 stroke=#94a3b8
+fade t1,t2,t3,t4,a1,a2 1s..1.5s
+circle p1 165,200 r=6 fill=#fbbf24
+circle p2 375,200 r=6 fill=#fbbf24
+circle r1 475,222 r=6 fill=#34d399
+circle r2 265,222 r=6 fill=#34d399
+show p1 1s
+move p1 1s..2s from=0,0 to=110,0
+hide p1 2s
+show p2 3s
+move p2 3s..4s from=0,0 to=110,0
+hide p2 4s
+show r1 4.5s
+move r1 4.5s..5.5s from=0,0 to=-110,0
+hide r1 5.5s
+show r2 6s
+move r2 6s..7s from=0,0 to=-110,0
+hide r2 7s
+color sico 2s..3s #a7f3d0>#fef08a
+color dico 4s..4.5s #fde68a>#fde047
+say 0.3s "A user sends a request."
+say 2.6s "The server reads it."
+say 4.4s "It queries the database."
+say 6.2s "The answer travels back."
+```

@@ -1,0 +1,30 @@
+reel 640x360 8s bg=#0e1726 poster=6
+text heading 40,66 "Getting started" size=32 weight=700 fill=#f3f7ff
+text intro 40,96 "Three steps to make yourself at home." size=16 fill=#b6c6dc
+rect first 40,130 176x168 r=16 fill=#1d2b46
+circle badge1 74,166 17 fill=#9af0d1 in=first
+text num1 74,172 "1" size=17 weight=700 anchor=middle fill=#0e1726 in=first
+text title1 56,222 "Create a profile" size=17 weight=700 fill=#f3f7ff in=first
+text desc1 56,252 "Add your name" size=14 fill=#b6c6dc in=first
+text desc1b 56,272 "and photo." size=14 fill=#b6c6dc in=first
+rect second 232,130 176x168 r=16 fill=#1d2b46
+circle badge2 266,166 17 fill=#9af0d1 in=second
+text num2 266,172 "2" size=17 weight=700 anchor=middle fill=#0e1726 in=second
+text title2 248,222 "Set preferences" size=17 weight=700 fill=#f3f7ff in=second
+text desc2 248,252 "Choose which alerts" size=14 fill=#b6c6dc in=second
+text desc2b 248,272 "you want to receive." size=14 fill=#b6c6dc in=second
+rect third 424,130 176x168 r=16 fill=#1d2b46
+circle badge3 458,166 17 fill=#9af0d1 in=third
+text num3 458,172 "3" size=17 weight=700 anchor=middle fill=#0e1726 in=third
+text title3 440,222 "Take a tour" size=17 weight=700 fill=#f3f7ff in=third
+text desc3 440,252 "Find your way around" size=14 fill=#b6c6dc in=third
+text desc3b 440,272 "your workspace." size=14 fill=#b6c6dc in=third
+fade first 0.6s..1.1s 0..1
+move first 0.6s..1.1s from=0,20 to=0,0 ease=out
+fade second 2.5s..3s 0..1
+move second 2.5s..3s from=0,20 to=0,0 ease=out
+fade third 4.4s..4.9s 0..1
+move third 4.4s..4.9s from=0,20 to=0,0 ease=out
+sfx 0.8s pop vol=0.25
+sfx 2.7s pop vol=0.25
+sfx 4.6s chime vol=0.3

@@ -1,0 +1,36 @@
+reel 640x360 6s bg=#0e1726 poster=3
+text title 320,133 "Uploading" size=32 weight=700 anchor=middle fill=#f1f5f9
+rect track 120,160 400x16 r=8 fill=#27364c
+rect progress 120,160 400x16 r=8 fill=#38bdf8
+scale progress 0s..5s 0..1 axis=x origin=120,168 ease=linear
+text p0 320,211 "0%" size=22 font=mono anchor=middle fill=#bae6fd
+text p10 320,211 "10%" size=22 font=mono anchor=middle fill=#bae6fd
+text p20 320,211 "20%" size=22 font=mono anchor=middle fill=#bae6fd
+text p30 320,211 "30%" size=22 font=mono anchor=middle fill=#bae6fd
+text p40 320,211 "40%" size=22 font=mono anchor=middle fill=#bae6fd
+text p50 320,211 "50%" size=22 font=mono anchor=middle fill=#bae6fd
+text p60 320,211 "60%" size=22 font=mono anchor=middle fill=#bae6fd
+text p70 320,211 "70%" size=22 font=mono anchor=middle fill=#bae6fd
+text p80 320,211 "80%" size=22 font=mono anchor=middle fill=#bae6fd
+text p90 320,211 "90%" size=22 font=mono anchor=middle fill=#bae6fd
+text p100 320,211 "100%" size=22 font=mono anchor=middle fill=#bae6fd
+hide p0 0.5s
+show p10 0.5s
+hide p10 1s
+show p20 1s
+hide p20 1.5s
+show p30 1.5s
+hide p30 2s
+show p40 2s
+hide p40 2.5s
+show p50 2.5s
+hide p50 3s
+show p60 3s
+hide p60 3.5s
+show p70 3.5s
+hide p70 4s
+show p80 4s
+hide p80 4.5s
+show p90 4.5s
+hide p90 5s
+show p100 5s

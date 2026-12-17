@@ -1,0 +1,16 @@
+reel 640x360 8s bg=#0e1726 poster=3 langs=tr,de
+rect card 110,105 420x150 r=18 fill=#1d2b4a stroke=#3b5bdb width=2
+text lab_en 140,140 "EN" size=16 weight=700 anchor=start fill=#7aa2ff in=card
+text txt_en 320,150 "Hello!" size=38 weight=700 anchor=middle in=card
+text lab_tr 140,180 "TR" size=16 weight=700 anchor=start fill=#7aa2ff in=card
+text txt_tr 320,190 "Merhaba!" size=28 anchor=middle in=card
+text lab_de 140,220 "DE" size=16 weight=700 anchor=start fill=#7aa2ff in=card
+text txt_de 320,230 "Hallo!" size=28 anchor=middle in=card
+move card 0s..0.9s from=0,40 ease=back
+fade card 0s..0.6s
+fade lab_en,txt_en,lab_tr,txt_tr,lab_de,txt_de 0.4s..1.4s stagger=0.15
+say 0.7s "Hello!" nosub
+say 2.0s "Merhaba!" nosub
+say 3.2s "Hallo!" nosub
+sub 0.7s..4.2s "Hello!" tr="Merhaba!" de="Hallo!"
+sfx 0s chime

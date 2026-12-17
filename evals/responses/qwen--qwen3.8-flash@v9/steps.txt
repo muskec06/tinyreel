@@ -1,0 +1,37 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+rect card1 110,60 420x70 r=16 fill=#1d2b4a stroke=#2f4570 width=2
+circle badge1 150,95 r=22 fill=#4f8cff
+text num1 150,104 "1" size=26 weight=700 anchor=middle fill=#fff
+text title1 190,88 "Create account" size=22 weight=700 anchor=start fill=#fff
+text sub1 190,112 "Sign up in seconds" size=15 anchor=start fill=#9fb3d1
+
+rect card2 110,145 420x70 r=16 fill=#1d2b4a stroke=#2f4570 width=2
+circle badge2 150,180 r=22 fill=#22c55e
+text num2 150,189 "2" size=26 weight=700 anchor=middle fill=#fff
+text title2 190,173 "Set up profile" size=22 weight=700 anchor=start fill=#fff
+text sub2 190,197 "Add your details" size=15 anchor=start fill=#9fb3d1
+
+rect card3 110,230 420x70 r=16 fill=#1d2b4a stroke=#2f4570 width=2
+circle badge3 150,265 r=22 fill=#f59e0b
+text num3 150,274 "3" size=26 weight=700 anchor=middle fill=#fff
+text title3 190,258 "Start exploring" size=22 weight=700 anchor=start fill=#fff
+text sub3 190,282 "Find your first match" size=15 anchor=start fill=#9fb3d1
+
+fade card1,badge1,num1,title1,sub1 0.2s..0.8s
+move card1,badge1,num1,title1,sub1 0.2s..0.9s from=0,24 to=0,0 ease=back
+
+fade card2,badge2,num2,title2,sub2 1.4s..2.0s
+move card2,badge2,num2,title2,sub2 1.4s..2.1s from=0,24 to=0,0 ease=back
+
+fade card3,badge3,num3,title3,sub3 2.6s..3.2s
+move card3,badge3,num3,title3,sub3 2.6s..3.3s from=0,24 to=0,0 ease=back
+
+say 0.3s "Step one: create your account."
+say 1.5s "Step two: set up your profile."
+say 2.7s "Step three: start exploring."
+
+sfx 0.2s pop
+sfx 1.4s pop
+sfx 2.6s pop
+sfx 3.6s success

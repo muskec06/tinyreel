@@ -1,0 +1,111 @@
+reel 640x360 14s bg=#0e1726 poster=10
+text title 320,45 "Ohm’s law" size=34 weight=700 anchor=middle fill=#f8fafc
+path wire "M76 169 V112 H167 M263 112 H340 V252 H76 V188" fill=none stroke=#91a6bf width=4 cap=round join=round
+line positive 56,169 96,169 stroke=#f8fafc width=5 cap=round
+line negative 64,188 88,188 stroke=#f8fafc width=5 cap=round
+text plus 48,162 "+" size=18 anchor=middle fill=#f8fafc
+text minus 48,202 "−" size=18 anchor=middle fill=#f8fafc
+text battery 109,187 "Battery" size=16 fill=#cbd5e1
+poly resistor "167,112 179,112 186,101 198,123 210,101 222,123 234,101 246,123 253,112 263,112" fill=none stroke=#fbbf24 width=4 cap=round join=round
+text resistorLabel 215,87 "Resistor" size=16 anchor=middle fill=#fbbf24
+path arrow "M224 273 H191 M199 267 L191 273 L199 279" fill=none stroke=#5eead4 width=2 cap=round join=round
+text direction 208,301 "Conventional current" size=15 anchor=middle fill=#5eead4
+fade arrow 0.8s..1.2s 0..1
+fade direction 0.8s..1.2s 0..1
+rect card 372,78 244x222 r=15 fill=#1c2c43
+text formula 494,126 "V = I × R" size=36 weight=700 anchor=middle fill=#f8fafc
+text voltage 393,163 "V  Voltage (volts)" size=16 fill=#f8fafc
+text current 393,190 "I   Current (amps)" size=16 fill=#5eead4
+text resistance 393,217 "R  Resistance (ohms)" size=16 fill=#fbbf24
+line divider 393,234 595,234 stroke=#415774 width=1
+text example 494,271 "6 V = 2 A × 3 Ω" size=23 weight=700 anchor=middle fill=#f8fafc
+fade formula 4.4s..4.9s 0..1
+fade voltage 4.9s..5.3s 0..1
+fade current 5.5s..5.9s 0..1
+fade resistance 6.1s..6.5s 0..1
+fade divider 8.3s..8.7s 0..1
+fade example 8.3s..8.7s 0..1
+move example 8.3s..8.7s from=0,10 to=0,0 ease=out
+circle a1 81,112 4 fill=#5eead4
+circle b1 268,112 4 fill=#5eead4
+circle c1 340,119 4 fill=#5eead4
+circle d1 333,252 4 fill=#5eead4
+circle e1 76,245 4 fill=#5eead4
+fade a1 0.8s..1s 0..1
+fade b1 1.1s..1.3s 0..1
+fade c1 1.4s..1.6s 0..1
+fade d1 1.7s..1.9s 0..1
+fade e1 2s..2.2s 0..1
+move a1 0.8s..3.8s from=0,0 to=80,0 ease=linear
+move b1 1.1s..4.1s from=0,0 to=65,0 ease=linear
+move c1 1.4s..4.4s from=0,0 to=0,126 ease=linear
+move d1 1.7s..4.7s from=0,0 to=-250,0 ease=linear
+move e1 2s..5s from=0,0 to=0,-51 ease=linear
+fade a1 3.6s..3.8s 1..0
+fade b1 3.9s..4.1s 1..0
+fade c1 4.2s..4.4s 1..0
+fade d1 4.5s..4.7s 1..0
+fade e1 4.8s..5s 1..0
+circle a2 81,112 4 fill=#5eead4
+circle b2 268,112 4 fill=#5eead4
+circle c2 340,119 4 fill=#5eead4
+circle d2 333,252 4 fill=#5eead4
+circle e2 76,245 4 fill=#5eead4
+fade a2 3.7s..3.9s 0..1
+fade b2 4s..4.2s 0..1
+fade c2 4.3s..4.5s 0..1
+fade d2 4.6s..4.8s 0..1
+fade e2 4.9s..5.1s 0..1
+move a2 3.7s..6.7s from=0,0 to=80,0 ease=linear
+move b2 4s..7s from=0,0 to=65,0 ease=linear
+move c2 4.3s..7.3s from=0,0 to=0,126 ease=linear
+move d2 4.6s..7.6s from=0,0 to=-250,0 ease=linear
+move e2 4.9s..7.9s from=0,0 to=0,-51 ease=linear
+fade a2 6.5s..6.7s 1..0
+fade b2 6.8s..7s 1..0
+fade c2 7.1s..7.3s 1..0
+fade d2 7.4s..7.6s 1..0
+fade e2 7.7s..7.9s 1..0
+circle a3 81,112 4 fill=#5eead4
+circle b3 268,112 4 fill=#5eead4
+circle c3 340,119 4 fill=#5eead4
+circle d3 333,252 4 fill=#5eead4
+circle e3 76,245 4 fill=#5eead4
+fade a3 6.6s..6.8s 0..1
+fade b3 6.9s..7.1s 0..1
+fade c3 7.2s..7.4s 0..1
+fade d3 7.5s..7.7s 0..1
+fade e3 7.8s..8s 0..1
+move a3 6.6s..9.6s from=0,0 to=80,0 ease=linear
+move b3 6.9s..9.9s from=0,0 to=65,0 ease=linear
+move c3 7.2s..10.2s from=0,0 to=0,126 ease=linear
+move d3 7.5s..10.5s from=0,0 to=-250,0 ease=linear
+move e3 7.8s..10.8s from=0,0 to=0,-51 ease=linear
+fade a3 9.4s..9.6s 1..0
+fade b3 9.7s..9.9s 1..0
+fade c3 10s..10.2s 1..0
+fade d3 10.3s..10.5s 1..0
+fade e3 10.6s..10.8s 1..0
+circle a4 81,112 4 fill=#5eead4
+circle b4 268,112 4 fill=#5eead4
+circle c4 340,119 4 fill=#5eead4
+circle d4 333,252 4 fill=#5eead4
+circle e4 76,245 4 fill=#5eead4
+fade a4 9.5s..9.7s 0..1
+fade b4 9.8s..10s 0..1
+fade c4 10.1s..10.3s 0..1
+fade d4 10.4s..10.6s 0..1
+fade e4 10.7s..10.9s 0..1
+move a4 9.5s..12.5s from=0,0 to=80,0 ease=linear
+move b4 9.8s..12.8s from=0,0 to=65,0 ease=linear
+move c4 10.1s..13.1s from=0,0 to=0,126 ease=linear
+move d4 10.4s..13.4s from=0,0 to=-250,0 ease=linear
+move e4 10.7s..13.7s from=0,0 to=0,-51 ease=linear
+fade a4 12.3s..12.5s 1..0
+fade b4 12.6s..12.8s 1..0
+fade c4 12.9s..13.1s 1..0
+fade d4 13.2s..13.4s 1..0
+fade e4 13.5s..13.7s 1..0
+say 0.4s "The battery’s voltage drives current around this closed loop." rate=155
+say 4.4s "Across the resistor, voltage equals current times resistance." rate=150
+say 8.5s "Six volts divided by three ohms gives two amps." rate=150

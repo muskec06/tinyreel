@@ -1,0 +1,42 @@
+```reel
+reel 640x360 5s bg=#080d1a audio=music poster=3.6
+
+circle base_ring 320,180 85 fill=#0f172a stroke=#1e293b width=4
+circle pulse_ring 320,180 85 fill=none stroke=#38bdf8 width=3 op=0
+
+text num3 320,215 "3" size=110 weight=900 anchor=middle fill=#f8fafc
+text num2 320,215 "2" size=110 weight=900 anchor=middle fill=#f8fafc
+text num1 320,215 "1" size=110 weight=900 anchor=middle fill=#f8fafc
+text go 320,218 "GO!" size=110 weight=900 anchor=middle fill=#22c55e
+
+# 3
+tone 0.5s A4 0.15 wave=sine
+scale num3 0.5s..0.8s 0..1 ease=back
+scale pulse_ring 0.5s..1.1s 1..1.5
+fade pulse_ring 0.5s..1.1s 0.8..0
+hide num3 1.5s
+
+# 2
+tone 1.5s A4 0.15 wave=sine
+scale num2 1.5s..1.8s 0..1 ease=back
+scale pulse_ring 1.5s..2.1s 1..1.5
+fade pulse_ring 1.5s..2.1s 0.8..0
+hide num2 2.5s
+
+# 1
+tone 2.5s A4 0.15 wave=sine
+scale num1 2.5s..2.8s 0..1 ease=back
+scale pulse_ring 2.5s..3.1s 1..1.5
+fade pulse_ring 2.5s..3.1s 0.8..0
+hide num1 3.5s
+
+# Go!
+tone 3.5s A5 0.45 wave=sine
+sfx 3.5s chime
+scale go 3.5s..3.85s 0..1 ease=back
+color base_ring 3.5s #1e293b>#22c55e prop=stroke
+color pulse_ring 3.5s #38bdf8>#22c55e prop=stroke
+scale pulse_ring 3.5s..4.4s 1..2.2
+fade pulse_ring 3.5s..4.4s 1..0
+scale base_ring 3.5s..3.8s 1..1.15 ease=back
+```
