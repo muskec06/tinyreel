@@ -163,3 +163,17 @@ test('listen pack: a source and a decoded WAV of the same length for each sound,
     assert.ok(r.err < 5, `band error ${r.err}`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('short windows prototype: without quantisation long and short frames rebuild the signal exactly; a click is an attack', async () => {
+  const { codec, attacks } = await import('../tools/short-windows.mjs');
+  const n = 22050, x = Float32Array.from({ length: n }, (_, i) => (i > 9000 ? Math.sin(i / 3) * Math.exp(-(i - 9000) / 2000) : 0.001 * Math.sin(i / 50)));
+  x[9000] = 0.9;
+  for (const useShort of [false, true]) {
+    const r = codec(x, { quant: false, useShort });
+    let e = 0; for (let i = 0; i < n; i++) e = Math.max(e, Math.abs(r.y[i] - x[i]));
+    assert.ok(e < 1e-9, `${useShort ? 'short' : 'long'}: max error ${e}`);
+  }
+  const a = attacks(x);
+  assert.equal(a.reduce((s, v) => s + v, 0), 1);
+  assert.equal(a.indexOf(1), Math.floor((9000 + 512 - 224) / 512), 'the frame whose middle holds sample 9000');
+});
