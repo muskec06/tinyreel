@@ -148,3 +148,18 @@ test('note replay: fires on a drop, tells a run that grew back from one that end
   assert.deepEqual(replay([h(4), h(2, 0), h(3), h(23)]), { fires: [1], endedSmall: false, grewBack: true });
   assert.deepEqual(replay([h(2), h(4), h(7)]).fires, []);
 });
+
+test('mcp: tinyreel_check with fix mends typos and returns the scene and the changes', async () => {
+  const { callTool } = await import('../bin/tinyreel-mcp.js');
+  const r = (await callTool('tinyreel_check', { reel: 'reel 320x180 4s\nrcet box 20,20 40x40 fil=#38bdf8\nfade bxo 0s..1s ease=otu\n', fix: true })).content[0].text;
+  assert.match(r, /^fixed 4 lines:\nline 2: rcet box 20,20 40x40 fil=#38bdf8  →  rect box/);
+  assert.match(r, /```reel\nreel 320x180 4s\nrect box 20,20 40x40 fill=#38bdf8\nfade box 0s\.\.1s ease=out\n```/);
+  assert.match(r, /\nok \(1 objects, 1 motions, 0 sounds\)/);
+  assert.match((await callTool('tinyreel_check', { reel: 'reel 320x180 4s\nrect a 0,0 9x9\n', fix: true })).content[0].text, /^nothing to fix\nok/);
+  const bad = await callTool('tinyreel_check', { reel: 'reel 320x180 4s\nrect a 0,0\n', fix: true });
+  assert.ok(bad.isError);
+  assert.match(bad.content[0].text, /^nothing to fix\nline 2:/);
+  const { fixScene } = await import('../src/near.js');
+  const f = await fixScene('rcet a', () => ['line 1: unknown command "rcet"; did you mean "rect"?']);
+  assert.deepEqual(f, { src: 'rect a', changes: [{ line: 1, from: 'rcet a', to: 'rect a' }] });
+});

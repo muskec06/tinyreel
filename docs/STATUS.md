@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-77/01-mcp-fix](steps/phase-77/01-mcp-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-77/02-phase77-gate](steps/phase-77/02-phase77-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76
 
 ## Phases
@@ -99,7 +99,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mcp-fix](steps/phase-77/01-mcp-fix.md) | pending | |
+| [01-mcp-fix](steps/phase-77/01-mcp-fix.md) | done | HASH |
 | [02-phase77-gate](steps/phase-77/02-phase77-gate.md) | pending | |
 
 ## Tried and rejected
@@ -112,6 +112,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-77/01-mcp-fix — done (HASH)
+- What exists: `fixScene(src, check, max=20)` in src/near.js (exported); `tinyreel check --fix` uses it; MCP `tinyreel_check { fix: true }` replies `fixed N lines:` + changes + the mended scene in a reel block, then the usual result (or `nothing to fix`).
+- Tests: test/mcp.test.js (fix, nothing to fix, error after fix, `fixScene` unit). README MCP line names it.
+- Decision: no fix inside `tinyreel_build` (the agent should see the change first). Left: none.
+
 ### phase-76/02-phase76-gate — done (8b334ea)
 - What exists: report docs/reports/2026-12-17-phase-76.md, 0.77.0, phase-77 step files (fix through MCP; gate).
 - Next step will use: `quickFix` (src/near.js), the `check --fix` loop in bin/tinyreel.js, `tinyreel_check` in bin/tinyreel-mcp.js and its tests. Left: none.
@@ -121,7 +126,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Fuzz typos: `--fix` restores 1,017 of 1,140 (89 %); 64 more compile with the id renamed to the typo (a shape's own id misspelt).
 - Decision: one fix per recheck (line numbers and later messages can change). Run: `node tools/fuzz.mjs --write`.
 - Left: none.
-
-### phase-75/02-phase75-gate — done (8d47a9d)
-- What exists: report docs/reports/2026-12-17-phase-75.md, 0.76.0, phase-76 step files (one-click fix; gate).
-- Next step will use: `didYouMean` (src/near.js), `problems()` in playground/index.html, the `check` command in bin/tinyreel.js, `typos` in tools/fuzz.mjs. Left: none.

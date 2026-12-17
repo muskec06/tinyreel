@@ -6,4 +6,4 @@ export { SR, SR_SMALL, HOP, SHORT, PRESETS, VOICE, HITS, mdct, encodeTrack, trac
 export { sfx, tone, notes, chord, drums, noteHz, SFX_NAMES } from './synth.js';
 export { attachPlayer, runtimeSource } from './runtime.js';
 export { toVtt, toChapters } from './vtt.js';
-export { nearest, didYouMean, quickFix } from './near.js';
+export { nearest, didYouMean, quickFix, fixScene } from './near.js';

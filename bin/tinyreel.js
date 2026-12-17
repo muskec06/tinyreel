@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Mustafa Keceli
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
-import { quickFix } from '../src/near.js';
+import { fixScene } from '../src/near.js';
 import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt, toChapters } from '../src/index.js';
 import { selectVoice, readWav, writeWav } from '../src/node.js';
 
@@ -60,24 +60,11 @@ async function main() {
   } else if (cmd === 'check') {
     let bad = 0;
     const fix = flag('--fix'), stub = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
-    // --fix: apply every "did you mean" (errors and warnings), recheck, up to 20 fixes; write only when something changed
+    // --fix: apply every "did you mean" (errors and warnings), one at a time with a recheck, up to 20; write only when something changed
     if (fix) for (const f of argv) {
       const was = readFileSync(f, 'utf8');
-      let text = was;
-      for (let round = 0; round < 20; round++) {
-        let said = [];
-        try { said = (await compile(text, stub)).warnings; } catch (e) { said = [String(e.message)]; }
-        let changed = false;
-        for (const msg of said) {
-          const next = quickFix(text, msg);
-          if (next === null) continue;
-          const n = +/line (\d+)/.exec(msg)[1];
-          console.log(`${f}:${n}: ${text.split('\n')[n - 1].trim()}  →  ${next.split('\n')[n - 1].trim()}`);
-          text = next; changed = true;
-          break; // line numbers and later messages may change: recheck after each fix
-        }
-        if (!changed) break;
-      }
+      const { src: text, changes } = await fixScene(was, async (t) => { try { return (await compile(t, stub)).warnings; } catch (e) { return [String(e.message)]; } });
+      for (const c of changes) console.log(`${f}:${c.line}: ${c.from}  →  ${c.to}`);
       if (text !== was) fsWrite(f, text);
     }
     for (const f of argv) {

@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Mustafa Keceli
 //
 // tinyreel as an MCP server (stdio, newline-delimited JSON-RPC 2.0, no SDK).
-//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_still (a frame as PNG), tinyreel_render (MP4), tinyreel_check, tinyreel_guide
+//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_still (a frame as PNG), tinyreel_render (MP4), tinyreel_check (fix: true applies did-you-mean), tinyreel_guide
 //   prompts: tinyreel (the language guide as a system prompt)
 // Files are written under TINYREEL_OUT (default: ./tinyreel-out). Voice: Piper or espeak-ng when present.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { execFile, spawnSync } from 'node:child_process';
 import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
-import { compile, voiceCache, parse, voiceTimes } from '../src/index.js';
+import { compile, voiceCache, parse, voiceTimes, fixScene } from '../src/index.js';
 import { selectVoice, readWav } from '../src/node.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -72,8 +72,8 @@ const TOOLS = [
   },
   {
     name: 'tinyreel_check',
-    description: 'Parse and validate a tinyreel scene without writing a file. Returns "ok" with counts, or the first error with its line number, plus warnings.',
-    inputSchema: { type: 'object', properties: { reel: { type: 'string' } }, required: ['reel'] },
+    description: 'Parse and validate a tinyreel scene without writing a file. Returns "ok" with counts, or the first error with its line number, plus warnings. With fix: true it first applies every "did you mean" (typos) and returns the changes and the mended scene.',
+    inputSchema: { type: 'object', properties: { reel: { type: 'string' }, fix: { type: 'boolean', description: 'apply each "did you mean" first; the reply starts with the changes and the mended scene' } }, required: ['reel'] },
   },
   {
     name: 'tinyreel_guide',
@@ -147,13 +147,22 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
   }
   if (typeof args.reel !== 'string' || !args.reel.trim()) return text('missing "reel": the scene text', true);
   if (name === 'tinyreel_check') {
+    let head = '';
+    if (args.fix) {
+      const lint = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
+      const f = await fixScene(args.reel, async (t) => { try { return (await compile(t, lint)).warnings; } catch (e) { return [String(e.message)]; } });
+      if (f.changes.length) {
+        head = `fixed ${f.changes.length} line${f.changes.length > 1 ? 's' : ''}:\n${f.changes.map((c) => `line ${c.line}: ${c.from}  →  ${c.to}`).join('\n')}\nthe mended scene:\n\`\`\`reel\n${f.src.trimEnd()}\n\`\`\`\n`;
+        args = { ...args, reel: f.src };
+      } else head = 'nothing to fix\n';
+    }
     try {
       const a = parse(args.reel);
       const r = await compile(args.reel, { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' });
       const w = r.warnings.filter((x) => !/no voice engine/.test(x));
       const vt = voiceTimes(r);
-      return text(`ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)${w.length ? `\nwarnings:\n${w.join('\n')}` : ''}${vt ? `\n${vt}` : ''}`);
-    } catch (e) { return text(String(e.message), true); }
+      return text(`${head}ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)${w.length ? `\nwarnings:\n${w.join('\n')}` : ''}${vt ? `\n${vt}` : ''}`);
+    } catch (e) { return text(`${head}${String(e.message)}`, true); }
   }
   if (name === 'tinyreel_build') {
     const want = args.voice && args.voice !== 'auto' ? args.voice : undefined;

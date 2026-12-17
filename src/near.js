@@ -62,3 +62,24 @@ export function quickFix(src, message) {
   lines[n] = out;
   return lines.join('\n');
 }
+
+/**
+ * Apply every "did you mean" one at a time: `check(text)` gives the messages (error and warnings, sync or async),
+ * the first that `quickFix` can apply is applied, then the scene is checked again; at most `max` fixes.
+ * Returns { src, changes: [{ line, from, to }] } (from/to are the trimmed lines).
+ */
+export async function fixScene(src, check, max = 20) {
+  let text = String(src);
+  const changes = [];
+  for (let k = 0; k < max; k++) {
+    let next = null, line = 0;
+    for (const msg of await check(text)) {
+      next = quickFix(text, msg);
+      if (next !== null) { line = +/line (\d+)/.exec(msg)[1]; break; }
+    }
+    if (next === null) break;
+    changes.push({ line, from: text.split('\n')[line - 1].trim(), to: next.split('\n')[line - 1].trim() });
+    text = next;
+  }
+  return { src: text, changes };
+}
