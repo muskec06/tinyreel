@@ -8,3 +8,10 @@
 - Estimate: visibility from the source on a 0.1 s grid, as the compiler reads it: fade/show/hide as one chain, each scale a factor that holds its first value before its span; fades count once they end. Saved tokens count the texts and their fade/show/hide lines, not scale lines (a pop-in stays with `count`).
 
 Next (02): a `count` motion pays on tokens alone.
+
+## Countdowns (phase-27/01)
+`node tools/counter-count.mjs --effects`: what each value of a faked counter gets besides switching.
+- One-pass countdowns (values that fall): 46. A pop-in (`scale … 0..1`) on every digit in 28 (61 %), on some in 1; a sound at every digit's start in 41 (`sfx`/`tone`); no colour or pulse. Their lines take 5,718 tokens, plus 2,254 for the pops.
+- Rising counters (progress): 35, with no pop and a sound at every value in 1. These are what `count` already covers (all four v10 and v11 progress answers use it).
+- Agent final scenes: 3 rising counters, no countdown.
+So most countdowns are "a digit that pops in on each beat": a `pop` on `count` covers 28 of 46, and the sounds stay their own lines.

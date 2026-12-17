@@ -58,7 +58,17 @@ export function counters(src) {
       const t = i / 10 + 0.05;
       both = group.filter((o) => level(o, motions.filter((m) => m.id === o.id), t) > 0.5).length > 1;
     }
-    out.push({ texts: group.length, lines: used.length, tokens, saved: Math.max(0, tokens - tok(one)), both, values: group.map((o) => o.args[1]) });
+    // what each value gets besides switching: a pop-in (scale from 0), a colour, a pulse, a sound at its start
+    const startOf = (o) => Math.min(...ast.motions.filter((m) => m.id === o.id && !m.part).map(t0).filter((x) => x >= 0), Infinity);
+    const sfxAt = ast.sounds.filter((x) => x.kind === 'sfx' || x.kind === 'tone').map((x) => x.at);
+    const per = group.map((o) => {
+      const own = ast.motions.filter((m) => m.id === o.id && !m.part), st = startOf(o);
+      return { pop: own.some((m) => m.kind === 'scale' && String(m.args[1] ?? '').startsWith('0..')), color: own.some((m) => m.kind === 'color'), pulse: own.some((m) => m.kind === 'pulse'), sound: Number.isFinite(st) && sfxAt.some((x) => Math.abs(x - st) <= 0.1) };
+    });
+    const nums = group.map((o) => parseFloat(String(o.args[1]).replace(/[^\d.-]/g, '')));
+    const effects = Object.fromEntries(['pop', 'color', 'pulse', 'sound'].map((k) => [k, per.filter((x) => x[k]).length]));
+    const effTokens = ast.motions.filter((m) => ids.has(m.id) && !m.part && ['scale', 'color', 'pulse'].includes(m.kind)).reduce((x, m) => x + tok(lines[m.ln - 1] ?? ''), 0);
+    out.push({ falling: nums.length > 1 && nums.at(-1) < nums[0], effects, effTokens, texts: group.length, lines: used.length, tokens, saved: Math.max(0, tokens - tok(one)), both, values: group.map((o) => o.args[1]) });
   }
   return { answerTokens: tok(src), groups: out };
 }
@@ -89,6 +99,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     return { answers: list.length, withCounter: hit.length, groups: g.length, tokens: g.reduce((s, x) => s + x.tokens, 0), saved: g.reduce((s, x) => s + x.saved, 0), allTokens: all, both: g.filter((x) => x.both).length, bothAnswers: hit.filter((r) => r.groups.some((x) => x.both)).length, hit };
   };
   const a = sum(one), b = sum(agents);
+  if (process.argv.includes('--effects')) {
+    for (const [name, s] of [['one-pass', a], ['agents', b]]) for (const dir of [true, false]) {
+      const g = s.hit.flatMap((r) => r.groups).filter((x) => x.falling === dir), every = (k) => g.filter((x) => x.effects[k] === x.texts).length, some = (k) => g.filter((x) => x.effects[k] > 0 && x.effects[k] < x.texts).length;
+      console.log(`${name} ${dir ? 'countdowns' : 'rising counters'}: ${g.length} · pop on every value ${every('pop')} (some ${some('pop')}) · colour ${every('color')} (${some('color')}) · pulse ${every('pulse')} (${some('pulse')}) · sound at every value ${every('sound')} (${some('sound')}) · tokens of their lines ${g.reduce((x, y) => x + y.tokens, 0)} + effects ${g.reduce((x, y) => x + y.effTokens, 0)}`);
+    }
+    process.exit(0);
+  }
   if (process.argv.includes('--json')) { console.log(JSON.stringify({ oneShot: a, agents: b }, null, 1)); process.exit(0); }
   for (const [name, s] of [['one-pass answers', a], ['agent final scenes', b]]) {
     console.log(`${name}: ${s.answers} · with a faked counter ${s.withCounter} (${s.groups} groups) · their lines ${s.tokens} tokens · one count line would save ${s.saved} of ${s.allTokens} answer tokens (${((100 * s.saved) / Math.max(1, s.allTokens)).toFixed(2)} %) · two numbers at once: ${s.both} groups in ${s.bothAnswers} answers`);
