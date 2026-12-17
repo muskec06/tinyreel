@@ -1,0 +1,24 @@
+reel 640x360 5s bg=#0e1726 poster=3 audio=small
+rect card 144,44 352x252 r=24 fill=#17243a stroke=#2d405c width=1
+circle badge 320,99 25 fill=#243752
+icon lockMark 320,99 lock size=24 stroke=#b8c9ff
+text title 320,155 "Sign in" size=30 weight=700 anchor=middle fill=#f5f7ff
+text hint 320,182 "Continue to your workspace" size=15 anchor=middle fill=#aebcd2
+rect button 208,211 224x52 r=14 fill=#aabbff
+circle ripple 320,237 21 fill=none stroke=#ffffff width=2
+text label 320,243 "Log in" size=17 weight=700 anchor=middle fill=#111c36
+circle tap 320,237 8 fill=#ffffff
+rect toast 207,72 226x54 r=16 fill=#143930 stroke=#4ad5a4 width=1
+icon checkMark 235,99 check size=20 stroke=#75e8bf
+text toastText 258,105 "Welcome back" size=17 weight=700 fill=#e3fff4
+scale button 1.15s..1.24s 1..0.97
+scale button 1.24s..1.42s 0.97..1 ease=out
+fade tap 1.15s..1.22s 0..1
+fade tap 1.22s..1.36s 1..0
+scale ripple 1.23s..1.77s 0.25..1.2 ease=out
+fade ripple 1.21s..1.25s 0..0.9
+fade ripple 1.25s..1.77s 0.9..0
+fade toast,checkMark,toastText 1.78s..2.08s 0..1
+move toast,checkMark,toastText 1.78s..2.08s from=0,-12 ease=out
+sfx 1.23s click vol=0.35
+sfx 1.85s chime vol=0.45

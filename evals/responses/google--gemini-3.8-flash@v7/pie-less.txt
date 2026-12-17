@@ -1,0 +1,36 @@
+```reel
+reel 640x360 6.5s bg=#0b1320 poster=4 sub=words
+
+# Header
+text title 320,80 "Global Freshwater Use" size=26 weight=700 fill=#f8fafc anchor=middle
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-15 ease=out
+
+# Background track for the bar
+rect track 80,140 480x48 r=24 fill=#1e293b stroke=#334155 width=2
+fade track 0.4s..0.9s
+
+# Fill bar (70% of 480px = 336px)
+rect fillbar 80,140 336x48 r=24 fill=#38bdf8
+fade fillbar 0.6s..0.8s
+scale fillbar 0.8s..3.8s 0..1 axis=x origin=80,164 ease=inout
+
+# Highlight percentage inside/above the bar
+circle badge 416,110 32 fill=#0284c7 stroke=#0b1320 width=3
+text pct 416,118 "70%" size=20 weight=800 fill=#ffffff anchor=middle
+scale badge,pct 3.4s..4.0s 0..1 ease=back
+fade badge,pct 3.4s..3.8s
+
+# Labels underneath
+text lbl_farm 80,225 "70% Agriculture & Farming" size=18 weight=600 fill=#38bdf8 anchor=start
+fade lbl_farm 2.2s..2.8s
+move lbl_farm 2.2s..2.8s from=-10,0 ease=out
+
+text lbl_other 560,225 "30% Industry & Municipal" size=15 weight=500 fill=#64748b anchor=end
+fade lbl_other 3.8s..4.4s
+
+# Audio
+sfx 0.8s whoosh vol=0.4
+say 0.5s "Around seventy percent of all freshwater is used just for agriculture."
+sfx 3.5s pop vol=0.5
+```

@@ -1,0 +1,42 @@
+reel 640x360 5s bg=#0e1726 poster=1
+circle halo 320,180 r=110 fill=#16243f op=0.8
+text n3 320,180 "3" size=130 weight=800 anchor=middle fill=#ffffff
+text n2 320,180 "2" size=130 weight=800 anchor=middle fill=#ffffff
+text n1 320,180 "1" size=130 weight=800 anchor=middle fill=#ffffff
+text go 320,180 "Go!" size=120 weight=900 anchor=middle fill=#ffd166
+
+fade halo 0s..0.6s 0..1
+scale halo 0s..0.6s 0.8..1 ease=out
+
+hide n3 0s
+hide n2 0s
+hide n1 0s
+hide go 0s
+
+show n3 0.2s
+fade n3 0.2s..0.55s 0..1
+scale n3 0.2s..0.55s 0.6..1 ease=back origin=320,180
+fade n3 1.0s..1.2s 1..0
+hide n3 1.2s
+
+show n2 1.2s
+fade n2 1.2s..1.55s 0..1
+scale n2 1.2s..1.55s 0.6..1 ease=back origin=320,180
+fade n2 2.0s..2.2s 1..0
+hide n2 2.2s
+
+show n1 2.2s
+fade n1 2.2s..2.55s 0..1
+scale n1 2.2s..2.55s 0.6..1 ease=back origin=320,180
+fade n1 3.0s..3.2s 1..0
+hide n1 3.2s
+
+show go 3.2s
+fade go 3.2s..3.5s 0..1
+scale go 3.2s..3.65s 0..1 ease=back origin=320,180
+pulse go 3.6s..5s period=0.8 min=0.7
+
+sfx 0.2s beep vol=0.7
+sfx 1.2s beep vol=0.7
+sfx 2.2s beep vol=0.7
+sfx 3.2s pop vol=0.8

@@ -1,0 +1,15 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech langs=tr,de
+rect card 110,110 420x140 r=18 fill=#182842 stroke=#2f436a width=2
+text eng 320,150 "Hello!" size=36 weight=700 anchor=middle fill=#ffffff
+text tur 320,185 "Merhaba!" size=22 anchor=middle fill=#9ec1ff
+text ger 320,215 "Hallo!" size=22 anchor=middle fill=#ffd166
+line sep 180,170 460,170 stroke=#2f436a width=2
+move card,eng,tur,ger,sep 0s..0.8s from=0,45
+fade card 0s..0.5s
+draw sep 0.5s..1.1s ease=out
+fade eng,tur,ger 0.7s..1.1s stagger=0.5
+scale eng 1.0s..1.3s 1.08 origin=320,150 ease=back
+pulse eng 2.4s..7.5s period=2.2 min=0.85
+sfx 0.7s pop
+sfx 1.2s chime
+say 0.8s "Hello!" tr="Merhaba!" de="Hallo!" voice=en-us rate=145

@@ -1,0 +1,25 @@
+reel 640x360 8s bg=#0e1726 poster=6
+line axis 100,180 540,180 stroke=#3b4d6b width=4 cap=round
+draw axis 0s..1.2s ease=inout
+
+circle d1 120,180 10 fill=#4cc9f0
+circle d2 320,180 10 fill=#f72585
+circle d3 520,180 10 fill=#ffd166
+
+text l1 120,148 "2020" size=20 weight=700 anchor=middle fill=#e6f1ff op=0
+text l2 320,148 "2022" size=20 weight=700 anchor=middle fill=#e6f1ff op=0
+text l3 520,148 "2024" size=20 weight=700 anchor=middle fill=#e6f1ff op=0
+
+scale d1 1s..1.3s 0..1 ease=back
+fade l1 1.2s..1.5s 1
+sfx 1s pop
+
+scale d2 2.2s..2.5s 0..1 ease=back
+fade l2 2.4s..2.7s 1
+sfx 2.2s pop
+
+scale d3 3.4s..3.7s 0..1 ease=back
+fade l3 3.6s..3.9s 1
+sfx 3.4s pop
+
+sub 4.2s..6s "2020 → 2022 → 2024"

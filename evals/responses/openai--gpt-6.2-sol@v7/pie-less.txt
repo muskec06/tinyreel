@@ -1,0 +1,10 @@
+reel 640x360 6s bg=#0e1726 poster=4 audio=speech
+text title 320,96 "Where does our water go?" size=30 weight=700 anchor=middle fill=#f4f8ff
+text percent 376,168 "70%" size=44 weight=700 anchor=middle fill=#52e0c4
+rect track 40,190 560x34 r=9 fill=#263955
+rect farming 40,190 392x34 r=9 fill=#52e0c4
+text label 40,260 "Farming" size=21 weight=700 fill=#f4f8ff
+text total 600,260 "All freshwater withdrawals" size=17 anchor=end fill=#b7c9df
+scale farming 0.6s..3.6s 0..1 axis=x origin=40,207 ease=inout
+fade percent 3.3s..3.7s 0..1
+say 0.6s "Worldwide, farming accounts for about seventy percent of freshwater withdrawals."

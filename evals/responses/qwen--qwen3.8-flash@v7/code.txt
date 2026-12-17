@@ -1,0 +1,20 @@
+reel 640x360 11s bg=#f7fafc poster=10 sub=dark,words
+text title 320,44 "Python script" size=22 weight=700 anchor=middle fill=#0f172a
+rect card 70,70 500x150 r=14 fill=#111827 stroke=#22304a width=2
+code py 95,100 "print('Hello')\nprint('Python')\nprint('tinyreel')" size=18 lh=1.6 fill=#e5e7eb
+rect out 70,245 500x65 r=14 fill=#eef2ff stroke=#c7d2fe width=2
+text outTitle 90,265 "Output" size=13 weight=700 anchor=start fill=#4338ca in=out
+text o1 90,292 "Hello" size=16 anchor=start fill=#111827 in=out
+text o2 210,292 "Python" size=16 anchor=start fill=#111827 in=out
+text o3 330,292 "tinyreel" size=16 anchor=start fill=#111827 in=out
+move title 0s..0.8s from=0,24 ease=out
+move card 0s..0.8s from=0,24 ease=out
+fade title 0s..0.6s
+fade card 0s..0.6s
+type py 1s..4.2s cursor
+fade out 4.4s..4.8s
+fade outTitle 4.8s..5.2s
+fade o1 5.6s..6.0s
+fade o2 6.7s..7.1s
+fade o3 7.8s..8.2s
+say 4.8s "It prints Hello, then Python, then tinyreel, each on its own line."

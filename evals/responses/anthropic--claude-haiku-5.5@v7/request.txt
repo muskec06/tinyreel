@@ -1,0 +1,47 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+
+icon user 100,130 user size=64 stroke=#7dd3fc
+icon server 320,130 server size=64 stroke=#7dd3fc
+icon database 540,130 database size=64 stroke=#7dd3fc
+text lbl_user 100,195 "User" size=16 anchor=middle fill=#cbd5e1
+text lbl_server 320,195 "Server" size=16 anchor=middle fill=#cbd5e1
+text lbl_db 540,195 "Database" size=16 anchor=middle fill=#cbd5e1
+
+line a1 150,130 282,130 stroke=#475569 width=3
+line a2 358,130 508,130 stroke=#475569 width=3
+line a3 508,150 358,150 stroke=#475569 width=3 dash=4,6
+line a4 282,150 150,150 stroke=#475569 width=3 dash=4,6
+
+fade user,server,database 0s..0.5s stagger=0.3
+draw a1 0.6s..1.2s
+draw a2 1.2s..1.6s
+
+circle req1 150,130 r=7 fill=#fbbf24
+hide req1 0s
+show req1 1.5s
+move req1 1.5s..2.5s from=0,0 to=132,0
+hide req1 2.6s
+
+circle req2 358,130 r=7 fill=#fbbf24
+hide req2 0s
+show req2 3.0s
+move req2 3.0s..4.0s from=0,0 to=150,0
+hide req2 4.1s
+
+circle ret1 508,150 r=7 fill=#34d399
+hide ret1 0s
+show ret1 4.5s
+move ret1 4.5s..5.2s from=0,0 to=-150,0
+hide ret1 5.3s
+
+circle ret2 282,150 r=7 fill=#34d399
+hide ret2 0s
+show ret2 5.4s
+move ret2 5.4s..6.2s from=0,0 to=-132,0
+hide ret2 6.3s
+
+say 0.3s "A user sends a request."
+say 3.0s "It passes through the server to the database."
+say 6.4s "Then the reply returns."
+```

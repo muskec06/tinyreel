@@ -1,0 +1,28 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,40 "Plan A vs Plan B" size=22 weight=700 anchor=middle fill=#e2e8f0
+rect a 60,80 220x190 r=12 fill=#1d2b4a
+rect b 360,80 220x190 r=12 fill=#1d2b4a
+rect glow 352,72 236x206 r=16 stroke=#4ade80 width=2 fill=none
+text ta 170,125 "Plan A" size=24 weight=700 anchor=middle fill=#e2e8f0
+text tb 470,125 "Plan B" size=24 weight=700 anchor=middle fill=#4ade80
+text a1 90,170 "• Lower cost" size=16 fill=#cbd5e1
+text a2 90,200 "• Slower setup" size=16 fill=#cbd5e1
+text a3 90,230 "• Manual steps" size=16 fill=#cbd5e1
+text b1 390,170 "• Automated" size=16 fill=#cbd5e1
+text b2 390,200 "• Fast setup" size=16 fill=#cbd5e1
+text b3 390,230 "• Scales easily" size=16 fill=#cbd5e1
+text rec 320,300 "Recommended: Plan B" size=16 weight=700 anchor=middle fill=#4ade80
+fade a,b 0s..0.6s
+move a 0s..0.6s from=-30,0
+move b 0s..0.6s from=30,0
+fade ta,a1,a2,a3 0.4s..1.2s stagger=0.2
+fade tb,b1,b2,b3 1.2s..2s stagger=0.2
+fade glow 1s..1.5s
+pulse glow 1.5s..9s period=1 min=0.3
+sfx 1.2s pop
+say 0.8s "Plan A looks cheaper at first."
+say 3.5s "But Plan B saves hours every week."
+say 6.6s "That is why I recommend B."
+fade rec 6.6s..7.2s
+```

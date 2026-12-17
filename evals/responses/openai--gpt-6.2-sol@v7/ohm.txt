@@ -1,0 +1,45 @@
+reel 640x360 14s bg=#0e1726 poster=7 sub=words audio=speech
+text title 320,38 "Ohm’s law" size=28 weight=700 anchor=middle fill=#f6f8ff
+text formula 320,81 "V = I × R" size=36 weight=700 anchor=middle fill=#7cf4db
+path wire "M148 164 V126 H268 M372 126 H500 V250 H148 V196" fill=none stroke=#aec4df width=4 cap=round join=round
+path resistor "M268 126 L278 115 L290 137 L302 115 L314 137 L326 115 L338 137 L350 115 L362 137 L372 126" fill=none stroke=#ffc978 width=4 cap=round join=round
+line batteryPlus 126,164 170,164 stroke=#ffc978 width=4 cap=round
+line batteryMinus 135,196 161,196 stroke=#ffc978 width=4 cap=round
+text plus 115,169 "+" size=20 anchor=end fill=#ffc978
+text minus 115,201 "−" size=20 anchor=end fill=#ffc978
+text batteryLabel 184,187 "Battery" size=18 fill=#f6f8ff
+text resistorLabel 320,157 "Resistor" size=18 anchor=middle fill=#f6f8ff
+text currentLabel 439,217 "Current" size=18 anchor=middle fill=#7cf4db
+path arrow "M478 184 V220 M472 212 L478 220 L484 212" fill=none stroke=#7cf4db width=2 cap=round join=round
+text units 320,294 "V: volts     ·     I: amps     ·     R: ohms" size=17 anchor=middle fill=#c5d5eb
+fade formula 0s..0.6s
+fade units 9.2s..9.7s
+circle a 151,126 5 fill=#7cf4db
+circle b 151,126 5 fill=#7cf4db
+circle c 377,126 5 fill=#7cf4db
+circle d 377,126 5 fill=#7cf4db
+circle e 500,130 5 fill=#7cf4db
+circle f 500,130 5 fill=#7cf4db
+circle g 496,250 5 fill=#7cf4db
+circle h 496,250 5 fill=#7cf4db
+circle i 148,247 5 fill=#7cf4db
+circle j 148,247 5 fill=#7cf4db
+fade a,b,c,d,e,f,g,h,i,j 4.1s..4.5s
+move a 4.4s..13.8s from=0,0 to=112,0 ease=linear
+move b 4.4s..13.8s from=0,0 to=112,0 ease=linear
+move c 4.4s..13.8s from=0,0 to=117,0 ease=linear
+move d 4.4s..13.8s from=0,0 to=117,0 ease=linear
+move e 4.4s..13.8s from=0,0 to=0,115 ease=linear
+move f 4.4s..13.8s from=0,0 to=0,115 ease=linear
+move g 4.4s..13.8s from=0,0 to=-342,0 ease=linear
+move h 4.4s..13.8s from=0,0 to=-342,0 ease=linear
+move i 4.4s..13.8s from=0,0 to=0,-46 ease=linear
+move j 4.4s..13.8s from=0,0 to=0,-46 ease=linear
+hide b 4.5s
+hide d 4.5s
+hide f 4.5s
+hide h 4.5s
+hide j 4.5s
+say 0.6s "The battery provides a voltage across the circuit."
+say 4.1s "The dots show current flowing around the closed loop. The resistor limits that flow."
+say 9.6s "Ohm’s law says voltage equals current times resistance."

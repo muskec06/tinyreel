@@ -1,0 +1,48 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 words
+
+# Header
+text title 320,48 "Get Started in 3 Steps" size=20 weight=700 fill=#f8fafc anchor=middle
+text subhead 320,68 "Follow the quick onboarding path" size=12 fill=#64748b anchor=middle
+move title,subhead 0s..0.5s from=0,-12
+fade title,subhead 0s..0.5s
+
+# Card 1: Sign Up
+rect c1 35,95 170x175 r=16 fill=#1e293b stroke=#334155 width=1.5
+circle b1 63,123 12 fill=#3b82f6 in=c1
+text num1 63,127 "1" size=12 weight=700 fill=#ffffff anchor=middle in=c1
+icon ic1 120,150 user size=32 stroke=#60a5fa width=2 in=c1
+text t1 120,198 "Sign Up" size=15 weight=700 fill=#f8fafc anchor=middle in=c1
+text s1 120,222 "Create your profile" size=11 fill=#94a3b8 anchor=middle in=c1
+
+fade c1 0.4s..0.8s
+move c1 0.4s..0.9s from=0,35 ease=back
+sfx 0.4s pop
+say 0.5s "First, create your account."
+
+# Card 2: Connect
+rect c2 235,95 170x175 r=16 fill=#1e293b stroke=#334155 width=1.5
+circle b2 263,123 12 fill=#6366f1 in=c2
+text num2 263,127 "2" size=12 weight=700 fill=#ffffff anchor=middle in=c2
+icon ic2 320,150 cloud size=32 stroke=#818cf8 width=2 in=c2
+text t2 320,198 "Connect" size=15 weight=700 fill=#f8fafc anchor=middle in=c2
+text s2 320,222 "Link your workspace" size=11 fill=#94a3b8 anchor=middle in=c2
+
+fade c2 2.3s..2.7s
+move c2 2.3s..2.8s from=0,35 ease=back
+sfx 2.3s pop
+say 2.4s "Next, connect your workspace."
+
+# Card 3: Launch
+rect c3 435,95 170x175 r=16 fill=#1e293b stroke=#334155 width=1.5
+circle b3 463,123 12 fill=#10b981 in=c3
+text num3 463,127 "3" size=12 weight=700 fill=#ffffff anchor=middle in=c3
+icon ic3 520,150 check size=32 stroke=#34d399 width=2 in=c3
+text t3 520,198 "Launch" size=15 weight=700 fill=#f8fafc anchor=middle in=c3
+text s3 520,222 "Start building now" size=11 fill=#94a3b8 anchor=middle in=c3
+
+fade c3 4.2s..4.6s
+move c3 4.2s..4.7s from=0,35 ease=back
+sfx 4.2s success
+say 4.3s "And finally, launch your project!"
+```

@@ -1,0 +1,68 @@
+```reel
+reel 640x360 7.5s bg=#0f172a poster=5 sub=words
+
+# Header
+text title 320,50 "TIMELINE" size=13 weight=700 anchor=middle fill=#64748b font=mono
+text subhead 320,74 "Three Eras of Growth" size=20 weight=700 anchor=middle fill=#f8fafc
+fade title,subhead 0s..0.5s
+move title,subhead 0s..0.5s from=0,-10
+
+# Base timeline axis
+line track 130,170 510,170 stroke=#1e293b width=6 cap=round
+fade track 0.2s..0.6s
+
+# Connecting line 1 (2020 -> 2022)
+line seg1 130,170 320,170 stroke=#38bdf8 width=4 cap=round
+draw seg1 2.2s..2.7s
+
+# Connecting line 2 (2022 -> 2024)
+line seg2 320,170 510,170 stroke=#818cf8 width=4 cap=round
+draw seg2 4.3s..4.8s
+
+# Milestone 1: 2020
+circle dot1_glow 130,170 22 fill=#38bdf8 op=0.25
+circle dot1_ring 130,170 12 fill=#0f172a stroke=#38bdf8 width=3
+circle dot1_core 130,170 5 fill=#38bdf8
+text yr1 130,135 "2020" size=20 weight=700 anchor=middle fill=#38bdf8
+text lbl1 130,210 "Launch" size=16 weight=600 anchor=middle fill=#f1f5f9
+text desc1 130,230 "First release" size=12 anchor=middle fill=#94a3b8
+
+scale dot1_glow,dot1_ring,dot1_core 0.5s..0.8s 0..1 ease=back
+fade yr1,lbl1,desc1 0.5s..0.9s
+move yr1 0.5s..0.9s from=0,-8
+move lbl1,desc1 0.5s..0.9s from=0,8
+sfx 0.5s pop
+
+# Milestone 2: 2022
+circle dot2_glow 320,170 22 fill=#818cf8 op=0.25
+circle dot2_ring 320,170 12 fill=#0f172a stroke=#818cf8 width=3
+circle dot2_core 320,170 5 fill=#818cf8
+text yr2 320,135 "2022" size=20 weight=700 anchor=middle fill=#818cf8
+text lbl2 320,210 "Scale" size=16 weight=600 anchor=middle fill=#f1f5f9
+text desc2 320,230 "1M users" size=12 anchor=middle fill=#94a3b8
+
+scale dot2_glow,dot2_ring,dot2_core 2.6s..2.9s 0..1 ease=back
+fade yr2,lbl2,desc2 2.6s..3s
+move yr2 2.6s..3s from=0,-8
+move lbl2,desc2 2.6s..3s from=0,8
+sfx 2.6s pop
+
+# Milestone 3: 2024
+circle dot3_glow 510,170 22 fill=#34d399 op=0.25
+circle dot3_ring 510,170 12 fill=#0f172a stroke=#34d399 width=3
+circle dot3_core 510,170 5 fill=#34d399
+text yr3 510,135 "2024" size=20 weight=700 anchor=middle fill=#34d399
+text lbl3 510,210 "Global" size=16 weight=600 anchor=middle fill=#f1f5f9
+text desc3 510,230 "Worldwide reach" size=12 anchor=middle fill=#94a3b8
+
+scale dot3_glow,dot3_ring,dot3_core 4.7s..5s 0..1 ease=back
+fade yr3,lbl3,desc3 4.7s..5.1s
+move yr3 4.7s..5.1s from=0,-8
+move lbl3,desc3 4.7s..5.1s from=0,8
+sfx 4.7s chime
+
+# Voice narration
+say 0.6s "In 2020, the journey began with our initial launch."
+say 2.8s "By 2022, we scaled rapidly to over one million users."
+say 4.9s "And in 2024, our platform expanded worldwide."
+```

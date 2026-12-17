@@ -1,0 +1,42 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+icon user 100,180 user size=64 stroke=#7dd3fc width=3
+icon server 320,180 server size=64 stroke=#a78bfa width=3
+icon database 540,180 database size=64 stroke=#34d399 width=3
+text userLabel 100,235 "User" size=16 anchor=middle fill=#cbd5e1
+text serverLabel 320,235 "Server" size=16 anchor=middle fill=#cbd5e1
+text databaseLabel 540,235 "Database" size=16 anchor=middle fill=#cbd5e1
+line req1 140,165 275,165 stroke=#f472b6 width=4 cap=round
+poly req1h "275,158 290,165 275,172" fill=#f472b6
+line req2 360,165 495,165 stroke=#fbbf24 width=4 cap=round
+poly req2h "495,158 510,165 495,172" fill=#fbbf24
+line res1 500,200 365,200 stroke=#34d399 width=4 cap=round
+poly res1h "365,193 350,200 365,207" fill=#34d399
+line res2 280,200 145,200 stroke=#7dd3fc width=4 cap=round
+poly res2h "145,193 130,200 145,207" fill=#7dd3fc
+
+fade user,server,database 0s..0.6s stagger=0.2
+move user 0s..0.8s from=0,20 ease=out
+move server 0.1s..0.9s from=0,20 ease=out
+move database 0.2s..1s from=0,20 ease=out
+fade userLabel,serverLabel,databaseLabel 0.2s..0.8s stagger=0.2
+hide req1h 0s
+hide req2h 0s
+hide res1h 0s
+hide res2h 0s
+draw req1 1.2s..1.8s
+show req1h 1.8s
+draw req2 3.0s..3.6s
+show req2h 3.6s
+draw res1 4.8s..5.4s
+show res1h 5.4s
+draw res2 6.2s..6.8s
+show res2h 6.8s
+pulse server 2.0s..3.0s period=0.5 min=0.75
+pulse database 3.4s..4.6s period=0.5 min=0.75
+pulse user 6.6s..7.6s period=0.5 min=0.8
+
+say 0.4s "User sends request."
+say 1.8s "Server receives it."
+say 3.2s "Server queries database."
+say 4.8s "Database returns result."
+say 6.4s "Server replies to user."

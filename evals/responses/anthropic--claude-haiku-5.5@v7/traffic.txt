@@ -1,0 +1,13 @@
+```
+reel 640x360 6s bg=#0e1726 audio=small
+rect housing 240,20 160x290 r=20 fill=#1a1f2b
+circle red 320,85 34 fill=#ff3b30
+circle yel 320,165 34 fill=#3a3514
+circle grn 320,245 34 fill=#0f3a1e
+color red 1.95s..2.05s #ff3b30>#3a1414
+color yel 1.95s..2.05s #3a3514>#ffcc00
+color yel 3.95s..4.05s #ffcc00>#3a3514
+color grn 3.95s..4.05s #0f3a1e>#34c759
+sfx 2s click vol=0.6
+sfx 4s click vol=0.6
+```

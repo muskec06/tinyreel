@@ -1,0 +1,32 @@
+```
+reel 640x360 9s bg=#0e1726 poster=4 sub=words audio=speech
+text title 320,60 "Get started in three steps" size=24 weight=700 anchor=middle
+fade title 0s..0.6s
+
+rect c1 80,100 160x150 r=12 fill=#1d2b4a
+fade c1 0.5s..1s
+move c1 0.5s..1s from=0,30
+circle b1 160,130 16 fill=#4cc9f0 in=c1
+text n1 160,136 "1" size=16 weight=700 anchor=middle fill=#0e1726 in=c1
+text h1 160,184 "Sign up" size=18 weight=700 anchor=middle in=c1
+text d1 160,210 "Create your account" size=12 anchor=middle fill=#9fb3c8 in=c1
+say 0.6s "Step one: sign up with your email."
+
+rect c2 240,100 160x150 r=12 fill=#1d2b4a
+fade c2 3s..3.5s
+move c2 3s..3.5s from=0,30
+circle b2 320,130 16 fill=#4cc9f0 in=c2
+text n2 320,136 "2" size=16 weight=700 anchor=middle fill=#0e1726 in=c2
+text h2 320,184 "Personalize" size=18 weight=700 anchor=middle in=c2
+text d2 320,210 "Pick your interests" size=12 anchor=middle fill=#9fb3c8 in=c2
+say 3.2s "Step two: pick the topics you care about."
+
+rect c3 400,100 160x150 r=12 fill=#1d2b4a
+fade c3 5.5s..6s
+move c3 5.5s..6s from=0,30
+circle b3 480,130 16 fill=#4cc9f0 in=c3
+text n3 480,136 "3" size=16 weight=700 anchor=middle fill=#0e1726 in=c3
+text h3 480,184 "Invite" size=18 weight=700 anchor=middle in=c3
+text d3 480,210 "Bring your team along" size=12 anchor=middle fill=#9fb3c8 in=c3
+say 5.7s "Step three: invite your team to join."
+```

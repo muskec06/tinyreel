@@ -1,0 +1,32 @@
+```reel
+reel 640x360 4.5s bg=#0a0e17 poster=2 audio=speech
+
+rect panel 130,76 380x172 r=16 fill=#0f172a stroke=#1e293b width=1.5
+icon shield 160,104 lock size=16 stroke=#64748b
+text header 182,108 "AUTHENTICATION" size=11 weight=700 fill=#64748b font=mono anchor=start
+
+rect msg 155,128 330x84 r=12 fill=#162032 stroke=#2a3a54 width=2
+icon warn 192,170 lock size=28 stroke=#94a3b8
+text title 224,163 "Invalid Credentials" size=15 weight=700 fill=#f1f5f9 anchor=start
+text desc 224,184 "Check your password" size=13 weight=500 fill=#94a3b8 anchor=start
+
+fade panel,header,shield,msg,warn,title,desc 0s..0.4s
+move panel,header,shield,msg,warn,title,desc 0s..0.5s from=0,20 ease=out
+
+sfx 1.0s error
+
+color msg 1.0s..1.2s #2c1218
+color msg 1.0s..1.2s #ef4444 prop=stroke
+color warn 1.0s..1.2s #ef4444 prop=stroke
+color title 1.0s..1.2s #fecaca
+color desc 1.0s..1.2s #f87171
+
+move msg,warn,title,desc 1.00s..1.08s to=-14,0
+move msg,warn,title,desc 1.08s..1.16s from=-14,0 to=14,0
+move msg,warn,title,desc 1.16s..1.24s from=14,0 to=-10,0
+move msg,warn,title,desc 1.24s..1.32s from=-10,0 to=8,0
+move msg,warn,title,desc 1.32s..1.40s from=8,0 to=-4,0
+move msg,warn,title,desc 1.40s..1.48s from=-4,0 to=0,0
+
+say 1.2s "Check your password."
+```

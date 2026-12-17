@@ -1,0 +1,9 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=music
+circle orbit 320,170 110 stroke=#314b73 width=2 fill=none
+circle glow 320,170 52 fill=#ffd166 op=0.14
+circle sun 320,170 34 fill=#ffd166
+circle planet 430,170 14 fill=#4cc9f0
+draw orbit 0s..1s
+spin planet 0s..8s 360 origin=320,170 ease=linear
+pulse glow 0s..8s period=2 min=0.06
+notes 0s C5,E5,G5,C6,G5,E5,C5,- 1 wave=sine vol=0.35

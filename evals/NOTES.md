@@ -27,6 +27,9 @@ Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 2
 ### v6 (phase-12/04)
 Same four models and settings as v5, prompt changed by one line (`color` lines chain), $0.46. Without warnings: v6 72 of 80 (Haiku 20, GPT-6.2 Sol 19, Qwen 17, Gemini 16); v5 re-scored with today's compiler 70. Mean tokens 423 → 426 (noise). What 01–03b changed shows in what models write: in the 76 compiling v6 answers, 6 chain colours on one shape, 13 put several show/hide lines on one id and 5 set `op=0` on a shape they fade in; under the phase-11 compiler the last two kinds stayed hidden when the hide came first. Over all earlier short answers, clean 414 → 420 of 474 from re-scoring alone. Remaining warnings are voice overlaps over 0.5 s (D-043).
 
+### v7 (phase-13/03)
+Same four models and settings, prompt with `say +0.3s` in the voice line (and the easing default and "End before the reel." cut), $0.44. Without warnings: 72 of 80 (Haiku 19, GPT-6.2 Sol 19, Qwen 18, Gemini 16); v6 re-scored 71. Mean tokens 426 → 431 (noise). No answer used `say +`: every model timed each voice to the moment its subject appears, as the same line asks first. Answers with a voice overlap: 6 of 78 (v6: 4 of 76); one more late voice than v6 (5 answers in all). One mention in a one-pass prompt does not change how voices are timed; the overlap warning now suggests `say +0.2s`, which is where an agent fixing its scene meets it.
+
 ### Shapes that never show (phase-13/01)
 A per-shape check (never above 2 % opacity during the reel) found 26 saved answers right after phase 12. 22 were fades written as a sequence (`fade x 0s..2.6s 0..0`, then `fade x 2.7s..3.1s 0..1`, or a fade to 0 then `show`): each fade multiplied, so the first held x at 0. With fade/show/hide on one id as one timeline (D-048) 4 remain: three glows with `op=0.1` times a fade to 0.12 (about 1 %) and one 1-px placeholder. v6 clean 72 → 71 (one of those glows).
 

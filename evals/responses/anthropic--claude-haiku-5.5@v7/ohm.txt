@@ -1,0 +1,59 @@
+reel 640x360 10s bg=#0e1726 poster=4 audio=speech sub=words
+
+text title 320,40 "Ohm's law: V = I × R" size=26 weight=700 anchor=middle fill=#ffffff
+fade title 0s..0.6s
+
+line wt 160,100 480,100 stroke=#8aa4c8 width=3 cap=round
+line wl1 160,100 160,150 stroke=#8aa4c8 width=3 cap=round
+line wl2 160,190 160,240 stroke=#8aa4c8 width=3 cap=round
+line wr1 480,100 480,140 stroke=#8aa4c8 width=3 cap=round
+line wr2 480,200 480,240 stroke=#8aa4c8 width=3 cap=round
+line wb 480,240 160,240 stroke=#8aa4c8 width=3 cap=round
+draw wt 0.5s..1.2s
+draw wl1 0.5s..1.2s
+draw wl2 0.5s..1.2s
+draw wr1 0.5s..1.2s
+draw wr2 0.5s..1.2s
+draw wb 0.5s..1.2s
+
+line bp1 148,158 172,158 stroke=#ffd166 width=4
+line bp2 156,166 164,166 stroke=#ffd166 width=2
+line bp3 148,174 172,174 stroke=#ffd166 width=4
+line bp4 156,182 164,182 stroke=#ffd166 width=2
+fade bp1 0.2s..0.8s
+fade bp2 0.2s..0.8s
+fade bp3 0.2s..0.8s
+fade bp4 0.2s..0.8s
+
+path res "M480 140 L472 147 L488 154 L472 161 L488 168 L472 175 L488 182 L480 189 L480 200" stroke=#ff8a80 width=3 join=round
+draw res 0.8s..1.4s
+
+text vlab 128,176 "9 V" size=18 weight=700 anchor=end fill=#ffd166
+fade vlab 6s..6.5s
+text rlab 500,176 "3 Ω" size=18 weight=700 anchor=start fill=#ff8a80
+fade rlab 6s..6.5s
+text ilab 320,90 "current I" size=14 anchor=middle fill=#ffd166
+fade ilab 3s..3.5s
+
+circle d1 160,100 4 fill=#ffd166
+show d1 1s
+move d1 1s..3s from=0,0 to=320,0 ease=linear
+
+circle d2 480,100 4 fill=#ffd166
+show d2 3s
+move d2 3s..4.5s from=0,0 to=0,140 ease=linear
+
+circle d3 480,240 4 fill=#ffd166
+show d3 4.5s
+move d3 4.5s..6.5s from=0,0 to=-320,0 ease=linear
+
+circle d4 160,240 4 fill=#ffd166
+show d4 6.5s
+move d4 6.5s..8s from=0,0 to=0,-140 ease=linear
+
+text formula 320,300 "I = V / R = 9 / 3 = 3 A" size=20 weight=600 anchor=middle fill=#ffffff
+fade formula 7s..7.6s
+
+say 0.5s "Ohm's law: V equals I times R."
+say 3s "The battery pushes charge around the loop."
+say 6s "Here V is 9 volts and R is 3 ohms."

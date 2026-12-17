@@ -1,0 +1,28 @@
+```reel
+reel 640x360 9.5s bg=#0b0e14 poster=5 sub=words
+
+rect editor 80,40 480x250 r=10 fill=#161b22 stroke=#30363d width=1
+circle b1 104,58 5 fill=#ff5f56
+circle b2 118,58 5 fill=#ffbd2e
+circle b3 132,58 5 fill=#27c93f
+text title 320,62 "filter.py" size=12 fill=#8b949e anchor=middle font=mono
+line div 80,74 560,74 stroke=#30363d width=1
+
+code py 105,102 "scores = [72, 88, 95]\npassed = [s for s in scores if s > 75]\nprint(passed)" size=14 lh=1.6 fill=#79c0ff
+
+rect outbox 105,185 430x75 r=6 fill=#0d1117 stroke=#238636 width=1
+text outlabel 120,205 "TERMINAL" size=10 weight=700 fill=#238636 font=mono
+text outval 120,235 "[88, 95]" size=16 weight=700 fill=#3fb950 font=mono
+
+fade editor 0s..0.4s
+move editor 0s..0.5s from=0,20 ease=out
+
+type py 0.8s..4.0s cursor
+
+fade outbox 4.3s..4.6s
+scale outbox 4.3s..4.6s 0.95..1 ease=out
+fade outlabel,outval 4.5s..4.7s
+sfx 4.4s chime
+
+say 4.8s "This list comprehension filters the scores, printing only eighty-eight and ninety-five."
+```

@@ -1,0 +1,66 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3 sub=words
+
+# Container Card
+rect card 120,95 400x170 r=16 fill=#111827 stroke=#1f2937 width=1
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20 ease=out
+
+# Status and Icon
+icon up_icon 148,132 cloud size=24 stroke=#38bdf8 width=2 in=card
+icon done_icon 148,132 check size=24 stroke=#10b981 width=2.5 in=card
+hide done_icon 0s
+
+text status 172,138 "Uploading..." size=15 weight=600 fill=#f8fafc in=card
+text status_done 172,138 "Uploaded" size=15 weight=600 fill=#10b981 in=card
+hide status_done 0s
+
+# Percentage Labels
+text p0 488,138 "0%" size=14 weight=600 fill=#38bdf8 anchor=end font=mono in=card
+text p25 488,138 "24%" size=14 weight=600 fill=#38bdf8 anchor=end font=mono in=card
+text p50 488,138 "52%" size=14 weight=600 fill=#38bdf8 anchor=end font=mono in=card
+text p75 488,138 "78%" size=14 weight=600 fill=#38bdf8 anchor=end font=mono in=card
+text p90 488,138 "93%" size=14 weight=600 fill=#38bdf8 anchor=end font=mono in=card
+text p100 488,138 "100%" size=14 weight=600 fill=#10b981 anchor=end font=mono in=card
+
+hide p25 0s
+hide p50 0s
+hide p75 0s
+hide p90 0s
+hide p100 0s
+
+# Progress Track and Bar
+rect track 136,172 368x10 r=5 fill=#1f2937 in=card
+rect bar 136,172 368x10 r=5 fill=#38bdf8 in=card
+
+# File details
+text file_info 136,212 "document_final.pdf" size=12 fill=#64748b in=card
+text size_info 488,212 "4.8 MB of 4.8 MB" size=12 fill=#64748b anchor=end font=mono in=card
+
+# Progress animation: 0 to 100% over exactly 5 seconds (1.0s to 6.0s)
+scale bar 1s..6s 0..1 axis=x origin=136,177 ease=linear
+
+# Percentage increments
+hide p0 2.2s
+show p25 2.2s
+hide p25 3.6s
+show p50 3.6s
+hide p50 4.9s
+show p75 4.9s
+hide p75 5.6s
+show p90 5.6s
+hide p90 6s
+show p100 6s
+
+# Completion state at 6s
+hide up_icon 6s
+show done_icon 6s
+hide status 6s
+show status_done 6s
+color bar 6s #38bdf8>#10b981
+
+# Sound
+say 0.6s "Uploading your file, please wait."
+sfx 6s success
+say 6.1s "Upload complete."
+```

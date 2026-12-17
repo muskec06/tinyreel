@@ -1,0 +1,12 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 audio=speech
+text l1 60,120 "x = 3" size=22 font=mono anchor=start fill=#e6edf3
+text l2 60,160 "y = 4" size=22 font=mono anchor=start fill=#e6edf3
+text l3 60,200 "print(x + y)" size=22 font=mono anchor=start fill=#e6edf3
+type l1 0.5s..1.2s cursor
+type l2 1.4s..2.1s cursor
+type l3 2.3s..3.4s cursor
+text out 60,260 "7" size=28 font=mono anchor=start fill=#7ee787
+fade out 4.2s..4.5s
+say 4.4s "The code adds three and four, then prints seven."
+```

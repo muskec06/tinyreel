@@ -1,0 +1,13 @@
+reel 640x360 9s bg=#0e1726 poster=6 sub=words audio=speech
+rect editor 64,45 512x184 r=16 fill=#17263b stroke=#344861 width=1
+circle dot 85,68 4 fill=#7dd3fc
+text label 100,73 "PYTHON" size=13 weight=700 fill=#a8bbd2
+line divider 64,86 576,86 stroke=#344861 width=1
+code script 88,119 "apples = 3\noranges = 2\nprint(apples + oranges)" size=23 lh=1.5 fill=#e5f2ff
+type script 0.4s..3.4s cursor
+rect output 64,244 512x57 r=12 fill=#173630
+text outlabel 86,278 "OUTPUT" size=13 weight=700 fill=#a0cfc0
+text result 164,282 "5" size=26 weight=700 font=mono fill=#86efac
+fade output,outlabel,result 3.5s..3.8s 0..1
+sfx 3.5s pop vol=0.25
+say 3.9s "It prints five, because three apples plus two oranges make five."

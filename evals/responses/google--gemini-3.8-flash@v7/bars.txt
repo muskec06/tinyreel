@@ -1,0 +1,64 @@
+```reel
+reel 640x360 7.5s bg=#0e1726 poster=4.5 sub=words
+
+# Header
+text title 320,46 "Quarterly Revenue" size=22 weight=700 fill=#f8fafc anchor=middle
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-15
+
+# Gridlines & Baseline
+line grid1 110,200 530,200 stroke=#1e293b width=1 dash=4,4
+line grid2 110,140 530,140 stroke=#1e293b width=1 dash=4,4
+line base 110,260 530,260 stroke=#334155 width=2 cap=round
+draw base 0.2s..0.8s
+
+# Month 1: Jan (12)
+rect b1 150,188 60x72 r=6 fill=#38bdf8
+text l1 180,282 "Jan" size=13 weight=600 fill=#94a3b8 anchor=middle
+text v1 180,176 "12" size=14 weight=700 fill=#f8fafc anchor=middle
+scale b1 1.0s..1.5s 0..1 axis=y origin=180,260 ease=out
+fade l1,v1 1.2s..1.6s
+move v1 1.2s..1.6s from=0,10
+sfx 1.0s pop
+
+# Month 2: Feb (18)
+rect b2 240,152 60x108 r=6 fill=#38bdf8
+text l2 270,282 "Feb" size=13 weight=600 fill=#94a3b8 anchor=middle
+text v2 270,140 "18" size=14 weight=700 fill=#f8fafc anchor=middle
+scale b2 1.7s..2.2s 0..1 axis=y origin=270,260 ease=out
+fade l2,v2 1.9s..2.3s
+move v2 1.9s..2.3s from=0,10
+sfx 1.7s pop
+
+# Month 3: Mar (9)
+rect b3 330,206 60x54 r=6 fill=#38bdf8
+text l3 360,282 "Mar" size=13 weight=600 fill=#94a3b8 anchor=middle
+text v3 360,194 "9" size=14 weight=700 fill=#f8fafc anchor=middle
+scale b3 2.4s..2.9s 0..1 axis=y origin=360,260 ease=out
+fade l3,v3 2.6s..3.0s
+move v3 2.6s..3.0s from=0,10
+sfx 2.4s pop
+
+# Month 4: Apr (24)
+rect b4 420,116 60x144 r=6 fill=#38bdf8
+text l4 450,282 "Apr" size=13 weight=600 fill=#94a3b8 anchor=middle
+text v4 450,104 "24" size=14 weight=700 fill=#f8fafc anchor=middle
+scale b4 3.1s..3.6s 0..1 axis=y origin=450,260 ease=out
+fade l4,v4 3.3s..3.7s
+move v4 3.3s..3.7s from=0,10
+sfx 3.1s pop
+
+# Highlight April as the best month
+rect badge 414,62 72x24 r=12 fill=#065f46 stroke=#34d399 width=1.5
+text badge_txt 450,78 "BEST" size=11 weight=700 fill=#34d399 anchor=middle in=badge
+color b4 4.3s..4.8s #38bdf8>#34d399
+color v4 4.3s..4.8s #f8fafc>#34d399
+color l4 4.3s..4.8s #94a3b8>#34d399
+scale badge 4.4s..4.8s 0..1 ease=back
+fade badge 4.4s..4.7s
+sfx 4.4s chime
+
+# Voiceover
+say 0.4s "Tracking our performance over the four months..."
+say 4.1s "April takes the crown with twenty-four sales!"
+```

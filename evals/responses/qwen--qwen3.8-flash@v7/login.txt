@@ -1,0 +1,45 @@
+reel 640x360 8s bg=#0f172a poster=5 sub=words audio=speech
+
+rect card 160,80 320x200 r=20 fill=#1e293b stroke=#334155 width=2
+text title 320,125 "Sign in" size=28 weight=700 anchor=middle fill=#e2e8f0 in=card
+rect email 200,150 240x34 r=8 fill=#0f172a stroke=#334155 width=1 in=card
+text emailt 215,172 "Email" size=13 anchor=start fill=#64748b in=card
+rect pass 200,195 240x34 r=8 fill=#0f172a stroke=#334155 width=1 in=card
+text passt 215,217 "Password" size=13 anchor=start fill=#64748b in=card
+
+circle ripple 320,267 80 fill=none stroke=#93c5fd width=6
+
+rect btn 230,245 180x44 r=10 fill=#3b82f6 in=card
+text btnt 320,272 "Log in" size=16 weight=700 anchor=middle fill=#ffffff in=btn
+
+circle cursor 320,267 7 fill=#f8fafc stroke=#94a3b8 width=2
+
+rect toast 210,40 220x48 r=12 fill=#16a34a stroke=#22c55e width=2
+text toastt 320,69 "Welcome back" size=18 weight=700 anchor=middle fill=#ffffff in=toast
+
+fade card 0s..0.5s
+move card 0s..0.6s from=0,30 to=0,0 ease=out
+
+fade ripple 0s 0
+fade ripple 2.0s..2.2s 0.75
+scale ripple 2.0s..2.9s 0..1 ease=out
+fade ripple 2.4s..3.0s 0
+
+fade cursor 0s 0
+fade cursor 0.3s..0.7s 1
+move cursor 0.8s..1.8s from=80,33 to=0,0 ease=inout
+scale cursor 1.8s..2.0s 1..0.7 ease=in
+fade cursor 2.0s..2.3s 0
+
+scale btn 2.0s..2.25s 1..0.94 ease=in
+scale btn 2.25s..2.6s 0.94..1 ease=back
+
+fade toast 0s 0
+move toast 3.2s..3.7s from=0,20 to=0,0 ease=out
+fade toast 3.2s..3.6s 1
+fade toast 5.2s..5.7s 0
+
+sfx 0.1s whoosh vol=0.3
+sfx 2.0s click
+sfx 3.2s success
+say 3.3s "Welcome back."

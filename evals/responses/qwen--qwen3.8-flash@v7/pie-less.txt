@@ -1,0 +1,14 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=words
+text title 80,120 "Farming" size=28 weight=700 fill=#e5e7eb
+rect track 80,170 480x44 fill=#1d2b4a stroke=#2a3b5c width=2
+rect fill 80,170 480x44 fill=#22c55e
+text pct 320,197 "70%" size=22 weight=700 anchor=middle fill=#0e1726
+fade title 0s..0.5s
+move title 0s..0.5s from=0,20 ease=out
+fade track 0.2s..0.7s
+move track 0.2s..0.7s from=0,20 ease=out
+fade fill 0.2s..0.7s
+scale fill 0.7s..3.6s 0.7 axis=x origin=80,192 ease=inout
+fade pct 3.3s..3.8s
+say 0.7s "About 70 percent of water is used for farming."
+sfx 3.8s success

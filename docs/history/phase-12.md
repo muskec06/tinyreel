@@ -26,3 +26,7 @@
 ### phase-12/04-eval-v6 — done (4fc3fac)
 - What exists: evals/responses/*@v6 (4 models × 20), bench/EVAL.md and WARNINGS.md regenerated, NOTES v6, README eval paragraph (three silent traps, v6 72/80, total $8.11).
 - Result: v6 72 of 80 clean vs v5 re-scored 70; tokens 423 → 426 (noise). Spend $0.46. Left: none.
+
+### phase-12/05-phase12-gate — done (05e1497)
+- What exists: report docs/reports/2026-12-17-phase-12.md, 0.13.0, phase-13 step files (never-seen, say-after, eval-v7, gate).
+- Next step will use: emptyPoster's level model (src/compile.js) for a per-shape check. Open: release (owner, last).

@@ -1,0 +1,51 @@
+reel 640x360 6.5s bg=#0b0f19 poster=1
+
+# Sounds
+sfx 0s click
+sfx 2s click
+sfx 4s click
+
+# Pole & Mount
+rect pole 312,285 16x75 fill=#1e293b stroke=#0f172a width=2
+
+# Housing
+rect housing 255,25 130x265 r=32 fill=#151d2a stroke=#334155 width=4
+
+# Visors
+path visor_r "M290 58 Q320 38 350 58" fill=none stroke=#334155 width=4 cap=round
+path visor_y "M290 138 Q320 118 350 138" fill=none stroke=#334155 width=4 cap=round
+path visor_g "M290 218 Q320 198 350 218" fill=none stroke=#334155 width=4 cap=round
+
+# Dark sockets
+circle socket_r 320,80 30 fill=#0b0f19 stroke=#1e293b width=3
+circle socket_y 320,160 30 fill=#0b0f19 stroke=#1e293b width=3
+circle socket_g 320,240 30 fill=#0b0f19 stroke=#1e293b width=3
+
+# Glows
+circle glow_r 320,80 36 fill=#ef4444 op=0.35
+hide glow_r 2s
+circle glow_y 320,160 36 fill=#eab308 op=0.35
+show glow_y 2s
+hide glow_y 4s
+circle glow_g 320,240 36 fill=#22c55e op=0.35
+show glow_g 4s
+
+# Lights
+circle light_r 320,80 24 fill=#ef4444
+color light_r 2s #ef4444>#3b1115
+
+circle light_y 320,160 24 fill=#3b3211
+color light_y 2s #3b3211>#eab308
+color light_y 4s #eab308>#3b3211
+
+circle light_g 320,240 24 fill=#0d2e20
+color light_g 4s #0d2e20>#22c55e
+
+# Glass highlights
+ellipse hl_r 316,74 7,4 fill=#ffffff op=0.4
+hide hl_r 2s
+ellipse hl_y 316,154 7,4 fill=#ffffff op=0.4
+show hl_y 2s
+hide hl_y 4s
+ellipse hl_g 316,234 7,4 fill=#ffffff op=0.4
+show hl_g 4s

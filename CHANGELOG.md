@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Eval v7 (four models, 20 briefs, $0.44): 72 of 80 without warnings (v6 re-scored 71). No one-pass answer used `say +`; the overlap warning suggests it for fixes.
 - `say +0.3s "…"` starts a voice 0.3 s after the voice before it ends (in a part, never before the part), so lines cannot overlap whatever their real length or language. Of 83 overlapping voices in saved answers, 40 started at no motion and could use it. The overlap warning suggests it. Prompt: the line on voices names it; the easing default and "end before the reel" went to stay under 1,300 tokens.
 - `fade`, `show` and `hide` lines on one id are one opacity timeline in time order (each goes from where the last left the shape), and `op=0` means "hidden until the first of them". This replaces the separate show/hide and op=0 rules of 0.13.0: a first `fade x 0s..1s 0..0` no longer holds x at 0 after a later fade or show (22 more saved answers). Part windows and part transitions stay separate.
 - New warning: a shape that is never visible during the reel, with the reason (op=0 and nothing brings it in, op= that multiplies its fades down to ~1 %, or the lines that keep it at 0). 4 saved answers have one.

@@ -1,0 +1,6 @@
+reel 640x360 6s bg=#0b1020 poster=3
+circle logo 320,170 72 stroke=#4cc9f0 width=6 fill=#0b1020
+draw logo 0.2s..1.8s ease=inout
+text nova 320,180 "Nova" size=44 weight=700 anchor=middle fill=#ffffff
+show nova 2.2s
+move nova 2.2s..3.2s from=-220,0 to=0,0 ease=out

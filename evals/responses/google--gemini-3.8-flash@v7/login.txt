@@ -1,0 +1,61 @@
+```reel
+reel 640x360 5.5s bg=#0b0f19 poster=3
+
+# Login card
+rect card 200,75 240x190 r=16 fill=#1e293b stroke=#334155 width=1
+circle avatar 320,110 20 fill=#334155
+icon user_ico 320,110 user size=20 stroke=#94a3b8
+
+# Password field
+rect input 224,142 192x34 r=8 fill=#0f172a stroke=#334155
+circle dot1 242,159 3.5 fill=#64748b
+circle dot2 254,159 3.5 fill=#64748b
+circle dot3 266,159 3.5 fill=#64748b
+circle dot4 278,159 3.5 fill=#64748b
+circle dot5 290,159 3.5 fill=#64748b
+circle dot6 302,159 3.5 fill=#64748b
+
+# Login button & tap ripple
+rect btn 224,192 192x42 r=10 fill=#3b82f6
+text btn_txt 320,218 "Log In" size=14 weight=700 anchor=middle fill=#ffffff
+circle ripple 320,213 4 fill=#ffffff op=0
+
+# Cursor pointer
+path cursor "M380 270 L380 288 L384.5 284 L388.5 292 L391.5 290.5 L387.5 282.5 L393 282.5 Z" fill=#ffffff stroke=#0f172a width=1.5 op=0
+
+# Success toast
+rect toast 210,18 220x42 r=21 fill=#0f172a stroke=#10b981 width=1.5 op=0
+circle toast_chk_bg 232,39 11 fill=#10b981 op=0
+icon toast_chk 232,39 check size=14 stroke=#ffffff width=2.5 op=0
+text toast_txt 252,44 "Welcome back!" size=13 weight=600 fill=#f8fafc op=0
+
+# Card intro
+fade card,avatar,user_ico,input,dot1,dot2,dot3,dot4,dot5,dot6,btn,btn_txt 0s..0.5s
+move card,avatar,user_ico,input,dot1,dot2,dot3,dot4,dot5,dot6,btn,btn_txt 0s..0.6s from=0,25 ease=out
+
+# Cursor moves to button
+fade cursor 0.5s..0.7s
+move cursor 0.6s..1.2s to=-60,-57 ease=out
+
+# Tap action
+sfx 1.3s click
+scale btn 1.3s..1.4s 0.96
+scale btn 1.4s..1.55s 1 ease=back
+scale cursor 1.3s..1.4s 0.82
+scale cursor 1.4s..1.55s 1 ease=back
+
+# Ripple spreading
+fade ripple 1.3s 0.65
+scale ripple 1.3s..1.9s 22 ease=out
+fade ripple 1.3s..1.9s 0 ease=out
+
+# Cursor leaves & button validates
+fade cursor 1.6s..1.9s 0
+color btn 1.8s..2.1s #3b82f6>#10b981
+
+# Toast arrival
+sfx 2.0s success
+say 2.1s "Welcome back!"
+fade toast,toast_chk_bg,toast_chk,toast_txt 2.0s..2.3s
+move toast,toast_chk_bg,toast_chk,toast_txt 2.0s..2.5s from=0,-45 ease=back
+```

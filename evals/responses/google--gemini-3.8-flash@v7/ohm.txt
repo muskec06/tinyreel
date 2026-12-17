@@ -1,0 +1,97 @@
+```reel
+reel 640x360 10s bg=#0b132b poster=4.5 sub=words
+
+# --- Circuit Wires ---
+path wire "M 160 130 L 160 72 Q 160 60 172 60 L 270 60 M 370 60 L 468 60 Q 480 60 480 72 L 480 208 Q 480 220 468 220 L 172 220 Q 160 220 160 208 L 160 190" fill=none stroke=#3a506b width=6 cap=round
+draw wire 0s..1s
+
+# --- Battery (Voltage Source V) ---
+rect bat_body 144,130 32x60 r=4 fill=#1c2541 stroke=#ffd166 width=2
+rect bat_top 154,124 12x6 r=2 fill=#ffd166
+text bat_plus 160,152 "+" size=18 weight=700 fill=#ef476f anchor=middle
+text bat_minus 160,180 "−" size=18 weight=700 fill=#48cae4 anchor=middle
+text v_label 115,165 "V" size=24 weight=700 fill=#ffd166 anchor=middle
+text v_sub 115,182 "Voltage" size=11 weight=600 fill=#cbd5e1 anchor=middle
+fade bat_body,bat_top,bat_plus,bat_minus,v_label,v_sub 0.4s..1s
+scale bat_body,bat_top,bat_plus,bat_minus 0.4s..1s 0..1 ease=back
+
+# --- Resistor (R) ---
+path res "M 270 60 L 282 48 L 298 72 L 314 48 L 330 72 L 346 48 L 358 60 L 370 60" fill=none stroke=#f72585 width=4 cap=round join=round
+text r_label 320,38 "R (Resistance)" size=14 weight=700 fill=#f72585 anchor=middle
+draw res 0.8s..1.6s
+fade r_label 1.2s..1.8s
+move r_label 1.2s..1.8s from=0,-10
+
+# --- Current Flow (I) Arrows & Dots ---
+text i_label 515,140 "I" size=24 weight=700 fill=#06d6a0 anchor=middle
+text i_sub 515,157 "Current" size=11 weight=600 fill=#cbd5e1 anchor=middle
+fade i_label,i_sub 2.8s..3.3s
+
+# Flowing dots (top wire: left to right)
+circle dot_t1 180,60 5 fill=#06d6a0
+circle dot_t2 220,60 5 fill=#06d6a0
+circle dot_t3 400,60 5 fill=#06d6a0
+circle dot_t4 440,60 5 fill=#06d6a0
+
+# Flowing dots (right wire: top to bottom)
+circle dot_r1 480,90 5 fill=#06d6a0
+circle dot_r2 480,140 5 fill=#06d6a0
+circle dot_r3 480,180 5 fill=#06d6a0
+
+# Flowing dots (bottom wire: right to left)
+circle dot_b1 440,220 5 fill=#06d6a0
+circle dot_b2 360,220 5 fill=#06d6a0
+circle dot_b3 280,220 5 fill=#06d6a0
+circle dot_b4 200,220 5 fill=#06d6a0
+
+fade dot_t1,dot_t2,dot_t3,dot_t4,dot_r1,dot_r2,dot_r3,dot_b1,dot_b2,dot_b3,dot_b4 3s..3.5s
+
+# Animate electron/charge drift
+move dot_t1 3.2s..5.2s from=-20,0 to=70,0
+move dot_t2 3.2s..5.2s from=-20,0 to=45,0
+move dot_t3 3.2s..5.2s from=-20,0 to=35,0
+move dot_t4 3.2s..5.2s from=-20,0 to=35,0
+move dot_r1 3.2s..5.2s from=0,-20 to=0,40
+move dot_r2 3.2s..5.2s from=0,-20 to=0,35
+move dot_r3 3.2s..5.2s from=0,-20 to=0,25
+move dot_b1 3.2s..5.2s from=30,0 to=-70,0
+move dot_b2 3.2s..5.2s from=30,0 to=-70,0
+move dot_b3 3.2s..5.2s from=30,0 to=-70,0
+move dot_b4 3.2s..5.2s from=30,0 to=-30,0
+
+move dot_t1 5.2s..7.2s from=0,0 to=70,0
+move dot_t2 5.2s..7.2s from=0,0 to=45,0
+move dot_t3 5.2s..7.2s from=0,0 to=35,0
+move dot_t4 5.2s..7.2s from=0,0 to=35,0
+move dot_r1 5.2s..7.2s from=0,0 to=0,40
+move dot_r2 5.2s..7.2s from=0,0 to=0,35
+move dot_r3 5.2s..7.2s from=0,0 to=0,25
+move dot_b1 5.2s..7.2s from=0,0 to=-70,0
+move dot_b2 5.2s..7.2s from=0,0 to=-70,0
+move dot_b3 5.2s..7.2s from=0,0 to=-70,0
+move dot_b4 5.2s..7.2s from=0,0 to=-30,0
+
+# --- Formula Display at Bottom ---
+rect f_card 190,248 260x48 r=24 fill=#1c2541 stroke=#3a506b width=2
+text f_v 245,280 "V" size=26 weight=700 fill=#ffd166 anchor=middle
+text f_eq 280,280 "=" size=24 weight=600 fill=#ffffff anchor=middle
+text f_i 315,280 "I" size=26 weight=700 fill=#06d6a0 anchor=middle
+text f_mul 350,280 "×" size=24 weight=600 fill=#ffffff anchor=middle
+text f_r 385,280 "R" size=26 weight=700 fill=#f72585 anchor=middle
+
+fade f_card,f_v,f_eq,f_i,f_mul,f_r 5s..5.6s
+move f_card,f_v,f_eq,f_i,f_mul,f_r 5s..5.6s from=0,20 ease=back
+
+# Formula emphasis pulses
+scale f_v 6.6s..7.1s 1..1.3 ease=inout
+scale f_i 7.2s..7.7s 1..1.3 ease=inout
+scale f_r 7.8s..8.3s 1..1.3 ease=inout
+
+# --- Voice and Audio ---
+sfx 0.1s whoosh
+say 0.4s "Ohm's law connects voltage, current, and resistance in an electrical circuit."
+sfx 3.2s pop
+say 3.3s "Voltage pushes electric charges along the wire, creating current."
+sfx 6.4s chime
+say 6.5s "The resistor resists that flow, giving us the formula: V equals I times R."
+```

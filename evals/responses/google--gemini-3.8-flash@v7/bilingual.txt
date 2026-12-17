@@ -1,0 +1,46 @@
+```reel
+reel 640x360 6.5s bg=#0b1120 langs=tr,de poster=2 sub=words
+
+rect card 120,45 400x230 r=20 fill=#1e293b stroke=#334155 width=1.5
+circle badge 320,85 22 fill=#3b82f6 op=0.15
+icon user_icon 320,85 user size=22 stroke=#60a5fa width=2
+
+text greet 320,138 "Hello! Welcome!" tr="Merhaba! Hoş geldiniz!" de="Hallo! Willkommen!" size=24 weight=700 anchor=middle fill=#f1f5f9
+text subgreet 320,166 "One friendly greeting, three languages." tr="Bir dostça selamlama, üç dil." de="Ein freundlicher Gruß, drei Sprachen." size=13 weight=400 anchor=middle fill=#94a3b8
+
+rect tag1 140,202 105x42 r=10 fill=#0f172a stroke=#3b82f6 width=1.5
+text t1_code 162,228 "EN" size=11 weight=700 fill=#60a5fa font=mono
+text t1_text 182,228 "Hello" size=13 weight=600 fill=#f8fafc
+
+rect tag2 268,202 105x42 r=10 fill=#0f172a stroke=#ef4444 width=1.5
+text t2_code 288,228 "TR" size=11 weight=700 fill=#f87171 font=mono
+text t2_text 306,228 "Merhaba" size=13 weight=600 fill=#f8fafc
+
+rect tag3 395,202 105x42 r=10 fill=#0f172a stroke=#eab308 width=1.5
+text t3_code 415,228 "DE" size=11 weight=700 fill=#facc15 font=mono
+text t3_text 436,228 "Hallo" size=13 weight=600 fill=#f8fafc
+
+fade card 0s..0.5s
+scale card 0s..0.6s 0..1 ease=back
+fade badge,user_icon 0.3s..0.6s
+
+fade greet,subgreet 0.5s..0.8s
+move greet,subgreet 0.5s..0.8s from=0,12
+
+fade tag1,t1_code,t1_text 1.4s..1.7s
+move tag1,t1_code,t1_text 1.4s..1.7s from=0,10
+
+fade tag2,t2_code,t2_text 2.0s..2.3s
+move tag2,t2_code,t2_text 2.0s..2.3s from=0,10
+
+fade tag3,t3_code,t3_text 2.6s..2.9s
+move tag3,t3_code,t3_text 2.6s..2.9s from=0,10
+
+sfx 0.2s chime
+sfx 1.4s pop
+sfx 2.0s pop
+sfx 2.6s pop
+
+say 0.6s "Hello! Welcome!" tr="Merhaba! Hoş geldiniz!" de="Hallo! Willkommen!"
+say 2.8s "A warm greeting in three languages." tr="Üç dilde sıcak bir selamlama." de="Ein herzlicher Gruß in drei Sprachen."
+```

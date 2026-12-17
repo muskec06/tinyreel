@@ -1,0 +1,83 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=2 sub=words
+
+# Header title
+text title 320,50 "Request-Response Lifecycle" size=18 weight=700 fill=#f8fafc anchor=middle
+fade title 0s..0.5s
+
+# Network tracks
+line wire1 170,160 270,160 stroke=#1e293b width=4 cap=round
+line wire2 370,160 470,160 stroke=#1e293b width=4 cap=round
+draw wire1 0.2s..0.8s
+draw wire2 0.4s..1.0s
+
+# Node 1: Client
+rect node_client 70,110 100x100 r=16 fill=#0f172a stroke=#334155 width=2
+icon ic_client 120,148 user size=36 stroke=#38bdf8
+text lbl_client 120,192 "Client" size=13 weight=600 fill=#94a3b8 anchor=middle
+scale node_client 0s..0.5s 0..1 ease=back
+fade ic_client,lbl_client 0.2s..0.5s
+
+# Node 2: Server
+rect node_server 270,110 100x100 r=16 fill=#0f172a stroke=#334155 width=2
+icon ic_server 320,148 server size=36 stroke=#a855f7
+text lbl_server 320,192 "Server" size=13 weight=600 fill=#94a3b8 anchor=middle
+scale node_server 0.2s..0.7s 0..1 ease=back
+fade ic_server,lbl_server 0.4s..0.7s
+
+# Node 3: Database
+rect node_db 470,110 100x100 r=16 fill=#0f172a stroke=#334155 width=2
+icon ic_db 520,148 database size=36 stroke=#10b981
+text lbl_db 520,192 "Database" size=13 weight=600 fill=#94a3b8 anchor=middle
+scale node_db 0.4s..0.9s 0..1 ease=back
+fade ic_db,lbl_db 0.6s..0.9s
+
+# Request Packets (Forward)
+circle pkt_req 170,160 7 fill=#38bdf8
+fade pkt_req 0.9s..1.1s
+move pkt_req 1.0s..2.1s from=0,0 to=100,0 ease=inout
+hide pkt_req 2.1s
+
+circle pkt_query 370,160 7 fill=#a855f7
+fade pkt_query 2.8s..3.0s
+move pkt_query 2.9s..3.9s from=0,0 to=100,0 ease=inout
+hide pkt_query 3.9s
+
+# Response Packets (Return)
+circle pkt_res_db 470,160 7 fill=#10b981
+fade pkt_res_db 4.8s..5.0s
+move pkt_res_db 4.9s..5.9s from=0,0 to=-100,0 ease=inout
+hide pkt_res_db 5.9s
+
+circle pkt_res_client 270,160 7 fill=#38bdf8
+fade pkt_res_client 6.1s..6.3s
+move pkt_res_client 6.2s..7.2s from=0,0 to=-100,0 ease=inout
+hide pkt_res_client 7.2s
+
+# Node Reactions
+color node_server 2.1s..2.4s #a855f7 prop=stroke
+color node_server 2.7s..3.0s #334155 prop=stroke
+
+color node_db 3.9s..4.2s #10b981 prop=stroke
+color node_db 4.6s..4.9s #334155 prop=stroke
+
+color node_server 5.9s..6.2s #a855f7 prop=stroke
+color node_server 6.5s..6.8s #334155 prop=stroke
+
+color node_client 7.2s..7.5s #38bdf8 prop=stroke
+
+# Narration and Sound Effects
+say 0.4s "When a client sends a request..."
+sfx 1.0s whoosh
+sfx 2.1s pop
+
+say 2.4s "...the server queries the database..."
+sfx 2.9s whoosh
+sfx 3.9s pop
+
+say 4.6s "...and returns the response all the way back."
+sfx 4.9s whoosh
+sfx 5.9s pop
+sfx 6.2s whoosh
+sfx 7.2s success
+```

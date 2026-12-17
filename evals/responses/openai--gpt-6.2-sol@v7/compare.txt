@@ -1,0 +1,20 @@
+reel 640x360 8s bg=#0e1726 poster=5 sub=words
+text title 320,63 "Which plan fits best?" size=32 weight=700 anchor=middle fill=#f8fafc
+rect cardA 48,103 260x172 r=16 fill=#1d2b42
+rect cardB 332,103 260x172 r=16 fill=#183a39
+rect outlineB 332,103 260x172 r=16 fill=none stroke=#5eead4 width=3
+text labelA 178,153 "Plan A" size=29 weight=700 anchor=middle fill=#f8fafc in=cardA
+text detailA 178,198 "3 setup steps" size=21 anchor=middle fill=#cbd5e1 in=cardA
+text benefitA 178,233 "Same features" size=17 anchor=middle fill=#cbd5e1 in=cardA
+text labelB 462,153 "Plan B" size=29 weight=700 anchor=middle fill=#f8fafc in=cardB
+text detailB 462,198 "1 setup step" size=21 weight=700 anchor=middle fill=#99f6e4 in=cardB
+text benefitB 462,233 "Same features" size=17 anchor=middle fill=#ccfbf1 in=cardB
+fade title 0s..0.4s 0..1
+fade cardA,cardB 0.2s..0.6s 0..1 stagger=0.18
+move cardA,cardB 0.2s..0.8s from=0,16 to=0,0 ease=out
+hide outlineB 0s
+show outlineB 3.6s
+pulse outlineB 3.6s..8s period=1.2 min=0.35
+say 0.9s "Both plans offer the same features."
+say 3.6s "Pick Plan B: setup takes one step instead of three."
+sfx 3.6s chime vol=0.16

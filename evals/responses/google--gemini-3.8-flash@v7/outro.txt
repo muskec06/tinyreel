@@ -1,0 +1,23 @@
+```reel
+reel 640x360 5s bg=#0f172a poster=2
+
+# Ambient background glow
+circle glow 320,200 160 fill=#e11d48 op=0.1
+fade glow 0.6s..1.2s
+
+# Outro text
+text title 320,105 "Thanks for watching!" size=30 weight=700 anchor=middle fill=#f8fafc
+text sub 320,140 "New videos every week" size=14 weight=400 anchor=middle fill=#94a3b8
+move title,sub 0.2s..0.8s from=0,-20 ease=out
+fade title,sub 0.2s..0.7s
+
+# Subscribe button
+rect btn 220,180 200x52 r=26 fill=#e11d48
+text btn_txt 320,212 "SUBSCRIBE" size=15 weight=700 anchor=middle fill=#ffffff
+
+# Motion: flies in and bounces into place
+sfx 0.7s whoosh
+move btn,btn_txt 0.7s..1.4s from=0,60 ease=back
+scale btn,btn_txt 0.7s..1.4s 0..1 ease=back
+fade btn,btn_txt 0.7s..1.0s
+```

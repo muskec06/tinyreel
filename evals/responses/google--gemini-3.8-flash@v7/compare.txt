@@ -1,0 +1,21 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=3 audio=speech
+
+text title 320,40 "Choose Your Plan" size=22 weight=700 anchor=middle fill=#f8fafc
+fade title 0.1s..0.5s
+move title 0.1s..0.5s from=0,-12
+
+# Plan A (Left)
+rect cardA 55,68 250x228 r=14 fill=#1e293b stroke=#334155 width=1.5
+text tagA 75,98 "PLAN A" size=12 weight=700 fill=#94a3b8 font=mono
+text priceA 75,130 "$19" size=28 weight=800 fill=#f1f5f9
+text periodA 135,126 "/month" size=13 fill=#64748b
+line divA 75,148 285,148 stroke=#334155 width=1
+icon chkA1 85,172 check size=14 stroke=#10b981
+text fA1 102,176 "Up to 5 team members" size=12 fill=#cbd5e1
+icon chkA2 85,202 check size=14 stroke=#10b981
+text fA2 102,206 "Standard cloud sync" size=12 fill=#cbd5e1
+icon chkA3 85,232 check size=14 stroke=#64748b
+text fA3 102,236 "Community support" size=12 fill=#94a3b8
+
+fade cardA,tagA,priceA,periodA,divA,chkA1,

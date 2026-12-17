@@ -1,0 +1,43 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,55 "A request’s round trip" size=28 weight=700 anchor=middle fill=#f1f5ff
+rect userCard 40,104 144x124 r=16 fill=#192943
+rect serverCard 248,104 144x124 r=16 fill=#192943
+rect dbCard 456,104 144x124 r=16 fill=#192943
+icon user 112,151 user size=42 stroke=#75dcff
+icon server 320,151 server size=42 stroke=#75dcff
+icon db 528,151 database size=42 stroke=#75dcff
+text userLabel 112,205 "User" size=17 anchor=middle fill=#f1f5ff
+text serverLabel 320,205 "Server" size=17 anchor=middle fill=#f1f5ff
+text dbLabel 528,205 "Database" size=17 anchor=middle fill=#f1f5ff
+line linkA 184,151 248,151 stroke=#46617f width=3
+line linkB 392,151 456,151 stroke=#46617f width=3
+line request 184,151 248,151 stroke=#75dcff width=4 cap=round
+path requestTip "M236 143 L246 151 L236 159" fill=none stroke=#75dcff width=4 cap=round join=round
+line query 392,151 456,151 stroke=#75dcff width=4 cap=round
+path queryTip "M444 143 L454 151 L444 159" fill=none stroke=#75dcff width=4 cap=round join=round
+line data 456,151 392,151 stroke=#85efb2 width=4 cap=round
+path dataTip "M404 143 L394 151 L404 159" fill=none stroke=#85efb2 width=4 cap=round join=round
+line response 248,151 184,151 stroke=#85efb2 width=4 cap=round
+path responseTip "M196 143 L186 151 L196 159" fill=none stroke=#85efb2 width=4 cap=round join=round
+text outgoing 320,279 "REQUEST OUT" size=15 weight=700 anchor=middle fill=#75dcff
+text incoming 320,279 "RESPONSE BACK" size=15 weight=700 anchor=middle fill=#85efb2
+fade title 0s..0.4s
+show outgoing 0.3s
+draw request 0.5s..1.3s
+show requestTip 1.3s
+draw query 2.4s..3.2s
+show queryTip 3.2s
+hide outgoing 4.3s
+hide request 4.3s
+hide requestTip 4.3s
+hide query 4.3s
+hide queryTip 4.3s
+show incoming 4.3s
+draw data 4.4s..5.2s
+show dataTip 5.2s
+draw response 6s..6.8s
+show responseTip 6.8s
+say 0.3s "Your request reaches the server."
+say 2.35s "The server queries the database."
+say 4.35s "The database sends back the data."
+say 6s "The server replies to you."

@@ -1,0 +1,9 @@
+reel 640x360 6s bg=#0e1726 poster=4 audio=speech
+text title 320,52 "Monthly totals" size=28 weight=700 anchor=middle fill=#f4f7ff
+chart months 85,92 470x200 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#779cff
+scale months-1 0.6s..1.2s 0..1 axis=y origin=85,292 ease=out
+scale months-2 1.3s..1.9s 0..1 axis=y origin=85,292 ease=out
+scale months-3 2s..2.6s 0..1 axis=y origin=85,292 ease=out
+scale months-4 2.7s..3.3s 0..1 axis=y origin=85,292 ease=out
+color months-4 3.3s..3.6s #779cff>#5ee6ae
+say 3.4s "April leads with twenty-four."
