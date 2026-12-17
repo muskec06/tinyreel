@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-models-page](steps/phase-15/01-models-page.md) | done | 5cf9692 |
-| [02-claims-check](steps/phase-15/02-claims-check.md) | done | HASH |
+| [02-claims-check](steps/phase-15/02-claims-check.md) | done | 22518c8 |
 | [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-15/02-claims-check — done (HASH)
+### phase-15/02-claims-check — done (22518c8)
 - What exists: tools/readme-numbers.mjs (`patterns()`, `spend()`, `savedAnswers()`; `--check` in check.sh and CI) covering 18 README numbers; README fixed where stale.
 - Not scripted, sourced in bench/AGENT.md and evals/NOTES.md: agent-run figures, the phase-3 prompt history, data-story 651 → 407 (git history). Rule: after an eval or compiler change, run it and fix README.
 - Left: none.
