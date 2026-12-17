@@ -53,7 +53,7 @@ const db = (v) => 20 * Math.log10(v + 1e-12);
  */
 /** Encoder presets (encoder side only: every preset writes the same format). Chosen with tools/quality.mjs. */
 export const PRESETS = { small: { kMax: 12, relDb: -24 }, speech: { kMax: 28, relDb: -32 }, music: { kMax: 48, relDb: -40 } };
-/** Voice tracks (say) unless the scene asks for audio=small: closer to the original voice (bench/VOICE-FIDELITY.md). */
+/** say, tone and notes tracks unless audio=small (bench/VOICE-FIDELITY.md, bench/SFX-FIDELITY.md; D-070, D-073). */
 export const VOICE = { kMax: 64, relDb: -45, knot: 1 };
 /** sfx and drum tracks unless audio=small: short broadband hits need many coefficients to keep their peak (bench/SFX-FIDELITY.md, D-072). */
 export const HITS = { kMax: 128, relDb: -50, knot: 1 };

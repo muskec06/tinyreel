@@ -7,11 +7,11 @@ Regenerate with `npm run bench`.
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit.reel | 773 | 3474 | 4.5× | 135.7 KB |
 | app-tap.reel | 764 | 2072 | 2.7× | 106.4 KB |
-| countdown.reel | 452 | 2410 | 5.3× | 70.7 KB |
+| countdown.reel | 452 | 2410 | 5.3× | 80.7 KB |
 | data-story.reel | 431 | 2708 | 6.3× | 119.2 KB |
 | greeting.reel | 371 | 1248 | 3.4× | 90.0 KB |
 | hello.reel | 579 | 2050 | 3.5× | 141.6 KB |
-| jingle.reel | 679 | 2248 | 3.3× | 88.0 KB |
+| jingle.reel | 679 | 2248 | 3.3× | 100.5 KB |
 | ohms-law.reel | 746 | 2652 | 3.6× | 131.0 KB |
 | passwords.reel | 1536 | 13554 | 8.8× | 529.3 KB |
 | request-flow.reel | 514 | 2373 | 4.6× | 144.3 KB |

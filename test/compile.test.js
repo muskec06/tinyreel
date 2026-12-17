@@ -390,3 +390,11 @@ test('sfx and drum tracks keep up to 128 coefficients a frame (HITS), audio=smal
   assert.ok(await most('reel 100x100 1s\nsfx 0s click\ndrums 0.2s "kshh"') > 28);
   assert.ok(await most('reel 100x100 1s audio=small\nsfx 0s click') <= 12);
 });
+
+test('tone and notes tracks are encoded like voices (VOICE: up to 64 coefficients), audio=small keeps its 12', async () => {
+  const { xmlToModel } = await import('../src/index.js');
+  const most = async (src) => Math.max(...xmlToModel((await compile(src, { voice: null })).svg).tracks.flatMap((t) => t.groups.flatMap((g) => g.cos.map((c) => c.runs.reduce((n, [, v]) => n + v.filter((q) => q).length, 0)))));
+  const n = await most('reel 100x100 2s\nnotes 0s "C4,E4,G4" 0.3 wave=saw');
+  assert.ok(n > 28 && n <= 64, `${n} coefficients`);
+  assert.ok(await most('reel 100x100 2s audio=small\ntone 0s C4+E4 1 wave=saw') <= 12);
+});
