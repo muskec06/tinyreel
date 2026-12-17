@@ -63,7 +63,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-vtt](steps/phase-40/01-vtt.md) | done | HASH |
+| [01-vtt](steps/phase-40/01-vtt.md) | done | cecec01 |
 | [02-render-vtt](steps/phase-40/02-render-vtt.md) | pending | |
 | [03-phase40-gate](steps/phase-40/03-phase40-gate.md) | pending | |
 
@@ -79,7 +79,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-40/01-vtt — done (HASH)
+### phase-40/01-vtt — done (cecec01)
 - What exists: src/vtt.js `toVtt(svg)` (no dependencies, exported from src/index.js) reads `<g class="a sub">` cues (`data-t`, one line per outer tspan, words joined) and writes WebVTT; `tinyreel vtt <in.svg> [-o out.vtt]`. Test with two voices, a two-line cue and a scene with no subtitles.
 - Next step will use: `toVtt` in tools/render.mjs beside the MP4.
 - Run: `node bin/tinyreel.js vtt docs/gallery/hello.svg`. Left: none.
