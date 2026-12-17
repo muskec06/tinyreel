@@ -45,7 +45,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | done | 99810f0 |
 | [02-count-pop](steps/phase-27/02-count-pop.md) | done | c601090 |
-| [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | done | HASH |
+| [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | done | 156564a |
 
 ## Phase 28 — Icons beside words
 
@@ -66,7 +66,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-27/03-phase27-gate — done (HASH)
+### phase-27/03-phase27-gate — done (156564a)
 - What exists: report docs/reports/2026-12-17-phase-27.md, 0.28.0, phase-28 step files (icons on centred text: measure a re-anchor, fix with a note only if right, gate).
 - Next step will use: `coverText()` boxes in src/compile.js, `offFrame()` (D-040) for the note pattern, tools/warning-counts.mjs `answers()`. Left: none.
 
