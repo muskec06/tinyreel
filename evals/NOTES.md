@@ -110,3 +110,10 @@ compiler, so v11 now reads 72 of 80 without warnings (69 when it ran: D-062 and 
   bigger nudge. The 2 Qwen answers are empty: the model spent the 16,000 tokens thinking (v11 lost 2 the same way), a
   model limit, not a language one. The late voice is 1 s past a 12 s reel at a fixed time. No compiler fix is right for
   most of these; the prompt already shows `say +0.3s`, used in 11 answers that never overlap.
+
+## v13b (phase-32/01): Qwen with its thinking capped
+In v11 and v13 Qwen 3.8 Flash answered nothing to 2 briefs: it thought until the 16,000-token cap. `--think 6000`
+sends OpenRouter `reasoning: {max_tokens: 6000}`; Qwen only, the 20 briefs, v11's prompt, $0.02 (v13: $0.06).
+- No empty answer: traffic and ohm now come back (1,561 and 4,321 tokens).
+- But valid 18 (v13: 18) and clean 14 (v13: 18): an unknown icon "water", a span written `1..1.25..1`, two voices that
+  overlap and two past the end. Less thinking, more slips: the cap trades two empty answers for four worse ones.

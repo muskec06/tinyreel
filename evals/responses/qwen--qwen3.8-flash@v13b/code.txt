@@ -1,0 +1,19 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=dark,words
+rect card 110,60 420x200 r=12 fill=#1a2744
+rect bar 110,60 420x28 r=12 fill=#243352
+circle dot1 132,74 r=5 fill=#ef4444
+circle dot2 150,74 r=5 fill=#f59e0b
+circle dot3 168,74 r=5 fill=#22c55e
+code py 140,105 "name = \"World\"\ngreeting = f\"Hello, {name}!\"\nprint(greeting)" size=16 lh=1.9 fill=#7dd3fc
+type py 0.7s..4.2s cursor
+fade card,bar,dot1,dot2,dot3 0s..0.5s
+move card 0s..0.5s from=0,25 ease=out
+text lbl 140,290 "Output:" size=14 weight=600 fill=#94a3b8 anchor=start
+fade lbl 5s..5.4s
+text out 220,290 "Hello, World!" size=16 weight=700 fill=#4ade80 anchor=start
+fade out 5.4s..5.9s
+move out 5.4s..5.9s from=0,10 ease=out
+sfx 5.4s pop
+say 6.5s "The variable name holds the string World. An f-string builds a greeting, and print displays it."
+```

@@ -1,0 +1,24 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=dark
+rect barBg 120,170 400x24 r=12 fill=#1d2b4a stroke=#2a3f6b width=1
+rect barFill 122,172 396x20 r=10 fill=#4fc3f7
+text label 320,136 "Uploading" size=22 weight=600 anchor=middle fill=#8899bb
+text pct 320,218 "0%" size=28 weight=700 anchor=middle fill=#ffffff
+
+# entry
+fade barBg,label 0s..0.5s
+move label 0s..0.6s from=0,-18 ease=out
+scale barBg 0s..0.5s 0..1 ease=back origin=320,182
+fade barFill 0.3s..0.7s
+
+# progress fill 0→100 % over 5 s
+scale barFill 0.5s..5.5s 0..1 axis=x origin=122,182 ease=linear
+count pct 0.5s..5.5s 0..100
+
+# color shift blue→green as it nears done
+color barFill 3.5s #4fc3f7>#66bb6a
+
+# completion flash
+pulse pct 5.5s..6s period=0.4 min=0.5
+sfx 5.5s success
+```

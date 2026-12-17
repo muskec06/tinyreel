@@ -1,0 +1,38 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+
+text title 320,72 "Global Water Use" size=26 weight=700 anchor=middle fill=#e8ecf2
+icon drop 168,72 water size=28 fill=#5ba3e8
+line underline 200,92 440,92 stroke=#2a3d5e width=1
+
+rect track 120,150 400x48 r=12 fill=#1d2b4a stroke=#2a3d5e width=2
+rect fill 120,150 400x48 r=12 fill=#3b82d4
+rect glow 120,150 400x48 r=12 fill=#5ba3e8 op=0.15
+
+text pct 320,176 "70%" size=24 weight=700 anchor=middle fill=#fff
+text label 320,232 "Farming" size=20 weight=600 anchor=middle fill=#8fa3bf
+text note 320,268 "of all freshwater" size=14 anchor=middle fill=#5a6a80
+
+move title 0s..0.6s from=0,-20
+fade title 0s..0.5s
+move track 0.3s..0.9s from=0,30
+fade track 0.3s..0.8s
+move fill 0.3s..0.9s from=0,30
+fade fill 0.3s..0.8s
+move glow 0.3s..0.9s from=0,30
+fade glow 0.3s..0.8s
+
+scale fill 1.2s..4s 0..0.7 axis=x origin=120,174 ease=out
+scale glow 1.2s..4s 0..0.7 axis=x origin=120,174 ease=out
+
+fade pct 4.2s..4.8s
+move pct 4.2s..4.8s from=0,12
+fade label 5s..5.5s
+move label 5s..5.5s from=0,10
+fade note 5.5s..6s
+move note 5.5s..6s from=0,8
+
+pulse glow 4.5s..7.5s period=2 min=0.05
+
+say 1.4s "Seventy percent of all freshwater is used for farming."
+```

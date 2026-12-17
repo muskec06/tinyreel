@@ -1,0 +1,88 @@
+```reel
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+
+# Battery
+rect batt 80,140 30x80 r=5 fill=#1a3a5c stroke=#4a9eff width=2
+text plus 95,158 "+" size=22 weight=700 fill=#4a9eff anchor=middle
+text minus 95,202 "−" size=22 weight=700 fill=#ff6b6b anchor=middle
+
+# Wires
+line wT1 110,150 250,150 stroke=#8899aa width=2
+line wT2 380,150 500,150 stroke=#8899aa width=2
+line wR 500,150 500,210 stroke=#8899aa width=2
+line wB 500,210 110,210 stroke=#8899aa width=2
+
+# Resistor
+rect res 250,135 130x30 r=4 fill=#2a1a3c stroke=#c084fc width=2
+text resL 315,150 "R" size=22 weight=700 fill=#c084fc anchor=middle
+
+# Labels
+text vLab 95,122 "V" size=18 weight=700 fill=#4a9eff anchor=middle
+text iLab 180,172 "I →" size=15 fill=#fbbf24 anchor=middle
+
+# Formula box
+rect fbox 210,255 220x52 r=10 fill=#1d2b4a stroke=#4a9eff width=1
+text formula 320,281 "V = I × R" size=30 weight=700 fill=#ffffff anchor=middle
+
+# Current dots – top wire (move right)
+circle d1 125,150 4 fill=#fbbf24
+circle d2 165,150 4 fill=#fbbf24
+circle d3 205,150 4 fill=#fbbf24
+circle d4 400,150 4 fill=#fbbf24
+circle d5 440,150 4 fill=#fbbf24
+circle d6 475,150 4 fill=#fbbf24
+
+# Current dots – bottom wire (move left)
+circle d7 470,210 4 fill=#fbbf24
+circle d8 420,210 4 fill=#fbbf24
+circle d9 360,210 4 fill=#fbbf24
+circle d10 300,210 4 fill=#fbbf24
+circle d11 240,210 4 fill=#fbbf24
+circle d12 170,210 4 fill=#fbbf24
+
+# Entrance animations
+fade batt,plus,minus 0s..0.7s
+move batt,plus,minus 0s..0.7s from=0,25 ease=out
+fade wT1,wT2,wR,wB 0.3s..0.9s
+fade res,resL 0.5s..1s
+scale res,resL 0.5s..1s 0..1 ease=back
+
+# Labels
+fade vLab,iLab 1.2s..1.7s stagger=0.2
+
+# Formula
+fade fbox,formula 2s..2.6s
+scale formula 2s..2.8s 0..1 ease=back
+
+# Dot flow – top wire rightward
+move d1 1.8s..5.5s from=0,0 to=120,0 ease=linear
+move d2 2.1s..5.8s from=0,0 to=120,0 ease=linear
+move d3 2.4s..6.1s from=0,0 to=120,0 ease=linear
+move d4 1.8s..5.5s from=0,0 to=90,0 ease=linear
+move d5 2.1s..5.8s from=0,0 to=90,0 ease=linear
+move d6 2.4s..6.1s from=0,0 to=90,0 ease=linear
+
+# Dot flow – bottom wire leftward
+move d7 1.8s..5.5s from=0,0 to=-120,0 ease=linear
+move d8 2.1s..5.8s from=0,0 to=-120,0 ease=linear
+move d9 2.4s..6.1s from=0,0 to=-120,0 ease=linear
+move d10 2.7s..6.4s from=0,0 to=-120,0 ease=linear
+move d11 3s..6.7s from=0,0 to=-120,0 ease=linear
+move d12 3.3s..7s from=0,0 to=-120,0 ease=linear
+
+# Dot glow pulse
+pulse d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12 1.8s..6s period=0.6 min=0.3
+
+# Right-side dots going down
+circle dR1 500,160 4 fill=#fbbf24
+circle dR2 500,185 4 fill=#fbbf24
+move dR1 1.8s..4s from=0,0 to=0,45 ease=linear
+move dR2 2.2s..4.4s from=0,0 to=0,45 ease=linear
+pulse dR1,dR2 1.8s..6s period=0.6 min=0.3
+
+# Sound
+say 0.6s "Ohm's law connects voltage, current, and resistance."
+say 2.2s "The battery pushes current through the wire."
+say 4.2s "The resistor opposes that flow."
+say 5.8s "Voltage equals current times resistance."
+```

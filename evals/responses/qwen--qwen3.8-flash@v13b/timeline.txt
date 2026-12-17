@@ -1,0 +1,45 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark
+
+text title 320,50 "A Short Timeline" size=28 weight=700 anchor=middle fill=#c8d6e5
+fade title 0s..0.6s ease=out
+
+line tl 80,180 560,180 stroke=#3a5a8a width=3 cap=round
+draw tl 0.2s..1.2s ease=out
+
+circle d1 120,180 r=11 fill=#e85d4a
+circle d2 320,180 r=11 fill=#4ae85d
+circle d3 520,180 r=11 fill=#5d4ae8
+
+circle r1 120,180 r=18 stroke=#e85d4a width=2 op=0.4
+circle r2 320,180 r=18 stroke=#4ae85d width=2 op=0.4
+circle r3 520,180 r=18 stroke=#5d4ae8 width=2 op=0.4
+
+text y1 120,148 "2020" size=26 weight=700 anchor=middle fill=#fff
+text y2 320,148 "2022" size=26 weight=700 anchor=middle fill=#fff
+text y3 520,148 "2024" size=26 weight=700 anchor=middle fill=#fff
+
+text l1 120,218 "Pandemic" size=15 anchor=middle fill=#7a8fa6
+text l2 320,218 "Recovery" size=15 anchor=middle fill=#7a8fa6
+text l3 520,218 "AI Boom" size=15 anchor=middle fill=#7a8fa6
+
+fade d1,r1 1s..1.5s ease=back
+fade y1 1.1s..1.5s
+fade l1 1.2s..1.6s
+
+fade d2,r2 2.8s..3.3s ease=back
+fade y2 2.9s..3.3s
+fade l2 3s..3.4s
+
+fade d3,r3 4.6s..5.1s ease=back
+fade y3 4.7s..5.1s
+fade l3 4.8s..5.2s
+
+pulse r1 1.5s..8s period=2 min=0.15
+pulse r2 3.3s..8s period=2 min=0.15
+pulse r3 5.1s..8s period=2 min=0.15
+
+say 1s "2020. The pandemic changed everything."
+say 2.8s "2022. Slow recovery begins."
+say 4.6s "2024. The AI revolution arrives."
+```

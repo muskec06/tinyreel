@@ -54,6 +54,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v11 | 20/20 | 18 | 18 | 312 | 0 | $0.059 |
 | qwen--qwen3.8-flash@v12 | 20/20 | 19 | 19 | 320 | 0 | $0.059 |
 | qwen--qwen3.8-flash@v13 | 20/20 | 18 | 18 | 300 | 0 | $0.063 |
+| qwen--qwen3.8-flash@v13b | 20/20 | 18 | 14 | 461 | 0.35 | $0.020 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
@@ -188,6 +189,13 @@ compiler, so v11 now reads 72 of 80 without warnings (69 when it ran: D-062 and 
   bigger nudge. The 2 Qwen answers are empty: the model spent the 16,000 tokens thinking (v11 lost 2 the same way), a
   model limit, not a language one. The late voice is 1 s past a 12 s reel at a fixed time. No compiler fix is right for
   most of these; the prompt already shows `say +0.3s`, used in 11 answers that never overlap.
+
+## v13b (phase-32/01): Qwen with its thinking capped
+In v11 and v13 Qwen 3.8 Flash answered nothing to 2 briefs: it thought until the 16,000-token cap. `--think 6000`
+sends OpenRouter `reasoning: {max_tokens: 6000}`; Qwen only, the 20 briefs, v11's prompt, $0.02 (v13: $0.06).
+- No empty answer: traffic and ohm now come back (1,561 and 4,321 tokens).
+- But valid 18 (v13: 18) and clean 14 (v13: 18): an unknown icon "water", a span written `1..1.25..1`, two voices that
+  overlap and two past the end. Less thinking, more slips: the cap trades two empty answers for four worse ones.
 
 ## First problem per answer
 
@@ -328,6 +336,12 @@ compiler, so v11 now reads 72 of 80 without warnings (69 when it ran: D-062 and 
 - qwen--qwen3.8-flash@v12/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v13/traffic: no reel line in the answer
 - qwen--qwen3.8-flash@v13/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v13b/pie-less: line 4: unknown icon "water" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
+- qwen--qwen3.8-flash@v13b/ohm: line 84: voice starts at 2.20s while line 83 speaks until 3.42s; move it to 3.6s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v13b/login: line 42: expected a time span like 1s..2.5s, got "1..1.25..1"
+- qwen--qwen3.8-flash@v13b/request: line 45: voice ends at 8.58s, after the reel (8s)
+- qwen--qwen3.8-flash@v13b/code: line 17: voice ends at 12.56s, after the reel (10s)
+- qwen--qwen3.8-flash@v13b/steps: line 33: voice starts at 4.80s while line 32 speaks until 5.51s; move it to 5.7s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer

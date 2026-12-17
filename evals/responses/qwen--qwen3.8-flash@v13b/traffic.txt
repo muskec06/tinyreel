@@ -1,0 +1,32 @@
+```
+reel 640x360 6s bg=#0e1726 poster=1
+rect body 285,30 70x260 r=20 fill=#1a1a2e stroke=#444 width=2
+rect pole 315,290 10x50 fill=#333
+circle glowR 320,100 34 fill=#ff3333 op=0
+circle glowY 320,160 34 fill=#ffcc00 op=0
+circle glowG 320,220 34 fill=#33ff33 op=0
+circle red 320,100 22 fill=#ff3333
+circle yel 320,160 22 fill=#4a3a15
+circle grn 320,220 22 fill=#154a15
+move body 0s..0.6s from=0,-40 ease=out
+fade body 0s..0.5s
+fade pole 0.1s..0.6s
+fade red,yel,grn 0.2s..0.7s
+fade glowR,glowY,glowG 0.2s..0.7s
+color red 2s #ff3333>#4a1515
+color yel 2s #4a3a15>#ffcc00
+color grn 4s #154a15>#33ff33
+color yel 4s #ffcc00>#4a3a15
+color glowR 2s #ff3333>#ff3333 op=0
+color glowY 2s..2.4s #ffcc00>#ffcc00 op=0.3
+color glowY 4s..4.4s #ffcc00>#ffcc00 op=0
+color glowG 4s..4.4s #33ff33>#33ff33 op=0.3
+show glowR 0s
+hide glowR 2s
+show glowY 2s
+hide glowY 4s
+show glowG 4s
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

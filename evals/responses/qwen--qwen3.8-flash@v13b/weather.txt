@@ -1,0 +1,22 @@
+```
+# Weather card — cloud, 18°C, narration
+reel 640x360 5s bg=#0e1726 poster=2 sub=dark,words
+
+# Card
+rect card 200,100 240x140 r=16 fill=#1d2b4a
+move card 0s..0.7s from=0,40 ease=out
+fade card 0s..0.5s
+
+# Cloud icon
+icon cloud 280,155 cloud size=48 stroke=#7ec8e3 width=2.5
+fade cloud 0.5s..1s
+scale cloud 0.5s..1s 0..1 ease=back
+
+# Temperature
+text temp 280,215 "18°C" size=36 weight=700 anchor=middle fill=#f0f4ff
+fade temp 1s..1.5s
+move temp 1s..1.5s from=0,12 ease=out
+
+# Narration
+say 1.8s "Mild and cloudy today."
+```

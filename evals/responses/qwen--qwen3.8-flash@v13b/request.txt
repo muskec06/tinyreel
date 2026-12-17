@@ -1,0 +1,49 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+
+icon user 100,170 user size=56 stroke=#7ecfff
+icon server 320,170 server size=56 stroke=#a5d6a7
+icon db 540,170 database size=56 stroke=#ffcc80
+
+text t1 100,225 "User" size=16 anchor=middle fill=#7ecfff
+text t2 320,225 "Server" size=16 anchor=middle fill=#a5d6a7
+text t3 540,225 "Database" size=16 anchor=middle fill=#ffcc80
+text title 320,60 "Request → Response" size=22 weight=700 anchor=middle fill=#ffffff op=0
+
+line a1 145,165 270,165 stroke=#7ecfff width=3 cap=round
+path ah1 "M270,165 L258,158 L258,172 Z" fill=#7ecfff op=0
+line a2 365,165 490,165 stroke=#a5d6a7 width=3 cap=round
+path ah2 "M490,165 L478,158 L478,172 Z" fill=#a5d6a7 op=0
+line a3 490,185 365,185 stroke=#ffcc80 width=3 cap=round
+path ah3 "M365,185 L377,178 L377,192 Z" fill=#ffcc80 op=0
+line a4 270,185 145,185 stroke=#7ecfff width=3 cap=round
+path ah4 "M145,185 L157,178 L157,192 Z" fill=#7ecfff op=0
+
+fade user,server,db,t1,t2,t3 0s..0.6s stagger=0.12
+fade title 0.3s..0.8s
+
+draw a1 1s..1.8s ease=inout
+show ah1 1.7s
+pulse user 1s..1.8s period=0.3 min=0.5
+pulse server 1.6s..2.2s period=0.3 min=0.5
+
+draw a2 2.6s..3.4s ease=inout
+show ah2 3.3s
+pulse server 2.6s..3.4s period=0.3 min=0.5
+pulse db 3.2s..3.8s period=0.3 min=0.5
+
+draw a3 4.2s..5s ease=inout
+show ah3 4.9s
+pulse db 4.2s..5s period=0.3 min=0.5
+pulse server 4.8s..5.4s period=0.3 min=0.5
+
+draw a4 5.6s..6.4s ease=inout
+show ah4 6.3s
+pulse server 5.6s..6.4s period=0.3 min=0.5
+pulse user 6.2s..6.8s period=0.3 min=0.5
+
+say 0.7s "A user sends a request to the server."
+say +2.6s "The server queries the database."
+say +4.2s "The database returns the data."
+say +5.6s "And the response flows back to the user."
+```

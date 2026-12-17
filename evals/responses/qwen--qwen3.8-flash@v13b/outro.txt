@@ -1,0 +1,17 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3
+
+text thanks 320,130 "Thanks for watching" size=32 weight=700 anchor=middle fill=#ffffff
+fade thanks 0s..1s ease=out
+
+rect btn 230,200 180x50 r=10 fill=#e63946
+scale btn 1.5s..2.3s 0..1.05 ease=back
+
+text btxt 320,228 "SUBSCRIBE" size=18 weight=700 anchor=middle fill=#ffffff
+fade btxt 1.8s..2.3s
+
+icon bell 252,225 bell size=16 in=btn stroke=#ffffff
+fade bell 1.8s..2.3s
+
+sfx 1.5s whoosh vol=0.8
+```
