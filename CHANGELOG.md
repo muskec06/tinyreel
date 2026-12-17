@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.82.0 — 2026-12-17 (The playground on a phone)
 - The playground on a phone (under 600 px): the header and footer wrap as whole items, buttons never break, the picture comes before the editor, the page scrolls down instead of sideways. `node tools/playground-still.mjs --phone` checks it as an iPhone 13.
 
 ## 0.81.0 — 2026-12-17 (Playground fixes you can undo)
