@@ -82,7 +82,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-sound-page](steps/phase-65/01-sound-page.md) | done | 3de1b32 |
-| [02-phase65-gate](steps/phase-65/02-phase65-gate.md) | done | HASH |
+| [02-phase65-gate](steps/phase-65/02-phase65-gate.md) | done | 9fabaa5 |
 
 ## Phase 66 — A fifth explainer, attacks
 
@@ -101,7 +101,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-65/02-phase65-gate — done (HASH)
+### phase-65/02-phase65-gate — done (9fabaa5)
 - What exists: report docs/reports/2026-12-17-phase-65.md, 0.66.0, phase-66 step files (explain-attacks from real codec data; gate).
 - Next step will use: tools/explainers.mjs (scene writers, path helpers, `voiceData`), test/explainers.test.js, encodeTrack `short` option, drums('s'). Left: none.
 
