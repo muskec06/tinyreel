@@ -50,7 +50,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-think-cap](steps/phase-32/01-think-cap.md) | done | 3518a34 |
 | [02-think-default](steps/phase-32/02-think-default.md) | done, not default | 28443d7 |
-| [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | done | HASH |
+| [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | done | 9e9f2d2 |
 
 ## Phase 33 — Launch texts that stay true
 
@@ -72,7 +72,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-32/03-phase32-gate — done (HASH)
+### phase-32/03-phase32-gate — done (9e9f2d2)
 - What exists: report docs/reports/2026-12-17-phase-32.md, 0.33.0, phase-33 step files (launch posts checked like the README, then brought up to date, gate).
 - Next step will use: the entries list in tools/readme-numbers.mjs, docs/launch/*.md. Left: none.
 
