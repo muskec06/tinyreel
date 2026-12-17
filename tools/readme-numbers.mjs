@@ -122,6 +122,7 @@ export function numbers() {
     ['covers-text answers', `An icon or text laid over other text is a warning too (${/\| covers-text \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers`],
     ['faked counters', (() => { const l = counterScan(), g = l.flatMap((r) => r.groups), all = l.reduce((x, r) => x + r.answerTokens, 0); return `${l.filter((r) => r.groups.length).length} of ${l.length} answers build a counting number from a stack of texts that take turns (${(100 * g.reduce((x, y) => x + y.saved, 0) / all).toFixed(1)} % of all answer tokens)`; })()],
     ['repair', (() => { const m = /\| \*\*all\*\* \| (\d+) \(\d+ failed, \d+ warned\) \| (\d+) \| (\d+) \|/.exec(read('bench/REPAIR.md')); return `${m[2]} of ${m[1]} failed or warned v13 answers then compile and ${m[3]} have no warning`; })()],
+    ['loop', (() => { const r = (set) => new RegExp(`\\| ${set} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|`).exec(read('bench/REPAIR.md')), s = r('short'), l = r('long'); return `${s[2]} of ${s[1]} short v13 answers are clean in one pass and ${s[3]} after one repair (${s[4]} were empty); long scenes ${l[2]} and ${l[3]} of ${l[1]}`; })()],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
   ];
 }
@@ -150,6 +151,7 @@ export function launchNumbers() {
     ['linkedin.md', 'bench', `${word} scenes need ${x}× fewer tokens`],
     ['linkedin.md', 'prompt', `about ${about} tokens`],
     ['show-hn.md', 'player', `${player} KB player`],
+    ['show-hn.md', 'loop', (() => { const m = /\| short \| (\d+) \| \d+ \| (\d+) \|/.exec(read('bench/REPAIR.md')); return `write, check, fix once gives ${m[2]} of ${m[1]} clean answers`; })()],
     ['show-hn.md', 'repair', numbers().find(([k]) => k === 'repair')[1].replace(' v13', '')],
     ...['show-hn.md', 'reddit-localllama.md', 'linkedin.md'].map((f) => [f, 'first eight models', `${eight} of 160 answers compile`]),
     ['show-hn.md', 'clean', `give ${v13} of 80 answers with no warning`],

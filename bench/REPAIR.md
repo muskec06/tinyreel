@@ -9,3 +9,10 @@ Every v13 answer (20 short and 6 long briefs, four models) that failed or warned
 | google/gemini-3.8-flash | 6 (3 failed, 3 warned) | 6 | 4 | 0 | $0.141 |
 | qwen/qwen3.8-flash | 0 (0 failed, 0 warned) | 0 | 0 | 6 | $0.000 |
 | **all** | 11 (5 failed, 6 warned) | 11 | 9 | 6 | $0.177 |
+
+## The loop: write, check, fix once
+
+| briefs | answers | clean in one pass | clean after one repair | empty |
+| --- | ---: | ---: | ---: | ---: |
+| short | 80 | 74 | 78 | 2 |
+| long | 24 | 13 | 18 | 4 |

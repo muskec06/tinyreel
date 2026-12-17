@@ -126,6 +126,25 @@ export async function table(tag = 'v13') {
   return rows;
 }
 
+/** The loop for one set: answers, clean in one pass, clean after one repair, empty (nothing to send back). */
+export async function loop(tag = 'v13', set = 'short') {
+  const [, root, file] = SETS.find(([s]) => s === set), r = { answers: 0, once: 0, repaired: 0, empty: 0 };
+  for (const model of MODELS) {
+    const dir = join(root, `${dirOf(model)}@${tag}`);
+    if (!existsSync(dir)) continue;
+    for (const b of loadBriefs(file)) {
+      const f = join(dir, `${b.id}.txt`);
+      if (!existsSync(f)) continue;
+      const text = readFileSync(f, 'utf8'), s = await scoreAnswer(text), fix = join('evals/repair', set, `${dirOf(model)}@${tag}`, `${b.id}.txt`);
+      r.answers++;
+      if (s.clean) { r.once++; r.repaired++; continue; }
+      if (!extractReel(text)) { r.empty++; continue; }
+      if (existsSync(fix) && (await scoreAnswer(readFileSync(fix, 'utf8'))).clean) r.repaired++;
+    }
+  }
+  return r;
+}
+
 if (process.argv[1]?.endsWith('repair-eval.mjs')) {
   const a = process.argv.slice(2), arg = (k, d) => (a.includes(k) ? a[a.indexOf(k) + 1] : d), tag = arg('--tag', 'v13');
   if (a.includes('--covers')) {
@@ -145,7 +164,7 @@ if (process.argv[1]?.endsWith('repair-eval.mjs')) {
   if (a.includes('--live')) console.error(`spent $${(await live(tag, +arg('--max-usd', 0.4), +arg('--max-tokens', 16000))).toFixed(3)}`);
   const rows = await table(tag), all = Object.values(rows).reduce((s, r) => { for (const k in r) s[k] = (s[k] || 0) + r[k]; return s; }, {});
   const line = (m, r) => `| ${m} | ${r.tried} (${r.errors} failed, ${r.warned} warned) | ${r.valid} | ${r.clean} | ${r.empty} | $${r.cost.toFixed(3)} |`;
-  const md = `# One round of repair (${tag})\n\nEvery ${tag} answer (20 short and 6 long briefs, four models) that failed or warned, sent back once to the same model with its compiler messages, as \`tinyreel check\` prints them. Answers with no reel line are not sent. Regenerate with \`node tools/repair-eval.mjs --write\`.\n\n| model | sent back | now valid | now clean | empty, not sent | cost |\n| --- | ---: | ---: | ---: | ---: | ---: |\n${Object.entries(rows).map(([m, r]) => line(m, r)).join('\n')}\n${line('**all**', all)}\n`;
+  const md = `# One round of repair (${tag})\n\nEvery ${tag} answer (20 short and 6 long briefs, four models) that failed or warned, sent back once to the same model with its compiler messages, as \`tinyreel check\` prints them. Answers with no reel line are not sent. Regenerate with \`node tools/repair-eval.mjs --write\`.\n\n| model | sent back | now valid | now clean | empty, not sent | cost |\n| --- | ---: | ---: | ---: | ---: | ---: |\n${Object.entries(rows).map(([m, r]) => line(m, r)).join('\n')}\n${line('**all**', all)}\n${await (async () => { const out = []; for (const set of ['short', 'long']) { const l = await loop(tag, set); out.push(`| ${set} | ${l.answers} | ${l.once} | ${l.repaired} | ${l.empty} |`); } return `\n## The loop: write, check, fix once\n\n| briefs | answers | clean in one pass | clean after one repair | empty |\n| --- | ---: | ---: | ---: | ---: |\n${out.join('\n')}\n`; })()}`;
   console.log(md);
   if (a.includes('--write')) writeFileSync('bench/REPAIR.md', md);
 }

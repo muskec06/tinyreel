@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- bench/REPAIR.md has the loop, write, check, fix once: 74 → 78 of 80 short v13 answers clean (2 empty), long 13 → 18 of 24; README and Show HN say so, checked.
 
 ## 0.37.0 — 2026-12-17 (Warnings that say where)
 - tools/repair-eval.mjs `--covers N`: today's covered-text message fixes 12 of 12 short answers in one round, content kept ($0.055).
