@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New gallery scene `sound-check`: drums, a click and a pop, a note line and a voice, with captions that say what to listen for. The bench now counts eleven hand-written scenes (4.9× fewer tokens than SVG + CSS; 5.1× for the ten before it).
 - The encoder computes its MDCT by folding the windowed frame to M samples and a DCT-IV through an FFT instead of a plain sum: over 100× faster (36 s of sound: 2.3 s → 20 ms), so builds and clips dropped in the playground encode sooner. Coefficients within 1e-9 of before; every gallery file is byte-identical. Encode-time rows in bench/DECODE-SPEED.md.
 
 ## 0.62.0 — 2026-12-17 (Faster decoding)

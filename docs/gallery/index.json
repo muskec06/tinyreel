@@ -207,5 +207,16 @@
   "tracks": 5,
   "duration": 8,
   "sourceBytes": 1234
+ },
+ {
+  "name": "sound-check",
+  "title": "Sound check: drums, a click and a pop, a note line and a voice, each with what to listen for.",
+  "bytes": 154559,
+  "visualBytes": 6787,
+  "audioBytes": 136560,
+  "runtimeBytes": 10780,
+  "tracks": 6,
+  "duration": 10.5,
+  "sourceBytes": 1702
  }
 ]

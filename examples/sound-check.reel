@@ -1,0 +1,41 @@
+# Sound check: drums, a click and a pop, a note line and a voice, each with what to listen for.
+reel 640x360 10s bg=#0f1420 poster=4.8
+
+text title 320,44 "sound check" size=26 weight=700 fill=#eef2ff
+rect t1 40,96 130x150 r=14 fill=#1c2436
+rect t2 186,96 130x150 r=14 fill=#1c2436
+rect t3 332,96 130x150 r=14 fill=#1c2436
+rect t4 478,96 130x150 r=14 fill=#1c2436
+text l1 105,226 "drums" size=15 weight=600 fill=#c9d3ff
+text l2 251,226 "click · pop" size=15 weight=600 fill=#c9d3ff
+text l3 397,226 "notes" size=15 weight=600 fill=#c9d3ff
+text l4 543,226 "voice" size=15 weight=600 fill=#c9d3ff
+icon i1 105,160 bolt size=48 stroke=#ff9a5c
+icon i2 251,160 star size=48 stroke=#ffd25c
+icon i3 397,160 bell size=48 stroke=#5cf0b0
+icon i4 543,160 chat size=48 stroke=#7c9bff
+
+fade  title 0s..0.4s
+fade  t1,t2,t3,t4 0.1s..0.5s stagger=0.08s
+color t1 0.2s..0.4s #1c2436>#3a2a22
+pulse i1 0.3s..2.4s period=0.5s min=0.6
+color t1 2.4s..2.6s #3a2a22>#1c2436
+color t2 2.5s..2.7s #1c2436>#3a3422
+scale i2 2.6s..2.8s 0.8..1 ease=back
+scale i2 3.1s..3.3s 0.8..1 ease=back
+color t2 4.1s..4.3s #3a3422>#1c2436
+color t3 4.3s..4.5s #1c2436>#1f3a30
+pulse i3 4.4s..5.9s period=0.36s min=0.6
+color t3 5.9s..6.1s #1f3a30>#1c2436
+color t4 6.0s..6.2s #1c2436>#232c48
+pulse i4 6.2s..9.6s period=0.8s min=0.75
+
+drums 0.3s..2.3s "k.h.s.h.khs.k.h." bpm=120 vol=0.8
+sub   0.3s..2.4s "Drums: each hit starts clean, with no hiss before it"
+sfx   2.6s click
+sfx   3.1s pop
+sfx   3.6s click
+sub   2.5s..4.2s "A click and a pop: a sharp edge, then silence"
+notes 4.4s C5,E5,G5,C6,G5,E5,C5 0.18s wave=tri
+sub   4.3s..6s "Notes: each one starts on its beat, not before"
+say   6.2s "Listen to the s and t sounds: they stay crisp and clear."
