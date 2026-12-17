@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The playground on a phone (under 600 px): the header and footer wrap as whole items, buttons never break, the picture comes before the editor, the page scrolls down instead of sideways. `node tools/playground-still.mjs --phone` checks it as an iPhone 13.
 
 ## 0.81.0 — 2026-12-17 (Playground fixes you can undo)
 - Playground: a fix edits only its line through the browser's text input, so Ctrl+Z takes it back; Alt+Enter applies the fix for the cursor's line; each problem in the list is focusable and Enter selects its line. tools/playground-still.mjs checks the key and the undo.

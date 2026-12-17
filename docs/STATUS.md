@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-81/01-phone](steps/phase-81/01-phone.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-81/02-phase81-gate](steps/phase-81/02-phase81-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80
 
 ## Phases
@@ -103,7 +103,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-phone](steps/phase-81/01-phone.md) | pending | |
+| [01-phone](steps/phase-81/01-phone.md) | done | HASH |
 | [02-phase81-gate](steps/phase-81/02-phase81-gate.md) | pending | |
 
 ## Tried and rejected
@@ -116,6 +116,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-81/01-phone — done (HASH)
+- What exists: a `max-width:600px` rule in playground/index.html (wrapping header/footer, picture first, page scrolls, drop note hidden); `white-space:nowrap` on buttons and footer items; `tools/playground-still.mjs --phone` (iPhone 13: controls on screen, no sideways scroll, picture first; saves out/playground-phone.png).
+- Looked at the phone still: all controls reachable. Desktop layout unchanged (check green). Left: none.
+
 ### phase-80/02-phase80-gate — done (c4d0e23)
 - What exists: report docs/reports/2026-12-17-phase-80.md, 0.81.0, phase-81 step files (the playground on a phone; gate).
 - Next step will use: the `@media (max-width:820px)` rule and header markup in playground/index.html, tools/playground-still.mjs, Playwright `devices['iPhone 13']`. Left: none.
@@ -123,7 +127,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-80/01-undo-fix — done (6b0aa37)
 - What exists: `applyFix` in playground/index.html (select the changed line, `execCommand('insertText')`, `setRangeText` fallback); Alt+Enter fixes the cursor's line; problems have `tabindex=0`, `role=button`, Enter selects; the help line names Alt+Enter.
 - Checked: tools/playground-still.mjs (fix button, Alt+Enter, Ctrl+Z). Left: none.
-
-### phase-79/02-phase79-gate — done (0c45c61)
-- What exists: report docs/reports/2026-12-17-phase-79.md, 0.80.0, phase-80 step files (playground fixes you can undo; gate).
-- Next step will use: `problems()` and the fix button in playground/index.html, `quickFix`, tools/playground-still.mjs. Left: none.

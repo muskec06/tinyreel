@@ -9,7 +9,7 @@ import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 
-const a = process.argv.slice(2), oi = a.indexOf('-o'), out = oi >= 0 ? a.splice(oi, 2)[1] : 'out/playground.png', ex = a[0] || 'passwords';
+const a = process.argv.slice(2), phone = a.includes('--phone') && a.splice(a.indexOf('--phone'), 1), oi = a.indexOf('-o'), out = oi >= 0 ? a.splice(oi, 2)[1] : phone ? 'out/playground-phone.png' : 'out/playground.png', ex = a[0] || 'passwords';
 const ROOT = resolve('.'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.md': 'text/plain', '.reel': 'text/plain' };
 const server = createServer((req, res) => {
   let p = normalize(join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
@@ -19,13 +19,33 @@ const server = createServer((req, res) => {
 }).listen(0);
 const port = server.address().port;
 
-const { chromium } = await import('playwright-core');
+const { chromium, devices } = await import('playwright-core');
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
 const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 } }), errors = [];
+const page = phone ? await (await browser.newContext({ ...devices['iPhone 13'] })).newPage() : await browser.newPage({ viewport: { width: 1280, height: 720 } }), errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 await page.goto(`http://127.0.0.1:${port}/playground/?ex=${ex}`);
 await page.waitForFunction(() => document.querySelector('#stage svg') && document.querySelector('#s-svg').textContent !== '–', null, { timeout: 30000 });
+// --phone: every header control and footer item inside the screen, no sideways scroll, the picture above the editor.
+if (phone) {
+  const bad = await page.evaluate(() => {
+    const W = innerWidth, out = [];
+    for (const el of document.querySelectorAll('header > *, footer > *')) {
+      if (el.hidden || getComputedStyle(el).display === 'none') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.left < -0.5 || r.right > W + 0.5)) out.push(`${el.id || el.textContent.trim().slice(0, 20)} runs off the screen (${Math.round(r.left)}..${Math.round(r.right)} of ${W})`);
+      if (el.tagName === 'BUTTON' && r.height > 40) out.push(`${el.textContent.trim()} wraps onto two lines`);
+    }
+    if (document.documentElement.scrollWidth > W + 1) out.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px wide)`);
+    if (document.getElementById('stage').getBoundingClientRect().top > document.getElementById('src').getBoundingClientRect().top) out.push('the editor comes before the picture');
+    return out;
+  });
+  await page.screenshot({ path: out, fullPage: true });
+  await browser.close(); server.close();
+  if (bad.length) { console.error(`playground on a phone: ${bad.join('; ')}`); process.exit(1); }
+  console.log(`${out}  playground on a phone (iPhone 13): every control on screen, no sideways scroll, the picture first`);
+  process.exit(0);
+}
 const err = (await page.$$eval('#err .e', (d) => d.map((x) => x.textContent))).join('; ');
 const sound = await page.textContent('#s-snd');
 // The captions button shows only when the scene has subtitles, and saves the same .vtt as `tinyreel vtt`.
