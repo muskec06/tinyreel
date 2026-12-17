@@ -1,0 +1,7 @@
+{
+ "follow": 3,
+ "cause": "text",
+ "note": "With French added the scene has four languages, but the note still says \"three languages\" in English and \"trois langues\" in French, so the count is stale.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00796
+}

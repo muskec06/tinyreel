@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The R label and its fade were removed together, and the remaining elements are unaffected and still readable.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00469
+}

@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Label and its fade were removed cleanly; the remaining elements are unaffected and still legible.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00479
+}

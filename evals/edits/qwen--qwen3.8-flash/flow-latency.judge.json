@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The label is still centered at the same spot, nothing else mentions the old value, and contrast is unchanged.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00502
+}

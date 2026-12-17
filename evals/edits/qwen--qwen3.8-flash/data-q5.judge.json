@@ -1,0 +1,7 @@
+{
+ "follow": 2,
+ "cause": "position",
+ "note": "The dashed arrow keeps its old start point and now cuts through the 2.4k label and ends on top of the 2.9k label, while its start floats above Q2 instead of Q1 after the bars were re-spaced.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00729
+}

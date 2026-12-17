@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Only the meridian spin changed; the globe, dot, title and subtitles are unaffected and still line up.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00482
+}

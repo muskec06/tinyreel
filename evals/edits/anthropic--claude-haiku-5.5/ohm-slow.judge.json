@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Only the electron move durations changed. The electrons sit on the wire in all frames, and the labels, equation and subtitle are unaffected, so nothing else is out of step.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00744
+}

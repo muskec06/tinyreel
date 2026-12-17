@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Only the meridian's rotation speed changed; the globe, dot, title and subtitles remain aligned and readable.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00496
+}

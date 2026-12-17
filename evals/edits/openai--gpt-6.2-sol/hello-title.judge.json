@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The longer title is still centered over the subtitle line, fits the frame, stays readable, and nothing else moved.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00395
+}

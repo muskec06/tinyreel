@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Layout and timing are unchanged in the default view, and the French strings are similar in length to the existing translations so nothing should overflow.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00662
+}

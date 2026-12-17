@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Only the meridian spin speed changed; the globe, dot, text and subtitles are unaffected and the ellipse stays centered.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00546
+}

@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The new title and button label are centered and fit their spaces. Other text such as 'One tap' and the caption still matches, and the color change on 'running' also appears in the before frames.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00427
+}

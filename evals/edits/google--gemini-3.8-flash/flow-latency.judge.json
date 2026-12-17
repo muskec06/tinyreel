@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The label is still centered at the same spot, just as readable, and nothing else refers to the old 120 ms value.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00491
+}

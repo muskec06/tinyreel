@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-17/01-edit-judge](steps/phase-17/01-edit-judge.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-17/02-follow-fix](steps/phase-17/02-follow-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
 
 ## Phases
@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-edit-judge](steps/phase-17/01-edit-judge.md) | pending | |
+| [01-edit-judge](steps/phase-17/01-edit-judge.md) | done | HASH |
 | [02-follow-fix](steps/phase-17/02-follow-fix.md) | pending | |
 | [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | pending | |
 
@@ -55,6 +55,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-17/01-edit-judge — done (HASH)
+- What exists: tools/edit-judge.mjs (Sonnet 5.5, 4 frames, `follow` 1–5 + cause), evals/edits/*/<id>.judge.json, judge columns and causes in bench/EDIT.md (edit-eval `scoreAll()` reads them), notes by hand in evals/EDIT-NOTES.md.
+- Result: 32/48 score 5, 8 ≤ 3: data-q5 arrow by fixed points (4, all models), flow-voice case contradicts its scene (3, my case), stale "three languages" (1).
+- Next step will use: the data-q5 answers, src/compile.js chart layout. Open: flow-voice request could be reworded (would need new answers).
+- Left: none.
+
 ### phase-16/03-phase16-gate — done (b95e21d)
 - What exists: report docs/reports/2026-12-17-phase-16.md, 0.17.0, phase-17 step files (edit judge, follow-up fix if one cause dominates, gate).
 - Next step will use: tools/agent-judge.mjs (vision call, cost), tools/poster-stills.mjs, tools/edit-eval.mjs `scoreAll()`, evals/edits/.
@@ -63,10 +69,4 @@ States: pending · partial · done · skipped · deferred
 ### phase-16/02-edit-showcase — done (87969db)
 - What exists: docs/EDITS.md (tools/edits-page.mjs `--write/--check/--stills`, 60 stills on Pages in media/edits/), tools/poster-stills.mjs (shared with models-page), README edit paragraph + heading "Editing changes a line or two" (was "one-line"), checked by readme-numbers.
 - Seen in stills: Haiku's Q5 edit left the old arrow pointing at Q4; GPT's dark page hides the dark phone frame. The checks do not catch layout follow-ups like these.
-- Left: none.
-
-### phase-16/01-edit-eval — done (183cd09)
-- What exists: tools/edit-eval.mjs (`scoreEdit`, `scoreAll`, `lineDiff`, `--self`, `--live`, `--write`, `--check`), evals/edits.jsonl (12 cases, regex/voice checks), evals/edits/ (4 models), bench/EDIT.md, evals/EDIT-NOTES.md.
-- Result: 48/48 landed, median 2 lines rewritten, 1 new warning (Gemini voice overlap). Spend $0.25; README total $8.99 (readme-numbers counts evals/edits).
-- Decision: D-050 whole-reel answers, no diff form. Next step will use: bench/EDIT.md, `scoreAll()`, tools/models-page.mjs (stills pattern), tools/readme-numbers.mjs.
 - Left: none.

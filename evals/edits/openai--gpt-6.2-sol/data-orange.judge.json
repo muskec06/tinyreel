@@ -1,0 +1,7 @@
+{
+ "follow": 4,
+ "cause": "color",
+ "note": "The green dashed trend line now sits next to an orange Q4 bar and no longer matches the highlight color, but everything remains legible and aligned.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00538
+}

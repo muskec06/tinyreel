@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The electrons stay on the wire path in all frames, the labels and formula are untouched, and the slower moves cause no visible conflict.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00838
+}

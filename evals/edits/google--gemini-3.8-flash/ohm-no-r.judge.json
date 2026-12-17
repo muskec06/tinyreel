@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The R label and its fade are removed cleanly; the resistor, the V and I labels, the formula and the caption are unchanged, and nothing is left dangling.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00405
+}

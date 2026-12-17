@@ -59,6 +59,7 @@ export function spend() {
   for (const d of ['evals/responses', 'evals/responses-long', 'evals/edits'].filter((x) => existsSync(x))) for (const m of readdirSync(d)) {
     const f = join(d, m, 'usage.json');
     if (existsSync(f)) for (const a of Object.values(json(f).answers || {})) s += a.cost || 0;
+    for (const g of readdirSync(join(d, m)).filter((x) => x.endsWith('.judge.json'))) s += json(join(d, m, g)).cost || 0;
   }
   for (const d of readdirSync('evals').filter((x) => x.startsWith('agent'))) {
     if (!existsSync(join('evals', d)) || d.endsWith('.md')) continue;

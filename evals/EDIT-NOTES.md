@@ -10,3 +10,11 @@ Run on 2026-12-17 (phase-16/01): four models, 12 cases from six examples, one pa
 
 ## Cost
 - Each answer returns the whole reel: median 600 to 1,450 answer tokens (reasoning included) for reels of 390 to 780 tokens. Answering with only the changed lines would cost less; coding agents already do this with their file edit tools, so no diff format is added to the language (D-050).
+
+## Does the rest follow? (phase-17/01, judge)
+Judge: Claude Sonnet 5.5 through tools/edit-judge.mjs, four frames per edit (poster and 80 %, before and after), $0.27 recorded (three answers cut off at 400 tokens were asked again with room for 1,200; their first cost, about $0.03, is not recorded). 32 of 48 edits score 5; 8 score 3 or lower. Read by hand, the 8 are:
+- **A shape placed by coordinates next to a chart (4, every model, one case).** data-q5 adds a fifth bar; the bars get narrower and move, but the dashed trend arrow is a `path` with fixed points, so it now crosses the 2.4k label and misses the new bar. Three models left it as it was; GPT-6.2 Sol moved it and still crossed the label. Nothing in the language ties a point to a bar, so a correct edit means working out the new bar positions by hand.
+- **The case itself (3).** flow-voice asks to add "All in under a tenth of a second." while the scene's label says "about 120 ms". Three models added the line as asked; the judge is right that the two now disagree. That is my case, not the models': a better request would not contradict the scene. GPT-6.2 Sol also added it as asked and scored 4.
+- **A stale count (1).** greeting-french: the note still says "three languages" after a fourth was added (Gemini; Haiku also, scored 4).
+- Below 5 but above 3: the green trend arrow beside a bar turned orange (4, minor), the dark phone frame on a page made dark (3).
+So one cause, coordinates that depend on another shape's place, covers 4 of the 5 low scores that are the model's to fix, all from one case. Step 02 decides whether that is worth a language form.

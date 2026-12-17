@@ -1,0 +1,7 @@
+{
+ "follow": 2,
+ "cause": "position",
+ "note": "The dashed trend line still uses the old four-bar coordinates, so it starts near Q2, ends short of Q5, and strikes through the Q4 '2.4k' label.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00637
+}

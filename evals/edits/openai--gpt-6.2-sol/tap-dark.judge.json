@@ -1,0 +1,7 @@
+{
+ "follow": 4,
+ "cause": "color",
+ "note": "Captions and subtitle are light and readable on the dark page, but the phone's dark bezel now blends into the background so its outline is mostly lost, though the white screen still reads clearly.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00697
+}

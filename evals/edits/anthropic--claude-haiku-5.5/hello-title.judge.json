@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The longer title is still centered, fits well, and sits clear of the subtitle line and the board, so nothing else needs to change.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00399
+}

@@ -97,8 +97,8 @@ export async function scoreAll(cases = loadCases()) {
       const f = join(BASE, m, `${c.id}.txt`);
       if (!existsSync(f)) continue;
       const s = await scoreEdit(c, extractReel(readFileSync(f, 'utf8')));
-      const u = usage.answers[c.id] || {};
-      rows.push({ model: usage.model, id: c.id, ...s, completion: u.completion, cost: u.cost || 0 });
+      const u = usage.answers[c.id] || {}, jf = join(BASE, m, `${c.id}.judge.json`), judge = existsSync(jf) ? JSON.parse(readFileSync(jf, 'utf8')) : null;
+      rows.push({ model: usage.model, id: c.id, ...s, completion: u.completion, cost: u.cost || 0, judge });
     }
   }
   return rows;
@@ -109,14 +109,16 @@ const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.lengt
 async function table() {
   const cases = loadCases(), rows = await scoreAll(cases);
   const models = [...new Set(rows.map((r) => r.model))];
-  const L = ['| model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | cost |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |'];
+  const judged = (rs) => rs.filter((r) => r.judge), follow = (rs) => judged(rs).length ? (judged(rs).reduce((s, r) => s + r.judge.follow, 0) / judged(rs).length).toFixed(2) : '–';
+  const low = (rs) => judged(rs).filter((r) => r.judge.follow <= 3).length;
+  const L = ['| model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |'];
   for (const m of models) {
     const rs = rows.filter((r) => r.model === m);
-    L.push(`| ${m} | ${rs.length}/${cases.length} | ${rs.filter((r) => r.valid).length} | ${rs.filter((r) => r.landed).length} | ${rs.filter((r) => r.landed && !r.warnings.length).length} | ${median(rs.map((r) => r.added))} / ${median(rs.map((r) => r.removed))} | ${median(rs.map((r) => r.completion || 0))} | $${rs.reduce((s, r) => s + r.cost, 0).toFixed(3)} |`);
+    L.push(`| ${m} | ${rs.length}/${cases.length} | ${rs.filter((r) => r.valid).length} | ${rs.filter((r) => r.landed).length} | ${rs.filter((r) => r.landed && !r.warnings.length).length} | ${median(rs.map((r) => r.added))} / ${median(rs.map((r) => r.removed))} | ${median(rs.map((r) => r.completion || 0))} | ${follow(rs)} | ${low(rs)} | $${rs.reduce((s, r) => s + r.cost, 0).toFixed(3)} |`);
   }
   const all = rows.length, landed = rows.filter((r) => r.landed);
   const miss = rows.filter((r) => !r.landed || r.warnings.length).map((r) => `- ${r.model} · ${r.id}: ${[...r.failed, ...r.warnings].join('; ').slice(0, 200)}`);
-  const per = cases.map((c) => { const rs = rows.filter((r) => r.id === c.id); return `| ${c.id} | ${c.request.replace(/\|/g, '\\|')} | ${enc.encode(readFileSync(join(ROOT, c.file), 'utf8')).length} | ${rs.filter((r) => r.landed).length}/${rs.length} | ${median(rs.map((r) => r.added + r.removed))} |`; });
+  const per = cases.map((c) => { const rs = rows.filter((r) => r.id === c.id); return `| ${c.id} | ${c.request.replace(/\|/g, '\\|')} | ${enc.encode(readFileSync(join(ROOT, c.file), 'utf8')).length} | ${rs.filter((r) => r.landed).length}/${rs.length} | ${median(rs.map((r) => r.added + r.removed))} | ${follow(rs)} |`; });
   return `# Edit eval
 
 <!-- written by: node tools/edit-eval.mjs --write -->
@@ -129,13 +131,23 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 ${L.join('\n')}
 
-| case | request | reel tokens | landed | median lines changed |
-| --- | --- | ---: | ---: | ---: |
+| case | request | reel tokens | landed | median lines changed | rest follows (judge) |
+| --- | --- | ---: | ---: | ---: | ---: |
 ${per.join('\n')}
 
 ## Not landed, or with warnings
 
 ${miss.join('\n') || '- none'}
+
+## Does the rest of the scene follow?
+
+[\`tools/edit-judge.mjs\`](../tools/edit-judge.mjs): one judge model (${[...new Set(judged(rows).map((r) => r.judge.model))].join(', ') || '–'}) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: ${judged(rows).length} of ${all}, $${judged(rows).reduce((s, r) => s + r.judge.cost, 0).toFixed(3)}. Notes and causes by hand: [\`evals/EDIT-NOTES.md\`](../evals/EDIT-NOTES.md).
+
+| cause (score below 5) | edits | of them ≤ 3 |
+| --- | ---: | ---: |
+${['position', 'text', 'color', 'timing', 'other'].map((k) => [k, judged(rows).filter((r) => r.judge.follow < 5 && r.judge.cause === k)]).filter(([, rs]) => rs.length).map(([k, rs]) => `| ${k} | ${rs.length} | ${rs.filter((r) => r.judge.follow <= 3).length} |`).join('\n')}
+
+${judged(rows).filter((r) => r.judge.follow <= 3).sort((x, y) => x.judge.follow - y.judge.follow || x.id.localeCompare(y.id)).map((r) => `- ${r.judge.follow} · ${r.model} · ${r.id} (${r.judge.cause}): ${r.judge.note}`).join('\n')}
 `;
 }
 

@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The shorter label stays centered at the same spot, remains readable, and nothing else depended on the old text.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00499
+}

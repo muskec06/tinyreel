@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The new subtitle is readable and sits in the usual place. The label now reads 90 ms, which matches the new line, and the icons, checkmark and label layout are unchanged.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.0067
+}

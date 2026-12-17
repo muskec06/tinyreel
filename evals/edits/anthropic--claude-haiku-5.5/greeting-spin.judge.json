@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Only the meridian's rotation angle differs; the globe, dot, text and subtitles are unaffected and still fit.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00503
+}

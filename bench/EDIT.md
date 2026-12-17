@@ -8,28 +8,47 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | --- | ---: | ---: |
 | 48 | 48 | 2 / 2 |
 
-| model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | cost |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 12/12 | 12 | 12 | 12 | 2 / 2 | 966 | $0.009 |
-| google/gemini-3.8-flash | 12/12 | 12 | 12 | 11 | 1.5 / 1.5 | 1444 | $0.120 |
-| openai/gpt-6.2-sol | 12/12 | 12 | 12 | 12 | 2 / 2 | 608.5 | $0.099 |
-| qwen/qwen3.8-flash | 12/12 | 12 | 12 | 12 | 2 / 2 | 1091 | $0.018 |
+| model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | 12/12 | 12 | 12 | 12 | 2 / 2 | 966 | 4.33 | 2 | $0.009 |
+| google/gemini-3.8-flash | 12/12 | 12 | 12 | 11 | 1.5 / 1.5 | 1444 | 4.25 | 3 | $0.120 |
+| openai/gpt-6.2-sol | 12/12 | 12 | 12 | 12 | 2 / 2 | 608.5 | 4.67 | 1 | $0.099 |
+| qwen/qwen3.8-flash | 12/12 | 12 | 12 | 12 | 2 / 2 | 1091 | 4.42 | 2 | $0.018 |
 
-| case | request | reel tokens | landed | median lines changed |
-| --- | --- | ---: | ---: | ---: |
-| hello-title | Change the title text to "tinyreel demo". | 599 | 4/4 | 2 |
-| hello-led | Make the LED turn orange (#ff8a3d) instead of green. | 599 | 4/4 | 2 |
-| greeting-french | Add French: "Bonjour" for the big word, and translate the note and both voice lines too. | 388 | 4/4 | 12 |
-| greeting-spin | Make the globe's lines spin half as fast. | 388 | 4/4 | 2 |
-| data-q5 | Add a fifth quarter, Q5, at 2.9k, growing in like the others. | 430 | 4/4 | 11.5 |
-| data-orange | Highlight the fourth bar and its value in orange (#ff8a3d) instead of green. | 430 | 4/4 | 4 |
-| flow-latency | The request now takes about 80 ms; update the label. | 534 | 4/4 | 2 |
-| flow-voice | Add a third voice line at the end: "All in under a tenth of a second." | 534 | 4/4 | 3 |
-| ohm-slow | Make the three electrons travel twice as slowly (their moves take twice as long). | 764 | 4/4 | 6 |
-| ohm-no-r | Remove the "R" label above the resistor. | 764 | 4/4 | 2 |
-| tap-rename | Rename the app to "Plant check" and the button to "Check now". | 783 | 4/4 | 4 |
-| tap-dark | Make the page background dark (#0e1726) and keep the three captions readable on it. | 783 | 4/4 | 8 |
+| case | request | reel tokens | landed | median lines changed | rest follows (judge) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| hello-title | Change the title text to "tinyreel demo". | 599 | 4/4 | 2 | 5.00 |
+| hello-led | Make the LED turn orange (#ff8a3d) instead of green. | 599 | 4/4 | 2 | 5.00 |
+| greeting-french | Add French: "Bonjour" for the big word, and translate the note and both voice lines too. | 388 | 4/4 | 12 | 4.25 |
+| greeting-spin | Make the globe's lines spin half as fast. | 388 | 4/4 | 2 | 5.00 |
+| data-q5 | Add a fifth quarter, Q5, at 2.9k, growing in like the others. | 430 | 4/4 | 11.5 | 2.25 |
+| data-orange | Highlight the fourth bar and its value in orange (#ff8a3d) instead of green. | 430 | 4/4 | 4 | 4.00 |
+| flow-latency | The request now takes about 80 ms; update the label. | 534 | 4/4 | 2 | 5.00 |
+| flow-voice | Add a third voice line at the end: "All in under a tenth of a second." | 534 | 4/4 | 3 | 3.25 |
+| ohm-slow | Make the three electrons travel twice as slowly (their moves take twice as long). | 764 | 4/4 | 6 | 5.00 |
+| ohm-no-r | Remove the "R" label above the resistor. | 764 | 4/4 | 2 | 5.00 |
+| tap-rename | Rename the app to "Plant check" and the button to "Check now". | 783 | 4/4 | 4 | 5.00 |
+| tap-dark | Make the page background dark (#0e1726) and keep the three captions readable on it. | 783 | 4/4 | 8 | 4.25 |
 
 ## Not landed, or with warnings
 
 - google/gemini-3.8-flash · flow-voice: line 34: voice starts at 6.20s while line 33 speaks until 7.63s; move it to 7.8s or later (or write say +0.2s)
+
+## Does the rest of the scene follow?
+
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 48 of 48, $0.274. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+
+| cause (score below 5) | edits | of them ≤ 3 |
+| --- | ---: | ---: |
+| position | 4 | 4 |
+| text | 5 | 4 |
+| color | 7 | 0 |
+
+- 2 · anthropic/claude-haiku-5.5 · data-q5 (position): The dashed trend line still uses the old four-bar coordinates, so it starts near Q2, ends short of Q5, and strikes through the Q4 '2.4k' label.
+- 2 · google/gemini-3.8-flash · data-q5 (position): The dashed trend line keeps its old coordinates, so it now crosses the Q4 '2.4k' label and no longer meets the Q4 bar top.
+- 2 · qwen/qwen3.8-flash · data-q5 (position): The dashed arrow keeps its old start point and now cuts through the 2.4k label and ends on top of the 2.9k label, while its start floats above Q2 instead of Q1 after the bars were re-spaced.
+- 2 · google/gemini-3.8-flash · flow-voice (text): The new line says "under a tenth of a second" (under 100 ms), but the on-screen label still reads "about 120 ms", so the two now contradict each other.
+- 3 · openai/gpt-6.2-sol · data-q5 (position): The dashed arrow now cuts through the Q4 '2.4k' label, making it hard to read, so the arrow path needs to be rerouted for the new bar heights.
+- 3 · anthropic/claude-haiku-5.5 · flow-voice (text): The new line says "under a tenth of a second" while the on-screen label still reads "about 120 ms", which is more than 100 ms, so the two now contradict each other.
+- 3 · qwen/qwen3.8-flash · flow-voice (text): The new line says "under a tenth of a second" (under 100 ms), but the on-screen label still reads "about 120 ms", so the two now contradict each other.
+- 3 · google/gemini-3.8-flash · greeting-french (text): With French added the scene has four languages, but the note still says "three languages" in English and "trois langues" in French, so the count is stale.

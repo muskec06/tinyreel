@@ -1,0 +1,7 @@
+{
+ "follow": 2,
+ "cause": "text",
+ "note": "The new line says \"under a tenth of a second\" (under 100 ms), but the on-screen label still reads \"about 120 ms\", so the two now contradict each other.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00561
+}

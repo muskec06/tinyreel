@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The default English render is unchanged apart from the note now reading 'four languages', which is still centered and readable, and the globe, big word and subtitles are in the same places with the same timing.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00537
+}

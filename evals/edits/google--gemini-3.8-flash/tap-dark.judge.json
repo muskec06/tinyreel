@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Captions and the subtitle are white and readable on the dark background. The phone bezel is faint but its new stroke and the white screen keep it clear, and nothing else shifted.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00765
+}

@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "The pulses still start exactly when the slower moves end (6.8s), and the electrons reach the same end positions by the 80% frame; the poster frame only shows them mid-move, which is expected.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00744
+}

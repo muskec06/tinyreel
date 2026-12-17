@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Orange LED stays clearly visible on the green board, and the other elements, subtitles and timing are unaffected.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00455
+}

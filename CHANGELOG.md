@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit judge (tools/edit-judge.mjs): one judge model rates whether the rest of the scene still fits each of the 48 edits, from frames before and after ($0.27). 32 score 5, 8 score 3 or lower: four are a chart arrow placed by fixed points that no edit of the chart moves, three come from a case whose request contradicts its own scene. bench/EDIT.md gets judge columns and a causes table; recorded spend $9.26.
 
 ## 0.17.0 — 2026-12-17 (Edits, measured)
 - docs/EDITS.md: every edit-eval case with the scene before, each model's edit after (stills on Pages, media/edits/) and the lines out and in; tools/edits-page.mjs `--check` in check.sh and CI. README states the measured edit numbers (checked by tools/readme-numbers.mjs). tools/poster-stills.mjs shared by the two still pages.

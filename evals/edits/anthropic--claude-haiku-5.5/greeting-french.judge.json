@@ -1,0 +1,7 @@
+{
+ "follow": 4,
+ "cause": "text",
+ "note": "The note still reads \"three languages\" (and \"trois langues\" in French) although the scene now has four languages; layout and timing are unaffected.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00762
+}
