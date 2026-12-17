@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/player-cost.mjs (bench/PLAYER-COST.md): the player's work per frame on every gallery scene with the CPU slowed 4×: at most about 2 ms a frame (passwords, 174 animations), 60 frames a second throughout.
 
 ## 0.70.0 — 2026-12-17 (Parts as chapters)
 - Parts are chapters: a scene in parts carries its part starts and names (`data-parts` on the root), the player shows a tick per part on its progress bar and PageUp/PageDown jump between parts, and `tinyreel vtt --chapters` (and `tools/render.mjs`, beside each MP4) writes WebVTT chapters. The player grows to about 11 KB.
