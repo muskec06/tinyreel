@@ -1,6 +1,6 @@
 # Proposal: short windows for attacks
 
-Status: proposal (phase 58). Nothing in `src/` reads or writes it; the prototype is tools/short-windows.mjs.
+Status: adopted for phase 59 (D-074). Until then nothing in `src/` reads or writes it; the prototype is tools/short-windows.mjs.
 
 ## Why
 bench/SFX-FIDELITY.md: with today's frames (hop 512, a 46 ms window at 22,050 Hz) the quantisation error of the

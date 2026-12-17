@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-58/02-phase58-gate](steps/phase-58/02-phase58-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57
+**Next step:** [phase-59/01-short-decode](steps/phase-59/01-short-decode.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58
 
 ## Phases
 
@@ -67,22 +67,23 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 55 | Voices at 22 kHz | 3 | done |
 | 56 | Effects and music against their source | 3 | done |
 | 57 | Notes and a listening pack | 3 | done |
-| 58 | Sharper attacks, a proposal | 2 | active |
-
-## Phase 57 — Notes and a listening pack
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-notes-setting](steps/phase-57/01-notes-setting.md) | done | 898bea8 |
-| [02-listen-pack](steps/phase-57/02-listen-pack.md) | done | 3cfeb59 |
-| [03-phase57-gate](steps/phase-57/03-phase57-gate.md) | done | 40c5b9f |
+| 58 | Sharper attacks, a proposal | 2 | done |
+| 59 | Short windows in the format | 3 | active |
 
 ## Phase 58 — Sharper attacks, a proposal
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-short-windows](steps/phase-58/01-short-windows.md) | done | 0ff816e |
-| [02-phase58-gate](steps/phase-58/02-phase58-gate.md) | pending | |
+| [02-phase58-gate](steps/phase-58/02-phase58-gate.md) | done | HASH |
+
+## Phase 59 — Short windows in the format
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-short-decode](steps/phase-59/01-short-decode.md) | pending | |
+| [02-short-encode](steps/phase-59/02-short-encode.md) | pending | |
+| [03-phase59-gate](steps/phase-59/03-phase59-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -94,6 +95,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-58/02-phase58-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-58.md, 0.59.0, D-074 (short windows adopted), phase-59 step files (decoder, encoder, gate).
+- Next step will use: src/codeaudio.js decodeModel/xmlToModel/domToModel (embedded, self-contained), tools/short-windows.mjs as the reference. Left: none.
+
 ### phase-58/01-short-windows — done (0ff816e)
 - What exists: tools/short-windows.mjs (block switching prototype: `codec`, `attacks`, `earlyEcho`) → bench/SHORT-WINDOWS.md; spec/proposals/short-windows.md (status: proposal); test of exact rebuild and attack detection.
 - Result: pre-echo from 30 to 6 ms before an attack falls below −99 dB for every sfx and drum (click −17.6, snare −15.1 today in the prototype's long mode); whole-30 ms click −12.6 → −21.4 dB (rest is inside the masked last 6 ms); bytes the same or fewer; a voice gets 21 short frames, SNR unchanged.
@@ -102,8 +107,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-57/03-phase57-gate — done (40c5b9f)
 - What exists: report docs/reports/2026-12-17-phase-57.md, 0.58.0, phase-58 step files (short windows for attacks, prototyped in tools/; gate decides).
 - Next step will use: `mdct` and the decoder in src/codeaudio.js (read only), tools/sfx-fidelity.mjs `measure`, tools/voice-fidelity.mjs `compare`. Left: none.
-
-### phase-57/02-listen-pack — done (3cfeb59)
-- What exists: tools/listen.mjs (`writePairs`) → `--wav out/listen` writes 17 source/decoded pairs (+ a Piper voice when TINYREEL_PIPER_MODEL is set) and index.md with band errors; out/ is gitignored; test; README points to it.
-- Run: `TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx node tools/listen.mjs --wav out/listen`.
-- Next step will use: the phase-57 gate. Left: none.

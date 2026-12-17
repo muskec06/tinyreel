@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.59.0 — 2026-12-17 (Sharper attacks, a proposal)
+- `tools/short-windows.mjs` (bench/SHORT-WINDOWS.md, spec/proposals/short-windows.md): block switching prototyped outside the codec. Coding the frame that holds an attack as 8 short MDCTs removes the pre-echo the attack does not mask (click −17.6 → below −99 dB from 30 to 6 ms before it) at no byte cost. Adopted for the next phase (D-074); no format change yet.
+
 ## 0.58.0 — 2026-12-17 (Notes and a listening pack)
 - tone and notes tracks are encoded like voices (64 coefficients within 45 dB, noise level every frame) unless `audio=small`: mean band error against the synth 3.0 → 1.2 dB (triangle 5.4 → 1.6). No format change.
 - `tools/listen.mjs --wav out/listen`: source and decoded WAV pairs of a Piper voice (when installed), every sfx, the drums and a note line per wave, with an index of band errors.
