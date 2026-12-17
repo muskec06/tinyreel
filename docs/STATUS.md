@@ -38,7 +38,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-models-page](steps/phase-15/01-models-page.md) | done | HASH |
+| [01-models-page](steps/phase-15/01-models-page.md) | done | 5cf9692 |
 | [02-claims-check](steps/phase-15/02-claims-check.md) | pending | |
 | [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | pending | |
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-15/01-models-page — done (HASH)
+### phase-15/01-models-page — done (5cf9692)
 - What exists: tools/models-page.mjs (`--write`, `--check` in check.sh and CI, `--stills` in Pages → media/models/*.jpg, 78 stills ≈ 0.9 MB), docs/MODELS.md (80 v7 answers, 78 compile, 72 clean), README link.
 - Looked at 16 stills locally; they match the answers (flaws included). Left: none.
 
