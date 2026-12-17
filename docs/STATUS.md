@@ -42,7 +42,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-counter-count](steps/phase-24/01-counter-count.md) | done | 0ae2f3f |
 | [02-count-motion](steps/phase-24/02-count-motion.md) | done | 960acb3 |
-| [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | done | HASH |
+| [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | done | 915a8bf |
 
 ## Phase 25 — Counting, measured
 
@@ -63,7 +63,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-24/03-phase24-gate — done (HASH)
+### phase-24/03-phase24-gate — done (915a8bf)
 - What exists: report docs/reports/2026-12-17-phase-24.md, 0.25.0, phase-25 step files (eval v10, stacked-text warning, gate); launch texts carry the refreshed bench numbers.
 - Next step will use: tools/eval.mjs (`--live --tag v10`), tools/counter-count.mjs, tools/models-page.mjs `TAG`. Left: none.
 
