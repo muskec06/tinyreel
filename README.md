@@ -104,6 +104,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/request-flow.mp4"><img src="https://muskec06.github.io/tinyreel/media/request-flow.jpg" width="400" alt="A request travels from user to server to database"></a><br>**Diagram**: a request flows through icons · [`.reel`](examples/request-flow.reel) · [SVG](docs/gallery/request-flow.svg) | <a href="https://muskec06.github.io/tinyreel/media/greeting.mp4"><img src="https://muskec06.github.io/tinyreel/media/greeting.jpg" width="400" alt="Greeting in three languages"></a><br>**Languages**: one scene, English, Turkish and German · [`.reel`](examples/greeting.reel) · [SVG](docs/gallery/greeting.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/passwords.mp4"><img src="https://muskec06.github.io/tinyreel/media/passwords.jpg" width="400" alt="How passwords are stored, in four parts"></a><br>**Parts**: a 36-second explainer in four parts, each timed from 0 · [`.reel`](examples/passwords.reel) · [SVG](docs/gallery/passwords.svg) | |
 | <a href="https://muskec06.github.io/tinyreel/media/hello.mp4"><img src="https://muskec06.github.io/tinyreel/media/hello.jpg" width="400" alt="A board wakes up and says hello"></a><br>**Hello**: a board wakes up and says hello · [`.reel`](examples/hello.reel) · [SVG](docs/gallery/hello.svg) | <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.jpg" width="400" alt="Banner: shapes become a waveform"></a><br>**Banner**: the loop at the top of this page · [`.reel`](examples/banner.reel) · [SVG](docs/gallery/banner.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/countdown.mp4"><img src="https://muskec06.github.io/tinyreel/media/countdown.jpg" width="400" alt="A countdown pops 3, 2, 1 and the release goes live"></a><br>**Countdown**: one `count … pop` line pops 3, 2, 1 on the beat · [`.reel`](examples/countdown.reel) · [SVG](docs/gallery/countdown.svg) | |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -115,6 +116,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 773 | 3,474 | 4.5× | 62.0 KB |
 | app-tap | 764 | 2,072 | 2.7× | 48.0 KB |
+| countdown | 452 | 2,410 | 5.3× | 24.0 KB |
 | data-story | 431 | 2,708 | 6.3× | 54.0 KB |
 | greeting | 371 | 1,248 | 3.4× | 39.9 KB |
 | hello | 579 | 2,050 | 3.5× | 60.5 KB |
@@ -122,7 +124,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | ohms-law | 746 | 2,652 | 3.6× | 55.4 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 212.1 KB |
 | request-flow | 514 | 2,373 | 4.6× | 60.6 KB |
-| **total** | **6,393** | **32,379** | **5.1×** | |
+| **total** | **6,845** | **34,789** | **5.1×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

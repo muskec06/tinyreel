@@ -1,0 +1,30 @@
+# A countdown in one line: `count … pop` pops each digit in on its beat; the last voice follows the one before with `say +`.
+reel 640x360 6s bg=#0b1020 poster=4.6 sub=words audio=speech
+
+text  cap  320,70 "Release goes live in" size=20 fill=#94a3b8
+circle ring 320,190 74 fill=none stroke=#38bdf8 width=6
+text  n    320,214 "3" size=72 weight=800 fill=#f8fafc
+circle glow 320,190 74 fill=#22c55e
+icon  live 320,190 globe size=64 stroke=#04140a
+text  done 320,312 "Live everywhere" size=26 weight=700 fill=#4ade80
+
+fade  cap  0s..0.4s
+draw  ring 0s..3.4s
+count n    0.4s..3.4s 3..1 pop
+pulse ring 0.4s..3.4s period=1s min=0.7
+hide  n    3.4s
+hide  cap  3.4s
+fade  glow 3.4s..3.7s
+scale glow 3.4s..3.8s 0.4..1 ease=back
+fade  live 3.6s..3.9s
+fade  done 3.8s..4.2s
+move  done 3.8s..4.2s to=0,-8
+
+tone 0.4s A4 0.12 wave=sine vol=0.5
+tone 1.4s A4 0.12 wave=sine vol=0.5
+tone 2.4s A4 0.12 wave=sine vol=0.5
+notes 3.4s C5+E5+G5,C6 0.25 wave=bell vol=0.6
+say 0.4s "Three."
+say 1.4s "Two."
+say 2.4s "One."
+say +0.5s "And it is live."

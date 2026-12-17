@@ -55,6 +55,17 @@
   "sourceBytes": 3952
  },
  {
+  "name": "countdown",
+  "title": "A countdown in one line: `count … pop` pops each digit in on its beat; the last voice follows the one before with `say +`.",
+  "bytes": 24610,
+  "visualBytes": 6222,
+  "audioBytes": 10199,
+  "runtimeBytes": 7953,
+  "tracks": 8,
+  "duration": 6,
+  "sourceBytes": 1025
+ },
+ {
   "name": "data-story",
   "title": "Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)",
   "bytes": 55265,

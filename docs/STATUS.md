@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-31/01-countdown-example](steps/phase-31/01-countdown-example.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-31/02-show-it](steps/phase-31/02-show-it.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
 
 ## Phases
@@ -54,7 +54,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-countdown-example](steps/phase-31/01-countdown-example.md) | pending | |
+| [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | HASH |
 | [02-show-it](steps/phase-31/02-show-it.md) | pending | |
 | [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | pending | |
 
@@ -69,6 +69,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-31/01-countdown-example — done (HASH)
+- What exists: examples/countdown.reel (6 s: `count n 0.4s..3.4s 3..1 pop`, tones on the beats, `say +0.5s`), in docs/gallery, stills (19 scenes), bench (452 vs 2,410 tokens, 5.3×) and the README gallery and bench tables.
+- Next step will use: `EXAMPLES` in playground/index.html, the examples list in AGENTS.md if any.
+- Run: `node bin/tinyreel.js check examples/countdown.reel`. Left: none.
+
 ### phase-30/03-phase30-gate — done (0cdabae)
 - What exists: report docs/reports/2026-12-17-phase-30.md, 0.31.0, phase-31 step files (a countdown example in the gallery, point agents and the playground at it, gate).
 - Next step will use: examples/data-story.reel (count), docs/LANGUAGE.md count/pop, tools/stills-check.mjs, npm run bench. Left: none.
@@ -77,8 +82,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: evals/NOTES.md v13 causes: 3 voice overlaps at fixed times 0.5–1.1 s early (D-043 case), 2 empty Qwen answers (thinking used the 16,000 tokens), 1 late voice. No compiler fix is right for most.
 - Next step will use: v13 numbers for the phase-30 report.
 - Decision: none new (D-043 holds). Left: none.
-
-### phase-30/01-eval-v13 — done (07a90c0)
-- What exists: eval v13 (v11 prompt, $0.41): 74 of 80 without warnings; v11 rebuilt today 72. evals/NOTES.md "v13"; README runs line lists v6–v13 with today's compiler; spend $13.06.
-- Next step will use: bench/EVAL.md v13 failures: 3 voice overlaps, 1 late voice, 2 Qwen answers with no reel line (16,000-token cap).
-- Run: `node tools/eval.mjs --write` · `node tools/readme-numbers.mjs --check`. Left: none.

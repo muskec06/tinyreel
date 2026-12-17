@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Gallery: examples/countdown.reel, a release countdown in one `count … pop` line with a tone on each beat and a last voice written `say +0.5s`.
 
 ## 0.31.0 — 2026-12-17 (A fresh look)
 - Eval v13: v11's prompt run again, 74 of 80 without warnings (v11 with today's compiler: 72), $0.41; README lists every run built with today's compiler. What is left is sorted in evals/NOTES.md (no compiler fix).
