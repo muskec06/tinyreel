@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-47/02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-47/03-phase47-gate](steps/phase-47/03-phase47-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46
 
 ## Phases
@@ -71,7 +71,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-silent-check](steps/phase-47/01-silent-check.md) | done | 090685b |
-| [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | pending | |
+| [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | done | HASH |
 | [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -86,6 +86,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-47/02-gallery-needs-voice — done (HASH)
+- What exists: tools/build-gallery.mjs checks `silentVoices` on each built scene and exits 1 before writing it, naming the line and how to get Piper. Dry run: a temp example with a new say line and TINYREEL_VOICE=none → exit 1, nothing written; the normal TINYREEL_VOICE=none rebuild → exit 0, no diff. (voiceCache already skips silent tracks.)
+- Next step will use: the phase-47 gate. Left: none.
+
 ### phase-47/01-silent-check — done (090685b)
 - What exists: `silentVoices(svg)` in tools/svg-check.mjs; the gallery check fails on any non-preview SVG with a silent voice and says to rebuild with TINYREEL_PIPER_MODEL. Today's gallery: 0; the phase-31 countdown: 4. Test in eval.test.js.
 - Next step will use: tools/build-gallery.mjs (`selectVoice`, `reuse`, `kept`), so a new line with no engine stops the build. Left: none.
@@ -93,7 +97,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-46/03-phase46-gate — done (3283794)
 - What exists: report docs/reports/2026-12-17-phase-46.md, 0.47.0, phase-47 step files (svg-check fails on silent gallery voices; the gallery build refuses to write them; gate).
 - Next step will use: tools/svg-check.mjs (gallery loop, a11yMissing as the pattern), `<track kind="voice" … frames="N">`. Left: none.
-
-### phase-46/02-speech-preset — done (1cd2a43)
-- What exists: no encoder change: PRESETS.speech stays (D-068, "Tried and rejected"); bench/SPEECH-SWEEP.md is the record.
-- Next step will use: the phase-46 gate. Open: smaller voices would need a codec change (e.g. band-limited coefficients), not a preset. Left: none.
