@@ -1,0 +1,39 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+text title 320,58 "One request, three hops" size=22 weight=700 anchor=middle fill=#e2e8f0
+icon user 90,160 user size=64 stroke=#7dd3fc
+text lu 90,222 "User" size=16 anchor=middle fill=#cbd5e1
+icon srv 320,160 server size=64 stroke=#7dd3fc
+text ls 320,222 "Server" size=16 anchor=middle fill=#cbd5e1
+icon db 550,160 database size=64 stroke=#7dd3fc
+text ldb 550,222 "Database" size=16 anchor=middle fill=#cbd5e1
+icon a1 205,150 arrow-right size=28 stroke=#94a3b8
+icon a2 435,150 arrow-right size=28 stroke=#94a3b8
+text rl 320,276 "reply" size=14 anchor=middle fill=#94a3b8
+line back 530,262 110,262 stroke=#475569 dash=4,6 width=2
+fade title 0s..0.6s
+fade user,srv,db 0.2s..0.8s stagger=0.25
+fade a1,a2 1s..1.5s
+circle p1 90,160 6 fill=#fbbf24
+circle p2 320,160 6 fill=#fbbf24
+circle p3 550,160 6 fill=#34d399
+circle p4 320,160 6 fill=#34d399
+hide p2 0s
+hide p3 0s
+hide p4 0s
+move p1 1s..2.5s from=0,0 to=230,0
+hide p1 2.5s
+show p2 2.5s
+move p2 2.5s..4s from=0,0 to=230,0
+hide p2 4s
+show p3 4.5s
+move p3 4.5s..6s from=0,0 to=-230,0
+hide p3 6s
+show p4 6.5s
+move p4 6.5s..7.5s from=0,0 to=-230,0
+hide p4 7.5s
+say 0.3s "A user sends a request."
+say +0.3s "The server receives it."
+say +0.3s "It asks the database."
+say +0.3s "The reply travels back."
+```

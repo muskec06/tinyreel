@@ -1,0 +1,12 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "answers": {
+  "lyric": {
+   "prompt": 2728,
+   "completion": 1945,
+   "cost": 0.001245,
+   "finish": "stop",
+   "before": "error"
+  }
+ }
+}

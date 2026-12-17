@@ -1,0 +1,12 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "answers": {
+  "steps": {
+   "prompt": 2708,
+   "completion": 7268,
+   "cost": 0.029286,
+   "finish": "stop",
+   "before": "warnings"
+  }
+ }
+}

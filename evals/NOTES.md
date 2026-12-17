@@ -130,3 +130,10 @@ Gemini 3.8 Flash 3 / 1 (6 / 4), Qwen 3.8 Flash 2 / 2 (1 / 1).
   and a split x,y pair 3: no single cause is big enough for a fix.
 - Six briefs a model is a small sample: one slip is a sixth of a score. The drop is real for Gemini (3 errors), not
   a pattern. Phase-34/02: no compiler fix; each cause is 3 or fewer of 1,218 answers.
+
+## Repair (v13, phase-35/01)
+`node tools/repair-eval.mjs`: every v13 answer (short and long) that failed or warned went back once to the same
+model with its `tinyreel check` messages, $0.18 (bench/REPAIR.md). 11 sent back (5 failed, 6 warned): all 11 now
+compile and 9 have no warning. Claude Haiku 3 of 3 clean, GPT-6.2 Sol 2 of 2, Gemini 3.8 Flash 4 of 6: its two left
+are texts that cover others in long scenes, where the fix moved the warning to another pair. The 6 empty Qwen answers
+had nothing to send back.

@@ -1,0 +1,19 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "answers": {
+  "ohm": {
+   "prompt": 2855,
+   "completion": 2271,
+   "cost": 0.001421,
+   "finish": "stop",
+   "before": "warnings"
+  },
+  "request": {
+   "prompt": 2597,
+   "completion": 1505,
+   "cost": 0.001012,
+   "finish": "stop",
+   "before": "warnings"
+  }
+ }
+}

@@ -55,10 +55,10 @@ export function patterns(list = savedAnswers()) {
   return c;
 }
 
-/** Recorded OpenRouter spend of every saved run: eval answers, agent runs and judge calls. */
+/** Recorded OpenRouter spend of every saved run: eval answers, repairs, agent runs and judge calls. */
 export function spend() {
   let s = 0;
-  for (const d of ['evals/responses', 'evals/responses-long', 'evals/edits'].filter((x) => existsSync(x))) for (const m of readdirSync(d)) {
+  for (const d of ['evals/responses', 'evals/responses-long', 'evals/edits', 'evals/repair/short', 'evals/repair/long'].filter((x) => existsSync(x))) for (const m of readdirSync(d)) {
     const f = join(d, m, 'usage.json');
     if (existsSync(f)) for (const a of Object.values(json(f).answers || {})) s += a.cost || 0;
     for (const g of readdirSync(join(d, m)).filter((x) => x.endsWith('.judge.json'))) s += json(join(d, m, g)).cost || 0;

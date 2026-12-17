@@ -1,0 +1,72 @@
+reel 640x360 auto bg=#101526 audio=music
+part 6s problem
+text pbrand 42,48 "QUILL" size=15 weight=700 fill=#b6a2ff
+text ptitle 42,109 "Where did I write that?" size=39 weight=700 fill=#fff
+rect pcard1 43,145 168x105 r=14 fill=#282440
+text plabel1 57,173 "A TEXT TO YOURSELF" size=11 weight=700 fill=#c5b6ff
+text pnote1 57,213 "Idea for Friday…" size=16 fill=#fff
+rect pcard2 232,164 168x105 r=14 fill=#24304a
+text plabel2 246,192 "A RANDOM DOC" size=11 weight=700 fill=#accbff
+text pnote2 246,232 "Untitled (7)" size=16 fill=#fff
+rect pcard3 421,145 168x105 r=14 fill=#3d293c
+text plabel3 435,173 "A STICKY NOTE" size=11 weight=700 fill=#ffc1db
+text pnote3 435,213 "Call Sam about…" size=16 fill=#fff
+fade ptitle 0s..0.5s 0..1
+fade pcard1,plabel1,pnote1 0.8s..1.2s 0..1
+fade pcard2,plabel2,pnote2 1.2s..1.6s 0..1
+fade pcard3,plabel3,pnote3 1.6s..2s 0..1
+say 0.5s "A text, a random doc, a sticky note. Where did you write that down?"
+part 7s reveal in=fade
+text rlabel 42,85 "MEET QUILL" size=15 weight=700 fill=#b6a2ff
+text rtitle1 42,141 "One place for" size=41 weight=700 fill=#fff
+text rtitle2 42,190 "your thoughts." size=41 weight=700 fill=#fff
+rect phone 397,18 196x292 r=27 fill=#252943 stroke=#8873dc width=2
+rect screen 406,28 178x272 r=19 fill=#f7f4ff in=phone
+rect speaker 473,37 44x5 r=3 fill=#c2bad8 in=phone
+text appname 422,77 "Quill" size=23 weight=700 fill=#261b40 in=phone
+text applabel 422,101 "MY NOTES" size=10 weight=700 fill=#645481 in=phone
+rect note1 421,115 147x45 r=8 fill=#e7ddff in=phone
+text notetitle1 431,142 "Friday ideas" size=14 weight=700 fill=#33254d in=phone
+rect note2 421,169 147x45 r=8 fill=#ede8f7 in=phone
+text notetitle2 431,196 "Meeting notes" size=14 weight=700 fill=#33254d in=phone
+rect addnote 421,241 147x35 r=9 fill=#6546c3 in=phone
+text addlabel 495,263 "+ New note" size=13 weight=700 anchor=middle fill=#fff in=phone
+move phone 0s..0.7s from=46,0 ease=out
+fade phone,rlabel,rtitle1,rtitle2 0s..0.65s 0..1
+say 0.65s "Meet Quill, the note-taking app that gives your ideas, plans, and reminders one home."
+part 11s features in=slide
+text ftitle 42,65 "From first thought to found." size=33 weight=700 fill=#fff
+rect fcard1 42,98 556x59 r=13 fill=#242540
+icon ficon1 75,127 plus size=26 stroke=#c6b6ff in=fcard1
+text fname1 105,134 "Quick capture" size=20 weight=700 fill=#fff in=fcard1
+text fdesc1 324,133 "Start a note in a tap" size=16 fill=#d8d2e9 in=fcard1
+rect fcard2 42,168 556x59 r=13 fill=#242540
+icon ficon2 75,197 flag size=26 stroke=#c6b6ff in=fcard2
+text fname2 105,204 "Tags" size=20 weight=700 fill=#fff in=fcard2
+text fdesc2 324,203 "Group notes your way" size=16 fill=#d8d2e9 in=fcard2
+rect fcard3 42,238 556x59 r=13 fill=#242540
+icon ficon3 75,267 search size=26 stroke=#c6b6ff in=fcard3
+text fname3 105,274 "Search" size=20 weight=700 fill=#fff in=fcard3
+text fdesc3 324,273 "Find it by keyword" size=16 fill=#d8d2e9 in=fcard3
+fade fcard1 0s..0.45s 0..1
+move fcard1 0s..0.45s from=0,14 ease=out
+fade fcard2 3.3s..3.75s 0..1
+move fcard2 3.3s..3.75s from=0,14 ease=out
+fade fcard3 6.65s..7.1s 0..1
+move fcard3 6.65s..7.1s from=0,14 ease=out
+say 0.45s "Start a new note in a tap."
+say 3.75s "Use tags to group related notes."
+say 7.1s "Find what you wrote with a keyword search."
+part 6s launch in=fade
+circle badge 320,67 30 fill=#b6a2ff
+path feather "M310 79 C306 66 315 52 332 51 C331 65 323 76 310 79 M307 84 L324 61" stroke=#21163b width=2.5 cap=round in=badge
+text wordmark 320,158 "Quill" size=63 weight=700 anchor=middle fill=#fff
+text tagline 320,195 "Make a note of it." size=22 anchor=middle fill=#d8d2e9
+rect button 210,222 220x56 r=28 fill=#b6a2ff
+text cta 320,257 "Download Quill" size=21 weight=700 anchor=middle fill=#1b1231 in=button
+fade badge,wordmark,tagline 0s..0.5s 0..1
+fade button 0.4s..0.85s 0..1
+move button 0.4s..0.85s from=0,14 ease=out
+say 0.9s "Download Quill and give your next idea a home."
+notes 4.55s D5,F#5,A5,D6 0.2 wave=bell vol=0.28
+tone 5.15s D5 0.65 wave=sine vol=0.12

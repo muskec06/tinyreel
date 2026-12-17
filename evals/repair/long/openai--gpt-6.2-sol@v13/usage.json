@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "answers": {
+  "launch": {
+   "prompt": 3068,
+   "completion": 1633,
+   "cost": 0.020876,
+   "finish": "stop",
+   "before": "error"
+  }
+ }
+}

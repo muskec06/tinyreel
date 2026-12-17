@@ -1,0 +1,63 @@
+```reel
+reel 640x360 11.5s bg=#0b1120 poster=5
+
+# Header
+text tag 320,38 "ONBOARDING" size=11 weight=700 fill=#38bdf8 anchor=middle
+text heading 320,56 "Three Simple Steps to Get Started" size=14 weight=600 fill=#f8fafc anchor=middle
+fade tag,heading 0.1s..0.5s
+move tag,heading 0.1s..0.5s from=0,-12
+
+# Connecting lines between cards
+line conn1 214,170 236,170 stroke=#334155 width=2 dash=3,3
+fade conn1 2.5s..2.8s
+
+line conn2 404,170 426,170 stroke=#334155 width=2 dash=3,3
+fade conn2 5.8s..6.1s
+
+# Card 1: Create
+rect c1 48,75 164x190 r=14 fill=#1e293b stroke=#334155 width=1
+circle b1 130,114 15 fill=#2563eb in=c1
+text n1 130,119 "1" size=13 weight=700 fill=#ffffff anchor=middle in=c1
+icon i1 130,154 user size=26 stroke=#93c5fd width=2 in=c1
+text t1 130,198 "Create" size=16 weight=700 fill=#ffffff anchor=middle in=c1
+text s1 130,218 "Set up your profile" size=11 fill=#94a3b8 anchor=middle in=c1
+rect p1 105,238 50x4 r=2 fill=#3b82f6 in=c1
+
+fade c1 0.5s..1.0s
+move c1 0.5s..1.0s from=0,35 ease=back
+sfx 0.5s pop
+say 0.7s "Step one: create your profile."
+
+# Card 2: Connect
+rect c2 238,75 164x190 r=14 fill=#1e293b stroke=#334155 width=1
+circle b2 320,114 15 fill=#6366f1 in=c2
+text n2 320,119 "2" size=13 weight=700 fill=#ffffff anchor=middle in=c2
+icon i2 320,154 gear size=26 stroke=#a5b4fc width=2 in=c2
+text t2 320,198 "Connect" size=16 weight=700 fill=#ffffff anchor=middle in=c2
+text s2 320,218 "Link your workspace" size=11 fill=#94a3b8 anchor=middle in=c2
+rect p2 295,238 50x4 r=2 fill=#6366f1 in=c2
+
+fade c2 2.8s..3.3s
+move c2 2.8s..3.3s from=0,35 ease=back
+sfx 2.8s pop
+say +0.3s "Step two: connect your workspace tools."
+
+# Card 3: Launch
+rect c3 428,75 164x190 r=14 fill=#1e293b stroke=#334155 width=1
+circle b3 510,114 15 fill=#059669 in=c3
+text n3 510,119 "3" size=13 weight=700 fill=#ffffff anchor=middle in=c3
+icon i3 510,154 check size=26 stroke=#6ee7b7 width=2 in=c3
+text t3 510,198 "Launch" size=16 weight=700 fill=#ffffff anchor=middle in=c3
+text s3 510,218 "Ready to explore" size=11 fill=#94a3b8 anchor=middle in=c3
+rect p3 485,238 50x4 r=2 fill=#10b981 in=c3
+
+fade c3 6.1s..6.6s
+move c3 6.1s..6.6s from=0,35 ease=back
+sfx 6.1s pop
+say +0.3s "Step three: launch your first project."
+
+# Completion celebration
+color c3 9.2s..9.7s #1e293b>#064e3b
+sfx 9.2s success
+say +0.3s "And you are ready to build!"
+```

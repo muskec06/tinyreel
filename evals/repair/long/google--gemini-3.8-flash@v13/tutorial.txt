@@ -1,0 +1,89 @@
+```reel
+reel 640x360 auto bg=#0f141c sub=words
+
+# Shared terminal frame across all parts
+rect term 70,45 500x245 r=8 fill=#181f2a stroke=#2a3649 width=2
+rect th 70,45 500x26 r=8 fill=#121822
+circle c1 86,58 4 fill=#ff5f56
+circle c2 98,58 4 fill=#ffbd2e
+circle c3 110,58 4 fill=#27c93f
+text term_t 320,58 "dev-machine: ~/project" size=11 fill=#64748b anchor=middle font=mono
+
+# PART 1: Edit a file
+part 10s step1 in=fade
+text step1_title 70,30 "STEP 1 · EDIT A FILE" size=11 weight=700 fill=#38bdf8 font=mono
+code file_content 90,95 "// app.js\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\nconsole.log(greet(\"World\"));" size=12 fill=#e2e8f0 font=mono
+type file_content 0.8s..4.8s cursor
+sfx 0.8s click
+rect tag1 90,230 150x24 r=4 fill=#eab308 op=0.15
+text tag1_t 165,242 "● app.js (modified)" size=10 fill=#facc15 anchor=middle font=mono
+fade tag1,tag1_t 5.0s..5.4s
+say 0.5s "First, make changes to your project files, like adding a new feature or fixing a bug."
+
+# PART 2: Git add
+part 10s step2 in=slide
+text step2_title 70,30 "STEP 2 · GIT ADD" size=11 weight=700 fill=#38bdf8 font=mono
+text cmd_st 90,95 "$ git status -s" size=12 fill=#f1f5f9 font=mono
+type cmd_st 0.6s..1.8s cursor
+text st_red 90,120 " M app.js" size=12 fill=#f87171 font=mono
+fade st_red 2.0s..2.3s
+text cmd_add 90,150 "$ git add app.js" size=12 fill=#f1f5f9 font=mono
+type cmd_add 2.6s..4.2s cursor
+sfx 2.6s click
+text cmd_st2 90,180 "$ git status -s" size=12 fill=#f1f5f9 font=mono
+type cmd_st2 4.6s..5.6s cursor
+text st_green 90,205 "M  app.js  (staged)" size=12 fill=#4ade80 font=mono
+fade st_green 5.8s..6.1s
+say 0.5s "Next, stage your changes with git add to prepare them for the commit."
+say +0.4s "Notice how git status shows the file turning from red to green."
+
+# PART 3: Git commit
+part 10s step3 in=slide
+text step3_title 70,30 "STEP 3 · GIT COMMIT" size=11 weight=700 fill=#38bdf8 font=mono
+text cmd_commit 90,95 "$ git commit -m \"Add greeting function\"" size=12 fill=#f1f5f9 font=mono
+type cmd_commit 0.6s..3.8s cursor
+sfx 0.6s click
+code out_commit 90,125 "[main 7f3a1b2] Add greeting function\n 1 file changed, 5 insertions(+)" size=11 fill=#94a3b8 font=mono
+fade out_commit 4.2s..4.6s
+rect ok_box 90,180 230x34 r=6 fill=#22c55e op=0.15
+icon ok_icon 108,197 check stroke=#4ade80 size=16
+text ok_txt 125,197 "Snapshot committed locally" size=11 fill=#4ade80 font=mono
+fade ok_box,ok_icon,ok_txt 4.8s..5.2s
+say 0.5s "Run git commit with a message that clearly describes your work."
+say +0.4s "This permanently records a snapshot of your staged changes."
+
+# PART 4: Git log
+part 10s step4 in=slide
+text step4_title 70,30 "STEP 4 · GIT LOG" size=11 weight=700 fill=#38bdf8 font=mono
+text cmd_log 90,95 "$ git log --oneline" size=12 fill=#f1f5f9 font=mono
+type cmd_log 0.6s..2.4s cursor
+sfx 0.6s click
+rect hi_box 86,118 468x28 r=4 fill=#38bdf8 op=0.15
+text l1_h 94,132 "7f3a1b2" size=12 fill=#fbbf24 font=mono weight=700
+text l1_t 185,132 "(HEAD -> main) Add greeting function" size=12 fill=#f1f5f9 font=mono
+fade hi_box,l1_h,l1_t 2.7s..3.1s
+text l2_h 94,162 "3d8e901" size=12 fill=#fbbf24 font=mono
+text l2_t 185,162 "Initial project setup" size=12 fill=#94a3b8 font=mono
+fade l2_h,l2_t 3.3s..3.7s
+text tip 94,215 "Tip: --oneline condenses each commit to one row" size=11 fill=#64748b font=mono
+fade tip 4.2s..4.6s
+say 0.5s "Use git log to review your project history."
+say +0.4s "Your new commit appears right at the top of the branch."
+
+# PART 5: Git push
+part 10s step5 in=slide
+text step5_title 70,30 "STEP 5 · GIT PUSH" size=11 weight=700 fill=#38bdf8 font=mono
+text cmd_push 90,95 "$ git push origin main" size=12 fill=#f1f5f9 font=mono
+type cmd_push 0.6s..2.6s cursor
+sfx 0.6s click
+code out_push 90,122 "Enumerating objects: 5, done.\nWriting objects: 100% (3/3), 320 bytes...\nTo github.com:team/app.git\n   3d8e901..7f3a1b2  main -> main" size=11 fill=#94a3b8 font=mono
+fade out_push 3.0s..3.4s
+rect remote_box 150,210 340x40 r=8 fill=#38bdf8 op=0.15 stroke=#38bdf8 width=1
+icon c_ico 175,230 cloud stroke=#38bdf8 size=20
+text c_txt 200,230 "Changes synced with remote repository!" size=11 weight=700 fill=#38bdf8
+scale remote_box,c_ico,c_txt 4.2s..4.7s 0..1 ease=back
+fade remote_box,c_ico,c_txt 4.2s..4.6s
+sfx 4.2s success
+say 0.5s "Finally, push your branch to the remote repository."
+say +0.4s "Now your work is backed up and ready for your team."
+```
