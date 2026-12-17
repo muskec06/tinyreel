@@ -47,7 +47,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | a2a40b3 |
 | [02-covers-fix](steps/phase-29/02-covers-fix.md) | done | eb42487 |
-| [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | done | HASH |
+| [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | done | a85f63d |
 
 ## Phase 30 — A fresh look
 
@@ -68,7 +68,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-29/03-phase29-gate — done (HASH)
+### phase-29/03-phase29-gate — done (a85f63d)
 - What exists: report docs/reports/2026-12-17-phase-29.md, 0.30.0, phase-30 step files (eval v13 with the v11 prompt, sort what it gets wrong, gate).
 - Next step will use: tools/eval.mjs (--live, --write), evals/NOTES.md, tools/readme-numbers.mjs and tools/models-page.mjs (TAG). Left: none.
 
