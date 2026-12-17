@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-23/02-phase23-gate](steps/phase-23/02-phase23-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
+**Next step:** [phase-24/01-counter-count](steps/phase-24/01-counter-count.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
 
 ## Phases
 
@@ -32,22 +32,23 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 20 | Covered words, fixed | 3 | done |
 | 21 | Agents that keep the scene | 3 | done |
 | 22 | The note, checked offline | 3 | done |
-| 23 | The note, live | 2 | active |
-
-## Phase 22 — The note, checked offline
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-note-replay](steps/phase-22/01-note-replay.md) | done | 96f2c95 |
-| [02-note-threshold](steps/phase-22/02-note-threshold.md) | skipped | 48dd0c1 |
-| [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | done | d47a631 |
+| 23 | The note, live | 2 | done |
+| 24 | Numbers that count | 3 | active |
 
 ## Phase 23 — The note, live
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-note-live](steps/phase-23/01-note-live.md) | done | 0fb7adb |
-| [02-phase23-gate](steps/phase-23/02-phase23-gate.md) | pending | |
+| [02-phase23-gate](steps/phase-23/02-phase23-gate.md) | done | HASH |
+
+## Phase 24 — Numbers that count
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-counter-count](steps/phase-24/01-counter-count.md) | pending | |
+| [02-count-motion](steps/phase-24/02-count-motion.md) | pending | |
+| [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -60,6 +61,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-23/02-phase23-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-23.md, 0.24.0, phase-24 step files (count faked counters, a `count` motion only if it pays, gate).
+- Next step will use: evals/responses, evals/agent*, the bench token counter, src/parse.js text shapes. Left: none.
+
 ### phase-23/01-note-live — done (0fb7adb)
 - What exists: evals/agent-v6b complete (3 Gemini runs, judged), note-replay counts (fires in 3 of 21, 2 grew after it), compiler fix for keyframes at the reel's end (`clipEnd()` in src/compile.js, D-057) and its warning, test in test/compile.test.js.
 - Result: all three runs end on the whole scene, no warnings; judge login 3.67 (v6: 2), steps 4, progress 2.67 (the low score was the keyframe fault). Spend $0.17.
@@ -68,7 +73,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-22/03-phase22-gate — done (d47a631)
 - What exists: report docs/reports/2026-12-17-phase-22.md, 0.23.0, phase-23 step files (live re-runs with the note, gate).
 - Next step will use: tools/agent-eval.mjs `--plain --dir evals/agent-v6b`, tools/agent-judge.mjs. Open: 01 needs OpenRouter credit (owner). Left: none.
-
-### phase-22/02-note-threshold — skipped (48dd0c1)
-- Why: 01's replay shows no misfire and no miss (fires in 2 of 19 runs, both on a scene shrunk to a test); threshold stays, D-056.
-- Next step will use: report numbers from bench/AGENT.md and 01's counts. Left: none.
