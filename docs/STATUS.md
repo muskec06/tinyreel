@@ -79,7 +79,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-rate-option](steps/phase-55/01-rate-option.md) | done | b39567c |
-| [02-rate-measure](steps/phase-55/02-rate-measure.md) | done | HASH |
+| [02-rate-measure](steps/phase-55/02-rate-measure.md) | done | 6250525 |
 | [03-phase55-gate](steps/phase-55/03-phase55-gate.md) | pending | |
 
 ## Tried and rejected
@@ -92,7 +92,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-55/02-rate-measure — done (HASH)
+### phase-55/02-rate-measure — done (6250525)
 - What exists: SR = 22050 (D-071), SR_SMALL = 16000 for audio=small; bench/VOICE-FIDELITY.md "Sample rate" table (band error 16.2 → 2.7 dB, 8–11 kHz kept, 11.5 → 15.7 KB/s); gallery re-voiced with Piper at 22,050 Hz (deterministic, svg-check clean).
 - Explainers follow the file's rate (46 ms windows, 23 ms apart; spoken line updated); README codec notes, bench table (was stale since phase 53) and KB/s from tools.
 - Old 16 kHz files decode as before; voice reuse never crosses rates (key carries |16000).
