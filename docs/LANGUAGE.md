@@ -25,8 +25,8 @@ sub 0.2s..1.8s "Dark subtitles on light"
 
 ## Shapes: `kind id geometry [options]`
 
-Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round join=round`. A shape with `op=0` that a
-`fade`, `show` or `pulse` brings in loses its `op=` (with a note): the motion sets its opacity.
+Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round join=round`. `op=0` on a shape that a
+`fade`, `show`, `hide` or `pulse` brings in means "hidden until then" (with a note); other `op=` values multiply.
 
 ### rect
 `rect id x,y WxH`, `r=` rounds the corners.
@@ -129,7 +129,8 @@ move card 0s..1s from=0,60
 ## Motion: `kind id time [args] [options]`
 
 A motion holds its first value before its span and its last after it (`fade id 1s..2s` hides until 1 s).
-Motions on one id combine; `color` lines chain in time order. Easing: `ease=linear|in|out|inout|back`
+`fade`, `show` and `hide` lines on one id chain in time order: each goes from where the last one left the shape
+(a fade with `a..b` jumps to `a` first). `color` lines chain the same way; other motions combine. Easing: `ease=linear|in|out|inout|back`
 (move and scale default to `out`, the rest to `linear`).
 
 ### move
@@ -218,8 +219,8 @@ draw p 0s..1s
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JcZBDsIgFAXAPad4affkAxVlwQ3qIVDQogQIYOrxTeNqpoWQoCR9xYUgO25PO1MQZ6lRSx-hWeKaVTc2VExXRRCKsApB0IeGcHyVhrDQhEdMyeaSA_po5R3srBavjMEe_djsCXdXbSuf7PEqMf_LfHM7KqhzLjr7AQ)
 
 ### show, hide
-`show id 2s` and `hide id 2s` switch instantly. Several on one id are a state: the last switch wins, so
-`hide x 0s` then `show x 1s` shows x from 1 s.
+`show id 2s` and `hide id 2s` switch instantly. With other `fade`/`show`/`hide` lines on the same id
+they chain in time order, so `hide x 0s` then `show x 1s` shows x from 1 s.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=1.2

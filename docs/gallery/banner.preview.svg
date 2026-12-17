@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="system-ui, sans-serif" data-duration="7" data-poster="3.6">
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:7s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
-@keyframes k0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}100%{opacity:1}}
+@keyframes k0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
 @keyframes k1{0%{transform:translate(0px,20px)}0.000%{transform:translate(0px,20px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.000%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
-@keyframes k2{0%{opacity:0}5.714%{opacity:0}14.286%{opacity:1}100%{opacity:1}}
-@keyframes k3{0%{opacity:0}11.429%{opacity:0}20.000%{opacity:1}100%{opacity:1}}
+@keyframes k2{0%{opacity:0}5.714%{opacity:0}14.286%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes k3{0%{opacity:0}11.429%{opacity:0}20.000%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
 @keyframes k4{0%{transform:scale(0)}4.286%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1)}100%{transform:scale(1)}}
 @keyframes k5{0%{transform:scale(0)}7.143%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}12.857%{transform:scale(1)}100%{transform:scale(1)}}
 @keyframes k6{0%{transform:scale(0)}10.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}15.714%{transform:scale(1)}100%{transform:scale(1)}}
@@ -51,9 +51,6 @@
 @keyframes k47{0%{opacity:0.5}45.714%{opacity:0.5}48.714%{opacity:1}54.286%{opacity:0.5}54.286%{opacity:0.5}57.286%{opacity:1}62.857%{opacity:0.5}62.857%{opacity:0.5}65.857%{opacity:1}71.429%{opacity:0.5}71.429%{opacity:0.5}74.429%{opacity:1}80.000%{opacity:0.5}80.000%{opacity:0.5}83.000%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
 @keyframes k48{0%{opacity:0.5}45.714%{opacity:0.5}48.714%{opacity:1}54.286%{opacity:0.5}54.286%{opacity:0.5}57.286%{opacity:1}62.857%{opacity:0.5}62.857%{opacity:0.5}65.857%{opacity:1}71.429%{opacity:0.5}71.429%{opacity:0.5}74.429%{opacity:1}80.000%{opacity:0.5}80.000%{opacity:0.5}83.000%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
 @keyframes k49{0%{opacity:0.5}48.571%{opacity:0.5}51.571%{opacity:1}57.143%{opacity:0.5}57.143%{opacity:0.5}60.143%{opacity:1}65.714%{opacity:0.5}65.714%{opacity:0.5}68.714%{opacity:1}74.286%{opacity:0.5}74.286%{opacity:0.5}77.286%{opacity:1}82.857%{opacity:0.5}82.857%{opacity:0.5}85.857%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
-@keyframes k50{0%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
-@keyframes k51{0%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
-@keyframes k52{0%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
 @keyframes k53{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
 @keyframes k54{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
 @keyframes k55{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
@@ -87,9 +84,9 @@
 @keyframes k83{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
 @keyframes k84{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}</style>
 <rect width="1280" height="400" fill="#0b111d"/>
-<g id="logo"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k50"><text x="96" y="190" text-anchor="start" font-size="86" font-weight="700" fill="#e8eef7">tinyreel</text></g></g></g></g>
-<g id="tag"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k51"><text x="100" y="240" text-anchor="start" font-size="24" font-weight="400" fill="#8fa3bf">picture · motion · words · sound — one SVG</text></g></g></g>
-<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k52"><text x="100" y="282" text-anchor="start" font-size="18" font-weight="400" fill="#3cff9a">written by AI in a few hundred tokens</text></g></g></g>
+<g id="logo"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><text x="96" y="190" text-anchor="start" font-size="86" font-weight="700" fill="#e8eef7">tinyreel</text></g></g></g>
+<g id="tag"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k2"><text x="100" y="240" text-anchor="start" font-size="24" font-weight="400" fill="#8fa3bf">picture · motion · words · sound — one SVG</text></g></g>
+<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k3"><text x="100" y="282" text-anchor="start" font-size="18" font-weight="400" fill="#3cff9a">written by AI in a few hundred tokens</text></g></g>
 <g id="sq"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k11"><rect x="700" y="150" width="90" height="90" rx="14" fill="#2b6cff"/></g></g></g></g>
 <g id="ci"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k12"><circle cx="870" cy="195" r="46" fill="#ff8a3d"/></g></g></g></g>
 <g id="tr"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k13"><polygon points="966,240 1014,150 1062,240" fill="#c792ea" class="a" style="animation-name:k10"/></g></g></g>

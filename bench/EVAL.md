@@ -17,10 +17,10 @@ Regenerate with `node tools/eval.mjs --write`.
 | deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
 | deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
 | google--gemini-3.8-flash | 20/20 | 20 | 17 | 629 | 0.25 | $0.336 |
-| google--gemini-3.8-flash@v2 | 20/20 | 20 | 17 | 690 | 0.2 | $0.286 |
-| google--gemini-3.8-flash@v3 | 20/20 | 20 | 17 | 678 | 0.15 | $0.319 |
-| google--gemini-3.8-flash@v5 | 20/20 | 19 | 15 | 709 | 0.2 | $0.285 |
-| google--gemini-3.8-flash@v6 | 20/20 | 19 | 16 | 695 | 0.2 | $0.291 |
+| google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
+| google--gemini-3.8-flash@v3 | 20/20 | 20 | 18 | 678 | 0.1 | $0.319 |
+| google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.25 | $0.285 |
+| google--gemini-3.8-flash@v6 | 20/20 | 19 | 15 | 695 | 0.25 | $0.291 |
 | meta-llama--llama-4-maverick | 20/20 | 18 | 15 | 220 | 0.3 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.8 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
@@ -28,7 +28,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 18 | 416 | 0.1 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 19 | 370 | 0.05 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
-| qwen--qwen3.8-flash | 20/20 | 18 | 16 | 310 | 0.1 | $0.045 |
+| qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
@@ -43,7 +43,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic--claude-haiku-5.5 | 6/6 | 6 | 6 | 921 | 0 | $0.013 |
 | anthropic--claude-opus-5.5 | 6/6 | 6 | 6 | 2039 | 0 | $0.529 |
-| anthropic--claude-sonnet-5.5 | 6/6 | 6 | 6 | 2078 | 0 | $0.443 |
+| anthropic--claude-sonnet-5.5 | 6/6 | 6 | 5 | 2078 | 0.17 | $0.443 |
 | google--gemini-3.8-flash | 6/6 | 6 | 5 | 2368 | 0.33 | $0.175 |
 | openai--gpt-6.2-sol | 6/6 | 6 | 6 | 1693 | 0 | $0.114 |
 | qwen--qwen3.8-flash | 6/6 | 1 | 1 | 308 | 0 | $0.044 |
@@ -115,12 +115,13 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - google--gemini-3.8-flash/request: line 37: voice starts at 2.60s while line 30 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash/steps: line 43: voice starts at 5.00s while line 30 speaks until 5.67s; move it to 5.9s or later
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later
+- google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later
 - google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later
 - google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v3/steps: line 43: voice starts at 5.40s while line 38 speaks until 6.03s; move it to 6.2s or later
-- google--gemini-3.8-flash@v3/jingle: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.1s (poster=2.1)
+- google--gemini-3.8-flash@v5/hello: line 2: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later
 - google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later
 - google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"
@@ -130,6 +131,7 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - google--gemini-3.8-flash@v6/request: line 69: voice starts at 2.80s while line 65 speaks until 3.98s; move it to 4.2s or later
 - google--gemini-3.8-flash@v6/steps: line 45: voice starts at 4.00s while line 32 speaks until 4.95s; move it to 5.1s or later
 - google--gemini-3.8-flash@v6/timeline: line 52: voice starts at 2.80s while line 35 speaks until 3.32s; move it to 3.5s or later
+- google--gemini-3.8-flash@v6/outro: line 3: "glow" is never visible: op=0.1 multiplies its fades (up to 0.12), so it shows at most 1.2 %; drop op= or fade to 1
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
@@ -162,7 +164,6 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
-- qwen--qwen3.8-flash/jingle: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.6s (poster=2.6)
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer
@@ -175,6 +176,7 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - qwen--qwen3.8-flash@v5/request: line 40: voice starts at 4.30s while line 39 speaks until 4.95s; move it to 5.1s or later
 - qwen--qwen3.8-flash@v6/bars: no reel line in the answer
 - qwen--qwen3.8-flash@v6/ohm: no reel line in the answer
+- long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (in part "bars", which starts at 0s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer

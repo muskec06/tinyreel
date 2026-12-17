@@ -6,10 +6,8 @@
 @keyframes k2{0%{opacity:0}8.108%{opacity:0}13.514%{opacity:1}100%{opacity:1}}
 @keyframes k3{0%{transform:translate(0px,0px)}16.216%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}29.730%{transform:translate(-100px,-63px)}100%{transform:translate(-100px,-63px)}}
 @keyframes k4{0%{opacity:0}27.027%{opacity:0}32.432%{opacity:1}100%{opacity:1}}
-@keyframes k5{0%{opacity:0}0.000%{opacity:0}0.135%{opacity:0}100%{opacity:0}}
-@keyframes k6{0%{opacity:0}31.081%{opacity:0}31.095%{opacity:1}100%{opacity:1}}
+@keyframes k5{0%{opacity:0}0.000%{opacity:0}0.135%{opacity:0}31.081%{opacity:0}31.095%{opacity:1}33.784%{opacity:1}39.189%{opacity:0}100%{opacity:0}}
 @keyframes k7{0%{transform:scale(0.2)}31.081%{transform:scale(0.2);animation-timing-function:cubic-bezier(.2,.8,.2,1)}37.838%{transform:scale(2.2)}100%{transform:scale(2.2)}}
-@keyframes k8{0%{opacity:1}33.784%{opacity:1}39.189%{opacity:0}100%{opacity:0}}
 @keyframes k9{0%{fill:#2b6cff}31.081%{fill:#2b6cff}33.784%{fill:#1f4fd1}100%{fill:#1f4fd1}}
 @keyframes k10{0%{opacity:0}40.541%{opacity:0}44.595%{opacity:1}100%{opacity:1}}
 @keyframes k11{0%{transform:translate(0px,24px)}40.541%{transform:translate(0px,24px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}45.946%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
@@ -30,7 +28,7 @@
 <g id="c2b"><text x="278" y="166" text-anchor="start" font-size="13" font-weight="700" fill="#1a9e5c" class="a" style="animation-name:k14">running</text></g>
 <g id="btn"><rect x="268" y="250" width="104" height="34" rx="17" fill="#2b6cff" class="a" style="animation-name:k9"/></g>
 <g id="btnl"><text x="320" y="271" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Run check</text></g>
-<g id="ripple"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k8"><circle cx="320" cy="267" r="22" fill="#2b6cff" opacity="0.35"/></g></g></g></g></g>
+<g id="ripple"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k7"><circle cx="320" cy="267" r="22" fill="#2b6cff" opacity="0.35"/></g></g></g>
 <g id="finger"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k13"><circle cx="420" cy="330" r="14" fill="#11151c" opacity="0.25"/></g></g></g>
 <g id="toast"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k11"><rect x="264" y="190" width="112" height="40" rx="10" fill="#11151c"/></g></g></g>
 <g id="toastl"><text x="320" y="215" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">All 12 sensors OK</text></g>

@@ -27,6 +27,9 @@ Today's prompt (stagger row, `chart`, `part`, `sub=words`), four models on the 2
 ### v6 (phase-12/04)
 Same four models and settings as v5, prompt changed by one line (`color` lines chain), $0.46. Without warnings: v6 72 of 80 (Haiku 20, GPT-6.2 Sol 19, Qwen 17, Gemini 16); v5 re-scored with today's compiler 70. Mean tokens 423 → 426 (noise). What 01–03b changed shows in what models write: in the 76 compiling v6 answers, 6 chain colours on one shape, 13 put several show/hide lines on one id and 5 set `op=0` on a shape they fade in; under the phase-11 compiler the last two kinds stayed hidden when the hide came first. Over all earlier short answers, clean 414 → 420 of 474 from re-scoring alone. Remaining warnings are voice overlaps over 0.5 s (D-043).
 
+### Shapes that never show (phase-13/01)
+A per-shape check (never above 2 % opacity during the reel) found 26 saved answers right after phase 12. 22 were fades written as a sequence (`fade x 0s..2.6s 0..0`, then `fade x 2.7s..3.1s 0..1`, or a fade to 0 then `show`): each fade multiplied, so the first held x at 0. With fade/show/hide on one id as one timeline (D-048) 4 remain: three glows with `op=0.1` times a fade to 0.12 (about 1 %) and one 1-px placeholder. v6 clean 72 → 71 (one of those glows).
+
 ### Re-scored with the frame checks (phase-10/03)
 No new answers. Two checks came from the judge's findings (phase-9/03). Text past an edge: 23 of 523 compiling answers had it (99 texts, mostly titles at x = 24–92 left centred); every one fits when anchored at that side, so the compiler now does that with a note, and none is left as a warning. Empty poster frame: 10 answers (Qwen 7, Gemini 2, Haiku 1) and one agent run with no shapes; these are new warnings. Short briefs: clean 404 → 395 of 474 valid; long briefs: 30 → 30. tools/warning-counts.mjs counts each kind.
 

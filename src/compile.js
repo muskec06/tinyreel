@@ -67,39 +67,69 @@ function offFrame(ast, S, warnings, notes) {
 }
 
 /**
- * Warn when no shape can be seen at the poster frame (the still people see first, and the frame agents and judges look
- * at). Opacity and scale motions multiply as they do in the player; `type` text is empty before it starts.
+ * How much of each shape shows at time t, 0..1 in ast.objects order. Opacity and scale motions multiply as they do in
+ * the player, show/hide are a state, a part's window gates its shapes, `type` text is empty before it starts, and a
+ * shape inside a parent (`in=`) shows only as much as the parent; under 0.02 counts as gone.
  */
-function emptyPoster(ast, S, warnings, notes) {
-  const T = S.poster ?? S.dur * 0.5, byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), sw = switches(ast.motions);
-  if (!ast.objects.length) { warnings.push(`line ${S.ln}: the scene has no shapes, only sound and subtitles; add the picture the voice talks about`); return; }
-  const visible = (t) => {
+function showing(ast, chains) {
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
+  return (t) => {
     const at = (t0, t1, v0, v1) => (t <= t0 ? v0 : t >= t1 ? v1 : v0 + ((v1 - v0) * (t - t0)) / (t1 - t0)), level = {};
     for (const m of ast.motions) {
       let v = null;
       try {
-        if (m.kind === 'fade' || m.kind === 'scale') { const [t0, t1] = when(m.args[0], m.ln), [a0, a1] = levelOf(m.args[1], m.ln); v = at(t0, t1, a0, a1); }
-        else if (m.part) { const s0 = num(m.args[0], m.ln, 'time'); v = (t >= s0) === (m.kind === 'show') ? 1 : 0; }
+        if (m.kind === 'scale' || (m.kind === 'fade' && m.part)) { const [t0, t1] = when(m.args[0], m.ln), [a0, a1] = levelOf(m.args[1], m.ln); v = at(t0, t1, a0, a1); }
+        else if (m.part && (m.kind === 'show' || m.kind === 'hide')) { const s0 = num(m.args[0], m.ln, 'time'); v = (t >= s0) === (m.kind === 'show') ? 1 : 0; }
         else if (m.kind === 'type') { const [t0] = String(m.args[0]).includes('..') ? span(m.args[0], m.ln) : [num(m.args[0], m.ln, 'time')]; v = t > t0 ? 1 : 0; }
       } catch { /* the motion's own error is reported elsewhere */ }
       if (v !== null) level[m.id] = (level[m.id] ?? 1) * Math.abs(v);
     }
-    for (const [id, list] of Object.entries(sw)) { const ok = list.filter((x) => !Number.isNaN(x[0])); if (ok.length && !switchedOn(ok, t)) level[id] = 0; }
-    // how much of a shape shows: its own op= and motion level times its parent's; under 0.02 counts as gone
+    for (const [id, c] of Object.entries(chains)) level[id] = (level[id] ?? 1) * Math.abs(chainAt(c.pts, t));
     const seen = (o, depth = 0) => { const v = Math.min(1, o.kw.op === undefined ? 1 : +o.kw.op) * Math.min(1, level[o.id] ?? 1); return v <= 0.02 ? 0 : !o.kw.in || depth > 20 || !byId[o.kw.in] ? v : v * seen(byId[o.kw.in], depth + 1); };
-    return ast.objects.reduce((sum, o) => sum + seen(o), 0);
+    return ast.objects.map((o) => seen(o));
   };
+}
+
+/**
+ * Warn when no shape can be seen at the poster frame (the still people see first, and the frame agents and judges look
+ * at); without poster=, pick the fullest frame instead (D-045). Returns false when nothing shows at any time.
+ */
+function emptyPoster(ast, S, warnings, notes, shown) {
+  const T = S.poster ?? S.dur * 0.5;
+  if (!ast.objects.length) { warnings.push(`line ${S.ln}: the scene has no shapes, only sound and subtitles; add the picture the voice talks about`); return false; }
+  const visible = (t) => shown(t).reduce((a, b) => a + b, 0);
   // also just before the poster: a poster on a part boundary still shows the part that is ending
-  if (visible(T) || visible(Math.max(0, T - 0.05))) return;
+  if (visible(T) || visible(Math.max(0, T - 0.05))) return true;
   // the frame where the most shows (sum of shape levels) on a 0.1 s grid, ties nearest the middle (D-045)
   let best = null, most = 0;
   for (let i = 0; i <= Math.round(S.dur * 10); i++) {
     const t = i / 10, n = visible(t);
     if (n > most + 1e-9 || (Math.abs(n - most) <= 1e-9 && n && Math.abs(t - S.dur / 2) < Math.abs(best - S.dur / 2))) best = t, most = n;
   }
-  if (best === null) warnings.push(`line ${S.ln}: nothing is visible at any time: every shape is faded, hidden or scaled to 0 for the whole reel`);
+  if (best === null) { warnings.push(`line ${S.ln}: nothing is visible at any time: every shape is faded, hidden or scaled to 0 for the whole reel`); return false; }
   else if (S.poster === null) { S.poster = best; notes.push(`line ${S.ln}: nothing is visible at the middle frame (${+T.toFixed(2)}s), so the poster is ${best}s, when the most shapes are on screen (set poster= to choose)`); }
   else warnings.push(`line ${S.ln}: nothing is visible at the poster frame (${+T.toFixed(2)}s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at ${best}s (poster=${best})`);
+  return true;
+}
+
+/** Warn about each shape that never shows during the reel (a parent that never shows is named once, not its children). */
+function neverSeen(ast, S, warnings, shown, chains) {
+  const times = new Set();
+  for (let i = 0; i <= Math.round(S.dur * 10); i++) times.add(i / 10);
+  // a switch or fade can show a shape for less than the grid step: look just after every motion edge too
+  for (const m of ast.motions) for (const x of String(m.args[0] ?? '').split('..')) { const t = parseFloat(x); if (t >= 0 && t <= S.dur) times.add(t + 0.01); }
+  const most = ast.objects.map(() => 0);
+  for (const t of times) shown(t).forEach((v, i) => { if (v > most[i]) most[i] = v; });
+  const never = new Set(ast.objects.filter((o, i) => !most[i]).map((o) => o.id));
+  for (const o of ast.objects) {
+    if (!never.has(o.id) || never.has(o.kw.in)) continue;
+    const own = ast.motions.filter((m) => m.id === o.id && !m.part && ['fade', 'scale', 'show', 'hide', 'type'].includes(m.kind)).map((m) => m.ln);
+    const top = chains[o.id] ? Math.max(...chains[o.id].pts.map((p) => p[1])) : 1;
+    if (o.kw.op !== undefined && +o.kw.op > 0.02 && top < 1 && +o.kw.op * top <= 0.02) warnings.push(`line ${o.ln}: "${o.id}" is never visible: op=${o.kw.op} multiplies its fades (up to ${top}), so it shows at most ${+(100 * o.kw.op * top).toFixed(1)} %; drop op= or fade to 1`);
+    else if (o.kw.op !== undefined && +o.kw.op <= 0.02) warnings.push(`line ${o.ln}: "${o.id}" is never visible: it has op=${o.kw.op} and nothing fades it in; remove op= or add a fade`);
+    else if (own.length) warnings.push(`line ${o.ln}: "${o.id}" is never visible: line${own.length > 1 ? 's' : ''} ${own.join(', ')} keep${own.length > 1 ? '' : 's'} it at 0 for the whole reel`);
+    else warnings.push(`line ${o.ln}: "${o.id}" is never visible during the reel`);
+  }
 }
 
 /** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
@@ -214,20 +244,51 @@ function motionCss(m, name, D, obj = {}) {
   }
 }
 
-/** The show/hide switches of each id in time order (a later line wins at the same time): [[t, on], ...] (D-046). */
-function switches(motions) {
-  const out = {};
-  motions.forEach((m, i) => {
-    if ((m.kind !== 'show' && m.kind !== 'hide') || m.part) return; // a part's own window stays a separate gate
-    let t = NaN;
-    try { t = num(m.args[0], m.ln, 'time'); } catch { /* reported by motionCss */ }
-    (out[m.id] ||= []).push([t, m.kind === 'show', i]);
-  });
-  for (const l of Object.values(out)) l.sort((a, b) => a[0] - b[0] || a[2] - b[2]);
+/**
+ * The fade, show and hide lines of each id as one opacity timeline in time order (D-048): a line starts from the value
+ * before it unless it names one (`fade a 1s..2s 0..1`), a different value is a jump at its start, and op=0 on the
+ * shape means "hidden until the first line". A part's own window is not part of it (it stays a separate gate).
+ * Returns id -> { pts: [[t, value, ease?], ...], first: index of its first motion, n: lines, op0 }.
+ */
+function opacityChains(ast, warnings) {
+  const lists = {}, out = {}, byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
+  ast.motions.forEach((m, i) => { if ((m.kind === 'fade' || m.kind === 'show' || m.kind === 'hide') && !m.part) (lists[m.id] ||= []).push([m, i]); });
+  for (const [id, list] of Object.entries(lists)) {
+    const o = byId[id], op0 = !!o && o.kw.op !== undefined && +o.kw.op <= 0.02;
+    const rows = list.map(([m, i]) => {
+      const { args: a, ln, kw } = m, fade = m.kind === 'fade';
+      const [t0, t1] = fade ? when(a[0], ln) : ((t) => [t, t + 0.001])(num(a[0], ln, 'time'));
+      const ease = fade ? EASE[kw.ease ?? 'linear'] : 'linear';
+      if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}" (${Object.keys(EASE).join(', ')})`);
+      // a fade with one value, show and hide go from wherever the shape is; a fade with "a..b" (or none: 0..1) names its start
+      const named = fade && (a[1] === undefined || String(a[1]).includes('..'));
+      const [v0, v1] = fade ? level(a[1], ln) : m.kind === 'show' ? [0, 1] : [1, 0];
+      return { m, i, t0, t1, v0, v1, named, ease };
+    }).sort((x, y) => x.t0 - y.t0 || (x.t1 - x.t0 > 0.002) - (y.t1 - y.t0 > 0.002) || x.i - y.i); // at one time, switches first
+    const pts = [];
+    let cur = op0 ? 0 : null, end = -Infinity, endLn = 0;
+    for (const r of rows) {
+      let { t0, t1 } = r;
+      if (t0 < end - 1e-6) {
+        // a line right after an instant one (show x 1s, fade x 1s..2s) is not an overlap; it just starts 1 ms later
+        if (t0 < end - 0.005) warnings.push(`line ${r.m.ln}: this ${r.m.kind} starts at ${t0}s while line ${endLn} is still fading "${id}" until ${end}s; start it later`);
+        t1 = Math.max(t1, end + 0.001) + (end - t0); t0 = end;
+      }
+      const from = r.named ? r.v0 : cur ?? (r.m.kind === 'show' ? 0 : 1);
+      if (cur !== null && Math.abs(from - cur) > 1e-9) pts.push([t0, cur], [t0 + 0.001, from, r.ease], [Math.max(t1, t0 + 0.002), r.v1]);
+      else pts.push([t0, from, r.ease], [t1, r.v1]);
+      cur = r.v1; end = pts[pts.length - 1][0]; endLn = r.m.ln;
+    }
+    out[id] = { pts, first: rows[0].i, n: rows.length, op0 };
+  }
   return out;
 }
-/** Shown or not at time t: before the first switch, the opposite of it. */
-const switchedOn = (list, t) => list.reduce((on, [s, v]) => (t >= s ? v : on), !list[0][1]);
+/** Value of a chain's points at time t (straight lines between points; easing is ignored here). */
+const chainAt = (pts, t) => {
+  if (t <= pts[0][0]) return pts[0][1];
+  for (let k = 1; k < pts.length; k++) if (t <= pts[k][0]) { const [a, va] = pts[k - 1], [b, vb] = pts[k]; return b - a < 1e-9 ? vb : va + ((vb - va) * (t - a)) / (b - a); }
+  return pts[pts.length - 1][1];
+};
 
 /** Points of several `color` motions on one id and property: each starts from the color before it unless it names one. */
 function colorChain(list, obj, warnings) {
@@ -390,19 +451,17 @@ async function compileOnce(src, opts = {}) {
     const segs = colorChain(list, byId[list[0].id], warnings);
     list.forEach((m, i) => chained.set(m, i === 0 ? segs : null));
   }
-  // several show/hide lines on one id are one state: the last switch wins (D-046)
-  const sw = switches(ast.motions), firstSwitch = new Map();
-  for (const list of Object.values(sw)) if (list.length > 1) firstSwitch.set(ast.motions[list[0][2]], list);
   const notes = [];
-  // op=0 on a shape that a fade, show or pulse brings in means "start hidden"; the motion already does that, and op=0
-  // would multiply with it and keep the shape hidden for the whole reel (D-047)
-  const fadesIn = (m) => { try { const [a, b] = level(m.args[1], m.ln); return b > a; } catch { return false; } };
+  // fade, show and hide lines on one id are one opacity timeline (D-048); op=0 on the shape means "hidden until the
+  // first of them" (or until a pulse), not a factor that keeps it hidden for the whole reel (D-047)
+  const chains = opacityChains(ast, warnings);
   for (const o of ast.objects) if (o.kw.op !== undefined && +o.kw.op <= 0.02) {
-    const m = ast.motions.find((x) => x.id === o.id && !x.part && (x.kind === 'show' || x.kind === 'pulse' || (x.kind === 'fade' && fadesIn(x))));
-    if (m) { notes.push(`line ${o.ln}: "${o.id}" has op=${o.kw.op} and line ${m.ln} brings it in, so op= is dropped (the ${m.kind} sets its opacity)`); delete o.kw.op; }
+    const c = chains[o.id], m = c ? ast.motions[c.first] : ast.motions.find((x) => x.id === o.id && x.kind === 'pulse');
+    if (m) { notes.push(`line ${o.ln}: "${o.id}" has op=${o.kw.op}, so it is hidden until line ${m.ln} (${m.kind} at ${parseFloat(m.args[0])}s) brings it in`); delete o.kw.op; }
   }
   offFrame(ast, S, warnings, notes);
-  emptyPoster(ast, S, warnings, notes);
+  const shown = showing(ast, chains);
+  if (emptyPoster(ast, S, warnings, notes, shown)) neverSeen(ast, S, warnings, shown, chains);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
     if (m.kind === 'type') {
@@ -411,17 +470,9 @@ async function compileOnce(src, opts = {}) {
       css.push(...typed[m.id].css);
       return;
     }
-    if ((m.kind === 'show' || m.kind === 'hide') && !m.part && sw[m.id]?.length > 1) {
-      const list = firstSwitch.get(m);
-      if (!list) return;
-      const pts = [];
-      let on = !list[0][1];
-      for (const [t, v, j] of list) {
-        if (Number.isNaN(t)) num(ast.motions[j].args[0], ast.motions[j].ln, 'time');
-        if (v !== on) pts.push([t, on ? 1 : 0], [t + 0.001, v ? 1 : 0]), on = v;
-      }
-      css.push(kf(name, 'opacity', pts, D));
-      (wraps[m.id] ||= []).push({ name });
+    const c = (m.kind === 'fade' || m.kind === 'show' || m.kind === 'hide') && !m.part ? chains[m.id] : null;
+    if (c && (c.n > 1 || c.op0)) {
+      if (c.first === i) css.push(chainCss(name, 'opacity', c.pts, D)), (wraps[m.id] ||= []).push({ name });
       return;
     }
     if (chained.has(m)) {

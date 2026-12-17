@@ -18,3 +18,7 @@
 ### phase-12/03-voice-timing — done (e54928b)
 - What exists: `voiceTimes(r)` (src/compile.js, exported); `compile()` returns `voices` [{ln,t0,t1,part?}] part-local; CLI build, MCP build and check print `voice times: line 3 0.50–4.04 s · …` only when a voice warning fires.
 - AGENTS.md step 4 mentions it. Test in test/mcp.test.js. Left: none.
+
+### phase-12/03b-op-zero — done (a9e6a07)
+- What exists: compileOnce drops `op=0` from a shape that its own fade-in, show or pulse brings in, with a note (D-047). 100 shapes in 28 of 487 answers were invisible; empty-poster answers 5 → 4.
+- Gallery byte-identical. Left: none.

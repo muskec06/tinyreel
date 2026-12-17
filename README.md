@@ -111,20 +111,20 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,562 | 4.6× | 62.2 KB |
-| app-tap | 764 | 2,160 | 2.8× | 48.3 KB |
+| agent-edit | 773 | 3,474 | 4.5× | 62.0 KB |
+| app-tap | 764 | 2,072 | 2.7× | 48.0 KB |
 | data-story | 407 | 1,975 | 4.9× | 52.3 KB |
 | greeting | 371 | 1,261 | 3.4× | 39.9 KB |
 | hello | 579 | 2,063 | 3.6× | 60.5 KB |
 | jingle | 679 | 2,248 | 3.3× | 54.7 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 55.4 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,642 | 8.9× | 212.4 KB |
-| request-flow | 514 | 2,461 | 4.8× | 60.8 KB |
-| **total** | **6,369** | **32,024** | **5.0×** | |
+| request-flow | 514 | 2,373 | 4.6× | 60.6 KB |
+| **total** | **6,369** | **31,672** | **5.0×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
-**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. Long videos (six 30–50 s briefs): Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash wrote 30 of 30 that compile, all in `part`s, 29 without warnings now that the compiler moves voices that start up to 0.5 s early. The compiler also anchors titles models place at a margin but leave centred, which cut them off: 99 texts in 23 saved answers, among them most of GPT-6.2 Sol's long videos. With today's prompt (one motion line for many shapes, charts, parts), four models wrote 6 % fewer tokens a scene (450 → 423; Claude Haiku 5.5: 19 of 20 without warnings). Reading saved answers found three silent mistakes that compiled but showed the wrong picture; the compiler now reads them as meant: `hide x 0s` then `show x 1s` kept x hidden (45 of 485 answers), `op=0` plus a fade-in kept the shape hidden (100 shapes in 28 answers), and a second `color` overrode the first (6). A fresh run of the same four models (v6): 72 of 80 without warnings. All runs: $8.11 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`. What the compiler still warns about, by kind (voice overlaps over 0.5 s are most of it): [`bench/WARNINGS.md`](bench/WARNINGS.md).
+**Do models get it right?** Eight models each wrote 20 scenes from one-line briefs, given only [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) (one pass, temperature 0): 154 of 160 answers compile (with the current compiler), all 20 for Claude Haiku/Sonnet/Opus 5.5 and GPT-6.2 Sol. Telling models that a spoken word takes about 0.4 s cut warnings from 77 to 41, and those four models' warning-free answers went from 63 to 73 of 80. The compiler now also accepts forms models often write (`fade id 1s 0`, `color id 1s #f00`); with that and more room to think, Qwen 3.8 Flash went from 15 to 20 of 20. Long videos (six 30–50 s briefs): Claude Haiku/Sonnet/Opus 5.5, GPT-6.2 Sol and Gemini 3.8 Flash wrote 30 of 30 that compile, all in `part`s, 29 without warnings now that the compiler moves voices that start up to 0.5 s early. The compiler also anchors titles models place at a margin but leave centred, which cut them off: 99 texts in 23 saved answers, among them most of GPT-6.2 Sol's long videos. With today's prompt (one motion line for many shapes, charts, parts), four models wrote 6 % fewer tokens a scene (450 → 423; Claude Haiku 5.5: 19 of 20 without warnings). Reading saved answers found three silent mistakes that compiled but showed the wrong picture; the compiler now reads them as meant: `hide x 0s` then `show x 1s` kept x hidden (45 of 485 answers), `op=0` plus a fade-in kept the shape hidden (100 shapes in 28 answers), a second `color` overrode the first (6), and a first `fade x 0s..1s 0..0` held x at 0 after a later fade (22). `fade`, `show` and `hide` on one shape are now one timeline, and a shape that never shows is a warning (4 answers left). A fresh run of the same four models (v6): 71 of 80 without warnings. All runs: $8.11 through OpenRouter. Answers and scores: [`bench/EVAL.md`](bench/EVAL.md), `node tools/eval.mjs`. What the compiler still warns about, by kind (voice overlaps over 0.5 s are most of it): [`bench/WARNINGS.md`](bench/WARNINGS.md).
 
 Tokenizer o200k_base. The whole language guide, [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md), is about 1,300 tokens and is read once per conversation. Reproduce: `npm run bench`.
 

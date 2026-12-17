@@ -177,10 +177,30 @@ test('show and hide on one id are a state: the last switch wins; a part window s
   assert.deepEqual(p.warnings, []);
 });
 
-test('op=0 on a shape that is faded, shown or pulsed in is dropped with a note', async () => {
-  const r = await compile('reel 320x180 4s\nrect a 0,0 10x10 op=0\nrect b 0,0 10x10 op=0\ntext c 160,90 "Hi" op=0\nfade a 1s..2s\nfade b 1s..2s 1..0\nshow c 2s', { voice: null });
-  assert.deepEqual(r.notes, ['line 2: "a" has op=0 and line 5 brings it in, so op= is dropped (the fade sets its opacity)', 'line 4: "c" has op=0 and line 7 brings it in, so op= is dropped (the show sets its opacity)']);
-  assert.equal((r.svg.match(/opacity="0"/g) || []).length, 1); // b: a fade out from op=0 is left as written
+test('op=0 means hidden until the first fade or show; fades on one id are one timeline', async () => {
+  const r = await compile('reel 320x180 4s\nrect a 0,0 10x10 op=0\nrect b 0,0 10x10 op=0\ntext c 160,90 "Hi" op=0\nfade a 1s..2s\nfade b 1s..2s 0.8..0\nshow c 2s', { voice: null });
+  assert.deepEqual(r.notes, ['line 2: "a" has op=0, so it is hidden until line 5 (fade at 1s) brings it in', 'line 3: "b" has op=0, so it is hidden until line 6 (fade at 1s) brings it in', 'line 4: "c" has op=0, so it is hidden until line 7 (show at 2s) brings it in']);
+  assert.doesNotMatch(r.svg, /opacity="0"/);
+  assert.match(r.svg, /@keyframes k1\{0%\{opacity:0\}25\.000%\{opacity:0\}25\.025%\{opacity:0\.8\}50\.000%\{opacity:0\}100%\{opacity:0\}\}/); // b: a jump to 0.8, then out
+  // "hide now, fade in later": the first fade no longer holds 0 for the whole reel
+  const seq = await compile('reel 320x180 4s\nrect v 0,0 10x10\nfade v 0s..0.1s 0\nfade v 1s..2s', { voice: null });
+  assert.match(seq.svg, /@keyframes k0\{0%\{opacity:1\}0\.000%\{opacity:1\}2\.500%\{opacity:0\}25\.000%\{opacity:0\}50\.000%\{opacity:1\}100%\{opacity:1\}\}/);
+  assert.deepEqual(seq.warnings, []);
+  const both = await compile('reel 320x180 4s\nrect v 0,0 10x10\nfade v 0s..0.01s 0..0\nshow v 2s\nhide v 3s', { voice: null });
+  assert.match(both.svg, /@keyframes k0\{0%\{opacity:0\}0\.000%\{opacity:0\}0\.250%\{opacity:0\}50\.000%\{opacity:0\}50\.025%\{opacity:1\}75\.000%\{opacity:1\}75\.025%\{opacity:0\}100%\{opacity:0\}\}/);
+  const lap = await compile('reel 320x180 4s\nrect v 0,0 10x10\nfade v 0s..2s\nfade v 1s..3s 1..0', { voice: null });
+  assert.match(lap.warnings[0], /^line 4: this fade starts at 1s while line 3 is still fading "v" until 2s/);
+});
+
+test('a shape that is never visible is a warning (its parent is named, not its children)', async () => {
+  const w = (await compile('reel 320x180 4s\nrect a 0,0 10x10\nrect h 0,0 10x10 op=0\nrect k 0,0 5x5 in=h\nrect g 0,0 10x10 op=0.1\nfade g 0s..1s 0..0.1\nrect z 0,0 10x10\nfade z 0s..1s 0..0', { voice: null })).warnings;
+  assert.deepEqual(w, [
+    'line 3: "h" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade',
+    'line 5: "g" is never visible: op=0.1 multiplies its fades (up to 0.1), so it shows at most 1 %; drop op= or fade to 1',
+    'line 7: "z" is never visible: line 8 keeps it at 0 for the whole reel',
+  ]);
+  // a show for 0.05 s between grid steps still counts as seen
+  assert.deepEqual((await compile('reel 320x180 2s\nrect a 0,0 10x10\nrect b 0,0 10x10\nhide b 0s\nshow b 1.02s\nhide b 1.07s', { voice: null })).warnings, []);
 });
 
 test('an empty poster frame is a warning; a poster on a part boundary is not', async () => {
@@ -191,7 +211,7 @@ test('an empty poster frame is a warning; a poster on a part boundary is not', a
   assert.match(pick.svg, /data-poster="0.8"/);
   assert.deepEqual(pick.warnings, []);
   assert.match(pick.notes[0], /^line 1: nothing is visible at the middle frame \(2s\), so the poster is 0.8s/);
-  assert.match((await compile('reel 320x180 2s\nrect a 0,0 10x10\nhide a 0s', { voice: null })).warnings[0], /nothing is visible at any time/);
+  assert.match((await compile('reel 320x180 2s\nrect a 0,0 10x10 op=0', { voice: null })).warnings[0], /nothing is visible at any time/);
   assert.match((await w('reel 320x180 4s\nsay 0.5s "Only a voice."'))[0], /no shapes, only sound and subtitles/);
   assert.deepEqual(await w('reel 320x180 4s poster=3\nrect a 0,0 10x10\nfade a 2s..3s'), []);
   assert.deepEqual(await w('reel 320x180 auto poster=2\npart 2s one\nrect a 0,0 10x10\npart 2s two in=fade\nrect b 0,0 10x10'), []);

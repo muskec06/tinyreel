@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-13/01-never-seen](steps/phase-13/01-never-seen.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-13/02-say-after](steps/phase-13/02-say-after.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12
 
 ## Phases
@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-never-seen](steps/phase-13/01-never-seen.md) | pending | |
+| [01-never-seen](steps/phase-13/01-never-seen.md) | done | HASH |
 | [02-say-after](steps/phase-13/02-say-after.md) | pending | |
 | [03-eval-v7](steps/phase-13/03-eval-v7.md) | pending | |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
@@ -55,6 +55,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-13/01-never-seen — done (HASH)
+- What exists: `showing(ast, chains)` per-shape levels; `neverSeen()` warning (kind `never-seen` in warning-counts); `opacityChains()` makes fade/show/hide on one id one timeline (D-048, replaces D-046/D-047); parse marks part transition fades `part: true`.
+- Result: never-seen 26 → 4 answers, empty poster 4 → 2; gallery bytes changed (one animation less per fade-in/out shape), stills match. Prompt line 40 rewritten (1,299 tokens).
+- Left: none.
+
 ### phase-12/05-phase12-gate — done (05e1497)
 - What exists: report docs/reports/2026-12-17-phase-12.md, 0.13.0, phase-13 step files (never-seen, say-after, eval-v7, gate).
 - Next step will use: emptyPoster's level model (src/compile.js) for a per-shape check. Open: release (owner, last).
@@ -62,7 +67,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-12/04-eval-v6 — done (4fc3fac)
 - What exists: evals/responses/*@v6 (4 models × 20), bench/EVAL.md and WARNINGS.md regenerated, NOTES v6, README eval paragraph (three silent traps, v6 72/80, total $8.11).
 - Result: v6 72 of 80 clean vs v5 re-scored 70; tokens 423 → 426 (noise). Spend $0.46. Left: none.
-
-### phase-12/03b-op-zero — done (a9e6a07)
-- What exists: compileOnce drops `op=0` from a shape that its own fade-in, show or pulse brings in, with a note (D-047). 100 shapes in 28 of 487 answers were invisible; empty-poster answers 5 → 4.
-- Gallery byte-identical. Left: none.

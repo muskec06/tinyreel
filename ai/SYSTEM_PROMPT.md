@@ -37,8 +37,7 @@ Later lines draw on top. Paint: `fill= stroke= width= op=(opacity) dash=4,6 cap=
 | `show id 2s` / `hide id 2s` | instant |
 | `type id 1s..3s cursor` | letter by letter, once per id |
 Easing: `ease=linear|in|out|inout|back` (move/scale default `out`).
-A motion holds its first value before its span (`fade id 1s..2s` hides until 1 s).
-Motions on one id combine; `color` lines chain in time order.
+A motion holds its first value before its span (`fade id 1s..2s` hides until 1 s). `fade show hide` on one id chain by time, like `color`.
 
 ## Sound: `kind start args [vol=0..1]`
 | line | sound |

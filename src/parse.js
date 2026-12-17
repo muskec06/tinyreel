@@ -90,7 +90,7 @@ export function parse(src) {
   // `part … in=fade|slide|wipe`: the part's own shapes come in over 0.4 s (wipe: a cover in the background colour slides away)
   const closePart = () => {
     if (!part?.in) return;
-    const T = (a, b) => `${r6(part.t0 + a)}s..${r6(part.t0 + b)}s`, add = (kind, id, args, kw = {}) => motions.push({ kind, id, args, kw, ln: part.ln });
+    const T = (a, b) => `${r6(part.t0 + a)}s..${r6(part.t0 + b)}s`, add = (kind, id, args, kw = {}) => motions.push({ kind, id, args, kw, ln: part.ln, part: true });
     if (part.in === 'wipe') {
       const id = `_part${parts.length}_wipe`;
       if (ids.has(id)) throw new Error(`line ${part.ln}: id "${id}" is taken by the wipe`);

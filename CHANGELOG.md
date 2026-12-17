@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `fade`, `show` and `hide` lines on one id are one opacity timeline in time order (each goes from where the last left the shape), and `op=0` means "hidden until the first of them". This replaces the separate show/hide and op=0 rules of 0.13.0: a first `fade x 0s..1s 0..0` no longer holds x at 0 after a later fade or show (22 more saved answers). Part windows and part transitions stay separate.
+- New warning: a shape that is never visible during the reel, with the reason (op=0 and nothing brings it in, op= that multiplies its fades down to ~1 %, or the lines that keep it at 0). 4 saved answers have one.
+
 ## 0.13.0 — 2026-12-17 (Fewer warnings left)
 - Eval v6 (four models, 20 briefs, $0.46): 72 of 80 without warnings; earlier answers re-scored 414 → 420 of 474. evals/NOTES.md, bench/EVAL.md.
 - `op=0` on a shape that a `fade`, `show` or `pulse` brings in is dropped, with a note. `op=` multiplies with motions, so those shapes stayed hidden for the whole reel: 100 shapes in 28 of 487 saved answers.
