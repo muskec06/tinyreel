@@ -34,7 +34,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-edit-eval](steps/phase-16/01-edit-eval.md) | done | 183cd09 |
 | [02-edit-showcase](steps/phase-16/02-edit-showcase.md) | done | 87969db |
-| [03-phase16-gate](steps/phase-16/03-phase16-gate.md) | done | HASH |
+| [03-phase16-gate](steps/phase-16/03-phase16-gate.md) | done | b95e21d |
 
 ## Phase 17 — Edits that follow through
 
@@ -55,7 +55,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-16/03-phase16-gate — done (HASH)
+### phase-16/03-phase16-gate — done (b95e21d)
 - What exists: report docs/reports/2026-12-17-phase-16.md, 0.17.0, phase-17 step files (edit judge, follow-up fix if one cause dominates, gate).
 - Next step will use: tools/agent-judge.mjs (vision call, cost), tools/poster-stills.mjs, tools/edit-eval.mjs `scoreAll()`, evals/edits/.
 - Left: none.
