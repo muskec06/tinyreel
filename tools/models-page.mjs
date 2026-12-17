@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
-// docs/MODELS.md: what four models wrote in one pass for each of the 20 short briefs (eval v7), every answer shown,
+// docs/MODELS.md: what four models wrote in one pass for each of the 20 short briefs (eval v8), every answer shown,
 // none picked by hand. Each cell is a still at the scene's poster frame (rendered in Pages CI to media/models/, never
 // committed), its .reel tokens, its warnings and a playground link with the scene in it. Compiled with lint: true
 // (no sound is encoded; the picture is the same).
@@ -17,7 +17,7 @@ import { loadBriefs, extractReel, modelDir } from './eval.mjs';
 import { shareLink } from './share.mjs';
 import { posterStills } from './poster-stills.mjs';
 
-const TAG = 'v7';
+const TAG = 'v8';
 const MODELS = [['anthropic/claude-haiku-5.5', 'Claude Haiku 5.5'], ['openai/gpt-6.2-sol', 'GPT-6.2 Sol'], ['google/gemini-3.8-flash', 'Gemini 3.8 Flash'], ['qwen/qwen3.8-flash', 'Qwen 3.8 Flash']];
 const MEDIA = 'https://muskec06.github.io/tinyreel/media/models';
 const enc = getEncoding('o200k_base');

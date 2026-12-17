@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs/MODELS.md shows the v8 answers (77 stills); README names v6, v7 and v8 clean counts, checked by tools/readme-numbers.mjs.
 - Eval v8 with the prompt after phase 17 ($0.44): 77 of 80 compile, 73 without warnings (v7: 78, 72); 427 tokens per scene (431). README pattern counts and spend ($9.79) follow the new answers.
 
 ## 0.18.0 — 2026-12-17 (Edits that follow through)
