@@ -65,7 +65,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | 16ae349 |
-| [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | done | HASH |
+| [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | done | e2bfbdf |
 | [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -80,7 +80,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-41/02-mcp-docs — done (HASH)
+### phase-41/02-mcp-docs — done (e2bfbdf)
 - What exists: README's MCP paragraph says build names the screen-reader title and render writes MP4 + .vtt; `tinyreel_render`'s description adds "plus its subtitles as .vtt" (7 words). AGENTS.md uses the CLI, already updated in phase 40.
 - Next step will use: the phase-41 commits for the report. Left: none.
 
