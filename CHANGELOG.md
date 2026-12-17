@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Gallery: countdown is narrated (its four voices were silent since it was added: built without a voice engine).
+- `tools/speech-sweep.mjs` (bench/SPEECH-SWEEP.md): speech preset bytes against quality on fresh Piper voices; nothing saves 15 % within 0.2 dB of today's error (best: 9 %).
 
 ## 0.46.0 — 2026-12-17 (A smaller player)
 - The player is embedded without its comment lines and indentation: 8.3 → 7.5 KB in every SVG, same behaviour (gallery rebuilt).
