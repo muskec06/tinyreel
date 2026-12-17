@@ -55,7 +55,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-loop-number](steps/phase-37/01-loop-number.md) | done | 84b83e0 |
 | [02-models-v13](steps/phase-37/02-models-v13.md) | done | cee29b0 |
-| [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | done | HASH |
+| [03-phase37-gate](steps/phase-37/03-phase37-gate.md) | done | 6a1943b |
 
 ## Phase 38 — Readable without eyes
 
@@ -77,7 +77,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-37/03-phase37-gate — done (HASH)
+### phase-37/03-phase37-gate — done (6a1943b)
 - What exists: report docs/reports/2026-12-17-phase-37.md, 0.38.0, phase-38 step files (title, description and roles in the SVG; the player from the keyboard; gate).
 - Next step will use: the root `<svg>` writer in src/compile.js, `reel` options in src/parse.js, voice lines (ast.sounds). Left: none.
 
