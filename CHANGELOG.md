@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/svg-check.mjs` fails on a gallery voice with no sound (`frames="0"`); the old countdown would have failed with all four lines.
 
 ## 0.47.0 — 2026-12-17 (Smaller voices)
 - Gallery: countdown is narrated (its four voices were silent since it was added: built without a voice engine).

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-47/01-silent-check](steps/phase-47/01-silent-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-47/02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46
 
 ## Phases
@@ -70,7 +70,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-silent-check](steps/phase-47/01-silent-check.md) | pending | |
+| [01-silent-check](steps/phase-47/01-silent-check.md) | done | HASH |
 | [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | pending | |
 | [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | pending | |
 
@@ -86,6 +86,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-47/01-silent-check — done (HASH)
+- What exists: `silentVoices(svg)` in tools/svg-check.mjs; the gallery check fails on any non-preview SVG with a silent voice and says to rebuild with TINYREEL_PIPER_MODEL. Today's gallery: 0; the phase-31 countdown: 4. Test in eval.test.js.
+- Next step will use: tools/build-gallery.mjs (`selectVoice`, `reuse`, `kept`), so a new line with no engine stops the build. Left: none.
+
 ### phase-46/03-phase46-gate — done (3283794)
 - What exists: report docs/reports/2026-12-17-phase-46.md, 0.47.0, phase-47 step files (svg-check fails on silent gallery voices; the gallery build refuses to write them; gate).
 - Next step will use: tools/svg-check.mjs (gallery loop, a11yMissing as the pattern), `<track kind="voice" … frames="N">`. Left: none.
@@ -93,8 +97,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-46/02-speech-preset — done (1cd2a43)
 - What exists: no encoder change: PRESETS.speech stays (D-068, "Tried and rejected"); bench/SPEECH-SWEEP.md is the record.
 - Next step will use: the phase-46 gate. Open: smaller voices would need a codec change (e.g. band-limited coefficients), not a preset. Left: none.
-
-### phase-46/01-speech-sweep — done (ef1dd3d)
-- What exists: tools/speech-sweep.mjs → bench/SPEECH-SWEEP.md: voice lines of hello, countdown, passwords, greeting spoken fresh by Piper, 15 kMax/relDb points. Mark (set first): ≤ 0.2 dB over today's 6.25 dB. Within it the best saves 9 % (kMax 24, relDb -28); ≥ 15 % costs 0.4 dB+.
-- Found on the way: gallery countdown had four silent voices (frames=0, built without an engine in phase 31); rebuilt with Piper. Decoded gallery voices are no fair source (error flat in kMax).
-- Run: TINYREEL_PIPER_MODEL=<scratch>/piper/en_US-ljspeech-medium.onnx (pip piper-tts; model from rhasspy/piper-voices). Next step will use: the table; 02 should record "not changed". Left: none.

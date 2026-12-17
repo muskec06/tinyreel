@@ -26,6 +26,11 @@ export function a11yMissing(svg, preview = false) {
 }
 
 /** The first tag in an SVG that repeats an attribute, as [attribute, tag], or null. Player and styles are skipped. */
+/** Voice lines of a compiled SVG that carry no sound (frames="0"): their text, empty when every voice speaks. */
+export function silentVoices(svg) {
+  return [...svg.matchAll(/<track [^>]*>/g)].map((m) => m[0]).filter((t) => /\bkind="voice"/.test(t) && /\bframes="0"/.test(t)).map((t) => (/\btext="([^"]*)"/.exec(t) || [])[1] ?? '?');
+}
+
 export function repeatedAttribute(svg) {
   const body = svg.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/g, '');
   for (const m of body.matchAll(/<[a-zA-Z][^<>]*>/g)) {
@@ -53,10 +58,13 @@ if (process.argv[1] && process.argv[1].endsWith('svg-check.mjs')) {
   }
   const gallery = readdirSync('docs/gallery').filter((f) => f.endsWith('.svg'));
   for (const f of gallery) {
-    const m = a11yMissing(readFileSync(join('docs/gallery', f), 'utf8'), f.includes('.preview.'));
+    const svg = readFileSync(join('docs/gallery', f), 'utf8'), m = a11yMissing(svg, f.includes('.preview.'));
     if (m.length) bad.push(`docs/gallery/${f}: no ${m.join(', no ')}`);
+    // a gallery voice without sound ships silent narration (countdown did, phases 31-46): rebuild it with Piper
+    const quiet = f.includes('.preview.') ? [] : silentVoices(svg);
+    if (quiet.length) bad.push(`docs/gallery/${f}: ${quiet.length} silent voice(s), e.g. "${quiet[0]}": rebuild with TINYREEL_PIPER_MODEL set`);
   }
   for (const b of bad) console.log(b);
-  console.log(`svg: ${n} compiled scenes and ${gallery.length} gallery files checked, ${bad.length} problem(s) (repeated attributes; title, description, reduced motion)`);
+  console.log(`svg: ${n} compiled scenes and ${gallery.length} gallery files checked, ${bad.length} problem(s) (repeated attributes; title, description, reduced motion; silent voices)`);
   if (process.argv.includes('--check') && bad.length) process.exit(1);
 }

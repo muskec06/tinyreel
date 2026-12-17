@@ -74,3 +74,10 @@ test('prompt usage: a feature is found by its line, not by a word inside text', 
   const hit = FEATURES.filter(([, f]) => f(lines)).map(([n]) => n);
   assert.deepEqual(hit, ['scene: poster=', 'text', 'text anchor=', 'fade', 'stagger=', 'one motion, many ids (a,b)']);
 });
+
+test('svg-check: a voice line built without an engine is silent, and found', async () => {
+  const { silentVoices } = await import('../tools/svg-check.mjs'), { compile } = await import('../src/index.js');
+  const { svg } = await compile('reel 320x180 3s\nsay 0.2s "Nobody hears this."', { voice: null });
+  assert.deepEqual(silentVoices(svg), ['Nobody hears this.']);
+  assert.deepEqual(silentVoices(svg.replace(/frames="0"/, 'frames="12"')), []);
+});
