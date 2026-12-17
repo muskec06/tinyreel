@@ -47,7 +47,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-counter-count](steps/phase-24/01-counter-count.md) | done | 0ae2f3f |
-| [02-count-motion](steps/phase-24/02-count-motion.md) | done | HASH |
+| [02-count-motion](steps/phase-24/02-count-motion.md) | done | 960acb3 |
 | [03-phase24-gate](steps/phase-24/03-phase24-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -61,7 +61,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-24/02-count-motion — done (HASH)
+### phase-24/02-count-motion — done (960acb3)
 - What exists: `count id t0..t1 a..b [step=]` (`countMotion()` in src/compile.js: values as stacked tspans under a one-line clip, one steps() keyframe), prompt row (1,297 tokens), LANGUAGE.md section, playground help, data-story "+100%", test, D-058.
 - Result: one line replaces 74 answers' stacks of texts (3.2 % of answer tokens).
 - Next step will use: phase report; a later eval (live) would show whether models use `count`. Open: stacked texts at one place still not warned. Left: none.
