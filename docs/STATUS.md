@@ -52,7 +52,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | HASH |
+| [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | a2a40b3 |
 | [02-covers-fix](steps/phase-29/02-covers-fix.md) | pending | |
 | [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | pending | |
 
@@ -67,7 +67,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-29/01-covers-causes — done (HASH)
+### phase-29/01-covers-causes — done (a2a40b3)
 - What exists: tools/covers-causes.mjs (covers warnings by cause), evals/OVERLAP-NOTES.md "What is left": 70 warnings in 42 answers; largest group icon on centred text inside one moving parent (22 in 19).
 - Next step will use: `besideIcon()` in src/compile.js: let the fix through when icon and text move only with the same parents (21 of 25 stay inside).
 - Run: `node tools/covers-causes.mjs [--list icon-centred-in-moving-parent]`. Left: none.
