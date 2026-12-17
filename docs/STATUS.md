@@ -36,7 +36,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-eval-v8](steps/phase-18/01-eval-v8.md) | done | efd817c |
 | [02-newest-run](steps/phase-18/02-newest-run.md) | done | d2dd48f |
-| [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | done | HASH |
+| [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | done | d4fd634 |
 
 ## Phase 19 — Shapes on top of words
 
@@ -57,7 +57,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-18/03-phase18-gate — done (HASH)
+### phase-18/03-phase18-gate — done (d4fd634)
 - What exists: report docs/reports/2026-12-17-phase-18.md, 0.19.0, phase-19 step files (overlap count, warning if right, gate).
 - Next step will use: src/compile.js `textLines`, `showing()` and the off-frame warning; tools/poster-stills.mjs; evals/responses*/.
 - Left: none.
