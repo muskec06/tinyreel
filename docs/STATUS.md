@@ -72,7 +72,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-above-8k](steps/phase-54/01-above-8k.md) | done | 8e957d0 |
 | [01b-resampler](steps/phase-54/01b-resampler.md) | done | 1f4b7d0 |
-| [02-phase54-gate](steps/phase-54/02-phase54-gate.md) | done | HASH |
+| [02-phase54-gate](steps/phase-54/02-phase54-gate.md) | done | cef688b |
 
 ## Phase 55 — Voices at 22 kHz
 
@@ -92,7 +92,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-54/02-phase54-gate — done (HASH)
+### phase-54/02-phase54-gate — done (cef688b)
 - What exists: report docs/reports/2026-12-17-phase-54.md, 0.55.0, phase-55 step files (sample rate as a build value; measure 22,050 Hz; gate).
 - Next step will use: every use of `SR` (grep -n "\bSR\b" src/*.js), trackToXml times, synths in src/, readWav/resample. Left: none.
 
