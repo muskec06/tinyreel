@@ -243,9 +243,9 @@ test('lint: true skips audio encoding but keeps warnings, notes and track length
 
 test('an icon or text on top of another text while both show is a warning; text on its own panel is not', async () => {
   const w = async (src) => (await compile(src, { voice: null })).warnings.filter((x) => /covers/.test(x));
-  const icon = await w('reel 400x200 2s\nicon x 150,100 x size=32\ntext msg 200,108 "Invalid password" size=20');
-  assert.equal(icon.length, 1);
-  assert.match(icon[0], /line 2: icon "x" covers text "msg" \(line 3\) at 0\.25s; text is centred on x: anchor=start/);
+  const icon = await w('reel 400x200 2s\nrect card 120,80 160x40\nicon x 150,100 x size=32 in=card\ntext msg 200,108 "Invalid password entered" size=20 in=card');
+  assert.equal(icon.length, 1, 'too long to move beside the icon inside its card');
+  assert.match(icon[0], /line 3: icon "x" covers text "msg" \(line 4\) at 0\.25s; text is centred on x: anchor=start/);
   assert.deepEqual(await w('reel 400x200 2s\nicon x 150,100 x size=32\ntext msg 180,108 "Invalid password" size=20 anchor=start'), []);
   const swap = 'reel 400x200 4s\ntext a 200,100 "80%" size=20\ntext b 200,100 "90%" size=20\n';
   assert.equal((await w(swap + 'fade b 1s..2s')).length, 1, 'b fades in while a still shows');
@@ -295,4 +295,19 @@ test('count … pop: each value, the first too, scales in from 0 at its turn aro
   assert.match(r.svg, /<g class="a" style="transform-box:view-box;transform-origin:160px 85px;animation-name:k0p"><clipPath id="k0">/);
   // without pop there is no pop animation
   assert.doesNotMatch((await compile('reel 320x180 4s\ntext n 160,120 "3"\ncount n 0s..2s 3..1', { voice: null })).svg, /k0p/);
+});
+
+test('an icon on a centred text beside it: the text starts after the icon, with a note; not when it moves or would not fit', async () => {
+  const r = await compile('reel 640x360 4s\nrect card 200,120 240x80 r=12 fill=#333\nicon ok 240,160 check size=32 in=card\ntext t 260,168 "Welcome back" size=20 in=card\nicon x 600,300 x size=40\ntext u 590,308 "No" size=20', { voice: null });
+  assert.deepEqual(r.warnings, []);
+  assert.deepEqual(r.notes.filter((n) => /covered text/.test(n)), [
+    'line 4: icon "ok" covered text "t" (text is centred on x), so the text starts after it: 261,168 anchor=start',
+    'line 6: icon "x" covered text "u" (text is centred on x), so the text starts before it: 574,308 anchor=end',
+  ]);
+  assert.match(r.svg, /<text x="261" y="168" text-anchor="start"/);
+  // a text that moves elsewhere, or one that would run out of its card, keeps the warning
+  const w = async (src) => (await compile(`reel 640x360 4s\n${src}`, { voice: null })).warnings.filter((x) => /covers text/.test(x)).length;
+  const moved = await compile('reel 640x360 4s\nicon ok 100,100 check size=32\ntext t 110,108 "Hello" size=20\nmove t 1s..2s to=0,40', { voice: null });
+  assert.deepEqual(moved.notes.filter((n) => /covered text/.test(n)), [], 'a moving text is left alone');
+  assert.equal(await w('rect card 80,60 120x80\nicon ok 100,100 check in=card\ntext t 120,108 "A very long message" in=card'), 1);
 });

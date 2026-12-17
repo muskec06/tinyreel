@@ -64,7 +64,9 @@ poly tri "200,140 250,140 225,100" fill=#f97316
 
 ### text
 `text id x,y "text"` with `size= weight= anchor=start|middle|end font=mono`. `x,y` is the middle of the
-baseline unless `anchor=` says otherwise.
+baseline unless `anchor=` says otherwise. An icon laid on a centred text (both still at rest) moves the
+text beside it, `anchor=start` after the icon (or `end` before it), when it still fits its frame or
+parent; a note says so. Other texts under an icon or text stay a warning.
 
 ```reel
 reel 320x180 1s bg=#0e1726 poster=0.5

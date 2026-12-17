@@ -4,3 +4,8 @@
 - What exists: `--effects` in tools/counter-count.mjs (per-value pop, colour, pulse, sound; falling vs rising), evals/COUNTER-NOTES.md "Countdowns".
 - Result: 46 countdowns; a pop on every digit in 28 (61 %), a sound on every digit in 41; 5,718 + 2,254 tokens.
 - Next step will use: `countMotion()` in src/compile.js, EASE.back, ai/SYSTEM_PROMPT.md count row (1,298 tokens). Left: none.
+
+### phase-27/02-count-pop — done, prompt not kept (c601090)
+- What exists: `count … pop` (src/compile.js `countMotion()`), test, docs/LANGUAGE.md, D-061; eval v12 (80, prompt with `pop`), evals/NOTES.md "v12".
+- Result: no countdown used `pop` or `count` (0 of 4), clean 64 of 80 (v11 69, noise-sized kinds); the prompt is back to v11's text (1,298 tokens), README/MODELS stay on v11. Spend $0.40.
+- Next step will use: report numbers. Open: countdowns stay stacked texts; one more prompt line did not move them. Left: none.

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-28/02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-28/03-phase28-gate](steps/phase-28/03-phase28-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27
 
 ## Phases
@@ -52,7 +52,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-icon-text-count](steps/phase-28/01-icon-text-count.md) | done | 8f60c92 |
-| [02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) | pending | |
+| [02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) | done | HASH |
 | [03-phase28-gate](steps/phase-28/03-phase28-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -66,6 +66,13 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-28/02-icon-text-fix — done (HASH)
+- What exists: compile.js `besideIcon()`: an icon on a centred text moves the text beside it (start after / end before) with a note; skipped when either moves or it would leave frame/parent. covers-text answers 78 → 42.
+- Next step will use: bench/WARNINGS.md, evals/OVERLAP-NOTES.md "Re-anchor" for the phase-28 report.
+- Run: `node --test test/compile.test.js` · `node tools/warning-counts.mjs --check`
+- Decision: D-062. Gallery and stills unchanged.
+- Open: texts laid over texts stay a warning. Left: none.
+
 ### phase-28/01-icon-text-count — done (8f60c92)
 - What exists: tools/reanchor-count.mjs (`reanchor()`, `count()`), evals/OVERLAP-NOTES.md "Re-anchor".
 - Result: 106 icon-on-centred-text warnings in 58 answers; re-anchoring clears all, 105 with no new warning, 102 inside the parent (96 %); 8 of 10 stills plainly intended, 2 not on screen at the poster.
@@ -74,8 +81,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-27/03-phase27-gate — done (156564a)
 - What exists: report docs/reports/2026-12-17-phase-27.md, 0.28.0, phase-28 step files (icons on centred text: measure a re-anchor, fix with a note only if right, gate).
 - Next step will use: `coverText()` boxes in src/compile.js, `offFrame()` (D-040) for the note pattern, tools/warning-counts.mjs `answers()`. Left: none.
-
-### phase-27/02-count-pop — done, prompt not kept (c601090)
-- What exists: `count … pop` (src/compile.js `countMotion()`), test, docs/LANGUAGE.md, D-061; eval v12 (80, prompt with `pop`), evals/NOTES.md "v12".
-- Result: no countdown used `pop` or `count` (0 of 4), clean 64 of 80 (v11 69, noise-sized kinds); the prompt is back to v11's text (1,298 tokens), README/MODELS stay on v11. Spend $0.40.
-- Next step will use: report numbers. Open: countdowns stay stacked texts; one more prompt line did not move them. Left: none.

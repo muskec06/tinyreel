@@ -140,7 +140,7 @@ function neverSeen(ast, S, warnings, shown, chains) {
  * when it covers at least a fifth of the smaller box. Checked on a 0.25 s grid and just after every motion edge;
  * one warning per covered text. Text drawn inside the other (`in=`) is meant to sit on it and is not a pair.
  */
-function coverText(ast, S, warnings, shown) {
+function coverText(ast, S, warnings, shown, found = null) {
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
   // moves add up and each holds its end, so a shape rests at its place plus the sum of its (and its parents') `to`
   const rest = {};
@@ -191,8 +191,36 @@ function coverText(ast, S, warnings, shown) {
       if (done.has(key) || t < c.at || t < b.at || lv[c.i] <= 0.5 || lv[b.i] <= 0.5) continue;
       done.add(key);
       const hint = c.text ? 'both show at once; hide one first or move it' : b.o.kind === 'text' && (b.o.kw.anchor ?? 'middle') === 'middle' ? 'text is centred on x: anchor=start after the icon, or move one' : 'move one of them';
-      warnings.push(`line ${c.o.ln}: ${c.o.kind} "${c.o.id}" covers ${b.o.kind} "${b.o.id}" (line ${b.o.ln}) at ${+t.toFixed(2)}s; ${hint}`);
+      if (found) found.push({ c: c.o, b: b.o, t });
+      else warnings.push(`line ${c.o.ln}: ${c.o.kind} "${c.o.id}" covers ${b.o.kind} "${b.o.id}" (line ${b.o.ln}) at ${+t.toFixed(2)}s; ${hint}`);
     }
+  }
+}
+
+/**
+ * An icon that covers a centred text beside it: the text starts just after the icon instead (anchor=start at the icon's
+ * edge + 0.15 × its size; anchor=end before an icon on the right), with a note (D-062). Only where neither has moved to
+ * another place, the text still fits the frame and its parent rect; what is left is warned about by coverText.
+ */
+function besideIcon(ast, S, notes, shown) {
+  const found = [];
+  coverText(ast, S, null, shown, found);
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), done = new Set();
+  const away = (o, d = 0) => ast.motions.some((m) => m.id === o.id && m.kind === 'move' && m.kw.to && m.kw.to !== '0,0') || (!!o.kw.in && d < 20 && !!byId[o.kw.in] && away(byId[o.kw.in], d + 1));
+  for (const { c: icon, b: text } of found) {
+    if (icon.kind !== 'icon' || text.kind !== 'text' || done.has(text.id) || (text.kw.anchor ?? 'middle') !== 'middle' || away(icon) || away(text)) continue;
+    try {
+      const [cx] = pair(icon.args[0], icon.ln), [tx, ty] = pair(text.args[0], text.ln), size = num(icon.kw.size ?? 48, icon.ln), right = cx <= tx;
+      const x = Math.round(right ? cx + size * 0.65 : cx - size * 0.65), w = String(text.args[1] ?? '').length * +(text.kw.size ?? 16) * 0.5;
+      if (right ? x + w > S.w : x - w < 0) continue;
+      const p = byId[text.kw.in];
+      if (p && p.kind === 'rect') { const [px] = pair(p.args[0], p.ln), [pw] = pair(String(p.args[1]).replace(/^([\d.]+),([\d.]+)$/, '$1x$2'), p.ln, 'x'); if (right ? x + w > px + pw : x - w < px) continue; }
+      const side = right ? 'start' : 'end';
+      text.args[0] = `${x},${ty}`;
+      text.kw.anchor = side;
+      done.add(text.id);
+      notes.push(`line ${text.ln}: icon "${icon.id}" covered text "${text.id}" (text is centred on x), so the text starts ${right ? 'after' : 'before'} it: ${x},${ty} anchor=${side}`);
+    } catch { /* a bad geometry is reported elsewhere */ }
   }
 }
 
@@ -585,6 +613,7 @@ async function compileOnce(src, opts = {}) {
   offFrame(ast, S, warnings, notes);
   const shown = showing(ast, chains);
   if (emptyPoster(ast, S, warnings, notes, shown)) neverSeen(ast, S, warnings, shown, chains);
+  besideIcon(ast, S, notes, shown);
   coverText(ast, S, warnings, shown);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;

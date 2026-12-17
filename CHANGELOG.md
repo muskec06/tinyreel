@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Compiler: an icon laid on a centred text puts the text beside it (`anchor=start` after the icon, or `end` before it) with a note, when both are still and it fits; covers-text answers 78 → 42 (D-062).
 
 ## 0.28.0 — 2026-12-17 (Countdowns in one line)
 - Language: `count id 0s..2s 3..1 pop`: each value, the first too, scales in at its turn (a countdown that pops on each beat); 28 of 46 saved countdowns popped every digit with its own `scale` line. Eval v12 ($0.40) with `pop` in the prompt: no countdown used it (0 of 4), 64 of 80 without warnings (v11: 69); the prompt keeps v11's text (D-061).
