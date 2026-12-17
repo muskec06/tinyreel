@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.60.0 — 2026-12-17 (Short windows in the format)
+- codeaudio v0.2: a frame that holds an attack may be written `<cosine short="8" gainOffsetDb="a,…,h">`: 8 short MDCTs of 64 coefficients with their own gains; the long frames next to it use start and stop windows (block switching). Files without short frames decode exactly as before, and every file carries its own decoder.
+- The encoder uses short frames for attacks in voice, sfx, drums and clip tracks: pre-echo before a click −11.8 → −24.0 dB, a snare −10.9 → −25.3 dB, a kick −24.9 → −38.7 dB; voices 12.2 → 13.0 dB SNR against the original. tone and notes keep long frames. The player grows to about 8.6 KB. Gallery voiced again.
+
 ## 0.59.0 — 2026-12-17 (Sharper attacks, a proposal)
 - `tools/short-windows.mjs` (bench/SHORT-WINDOWS.md, spec/proposals/short-windows.md): block switching prototyped outside the codec. Coding the frame that holds an attack as 8 short MDCTs removes the pre-echo the attack does not mask (click −17.6 → below −99 dB from 30 to 6 ms before it) at no byte cost. Adopted for the next phase (D-074); no format change yet.
 

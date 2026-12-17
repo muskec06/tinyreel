@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-59/03-phase59-gate](steps/phase-59/03-phase59-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58
+**Next step:** [phase-60/01-fair-band-error](steps/phase-60/01-fair-band-error.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59
 
 ## Phases
 
@@ -68,14 +68,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 56 | Effects and music against their source | 3 | done |
 | 57 | Notes and a listening pack | 3 | done |
 | 58 | Sharper attacks, a proposal | 2 | done |
-| 59 | Short windows in the format | 3 | active |
-
-## Phase 58 — Sharper attacks, a proposal
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-short-windows](steps/phase-58/01-short-windows.md) | done | 0ff816e |
-| [02-phase58-gate](steps/phase-58/02-phase58-gate.md) | done | b6ce19b |
+| 59 | Short windows in the format | 3 | done |
+| 60 | A fair band error | 3 | active |
 
 ## Phase 59 — Short windows in the format
 
@@ -83,7 +77,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-short-decode](steps/phase-59/01-short-decode.md) | done | 64da125 |
 | [02-short-encode](steps/phase-59/02-short-encode.md) | done | d05da4e |
-| [03-phase59-gate](steps/phase-59/03-phase59-gate.md) | pending | |
+| [03-phase59-gate](steps/phase-59/03-phase59-gate.md) | done | HASH |
+
+## Phase 60 — A fair band error
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-fair-band-error](steps/phase-60/01-fair-band-error.md) | pending | |
+| [02-tonal-short](steps/phase-60/02-tonal-short.md) | pending | |
+| [03-phase60-gate](steps/phase-60/03-phase60-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -95,6 +97,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-59/03-phase59-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-59.md, 0.60.0, phase-60 step files (fair band error; short frames for tone/notes only if it helps; gate).
+- Next step will use: `bandError` in tools/quality.mjs and every tool importing it (grep -l bandError tools/). Left: none.
+
 ### phase-59/02-short-encode — done (d05da4e)
 - What exists: `encodeTrack` codes attack frames short (`attackFrames`, `SHORT = 8`, start/stop windows on neighbours, 2 × kMax, per-block offsets, noise from the loudest block scaled per block in the decoder); `short: false` for tone and notes (D-075); spec v0.2 encoder and noise rules; tests.
 - Gallery re-voiced with Piper (voices needed re-encoding to get short frames), deterministic, svg-check clean; explainers draw long frames only.
@@ -105,7 +111,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: format v0.2 (spec/CODEAUDIO.md): `<cosine short="8" gainOffsetDb="a,…,h">`; `xmlToModel`/`domToModel` keep `short`/`offs`; `decodeModel` plays short blocks (hop 64) with start/stop windows on long neighbours and maps noise bands to short coefficients; `trackToXml` writes them.
 - Checked: every gallery file decodes to the same samples as before (md5 of the PCM); tests: matches tools/short-windows.mjs `rebuild`, XML round trip, domToModel = xmlToModel. Player 7.5 → about 8.6 KB (README "9 KB").
 - Next step will use: `attacks` from tools/short-windows.mjs moved into encodeTrack; residual per short block for the noise bands. Left: none.
-
-### phase-58/02-phase58-gate — done (b6ce19b)
-- What exists: report docs/reports/2026-12-17-phase-58.md, 0.59.0, D-074 (short windows adopted), phase-59 step files (decoder, encoder, gate).
-- Next step will use: src/codeaudio.js decodeModel/xmlToModel/domToModel (embedded, self-contained), tools/short-windows.mjs as the reference. Left: none.
