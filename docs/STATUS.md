@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-undo-fix](steps/phase-80/01-undo-fix.md) | done | 6b0aa37 |
-| [02-phase80-gate](steps/phase-80/02-phase80-gate.md) | done | HASH |
+| [02-phase80-gate](steps/phase-80/02-phase80-gate.md) | done | c4d0e23 |
 
 ## Phase 81 — The playground on a phone
 
@@ -116,7 +116,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-80/02-phase80-gate — done (HASH)
+### phase-80/02-phase80-gate — done (c4d0e23)
 - What exists: report docs/reports/2026-12-17-phase-80.md, 0.81.0, phase-81 step files (the playground on a phone; gate).
 - Next step will use: the `@media (max-width:820px)` rule and header markup in playground/index.html, tools/playground-still.mjs, Playwright `devices['iPhone 13']`. Left: none.
 
