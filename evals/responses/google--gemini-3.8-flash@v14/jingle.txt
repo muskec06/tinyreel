@@ -1,0 +1,55 @@
+```reel
+reel 640x360 4s bg=#0b1120 audio=music poster=3
+
+# Ascending melody notes (visual dots)
+circle d1 215,210 14 fill=#38bdf8 op=0
+circle d2 285,180 14 fill=#818cf8 op=0
+circle d3 355,150 14 fill=#c084fc op=0
+circle d4 425,120 14 fill=#f472b6 op=0
+
+# Sound: ascending melody
+notes 0.4s C4,E4,G4,B4 0.38 wave=bell
+
+# Animate melody dots rising in sync
+fade d1 0.4s..0.6s
+scale d1 0.4s..0.75s 0..1 ease=back
+move d1 0.4s..0.75s from=0,25
+
+fade d2 0.8s..1.0s
+scale d2 0.8s..1.15s 0..1 ease=back
+move d2 0.8s..1.15s from=0,25
+
+fade d3 1.2s..1.4s
+scale d3 1.2s..1.55s 0..1 ease=back
+move d3 1.2s..1.55s from=0,25
+
+fade d4 1.6s..1.8s
+scale d4 1.6s..1.95s 0..1 ease=back
+move d4 1.6s..1.95s from=0,25
+
+# Clear note dots into center
+fade d1,d2,d3,d4 2.1s..2.3s 0
+
+# Target checkmark badge
+circle ring 320,165 70 fill=none stroke=#10b981 width=3 op=0
+circle badge 320,165 52 fill=#10b981 op=0
+path check "M298 165 L314 181 L346 148" fill=none stroke=#ffffff width=7 cap=round join=round op=0
+text label 320,255 "COMPLETE" size=18 weight=800 fill=#94a3b8 anchor=middle op=0
+
+# Final resolution chord + chime
+tone 2.2s C5+G5+C6 1.4 wave=bell
+sfx 2.35s chime
+
+# Badge pop & checkmark draw
+fade badge 2.1s..2.35s
+scale badge 2.1s..2.45s 0..1 ease=back
+
+fade ring 2.2s..2.7s 0.8..0
+scale ring 2.2s..2.8s 0.8..1.3 ease=out
+
+fade check 2.35s 1
+draw check 2.35s..2.85s ease=out
+
+fade label 2.6s..2.9s
+move label 2.6s..3.0s from=0,10
+```

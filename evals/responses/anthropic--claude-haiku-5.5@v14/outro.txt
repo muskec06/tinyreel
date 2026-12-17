@@ -1,0 +1,11 @@
+```
+reel 640x360 5s bg=#0e1726 poster=4 audio=small
+text thanks 320,130 "Thanks for watching" size=40 weight=700 anchor=middle
+rect btn 240,200 160x50 r=25 fill=#ff4d4d
+text btnlabel 320,232 "Subscribe" size=20 weight=700 anchor=middle in=btn
+fade thanks 0s..0.6s
+move thanks 0s..0.6s from=0,20
+fade btn 1s..1.4s
+move btn 2s..2.8s from=0,-24 to=0,0 ease=back
+sfx 2s whoosh
+```

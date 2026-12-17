@@ -1,0 +1,33 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=words audio=speech
+
+rect c1 40,110 180x140 r=14 fill=#1d2b4a
+circle n1 130,150 20 fill=#3b82f6 in=c1
+text num1 130,158 "1" size=20 weight=700 anchor=middle fill=#ffffff in=c1
+text t1 130,205 "Sign up" size=18 weight=700 anchor=middle fill=#ffffff in=c1
+text s1 130,230 "Create your account" size=13 anchor=middle fill=#9fb3d1 in=c1
+move c1 0s..0.6s from=0,30
+fade c1 0s..0.5s
+scale n1 0.4s..0.9s 0..1 ease=back
+say 0.5s "Create your account."
+
+rect c2 230,110 180x140 r=14 fill=#1d2b4a
+circle n2 320,150 20 fill=#3b82f6 in=c2
+text num2 320,158 "2" size=20 weight=700 anchor=middle fill=#ffffff in=c2
+text t2 320,205 "Verify" size=18 weight=700 anchor=middle fill=#ffffff in=c2
+text s2 320,230 "Confirm your email" size=13 anchor=middle fill=#9fb3d1 in=c2
+move c2 2.8s..3.4s from=0,30
+fade c2 2.8s..3.3s
+scale n2 3.2s..3.7s 0..1 ease=back
+say 3.0s "Verify your email."
+
+rect c3 420,110 180x140 r=14 fill=#1d2b4a
+circle n3 510,150 20 fill=#3b82f6 in=c3
+text num3 510,158 "3" size=20 weight=700 anchor=middle fill=#ffffff in=c3
+text t3 510,205 "Explore" size=18 weight=700 anchor=middle fill=#ffffff in=c3
+text s3 510,230 "Find what matters" size=13 anchor=middle fill=#9fb3d1 in=c3
+move c3 5.6s..6.2s from=0,30
+fade c3 5.6s..6.1s
+scale n3 6.0s..6.5s 0..1 ease=back
+say 5.8s "Start exploring."
+```

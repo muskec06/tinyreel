@@ -1,0 +1,66 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 sub=words
+
+text title 320,65 "Key Milestones" size=24 weight=700 anchor=middle fill=#f8fafc
+fade title 0.2s..0.6s
+move title 0.2s..0.6s from=0,-12
+
+line track 120,180 520,180 stroke=#1e293b width=4 cap=round
+fade track 0.2s..0.6s
+
+# Segment 1 & 2
+line seg1 150,180 320,180 stroke=#38bdf8 width=4 cap=round
+draw seg1 1.8s..2.4s
+
+line seg2 320,180 490,180 stroke=#38bdf8 width=4 cap=round
+draw seg2 4.0s..4.6s
+
+# 2020 Milestone
+text yr1 150,135 "2020" size=18 weight=700 anchor=middle fill=#38bdf8
+circle ring1 150,180 14 stroke=#38bdf8 width=3 fill=#0b1120
+circle dot1 150,180 6 fill=#38bdf8
+text lbl1 150,222 "Launch" size=16 weight=600 anchor=middle fill=#f1f5f9
+text sub1 150,242 "Initial release" size=12 anchor=middle fill=#94a3b8
+
+scale ring1,dot1 0.5s..0.9s 0..1 ease=back
+fade ring1,dot1 0.5s..0.7s
+fade yr1,lbl1,sub1 0.6s..1s
+move yr1 0.6s..1s from=0,10
+move lbl1,sub1 0.6s..1s from=0,-10
+
+# 2022 Milestone
+text yr2 320,135 "2022" size=18 weight=700 anchor=middle fill=#38bdf8
+circle ring2 320,180 14 stroke=#38bdf8 width=3 fill=#0b1120
+circle dot2 320,180 6 fill=#38bdf8
+text lbl2 320,222 "Growth" size=16 weight=600 anchor=middle fill=#f1f5f9
+text sub2 320,242 "100k users" size=12 anchor=middle fill=#94a3b8
+
+scale ring2,dot2 2.4s..2.8s 0..1 ease=back
+fade ring2,dot2 2.4s..2.6s
+fade yr2,lbl2,sub2 2.5s..2.9s
+move yr2 2.5s..2.9s from=0,10
+move lbl2,sub2 2.5s..2.9s from=0,-10
+
+# 2024 Milestone
+text yr3 490,135 "2024" size=18 weight=700 anchor=middle fill=#38bdf8
+circle ring3 490,180 14 stroke=#38bdf8 width=3 fill=#0b1120
+circle dot3 490,180 6 fill=#38bdf8
+text lbl3 490,222 "Global Scale" size=16 weight=600 anchor=middle fill=#f1f5f9
+text sub3 490,242 "Worldwide reach" size=12 anchor=middle fill=#94a3b8
+
+scale ring3,dot3 4.6s..5s 0..1 ease=back
+fade ring3,dot3 4.6s..4.8s
+fade yr3,lbl3,sub3 4.7s..5.1s
+move yr3 4.7s..5.1s from=0,10
+move lbl3,sub3 4.7s..5.1s from=0,-10
+
+# Sound and Voice
+sfx 0.5s pop
+say 0.6s "In 2020, we launched our platform."
+
+sfx 2.4s pop
+say 2.5s "By 2022, we hit major user growth."
+
+sfx 4.6s pop
+say 4.7s "And in 2024, we scaled worldwide."
+```

@@ -1,0 +1,9 @@
+reel 640x360 8s bg=#101827 poster=4 audio=speech
+text title 64,71 "Python in three lines" size=28 weight=700 fill=#f4f7ff
+rect editor 64,94 512x138 r=12 fill=#1d2a40
+code snippet 88,132 "name = \"Ada\"\nmessage = f\"Hello, {name}!\"\nprint(message)" size=21 lh=1.55 fill=#a6e8d0
+type snippet 0.4s..3.5s cursor
+rect terminal 64,248 512x54 r=10 fill=#0a1220
+text output 88,282 "Hello, Ada!" size=22 font=mono fill=#f4f7ff
+fade terminal,output 3.6s..3.9s
+say 3.9s "The f-string puts Ada's name into the greeting. Then print displays: Hello, Ada!" rate=180

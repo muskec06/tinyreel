@@ -10,6 +10,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v11 | 20/20 | 20 | 19 | 298 | 0.15 | $0.021 |
 | anthropic--claude-haiku-5.5@v12 | 20/20 | 20 | 18 | 287 | 0.2 | $0.021 |
 | anthropic--claude-haiku-5.5@v13 | 20/20 | 20 | 18 | 267 | 0.2 | $0.018 |
+| anthropic--claude-haiku-5.5@v14 | 20/20 | 19 | 19 | 297 | 0 | $0.019 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
@@ -28,6 +29,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v11 | 20/20 | 20 | 16 | 657 | 0.3 | $0.302 |
 | google--gemini-3.8-flash@v12 | 20/20 | 20 | 15 | 612 | 0.4 | $0.239 |
 | google--gemini-3.8-flash@v13 | 20/20 | 20 | 19 | 629 | 0.05 | $0.255 |
+| google--gemini-3.8-flash@v14 | 20/20 | 20 | 16 | 716 | 0.25 | $0.265 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
 | google--gemini-3.8-flash@v3 | 20/20 | 20 | 18 | 678 | 0.1 | $0.319 |
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.25 | $0.285 |
@@ -43,6 +45,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v11 | 20/20 | 20 | 19 | 339 | 0.05 | $0.077 |
 | openai--gpt-6.2-sol@v12 | 20/20 | 20 | 17 | 362 | 0.25 | $0.083 |
 | openai--gpt-6.2-sol@v13 | 20/20 | 20 | 19 | 319 | 0.05 | $0.073 |
+| openai--gpt-6.2-sol@v14 | 20/20 | 20 | 18 | 314 | 0.15 | $0.072 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 17 | 416 | 0.15 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 18 | 370 | 0.2 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
@@ -55,6 +58,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v12 | 20/20 | 19 | 19 | 320 | 0 | $0.059 |
 | qwen--qwen3.8-flash@v13 | 20/20 | 18 | 18 | 300 | 0 | $0.063 |
 | qwen--qwen3.8-flash@v13b | 20/20 | 18 | 14 | 461 | 0.35 | $0.020 |
+| qwen--qwen3.8-flash@v14 | 20/20 | 19 | 18 | 323 | 0.05 | $0.049 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
@@ -229,6 +233,12 @@ warnings are covered texts (runs v8–v12), sent back once with today's message 
   fewer in 2 (Gemini code scenes), and text kept word for word in 11 (one timeline label got shorter).
 - So the short-scene message is already enough; the one covered text a repair left (phase 35) was in a 50-second scene.
 
+## v14 (phase-44/02): the prompt's tables as lists
+Same text as v11's prompt with its three tables written as `- ` lists: 1,298 → 1,234 tokens. Four rerun models, $0.41.
+71 of 80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18), against 74 (v13) and 72 (v11): under the 72 it had to reach, so it was not kept (D-067).
+The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 texts covering texts; Haiku: one `icon` used as an id; Qwen: one empty answer), and answers were longer (Gemini 716 tokens a scene against 629), which spends more than the 64 saved.
+
+
 ## First problem per answer
 
 - anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
@@ -242,6 +252,7 @@ warnings are covered texts (runs v8–v12), sent back once with today's message 
 - anthropic--claude-haiku-5.5@v12/timeline: line 19: text "l2" covers text "l3" (line 20) at 5.75s; both show at once; hide one first or move it
 - anthropic--claude-haiku-5.5@v13/ohm: line 42: voice ends at 13.04s, after the reel (12s)
 - anthropic--claude-haiku-5.5@v13/request: line 37: voice starts at 5.40s while line 36 speaks until 6.18s; move it to 6.4s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v14/weather: line 7: no object "icon"
 - anthropic--claude-haiku-5.5@v7/steps: line 30: voice starts at 5.70s while line 21 speaks until 6.75s; move it to 7.0s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v8/request: line 18: no object "u"
 - anthropic--claude-haiku-5.5@v8/steps: line 31: voice starts at 5.50s while line 30 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
@@ -285,6 +296,10 @@ warnings are covered texts (runs v8–v12), sent back once with today's message 
 - google--gemini-3.8-flash@v12/code: line 33: text "pmt" covers text "res" (line 34) at 4.75s; both show at once; hide one first or move it
 - google--gemini-3.8-flash@v12/outro: line 4: "glow1" is never visible: op=0.07 multiplies its fades (up to 0.07), so it shows at most 0.5 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v13/steps: line 56: voice starts at 4.70s while line 42 speaks until 5.77s; move it to 6.0s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v14/pie-less: line 10: text "label" covers text "other" (line 11) at 3.71s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v14/login: line 60: voice starts at 2.20s while line 59 speaks until 2.86s; move it to 3.1s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v14/steps: line 42: voice starts at 4.30s while line 37 speaks until 5.31s; move it to 5.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v14/timeline: line 61: voice starts at 2.50s while line 58 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
@@ -348,6 +363,8 @@ warnings are covered texts (runs v8–v12), sent back once with today's message 
 - openai--gpt-6.2-sol@v12/code: line 8: text "label" covers text "result" (line 9) at 4.21s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v12/steps: line 5: text "number1" covers text "title1" (line 6) at 0.91s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v13/request: line 35: voice starts at 6.00s while line 34 speaks until 6.54s; move it to 6.7s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v14/pie-less: line 6: text "percent" covers text "caption" (line 7) at 1s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v14/ohm: line 8: text "plus" covers text "batteryLabel" (line 10) at 0.01s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/error: line 4: text "mark" covers text "message" (line 5) at 0.97s; both show at once; hide one first or move it
@@ -374,6 +391,8 @@ warnings are covered texts (runs v8–v12), sent back once with today's message 
 - qwen--qwen3.8-flash@v13b/request: line 45: voice ends at 8.58s, after the reel (8s)
 - qwen--qwen3.8-flash@v13b/code: line 17: voice ends at 12.56s, after the reel (10s)
 - qwen--qwen3.8-flash@v13b/steps: line 33: voice starts at 4.80s while line 32 speaks until 5.51s; move it to 5.7s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v14/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v14/request: line 62: voice starts at 4.00s while line 59 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer

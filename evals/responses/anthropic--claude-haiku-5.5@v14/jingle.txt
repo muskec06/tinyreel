@@ -1,0 +1,8 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+path check "M296 182 L314 200 L346 164" fill=none stroke=#7ee787 width=10 cap=round join=round
+notes 0s C4,E4,G4,C5 0.4 wave=tri
+notes 1.6s C5+E5+G5 0.8 wave=tri
+draw check 2.6s..3.6s
+sfx 2.6s success
+```

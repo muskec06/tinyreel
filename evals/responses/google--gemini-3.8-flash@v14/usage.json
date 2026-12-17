@@ -1,0 +1,126 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "prompt": "41729fc31474",
+ "answers": {
+  "hello": {
+   "prompt": 1353,
+   "completion": 902,
+   "cost": 0.004397,
+   "finish": "stop"
+  },
+  "logo": {
+   "prompt": 1361,
+   "completion": 1843,
+   "cost": 0.007932,
+   "finish": "stop"
+  },
+  "countdown": {
+   "prompt": 1357,
+   "completion": 2274,
+   "cost": 0.009545,
+   "finish": "stop"
+  },
+  "bars": {
+   "prompt": 1366,
+   "completion": 3259,
+   "cost": 0.013246,
+   "finish": "stop"
+  },
+  "pie-less": {
+   "prompt": 1361,
+   "completion": 1857,
+   "cost": 0.007985,
+   "finish": "stop"
+  },
+  "traffic": {
+   "prompt": 1359,
+   "completion": 9868,
+   "cost": 0.038024,
+   "finish": "stop"
+  },
+  "ohm": {
+   "prompt": 1362,
+   "completion": 10547,
+   "cost": 0.040573,
+   "finish": "stop"
+  },
+  "login": {
+   "prompt": 1354,
+   "completion": 2624,
+   "cost": 0.010856,
+   "finish": "stop"
+  },
+  "request": {
+   "prompt": 1360,
+   "completion": 4419,
+   "cost": 0.017591,
+   "finish": "stop"
+  },
+  "code": {
+   "prompt": 1350,
+   "completion": 1310,
+   "cost": 0.005925,
+   "finish": "stop"
+  },
+  "planet": {
+   "prompt": 1349,
+   "completion": 2088,
+   "cost": 0.008842,
+   "finish": "stop"
+  },
+  "weather": {
+   "prompt": 1357,
+   "completion": 1089,
+   "cost": 0.005102,
+   "finish": "stop"
+  },
+  "steps": {
+   "prompt": 1352,
+   "completion": 4027,
+   "cost": 0.016115,
+   "finish": "stop"
+  },
+  "jingle": {
+   "prompt": 1355,
+   "completion": 2373,
+   "cost": 0.009915,
+   "finish": "stop"
+  },
+  "bilingual": {
+   "prompt": 1349,
+   "completion": 3371,
+   "cost": 0.013653,
+   "finish": "stop"
+  },
+  "progress": {
+   "prompt": 1358,
+   "completion": 1637,
+   "cost": 0.007157,
+   "finish": "stop"
+  },
+  "compare": {
+   "prompt": 1361,
+   "completion": 3094,
+   "cost": 0.012623,
+   "finish": "stop"
+  },
+  "timeline": {
+   "prompt": 1365,
+   "completion": 3016,
+   "cost": 0.012334,
+   "finish": "stop"
+  },
+  "error": {
+   "prompt": 1350,
+   "completion": 1013,
+   "cost": 0.004811,
+   "finish": "stop"
+  },
+  "outro": {
+   "prompt": 1360,
+   "completion": 4720,
+   "cost": 0.01872,
+   "finish": "stop"
+  }
+ }
+}

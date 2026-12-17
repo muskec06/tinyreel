@@ -1,0 +1,16 @@
+reel 640x360 9s bg=#0e1726 poster=6 audio=speech
+text title 320,68 "Two plans, same goal" size=30 weight=700 anchor=middle fill=#ffffff
+rect cardA 48,104 258x176 r=16 fill=#1d2b42 stroke=#3a4a63 width=2
+rect cardB 334,104 258x176 r=16 fill=#153831
+rect ringB 334,104 258x176 r=16 fill=none stroke=#65f3b2 width=3
+text labelA 72,143 "Plan A" size=22 weight=700 fill=#e0e8f4
+text labelB 358,143 "Plan B" size=22 weight=700 fill=#e0fff1
+text metricA 72,204 "3 steps" size=42 weight=700 fill=#ffffff
+text metricB 358,204 "1 step" size=42 weight=700 fill=#65f3b2
+text detailA 72,249 "Two handoffs" size=18 fill=#aabbd0
+text detailB 358,249 "No handoffs" size=18 fill=#b9e6d4
+fade title,cardA,cardB,labelA,labelB,metricA,metricB,detailA,detailB 0s..0.5s
+fade ringB 3.4s..3.7s
+pulse ringB 3.7s..9s period=1.2 min=0.35
+say 0.6s "Both plans reach the same goal."
+say 3.5s "Pick Plan B. It takes one step instead of three, with no handoffs."

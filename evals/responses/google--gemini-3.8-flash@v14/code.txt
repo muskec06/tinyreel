@@ -1,0 +1,26 @@
+```reel
+reel 640x360 7.5s bg=#0a0e14 poster=4 sub=dark,words
+
+rect win 130,40 380x230 r=10 fill=#161b22 stroke=#30363d width=1
+circle d1 152,58 4 fill=#ff5f56 in=win
+circle d2 164,58 4 fill=#ffbd2e in=win
+circle d3 176,58 4 fill=#27c93f in=win
+text title 320,58 "main.py" size=11 fill=#8b949e anchor=middle in=win
+
+code pycode 150,85 "nums = [1, 2, 3]\ndoubles = [x * 2 for x in nums]\nprint(doubles)" size=13 lh=1.6 fill=#e6edf3 in=win
+
+rect term 150,165 340x80 r=6 fill=#0d1117 stroke=#30363d width=1 in=win
+text term_lbl 165,182 "TERMINAL" size=10 weight=700 fill=#8b949e in=win
+code term_out 165,212 "[2, 4, 6]" size=14 fill=#58a6ff weight=700 in=win
+
+fade win 0s..0.4s
+scale win 0s..0.5s 0.95..1 ease=out
+
+type pycode 0.6s..3.2s cursor
+
+fade term,term_lbl,term_out 3.8s..4.1s
+move term,term_lbl,term_out 3.8s..4.1s from=0,8
+sfx 3.8s pop
+
+say 2.8s "This list comprehension doubles each number, outputting 2, 4, 6."
+```

@@ -1,0 +1,12 @@
+reel 640x360 6s bg=#0e1726 poster=4 sub=words audio=speech
+text title 56,79 "Where does our water go?" size=32 weight=700 fill=#ffffff
+text label 56,125 "GLOBAL FRESHWATER WITHDRAWALS" size=15 weight=700 fill=#b8c8dd
+rect track 56,150 528x48 r=10 fill=#28374c
+rect farming 56,150 369.6x48 r=10 fill=#53dfa9
+text percent 56,261 "70%" size=52 weight=700 fill=#53dfa9
+text caption 177,259 "used for farming" size=26 fill=#ffffff
+fade title,label,track 0s..0.5s stagger=0.1
+scale farming 0.7s..3.8s 0..1 axis=x origin=56,174 ease=linear
+count percent 0.7s..3.8s 0..70 ease=linear
+fade percent,caption 0.7s..1s
+say 0.7s "Farming uses about seventy percent of the freshwater we withdraw worldwide." rate=150

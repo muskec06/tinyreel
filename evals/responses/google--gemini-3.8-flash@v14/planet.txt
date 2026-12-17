@@ -1,0 +1,32 @@
+```reel
+reel 640x360 8s bg=#060814 audio=music poster=4
+
+# Background stars
+circle s1 120,60 1.5 fill=#ffffff op=0.6
+circle s2 520,80 1.2 fill=#ffffff op=0.5
+circle s3 160,280 1 fill=#ffffff op=0.4
+circle s4 490,270 1.5 fill=#ffffff op=0.7
+circle s5 80,180 1 fill=#ffffff op=0.3
+circle s6 560,190 1.2 fill=#ffffff op=0.5
+pulse s1 0.5s..7.5s period=2.5 min=0.2
+pulse s4 1s..8s period=2 min=0.3
+
+# Orbit path
+circle orbit 320,180 110 fill=none stroke=#38bdf8 op=0.18 dash=4,6 width=1
+
+# Sun and corona
+circle corona 320,180 44 fill=#f59e0b op=0.25
+circle sun 320,180 24 fill=#fbbf24
+pulse corona 0s..8s period=2.8 min=0.12
+
+# Planet and atmosphere
+circle planet_glow 430,180 12 fill=#38bdf8 op=0.3
+circle planet 430,180 7 fill=#38bdf8
+
+# Orbit motion
+spin planet 0s..8s 360 origin=320,180 ease=linear
+spin planet_glow 0s..8s 360 origin=320,180 ease=linear
+
+# Ambient music notes
+notes 0.5s C4,E4,G4,B4,C5,B4,G4,E4 0.9 wave=bell vol=0.5
+```

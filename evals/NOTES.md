@@ -145,3 +145,9 @@ warnings are covered texts (runs v8–v12), sent back once with today's message 
 - 12 of 12 come back with no warning and still compile. They keep their content: the same shapes in 10, one shape
   fewer in 2 (Gemini code scenes), and text kept word for word in 11 (one timeline label got shorter).
 - So the short-scene message is already enough; the one covered text a repair left (phase 35) was in a 50-second scene.
+
+## v14 (phase-44/02): the prompt's tables as lists
+Same text as v11's prompt with its three tables written as `- ` lists: 1,298 → 1,234 tokens. Four rerun models, $0.41.
+71 of 80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18), against 74 (v13) and 72 (v11): under the 72 it had to reach, so it was not kept (D-067).
+The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 texts covering texts; Haiku: one `icon` used as an id; Qwen: one empty answer), and answers were longer (Gemini 716 tokens a scene against 629), which spends more than the 64 saved.
+

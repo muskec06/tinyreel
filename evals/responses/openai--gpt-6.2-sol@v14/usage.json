@@ -1,0 +1,126 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "prompt": "41729fc31474",
+ "answers": {
+  "hello": {
+   "prompt": 1263,
+   "completion": 70,
+   "cost": 0.003856,
+   "finish": "stop"
+  },
+  "logo": {
+   "prompt": 1272,
+   "completion": 143,
+   "cost": 0.00164,
+   "finish": "stop"
+  },
+  "countdown": {
+   "prompt": 1268,
+   "completion": 242,
+   "cost": 0.00262,
+   "finish": "stop"
+  },
+  "bars": {
+   "prompt": 1274,
+   "completion": 224,
+   "cost": 0.002455,
+   "finish": "stop"
+  },
+  "pie-less": {
+   "prompt": 1270,
+   "completion": 263,
+   "cost": 0.002835,
+   "finish": "stop"
+  },
+  "traffic": {
+   "prompt": 1270,
+   "completion": 197,
+   "cost": 0.002175,
+   "finish": "stop"
+  },
+  "ohm": {
+   "prompt": 1271,
+   "completion": 1302,
+   "cost": 0.013227,
+   "finish": "stop"
+  },
+  "login": {
+   "prompt": 1265,
+   "completion": 486,
+   "cost": 0.005052,
+   "finish": "stop"
+  },
+  "request": {
+   "prompt": 1269,
+   "completion": 646,
+   "cost": 0.006662,
+   "finish": "stop"
+  },
+  "code": {
+   "prompt": 1261,
+   "completion": 218,
+   "cost": 0.002362,
+   "finish": "stop"
+  },
+  "planet": {
+   "prompt": 1261,
+   "completion": 381,
+   "cost": 0.003992,
+   "finish": "stop"
+  },
+  "weather": {
+   "prompt": 1267,
+   "completion": 146,
+   "cost": 0.001657,
+   "finish": "stop"
+  },
+  "steps": {
+   "prompt": 1261,
+   "completion": 550,
+   "cost": 0.005682,
+   "finish": "stop"
+  },
+  "jingle": {
+   "prompt": 1265,
+   "completion": 170,
+   "cost": 0.001892,
+   "finish": "stop"
+  },
+  "bilingual": {
+   "prompt": 1259,
+   "completion": 124,
+   "cost": 0.001417,
+   "finish": "stop"
+  },
+  "progress": {
+   "prompt": 1267,
+   "completion": 140,
+   "cost": 0.001597,
+   "finish": "stop"
+  },
+  "compare": {
+   "prompt": 1272,
+   "completion": 413,
+   "cost": 0.00434,
+   "finish": "stop"
+  },
+  "timeline": {
+   "prompt": 1270,
+   "completion": 381,
+   "cost": 0.004015,
+   "finish": "stop"
+  },
+  "error": {
+   "prompt": 1261,
+   "completion": 242,
+   "cost": 0.002602,
+   "finish": "stop"
+  },
+  "outro": {
+   "prompt": 1269,
+   "completion": 188,
+   "cost": 0.002082,
+   "finish": "stop"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+reel 640x360 8s bg=#0b1120 poster=4 sub=words
+
+# Title
+text title 320,46 "Client-Server Request Cycle" size=18 weight=700 fill=#f8fafc anchor=middle
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+# Network lines
+line w1 160,155 280,155 stroke=#1e293b width=2 dash=4,4
+line w2 360,155 480,155 stroke=#1e293b width=2 dash=4,4
+fade w1,w2 0.3s..0.8s
+
+# Client Node
+rect card_u 80,105 80x100 r=12 fill=#111c35 stroke=#1e293b width=2
+icon ic_u 120,145 user size=36 stroke=#60a5fa in=card_u
+text lbl_u 120,188 "Client" size=13 weight=600 fill=#94a3b8 anchor=middle in=card_u
+icon ok 120,145 check size=38 stroke=#34d399 op=0 in=card_u
+
+# Server Node
+rect card_s 280,105 80x100 r=12 fill=#111c35 stroke=#1e293b width=2
+icon ic_s 320,145 server size=36 stroke=#38bdf8 in=card_s
+text lbl_s 320,188 "Server" size=13 weight=600 fill=#94a3b8 anchor=middle in=card_s
+
+# Database Node
+rect card_d 480,105 80x100 r=12 fill=#111c35 stroke=#1e293b width=2
+icon ic_d 520,145 database size=36 stroke=#818cf8 in=card_d
+text lbl_d 520,188 "Database" size=13 weight=600 fill=#94a3b8 anchor=middle in=card_d
+
+# Node appearance
+fade card_u,card_s,card_d 0.1s..0.6s
+move card_u,card_s,card_d 0.1s..0.6s from=0,20
+
+# Packets (data flow)
+circle pkt1 160,155 6 fill=#38bdf8 op=0
+circle pkt2 360,155 6 fill=#818cf8 op=0
+circle pkt3 480,155 6 fill=#34d399 op=0
+circle pkt4 280,155 6 fill=#34d399 op=0
+
+# Step 1: User -> Server
+fade pkt1 1.0s..1.2s 0..1
+move pkt1 1.2s..2.0s from=0,0 to=120,0 ease=inout
+hide pkt1 2.0s
+sfx 1.2s whoosh
+sfx 2.0s pop
+color card_s 2.0s..2.3s #1e293b>#38bdf8 prop=stroke
+color card_s 2.3s..2.6s #38bdf8>#1e293b prop=stroke
+
+# Step 2: Server -> DB
+fade pkt2 2.5s..2.7s 0..1
+move pkt2 2.7s..3.5s from=0,0 to=120,0 ease=inout
+hide pkt2 3.5s
+sfx 2.7s whoosh
+sfx 3.5s click
+color card_d 3.5s..3.8s #1e293b>#818cf8 prop=stroke
+color card_d 3.8s..4.1s #818cf8>#1e293b prop=stroke
+
+# Step 3: DB -> Server
+fade pkt3 4.1s..4.3s 0..1
+move pkt3 4.3s..5.1s from=0,0 to=-120,0 ease=inout
+hide pkt3 5.1s
+sfx 4.3s whoosh
+sfx 5.1s beep
+color card_s 5.1s..5.3s #1e293b>#34d399 prop=stroke
+color card_s 5.3s..5.5s #34d399>#1e293b prop=stroke
+
+# Step 4: Server -> User
+fade pkt4 5.3s..5.5s 0..1
+move pkt4 5.5s..6.3s from=0,0 to=-120,0 ease=inout
+hide pkt4 6.3s
+sfx 5.5s whoosh
+sfx 6.3s success
+color card_u 6.3s..6.6s #1e293b>#34d399 prop=stroke
+fade ic_u 6.2s..6.4s 1..0
+fade ok 6.3s..6.6s 0..1
+scale ok 6.3s..6.7s 0.4..1.1 ease=back
+
+# Narration
+say 0.4s "When you send a request..."
+say +0.4s "...it travels straight to the server."
+say +0.3s "The server queries the database for your data..."
+say +0.3s "...and returns the response back to you."

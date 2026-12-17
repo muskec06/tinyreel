@@ -1,0 +1,41 @@
+reel 640x360 5s bg=#0b0f19 poster=2
+
+# Ambient background glows
+circle glow1 220,110 140 fill=#3b82f6 op=0.08
+circle glow2 420,230 150 fill=#e11d48 op=0.08
+
+# Main typography
+text title 320,115 "Thanks for Watching" size=34 weight=800 fill=#ffffff anchor=middle
+text sub 320,155 "See you in the next video" size=15 weight=400 fill=#94a3b8 anchor=middle
+
+# Subscribe button & ripple
+rect ring 220,200 200x50 r=25 fill=none stroke=#e11d48 width=2 op=0
+rect btn 220,200 200x50 r=25 fill=#e11d48
+text btn_txt 320,231 "SUBSCRIBE" size=16 weight=800 fill=#ffffff anchor=middle
+
+# Intro animations
+fade title 0.3s..0.8s
+move title 0.3s..0.8s from=0,20 ease=out
+
+fade sub 0.5s..1.0s
+move sub 0.5s..1.0s from=0,15 ease=out
+
+fade btn 0.8s..1.2s
+move btn 0.8s..1.2s from=0,15 ease=out
+fade btn_txt 0.8s..1.2s
+move btn_txt 0.8s..1.2s from=0,15 ease=out
+
+# Whoosh sound and bounce animation
+sfx 1.8s whoosh
+scale btn 1.8s..2.1s 1..1.22 ease=out
+scale btn 2.1s..2.5s 1.22..1 ease=back
+scale btn_txt 1.8s..2.1s 1..1.22 ease=out
+scale btn_txt 2.1s..2.5s 1.22..1 ease=back
+
+# Button ripple effect on bounce
+fade ring 1.8s..1.9s 0..0.8
+scale ring 1.8s..2.4s 1..1.35 ease=out
+fade ring 1.9s..2.4s 0.8..0
+
+# Settle sound
+sfx 2.4s pop

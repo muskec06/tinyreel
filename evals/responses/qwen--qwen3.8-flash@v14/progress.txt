@@ -1,0 +1,9 @@
+reel 640x360 6s bg=#0e1726 poster=3
+rect card 80,110 480x140 r=16 fill=#1d2b4a
+text label 320,150 "Uploading" size=30 weight=700 anchor=middle fill=#e2e8f0
+line track 110,200 530,200 width=18 stroke=#263453 cap=round
+line fill 110,200 530,200 width=18 stroke=#4ade80 cap=round
+text pct 320,240 "0%" size=24 anchor=middle fill=#94a3b8
+fade card,label,track,pct 0s..0.5s stagger=0.3
+draw fill 0s..5s ease=linear
+count pct 0s..5s 0..100 ease=linear

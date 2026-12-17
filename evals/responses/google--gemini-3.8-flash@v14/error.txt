@@ -1,0 +1,43 @@
+```reel
+reel 640x360 4.5s bg=#0b1120 poster=2 sub=dark,words
+
+# Container card
+rect card 170,90 300x160 r=16 fill=#111827 stroke=#1f293d width=2
+
+# Lock icon + title
+icon lk 200,126 lock size=20 stroke=#94a3b8 in=card
+text title 222,132 "Enter Password" size=15 weight=600 fill=#f1f5f9 anchor=start in=card
+
+# Input field box
+rect input 195,150 250x44 r=8 fill=#1e293b stroke=#334155 width=2 in=card
+text dots 210,178 "••••••••••••" size=20 fill=#94a3b8 anchor=start in=card
+
+# Error text (hidden initially)
+icon err_ico 204,218 x size=14 stroke=#ef4444 in=card
+text err_msg 218,223 "Incorrect password" size=12 weight=500 fill=#ef4444 anchor=start in=card
+fade err_ico,err_msg 0s 0
+
+# Intro animation
+fade card 0s..0.4s
+move card 0s..0.5s from=0,20 ease=out
+
+# Shake & error trigger at 1.4s
+sfx 1.4s error
+color input 1.4s #334155>#ef4444 prop=stroke
+color input 1.4s #1e293b>#451a1a
+color dots 1.4s #94a3b8>#fca5a5
+
+# Shake sequence
+move card 1.4s..1.48s from=0,0 to=-10,0
+move card 1.48s..1.56s from=-10,0 to=10,0
+move card 1.56s..1.64s from=10,0 to=-6,0
+move card 1.64s..1.72s from=-6,0 to=6,0
+move card 1.72s..1.8s from=6,0 to=0,0
+
+# Reveal error message
+fade err_ico,err_msg 1.4s..1.6s 1
+move err_ico,err_msg 1.4s..1.6s from=0,-4
+
+# Voice
+say 1.5s "Check your password."
+```

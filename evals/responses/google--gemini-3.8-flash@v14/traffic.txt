@@ -1,0 +1,65 @@
+```reel
+reel 640x360 7.2s bg=#0b1120 poster=1.5
+
+rect pole 313,260 14x100 r=3 fill=#1e293b
+rect backplate 256,26 128x238 r=26 fill=#0f172a stroke=#334155 width=2
+rect casing 264,34 112x222 r=20 fill=#1e293b stroke=#475569 width=2
+
+path visor-red "M292 68 Q320 46 348 68" stroke=#475569 width=4 cap=round fill=none
+path visor-yel "M292 139 Q320 117 348 139" stroke=#475569 width=4 cap=round fill=none
+path visor-grn "M292 210 Q320 188 348 210" stroke=#475569 width=4 cap=round fill=none
+
+circle red-rim 320,74 27 fill=#0f172a stroke=#334155 width=2
+circle yel-rim 320,145 27 fill=#0f172a stroke=#334155 width=2
+circle grn-rim 320,216 27 fill=#0f172a stroke=#334155 width=2
+
+circle red-off 320,74 24 fill=#3b1111
+circle yel-off 320,145 24 fill=#362b08
+circle grn-off 320,216 24 fill=#0c2e17
+
+circle red-glow 320,74 44 fill=#ef4444 op=0
+circle yel-glow 320,145 44 fill=#facc15 op=0
+circle grn-glow 320,216 44 fill=#22c55e op=0
+
+circle red-lit 320,74 24 fill=#ef4444 op=0
+circle yel-lit 320,145 24 fill=#facc15 op=0
+circle grn-lit 320,216 24 fill=#22c55e op=0
+
+ellipse red-shine 314,68 10,5 fill=#ffffff op=0.25
+ellipse yel-shine 314,139 10,5 fill=#ffffff op=0.25
+ellipse grn-shine 314,210 10,5 fill=#ffffff op=0.25
+
+rect badge 270,292 100x26 r=13 fill=#1e293b stroke=#334155 width=1.5
+text txt-red 320,310 "STOP" size=13 weight=700 anchor=middle fill=#ef4444 op=0
+text txt-yel 320,310 "WAIT" size=13 weight=700 anchor=middle fill=#facc15 op=0
+text txt-grn 320,310 "GO" size=13 weight=700 anchor=middle fill=#22c55e op=0
+
+move pole,backplate,casing,visor-red,visor-yel,visor-grn,red-rim,yel-rim,grn-rim,red-off,yel-off,grn-off,red-shine,yel-shine,grn-shine,badge 0s..0.4s from=0,16 ease=out
+fade pole,backplate,casing,visor-red,visor-yel,visor-grn,red-rim,yel-rim,grn-rim,red-off,yel-off,grn-off,red-shine,yel-shine,grn-shine,badge 0s..0.4s
+
+sfx 0.5s click
+fade red-lit 0.5s..0.55s 0..1
+fade red-lit 2.45s..2.5s 1..0
+fade red-glow 0.5s..0.55s 0..0.35
+fade red-glow 2.45s..2.5s 0.35..0
+fade txt-red 0.5s..0.55s 0..1
+fade txt-red 2.45s..2.5s 1..0
+
+sfx 2.5s click
+fade yel-lit 2.5s..2.55s 0..1
+fade yel-lit 4.45s..4.5s 1..0
+fade yel-glow 2.5s..2.55s 0..0.35
+fade yel-glow 4.45s..4.5s 0.35..0
+fade txt-yel 2.5s..2.55s 0..1
+fade txt-yel 4.45s..4.5s 1..0
+
+sfx 4.5s click
+fade grn-lit 4.5s..4.55s 0..1
+fade grn-lit 6.45s..6.5s 1..0
+fade grn-glow 4.5s..4.55s 0..0.35
+fade grn-glow 6.45s..6.5s 0.35..0
+fade txt-grn 4.5s..4.55s 0..1
+fade txt-grn 6.45s..6.5s 1..0
+
+sfx 6.5s click
+```

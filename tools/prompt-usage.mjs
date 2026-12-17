@@ -74,7 +74,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     rows.map((r) => `| ${r.name} | ${r.used} | ${r.broke} |`).join('\n') + '\n' +
     (existsSync(TRIM) ? `\n## The draft trim\n\nLow counts follow the briefs, not the models: no brief asks for a picture (\`image\`) or a caption without a voice, so no feature is cut. ` +
       `[\`ai/SYSTEM_PROMPT.trim.md\`](../ai/SYSTEM_PROMPT.trim.md) keeps every line and writes the three tables as lists: ${tok(prompt)} → ${tok(readFileSync(TRIM, 'utf8'))} tokens. ` +
-      'Whether models write as well from it is phase-44/02 (eval v14).\n' : '');
+      'Eval v14 (phase-44/02) ran it: 71 of 80 clean, against 74 (v13) and 72 (v11) with the full prompt, under the 72 it had to reach, so the prompt keeps its tables (D-067).\n' : '');
   if (process.argv.includes('--write')) writeFileSync(join(ROOT, 'bench/PROMPT-USAGE.md'), md);
   console.log(md);
 }

@@ -1,0 +1,68 @@
+reel 640x360 13s bg=#0e1726 poster=6 sub=dark,words audio=speech
+text title 320,34 "OHM’S LAW" size=19 weight=700 anchor=middle fill=#a9bdd6
+text law 320,79 "V = I × R" size=40 weight=700 anchor=middle fill=#ffffff
+path wire "M108 180 L108 132 L255 132 M385 132 L532 132 L532 240 L108 240 L108 198" fill=none stroke=#8ea8c3 width=3 cap=round join=round
+path resistor "M255 132 L266 132 L275 119 L293 145 L311 119 L329 145 L347 119 L365 145 L374 132 L385 132" fill=none stroke=#ffbd72 width=4 cap=round join=round
+line positive 86,180 130,180 stroke=#76e5b1 width=4 cap=round
+line negative 96,198 120,198 stroke=#76e5b1 width=4 cap=round
+text plus 76,185 "+" size=17 weight=700 anchor=end fill=#76e5b1
+text minus 76,203 "−" size=17 weight=700 anchor=end fill=#76e5b1
+text batteryLabel 146,194 "Battery · voltage (V)" size=16 fill=#76e5b1
+text resistorLabel 320,110 "Resistor · resistance (R)" size=15 anchor=middle fill=#ffbd72
+text currentLabel 410,218 "Current (I)" size=16 anchor=middle fill=#6be5ff
+draw wire 0s..0.7s
+draw resistor 0.3s..0.8s
+text example 320,284 "6 V ÷ 3 Ω = 2 A" size=28 weight=700 anchor=middle fill=#ffffff
+fade example 9.6s..10s
+move example 9.6s..10s from=0,12 ease=out
+say 0.8s "The battery supplies voltage, which drives current around the closed loop."
+say +0.3s "Ohm’s law says voltage equals current times resistance."
+say +0.3s "Six volts across three ohms gives two amps."
+circle upA 108,176 4 fill=#6be5ff
+circle inA 111,132 4 fill=#6be5ff
+circle outA 389,132 4 fill=#6be5ff
+circle downA 532,135 4 fill=#6be5ff
+circle backA 529,240 4 fill=#6be5ff
+circle returnA 108,237 4 fill=#6be5ff
+show upA 1s
+move upA 1s..1.4s to=0,-41 ease=linear
+hide upA 1.4s
+show inA 1.4s
+move inA 1.4s..2.6s to=140,0 ease=linear
+hide inA 2.6s
+show outA 3.7s
+move outA 3.7s..4.9s to=140,0 ease=linear
+hide outA 4.9s
+show downA 4.9s
+move downA 4.9s..5.8s to=0,102 ease=linear
+hide downA 5.8s
+show backA 5.8s
+move backA 5.8s..9.3s to=-418,0 ease=linear
+hide backA 9.3s
+show returnA 9.3s
+move returnA 9.3s..9.6s to=0,-35 ease=linear
+hide returnA 9.6s
+circle b 389,132 4 fill=#6be5ff
+circle bd 532,135 4 fill=#6be5ff
+circle bb 529,240 4 fill=#6be5ff
+show b 5.3s
+move b 5.3s..6.5s to=140,0 ease=linear
+hide b 6.5s
+show bd 6.5s
+move bd 6.5s..7.4s to=0,102 ease=linear
+hide bd 7.4s
+show bb 7.4s
+move bb 7.4s..10.9s to=-418,0 ease=linear
+hide bb 10.9s
+circle c 389,132 4 fill=#6be5ff
+circle cd 532,135 4 fill=#6be5ff
+circle cb 529,240 4 fill=#6be5ff
+show c 6.9s
+move c 6.9s..8.1s to=140,0 ease=linear
+hide c 8.1s
+show cd 8.1s
+move cd 8.1s..9s to=0,102 ease=linear
+hide cd 9s
+show cb 9s
+move cb 9s..12.5s to=-418,0 ease=linear
+hide cb 12.5s

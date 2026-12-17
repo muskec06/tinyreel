@@ -1,0 +1,35 @@
+reel 640x360 6s bg=#0e1726 poster=3
+
+rect btn 220,150 200x60 r=14 fill=#2563eb stroke=#60a5fa width=2
+text btnText 320,182 "Log in" size=26 weight=700 anchor=middle fill=#fff
+
+circle tap 320,180 r=10 fill=#ffffff op=0.9
+hide tap 0s
+show tap 0.8s
+scale tap 0.8s..1.05s 0.2..1 ease=out
+fade tap 1.0s..1.25s 0
+hide tap 1.25s
+
+circle ripple 320,180 r=24 stroke=#93c5fd width=4 fill=none op=0.8
+scale ripple 1.0s..2.1s 0..1 ease=out
+fade ripple 1.7s..2.3s 0
+hide ripple 2.3s
+
+circle ripple2 320,180 r=24 stroke=#60a5fa width=2 fill=none op=0.6
+scale ripple2 1.15s..2.25s 0..1 ease=out
+fade ripple2 1.9s..2.45s 0
+hide ripple2 2.45s
+
+rect toast 220,260 200x56 r=12 fill=#1d2b4a stroke=#3b82f6 width=2
+text toastText 320,290 "Welcome back" size=22 weight=700 anchor=middle fill=#e2e8f0
+hide toast 0s
+hide toastText 0s
+show toast 2.3s
+show toastText 2.3s
+move toast 2.3s..2.8s from=0,18 to=0,0 ease=out
+move toastText 2.3s..2.8s from=0,18 to=0,0 ease=out
+scale toast 2.3s..2.8s 0.85..1 ease=back
+scale toastText 2.3s..2.8s 0.85..1 ease=back
+
+sfx 0.8s click
+sfx 2.3s success

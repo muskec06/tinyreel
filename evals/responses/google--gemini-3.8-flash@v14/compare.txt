@@ -1,0 +1,54 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=3 sub=words
+
+text title 320,38 "Compare Plans" size=18 weight=700 anchor=middle fill=#94a3b8
+fade title 0s..0.5s
+
+# Plan A Card
+rect card_a 65,65 240x230 r=14 fill=#1e293b stroke=#334155 width=2
+text a_title 185,100 "Plan A" size=20 weight=700 anchor=middle fill=#f8fafc
+text a_price 185,130 "$19" size=28 weight=800 anchor=middle fill=#e2e8f0
+text a_sub 185,148 "per month" size=11 anchor=middle fill=#64748b
+line a_div 95,165 275,165 stroke=#334155 width=1
+icon a_c1 105,190 check size=14 stroke=#64748b
+text a_t1 125,195 "10 GB Storage" size=12 fill=#94a3b8
+icon a_c2 105,220 check size=14 stroke=#64748b
+text a_t2 125,225 "Standard Support" size=12 fill=#94a3b8
+icon a_x3 105,250 x size=14 stroke=#475569
+text a_t3 125,255 "No Automation" size=12 fill=#475569
+
+# Plan B Glow & Card
+rect glow_b 331,61 248x238 r=18 fill=#0284c7 op=0
+rect card_b 335,65 240x230 r=14 fill=#1e293b stroke=#0284c7 width=2
+rect badge_b 405,53 100x24 r=12 fill=#0284c7
+text badge_t 455,69 "POPULAR" size=10 weight=800 anchor=middle fill=#ffffff
+text b_title 455,100 "Plan B" size=20 weight=700 anchor=middle fill=#38bdf8
+text b_price 455,130 "$29" size=28 weight=800 anchor=middle fill=#f8fafc
+text b_sub 455,148 "per month" size=11 anchor=middle fill=#64748b
+line b_div 365,165 545,165 stroke=#0284c7 width=1 op=0.4
+icon b_c1 375,190 check size=14 stroke=#38bdf8
+text b_t1 395,195 "Unlimited Storage" size=12 weight=600 fill=#f1f5f9
+icon b_c2 375,220 check size=14 stroke=#38bdf8
+text b_t2 395,225 "24/7 Priority Support" size=12 weight=600 fill=#f1f5f9
+icon b_c3 375,250 check size=14 stroke=#38bdf8
+text b_t3 395,255 "Full Automation" size=12 weight=600 fill=#f1f5f9
+
+# Motion
+move card_a,a_title,a_price,a_sub,a_div,a_c1,a_t1,a_c2,a_t2,a_x3,a_t3 0s..0.6s from=0,40 ease=out
+fade card_a,a_title,a_price,a_sub,a_div,a_c1,a_t1,a_c2,a_t2,a_x3,a_t3 0s..0.5s
+
+move glow_b,card_b,badge_b,badge_t,b_title,b_price,b_sub,b_div,b_c1,b_t1,b_c2,b_t2,b_c3,b_t3 0s..0.6s from=0,40 ease=out
+fade card_b,badge_b,badge_t,b_title,b_price,b_sub,b_div,b_c1,b_t1,b_c2,b_t2,b_c3,b_t3 0s..0.5s
+
+sfx 0.1s whoosh
+say 0.4s "Comparing Plan A and Plan B?"
+
+# Highlight Plan B
+fade glow_b 1.8s..2.2s 0.35
+pulse glow_b 2.2s..7s period=1 min=0.1
+scale card_b 1.8s..2.2s 1.03 ease=back
+color card_b 1.8s..2.2s #0284c7>#38bdf8 prop=stroke
+sfx 1.8s chime
+
+say +0.3s "Plan B is the clear winner, giving you unlimited storage and full automation."
+```

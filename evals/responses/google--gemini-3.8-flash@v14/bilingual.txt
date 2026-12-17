@@ -1,0 +1,37 @@
+```reel
+reel 640x360 7s bg=#0b1120 langs=tr,de poster=3 sub=words
+
+circle glow 320,160 140 fill=#1e3a8a op=0.18
+fade glow 0s..1s
+
+rect card 110,55 420x215 r=16 fill=#131f37 stroke=#1e293b width=1.5
+move card 0s..0.8s from=0,40 ease=back
+fade card 0s..0.5s
+
+circle icobg 320,100 22 fill=#1e40af op=0.35 in=card
+icon usr 320,100 user size=24 stroke=#60a5fa in=card
+scale icobg,usr 0.2s..0.8s 0..1 ease=back
+
+text greeting 320,148 "Hello and Welcome!" tr="Merhaba ve Hoş Geldiniz!" de="Hallo und Willkommen!" size=22 weight=700 anchor=middle fill=#f8fafc in=card
+fade greeting 0.4s..0.9s
+
+text submsg 320,178 "We are happy to see you here." tr="Sizi burada görmekten mutluyuz." de="Wir freuen uns, Sie hier zu sehen." size=14 anchor=middle fill=#94a3b8 in=card
+fade submsg 0.6s..1.1s
+
+rect b1 227,212 54x24 r=12 fill=#1e293b stroke=#38bdf8 width=1 in=card
+text t1 254,228 "EN" size=11 weight=600 anchor=middle fill=#bae6fd in=card
+
+rect b2 293,212 54x24 r=12 fill=#1e293b stroke=#38bdf8 width=1 in=card
+text t2 320,228 "TR" size=11 weight=600 anchor=middle fill=#bae6fd in=card
+
+rect b3 359,212 54x24 r=12 fill=#1e293b stroke=#38bdf8 width=1 in=card
+text t3 386,228 "DE" size=11 weight=600 anchor=middle fill=#bae6fd in=card
+
+scale b1,b2,b3 0.7s..1.1s 0..1 ease=back stagger=0.1
+fade t1,t2,t3 0.8s..1.2s stagger=0.1
+
+sfx 0.2s pop
+say 0.6s "Hello and welcome!" tr="Merhaba ve hoş geldiniz!" de="Hallo und willkommen!"
+sfx +0.1s chime
+say +0.3s "We are happy to see you here today." tr="Bugün sizi burada görmekten çok mutluyuz." de="Wir freuen uns sehr, Sie heute hier zu sehen."
+```

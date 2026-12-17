@@ -1,0 +1,48 @@
+```reel
+reel 640x360 7.2s bg=#0b1120 poster=5 sub=words
+
+text title 320,44 "Simple Onboarding" size=20 weight=700 anchor=middle fill=#ffffff
+text subtitle 320,64 "Get up and running in three quick steps" size=12 anchor=middle fill=#64748b
+fade title 0.1s..0.5s
+fade subtitle 0.2s..0.6s
+
+rect c1 45,86 170x190 r=14 fill=#131d31 stroke=#1e293b width=1.5
+circle c1_badge 130,122 14 fill=#2563eb in=c1
+text c1_num 130,127 "1" size=13 weight=700 anchor=middle fill=#ffffff in=c1
+icon c1_ico 130,164 user size=28 stroke=#60a5fa width=2 in=c1
+text c1_title 130,210 "Create Profile" size=15 weight=600 anchor=middle fill=#f8fafc in=c1
+text c1_sub 130,230 "Set up your credentials" size=11 anchor=middle fill=#94a3b8 in=c1
+
+rect c2 235,86 170x190 r=14 fill=#131d31 stroke=#1e293b width=1.5
+circle c2_badge 320,122 14 fill=#7c3aed in=c2
+text c2_num 320,127 "2" size=13 weight=700 anchor=middle fill=#ffffff in=c2
+icon c2_ico 320,164 gear size=28 stroke=#a78bfa width=2 in=c2
+text c2_title 320,210 "Preferences" size=15 weight=600 anchor=middle fill=#f8fafc in=c2
+text c2_sub 320,230 "Customize your tools" size=11 anchor=middle fill=#94a3b8 in=c2
+
+rect c3 425,86 170x190 r=14 fill=#131d31 stroke=#1e293b width=1.5
+circle c3_badge 510,122 14 fill=#059669 in=c3
+text c3_num 510,127 "3" size=13 weight=700 anchor=middle fill=#ffffff in=c3
+icon c3_ico 510,164 check size=28 stroke=#34d399 width=2 in=c3
+text c3_title 510,210 "Go Live" size=15 weight=600 anchor=middle fill=#f8fafc in=c3
+text c3_sub 510,230 "Launch your project" size=11 anchor=middle fill=#94a3b8 in=c3
+
+fade c1 0.4s..0.8s
+move c1 0.4s..0.9s from=0,35 ease=back
+sfx 0.4s pop
+say 0.6s "Step one: create your profile."
+
+fade c2 2.2s..2.6s
+move c2 2.2s..2.7s from=0,35 ease=back
+sfx 2.2s pop
+say 2.4s "Step two: set up your preferences."
+
+fade c3 4.1s..4.5s
+move c3 4.1s..4.6s from=0,35 ease=back
+sfx 4.1s pop
+say 4.3s "Step three: launch your project."
+
+sfx 5.9s chime
+color c3 5.9s..6.3s #131d31>#12282e
+color c3 5.9s..6.3s #1e293b>#059669 prop=stroke
+```

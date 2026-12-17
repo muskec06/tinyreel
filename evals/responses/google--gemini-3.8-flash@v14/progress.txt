@@ -1,0 +1,35 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=3.5 sub=words
+
+rect card 120,90 400x170 r=16 fill=#1e293b stroke=#334155 width=1
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20
+
+icon up 320,130 cloud size=36 stroke=#38bdf8 in=card
+icon ok 320,130 check size=36 stroke=#22c55e in=card op=0
+
+text status 320,160 "Uploading" size=16 weight=600 fill=#94a3b8 anchor=middle in=card
+text done 320,160 "Complete" size=16 weight=600 fill=#22c55e anchor=middle in=card op=0
+
+rect track 160,190 320x10 r=5 fill=#334155 in=card
+rect bar 160,190 320x10 r=5 fill=#38bdf8 in=card
+
+text pct 320,225 "0%" size=15 weight=700 fill=#f8fafc anchor=middle font=mono in=card
+
+scale bar 1s..6s 0..1 axis=x origin=160,195 ease=linear
+count pct 1s..6s 0..100 ease=linear
+
+fade up 6s..6.2s 0
+fade ok 6s..6.3s 1
+scale ok 6s..6.4s 0..1 ease=back
+
+fade status 6s..6.2s 0
+fade done 6s..6.3s 1
+
+color bar 6s #38bdf8>#22c55e
+color pct 6s #f8fafc>#22c55e
+
+say 0.5s "Uploading..."
+sfx 6s success
+say 6.1s "Upload complete."
+```

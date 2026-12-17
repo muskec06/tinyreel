@@ -108,7 +108,7 @@ export function numbers() {
     ['player size', `An ${Math.round(runtimeSource().length / 1024)} KB player`],
     ['prompt tokens', prompt < 1300 && prompt > 1200 ? 'is about 1,300 tokens' : `is about ${fmt(Math.round(prompt / 100) * 100)} tokens`],
     ['icons', `one of ${ICON_NAMES.length} built-in line icons`],
-    ['v6 to v13 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7), ${clean('v8')} (v8), ${clean('v9')} (v9), ${clean('v10')} (v10), ${clean('v11')} (v11) and ${clean('v13')} (v13) of 80`],
+    ['v6 to v14 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7), ${clean('v8')} (v8), ${clean('v9')} (v9), ${clean('v10')} (v10), ${clean('v11')} (v11), ${clean('v13')} (v13) and ${clean('v14')} (v14) of 80`],
     ['progress with count', (() => { const enc = getEncoding('o200k_base'), t = (tag) => four.reduce((x, m) => x + enc.encode(extractReel(read(join('evals/responses', `${m}@${tag}`, 'progress.txt')))).length, 0); return `the four progress bars took ${fmt(t('v9'))} tokens (v9) and ${fmt(t('v10'))} with \`count\` (v10)`; })()],
     ['first eight models', `${Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((s, [, r]) => s + r[1], 0)} of ${Object.keys(rows).filter((k) => !k.includes('@')).length * 20} answers compile`],
     ['Haiku 5.5 v5 clean', `Claude Haiku 5.5: ${rows['anthropic--claude-haiku-5.5@v5']?.[2]} of 20 without warnings`],

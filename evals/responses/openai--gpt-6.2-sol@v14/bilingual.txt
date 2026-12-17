@@ -1,0 +1,5 @@
+reel 640x360 5s bg=#0e1726 poster=2 langs=tr,de
+text greeting 320,180 "Hello! Welcome!" tr="Merhaba! Hoş geldiniz!" de="Hallo! Willkommen!" size=40 weight=700 anchor=middle fill=#ffffff
+fade greeting 0s..0.5s
+move greeting 0s..0.5s from=0,20 ease=out
+say 0.6s "Hello! Welcome!" tr="Merhaba! Hoş geldiniz!" de="Hallo! Willkommen!"

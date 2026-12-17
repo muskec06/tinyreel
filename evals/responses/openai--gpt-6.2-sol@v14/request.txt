@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#0e1726 poster=4 audio=speech
+text title 320,66 "A request’s round trip" size=30 weight=700 anchor=middle fill=#f1f5ff
+rect usercard 49,122 126x116 r=16 fill=#1b2b45
+rect servercard 257,122 126x116 r=16 fill=#1b2b45
+rect dbcard 465,122 126x116 r=16 fill=#1b2b45
+icon user 112,164 user size=44 stroke=#77d7ff
+icon server 320,164 server size=44 stroke=#77d7ff
+icon db 528,164 database size=44 stroke=#77d7ff
+text userlabel 112,217 "User" size=18 anchor=middle fill=#f1f5ff
+text serverlabel 320,217 "Server" size=18 anchor=middle fill=#f1f5ff
+text dblabel 528,217 "Database" size=18 anchor=middle fill=#f1f5ff
+line link1 175,164 257,164 stroke=#405575 width=2
+line link2 383,164 465,164 stroke=#405575 width=2
+icon request 245,164 arrow-right size=22 stroke=#77d7ff
+icon query 453,164 arrow-right size=22 stroke=#77d7ff
+path data "M453 164 H395 M403 156 L395 164 L403 172" fill=none stroke=#80ecc1 width=3 cap=round join=round
+path response "M245 164 H187 M195 156 L187 164 L195 172" fill=none stroke=#80ecc1 width=3 cap=round join=round
+fade request 0.35s..0.55s 0..1
+move request 0.35s..1.9s from=-58,0 to=0,0 ease=inout
+fade request 1.9s..2.15s 1..0
+fade query 2.5s..2.7s 0..1
+move query 2.5s..3.85s from=-58,0 to=0,0 ease=inout
+fade query 3.85s..4.1s 1..0
+fade data 4.25s..4.4s 0..1
+draw data 4.25s..5.4s
+fade data 5.55s..5.8s 1..0
+fade response 5.9s..6.05s 0..1
+draw response 5.9s..7.2s
+say 0.35s "Your request reaches the server."
+say 2.5s "It queries the database."
+say 4.25s "The data comes back."
+say 5.9s "The server replies to you."

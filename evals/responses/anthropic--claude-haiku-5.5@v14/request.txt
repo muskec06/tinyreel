@@ -1,0 +1,61 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+
+# Components
+icon user 110,140 user size=56 stroke=#8fb8ff
+icon server 320,140 server size=56 stroke=#8fb8ff
+icon db 530,140 database size=56 stroke=#8fb8ff
+text lblUser 110,202 "User" size=16 weight=600 anchor=middle fill=#e6edf7
+text lblServer 320,202 "Server" size=16 weight=600 anchor=middle fill=#e6edf7
+text lblDb 530,202 "Database" size=16 weight=600 anchor=middle fill=#e6edf7
+
+# Request and response lanes
+line fwd1 150,126 282,126 stroke=#4a6fa5 width=2 dash=4,6
+line back1 282,160 150,160 stroke=#4a6fa5 width=2 dash=4,6
+line fwd2 358,126 500,126 stroke=#4a6fa5 width=2 dash=4,6
+line back2 500,160 358,160 stroke=#4a6fa5 width=2 dash=4,6
+text capReq 216,112 "request" size=12 anchor=middle fill=#8a9bb8
+text capRes 216,178 "response" size=12 anchor=middle fill=#8a9bb8
+
+# Packets travelling along the lanes
+circle p1 150,126 6 fill=#f5b942
+circle p2 358,126 6 fill=#f5b942
+circle p3 500,160 6 fill=#f5b942
+circle p4 282,160 6 fill=#f5b942
+hide p1 0s
+hide p2 0s
+hide p3 0s
+hide p4 0s
+
+# Build-up
+fade user 0.2s..0.7s
+fade server 1.0s..1.5s
+fade db 2.0s..2.5s
+fade lblUser,lblServer,lblDb 0.2s..2.5s stagger=0.3
+draw fwd1 1.0s..1.5s
+draw fwd2 2.6s..3.1s
+draw back1 2.2s..2.7s
+draw back2 4.4s..4.9s
+
+# Request flows user -> server -> database
+show p1 1.0s
+move p1 1.0s..2.0s from=0,0 to=132,0 ease=inout
+hide p1 2.0s
+show p2 2.6s
+move p2 2.6s..3.6s from=0,0 to=142,0 ease=inout
+hide p2 3.6s
+
+# Response flows database -> server -> user
+show p3 4.4s
+move p3 4.4s..5.4s from=0,0 to=-142,0 ease=inout
+hide p3 5.4s
+show p4 5.6s
+move p4 5.6s..6.6s from=0,0 to=-132,0 ease=inout
+hide p4 6.6s
+
+# Narration
+say 0.5s "A user sends a request."
+say +0.3s "It travels to the server."
+say +0.3s "The server asks the database."
+say +0.3s "The answer comes back."
+```

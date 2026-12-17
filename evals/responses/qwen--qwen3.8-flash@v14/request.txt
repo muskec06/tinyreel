@@ -1,0 +1,66 @@
+reel 640x360 8s bg=#0e1726 poster=2 audio=speech sub=words
+
+icon user 100,180 user size=54 stroke=#7dd3fc
+icon server 300,180 server size=54 stroke=#a78bfa
+icon database 500,180 database size=54 stroke=#34d399
+text lu 100,235 "User" size=16 anchor=middle fill=#cbd5e1
+text ls 300,235 "Server" size=16 anchor=middle fill=#cbd5e1
+text ld 500,235 "Database" size=16 anchor=middle fill=#cbd5e1
+
+line a1 140,170 260,170 stroke=#7dd3fc width=3 cap=round
+line a2 340,170 460,170 stroke=#a78bfa width=3 cap=round
+line a3 460,190 340,190 stroke=#34d399 width=3 cap=round
+line a4 260,190 140,190 stroke=#7dd3fc width=3 cap=round
+
+poly h1 "260,165 260,175 270,170" fill=#7dd3fc
+poly h2 "460,165 460,175 470,170" fill=#a78bfa
+poly h3 "340,185 340,195 330,190" fill=#34d399
+poly h4 "140,185 140,195 130,190" fill=#7dd3fc
+
+circle p1 140,170 r=5 fill=#fff
+circle p2 340,170 r=5 fill=#fff
+circle p3 460,190 r=5 fill=#fff
+circle p4 260,190 r=5 fill=#fff
+
+hide p1 0s
+hide p2 0s
+hide p3 0s
+hide p4 0s
+
+fade user,server,database,lu,ls,ld 0s..0.4s stagger=0.1
+
+draw a1 0.4s..2.0s
+fade h1 1.7s..2.0s
+show p1 0.4s
+move p1 0.4s..2.0s from=0,0 to=120,0 ease=inout
+hide p1 2.0s
+
+draw a2 2.2s..3.8s
+fade h2 3.5s..3.8s
+show p2 2.2s
+move p2 2.2s..3.8s from=0,0 to=120,0 ease=inout
+hide p2 3.8s
+
+draw a3 4.0s..5.6s
+fade h3 5.3s..5.6s
+show p3 4.0s
+move p3 4.0s..5.6s from=0,0 to=-120,0 ease=inout
+hide p3 5.6s
+
+draw a4 5.8s..7.4s
+fade h4 7.1s..7.4s
+show p4 5.8s
+move p4 5.8s..7.4s from=0,0 to=-120,0 ease=inout
+hide p4 7.4s
+
+say 0.4s "A user sends a request." voice=en-us rate=180
+sfx 0.4 pop vol=0.5
+
+say 2.2s "The server queries the database." voice=en-us rate=180
+sfx 2.2 pop vol=0.5
+
+say 4.0s "The response returns." voice=en-us rate=180
+sfx 4.0 chime vol=0.5
+
+say 5.8s "Then back to the user." voice=en-us rate=180
+sfx 5.8 success vol=0.5

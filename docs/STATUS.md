@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-44/02-eval-v14](steps/phase-44/02-eval-v14.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-44/03-phase44-gate](steps/phase-44/03-phase44-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43
 
 ## Phases
@@ -68,20 +68,25 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | 5568c13 |
-| [02-eval-v14](steps/phase-44/02-eval-v14.md) | pending | |
+| [02-eval-v14](steps/phase-44/02-eval-v14.md) | done | HASH |
 | [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
 ## Tried and rejected
 
-- Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).
 - Voice nudge above 0.5 s: would cascade through voices timed to motions (D-043).
 - Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
 - Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
+- The prompt's tables as lists (64 tokens shorter): v14 71 of 80 clean against 72–74, answers longer (D-067).
 
 ## Handoff notes (last 3)
+
+### phase-44/02-eval-v14 — done (HASH)
+- What exists: answers in evals/responses/*@v14 ($0.41; spend $14.04). v14 = the trim (tables as lists, 1,234 tokens): 71/80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18) vs v13 74 → not kept; ai/SYSTEM_PROMPT.md unchanged (1,298).
+- Decision: D-067. README eval line, NOTES "v14", bench/PROMPT-USAGE.md, Tried and rejected updated; README all-answer counts now over 1,251 answers.
+- Next step will use: the phase-44 gate. Open: room for a new language line still has to come from cutting a feature. Left: none.
 
 ### phase-44/01-prompt-usage — done (5568c13)
 - What exists: tools/prompt-usage.mjs → bench/PROMPT-USAGE.md (184 v11+v13 answers; unused: image, say nosub; ≤ 3: sub, poly, drums). Draft ai/SYSTEM_PROMPT.trim.md: same text, tables as lists, 1,298 → 1,234 tokens.
@@ -91,7 +96,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-43/03-phase43-gate — done (9372647)
 - What exists: report docs/reports/2026-12-17-phase-43.md, 0.44.0, phase-44 step files (prompt line usage over saved answers; eval v14 with a trim, cap $0.60; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, evals/ answers for v11 and v13, tools/tokens (prompt count). Left: none.
-
-### phase-43/02-mcp-no-subs — done (d874103)
-- What exists: MCP `tinyreel_render` takes `subs: false` (passes `--no-subs`; result says "no drawn subtitles"); the description, AGENTS.md step 6, README's render line and MCP paragraph say when to use it. mcp.test covers it.
-- Next step will use: the phase-43 gate. Left: none.

@@ -1,0 +1,18 @@
+```
+reel 640x360 6s bg=#0e1726 poster=1 audio=small
+rect housing 250,40 140x280 r=20 fill=#1b1f2a
+circle red_off 320,95 45 fill=#3a2326
+circle yel_off 320,180 45 fill=#3a3619
+circle grn_off 320,265 45 fill=#1f3424
+circle red_on 320,95 45 fill=#ff3b30
+circle yel_on 320,180 45 fill=#ffcc00
+circle grn_on 320,265 45 fill=#34c759
+hide yel_on 0s
+hide grn_on 0s
+hide red_on 2s
+show yel_on 2s
+hide yel_on 4s
+show grn_on 4s
+sfx 2s click
+sfx 4s click
+```

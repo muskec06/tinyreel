@@ -1,0 +1,6 @@
+reel 640x360 6s bg=#0e1726 poster=4
+path ring "M238 139 A41 41 0 1 1 238 221 A41 41 0 1 1 238 139" fill=none stroke=#7de7ff width=5 cap=round
+text name 302,199 "Nova" size=56 weight=700 fill=#ffffff
+draw ring 0.3s..1.9s ease=inout
+move name 2s..2.9s from=-48,0 ease=out
+fade name 2s..2.7s 0..1

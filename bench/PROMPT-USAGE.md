@@ -65,4 +65,4 @@
 
 ## The draft trim
 
-Low counts follow the briefs, not the models: no brief asks for a picture (`image`) or a caption without a voice, so no feature is cut. [`ai/SYSTEM_PROMPT.trim.md`](../ai/SYSTEM_PROMPT.trim.md) keeps every line and writes the three tables as lists: 1298 → 1234 tokens. Whether models write as well from it is phase-44/02 (eval v14).
+Low counts follow the briefs, not the models: no brief asks for a picture (`image`) or a caption without a voice, so no feature is cut. [`ai/SYSTEM_PROMPT.trim.md`](../ai/SYSTEM_PROMPT.trim.md) keeps every line and writes the three tables as lists: 1298 → 1234 tokens. Eval v14 (phase-44/02) ran it: 71 of 80 clean, against 74 (v13) and 72 (v11) with the full prompt, under the 72 it had to reach, so the prompt keeps its tables (D-067).

@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=music
+text title 320,50 "One orbit, eight seconds" size=22 anchor=middle fill=#cfe3ff
+circle orbit 320,170 120 stroke=#2a3f66 width=2 fill=none dash=4,6
+circle sun 320,170 40 fill=#f5b942
+pulse sun 0s..8s period=2 min=0.8
+circle planet 440,170 12 fill=#5fb3ff
+spin planet 0s..8s 360 origin=320,170 ease=linear
+fade title 0s..0.8s
+fade orbit 0s..1s
+notes 0s C4,E4,G4,B4,C5,B4,G4,E4,C4,E4,G4,C5,-,G4,E4,C4 0.5 wave=sine vol=0.3
+```

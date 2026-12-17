@@ -6,3 +6,6 @@
 - Run: `bash scripts/check.sh`; `npm run build` rebuilds docs/gallery (reuses existing voices)
 - Open: owner must set Settings → Pages → Source = GitHub Actions (proxy cannot); playground at /playground/
 - Decision: D-010 Apache-2.0 + output exception (NOTICE); D-011 media on Pages, not in git
+
+## Tried and rejected (moved from STATUS in phase 44)
+- Separate Python prototype: replaced by one JS code base so the playground and CLI share the compiler (D-003).

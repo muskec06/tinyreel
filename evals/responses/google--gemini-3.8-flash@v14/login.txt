@@ -1,0 +1,62 @@
+```reel
+reel 640x360 5.5s bg=#0b0f19 poster=3 sub=words audio=speech
+
+# App container card
+rect card 195,65 250x215 r=16 fill=#111827 stroke=#1f2937 width=1
+icon lock 320,100 lock size=22 stroke=#60a5fa in=card
+
+# Inputs
+rect email 215,120 210x32 r=8 fill=#1f2937 op=0.7 in=card
+text email_txt 227,140 "alex@design.co" size=11 fill=#9ca3af anchor=start in=card
+
+rect pass 215,160 210x32 r=8 fill=#1f2937 op=0.7 in=card
+text pass_txt 227,181 "••••••••••••" size=13 fill=#9ca3af anchor=start in=card
+
+# Login Button
+rect btn 215,204 210x38 r=19 fill=#2563eb in=card
+text btn_txt 320,228 "Sign In" size=13 weight=600 fill=#ffffff anchor=middle in=card
+
+# Ripple
+circle ripple 320,223 10 fill=#93c5fd op=0
+
+# Cursor
+circle cursor 370,280 10 fill=#ffffff op=0 stroke=#38bdf8 width=2
+
+# Toast notification
+rect toast 210,22 220x40 r=20 fill=#111827 stroke=#22c55e width=1.5 op=0
+icon toast_ico 232,42 check size=18 stroke=#22c55e op=0
+text toast_txt 252,47 "Welcome back, Alex!" size=12 weight=600 fill=#f9fafb anchor=start op=0
+
+# Intro card animation
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20 ease=out
+
+# Cursor motion & tap
+fade cursor 0.6s..0.9s
+move cursor 0.7s..1.4s to=-50,-57 ease=inout
+scale cursor 1.4s..1.6s 1..0.65 ease=out
+scale cursor 1.6s..1.8s 0.65..1 ease=back
+fade cursor 1.9s..2.2s 1..0
+
+# Tap feedback & ripple
+sfx 1.5s click
+scale btn 1.45s..1.6s 1..0.94 ease=out
+scale btn 1.6s..1.8s 0.94..1 ease=back
+color btn 1.5s..1.8s #2563eb>#1d4ed8
+scale ripple 1.5s..2.2s 0.5..6.5 ease=out
+fade ripple 1.5s..1.6s 0..0.45
+fade ripple 1.6s..2.2s 0.45..0
+
+# Toast arrival
+sfx 2.2s success
+fade toast 2.1s..2.4s
+move toast 2.1s..2.6s from=0,-30 ease=back
+fade toast_ico 2.1s..2.4s
+move toast_ico 2.1s..2.6s from=0,-30 ease=back
+fade toast_txt 2.1s..2.4s
+move toast_txt 2.1s..2.6s from=0,-30 ease=back
+
+# Speech
+say 0.4s "A single tap logs you in,"
+say 2.2s "and welcomes you right back."
+```

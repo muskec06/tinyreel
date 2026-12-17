@@ -1,0 +1,26 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+text title 320,52 "Choose the better plan" size=28 weight=700 anchor=middle fill=#f8fafc
+
+rect glowB 342,92 236x176 r=22 fill=#ffd166 op=0.45
+rect cardA 80,100 220x160 r=16 fill=#1d2b4a stroke=#334155 width=2
+rect cardB 350,100 220x160 r=16 fill=#1d2b4a stroke=#ffd166 width=3
+
+text aTitle 190,145 "Plan A" size=26 weight=700 anchor=middle fill=#e2e8f0
+text bTitle 460,145 "Plan B" size=26 weight=700 anchor=middle fill=#ffffff
+text aDesc 190,185 "Basic coverage" size=16 anchor=middle fill=#94a3b8
+text bDesc 460,185 "Best value" size=16 anchor=middle fill=#ffd166
+text bDesc2 460,215 "Faster delivery" size=16 anchor=middle fill=#e2e8f0
+
+fade title 0s..0.5s
+move title 0s..0.7s from=0,-20 to=0,0 ease=out
+
+fade glowB,cardA,cardB 0s..0.7s stagger=0.12
+move glowB,cardA,cardB 0s..0.9s from=0,24 to=0,0 ease=out
+
+fade aTitle,bTitle,aDesc,bDesc,bDesc2 0.35s..0.95s stagger=0.08
+
+pulse glowB 1.5s..7s period=1.1 min=0.18
+
+say 0.6s "Compare Plan A and Plan B."
+say +0.3s "Plan B is highlighted because it gives better value."

@@ -1,0 +1,32 @@
+```
+reel 640x360 5s bg=#0e1726 poster=4 audio=small
+line base 80,180 560,180 stroke=#3a4a6b width=3 cap=round
+draw base 0s..1.5s
+
+circle d1 120,180 10 fill=#4fd1c5
+text y1 120,140 "2020" size=22 weight=700 anchor=middle fill=#ffffff
+text l1 120,222 "First release" size=14 anchor=middle fill=#9fb3d1
+scale d1 0.5s..0.9s 0..1 ease=back
+fade y1 0.5s..1s
+fade l1 0.7s..1.2s
+move l1 0.7s..1.2s from=0,10
+sfx 0.5s pop vol=0.4
+
+circle d2 320,180 10 fill=#4fd1c5
+text y2 320,140 "2022" size=22 weight=700 anchor=middle fill=#ffffff
+text l2 320,222 "Big update" size=14 anchor=middle fill=#9fb3d1
+scale d2 1.8s..2.2s 0..1 ease=back
+fade y2 1.8s..2.3s
+fade l2 2s..2.5s
+move l2 2s..2.5s from=0,10
+sfx 1.8s pop vol=0.4
+
+circle d3 520,180 10 fill=#4fd1c5
+text y3 520,140 "2024" size=22 weight=700 anchor=middle fill=#ffffff
+text l3 520,222 "New markets" size=14 anchor=middle fill=#9fb3d1
+scale d3 3.1s..3.5s 0..1 ease=back
+fade y3 3.1s..3.6s
+fade l3 3.3s..3.8s
+move l3 3.3s..3.8s from=0,10
+sfx 3.1s pop vol=0.4
+```

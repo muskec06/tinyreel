@@ -1,0 +1,35 @@
+```
+reel 640x360 14s bg=#0e1726 poster=3 audio=speech
+text title 320,38 "Ohm's law" size=26 weight=700 anchor=middle
+fade title 0s..0.6s
+ellipse wire 320,180 110,110 stroke=#8aa0c0 width=4 fill=none
+draw wire 0s..1s
+text iL 320,96 "current I" size=14 fill=#8aa0c0 anchor=middle
+circle d1 415,235 6 fill=#5ee6a8
+circle d2 320,290 6 fill=#5ee6a8
+circle d3 225,235 6 fill=#5ee6a8
+circle d4 225,125 6 fill=#5ee6a8
+circle d5 320,70 6 fill=#5ee6a8
+circle d6 415,125 6 fill=#5ee6a8
+fade d1,d2,d3,d4,d5,d6 0.8s..1.2s stagger=0.1
+spin d1 1s..13s 2160 origin=320,180 ease=linear
+spin d2 1s..13s 2160 origin=320,180 ease=linear
+spin d3 1s..13s 2160 origin=320,180 ease=linear
+spin d4 1s..13s 2160 origin=320,180 ease=linear
+spin d5 1s..13s 2160 origin=320,180 ease=linear
+spin d6 1s..13s 2160 origin=320,180 ease=linear
+rect bat 190,155 40x50 r=6 fill=#1d2b4a stroke=#f5b942 width=2
+text bt 210,186 "9 V" size=14 weight=700 anchor=middle fill=#f5b942
+move bat 0s..0.6s from=0,20
+fade bat 0s..0.6s
+rect res 410,155 40x50 r=6 fill=#1d2b4a stroke=#f5b942 width=2
+text rt 430,186 "10 Ω" size=13 weight=700 anchor=middle fill=#f5b942
+move res 0.3s..0.9s from=0,20
+fade res 0.3s..0.9s
+text eq 320,186 "V = I × R" size=22 weight=700 anchor=middle fill=#f5b942
+fade eq 8.3s..9s
+say 0.5s "Ohm's law links voltage, current and resistance."
+say +0.3s "The battery pushes current around the loop."
+say +0.3s "The resistor limits it."
+say +0.3s "Voltage equals current times resistance."
+```

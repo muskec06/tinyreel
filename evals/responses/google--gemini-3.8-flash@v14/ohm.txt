@@ -1,0 +1,135 @@
+```reel
+reel 640x360 12s bg=#0b1120 poster=4 audio=speech
+
+# --- Header ---
+text title 320,32 "OHM'S LAW" size=18 weight=800 fill=#f8fafc anchor=middle
+text sub 320,49 "ELECTRICAL RELATIONSHIP" size=10 weight=600 fill=#64748b anchor=middle
+
+# --- Circuit Wires ---
+line w_top 110,80 530,80 stroke=#334155 width=3 cap=round
+line w_bot 110,260 530,260 stroke=#334155 width=3 cap=round
+line w_tl 110,80 110,158 stroke=#334155 width=3 cap=round
+line w_bl 110,182 110,260 stroke=#334155 width=3 cap=round
+line w_tr 530,80 530,135 stroke=#334155 width=3 cap=round
+line w_br 530,205 530,260 stroke=#334155 width=3 cap=round
+
+# Wire flow direction arrows
+poly arr_top "326,76 334,80 326,84" fill=#facc15 op=0.7
+poly arr_bot "314,256 306,260 314,264" fill=#facc15 op=0.7
+
+# --- Left: Battery (Voltage V) ---
+line bat_pos 92,158 128,158 stroke=#38bdf8 width=4 cap=round
+line bat_neg 100,182 120,182 stroke=#64748b width=6 cap=round
+text bat_plus 110,146 "+" size=14 weight=700 fill=#38bdf8 anchor=middle
+text bat_minus 110,198 "−" size=14 weight=700 fill=#64748b anchor=middle
+text bat_v 66,162 "V" size=22 weight=800 fill=#38bdf8 anchor=middle
+text bat_lbl 66,178 "Voltage" size=10 weight=600 fill=#94a3b8 anchor=middle
+
+# --- Right: Resistor (Resistance R) ---
+path resistor "M530 135 L530 145 L542 152 L518 162 L542 172 L518 182 L542 192 L530 198 L530 205" fill=none stroke=#f87171 width=3 join=round cap=round
+text res_r 574,162 "R" size=22 weight=800 fill=#f87171 anchor=middle
+text res_lbl 574,178 "Resistor" size=10 weight=600 fill=#94a3b8 anchor=middle
+
+# --- Center Formula Card ---
+rect eq_card 200,125 240,86 r=12 fill=#0f172a stroke=#1e293b width=1
+text eq_v 248,158 "V" size=34 weight=800 fill=#38bdf8 anchor=middle
+text eq_eq 284,158 "=" size=26 weight=700 fill=#64748b anchor=middle
+text eq_i 320,158 "I" size=34 weight=800 fill=#facc15 anchor=middle
+text eq_mul 356,158 "×" size=24 weight=700 fill=#64748b anchor=middle
+text eq_r 392,158 "R" size=34 weight=800 fill=#f87171 anchor=middle
+
+text lbl_v 248,188 "Volts" size=11 weight=600 fill=#38bdf8 anchor=middle
+text lbl_i 320,188 "Current" size=11 weight=600 fill=#facc15 anchor=middle
+text lbl_r 392,188 "Resistance" size=11 weight=600 fill=#f87171 anchor=middle
+
+# --- Flowing Current Dots (I) ---
+circle it1 160,80 4 fill=#facc15
+circle it2 260,80 4 fill=#facc15
+circle it3 360,80 4 fill=#facc15
+circle it4 460,80 4 fill=#facc15
+
+circle ir1 530,110 4 fill=#facc15
+circle ir2 530,230 4 fill=#facc15
+
+circle ib1 480,260 4 fill=#facc15
+circle ib2 380,260 4 fill=#facc15
+circle ib3 280,260 4 fill=#facc15
+circle ib4 180,260 4 fill=#facc15
+
+circle il1 110,230 4 fill=#facc15
+circle il2 110,110 4 fill=#facc15
+
+# --- Dot Movements (Flow along circuit) ---
+move it1 1.5s..4.5s from=0,0 to=100,0
+move it2 1.5s..4.5s from=0,0 to=100,0
+move it3 1.5s..4.5s from=0,0 to=100,0
+move it4 1.5s..4.5s from=0,0 to=100,0
+move it1 4.5s..7.5s from=0,0 to=100,0
+move it2 4.5s..7.5s from=0,0 to=100,0
+move it3 4.5s..7.5s from=0,0 to=100,0
+move it4 4.5s..7.5s from=0,0 to=100,0
+move it1 7.5s..10.5s from=0,0 to=100,0
+move it2 7.5s..10.5s from=0,0 to=100,0
+move it3 7.5s..10.5s from=0,0 to=100,0
+move it4 7.5s..10.5s from=0,0 to=100,0
+
+move ib1 1.5s..4.5s from=0,0 to=-100,0
+move ib2 1.5s..4.5s from=0,0 to=-100,0
+move ib3 1.5s..4.5s from=0,0 to=-100,0
+move ib4 1.5s..4.5s from=0,0 to=-100,0
+move ib1 4.5s..7.5s from=0,0 to=-100,0
+move ib2 4.5s..7.5s from=0,0 to=-100,0
+move ib3 4.5s..7.5s from=0,0 to=-100,0
+move ib4 4.5s..7.5s from=0,0 to=-100,0
+move ib1 7.5s..10.5s from=0,0 to=-100,0
+move ib2 7.5s..10.5s from=0,0 to=-100,0
+move ib3 7.5s..10.5s from=0,0 to=-100,0
+move ib4 7.5s..10.5s from=0,0 to=-100,0
+
+move ir1 1.5s..4.5s from=0,0 to=0,60
+move ir2 1.5s..4.5s from=0,0 to=0,60
+move ir1 4.5s..7.5s from=0,0 to=0,60
+move ir2 4.5s..7.5s from=0,0 to=0,60
+move ir1 7.5s..10.5s from=0,0 to=0,60
+move ir2 7.5s..10.5s from=0,0 to=0,60
+
+move il1 1.5s..4.5s from=0,0 to=0,-60
+move il2 1.5s..4.5s from=0,0 to=0,-60
+move il1 4.5s..7.5s from=0,0 to=0,-60
+move il2 4.5s..7.5s from=0,0 to=0,-60
+move il1 7.5s..10.5s from=0,0 to=0,-60
+move il2 7.5s..10.5s from=0,0 to=0,-60
+
+# --- Appear Animations ---
+fade eq_card 0.3s..0.8s
+scale eq_card 0.3s..0.8s 0..1 ease=back
+fade it1,it2,it3,it4,ib1,ib2,ib3,ib4,ir1,ir2,il1,il2 1.2s..1.8s
+
+# Highlights on explanation
+scale eq_v 3.4s..3.8s 1..1.2
+scale eq_v 3.8s..4.2s 1.2..1
+scale bat_pos 3.4s..3.8s 1..1.3
+scale bat_pos 3.8s..4.2s 1.3..1
+
+scale eq_r 6.2s..6.6s 1..1.2
+scale eq_r 6.6s..7.0s 1.2..1
+scale resistor 6.2s..6.6s 1..1.25
+scale resistor 6.6s..7.0s 1.25..1
+
+scale eq_i 9.0s..9.4s 1..1.25
+scale eq_i 9.4s..9.8s 1.25..1
+pulse eq_card 9.0s..11.8s period=1.2 min=0.7
+
+# --- Sound Effects & Voiceover ---
+sfx 0.2s chime
+say 0.4s "Ohm's law defines how voltage, current, and resistance interact."
+
+sfx 3.4s pop
+say +0.3s "Voltage is the battery's push that drives charges forward."
+
+sfx 6.2s click
+say +0.3s "Resistance in the wire opposes and limits that flow."
+
+sfx 9.0s success
+say +0.3s "Together they determine current: V equals I times R."
+```
