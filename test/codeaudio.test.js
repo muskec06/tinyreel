@@ -55,3 +55,19 @@ test('knot spacing is the encoder choice: one per frame keeps a drum attack', as
   assert.ok(knots(b) > knots(a));
   assert.ok(b.bands.every((x) => x.knots.every(([f], i, k) => i === 0 || f > k[i - 1][0])), 'knot times increase');
 });
+
+test('an attack is coded as a short frame, and pre-echo falls against long frames only', async () => {
+  const { sfx, HITS, HOP: M } = await import('../src/index.js');
+  const { padded, measure } = await import('../tools/sfx-fidelity.mjs');
+  const { x, pre, post } = padded(sfx('click'));
+  const run = (short) => {
+    const tr = encodeTrack(x, { knot: 1, ...HITS, short });
+    const y = decodeModel({ sr: SR, hop: M, samples: x.length, tracks: [{ ...tr, at: 0, vol: 1 }] });
+    return { n: tr.groups.reduce((s, g) => s + g.cos.filter((c) => c.short === 8).length, 0), xml: trackToXml(tr), ...measure(x, y, pre, post) };
+  };
+  const long = run(false), short = run(true);
+  assert.equal(long.n, 0);
+  assert.equal(short.n, 1);
+  assert.match(short.xml, /short="8" gainOffsetDb="(-?\d+,){7}-?\d+"/);
+  assert.ok(short.echo < long.echo - 8, `pre-echo ${long.echo.toFixed(1)} → ${short.echo.toFixed(1)} dB`);
+});

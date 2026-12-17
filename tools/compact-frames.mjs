@@ -16,7 +16,7 @@ export function writeCompact(tr) {
   let next = 0;
   const g = tr.groups.map((grp) => `<g d="${grp.gainDb}">\n${grp.cos.map((c) => {
     const f = c.frame === next ? '' : ` f="${c.frame}"`; next = c.frame + 1;
-    return `<c${f} o="${c.off}" b="${c.runs.map(([lo, v]) => `${lo}:${v.join(',')}`).join(' ')}"/>`;
+    return `<c${f}${c.short ? ` s="${c.short}"` : ''} o="${c.short ? c.offs.join(',') : c.off}" b="${c.runs.map(([lo, v]) => `${lo}:${v.join(',')}`).join(' ')}"/>`;
   }).join('\n')}\n</g>`);
   const n = tr.bands.map((b) => { let k = 0; return `<n l="${b.lo}" h="${b.hi}" k="${b.knots.map(([f, d]) => { const s = f === k ? `${d}` : `${f}:${d}`; k = f + 1; return s; }).join(' ')}"/>`; });
   return [...g, ...n].join('\n');
@@ -30,7 +30,8 @@ export function readCompact(body) {
     gainDb: +at(ga).d,
     cos: [...gb.matchAll(/<c\b([^>]*)\/>/g)].map(([, ca]) => {
       const c = at(ca), frame = c.f !== undefined ? +c.f : next; next = frame + 1;
-      return { frame, off: +c.o, runs: c.b.split(' ').map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
+      const o = c.o.split(',').map(Number);
+      return { frame, off: o[0], ...(c.s ? { short: +c.s, offs: o } : {}), runs: c.b.split(' ').map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
     }),
   }));
   const bands = [...body.matchAll(/<n\b([^>]*)\/>/g)].map(([, na]) => {

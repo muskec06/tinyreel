@@ -116,16 +116,16 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,474 | 4.5× | 137.4 KB |
-| app-tap | 764 | 2,072 | 2.7× | 108.1 KB |
-| countdown | 452 | 2,410 | 5.3× | 82.3 KB |
-| data-story | 431 | 2,708 | 6.3× | 120.9 KB |
-| greeting | 371 | 1,248 | 3.4× | 91.7 KB |
-| hello | 579 | 2,050 | 3.5× | 143.3 KB |
-| jingle | 679 | 2,248 | 3.3× | 102.1 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 132.6 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 531.0 KB |
-| request-flow | 514 | 2,373 | 4.6× | 146.0 KB |
+| agent-edit | 773 | 3,474 | 4.5× | 145.6 KB |
+| app-tap | 764 | 2,072 | 2.7× | 114.5 KB |
+| countdown | 452 | 2,410 | 5.3× | 84.7 KB |
+| data-story | 431 | 2,708 | 6.3× | 130.7 KB |
+| greeting | 371 | 1,248 | 3.4× | 92.9 KB |
+| hello | 579 | 2,050 | 3.5× | 154.5 KB |
+| jingle | 679 | 2,248 | 3.3× | 102.7 KB |
+| ohms-law | 746 | 2,652 | 3.6× | 143.2 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 555.7 KB |
+| request-flow | 514 | 2,373 | 4.6× | 153.5 KB |
 | **total** | **6,845** | **34,789** | **5.1×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
@@ -177,7 +177,7 @@ For Claude Desktop and other clients, add `"tinyreel": { "command": "node", "arg
 
 ## Honest limits
 
-- **Not a compression format.** A voice costs about 17 KB per second as text ([`bench/QUALITY.md`](bench/QUALITY.md)), about eight times a 16 kbit/s Opus stream: it is encoded to stay close to the original voice ([`bench/VOICE-FIDELITY.md`](bench/VOICE-FIDELITY.md), effects and notes in [`bench/SFX-FIDELITY.md`](bench/SFX-FIDELITY.md); `node tools/listen.mjs --wav out/listen` writes source and decoded WAV pairs to hear it). The point is that it is editable, diffable and lives in the same file.
+- **Not a compression format.** A voice costs about 18 KB per second as text ([`bench/QUALITY.md`](bench/QUALITY.md)), about eight times a 16 kbit/s Opus stream: it is encoded to stay close to the original voice ([`bench/VOICE-FIDELITY.md`](bench/VOICE-FIDELITY.md), effects and notes in [`bench/SFX-FIDELITY.md`](bench/SFX-FIDELITY.md); `node tools/listen.mjs --wav out/listen` writes source and decoded WAV pairs to hear it). The point is that it is editable, diffable and lives in the same file.
 - **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns samples at the asked rate (22,050 Hz by default) can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
 - **22,050 Hz by default.** Sound above 11 kHz is cut; `audio=small` builds at 16 kHz (cut at 8 kHz) to save bytes.
 - **Flat shapes.** No bitmaps, filters or 3D yet. Typing uses an estimated character width for proportional fonts.

@@ -679,9 +679,10 @@ async function compileOnce(src, opts = {}) {
       const pcm = await soundPcm(s, opts, warnings, sr);
       if (pcm) {
         // noise level every frame for voices, tones, notes, sfx and drums: set every 4 frames it carries speech into the pauses (bench/VOICE-FIDELITY.md)
+        // short frames for attacks except in tone and notes: their onsets are soft, and long frames keep their partials (bench/SFX-FIDELITY.md, D-075)
         // opts.lint: warnings and timing only; the track keeps its length but no sound (the MDCT is most of the build time)
         const tr = opts.lint ? { frames: Math.floor((pcm.length + HOP) / HOP) + 1, groups: [], bands: [] }
-          : encodeTrack(pcm, { preset: S.audio, ...(['sfx', 'drums', 'say'].includes(s.kind) ? { knot: 1 } : {}), ...(['say', 'tone', 'notes'].includes(s.kind) && S.audio !== 'small' ? VOICE : {}), ...(['sfx', 'drums'].includes(s.kind) && S.audio !== 'small' ? HITS : {}), ...opts.encode });
+          : encodeTrack(pcm, { preset: S.audio, ...(['sfx', 'drums', 'say'].includes(s.kind) ? { knot: 1 } : {}), ...(['say', 'tone', 'notes'].includes(s.kind) && S.audio !== 'small' ? VOICE : {}), ...(['sfx', 'drums'].includes(s.kind) && S.audio !== 'small' ? HITS : {}), ...(['tone', 'notes'].includes(s.kind) ? { short: false } : {}), ...opts.encode });
         xml = trackToXml(tr, attrs, sr);
         dur = (tr.frames * HOP) / sr; // same as a reused track, so rebuilds are byte-identical
       } else {

@@ -58,11 +58,52 @@ export const VOICE = { kMax: 64, relDb: -45, knot: 1 };
 /** sfx and drum tracks unless audio=small: short broadband hits need many coefficients to keep their peak (bench/SFX-FIDELITY.md, D-072). */
 export const HITS = { kMax: 128, relDb: -50, knot: 1 };
 
+/** Short blocks per short frame (spec: `short="8"`). */
+export const SHORT = 8;
+
+/** MDCT of 2N samples of x from offset o under window w (N coefficients). */
+function mdctAt(x, o, w, N) {
+  const { L, cos } = tables(N), row = new Float64Array(N);
+  for (let k = 0; k < N; k++) { const kk = 2 * k + 1; let s = 0; for (let n = 0; n < 2 * N; n++) s += (x[o + n] || 0) * w[n] * cos[((2 * n + 1 + N) * kk) % L]; row[k] = s; }
+  return row;
+}
+
+/**
+ * Frames that hold an attack (pad = the input with M zeros in front, as mdct pads it): a block of m = M / S samples in
+ * the frame's middle more than 10 times (10 dB) the mean square of the two blocks before it, and above 1e-6.
+ */
+export function attackFrames(pad, F, M = HOP, S = SHORT) {
+  const m = M / S, a = (M - m) / 2, out = new Uint8Array(F + 1);
+  const e = (o) => { let s = 0; for (let i = o; i < o + m; i++) s += (pad[i] || 0) ** 2; return s / m; };
+  for (let f = 0; f < F; f++) {
+    const o = f * M + a;
+    let before = e(o - 2 * m) + e(o - m);
+    for (let j = 0; j <= S; j++) { const v = e(o + j * m); if (v > 1e-6 && v > 10 * (before / 2 + 1e-6)) { out[f] = 1; break; } before = e(o + (j - 1) * m) + v; }
+  }
+  return out;
+}
+
 export function encodeTrack(pcm, opts = {}) {
-  const { kMax = 28, relDb = -32, floorDb = -60, knot = KNOT } = { ...(opts.preset ? PRESETS[opts.preset] : {}), ...opts };
-  const M = HOP, C = mdct(pcm, M), F = C.length;
+  const { kMax = 28, relDb = -32, floorDb = -60, knot = KNOT, short: useShort = true } = { ...(opts.preset ? PRESETS[opts.preset] : {}), ...opts };
+  const M = HOP, C = mdct(pcm, M), F = C.length, S = SHORT, m = M / S, a = (M - m) / 2;
+  // block switching (spec/CODEAUDIO.md): a frame that holds an attack becomes S short MDCTs; its long neighbours get
+  // start and stop windows, so their rows are computed again
+  const pad = new Float64Array(pcm.length + 3 * M);
+  pad.set(pcm, M);
+  const sh = useShort ? attackFrames(pad, F, M, S) : new Uint8Array(F + 1), { win } = tables(M), ws = tables(m).win;
+  for (let i = 0; i < F; i++) {
+    if (sh[i]) { const row = new Float64Array(M); for (let j = 0; j < S; j++) row.set(mdctAt(pad, i * M + a + j * m, ws, m), j * m); C[i] = row; continue; }
+    if (!(i > 0 && sh[i - 1]) && !sh[i + 1]) continue;
+    const w = Float64Array.from(win);
+    if (i > 0 && sh[i - 1]) for (let n = 0; n < M; n++) w[n] = n < a ? 0 : n < a + m ? ws[n - a] : 1;
+    if (sh[i + 1]) for (let n = 0; n < M; n++) w[M + n] = n < a ? 1 : n < a + m ? ws[m + n - a] : 0;
+    C[i] = mdctAt(pad, i * M, w, M);
+  }
+  const blockPeak = (r, j) => db(r.subarray(j * m, (j + 1) * m).reduce((p, v) => Math.max(p, Math.abs(v)), 0));
   const peak = C.map((r) => db(r.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
   const resid = C.map((r) => Float64Array.from(r));
+  // per short frame: each block's peak (dB) and, last, the loudest
+  const boff = C.map((r, i) => { if (!sh[i]) return null; const p = Array.from({ length: S }, (_, j) => Math.max(blockPeak(r, j), peak[i] - 99)); p.push(Math.max(...p)); return p; });
   const groups = [];
   for (let g0 = 0; g0 < F; g0 += GROUP) {
     const idx = [];
@@ -72,11 +113,14 @@ export function encodeTrack(pcm, opts = {}) {
     const grp = { frame: g0, gainDb: gain, cos: [] };
     for (const i of idx) {
       const c = C[i], off = Math.round(peak[i] - gain), A = 10 ** ((gain + off) / 20);
-      const order = [...c.keys()].sort((a, b) => Math.abs(c[b]) - Math.abs(c[a])).slice(0, kMax);
-      const keep = order.filter((b) => db(Math.abs(c[b])) > peak[i] + relDb).sort((a, b) => a - b);
+      // a short frame: one offset per block, each coefficient against its own block's peak
+      const pk = sh[i] ? Array.from({ length: S }, (_, j) => Math.max(blockPeak(c, j), gain - 99)) : null;
+      const offs = pk && pk.map((p) => Math.round(p - gain)), Ab = (b) => (offs ? 10 ** ((gain + offs[Math.floor(b / m)]) / 20) : A);
+      const order = [...c.keys()].sort((a, b) => Math.abs(c[b]) - Math.abs(c[a])).slice(0, sh[i] ? 2 * kMax : kMax); // a short frame keeps twice as many: its blocks share them
+      const keep = order.filter((b) => db(Math.abs(c[b])) > (pk ? pk[Math.floor(b / m)] : peak[i]) + relDb).sort((a, b) => a - b);
       const q = new Map();
       for (const b of keep) {
-        const v = Math.sign(c[b]) * Math.min(QMAX, Math.round(QMAX * Math.sqrt(Math.abs(c[b]) / A)));
+        const v = Math.sign(c[b]) * Math.min(QMAX, Math.round(QMAX * Math.sqrt(Math.abs(c[b]) / Ab(b))));
         if (v) q.set(b, v);
       }
       if (!q.size) continue;
@@ -87,12 +131,12 @@ export function encodeTrack(pcm, opts = {}) {
         else { runs.push(cur); cur = [b]; }
       }
       runs.push(cur);
-      grp.cos.push({ frame: i, off, runs: runs.map((r) => {
+      grp.cos.push({ frame: i, off: offs ? offs[0] : off, ...(offs ? { short: S, offs } : {}), runs: runs.map((r) => {
         const vals = [];
         for (let b = r[0]; b <= r[r.length - 1]; b++) vals.push(q.get(b) || 0);
         return [r[0], vals];
       }) });
-      for (const [b, v] of q) resid[i][b] = c[b] - Math.sign(v) * A * (Math.abs(v) / QMAX) ** 2;
+      for (const [b, v] of q) resid[i][b] = c[b] - Math.sign(v) * Ab(b) * (Math.abs(v) / QMAX) ** 2;
     }
     if (grp.cos.length) groups.push(grp);
   }
@@ -102,8 +146,13 @@ export function encodeTrack(pcm, opts = {}) {
     let last = null;
     for (let i = 0; i < F; i += knot) {
       let e = 0, n = 0;
-      for (let f = i; f < Math.min(i + knot, F); f++) for (let b = lo; b <= hi; b++) { e += resid[f][b] ** 2; n++; }
-      const d = Math.max(-90, Math.round(10 * Math.log10(e / n + 1e-12)));
+      // in a short frame: the level of the loudest block over coefficients ceil(lo / S) … floor(hi / S); the decoder
+      // fills every block, each that many dB lower as its gain offset is below the loudest
+      for (let f = i; f < Math.min(i + knot, F); f++) {
+        if (sh[f]) { const j = boff[f].indexOf(boff[f][S]); for (let k = Math.ceil(lo / S); k <= Math.floor(hi / S); k++) { e += resid[f][j * m + k] ** 2; n++; } }
+        else for (let b = lo; b <= hi; b++) { e += resid[f][b] ** 2; n++; }
+      }
+      const d = n ? Math.max(-90, Math.round(10 * Math.log10(e / n + 1e-12))) : last ?? -90;
       if (d !== last || i + knot >= F) { knots.push([i, d]); last = d; }
     }
     if (knots.some(([, d]) => d > -90)) bands.push({ lo, hi, knots });
@@ -196,10 +245,10 @@ export function decodeModel(model) {
     const F = tr.frames;
     if (!F) continue;
     // short[i] = S when frame i is S short blocks of M / S coefficients (bin m j + k = coefficient k of block j)
-    const C = new Float32Array(F * M), main = new Uint8Array(F * M), short = new Uint8Array(F + 2);
+    const C = new Float32Array(F * M), main = new Uint8Array(F * M), short = new Uint8Array(F + 2), soff = [];
     for (const g of tr.groups) for (const c of g.cos) {
       const A = Math.pow(10, (g.gainDb + c.off) / 20), m = c.short ? M / c.short : M;
-      if (c.short && c.frame >= 0 && c.frame < F) short[c.frame] = c.short;
+      if (c.short && c.frame >= 0 && c.frame < F) { short[c.frame] = c.short; soff[c.frame] = c.offs; }
       for (const [lo, vals] of c.runs) vals.forEach((q, j) => {
         const a = c.short ? Math.pow(10, (g.gainDb + c.offs[Math.floor((lo + j) / m)]) / 20) : A;
         if (q) { C[c.frame * M + lo + j] = Math.sign(q) * a * (Math.abs(q) / 9) ** 2; main[c.frame * M + lo + j] = 1; }
@@ -216,7 +265,7 @@ export function decodeModel(model) {
         if (d <= -89) continue;
         const rms = Math.pow(10, d / 20) * 0.7, S = short[i];
         // in a short frame a band covers coefficients ceil(lo / S) … floor(hi / S) of every block
-        if (S) { const m = M / S; for (let j = 0; j < S; j++) for (let k = Math.ceil(b.lo / S); k <= Math.floor(b.hi / S); k++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + j * m + k]) C[i * M + j * m + k] += r * rms; } continue; }
+        if (S) { const m = M / S, o = soff[i], top = Math.max(...o); for (let j = 0; j < S; j++) { const g = rms * Math.pow(10, (o[j] - top) / 20); for (let k = Math.ceil(b.lo / S); k <= Math.floor(b.hi / S); k++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + j * m + k]) C[i * M + j * m + k] += r * g; } } continue; }
         for (let bin = b.lo; bin <= b.hi; bin++) { const r = (rnd() * 2 - 1) * 1.7320508; if (!main[i * M + bin]) C[i * M + bin] += r * rms; }
       }
     }
