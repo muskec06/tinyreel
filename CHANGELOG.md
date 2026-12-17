@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- MCP: `tinyreel_render` names the .vtt it wrote beside the MP4; `tinyreel_build` says the SVG's title (what a screen reader says first) and how to set it.
+- MCP: `tinyreel_render` names the .vtt it wrote beside the MP4; `tinyreel_build` says the SVG's title (what a screen reader says first) and how to set it; README and the render tool's description say so.
 
 ## 0.41.0 — 2026-12-17 (Captions travel)
 - tools/render.mjs writes `<name>.vtt` beside every MP4 of a scene with subtitles (so the Pages media get them too); AGENTS.md says to hand both over.

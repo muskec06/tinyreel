@@ -59,7 +59,7 @@ const TOOLS = [
   },
   {
     name: 'tinyreel_render',
-    description: 'Render a scene built with tinyreel_build to an MP4 next to the SVG (frame-exact, with sound). Needs Chrome, ffmpeg and the playwright-core package on this machine; says what is missing otherwise. Takes about as long as the video.',
+    description: 'Render a scene built with tinyreel_build to an MP4 next to the SVG (frame-exact, with sound), plus its subtitles as .vtt. Needs Chrome, ffmpeg and the playwright-core package on this machine; says what is missing otherwise. Takes about as long as the video.',
     inputSchema: {
       type: 'object',
       properties: {

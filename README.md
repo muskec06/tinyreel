@@ -164,7 +164,7 @@ Other Piper voices: `say 1s "Hi." voice=piper:en_GB-alan-low` loads `en_GB-alan-
 
 Give your model [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) and ask for a scene. Coding agents (Claude Code, Codex, Cursor) can follow [`AGENTS.md`](AGENTS.md): write, `check`, build, look at a still, render. To change a video, ask for the change: the agent edits the lines, rebuilds with `--reuse`, and only new voice lines are synthesised.
 
-**MCP server.** `bin/tinyreel-mcp.js` gives any MCP client five tools: `tinyreel_guide` (the language), `tinyreel_check`, `tinyreel_build` (scene text → SVG file in `TINYREEL_OUT`, default `./tinyreel-out`; rebuilding the same name reuses unchanged voice lines) and `tinyreel_still` (one frame as a PNG, through the local Chrome's own `--screenshot`, so the model can look at what it made) and `tinyreel_render` (an MP4 next to the SVG when Chrome, ffmpeg and playwright-core are there; an 8-second scene takes about 14 s). No dependencies, stdio. For Claude Code:
+**MCP server.** `bin/tinyreel-mcp.js` gives any MCP client five tools: `tinyreel_guide` (the language), `tinyreel_check`, `tinyreel_build` (scene text → SVG file in `TINYREEL_OUT`, default `./tinyreel-out`; rebuilding the same name reuses unchanged voice lines; the result names the title a screen reader will say) and `tinyreel_still` (one frame as a PNG, through the local Chrome's own `--screenshot`, so the model can look at what it made) and `tinyreel_render` (an MP4 and its subtitles as .vtt next to the SVG when Chrome, ffmpeg and playwright-core are there; an 8-second scene takes about 14 s). No dependencies, stdio. For Claude Code:
 
 ```bash
 claude mcp add tinyreel -- node /path/to/tinyreel/bin/tinyreel-mcp.js

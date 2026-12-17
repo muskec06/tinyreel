@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-41/02-mcp-docs](steps/phase-41/02-mcp-docs.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-41/03-phase41-gate](steps/phase-41/03-phase41-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40
 
 ## Phases
@@ -65,7 +65,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | 16ae349 |
-| [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | pending | |
+| [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | done | HASH |
 | [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -80,6 +80,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-41/02-mcp-docs — done (HASH)
+- What exists: README's MCP paragraph says build names the screen-reader title and render writes MP4 + .vtt; `tinyreel_render`'s description adds "plus its subtitles as .vtt" (7 words). AGENTS.md uses the CLI, already updated in phase 40.
+- Next step will use: the phase-41 commits for the report. Left: none.
+
 ### phase-41/01-mcp-vtt — done (16ae349)
 - What exists: bin/tinyreel-mcp.js: render result adds "and its subtitles <name>.vtt" when tools/render.mjs wrote one; build result has a `title (what a screen reader says first): "…"; set it with reel title="…"` line. test/mcp.test.js covers both (render with a stub).
 - Next step will use: the MCP sections of README and AGENTS.md, tool descriptions in bin/tinyreel-mcp.js. Left: none.
@@ -87,7 +91,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-40/03-phase40-gate — done (a7c15bf)
 - What exists: report docs/reports/2026-12-17-phase-40.md, 0.41.0, phase-41 step files (MCP render reports the .vtt, build names the title; docs; gate).
 - Next step will use: `tinyreel_render` / `tinyreel_build` handlers and `renderMp4()` in bin/tinyreel-mcp.js, test/mcp.test.js. Left: none.
-
-### phase-40/02-render-vtt — done (f9bf7bd)
-- What exists: tools/render.mjs writes `<name>.vtt` (toVtt) beside an MP4 when the SVG has subtitles; tools/media.mjs calls render, so Pages media get `media/<name>.vtt` with no change. Checked locally: hello.mp4 + hello.vtt. README render line and AGENTS.md step 6 name it.
-- Next step will use: the phase-40 commits for the report. Left: none.
