@@ -86,7 +86,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-loudness](steps/phase-64/01-loudness.md) | done | HASH |
+| [01-loudness](steps/phase-64/01-loudness.md) | done | 1e5dc8f |
 | [02-loudness-fix](steps/phase-64/02-loudness-fix.md) | pending | |
 | [03-phase64-gate](steps/phase-64/03-phase64-gate.md) | pending | |
 
@@ -100,7 +100,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-64/01-loudness — done (HASH)
+### phase-64/01-loudness — done (1e5dc8f)
 - What exists: tools/loudness.mjs (`loudness(model)`, `activeLevel`), bench/LOUDNESS.md, a test on a two-track model.
 - Numbers: voices −22.4 … −16.4 dBFS across 18 scenes (6.0 dB spread); effects and music louder than the voice in 8 of 16 mixed scenes (up to 3.7 dB, ohms-law); only agent-edit is scaled, by 0.1 dB.
 - Next step will use: where the compiler sets a track's vol (say/sfx/notes/drums), Piper's peak-normalised output; the fix is a level, not the normaliser. Left: none.
