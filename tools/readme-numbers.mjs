@@ -112,6 +112,7 @@ export function numbers() {
     ['op=0 with a fade-in', `(${p.opZeroShapes} shapes in ${p.opZero} answers)`],
     ['several colors', `several \`color\` lines on one shape, where the last one won (${p.colors})`],
     ['never-seen answers', `a shape that never shows is a warning (${/\| never-seen \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers left)`],
+    ['edit eval', (() => { const m = /\| All answers[^\n]*\n[^\n]*\n\| (\d+) \| (\d+) \| (\d+) \/ (\d+) \|/.exec(read('bench/EDIT.md')); return `${m[2]} of ${m[1]} changes landed; the median edit took out ${m[4]} lines and put in ${m[3]}`; })()],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
   ];
 }

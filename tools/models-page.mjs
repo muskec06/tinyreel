@@ -9,14 +9,13 @@
 //   node tools/models-page.mjs [--write] [--check]      (page only; --check: the committed page is current, link
 //                                                        payloads aside: deflate output may differ between zlib versions)
 //   node tools/models-page.mjs --stills [--out media/models]   (render the stills; needs Chrome)
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getEncoding } from 'js-tiktoken';
 import { compile } from '../src/index.js';
 import { loadBriefs, extractReel, modelDir } from './eval.mjs';
 import { shareLink } from './share.mjs';
+import { posterStills } from './poster-stills.mjs';
 
 const TAG = 'v7';
 const MODELS = [['anthropic/claude-haiku-5.5', 'Claude Haiku 5.5'], ['openai/gpt-6.2-sol', 'GPT-6.2 Sol'], ['google/gemini-3.8-flash', 'Gemini 3.8 Flash'], ['qwen/qwen3.8-flash', 'Qwen 3.8 Flash']];
@@ -76,28 +75,7 @@ if (process.argv[1] && process.argv[1].endsWith('models-page.mjs')) {
   if (a.includes('--write')) { writeFileSync('docs/MODELS.md', md); console.log('models: wrote docs/MODELS.md'); }
   if (a.includes('--stills')) {
     const oi = a.indexOf('--out'), out = oi >= 0 ? a[oi + 1] : 'media/models';
-    const { chromium } = await import('playwright-core');
-    const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
-    const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
-    const pg = await browser.newPage(), tmp = join(tmpdir(), `tinyreel-models-${process.pid}.svg`);
-    mkdirSync(out, { recursive: true });
-    let n = 0;
-    for (const x of list.filter((y) => y.svg)) {
-      writeFileSync(tmp, x.svg);
-      await pg.goto(pathToFileURL(resolve(tmp)).href);
-      await pg.waitForFunction(() => window.tinyreel);
-      const { w, h } = await pg.evaluate(() => {
-        const v = document.documentElement.viewBox.baseVal, r = document.documentElement;
-        tinyreel.hideUi(); tinyreel.seek(parseFloat(r.getAttribute('data-poster') || String(tinyreel.duration / 2)));
-        return { w: v.width, h: v.height };
-      });
-      await pg.setViewportSize({ width: Math.round(w), height: Math.round(h) });
-      await pg.waitForTimeout(50);
-      await pg.screenshot({ path: join(out, x.file), type: 'jpeg', quality: 80 });
-      n++;
-    }
-    rmSync(tmp, { force: true });
-    await browser.close();
+    const n = await posterStills(list.filter((y) => y.svg), out);
     console.log(`models: ${n} stills in ${out}/`);
   }
   if (!a.length) console.log(md.split('\n').slice(0, 8).join('\n'));

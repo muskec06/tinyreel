@@ -23,15 +23,20 @@ export const loadCases = () => readFileSync(join(ROOT, 'evals/edits.jsonl'), 'ut
 
 export const userMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nReply with the whole edited scene in one \`\`\`reel block.\n`;
 
-/** Lines added and removed between two sources (multiset of trimmed lines; blank lines ignored). */
-export function lineDiff(a, b) {
+/** The lines only in a (out) and only in b (in), as multisets of trimmed lines; blank lines ignored. */
+export function lineChanges(a, b) {
   const bag = (s) => s.split('\n').map((l) => l.trim()).filter(Boolean);
-  const left = new Map();
+  const left = new Map(), plus = [];
   for (const l of bag(a)) left.set(l, (left.get(l) || 0) + 1);
-  let added = 0;
-  for (const l of bag(b)) left.get(l) ? left.set(l, left.get(l) - 1) : added++;
-  const removed = [...left.values()].reduce((s, n) => s + n, 0);
-  return { added, removed };
+  for (const l of bag(b)) left.get(l) ? left.set(l, left.get(l) - 1) : plus.push(l);
+  const minus = bag(a).filter((l) => left.get(l) > 0 && left.set(l, left.get(l) - 1));
+  return { minus, plus };
+}
+
+/** Lines added and removed between two sources. */
+export function lineDiff(a, b) {
+  const { minus, plus } = lineChanges(a, b);
+  return { added: plus.length, removed: minus.length };
 }
 
 const stubs = { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
@@ -118,9 +123,9 @@ async function table() {
 
 A working reel from examples/ and a one-sentence change request, one pass, no tools: the model gets [\`ai/SYSTEM_PROMPT.md\`](../ai/SYSTEM_PROMPT.md) and returns the whole edited scene. The change **landed** when a check written with the case passes (a regex on the result, or the count of voices); lines changed count trimmed lines added and removed against the original (comments and blank lines included in the reel, blank lines ignored). Cases: [\`evals/edits.jsonl\`](../evals/edits.jsonl); answers: [\`evals/edits/\`](../evals/edits/).
 
-| ${''}All answers | landed | median lines changed (added + removed) |
+| All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| ${all} | ${landed.length} | ${median(rows.map((r) => r.added + r.removed))} |
+| ${all} | ${landed.length} | ${median(rows.map((r) => r.added))} / ${median(rows.map((r) => r.removed))} |
 
 ${L.join('\n')}
 

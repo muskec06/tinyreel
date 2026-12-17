@@ -13,6 +13,7 @@ node tools/warning-counts.mjs --check > /tmp/warnings.log 2>&1 || { tail -2 /tmp
 node tools/models-page.mjs --check > /tmp/models.log 2>&1 || { tail -2 /tmp/models.log; exit 1; }
 # README numbers that a script can work out must match their sources
 node tools/edit-eval.mjs --check > /tmp/edit.log 2>&1 || { tail -1 /tmp/edit.log; exit 1; }
+node tools/edits-page.mjs --check > /tmp/edits.log 2>&1 || { tail -1 /tmp/edits.log; exit 1; }
 node tools/readme-numbers.mjs --check > /tmp/readme.log 2>&1 || { grep -E 'MISS|differ' /tmp/readme.log; exit 1; }
 # the gallery must match the compiler (Pages checks the same; voices are reused from the committed files)
 if git diff --quiet docs/gallery; then

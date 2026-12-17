@@ -4,9 +4,9 @@
 
 A working reel from examples/ and a one-sentence change request, one pass, no tools: the model gets [`ai/SYSTEM_PROMPT.md`](../ai/SYSTEM_PROMPT.md) and returns the whole edited scene. The change **landed** when a check written with the case passes (a regex on the result, or the count of voices); lines changed count trimmed lines added and removed against the original (comments and blank lines included in the reel, blank lines ignored). Cases: [`evals/edits.jsonl`](../evals/edits.jsonl); answers: [`evals/edits/`](../evals/edits/).
 
-| All answers | landed | median lines changed (added + removed) |
+| All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 48 | 48 | 4 |
+| 48 | 48 | 2 / 2 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

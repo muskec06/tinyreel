@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs/EDITS.md: every edit-eval case with the scene before, each model's edit after (stills on Pages, media/edits/) and the lines out and in; tools/edits-page.mjs `--check` in check.sh and CI. README states the measured edit numbers (checked by tools/readme-numbers.mjs). tools/poster-stills.mjs shared by the two still pages.
 - Edit eval (tools/edit-eval.mjs, evals/edits.jsonl, bench/EDIT.md; `--check` in check.sh and CI): 12 change requests on six examples, four models, one pass, $0.25. All 48 edits compiled and landed; median 2 lines rewritten; one new warning (a voice placed over the one before). Recorded spend now counts these runs ($8.99).
 
 ## 0.16.0 — 2026-12-17 (Show what models make)

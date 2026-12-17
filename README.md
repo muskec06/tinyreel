@@ -26,11 +26,13 @@ tinyreel keeps the whole thing as **text in one file**. A model writes a few lin
 
 <sub>Left, the scene's own source; right, what it compiles to. Each motion and sound line is typed the moment it takes effect. Made by [`tools/split.mjs`](tools/split.mjs) from [`hello.reel`](examples/hello.reel) · [▶ MP4 with sound](https://muskec06.github.io/tinyreel/media/code-to-video.mp4) · [open the SVG](docs/gallery/code-to-video.svg)</sub>
 
-### Editing is a one-line change
+### Editing changes a line or two
 
 <a href="https://muskec06.github.io/tinyreel/media/agent-edit.mp4"><img src="https://muskec06.github.io/tinyreel/media/agent-edit.webp" width="100%" alt="A request: make the button orange and call it Ready. Two lines of the scene change, and the result follows."></a>
 
 Because the video is source code, an agent edits it like code: "make the button orange and call it Ready" is two changed lines, then `tinyreel build`. Voices whose text did not change are reused byte for byte. [▶ MP4](https://muskec06.github.io/tinyreel/media/agent-edit.mp4) · [`agent-edit.reel`](examples/agent-edit.reel)
+
+Measured: four models got 12 change requests on six example scenes, one pass each ("add a fifth quarter", "add French", "make the electrons twice as slow"). 48 of 48 changes landed; the median edit took out 2 lines and put in 2. Every edit, before and after: [docs/EDITS.md](docs/EDITS.md) · scores: [`bench/EDIT.md`](bench/EDIT.md).
 
 ### Picture
 
