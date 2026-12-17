@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-42/01-playground-vtt](steps/phase-42/01-playground-vtt.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-42/02-playground-check](steps/phase-42/02-playground-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41
 
 ## Phases
@@ -65,7 +65,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | pending | |
+| [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | HASH |
 | [02-playground-check](steps/phase-42/02-playground-check.md) | pending | |
 | [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | pending | |
 
@@ -81,6 +81,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-42/01-playground-vtt — done (HASH)
+- What exists: playground "Captions .vtt" button (toVtt on the last build, hidden without subtitles); tools/playground-still.mjs checks it shows/hides and saves one cue per subtitle (passwords 9, countdown 4, banner hidden).
+- Next step will use: tools/playground-still.mjs's capture trick (stub URL.createObjectURL + anchor click) for a test in test/ skipped without Chrome, as test/player.test.js. Left: README playground sentence.
+
 ### phase-41/03-phase41-gate — done (82e8dd3)
 - What exists: report docs/reports/2026-12-17-phase-41.md, 0.42.0, phase-42 step files (a captions download in the playground and a headless check of it; gate).
 - Next step will use: playground/index.html (`$('dl')`, `lastSvg`, the import from ../src/index.js), `toVtt`, tools/playground-still.mjs. Left: none.
@@ -88,7 +92,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-41/02-mcp-docs — done (e2bfbdf)
 - What exists: README's MCP paragraph says build names the screen-reader title and render writes MP4 + .vtt; `tinyreel_render`'s description adds "plus its subtitles as .vtt" (7 words). AGENTS.md uses the CLI, already updated in phase 40.
 - Next step will use: the phase-41 commits for the report. Left: none.
-
-### phase-41/01-mcp-vtt — done (16ae349)
-- What exists: bin/tinyreel-mcp.js: render result adds "and its subtitles <name>.vtt" when tools/render.mjs wrote one; build result has a `title (what a screen reader says first): "…"; set it with reel title="…"` line. test/mcp.test.js covers both (render with a stub).
-- Next step will use: the MCP sections of README and AGENTS.md, tool descriptions in bin/tinyreel-mcp.js. Left: none.

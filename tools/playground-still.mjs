@@ -28,6 +28,18 @@ await page.goto(`http://127.0.0.1:${port}/playground/?ex=${ex}`);
 await page.waitForFunction(() => document.querySelector('#stage svg') && document.querySelector('#s-svg').textContent !== '–', null, { timeout: 30000 });
 const err = (await page.$$eval('#err .e', (d) => d.map((x) => x.textContent))).join('; ');
 const sound = await page.textContent('#s-snd');
+// The captions button shows only when the scene has subtitles, and saves the same .vtt as `tinyreel vtt`.
+const cap = await page.evaluate(async () => {
+  const b = document.getElementById('vtt'), subs = document.querySelectorAll('#stage .sub').length;
+  if (b.hidden) return { subs, hidden: true };
+  let saved = '';
+  const make = URL.createObjectURL; URL.createObjectURL = (blob) => { saved = blob; return 'about:blank'; };
+  const click = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () {};
+  b.click(); URL.createObjectURL = make; HTMLAnchorElement.prototype.click = click;
+  return { subs, hidden: false, cues: saved ? (await saved.text()).split('-->').length - 1 : -1 };
+});
+if (cap.hidden !== !cap.subs) errors.push(`the captions button is ${cap.hidden ? 'hidden' : 'shown'} with ${cap.subs} subtitles on the stage`);
+else if (!cap.hidden && cap.cues !== cap.subs) errors.push(`the captions button saved ${cap.cues} cues for ${cap.subs} subtitles`);
 await page.screenshot({ path: out });
 // The voice lane: one bar per say line; clicking a bar selects its line.
 const bars = await page.$$eval('#lane div', (d) => d.map((x) => +x.textContent));
@@ -49,4 +61,4 @@ if (picked !== n) errors.push(`clicking the error selected line ${picked}, not $
 await browser.close();
 server.close();
 if (err || errors.length) { console.error(`playground: ${err || errors.join('; ')}`); process.exit(1); }
-console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; a broken line is marked in the gutter`);
+console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; ${cap.hidden ? 'no subtitles, no captions button' : `captions button saves ${cap.cues} cues`}; a broken line is marked in the gutter`);

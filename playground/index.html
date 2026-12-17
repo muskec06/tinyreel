@@ -51,6 +51,7 @@
   <select id="lang" aria-label="Language" title="Scene language (langs= on the reel line)" hidden></select>
   <button id="run" class="primary" title="Ctrl+Enter">Build ▶</button>
   <button id="dl" title="Download the self-contained SVG">Download SVG</button>
+  <button id="vtt" title="Download the subtitles as a WebVTT file, for a video player or an upload" hidden>Captions .vtt</button>
   <button id="share" title="Copy a link to this scene">Share</button>
   <button id="prompt" title="Copy the language guide (about 1,300 tokens) to paste into any model as its system prompt">Copy prompt</button>
   <a href="https://github.com/muskec06/tinyreel" title="Source on GitHub">GitHub</a>
@@ -78,12 +79,12 @@
   <span id="s-time"></span>
 </footer>
 <script type="module">
-import { compile, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel, SR } from '../src/index.js';
+import { compile, toVtt, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel, SR } from '../src/index.js';
 
 const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'countdown', 'jingle', 'request-flow', 'passwords', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
 const $ = (id) => document.getElementById(id), src = $('src'), stage = $('stage');
 const cache = new Map(), clips = new Map();
-let lastSvg = '', timer = 0, marks = new Map();
+let lastSvg = '', lastVtt = '', timer = 0, marks = new Map();
 
 // Problems on their lines: a gutter mark (e error, w warning, n note) and a clickable list under the editor.
 const RANK = { e: 3, w: 2, n: 1 };
@@ -163,6 +164,8 @@ async function build() {
     svg.querySelector('script')?.remove();
     attachPlayer(svg, decodeModel, domToModel);
     lastSvg = r.svg;
+    lastVtt = toVtt(r.svg);
+    $('vtt').hidden = !lastVtt.includes('-->');
     $('s-src').textContent = `${kb(r.stats.sourceBytes)} · ~${Math.round(src.value.replace(/^#.*$/gm, '').length / 2.3)} tokens`;
     $('s-svg').textContent = kb(r.stats.bytes);
     $('s-pic').textContent = kb(r.stats.visualBytes);
@@ -178,6 +181,7 @@ $('run').onclick = build;
 $('lang').onchange = build;
 $('ex').onchange = () => { history.replaceState(null, '', location.pathname); loadExample($('ex').value); };
 $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastSvg], { type: 'image/svg+xml' })); a.download = 'scene.svg'; a.click(); };
+$('vtt').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastVtt], { type: 'text/vtt' })); a.download = 'scene.vtt'; a.click(); };
 
 const b64 = { enc: (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), dec: (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)) };
 const pipe = async (data, stream) => new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer());
