@@ -80,7 +80,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-listen-page](steps/phase-63/01-listen-page.md) | done | 61cce21 |
-| [02-phase63-gate](steps/phase-63/02-phase63-gate.md) | done | HASH |
+| [02-phase63-gate](steps/phase-63/02-phase63-gate.md) | done | e388990 |
 
 ## Phase 64 — Loudness across scenes
 
@@ -100,7 +100,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-63/02-phase63-gate — done (HASH)
+### phase-63/02-phase63-gate — done (e388990)
 - What exists: report docs/reports/2026-12-17-phase-63.md, 0.64.0, phase-64 step files (loudness across scenes: measure, then fix or record why not; gate).
 - Next step will use: `decodeModel` (the 0.98 peak normalisation at its end), xmlToModel, track `kind`/labels in the model, docs/gallery/*.svg. Left: none.
 
