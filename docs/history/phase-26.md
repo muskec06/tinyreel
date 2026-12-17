@@ -9,3 +9,7 @@
 - What exists: prompt style line + two-voice example with `say +0.3s` (1,298 tokens), `LATE_CHAIN` 5 s for a last `say +…` voice (src/compile.js), parse error for backward spans, pulse span error, tests, D-060, eval v11 (80), MODELS.md on v11.
 - Result: `say +` 0 → 13 answers, overlapping answers 5 → 3, clean 65 → 69 of 80. Spend $0.46.
 - Next step will use: evals/NOTES.md v10/v11 for the report. Left: none.
+
+### phase-26/03-phase26-gate — done (cb1387f)
+- What exists: report docs/reports/2026-12-17-phase-26.md, 0.27.0, phase-27 step files (countdown digits, `count … pop` only if it pays, gate).
+- Next step will use: tools/counter-count.mjs `counters()` groups, src/compile.js `countMotion()`. Left: none.
