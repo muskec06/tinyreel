@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.68.0 — 2026-12-17 (The first screen, sound)
 - README overview and the launch posts say what the sound is now (22,050 Hz voices close to their original, short windows for attacks, one level for every voice) and link the listening page; reddit-webdev had stale file sizes (30–75 KB, now 80–160 KB) and decoder length. These numbers are checked by tools/readme-numbers.mjs.
 
 ## 0.67.0 — 2026-12-17 (A fifth explainer, attacks)
