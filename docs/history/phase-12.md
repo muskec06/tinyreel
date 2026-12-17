@@ -30,3 +30,15 @@
 ### phase-12/05-phase12-gate — done (05e1497)
 - What exists: report docs/reports/2026-12-17-phase-12.md, 0.13.0, phase-13 step files (never-seen, say-after, eval-v7, gate).
 - Next step will use: emptyPoster's level model (src/compile.js) for a per-shape check. Open: release (owner, last).
+
+## Phase 12 — Fewer warnings left
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-color-chain](steps/phase-12/01-color-chain.md) | done | 4b8dd5f |
+| [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | 733a9d8 |
+| [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | done | a23dbe9 |
+| [03-voice-timing](steps/phase-12/03-voice-timing.md) | done | e54928b |
+| [03b-op-zero](steps/phase-12/03b-op-zero.md) | done | a9e6a07 |
+| [04-eval-v6](steps/phase-12/04-eval-v6.md) | done | 4fc3fac |
+| [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | done | 05e1497 |
