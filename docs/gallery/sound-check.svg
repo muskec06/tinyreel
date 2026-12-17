@@ -505,6 +505,8 @@ const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); f
 const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
 const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
 const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
+const parts = (root.getAttribute('data-parts') || '').split('|').filter(Boolean).map((p) => parseFloat(p));
+for (const p of parts) if (p > 0) el('rect', { x: (W * p) / D - 1, y: H - 7, width: 2, height: 7, fill: '#ffffff', 'fill-opacity': '0.7' }, ui);
 const knob = el('g', {}, ui);
 const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
 const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
@@ -555,12 +557,12 @@ raf = requestAnimationFrame(tick);
 root.addEventListener('click', () => (playing ? stop() : play()));
 root.setAttribute('tabindex', '0');
 root.setAttribute('aria-roledescription', 'video');
-root.setAttribute('aria-keyshortcuts', 'Space Enter ArrowLeft ArrowRight');
+root.setAttribute('aria-keyshortcuts', `Space Enter ArrowLeft ArrowRight${parts.length ? ' PageUp PageDown' : ''}`);
 root.addEventListener('keydown', (e) => {
 if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : play(); }
-else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || (parts.length && (e.key === 'PageUp' || e.key === 'PageDown'))) {
 e.preventDefault();
-const was = playing, to = t + (e.key === 'ArrowRight' ? 2 : -2);
+const was = playing, to = e.key === 'PageDown' ? (parts.find((p) => p > t + 0.05) ?? D) : e.key === 'PageUp' ? parts.filter((p) => p < t - 1).pop() ?? 0 : t + (e.key === 'ArrowRight' ? 2 : -2);
 if (was) stop();
 seek(to);
 if (was) play();

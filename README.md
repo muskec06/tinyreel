@@ -18,7 +18,7 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 
 Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a project file. Change one word of the narration and everything is rendered again.
 
-tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 10 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
+tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. An 11 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
 
 The file is also readable without eyes: screen readers get its title and voice script, and the player works from the keyboard. Every MP4 gets its subtitles beside it as a `.vtt` (the playground saves one too), and `--no-subs` leaves them out of the picture for sites that show captions themselves.
 
@@ -99,7 +99,7 @@ The decoder is 60 lines of JavaScript and lives inside every file. Details: [`sp
 
 ## Gallery
 
-Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser (keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers get its title and voice script). The [playground](https://muskec06.github.io/tinyreel/) saves the SVG and, for a scene with subtitles, its captions as `.vtt`.
+Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open the SVG and click it to play in the browser (keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp and PageDown jump between the parts of a long scene; screen readers get its title and voice script). The [playground](https://muskec06.github.io/tinyreel/) saves the SVG and, for a scene with subtitles, its captions as `.vtt`.
 
 | | |
 |:-:|:-:|

@@ -5,7 +5,7 @@
 // Render a compiled tinyreel SVG to MP4 (or a PNG still) with headless Chrome + ffmpeg.
 // Frames are taken by seeking the timeline, so output is frame-exact on any machine.
 //
-//   node tools/render.mjs out.svg -o out.mp4 [--fps 30] [--scale 2]   (an SVG with subtitles also gets out.vtt)
+//   node tools/render.mjs out.svg -o out.mp4 [--fps 30] [--scale 2]   (an SVG with subtitles also gets out.vtt; one in parts, out.chapters.vtt)
 //   … --no-subs   leave the drawn subtitles out of the picture; the .vtt is still written (for sites that show captions)
 //   node tools/render.mjs out.svg -o still.png --still 2.4
 //
@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { writeWav } from '../src/node.js';
-import { toVtt } from '../src/vtt.js';
+import { toVtt, toChapters } from '../src/vtt.js';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -64,6 +64,9 @@ if (still !== null) {
   // the subtitles travel with the video as text: players and upload sites read a .vtt beside the MP4
   const vtt = toVtt(readFileSync(svg, 'utf8')), vf = out.replace(/\.[^./]+$/, '') + '.vtt';
   if (vtt.includes(' --> ')) writeFileSync(vf, vtt);
+  // a scene in parts also gets its chapters, one cue per part
+  const ch = toChapters(readFileSync(svg, 'utf8'));
+  if (ch) writeFileSync(vf.replace(/\.vtt$/, '.chapters.vtt'), ch);
   console.log(`${out}  ${n} frames, ${dur}s${sound ? ', with sound' : ''}${vtt.includes(' --> ') ? `; subtitles ${noSubs ? 'only' : 'also'} in ${vf}` : ''}`);
 }
 await browser.close();

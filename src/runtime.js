@@ -16,6 +16,9 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
   const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
   const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
+  // a scene in parts: a tick on the bar where each part starts; PageUp and PageDown jump between them
+  const parts = (root.getAttribute('data-parts') || '').split('|').filter(Boolean).map((p) => parseFloat(p));
+  for (const p of parts) if (p > 0) el('rect', { x: (W * p) / D - 1, y: H - 7, width: 2, height: 7, fill: '#ffffff', 'fill-opacity': '0.7' }, ui);
   // The pill sits over the subtitle row, so it fades out while playing and comes back on pause or when the pointer moves.
   const knob = el('g', {}, ui);
   const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
@@ -65,15 +68,16 @@ export function attachPlayer(root, decodeModel, domToModel) {
     raf = requestAnimationFrame(tick);
   }
   root.addEventListener('click', () => (playing ? stop() : play()));
-  // keyboard: Space or Enter plays and pauses, the arrows seek 2 s; screen readers hear it is a video and its keys
+  // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
   root.setAttribute('tabindex', '0');
   root.setAttribute('aria-roledescription', 'video');
-  root.setAttribute('aria-keyshortcuts', 'Space Enter ArrowLeft ArrowRight');
+  root.setAttribute('aria-keyshortcuts', `Space Enter ArrowLeft ArrowRight${parts.length ? ' PageUp PageDown' : ''}`);
   root.addEventListener('keydown', (e) => {
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : play(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || (parts.length && (e.key === 'PageUp' || e.key === 'PageDown'))) {
       e.preventDefault();
-      const was = playing, to = t + (e.key === 'ArrowRight' ? 2 : -2);
+      // PageUp goes to the start of this part, or of the one before when within 1 s of it
+      const was = playing, to = e.key === 'PageDown' ? (parts.find((p) => p > t + 0.05) ?? D) : e.key === 'PageUp' ? parts.filter((p) => p < t - 1).pop() ?? 0 : t + (e.key === 'ArrowRight' ? 2 : -2);
       if (was) stop();
       seek(to);
       if (was) play();

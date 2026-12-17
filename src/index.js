@@ -5,4 +5,4 @@ export { compile, voiceCache, builtVoice, estimateSpeech, voiceTimes } from './c
 export { SR, SR_SMALL, HOP, SHORT, PRESETS, VOICE, HITS, mdct, encodeTrack, trackToXml, xmlToModel, domToModel, decodeModel, activeLevel, limitPeaks } from './codeaudio.js';
 export { sfx, tone, notes, chord, drums, noteHz, SFX_NAMES } from './synth.js';
 export { attachPlayer, runtimeSource } from './runtime.js';
-export { toVtt } from './vtt.js';
+export { toVtt, toChapters } from './vtt.js';

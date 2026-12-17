@@ -834,7 +834,7 @@ async function compileOnce(src, opts = {}) {
   // a name and the voice script for screen readers: reel title=, else the first text line; ids no scene id can take
   const name = S.title ?? ast.objects.find((o) => o.kind === 'text' && String(o.args[1] ?? '').trim())?.args[1] ?? 'tinyreel scene';
   const said = ast.sounds.filter((s) => s.kind === 'say' && s.at !== undefined).sort((x, y) => x.at - y.at || x.ln - y.ln).map((s) => String(s.args[0]).trim()).join(' ');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S.w} ${S.h}" width="${S.w}" height="${S.h}" font-family="${esc(S.font)}" data-duration="${D}"${S.poster !== null ? ` data-poster="${S.poster}"` : ''} role="img" aria-labelledby="tinyreel.title${said ? ' tinyreel.desc' : ''}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S.w} ${S.h}" width="${S.w}" height="${S.h}" font-family="${esc(S.font)}" data-duration="${D}"${S.poster !== null ? ` data-poster="${S.poster}"` : ''}${ast.parts.length ? ` data-parts="${esc(ast.parts.map((q) => `${+(+q.t0).toFixed(3)} ${String(q.name).replace(/[|\s]+/g, '-')}`).join('|'))}"` : ''} role="img" aria-labelledby="tinyreel.title${said ? ' tinyreel.desc' : ''}">
 <title id="tinyreel.title">${esc(String(name).replace(/\s+/g, ' ').trim())}</title>${said ? `<desc id="tinyreel.desc">${esc(said)}</desc>` : ''}
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 ${visual}

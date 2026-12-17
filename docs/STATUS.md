@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-69/01-chapters](steps/phase-69/01-chapters.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-69/02-phase69-gate](steps/phase-69/02-phase69-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68
 
 ## Phases
@@ -91,7 +91,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-chapters](steps/phase-69/01-chapters.md) | pending | |
+| [01-chapters](steps/phase-69/01-chapters.md) | done | HASH |
 | [02-phase69-gate](steps/phase-69/02-phase69-gate.md) | pending | |
 
 ## Tried and rejected
@@ -104,6 +104,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-69/01-chapters — done (HASH)
+- What exists: `data-parts="t name|…"` on the root of a scene in parts (src/compile.js); player ticks + PageUp/PageDown (src/runtime.js, aria-keyshortcuts); `toChapters` (src/vtt.js), `tinyreel vtt --chapters`, tools/render.mjs writes out.chapters.vtt beside the MP4. Docs: LANGUAGE.md parts, README keyboard sentence.
+- Numbers: player 10.5 → 11.0 KB (+0.47, within the step's +0.5); README and launch posts say "11 KB player" (checked). Tests 110.
+- Left: none.
+
 ### phase-68/02-phase68-gate — done (a1e238a)
 - What exists: report docs/reports/2026-12-17-phase-68.md, 0.69.0, phase-69 step files (parts as chapters in the player and as WebVTT; gate).
 - Next step will use: src/runtime.js (attachPlayer: bar, keys, aria), the parts in src/compile.js (part starts and names), `toVtt`, bin/tinyreel.js vtt, test/player.test.js. Left: none.
@@ -112,7 +117,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `limitPeaks` (src/codeaudio.js) on every new `say` sample before encoding; tools/voice-peaks.mjs → bench/VOICE-PEAKS.md (42 lines, Piper); VOICE-FIDELITY rows renamed (as built = limited). D-078. Gallery re-voiced, explainers regenerated, stills updated.
 - Numbers: per-line level −21.3…−19.0 → −19.8…−19.0 dBFS; scenes 0.7 dB spread (from 2.4); band error 2.53 → 2.53; SNR −0.10 dB on the 16 lines touched (at the limit).
 - Note: Piper is not bit-stable between runs, so re-voicing moved every voice slightly (README/SOUND numbers updated, e.g. band error 2.55 → 2.54). Left: none; not listened to by a person.
-
-### phase-67/02-phase67-gate — done (6575c4c)
-- What exists: report docs/reports/2026-12-17-phase-67.md, 0.68.0, phase-68 step files (a peak limiter for voices, adopted only if fidelity holds; gate).
-- Next step will use: `voiceGain`/`VOICE_DB` in src/compile.js, tools/loudness.mjs, tools/voice-fidelity.mjs (needs Piper), tools/listen.mjs. Left: none.

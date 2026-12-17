@@ -22,3 +22,11 @@ export function toVtt(svg) {
   cues.sort((a, b) => a.t0 - b.t0 || a.t1 - b.t1);
   return `WEBVTT\n${cues.map((c, i) => `\n${i + 1}\n${stamp(c.t0)} --> ${stamp(c.t1)}\n${c.text}\n`).join('')}`;
 }
+
+/** WebVTT chapters of a compiled SVG made in parts (one cue per part: its name, from its start to the next); null without parts. */
+export function toChapters(svg) {
+  const parts = /<svg\b[^>]*\sdata-parts="([^"]*)"/.exec(svg), D = +(/<svg\b[^>]*\sdata-duration="([\d.]+)"/.exec(svg) || [0, 0])[1];
+  if (!parts) return null;
+  const list = unesc(parts[1]).split('|').map((p) => { const i = p.indexOf(' '); return { t0: parseFloat(p.slice(0, i)), name: p.slice(i + 1) }; });
+  return `WEBVTT\n${list.map((c, i) => `\n${i + 1}\n${stamp(c.t0)} --> ${stamp(i + 1 < list.length ? list[i + 1].t0 : D)}\n${c.name}\n`).join('')}`;
+}

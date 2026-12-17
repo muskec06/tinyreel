@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Parts are chapters: a scene in parts carries its part starts and names (`data-parts` on the root), the player shows a tick per part on its progress bar and PageUp/PageDown jump between parts, and `tinyreel vtt --chapters` (and `tools/render.mjs`, beside each MP4) writes WebVTT chapters. The player grows to about 11 KB.
 
 ## 0.69.0 — 2026-12-17 (Even voices)
 - Voices with sharp peaks reach the common level: a look-ahead peak limiter brings down only the peaks that would clip at −19 dBFS before a voice is encoded (bench/VOICE-PEAKS.md: band error unchanged, SNR −0.1 dB on the lines it touches). Voice level across the gallery: 0.7 dB spread, from 2.4. The gallery is re-voiced.

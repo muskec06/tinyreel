@@ -41,6 +41,37 @@ test('the player works from the keyboard: Space plays and pauses, arrows seek 2 
   } finally { await browser.close(); }
 });
 
+test('a scene in parts: a tick per part on the bar, PageUp and PageDown jump between parts; chapters as WebVTT', { skip: !chrome && 'no Chrome' }, async () => {
+  const { chromium } = await import('playwright-core');
+  const { toChapters } = await import('../src/index.js');
+  const { svg } = await compile('reel 320x180 auto poster=1\npart 4s intro\nrect r 0,0 40x40\npart 3s middle\nrect q 0,0 40x40\npart 3s end\nrect z 0,0 40x40', { voice: null });
+  assert.match(svg, / data-parts="0 intro\|4 middle\|7 end"/);
+  assert.equal(toChapters(svg), 'WEBVTT\n\n1\n00:00:00.000 --> 00:00:04.000\nintro\n\n2\n00:00:04.000 --> 00:00:07.000\nmiddle\n\n3\n00:00:07.000 --> 00:00:10.000\nend\n');
+  const plain = await compile('reel 320x180 4s\nrect r 0,0 40x40', { voice: null });
+  assert.ok(!/<svg\b[^>]* data-parts=/.test(plain.svg) && toChapters(plain.svg) === null, 'no parts, no attribute');
+  const f = join(mkdtempSync(join(tmpdir(), 'tinyreel-')), 'p.svg');
+  writeFileSync(f, svg);
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+  try {
+    const pg = await browser.newPage();
+    await pg.goto(pathToFileURL(f).href);
+    await pg.waitForFunction(() => window.tinyreel);
+    const clock = () => pg.evaluate(() => parseFloat(/([\d.]+) \//.exec(document.querySelector('[data-ui] text').textContent)[1]));
+    assert.equal(await pg.evaluate(() => document.querySelectorAll('[data-ui] > rect[height="7"]').length), 2, 'ticks at 4 s and 7 s');
+    assert.match(await pg.evaluate(() => document.documentElement.getAttribute('aria-keyshortcuts')), /PageUp PageDown/);
+    await pg.focus('svg');
+    await pg.keyboard.press('PageDown');
+    assert.equal(await clock(), 4);
+    await pg.keyboard.press('PageDown');
+    assert.equal(await clock(), 7);
+    await pg.keyboard.press('ArrowRight');
+    await pg.keyboard.press('PageUp');
+    assert.equal(await clock(), 7, 'to the start of this part');
+    await pg.keyboard.press('PageUp');
+    assert.equal(await clock(), 4, 'within 1 s of its start: the part before');
+  } finally { await browser.close(); }
+});
+
 test('render --no-subs leaves the drawn subtitles out and still writes the .vtt', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
   const { execFileSync } = await import('node:child_process');
   const { readFileSync } = await import('node:fs');

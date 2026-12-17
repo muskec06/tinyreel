@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Mustafa Keceli
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
-import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt } from '../src/index.js';
+import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt, toChapters } from '../src/index.js';
 import { selectVoice, readWav, writeWav } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
@@ -14,7 +14,7 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
   tinyreel stats <out.svg>                size of picture, sound and player parts
   tinyreel audio <in.wav> [-o track.xml]  encode a WAV file as a codeaudio track
   tinyreel wav <in.svg> [-o out.wav]      decode the sound of a compiled SVG
-  tinyreel vtt <in.svg> [-o out.vtt]      its subtitles as WebVTT (for an MP4 made from it)
+  tinyreel vtt <in.svg> [-o out.vtt]      its subtitles as WebVTT (for an MP4 made from it); --chapters: its parts
   tinyreel tokens <file>...               token count (o200k_base if js-tiktoken is installed)
   tinyreel share <scene.reel>             playground link that carries the scene (nothing is uploaded)`;
 
@@ -74,7 +74,8 @@ async function main() {
     if (out) writeFileSync(out, xml + '\n'); else process.stdout.write(xml + '\n');
     console.error(`${argv[0]}: ${(pcm.length / SR).toFixed(2)} s -> ${kb(xml.length)} (${tr.frames} frames of ${HOP} samples)`);
   } else if (cmd === 'vtt') {
-    const out = opt('-o'), vtt = toVtt(readFileSync(argv[0], 'utf8'));
+    const chapters = flag('--chapters'), out = opt('-o'), svg = readFileSync(argv[0], 'utf8'), vtt = chapters ? toChapters(svg) : toVtt(svg);
+    if (vtt === null) { console.error(`${argv[0]}: no parts, so no chapters`); process.exit(1); }
     if (out) { writeFileSync(out, vtt); console.error(`${out}: ${(vtt.match(/ --> /g) || []).length} cues`); } else process.stdout.write(vtt);
   } else if (cmd === 'wav') {
     const out = opt('-o') || argv[0].replace(/\.svg$/, '.wav'), m = xmlToModel(readFileSync(argv[0], 'utf8'));
