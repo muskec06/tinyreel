@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-eval](steps/phase-16/01-edit-eval.md) | done | 183cd09 |
-| [02-edit-showcase](steps/phase-16/02-edit-showcase.md) | done | HASH |
+| [02-edit-showcase](steps/phase-16/02-edit-showcase.md) | done | 87969db |
 | [03-phase16-gate](steps/phase-16/03-phase16-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-16/02-edit-showcase — done (HASH)
+### phase-16/02-edit-showcase — done (87969db)
 - What exists: docs/EDITS.md (tools/edits-page.mjs `--write/--check/--stills`, 60 stills on Pages in media/edits/), tools/poster-stills.mjs (shared with models-page), README edit paragraph + heading "Editing changes a line or two" (was "one-line"), checked by readme-numbers.
 - Seen in stills: Haiku's Q5 edit left the old arrow pointing at Q4; GPT's dark page hides the dark phone frame. The checks do not catch layout follow-ups like these.
 - Left: none.
