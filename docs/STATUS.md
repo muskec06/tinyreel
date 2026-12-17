@@ -42,7 +42,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-never-seen](steps/phase-13/01-never-seen.md) | done | ba70ba4 |
 | [02-say-after](steps/phase-13/02-say-after.md) | done | b585add |
-| [03-eval-v7](steps/phase-13/03-eval-v7.md) | done | HASH |
+| [03-eval-v7](steps/phase-13/03-eval-v7.md) | done | f7e2ce2 |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -55,7 +55,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-13/03-eval-v7 — done (HASH)
+### phase-13/03-eval-v7 — done (f7e2ce2)
 - What exists: evals/responses/*@v7, EVAL.md, WARNINGS.md, NOTES v7, README eval paragraph (v6 71, v7 72 of 80; total $8.55).
 - Result: 0 of 80 answers use `say +`; overlaps 4 → 6 (noise). Gemini hit the $0.25 cap at 19; one answer run again ($0.02). Spend $0.44.
 - Open: whether agents use `say +` when fixing an overlap (needs an agent run). Left: none.
