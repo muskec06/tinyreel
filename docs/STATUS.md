@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-66/02-phase66-gate](steps/phase-66/02-phase66-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+**Next step:** [phase-67/01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66
 
 ## Phases
 
@@ -75,21 +75,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 63 | A listening page | 2 | done |
 | 64 | Loudness across scenes | 3 | done |
 | 65 | The sound, on one page | 2 | done |
-| 66 | A fifth explainer, attacks | 2 | active |
-
-## Phase 65 — The sound, on one page
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-sound-page](steps/phase-65/01-sound-page.md) | done | 3de1b32 |
-| [02-phase65-gate](steps/phase-65/02-phase65-gate.md) | done | 9fabaa5 |
+| 66 | A fifth explainer, attacks | 2 | done |
+| 67 | The first screen, sound | 2 | active |
 
 ## Phase 66 — A fifth explainer, attacks
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-explain-attacks](steps/phase-66/01-explain-attacks.md) | done | 35f3b1b |
-| [02-phase66-gate](steps/phase-66/02-phase66-gate.md) | pending | |
+| [02-phase66-gate](steps/phase-66/02-phase66-gate.md) | done | HASH |
+
+## Phase 67 — The first screen, sound
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | pending | |
+| [02-phase67-gate](steps/phase-67/02-phase67-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -101,6 +102,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-66/02-phase66-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-66.md, 0.67.0, phase-67 step files (README overview and launch posts on sound, numbers checked; gate).
+- Next step will use: README top section, docs/launch/*.md, tools/readme-numbers.mjs `numbers()`/`launchNumbers()`/`soundNumbers()`. Left: none.
+
 ### phase-66/01-explain-attacks — done (35f3b1b)
 - What exists: `attackData`, `attacks`, `say99` in tools/explainers.mjs → examples/explain-attacks.reel (17.5 s, Piper voice, rows source / long / short with pre-echo −11 and −25 dB from the data, the 8 short windows drawn); gallery, README Sound row 5, docs/SOUND.md link, stills, test.
 - Next step will use: docs/reports, PROJECT.md §5. Open: its MP4 comes with the next CI media run. Left: none.
@@ -108,7 +113,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-65/02-phase65-gate — done (9fabaa5)
 - What exists: report docs/reports/2026-12-17-phase-65.md, 0.66.0, phase-66 step files (explain-attacks from real codec data; gate).
 - Next step will use: tools/explainers.mjs (scene writers, path helpers, `voiceData`), test/explainers.test.js, encodeTrack `short` option, drums('s'). Left: none.
-
-### phase-65/01-sound-page — done (3de1b32)
-- What exists: docs/SOUND.md (path of a sound line in five steps; voices, effects, attacks, loudness, cost and speed), linked from README Sound; `soundNumbers()` in tools/readme-numbers.mjs checks its 11 numbers against bench/VOICE-FIDELITY, SFX-FIDELITY, LOUDNESS, DECODE-SPEED and QUALITY.
-- Next step will use: docs/reports, PROJECT.md §5. Left: none.
