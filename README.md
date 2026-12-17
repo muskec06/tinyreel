@@ -118,7 +118,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | hello | 579 | 2,063 | 3.6× | 60.5 KB |
 | jingle | 679 | 2,248 | 3.3× | 54.7 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 55.4 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,642 | 8.9× | 212.4 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 212.1 KB |
 | request-flow | 514 | 2,373 | 4.6× | 60.6 KB |
 | **total** | **6,369** | **31,672** | **5.0×** | |
 
