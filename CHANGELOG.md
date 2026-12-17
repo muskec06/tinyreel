@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.47.0 — 2026-12-17 (Smaller voices)
 - Gallery: countdown is narrated (its four voices were silent since it was added: built without a voice engine).
 - `tools/speech-sweep.mjs` (bench/SPEECH-SWEEP.md): speech preset bytes against quality on fresh Piper voices; nothing saves 15 % within 0.2 dB of today's error (best: 9 %).
 

@@ -8,3 +8,7 @@
 - What exists: nothing new: tools/readme-numbers.mjs already checked the player size in README and both launch posts, so 45/01 had to update them to stay green ("7 KB player"); a search of all docs found no other mention.
 - Next step will use: the phase-45 gate. Left: none.
 - A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
+
+### phase-45/03-phase45-gate — done (598e12c)
+- What exists: report docs/reports/2026-12-17-phase-45.md, 0.46.0, phase-46 step files (sweep the speech preset against tools/quality.mjs; change it only if quality holds; gate).
+- Next step will use: src/codeaudio.js PRESETS and encodeTrack, tools/quality.mjs, the voice tracks in docs/gallery SVGs. Left: none.
