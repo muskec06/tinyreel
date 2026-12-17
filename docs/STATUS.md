@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-45/03-phase45-gate](steps/phase-45/03-phase45-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44
+**Next step:** [phase-46/01-speech-sweep](steps/phase-46/01-speech-sweep.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45
 
 ## Phases
 
@@ -54,15 +54,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 42 | Captions in the playground | 3 | done |
 | 43 | A clean video for platforms | 3 | done |
 | 44 | Room in the prompt | 3 | done |
-| 45 | A smaller player | 3 | active |
-
-## Phase 44 — Room in the prompt
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | 5568c13 |
-| [02-eval-v14](steps/phase-44/02-eval-v14.md) | done | 130c11d |
-| [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | done | 29e8ca3 |
+| 45 | A smaller player | 3 | done |
+| 46 | Smaller voices | 3 | active |
 
 ## Phase 45 — A smaller player
 
@@ -70,7 +63,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-player-strip](steps/phase-45/01-player-strip.md) | done | 1aad862 |
 | [02-player-numbers](steps/phase-45/02-player-numbers.md) | done | 5eed54b |
-| [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | pending | |
+| [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | done | HASH |
+
+## Phase 46 — Smaller voices
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-speech-sweep](steps/phase-46/01-speech-sweep.md) | pending | |
+| [02-speech-preset](steps/phase-46/02-speech-preset.md) | pending | |
+| [03-phase46-gate](steps/phase-46/03-phase46-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -84,6 +85,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-45/03-phase45-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-45.md, 0.46.0, phase-46 step files (sweep the speech preset against tools/quality.mjs; change it only if quality holds; gate).
+- Next step will use: src/codeaudio.js PRESETS and encodeTrack, tools/quality.mjs, the voice tracks in docs/gallery SVGs. Left: none.
+
 ### phase-45/02-player-numbers — done (5eed54b)
 - What exists: nothing new: tools/readme-numbers.mjs already checked the player size in README and both launch posts, so 45/01 had to update them to stay green ("7 KB player"); a search of all docs found no other mention.
 - Next step will use: the phase-45 gate. Left: none.
@@ -91,7 +96,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-45/01-player-strip — done (1aad862)
 - What exists: `runtimeSource()` embeds attachPlayer/decodeModel/domToModel through `lean()` (no comment-only lines, no indentation): player 8.3 → 7.5 KB per SVG; gallery rebuilt; player, playground and compile tests pass. A test keeps template literals on one line each.
 - README and launch posts now say "7 KB player" (readme-numbers already checked it; it now picks "A"/"An"). Next step will use: tools/readme-numbers.mjs, bench/ for any other player-size mention. Left: none.
-
-### phase-44/03-phase44-gate — done (29e8ca3)
-- What exists: report docs/reports/2026-12-17-phase-44.md, 0.45.0, phase-45 step files (embed the player without comments and indentation; its size checked in README; gate).
-- Next step will use: src/runtime.js `runtimeSource()`, test/player.test.js, `tinyreel stats` (player KB). Left: none.

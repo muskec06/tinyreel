@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.46.0 — 2026-12-17 (A smaller player)
 - The player is embedded without its comment lines and indentation: 8.3 → 7.5 KB in every SVG, same behaviour (gallery rebuilt).
 
 ## 0.45.0 — 2026-12-17 (Room in the prompt)
