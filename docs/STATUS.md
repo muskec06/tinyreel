@@ -73,7 +73,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-rate-option](steps/phase-55/01-rate-option.md) | done | b39567c |
 | [02-rate-measure](steps/phase-55/02-rate-measure.md) | done | 6250525 |
-| [03-phase55-gate](steps/phase-55/03-phase55-gate.md) | done | HASH |
+| [03-phase55-gate](steps/phase-55/03-phase55-gate.md) | done | 92bb83e |
 
 ## Phase 56 — Effects and music against their source
 
@@ -93,7 +93,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-55/03-phase55-gate — done (HASH)
+### phase-55/03-phase55-gate — done (92bb83e)
 - What exists: report docs/reports/2026-12-17-phase-55.md, 0.56.0, phase-56 step files (effects and music against their synth source; fix only what is clearly audible; gate).
 - Next step will use: src/synth.js (sfx, drums, notes), compile's encodeTrack options per kind, tools/voice-fidelity.mjs `compare`. Left: none.
 
