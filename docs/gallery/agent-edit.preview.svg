@@ -2,6 +2,7 @@
 <title id="tinyreel.title">you</title><desc id="tinyreel.desc">Ask the agent for a change. It edits two lines of the scene. Build again, and the video follows.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:11.5s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-8.6s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}3.478%{opacity:1}100%{opacity:1}}
 @keyframes k1_0{0%{width:0px}12.174%{width:0px;animation-timing-function:steps(41,end)}27.826%{width:348.9px}100%{width:348.9px}}
 @keyframes k1_c{0%{transform:translate(64px,27.1px)}12.174%{transform:translate(64px,27.1px);animation-timing-function:steps(41,end)}27.825%{transform:translate(396.9px,27.1px);animation-timing-function:steps(1,end)}100%{transform:translate(396.9px,27.1px)}}

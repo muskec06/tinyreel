@@ -321,3 +321,10 @@ test('the svg has a name and the voice script for screen readers', async () => {
   assert.match(plain.svg, /aria-labelledby="tinyreel.title">\n<title id="tinyreel.title">Hello there<\/title>\n/);
   assert.match((await compile('reel 320x180 2s\nrect r 0,0 10x10', { voice: null })).svg, /<title id="tinyreel.title">tinyreel scene<\/title>/);
 });
+
+test('a preview loop holds its poster frame for people who ask for less motion; the player build has no loop to hold', async () => {
+  const src = 'reel 320x180 4s poster=1.5\nrect r 0,0 40x40\nmove r 0s..4s to=200,0';
+  const pv = (await compile(src, { voice: null, preview: true })).svg;
+  assert.match(pv, /@media \(prefers-reduced-motion:reduce\)\{\.a\{animation-play-state:paused;animation-delay:-1\.5s\}\}/);
+  assert.doesNotMatch((await compile(src, { voice: null })).svg, /prefers-reduced-motion/);
+});

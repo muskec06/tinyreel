@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Preview SVGs (`--preview`, the silent loops in the README) hold the poster frame under `prefers-reduced-motion: reduce`.
 
 ## 0.39.0 — 2026-12-17 (Readable without eyes)
 - Player: Enter plays and pauses like Space, Left and Right seek 2 s (also while playing); the SVG says it is a video and lists its keys (`aria-roledescription`, `aria-keyshortcuts`). test/player.test.js drives it in headless Chrome (skipped without Chrome).

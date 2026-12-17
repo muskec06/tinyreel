@@ -2,6 +2,7 @@
 <title id="tinyreel.title">1 · windowing</title><desc id="tinyreel.desc">Sound is cut into overlapping windows, sixty-four milliseconds long. Each window becomes one line of text: a cosine element.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:10s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-5s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}4.000%{opacity:1}100%{opacity:1}}
 @keyframes k1{0%{opacity:0}2.000%{opacity:0}6.000%{opacity:1}100%{opacity:1}}
 @keyframes k2{0%{stroke-dashoffset:1}3.000%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}14.000%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}

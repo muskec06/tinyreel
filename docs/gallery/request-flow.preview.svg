@@ -2,6 +2,7 @@
 <title id="tinyreel.title">One request, end to end</title><desc id="tinyreel.desc">A tap sends a request through the cloud to the server. The database answers, and the screen updates.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:8s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-4.4s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}6.250%{opacity:1}100%{opacity:1}}
 @keyframes k1{0%{opacity:0}2.500%{opacity:0}7.500%{opacity:1}100%{opacity:1}}
 @keyframes k2{0%{transform:scale(0)}5.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1)}100%{transform:scale(1)}}

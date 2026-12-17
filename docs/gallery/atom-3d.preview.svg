@@ -2,6 +2,7 @@
 <title id="tinyreel.title">Inside an atom</title><desc id="tinyreel.desc">At the center sits the nucleus. Electrons move on shells around it. Most of an atom is empty space.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:9s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-4s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}8.889%{opacity:1}100%{opacity:1}}
 @keyframes k1{0%{opacity:0}2.222%{opacity:0}7.778%{opacity:1}100%{opacity:1}}
 @keyframes k2{0%{transform:translate(0px,16px)}2.222%{transform:translate(0px,16px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}7.778%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-39/01-reduced-motion](steps/phase-39/01-reduced-motion.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-39/02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38
 
 ## Phases
@@ -62,7 +62,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | pending | |
+| [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | done | HASH |
 | [02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) | pending | |
 | [03-phase39-gate](steps/phase-39/03-phase39-gate.md) | pending | |
 
@@ -78,6 +78,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-39/01-reduced-motion — done (HASH)
+- What exists: `--preview` CSS adds `@media (prefers-reduced-motion:reduce)` that pauses `.a` at the poster time (negative delay). Checked in headless Chrome with reduced motion emulated: hello's preview holds its poster frame, the normal one moves. Previews in docs/gallery rebuilt.
+- Next step will use: tools/svg-check.mjs for the gallery checks.
+- Run: `node --test test/compile.test.js`. Left: none.
+
 ### phase-38/03-phase38-gate — done (79a3ee1)
 - What exists: report docs/reports/2026-12-17-phase-38.md, 0.39.0, phase-39 step files (previews hold still under reduced motion; svg-check keeps the gallery named and described; gate).
 - Next step will use: `opts.preview` in src/compile.js (the `base` CSS), tools/svg-check.mjs. Left: none.
@@ -86,8 +91,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: attachPlayer: Space/Enter play-pause, Left/Right seek 2 s (restarting sound when playing), `aria-roledescription="video"`, `aria-keyshortcuts`; test/player.test.js in headless Chrome (skips without one). Player still 8 KB; gallery and bench rows rebuilt (+0.5 KB).
 - Decision: no separate button role: inside `role="img"` children are hidden from screen readers, so the root carries the name (title), the role description and the keys.
 - Left: none.
-
-### phase-38/01-svg-title — done (5304476)
-- What exists: root `<svg role="img" aria-labelledby=…>` with `<title id="tinyreel.title">` (reel `title=`, else the first text line, else "tinyreel scene") and `<desc id="tinyreel.desc">` (say lines in time order, after `--lang`). Ids use a dot, which scene ids cannot. Gallery rebuilt, bench rows +0.2 KB.
-- Decision: the first text line in source order, not the first one shown (simpler, same in nearly every scene). Next step will use: `attachPlayer` keydown in src/runtime.js (Space works already).
-- Run: `node --test test/compile.test.js`. Open: one `npm test` run had 1 failure that did not repeat (76/76 after). Left: none.

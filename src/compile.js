@@ -792,7 +792,7 @@ async function compileOnce(src, opts = {}) {
   });
 
   const base = opts.preview
-    ? `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}`
+    ? `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}\n@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-${+(S.poster ?? D / 2).toFixed(3)}s}}`
     : `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}`;
   const audio = !opts.preview && tracks.length
     ? `<audio-code sr="${SR}" hop="${HOP}" samples="${Math.round(D * SR)}">\n${tracks.join('\n')}\n</audio-code>` : '';

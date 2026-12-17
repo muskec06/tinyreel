@@ -1,0 +1,6 @@
+# Phase-38 handoffs
+
+### phase-38/01-svg-title — done (5304476)
+- What exists: root `<svg role="img" aria-labelledby=…>` with `<title id="tinyreel.title">` (reel `title=`, else the first text line, else "tinyreel scene") and `<desc id="tinyreel.desc">` (say lines in time order, after `--lang`). Ids use a dot, which scene ids cannot. Gallery rebuilt, bench rows +0.2 KB.
+- Decision: the first text line in source order, not the first one shown (simpler, same in nearly every scene). Next step will use: `attachPlayer` keydown in src/runtime.js (Space works already).
+- Run: `node --test test/compile.test.js`. Open: one `npm test` run had 1 failure that did not repeat (76/76 after). Left: none.

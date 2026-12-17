@@ -2,6 +2,7 @@
 <title id="tinyreel.title">tinyreel</title>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:7s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-3.6s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
 @keyframes k1{0%{transform:translate(0px,20px)}0.000%{transform:translate(0px,20px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.000%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
 @keyframes k2{0%{opacity:0}5.714%{opacity:0}14.286%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}

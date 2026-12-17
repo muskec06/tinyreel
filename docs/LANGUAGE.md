@@ -14,7 +14,8 @@ Build any block: save it as `a.reel`, then `node bin/tinyreel.js build a.reel` (
 ### reel
 The first line: size, length, background. `poster=` is the still frame (default: the middle, or the fullest frame when the middle is empty); `sub=dark` for light backgrounds,
 `sub=words` lights the spoken word; `audio=small|speech|music`. `title="…"` names the video for screen readers (default: the
-first text line); the voice script, in time order, is its description.
+first text line); the voice script, in time order, is its description. A `--preview` build (a silent loop) holds the poster
+frame for people whose system asks for less motion.
 
 ```reel
 reel 320x180 2s bg=#fdf6e3 poster=1 sub=dark

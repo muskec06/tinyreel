@@ -2,6 +2,7 @@
 <title id="tinyreel.title">Ohm's law</title><desc id="tinyreel.desc">A battery pushes. A resistor resists. The current that flows is the voltage divided by the resistance.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:9s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-6.5s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}6.667%{opacity:1}100%{opacity:1}}
 @keyframes k1{0%{stroke-dashoffset:1}3.333%{stroke-dashoffset:1}24.444%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
 @keyframes k2{0%{opacity:0}17.778%{opacity:0}22.222%{opacity:1}100%{opacity:1}}

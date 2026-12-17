@@ -2,6 +2,7 @@
 <title id="tinyreel.title">2 · cosines</title><desc id="tinyreel.desc">One window is a sum of cosines. Each one is a frequency bin and a single digit, from minus nine to nine.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:9s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-6s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}4.444%{opacity:1}100%{opacity:1}}
 @keyframes k1_0{0%{width:0px}3.333%{width:0px;animation-timing-function:steps(72,end)}14.444%{width:434px}100%{width:434px}}
 @keyframes k2{0%{stroke-dashoffset:1}15.556%{stroke-dashoffset:1}21.111%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}

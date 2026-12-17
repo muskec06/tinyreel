@@ -2,6 +2,7 @@
 <title id="tinyreel.title">tinyreel</title><desc id="tinyreel.desc">Hello. This little scene is a single SVG file. Picture, motion, subtitles, and voice. All of it is code.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:8.2s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-2.4s}}
 @keyframes k0{0%{opacity:0}1.220%{opacity:0}9.756%{opacity:1}100%{opacity:1}}
 @keyframes k1{0%{opacity:0}6.098%{opacity:0}14.634%{opacity:1}100%{opacity:1}}
 @keyframes k2{0%{transform:translate(0px,70px)}0.000%{transform:translate(0px,70px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.976%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}

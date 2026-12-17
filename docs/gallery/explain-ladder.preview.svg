@@ -2,6 +2,7 @@
 <title id="tinyreel.title">3 · the q9 ladder</title><desc id="tinyreel.desc">Every amplitude is stored as one digit, on a square law. Small values get fine steps, large values coarse ones.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:9.6s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-5.5s}}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}4.167%{opacity:1}100%{opacity:1}}
 @keyframes k1{0%{opacity:0}4.167%{opacity:0}8.333%{opacity:1}100%{opacity:1}}
 @keyframes k2{0%{transform:scale(1,0)}14.583%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}18.750%{transform:scale(1,1)}100%{transform:scale(1,1)}}
