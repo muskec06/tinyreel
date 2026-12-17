@@ -89,7 +89,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | done | HASH |
+| [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | done | 34001e6 |
 | [02-phase67-gate](steps/phase-67/02-phase67-gate.md) | pending | |
 
 ## Tried and rejected
@@ -102,7 +102,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-67/01-first-screen-sound — done (HASH)
+### phase-67/01-first-screen-sound — done (34001e6)
 - What exists: a sound paragraph in the README overview (band error 2.55 dB, short windows, levelled voices, listening page, docs/SOUND.md); one sentence each in show-hn, linkedin; reddit-webdev corrected (files 80–160 KB, not 30–75; a 94-line decoder, not 60).
 - Checked: 4 new numbers in tools/readme-numbers.mjs (`voiceErr`, `sizeRange`, decoder lines). Left: none.
 
