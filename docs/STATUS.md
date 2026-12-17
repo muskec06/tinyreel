@@ -102,7 +102,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-undo-fix](steps/phase-80/01-undo-fix.md) | done | HASH |
+| [01-undo-fix](steps/phase-80/01-undo-fix.md) | done | 6b0aa37 |
 | [02-phase80-gate](steps/phase-80/02-phase80-gate.md) | pending | |
 
 ## Tried and rejected
@@ -115,7 +115,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-80/01-undo-fix — done (HASH)
+### phase-80/01-undo-fix — done (6b0aa37)
 - What exists: `applyFix` in playground/index.html (select the changed line, `execCommand('insertText')`, `setRangeText` fallback); Alt+Enter fixes the cursor's line; problems have `tabindex=0`, `role=button`, Enter selects; the help line names Alt+Enter.
 - Checked: tools/playground-still.mjs (fix button, Alt+Enter, Ctrl+Z). Left: none.
 
