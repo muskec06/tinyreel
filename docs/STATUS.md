@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-30/02-v13-causes](steps/phase-30/02-v13-causes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-30/03-phase30-gate](steps/phase-30/03-phase30-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
 
 ## Phases
@@ -54,7 +54,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | 07a90c0 |
-| [02-v13-causes](steps/phase-30/02-v13-causes.md) | pending | |
+| [02-v13-causes](steps/phase-30/02-v13-causes.md) | done, no fix | HASH |
 | [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -68,6 +68,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-30/02-v13-causes — done, no fix (HASH)
+- What exists: evals/NOTES.md v13 causes: 3 voice overlaps at fixed times 0.5–1.1 s early (D-043 case), 2 empty Qwen answers (thinking used the 16,000 tokens), 1 late voice. No compiler fix is right for most.
+- Next step will use: v13 numbers for the phase-30 report.
+- Decision: none new (D-043 holds). Left: none.
+
 ### phase-30/01-eval-v13 — done (07a90c0)
 - What exists: eval v13 (v11 prompt, $0.41): 74 of 80 without warnings; v11 rebuilt today 72. evals/NOTES.md "v13"; README runs line lists v6–v13 with today's compiler; spend $13.06.
 - Next step will use: bench/EVAL.md v13 failures: 3 voice overlaps, 1 late voice, 2 Qwen answers with no reel line (16,000-token cap).
@@ -76,9 +81,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-29/03-phase29-gate — done (a85f63d)
 - What exists: report docs/reports/2026-12-17-phase-29.md, 0.30.0, phase-30 step files (eval v13 with the v11 prompt, sort what it gets wrong, gate).
 - Next step will use: tools/eval.mjs (--live, --write), evals/NOTES.md, tools/readme-numbers.mjs and tools/models-page.mjs (TAG). Left: none.
-
-### phase-29/02-covers-fix — done (eb42487)
-- What exists: `besideIcon()` lets the fix through when icon and text move only with the same parents (`movers()`); covers-text answers 42 → 25, covers warnings 70 → 50.
-- Next step will use: tools/covers-causes.mjs counts for the phase-29 report.
-- Run: `node tools/covers-causes.mjs` · `node --test test/compile.test.js`
-- Decision: D-063. Open: stacked texts (16 warnings, 3 answers) and touching rows inside moving cards (12, 4) stay warnings. Left: none.

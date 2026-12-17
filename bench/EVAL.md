@@ -175,6 +175,20 @@ named it, paid for by the `image` row (used in 0 saved answers); 1,295 tokens. S
 - With no uptake and no gain, the prompt went back to v11's text; `pop` stays in the language for agents that read
   docs/LANGUAGE.md. README and docs/MODELS.md stay on v11 (the current prompt).
 
+## v13 (phase-30/01): v11's prompt again
+The prompt is v11's text (1,298 tokens); same four models and briefs, $0.41. All saved answers are built with today's
+compiler, so v11 now reads 72 of 80 without warnings (69 when it ran: D-062 and D-063 moved icons beside their text).
+- Without warnings: 74 of 80. Claude Haiku 5.5 18 (v11 today 19), Gemini 3.8 Flash 19 (16), GPT-6.2 Sol 19 (19),
+  Qwen 3.8 Flash 18 (18). Two runs of one prompt differ by 2 in total and by up to 3 for one model: a prompt change
+  needs more than that to count.
+- `say +` in 11 answers (v11: 13). What is left: 3 voices that start before the one before ends (absolute times), 1 voice
+  past the end, and 2 Qwen answers with no reel line (both ran to the 16,000-token cap, as in v11).
+- What it gets wrong, by cause (phase-30/02): the 3 overlaps are voices at fixed times one per step (Claude Haiku
+  request, Gemini steps, GPT request), each 0.5–1.1 s too early for its words: the D-043 case, timed to motions, so no
+  bigger nudge. The 2 Qwen answers are empty: the model spent the 16,000 tokens thinking (v11 lost 2 the same way), a
+  model limit, not a language one. The late voice is 1 s past a 12 s reel at a fixed time. No compiler fix is right for
+  most of these; the prompt already shows `say +0.3s`, used in 11 answers that never overlap.
+
 ## First problem per answer
 
 - anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)

@@ -4,3 +4,9 @@
 - What exists: tools/covers-causes.mjs (covers warnings by cause), evals/OVERLAP-NOTES.md "What is left": 70 warnings in 42 answers; largest group icon on centred text inside one moving parent (22 in 19).
 - Next step will use: `besideIcon()` in src/compile.js: let the fix through when icon and text move only with the same parents (21 of 25 stay inside).
 - Run: `node tools/covers-causes.mjs [--list icon-centred-in-moving-parent]`. Left: none.
+
+### phase-29/02-covers-fix — done (eb42487)
+- What exists: `besideIcon()` lets the fix through when icon and text move only with the same parents (`movers()`); covers-text answers 42 → 25, covers warnings 70 → 50.
+- Next step will use: tools/covers-causes.mjs counts for the phase-29 report.
+- Run: `node tools/covers-causes.mjs` · `node --test test/compile.test.js`
+- Decision: D-063. Open: stacked texts (16 warnings, 3 answers) and touching rows inside moving cards (12, 4) stay warnings. Left: none.
