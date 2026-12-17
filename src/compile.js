@@ -575,8 +575,16 @@ ${script}
   }
   return {
     svg, warnings, notes, late,
+    // voice times as the author wrote them: inside a part, from the part's start
+    voices: voices.map(({ ln, t0, t1 }) => { const p = partOf(ln), o = p ? p.t0 : 0; return { ln, t0: +(t0 - o).toFixed(2), t1: +(t1 - o).toFixed(2), ...(p ? { part: p.name } : {}) }; }),
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },
   };
+}
+
+/** One line with every voice's real start and end (after nudges) when a voice warning needs it, else ''. */
+export function voiceTimes(r) {
+  if (!r.voices?.length || !r.warnings.some((w) => /: voice (starts|ends) /.test(w))) return '';
+  return `voice times: ${r.voices.map((v) => `line ${v.ln} ${v.t0.toFixed(2)}–${v.t1.toFixed(2)} s${v.part ? ` in "${v.part}"` : ''}`).join(' · ')}`;
 }
 
 /** Voice name of the first voiced track in an earlier build, e.g. "piper:en_US-ljspeech-medium". */

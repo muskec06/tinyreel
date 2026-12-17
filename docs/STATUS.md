@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-12/03-voice-timing](steps/phase-12/03-voice-timing.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-12/04-eval-v6](steps/phase-12/04-eval-v6.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11
 
 ## Phases
@@ -40,7 +40,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-color-chain](steps/phase-12/01-color-chain.md) | done | 4b8dd5f |
 | [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | 733a9d8 |
 | [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | done | a23dbe9 |
-| [03-voice-timing](steps/phase-12/03-voice-timing.md) | pending | |
+| [03-voice-timing](steps/phase-12/03-voice-timing.md) | done | HASH |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
 | [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | pending | |
 
@@ -54,6 +54,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-12/03-voice-timing — done (HASH)
+- What exists: `voiceTimes(r)` (src/compile.js, exported); `compile()` returns `voices` [{ln,t0,t1,part?}] part-local; CLI build, MCP build and check print `voice times: line 3 0.50–4.04 s · …` only when a voice warning fires.
+- AGENTS.md step 4 mentions it. Test in test/mcp.test.js. Left: none.
+
 ### phase-12/02b-show-hide-state — done (a23dbe9)
 - What exists: `switches()` in compile.js; author show/hide on one id → one opacity wrapper, last switch wins (D-046); parse marks part-made show/hide `part: true` (separate gate); emptyPoster uses the same model.
 - Result: empty-poster answers 9 → 5; the qwen countdown that was blank now plays 3-2-1-Go. Gallery byte-identical.
@@ -63,8 +67,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: emptyPoster picks the poster when none is set (D-045), names a better time when poster= is set, and warns "nothing is visible at any time".
 - Found: 45 of 485 answers write `hide x 0s … show x 1s` on one id; show/hide multiply (one opacity wrapper each), so x never shows. New step 02b makes them a state.
 - Run: `node tools/warning-counts.mjs --show empty-poster` · Left: none.
-
-### phase-12/01-color-chain — done (4b8dd5f)
-- What exists: `color` lines on one id+property chain into one keyframe animation (D-044); overlap warning "still changing"; prompt line shortened (1,299 tokens).
-- Next step will use: bench/WARNINGS.md (second-color 6 → 0). Run: `node tools/warning-counts.mjs --show second-color`.
-- Open: none. Left: none.

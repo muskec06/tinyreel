@@ -12,7 +12,7 @@ import { execFile, spawnSync } from 'node:child_process';
 import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
-import { compile, voiceCache, parse } from '../src/index.js';
+import { compile, voiceCache, parse, voiceTimes } from '../src/index.js';
 import { selectVoice, readWav } from '../src/node.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -139,7 +139,8 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
       const a = parse(args.reel);
       const r = await compile(args.reel, { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' });
       const w = r.warnings.filter((x) => !/no voice engine/.test(x));
-      return text(`ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)${w.length ? `\nwarnings:\n${w.join('\n')}` : ''}`);
+      const vt = voiceTimes(r);
+      return text(`ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)${w.length ? `\nwarnings:\n${w.join('\n')}` : ''}${vt ? `\n${vt}` : ''}`);
     } catch (e) { return text(String(e.message), true); }
   }
   if (name === 'tinyreel_build') {
@@ -160,6 +161,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
         `${kb(s.bytes)}: picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}; ${s.duration} s; voice ${v.name}`,
         'Open it in a browser and click to play.',
         ...(r.warnings.length ? ['warnings:', ...r.warnings] : []),
+        ...(voiceTimes(r) ? [voiceTimes(r)] : []),
         ...(r.notes?.length ? ['notes (fixed for you):', ...r.notes] : []),
       ].join('\n'));
     } catch (e) { return text(String(e.message), true); }

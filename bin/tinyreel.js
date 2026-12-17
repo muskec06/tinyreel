@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Mustafa Keceli
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
-import { compile, voiceCache, builtVoice, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP } from '../src/index.js';
+import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP } from '../src/index.js';
 import { selectVoice, readWav, writeWav } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
@@ -49,6 +49,7 @@ async function main() {
     writeFileSync(dest, r.svg);
     r.warnings.forEach((w) => console.error(`${file}:${w.replace(/^line /, '')}`));
     (r.notes || []).forEach((n) => console.error(`${file}:${n.replace(/^line (\d+): /, '$1: note: ')}`));
+    if (voiceTimes(r)) console.error(`${file}: ${voiceTimes(r)}`);
     const s = r.stats;
     console.log(`${dest}  ${kb(s.bytes)}  (picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}) from ${s.sourceBytes} B of .reel`);
     if (!preview && v.name === 'none' && !kept && !noVoice && !want && /^\s*say\b/m.test(src)) console.error('note: no voice engine found; voices left to the browser (apt install espeak-ng, or set TINYREEL_PIPER_MODEL)');

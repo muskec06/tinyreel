@@ -59,6 +59,20 @@ test('mcp: guide prompt, unknown method, path escape refused', async () => {
   assert.match(r.content[0].text, /must be inside/);
 });
 
+test('mcp: a voice warning comes with every voice line\'s real times', async () => {
+  const { callTool } = await import('../bin/tinyreel-mcp.js');
+  const dir = mkdtempSync(join(tmpdir(), 'tr-vt-'));
+  try {
+    const reel = 'reel 320x180 8s\nrect a 0,0 10x10\nsay 0.5s "This first sentence is long enough to run on."\nsay 1.2s "Second line."';
+    const r = (await callTool('tinyreel_build', { reel, name: 'vt', voice: 'none' }, { TINYREEL_OUT: dir })).content[0].text;
+    assert.match(r, /line 4: voice starts at/);
+    assert.match(r, /voice times: line 3 0\.50–\d\.\d\d s · line 4 \d\.\d\d–\d\.\d\d s/);
+    const ok = (await callTool('tinyreel_build', { reel: 'reel 320x180 4s\nrect a 0,0 10x10\nsay 0.5s "Hi."', name: 'vt', voice: 'none' }, { TINYREEL_OUT: dir })).content[0].text;
+    assert.doesNotMatch(ok, /voice times/);
+    assert.match((await callTool('tinyreel_check', { reel })).content[0].text, /voice times: line 3/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('mcp: still opens a copy at t without controls and returns a PNG', async () => {
   const { callTool } = await import('../bin/tinyreel-mcp.js');
   const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-'));
