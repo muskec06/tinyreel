@@ -66,7 +66,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | done | HASH |
+| [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | done | 5f19086 |
 | [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | pending | |
 | [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | pending | |
 
@@ -82,7 +82,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-43/01-render-no-subs — done (HASH)
+### phase-43/01-render-no-subs — done (5f19086)
 - What exists: `tools/render.mjs --no-subs` hides `.sub` groups (MP4 and still), the .vtt is still written ("subtitles only in …"). Fixed on the way: the frame loop hung forever when ffmpeg exited early; input is now marked mjpeg (a 320×180 scale-1 render failed to probe).
 - Test: player.test.js renders a scene with a say line using --no-subs and gets the same PNG as the scene without it; the MP4 run writes the .vtt.
 - Next step will use: bin/tinyreel-mcp.js render tool (how it calls tools/render.mjs), AGENTS.md step 6. Left: none.
