@@ -59,7 +59,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-repair-eval](steps/phase-35/01-repair-eval.md) | done | eec2867 |
-| [02-repair-numbers](steps/phase-35/02-repair-numbers.md) | done | HASH |
+| [02-repair-numbers](steps/phase-35/02-repair-numbers.md) | done | 527e708 |
 | [03-phase35-gate](steps/phase-35/03-phase35-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -74,7 +74,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-35/02-repair-numbers — done (HASH)
+### phase-35/02-repair-numbers — done (527e708)
 - What exists: README (after the MODELS link) and docs/launch/show-hn.md give the repair result; readme-numbers checks both from bench/REPAIR.md. evals/NOTES.md "Repair (v13)" says what the two Gemini scenes still warn about.
 - Next step will use: the phase-35 commits for the report. Left: none.
 
