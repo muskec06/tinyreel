@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-build-history](steps/phase-21/01-build-history.md) | done | c32020d |
 | [02-dropped-note](steps/phase-21/02-dropped-note.md) | done | cb1caaa |
-| [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | done | HASH |
+| [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | done | 0fad57f |
 
 ## Phase 22 — The note, checked offline
 
@@ -60,7 +60,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-21/03-phase21-gate — done (HASH)
+### phase-21/03-phase21-gate — done (0fad57f)
 - What exists: report docs/reports/2026-12-17-phase-21.md, 0.22.0, phase-22 step files (offline replay of the drop note, threshold only if needed, gate).
 - Next step will use: bin/tinyreel-mcp.js `dropped()`, evals/agent-v6*/ `holds`, bench/AGENT.md. Open: OpenRouter credit is used up (owner). Left: none.
 
