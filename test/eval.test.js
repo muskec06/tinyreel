@@ -136,3 +136,13 @@ test('resample: nothing above the new Nyquist folds back, and the band passes un
   for (const hz of [8500, 9000, 11000]) assert.ok(aliasDb(hz) < -60, `${hz} Hz left at ${aliasDb(hz).toFixed(1)} dB`);
   assert.ok(Math.abs(aliasDb(1000)) < 0.1 && Math.abs(aliasDb(6000)) < 0.1, 'in-band tones keep their level');
 });
+
+test('sfx fidelity: an exact copy has no pre-echo or tail, and noise put before the onset is seen', async () => {
+  const { measure, padded } = await import('../tools/sfx-fidelity.mjs');
+  const { sfx } = await import('../src/index.js');
+  const { x, pre, post } = padded(sfx('click'));
+  const same = measure(x, x, pre, post);
+  assert.ok(same.echo < -99 && same.tail < -99 && Math.abs(same.peak) < 1e-9, JSON.stringify(same));
+  const y = Float32Array.from(x, (v, i) => (i >= pre - 300 && i < pre ? v + 0.05 * Math.sin(i) : v));
+  assert.ok(measure(x, y, pre, post).echo > -40, 'a −26 dBFS burst 14 ms before the click');
+});
