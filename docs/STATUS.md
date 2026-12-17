@@ -63,7 +63,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-reduced-motion](steps/phase-39/01-reduced-motion.md) | done | a162e3d |
-| [02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) | done | HASH |
+| [02-svg-check-a11y](steps/phase-39/02-svg-check-a11y.md) | done | 84eb048 |
 | [03-phase39-gate](steps/phase-39/03-phase39-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -78,7 +78,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-39/02-svg-check-a11y — done (HASH)
+### phase-39/02-svg-check-a11y — done (84eb048)
 - What exists: `a11yMissing()` in tools/svg-check.mjs; check.sh's svg-check now fails a gallery SVG without role/title, a voiced one without a description, a preview without the reduced-motion rule (38 files pass). Test in test/eval.test.js.
 - Next step will use: the phase-39 commits for the report. Left: none.
 
