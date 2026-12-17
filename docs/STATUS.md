@@ -80,7 +80,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-fast-mdct](steps/phase-62/01-fast-mdct.md) | done | 3904930 |
 | [02-sound-check](steps/phase-62/02-sound-check.md) | done | d6b69c8 |
-| [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | done | HASH |
+| [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | done | 2831948 |
 
 ## Phase 63 — A listening page
 
@@ -99,7 +99,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-62/03-phase62-gate — done (HASH)
+### phase-62/03-phase62-gate — done (2831948)
 - What exists: report docs/reports/2026-12-17-phase-62.md, 0.63.0, phase-63 step files (a listening page in the browser; gate).
 - Next step will use: tools/sfx-fidelity.mjs (`sounds`, `padded`, `measure`), tools/quality.mjs `bandError`, src/synth.js, playground/ (how it imports ../src). Left: none.
 
