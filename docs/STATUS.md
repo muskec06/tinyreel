@@ -71,7 +71,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-silent-check](steps/phase-47/01-silent-check.md) | done | 090685b |
-| [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | done | HASH |
+| [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | done | d64e8a8 |
 | [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-47/02-gallery-needs-voice — done (HASH)
+### phase-47/02-gallery-needs-voice — done (d64e8a8)
 - What exists: tools/build-gallery.mjs checks `silentVoices` on each built scene and exits 1 before writing it, naming the line and how to get Piper. Dry run: a temp example with a new say line and TINYREEL_VOICE=none → exit 1, nothing written; the normal TINYREEL_VOICE=none rebuild → exit 0, no diff. (voiceCache already skips silent tracks.)
 - Next step will use: the phase-47 gate. Left: none.
 
