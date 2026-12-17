@@ -70,7 +70,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-speech-sweep](steps/phase-46/01-speech-sweep.md) | done | ef1dd3d |
-| [02-speech-preset](steps/phase-46/02-speech-preset.md) | done | HASH |
+| [02-speech-preset](steps/phase-46/02-speech-preset.md) | done | 1cd2a43 |
 | [03-phase46-gate](steps/phase-46/03-phase46-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -84,7 +84,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-46/02-speech-preset — done (HASH)
+### phase-46/02-speech-preset — done (1cd2a43)
 - What exists: no encoder change: PRESETS.speech stays (D-068, "Tried and rejected"); bench/SPEECH-SWEEP.md is the record.
 - Next step will use: the phase-46 gate. Open: smaller voices would need a codec change (e.g. band-limited coefficients), not a preset. Left: none.
 
