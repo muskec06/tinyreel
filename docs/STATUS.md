@@ -89,7 +89,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-error-examples](steps/phase-72/01-error-examples.md) | done | 8aab47d |
-| [02-phase72-gate](steps/phase-72/02-phase72-gate.md) | done | HASH |
+| [02-phase72-gate](steps/phase-72/02-phase72-gate.md) | done | 2cec8c4 |
 
 ## Phase 73 — Do examples help repair
 
@@ -108,7 +108,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-72/02-phase72-gate — done (HASH)
+### phase-72/02-phase72-gate — done (2cec8c4)
 - What exists: report docs/reports/2026-12-17-phase-72.md, 0.73.0, phase-73 step files (fix eval old vs new messages; gate).
 - Next step will use: tools/fuzz.mjs (`mutations`, `fuzz`), tools/repair-eval.mjs (OpenRouter call, usage, cost cap), 7073f73 for the old messages. Left: none.
 
