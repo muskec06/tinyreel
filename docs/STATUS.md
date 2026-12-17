@@ -32,7 +32,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | 86102ac |
 | [02-voice-lane](steps/phase-14/02-voice-lane.md) | done | 0fc8285 |
-| [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | done | HASH |
+| [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | done | 4f69ef6 |
 
 ## Phase 15 — Show what models make
 
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-14/03-phase14-gate — done (HASH)
+### phase-14/03-phase14-gate — done (4f69ef6)
 - What exists: report docs/reports/2026-12-17-phase-14.md, 0.15.0, phase-15 step files (models-page, claims-check, gate).
 - Next step will use: tools/language-stills.mjs (Pages stills pattern) and tools/share.mjs. Open: release (owner, last).
 
