@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.73.0 — 2026-12-17 (Errors that show the fix)
 - Errors show a line that works: every command has one example line (`EXAMPLE` in src/parse.js, each tested to compile), and the common errors (unknown id, bad number or time, missing arguments, x,y pair, WxH size, unclosed quote, bad id) end with `e.g. …`. In the fuzz, 99 % of errors that name their line now show the expected form (3 % before); bench/FUZZ.md groups them by kind.
 
 ## 0.72.0 — 2026-12-17 (Errors that always name a line)

@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-72/02-phase72-gate](steps/phase-72/02-phase72-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71
+**Next step:** [phase-73/01-fix-eval](steps/phase-73/01-fix-eval.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72
 
 ## Phases
 
@@ -81,22 +81,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 69 | Parts as chapters | 2 | done |
 | 70 | Player cost per frame | 3 | done |
 | 71 | Errors that always name a line | 3 | done |
-| 72 | Errors that show the fix | 2 | active |
-
-## Phase 71 — Errors that always name a line
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-fuzz](steps/phase-71/01-fuzz.md) | done | 4ee20a5 |
-| [02-fuzz-fix](steps/phase-71/02-fuzz-fix.md) | done | 124f963 |
-| [03-phase71-gate](steps/phase-71/03-phase71-gate.md) | done | 7073f73 |
+| 72 | Errors that show the fix | 2 | done |
+| 73 | Do examples help repair | 2 | active |
 
 ## Phase 72 — Errors that show the fix
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-error-examples](steps/phase-72/01-error-examples.md) | done | 8aab47d |
-| [02-phase72-gate](steps/phase-72/02-phase72-gate.md) | pending | |
+| [02-phase72-gate](steps/phase-72/02-phase72-gate.md) | done | HASH |
+
+## Phase 73 — Do examples help repair
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-fix-eval](steps/phase-73/01-fix-eval.md) | pending | |
+| [02-phase73-gate](steps/phase-73/02-phase73-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -108,6 +108,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-72/02-phase72-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-72.md, 0.73.0, phase-73 step files (fix eval old vs new messages; gate).
+- Next step will use: tools/fuzz.mjs (`mutations`, `fuzz`), tools/repair-eval.mjs (OpenRouter call, usage, cost cap), 7073f73 for the old messages. Left: none.
+
 ### phase-72/01-error-examples — done (8aab47d)
 - What exists: `EXAMPLE` (one working line per command) in src/parse.js; `need`, `num`, `pair`, unclosed quote, bad id and unknown id errors end with `e.g. …`; bench/FUZZ.md has "Errors that name their line, by kind".
 - Fuzz: 2550 errors in 56 kinds, 99 % show the expected form (was 3 %); still 0 crash, 0 hang. Test: every example line parses and compiles.
@@ -117,8 +121,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-71/03-phase71-gate — done (7073f73)
 - What exists: report docs/reports/2026-12-17-phase-71.md, 0.72.0, phase-72 step files (error kinds and examples; gate).
 - Next step will use: tools/fuzz.mjs (`fuzz` returns counts; extend with named-error kinds), `num`/`span`/`pair` in src/parse.js, error sites in src/compile.js. Left: none.
-
-### phase-71/02-fuzz-fix — done (124f963)
-- What exists: line-naming checks for reel length, pulse period (≥ 0.05 s), tone length / note step (0 < x ≤ 60 s), bpm (20–400); synth errors (bad note) get their line (`synthPcm` wraps `synthLine`). Test with one case per class; a fuzz test on countdown.reel (0 crashes, 0 hangs).
-- Numbers: bench/FUZZ.md 5,777 broken scenes: 24 crashes + 15 hangs → 0; 2,550 name their line.
-- Left: none.
