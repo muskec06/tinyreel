@@ -59,3 +59,11 @@ test('edit eval: checks fail on the unedited reel and pass on a hand edit; lines
   assert.deepEqual([s.added, s.removed], [2, 2]);
   assert.deepEqual(lineDiff('a\nb\n\nb', 'b\nc\na'), { added: 1, removed: 1 });
 });
+
+test('svg-check names what a gallery SVG lacks for screen readers and reduced motion', async () => {
+  const { a11yMissing } = await import('../tools/svg-check.mjs');
+  const { compile } = await import('../src/index.js');
+  assert.deepEqual(a11yMissing((await compile('reel 320x180 2s\ntext t 9,9 "Hi"', { voice: null })).svg), []);
+  assert.deepEqual(a11yMissing((await compile('reel 320x180 2s\ntext t 9,9 "Hi"', { voice: null, preview: true })).svg, true), []);
+  assert.deepEqual(a11yMissing('<svg viewBox="0 0 1 1"><style></style><audio-code><track kind="voice"/></audio-code></svg>', true), ['role="img"', 'a title', 'a description (it has a voice)', 'the reduced-motion rule']);
+});

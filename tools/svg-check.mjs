@@ -5,13 +5,25 @@
 // Every scene we keep (examples/, saved eval answers) must compile to an SVG a browser can open. A tag with the same
 // attribute twice makes the whole file fail to parse (no picture, no player) while compile() reports no warning:
 // `draw` on a `dash=` path did that to 18 saved answers until phase-17/02.
-//   node tools/svg-check.mjs [--check]     (--check: exit 1 on any such tag)
+// The committed gallery must also stay readable without eyes: role="img" and a title on every SVG, a description on
+// every one with a voice, and on every silent preview loop the reduced-motion rule (phase 39).
+//   node tools/svg-check.mjs [--check]     (--check: exit 1 on any such tag or gallery file)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { compile } from '../src/index.js';
 import { extractReel } from './eval.mjs';
 
 const stubs = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
+
+/** What a gallery SVG lacks for screen readers and reduced motion: a list of short reasons, empty when it is fine. */
+export function a11yMissing(svg, preview = false) {
+  const head = svg.slice(0, svg.indexOf('<style>') > 0 ? svg.indexOf('<style>') : 2000), miss = [];
+  if (!/^<svg [^>]*role="img"/.test(svg)) miss.push('role="img"');
+  if (!/<title id="tinyreel\.title">[^<]+<\/title>/.test(head)) miss.push('a title');
+  if (/<track [^>]*kind="voice"/.test(svg) && !/<desc id="tinyreel\.desc">[^<]+<\/desc>/.test(head)) miss.push('a description (it has a voice)');
+  if (preview && !/prefers-reduced-motion:reduce/.test(svg)) miss.push('the reduced-motion rule');
+  return miss;
+}
 
 /** The first tag in an SVG that repeats an attribute, as [attribute, tag], or null. Player and styles are skipped. */
 export function repeatedAttribute(svg) {
@@ -39,7 +51,12 @@ if (process.argv[1] && process.argv[1].endsWith('svg-check.mjs')) {
     const r = repeatedAttribute(svg);
     if (r) bad.push(`${f}: ${r[0]} twice in ${r[1]}`);
   }
+  const gallery = readdirSync('docs/gallery').filter((f) => f.endsWith('.svg'));
+  for (const f of gallery) {
+    const m = a11yMissing(readFileSync(join('docs/gallery', f), 'utf8'), f.includes('.preview.'));
+    if (m.length) bad.push(`docs/gallery/${f}: no ${m.join(', no ')}`);
+  }
   for (const b of bad) console.log(b);
-  console.log(`svg: ${n - bad.length} of ${n} compiled scenes open in a browser (no repeated attributes)`);
+  console.log(`svg: ${n} compiled scenes and ${gallery.length} gallery files checked, ${bad.length} problem(s) (repeated attributes; title, description, reduced motion)`);
   if (process.argv.includes('--check') && bad.length) process.exit(1);
 }
