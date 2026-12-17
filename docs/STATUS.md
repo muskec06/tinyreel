@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-68/02-phase68-gate](steps/phase-68/02-phase68-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67
+**Next step:** [phase-69/01-chapters](steps/phase-69/01-chapters.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68
 
 ## Phases
 
@@ -77,21 +77,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 65 | The sound, on one page | 2 | done |
 | 66 | A fifth explainer, attacks | 2 | done |
 | 67 | The first screen, sound | 2 | done |
-| 68 | Even voices | 2 | active |
-
-## Phase 67 — The first screen, sound
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | done | 34001e6 |
-| [02-phase67-gate](steps/phase-67/02-phase67-gate.md) | done | 6575c4c |
+| 68 | Even voices | 2 | done |
+| 69 | Parts as chapters | 2 | active |
 
 ## Phase 68 — Even voices
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-even-voices](steps/phase-68/01-even-voices.md) | done | 969c45e |
-| [02-phase68-gate](steps/phase-68/02-phase68-gate.md) | pending | |
+| [02-phase68-gate](steps/phase-68/02-phase68-gate.md) | done | HASH |
+
+## Phase 69 — Parts as chapters
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-chapters](steps/phase-69/01-chapters.md) | pending | |
+| [02-phase69-gate](steps/phase-69/02-phase69-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -103,6 +104,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-68/02-phase68-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-68.md, 0.69.0, phase-69 step files (parts as chapters in the player and as WebVTT; gate).
+- Next step will use: src/runtime.js (attachPlayer: bar, keys, aria), the parts in src/compile.js (part starts and names), `toVtt`, bin/tinyreel.js vtt, test/player.test.js. Left: none.
+
 ### phase-68/01-even-voices — done (969c45e)
 - What exists: `limitPeaks` (src/codeaudio.js) on every new `say` sample before encoding; tools/voice-peaks.mjs → bench/VOICE-PEAKS.md (42 lines, Piper); VOICE-FIDELITY rows renamed (as built = limited). D-078. Gallery re-voiced, explainers regenerated, stills updated.
 - Numbers: per-line level −21.3…−19.0 → −19.8…−19.0 dBFS; scenes 0.7 dB spread (from 2.4); band error 2.53 → 2.53; SNR −0.10 dB on the 16 lines touched (at the limit).
@@ -111,7 +116,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-67/02-phase67-gate — done (6575c4c)
 - What exists: report docs/reports/2026-12-17-phase-67.md, 0.68.0, phase-68 step files (a peak limiter for voices, adopted only if fidelity holds; gate).
 - Next step will use: `voiceGain`/`VOICE_DB` in src/compile.js, tools/loudness.mjs, tools/voice-fidelity.mjs (needs Piper), tools/listen.mjs. Left: none.
-
-### phase-67/01-first-screen-sound — done (34001e6)
-- What exists: a sound paragraph in the README overview (band error 2.55 dB, short windows, levelled voices, listening page, docs/SOUND.md); one sentence each in show-hn, linkedin; reddit-webdev corrected (files 80–160 KB, not 30–75; a 94-line decoder, not 60).
-- Checked: 4 new numbers in tools/readme-numbers.mjs (`voiceErr`, `sizeRange`, decoder lines). Left: none.

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.69.0 — 2026-12-17 (Even voices)
 - Voices with sharp peaks reach the common level: a look-ahead peak limiter brings down only the peaks that would clip at −19 dBFS before a voice is encoded (bench/VOICE-PEAKS.md: band error unchanged, SNR −0.1 dB on the lines it touches). Voice level across the gallery: 0.7 dB spread, from 2.4. The gallery is re-voiced.
 
 ## 0.68.0 — 2026-12-17 (The first screen, sound)
