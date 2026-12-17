@@ -61,7 +61,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | done | 5f19086 |
 | [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | done | d874103 |
-| [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | done | HASH |
+| [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | done | 9372647 |
 
 ## Phase 44 — Room in the prompt
 
@@ -83,7 +83,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-43/03-phase43-gate — done (HASH)
+### phase-43/03-phase43-gate — done (9372647)
 - What exists: report docs/reports/2026-12-17-phase-43.md, 0.44.0, phase-44 step files (prompt line usage over saved answers; eval v14 with a trim, cap $0.60; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, evals/ answers for v11 and v13, tools/tokens (prompt count). Left: none.
 
