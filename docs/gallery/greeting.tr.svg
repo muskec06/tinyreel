@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="7.5" data-poster="3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="7.5" data-poster="3" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">Merhaba</title><desc id="tinyreel.desc">Merhaba! Aynı sahne senin dilini konuşuyor. Yalnızca sözcükler değişiyor.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:7.5s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
 @keyframes k0{0%{transform:scale(0)}0.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}9.333%{transform:scale(1)}100%{transform:scale(1)}}

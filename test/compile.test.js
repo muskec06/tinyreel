@@ -313,3 +313,11 @@ test('an icon on a centred text beside it: the text starts after the icon, with 
   assert.deepEqual([shake.warnings, shake.notes.filter((n) => /covered text/.test(n)).length], [[], 1], 'both shake with their card');
   assert.equal(await w('rect card 80,60 120x80\nicon ok 100,100 check in=card\ntext t 120,108 "A very long message" in=card'), 1);
 });
+
+test('the svg has a name and the voice script for screen readers', async () => {
+  const r = await compile('reel 320x180 4s title="Hi & bye"\ntext t 160,90 "Hello"\nsay +0.3s "Second."\nsay 0.2s "First <one>."', { voice: null });
+  assert.match(r.svg, /^<svg [^>]* role="img" aria-labelledby="tinyreel.title tinyreel.desc">\n<title id="tinyreel.title">Hi &amp; bye<\/title><desc id="tinyreel.desc">First &lt;one>. Second.<\/desc>/);
+  const plain = await compile('reel 320x180 2s\nrect r 0,0 10x10\ntext t 160,90 "Hello   there"', { voice: null });
+  assert.match(plain.svg, /aria-labelledby="tinyreel.title">\n<title id="tinyreel.title">Hello there<\/title>\n/);
+  assert.match((await compile('reel 320x180 2s\nrect r 0,0 10x10', { voice: null })).svg, /<title id="tinyreel.title">tinyreel scene<\/title>/);
+});

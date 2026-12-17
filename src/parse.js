@@ -118,7 +118,7 @@ export function parse(src) {
     if (cmd === 'reel') {
       need(2, 'WxH and a duration, e.g. reel 640x360 6s');
       const [w, h] = pair(pos[0], ln, 'x');
-      scene = { w, h, dur: pos[1] === 'auto' ? 'auto' : num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: String(kw.sub ?? '').split(',').includes('dark') ? 'dark' : 'light', words: String(kw.sub ?? '').split(',').includes('words'), audio: kw.audio ?? 'speech', lang: kw.lang ?? 'en', langs: kw.langs ? String(kw.langs).split(',') : [], ln };
+      scene = { w, h, dur: pos[1] === 'auto' ? 'auto' : num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: String(kw.sub ?? '').split(',').includes('dark') ? 'dark' : 'light', words: String(kw.sub ?? '').split(',').includes('words'), audio: kw.audio ?? 'speech', lang: kw.lang ?? 'en', langs: kw.langs ? String(kw.langs).split(',') : [], title: kw.title ?? null, ln };
     } else if (cmd === 'part') {
       need(1, 'a length, e.g. part 8s intro');
       if (kw.in !== undefined && !TRANSITIONS.includes(kw.in)) throw new Error(`line ${ln}: part in=${kw.in}: use ${TRANSITIONS.join(', ')}`);

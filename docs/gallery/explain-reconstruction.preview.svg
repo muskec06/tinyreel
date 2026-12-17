@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="7.3" data-poster="3.9">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="7.3" data-poster="3.9" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">4 · reconstruction</title><desc id="tinyreel.desc">Hello. This little scene is a single SVG file. That voice was rebuilt from those numbers.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:7.3s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}5.479%{opacity:1}100%{opacity:1}}

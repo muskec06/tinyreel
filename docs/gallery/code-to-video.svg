@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 556" width="1360" height="556" font-family="system-ui, sans-serif" data-duration="8.2" data-poster="2.4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 556" width="1360" height="556" font-family="system-ui, sans-serif" data-duration="8.2" data-poster="2.4" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">tinyreel</title><desc id="tinyreel.desc">Hello. This little scene is a single SVG file. Picture, motion, subtitles, and voice. All of it is code.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:8.2s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
 @keyframes k0{0%{transform:translate(720px,78px)}0.000%{transform:translate(720px,78px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}0.012%{transform:translate(720px,78px)}100%{transform:translate(720px,78px)}}

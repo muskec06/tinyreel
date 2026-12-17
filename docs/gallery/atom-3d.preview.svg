@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="9" data-poster="4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="9" data-poster="4" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">Inside an atom</title><desc id="tinyreel.desc">At the center sits the nucleus. Electrons move on shells around it. Most of an atom is empty space.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:9s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}8.889%{opacity:1}100%{opacity:1}}

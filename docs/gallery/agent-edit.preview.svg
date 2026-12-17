@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="11.5" data-poster="8.6">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="11.5" data-poster="8.6" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">you</title><desc id="tinyreel.desc">Ask the agent for a change. It edits two lines of the scene. Build again, and the video follows.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:11.5s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}3.478%{opacity:1}100%{opacity:1}}

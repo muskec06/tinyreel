@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="9.6" data-poster="5.5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="9.6" data-poster="5.5" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">3 · the q9 ladder</title><desc id="tinyreel.desc">Every amplitude is stored as one digit, on a square law. Small values get fine steps, large values coarse ones.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:9.6s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}4.167%{opacity:1}100%{opacity:1}}

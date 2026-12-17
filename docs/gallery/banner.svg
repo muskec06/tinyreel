@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="system-ui, sans-serif" data-duration="7" data-poster="3.6">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="system-ui, sans-serif" data-duration="7" data-poster="3.6" role="img" aria-labelledby="tinyreel.title">
+<title id="tinyreel.title">tinyreel</title>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:7s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}

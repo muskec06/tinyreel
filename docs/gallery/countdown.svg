@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="6" data-poster="4.6">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="6" data-poster="4.6" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">Release goes live in</title><desc id="tinyreel.desc">Three. Two. One. And it is live.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:6s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}6.667%{opacity:1}56.667%{opacity:1}56.683%{opacity:0}100%{opacity:0}}

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- SVG output: `role="img"`, a `<title>` (`reel … title="…"`, else the first text line) and a `<desc>` with the voice script in time order, for screen readers; about 0.2 KB a scene.
 
 ## 0.38.0 — 2026-12-17 (Write, check, fix)
 - docs/MODELS.md shows eval v13 (the current prompt's newest run) and, for the 4 answers one repair made clean, the repaired still beside the first.

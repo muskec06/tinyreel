@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="10" data-poster="5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="10" data-poster="5" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
+<title id="tinyreel.title">1 · windowing</title><desc id="tinyreel.desc">Sound is cut into overlapping windows, sixty-four milliseconds long. Each window becomes one line of text: a cosine element.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 <style>.a{animation-duration:10s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
 @keyframes k0{0%{opacity:0}0.000%{opacity:0}4.000%{opacity:1}100%{opacity:1}}
