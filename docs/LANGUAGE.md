@@ -82,7 +82,7 @@ text m 160,115 "monospace, smaller" size=14 font=mono anchor=middle fill=#94a3b8
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcw5DoMwEAXQPqf4ghZFM-wp3OQmBsZgycbIthSU00dZyvRPL4o4NDWdPBI4YVpVScJD3eMIKUtUdO0uWc6MDdxTNRKKu12RbXZSINmnqKbGQ-y6ZTUQQe_zFqLydlmcwFjnVGmM-Sb-kzB3KHzYQzr0LBWS185J_HXcwoQ9qzf4u91a3Uzj5QU)
 
 ### code
-`code id x,y "line\nline"`: monospace lines, `size=14 lh=1.5`.
+`code id x,y "line\nline"`: monospace lines, `size=14 lh=1.5`, coloured as code (`lang=none` for plain text).
 
 ```reel
 reel 320x180 1s bg=#0e1726 poster=0.5
@@ -107,11 +107,18 @@ icon s 250,90 server size=56 stroke=#34d399
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcw9DsIwDEDhvaew1BWQ89tmyGESakoEIshOAXF6pBYxsb_vMdEVjMaXGhGUQJ5jj6QG7eFepRFHPLiuHOsNFhhwFxAWIQYpb4rOgzSuF4q9GfN0GrcwgfJrmZjrc89lPrcNWPyBYJPJXyCg3QqE-PFvbicTQvcB)
 
 ### image
-`image id x,y WxH "a.png"` places a small picture (embedded in the SVG). No still here: it needs a file.
+`image id x,y WxH "a.png"` places a small picture (embedded in the SVG), whole inside the box (`fit=cover` fills the box
+and crops). No still here: it needs a file.
+
+### shot
+`shot id x,y WxH "atom.shot.svg" at=1s loop` plays a 3D shot made by `tools/shot3d.mjs` (a strip of frames from a
+[tinythree](https://github.com/muskec06/tinythree) scene) from `at=` on (default 0), once, or to the end with `loop`.
+No still here: it needs a file.
 
 ### chart
 `chart id x,y WxH bars 3,5,2 labels=A,B,C` (or `line`). It expands to `id-axis`, `id-1`… (bars), `id-line`,
 labels and values, so each part can move on its own: bars grow with `scale id-1 0s..0.5s 0..1`.
+`values=` replaces the numbers shown over the bars (`values=1.2k,1.4k,…`, or `values=none`).
 `trend=#color` (bars) adds `id-trend`, a dashed line over the bar tops and their values. It is laid out with the
 bars, so when the data changes it follows; a `path` drawn by hand over a chart does not.
 
@@ -317,6 +324,7 @@ sub 0.5s..2.5s "A quiet caption"
 - `tone 2s C5 0.4 wave=sine`: one note, length in seconds
 - `notes 2s C5,E5,G5,-,C6 0.2 wave=tri`: a melody, one note per step, `-` rests, `C4+E4` is a chord
 - `drums 2s..6s "khsh" bpm=120`: `k` kick, `s` snare, `h` hat, `.` rest
+- `clip 1s intro.wav`: a recorded sound from a file (the CLI reads WAV; in the playground, drop the file on the editor)
 
 Waves: `sine tri square saw bell`. Use `audio=music` on `reel` for notes and drums.
 
@@ -331,7 +339,7 @@ drums 1.5s..4s "k.h.s.h." bpm=120 vol=0.5
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FcxNDoIwEAbQfU_xBbd1MkWLbLoyxnMADkL4acMAEk9vfAd4i8iIS86HKxlXRf0OJxZ3ywukqKsswaHaXn0M06Z9Y_omzpjhCrYlo5ZxhPZfCb6ArkscJJzaqmmcN9oeYEWKycxxFQWTV9y9fXj79PZs7wWYcnyqXcI_Mq9lmxSOvBJdFdlAHSl1lKFOU3A5Y49jYPLmBw)
 
 ## Languages
-`langs=tr,de` on `reel`, then `tr="…" de="…"` on `say`, `sub`, `text` and `code`. One file holds every language;
+`lang=` on `reel` names the language of the plain text (default `en`). `langs=tr,de` on `reel`, then `tr="…" de="…"` on `say`, `sub`, `text` and `code`. One file holds every language;
 the player and the build pick one.
 
 ```reel

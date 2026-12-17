@@ -31,3 +31,19 @@ test('tinyreel share prints a playground link that decodes to the file', async (
   assert.match(out, /^https:\/\/muskec06\.github\.io\/tinyreel\/playground\/#z=[\w-]+$/);
   assert.equal(readCode(out.split('#z=')[1]), readFileSync('examples/hello.reel', 'utf8'));
 });
+
+test('docs/LANGUAGE.md names every command and key the parser knows', async () => {
+  const { COMMANDS, KEYS } = await import('../src/parse.js');
+  const md = readFileSync('docs/LANGUAGE.md', 'utf8');
+  const bare = ['cursor', 'loop', 'nosub', 'pop']; // flags written as a word on the line
+  for (const c of COMMANDS) assert.match(md, new RegExp(`^### .*\\b${c}\\b|\`${c}[ \`]`, 'm'), `command ${c}`);
+  for (const k of KEYS) assert.match(md, new RegExp(bare.includes(k) ? `\\b${k}\\b` : `\\b${k}=`), `key ${k}=`);
+});
+
+test('the forms docs/LANGUAGE.md gives for files and rarer keys compile', async () => {
+  const shot = async (p) => readFileSync(`examples/${p}`, 'utf8');
+  const r = await compile('reel 320x180 3s\nshot s 20,20 160x90 "atom.shot.svg" at=1s loop\ncode c 20,150 "x = 1" lang=none\nchart q 180,20 120x100 bars 1,2 values=1k,2k\nimage i 20,20 40x40 "a.png" fit=cover\nclip 1s intro.wav\n',
+    { voice: null, shot, image: async () => 'data:,', clip: async () => new Float32Array(100) });
+  assert.match(r.svg, /xMidYMid slice/);
+  assert.match(r.svg, />1k</);
+});
