@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.49.0 — 2026-12-17 (One voice per language)
 - `tools/svg-check.mjs` fails when gallery scenes of one language use different voices (the old countdown: espeak-ng among Piper scenes).
 
 ## 0.48.0 — 2026-12-17 (No silent narration)

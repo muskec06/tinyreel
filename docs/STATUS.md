@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-48/02-phase48-gate](steps/phase-48/02-phase48-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
+**Next step:** [phase-49/01-mp4-loudness](steps/phase-49/01-mp4-loudness.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48
 
 ## Phases
 
@@ -57,22 +57,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 45 | A smaller player | 3 | done |
 | 46 | Smaller voices | 3 | done |
 | 47 | No silent narration | 3 | done |
-| 48 | One voice per language | 2 | active |
-
-## Phase 47 — No silent narration
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-silent-check](steps/phase-47/01-silent-check.md) | done | 090685b |
-| [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | done | d64e8a8 |
-| [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | done | 8954336 |
+| 48 | One voice per language | 2 | done |
+| 49 | Narration you can hear | 2 | active |
 
 ## Phase 48 — One voice per language
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-one-voice](steps/phase-48/01-one-voice.md) | done | 530377a |
-| [02-phase48-gate](steps/phase-48/02-phase48-gate.md) | pending | |
+| [02-phase48-gate](steps/phase-48/02-phase48-gate.md) | done | HASH |
+
+## Phase 49 — Narration you can hear
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-mp4-loudness](steps/phase-49/01-mp4-loudness.md) | pending | |
+| [02-phase49-gate](steps/phase-49/02-phase49-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -86,6 +86,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-48/02-phase48-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-48.md, 0.49.0, phase-49 step files (MP4 loudness check in the Pages media step; gate).
+- Next step will use: tools/media.mjs (`run`, per-scene log line), ffmpeg volumedetect. Left: none.
+
 ### phase-48/01-one-voice — done (530377a)
 - What exists: `mixedVoices(files)` in tools/svg-check.mjs (language from `<scene>.<lang>.svg`, else "main"; tracks do not all store `lang`); the gallery check fails on a language with two voices. Today 0; hello + the phase-31 countdown → main: Piper vs en-us. Test in eval.test.js.
 - Next step will use: the phase-48 gate. Left: none.
@@ -93,7 +97,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-47/03-phase47-gate — done (8954336)
 - What exists: report docs/reports/2026-12-17-phase-47.md, 0.48.0, phase-48 step files (a check for one voice per language in the gallery; gate).
 - Next step will use: tools/svg-check.mjs gallery loop, `silentVoices` as the pattern, track attributes `voice=` and `lang=`. Left: none.
-
-### phase-47/02-gallery-needs-voice — done (d64e8a8)
-- What exists: tools/build-gallery.mjs checks `silentVoices` on each built scene and exits 1 before writing it, naming the line and how to get Piper. Dry run: a temp example with a new say line and TINYREEL_VOICE=none → exit 1, nothing written; the normal TINYREEL_VOICE=none rebuild → exit 0, no diff. (voiceCache already skips silent tracks.)
-- Next step will use: the phase-47 gate. Left: none.
