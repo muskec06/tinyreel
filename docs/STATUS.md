@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-73/02-phase73-gate](steps/phase-73/02-phase73-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72
+**Next step:** [phase-74/01-did-you-mean](steps/phase-74/01-did-you-mean.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73
 
 ## Phases
 
@@ -82,21 +82,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 70 | Player cost per frame | 3 | done |
 | 71 | Errors that always name a line | 3 | done |
 | 72 | Errors that show the fix | 2 | done |
-| 73 | Do examples help repair | 2 | active |
-
-## Phase 72 — Errors that show the fix
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-error-examples](steps/phase-72/01-error-examples.md) | done | 8aab47d |
-| [02-phase72-gate](steps/phase-72/02-phase72-gate.md) | done | 2cec8c4 |
+| 73 | Do examples help repair | 2 | done |
+| 74 | Did you mean | 2 | active |
 
 ## Phase 73 — Do examples help repair
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-fix-eval](steps/phase-73/01-fix-eval.md) | done | 290fbd6 |
-| [02-phase73-gate](steps/phase-73/02-phase73-gate.md) | pending | |
+| [02-phase73-gate](steps/phase-73/02-phase73-gate.md) | done | HASH |
+
+## Phase 74 — Did you mean
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-did-you-mean](steps/phase-74/01-did-you-mean.md) | pending | |
+| [02-phase74-gate](steps/phase-74/02-phase74-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -108,6 +109,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-73/02-phase73-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-73.md, 0.74.0, phase-74 step files (did you mean; gate).
+- Next step will use: `EXAMPLE`, `need`, the unknown-id check in src/parse.js; key and icon checks in src/compile.js; `mutations` in tools/fuzz.mjs. Left: none.
+
 ### phase-73/01-fix-eval — done (290fbd6)
 - What exists: tools/fix-eval.mjs (`sample`, `keepsScene`, `sameLine`, old messages from git 7073f73 in a temp folder), answers in evals/fix/{old,new}, bench/FIX.md.
 - Result (claude-haiku-5.5, 30 scenes, $0.06): 100 % clean both ways; keeps the scene 21 → 24, original line back 12 → 15. A lean, not proof.
@@ -118,9 +123,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-72/02-phase72-gate — done (2cec8c4)
 - What exists: report docs/reports/2026-12-17-phase-72.md, 0.73.0, phase-73 step files (fix eval old vs new messages; gate).
 - Next step will use: tools/fuzz.mjs (`mutations`, `fuzz`), tools/repair-eval.mjs (OpenRouter call, usage, cost cap), 7073f73 for the old messages. Left: none.
-
-### phase-72/01-error-examples — done (8aab47d)
-- What exists: `EXAMPLE` (one working line per command) in src/parse.js; `need`, `num`, `pair`, unclosed quote, bad id and unknown id errors end with `e.g. …`; bench/FUZZ.md has "Errors that name their line, by kind".
-- Fuzz: 2550 errors in 56 kinds, 99 % show the expected form (was 3 %); still 0 crash, 0 hang. Test: every example line parses and compiles.
-- Run: `node tools/fuzz.mjs --write` · Next step will use: FUZZ.md numbers for the gate report.
-- Decision: examples live next to the command lists so the parser and the docs can share them. Left: none.
