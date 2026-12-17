@@ -8,7 +8,7 @@
 // 40 dB of the frame's loudest band (silent frames skipped). Lower is better; 0 = same band energies.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
-import { PRESETS, SR, HOP as M, mdct, encodeTrack, trackToXml, xmlToModel, decodeModel, notes, sfx, drums } from '../src/index.js';
+import { PRESETS, VOICE, SR, HOP as M, mdct, encodeTrack, trackToXml, xmlToModel, decodeModel, notes, sfx, drums } from '../src/index.js';
 import { readWav } from '../src/node.js';
 import { voiceData } from './explainers.mjs';
 
@@ -40,7 +40,8 @@ export function measure(pcm, preset, extra = {}) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2), write = args.includes('--write');
   const sources = [
-    ['voice (hello, Piper, decoded once; knot 1 as built)', voiceData(readFileSync('docs/gallery/hello.svg', 'utf8')).pcm, { knot: 1 }],
+    ['voice (hello, Piper, decoded once; noise every frame)', voiceData(readFileSync('docs/gallery/hello.svg', 'utf8')).pcm, { knot: 1 }],
+    ['voice as built (VOICE: 64 coefficients within 45 dB; same in every column)', voiceData(readFileSync('docs/gallery/hello.svg', 'utf8')).pcm, VOICE],
     ['notes (tri melody)', notes('C5,E5,G5,C6,-,G5,E5,C5'.split(','), 0.2, 'tri', 0.4)],
     ['chords (C+E+G, F+A+C, G+B+D)', notes(['C4+E4+G4', 'F4+A4+C5', 'G4+B4+D5'], 0.5, 'tri', 0.4)],
     ['drums (khsh x4, 120 bpm), knot every frame as built', drums('khsh', 0.25, 4), { knot: 1 }],

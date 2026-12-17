@@ -5,7 +5,7 @@
 // timeline, subtitles, <audio-code> sound tracks and the player runtime.
 
 import { parse, num, pair, span } from './parse.js';
-import { SR, HOP, PRESETS, encodeTrack, trackToXml } from './codeaudio.js';
+import { SR, HOP, PRESETS, VOICE, encodeTrack, trackToXml } from './codeaudio.js';
 import { sfx, tone, notes, chord, drums, noteHz } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
@@ -673,7 +673,7 @@ async function compileOnce(src, opts = {}) {
         // noise level every frame for voices, sfx and drums: set every 4 frames it carries speech into the pauses (bench/VOICE-FIDELITY.md)
         // opts.lint: warnings and timing only; the track keeps its length but no sound (the MDCT is most of the build time)
         const tr = opts.lint ? { frames: Math.floor((pcm.length + HOP) / HOP) + 1, groups: [], bands: [] }
-          : encodeTrack(pcm, { preset: S.audio, ...(['sfx', 'drums', 'say'].includes(s.kind) ? { knot: 1 } : {}), ...opts.encode });
+          : encodeTrack(pcm, { preset: S.audio, ...(['sfx', 'drums', 'say'].includes(s.kind) ? { knot: 1 } : {}), ...(s.kind === 'say' && S.audio !== 'small' ? VOICE : {}), ...opts.encode });
         xml = trackToXml(tr, attrs);
         dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
       } else {

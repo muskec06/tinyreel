@@ -347,3 +347,13 @@ test('the embedded player carries no comment lines or indentation, and no string
   assert.ok(!s.split('\n').some((l) => /^\s/.test(l) || l.startsWith('//')), 'a line keeps its indentation or is a comment');
   assert.ok(s.length < String(attachPlayer).length + String(decodeModel).length + String(domToModel).length);
 });
+
+test('voices keep more of the original than the scene preset, unless the scene asks for audio=small', async () => {
+  const { VOICE } = await import('../src/index.js');
+  assert.deepEqual(VOICE, { kMax: 64, relDb: -45, knot: 1 });
+  // a voice with many partials, so the number of kept coefficients shows in the bytes
+  const voice = async () => Float32Array.from({ length: 16000 }, (_, i) => [...Array(40)].reduce((s, _, k) => s + Math.sin(i * (k + 1) * 0.031) / (k + 1), 0) * 0.1);
+  const size = async (audio) => (await compile(`reel 320x180 2s${audio}\nsay 0s "Hi."`, { voice })).stats.audioBytes;
+  const [normal, small] = [await size(''), await size(' audio=small')];
+  assert.ok(normal > 1.5 * small, `${normal} vs ${small}`);
+});

@@ -104,7 +104,7 @@ export function numbers() {
     ['bench ratio in the intro', `**${total[3]}× fewer**`],
     ['short scene tokens in the intro', `a narrated video in about **${shortMean()} tokens**`],
     ['shot frames per second', `about ${shotKBs()} KB a second as WebP frames`],
-    ['voice bytes per second', `A voice costs about ${Math.round(+/\| voice[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000)} KB per second as text`],
+    ['voice bytes per second', `A voice costs about ${Math.round(+/\| voice as built[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000)} KB per second as text`],
     ['player size', ((n) => `${/^(8|11|18)$/.test(String(n)) ? 'An' : 'A'} ${n} KB player`)(Math.round(runtimeSource().length / 1024))],
     ['prompt tokens', prompt < 1300 && prompt > 1200 ? 'is about 1,300 tokens' : `is about ${fmt(Math.round(prompt / 100) * 100)} tokens`],
     ['icons', `one of ${ICON_NAMES.length} built-in line icons`],
@@ -133,7 +133,7 @@ export function launchNumbers() {
   const n = (bench.match(/^\| [\w-]+\.reel \|/gm) || []).length;
   const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
   const short = fmt(shortMean()), player = Math.round(runtimeSource().length / 1024);
-  const voice = Math.round(+/\| voice[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000);
+  const voice = Math.round(+/\| voice as built[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000);
   const rows = evalRows(), four = ['anthropic--claude-haiku-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash', 'qwen--qwen3.8-flash'];
   const v13 = four.reduce((t, m) => t + (rows[`${m}@v13`]?.[2] ?? 0), 0), eight = Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((t, [, r]) => t + r[1], 0);
   const edits = /(\d+) of (\d+) changes landed; the median edit took out (\d+) lines? and put in (\d+)/.exec(numbers().find(([k]) => k === 'edit eval')[1]);
