@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.65.0 — 2026-12-17 (Loudness across scenes)
 - The mix is levelled: every voice plays at −19 dBFS (6 dB spread across the gallery → 2.4 dB), and in a scene with a voice, effects and music play at half level, under it. Fixed: `vol=` was applied twice (`vol=0.5` played at a quarter). Format unchanged.
 - tools/loudness.mjs (bench/LOUDNESS.md): the level of the voice and of effects and music in every gallery scene as the player plays it. Voices differ by 6 dB between scenes, and effects are often louder than the voice.
 
