@@ -68,7 +68,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | done | 5568c13 |
-| [02-eval-v14](steps/phase-44/02-eval-v14.md) | done | HASH |
+| [02-eval-v14](steps/phase-44/02-eval-v14.md) | done | 130c11d |
 | [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -83,7 +83,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-44/02-eval-v14 — done (HASH)
+### phase-44/02-eval-v14 — done (130c11d)
 - What exists: answers in evals/responses/*@v14 ($0.41; spend $14.04). v14 = the trim (tables as lists, 1,234 tokens): 71/80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18) vs v13 74 → not kept; ai/SYSTEM_PROMPT.md unchanged (1,298).
 - Decision: D-067. README eval line, NOTES "v14", bench/PROMPT-USAGE.md, Tried and rejected updated; README all-answer counts now over 1,251 answers.
 - Next step will use: the phase-44 gate. Open: room for a new language line still has to come from cutting a feature. Left: none.
