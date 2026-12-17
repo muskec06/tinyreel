@@ -33,3 +33,32 @@ export function nearest(word, names) {
 
 /** `; did you mean "box"?` or ''. */
 export const didYouMean = (word, names) => { const n = nearest(word, names); return n === null ? '' : `; did you mean "${n}"?`; };
+
+/**
+ * The scene with one "did you mean" applied: for a message `line N: … "w"; did you mean "x"?` (or `key=w …`, or
+ * `unknown key w= …`), the first w on line N outside quotes becomes x (a key keeps its value). Null when the message
+ * has no suggestion or the word is not on that line.
+ */
+export function quickFix(src, message) {
+  const m = /(?:^|: )line (\d+): (.*?); did you mean "([^"]+)"\?/.exec(String(message));
+  if (!m) return null;
+  const lines = String(src).split('\n'), n = +m[1] - 1, said = m[2], to = m[3];
+  if (!(n >= 0 && n < lines.length)) return null;
+  const line = lines[n];
+  let out = null;
+  const key = /unknown key ([\w-]+)=/.exec(said);
+  if (key) {
+    out = line.replace(new RegExp(`(^|\\s)${key[1]}=`), (_, a) => `${a}${to}=`);
+  } else {
+    const q = /"([^"]+)"/.exec(said), kv = /([\w-]+)=([\w-]+)/.exec(said);
+    const word = q ? q[1] : kv ? kv[2] : null;
+    if (word === null) return null;
+    let done = false;
+    // first match of the word as a whole token outside quotes (ids in a stagger list `a,b,c` count as tokens)
+    out = line.replace(/"[^"]*"|[A-Za-z_][\w-]*/g, (t) => (!done && t === word ? ((done = true), to) : t));
+    if (!done) return null;
+  }
+  if (out === line) return null;
+  lines[n] = out;
+  return lines.join('\n');
+}

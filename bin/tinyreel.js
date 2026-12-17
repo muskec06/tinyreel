@@ -3,6 +3,7 @@
 // Copyright (c) 2026 Mustafa Keceli
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
+import { quickFix } from '../src/near.js';
 import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt, toChapters } from '../src/index.js';
 import { selectVoice, readWav, writeWav } from '../src/node.js';
 
@@ -11,6 +12,7 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
   tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--voice espeak|piper|none] [--lang tr] [--sr 22050]
                                           voice default: piper if TINYREEL_PIPER_MODEL is set, else espeak-ng, else none
   tinyreel check <scene.reel>...          parse and validate, print errors as "file:line: ..."
+  tinyreel check --fix <scene.reel>...    first apply each "did you mean" fix in place (printed as file:line: old  →  new)
   tinyreel stats <out.svg>                size of picture, sound and player parts
   tinyreel audio <in.wav> [-o track.xml]  encode a WAV file as a codeaudio track
   tinyreel wav <in.svg> [-o out.wav]      decode the sound of a compiled SVG
@@ -57,6 +59,27 @@ async function main() {
     else if (!preview && /^\s*say\b/m.test(src)) console.error(`voice: ${v.name}`);
   } else if (cmd === 'check') {
     let bad = 0;
+    const fix = flag('--fix'), stub = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
+    // --fix: apply every "did you mean" (errors and warnings), recheck, up to 20 fixes; write only when something changed
+    if (fix) for (const f of argv) {
+      const was = readFileSync(f, 'utf8');
+      let text = was;
+      for (let round = 0; round < 20; round++) {
+        let said = [];
+        try { said = (await compile(text, stub)).warnings; } catch (e) { said = [String(e.message)]; }
+        let changed = false;
+        for (const msg of said) {
+          const next = quickFix(text, msg);
+          if (next === null) continue;
+          const n = +/line (\d+)/.exec(msg)[1];
+          console.log(`${f}:${n}: ${text.split('\n')[n - 1].trim()}  →  ${next.split('\n')[n - 1].trim()}`);
+          text = next; changed = true;
+          break; // line numbers and later messages may change: recheck after each fix
+        }
+        if (!changed) break;
+      }
+      if (text !== was) fsWrite(f, text);
+    }
     for (const f of argv) {
       try { const a = parse(readFileSync(f, 'utf8')); await compile(readFileSync(f, 'utf8'), { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' }); console.log(`${f}: ok (${a.objects.length} objects, ${a.motions.length} motions, ${a.sounds.length} sounds)`); }
       catch (e) { bad++; console.log(`${f}:${String(e.message).replace(/^line /, '')}`); }

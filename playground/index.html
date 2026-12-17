@@ -30,6 +30,7 @@
   #err { padding:0 16px; font:12.5px ui-monospace, monospace; white-space:pre-wrap; max-height:30%; overflow:auto; }
   #err:not(:empty) { padding:8px 16px; border-top:1px solid var(--line); }
   #err div { cursor:pointer; } #err div:hover { text-decoration:underline; } #err .e { color:var(--bad); } #err .w { color:#f0b429; } #err .n { color:var(--dim); }
+  #err .fix { font:inherit; font-size:11px; padding:0 6px; margin-left:4px; border-radius:4px; border:1px solid currentColor; background:none; color:inherit; cursor:pointer; }
   #note { padding:8px 16px; border-top:1px solid var(--line); color:var(--dim); font-size:12.5px; }
   #drop { position:absolute; inset:0; display:none; place-items:center; background:#0b1020e6; border:2px dashed var(--accent); color:var(--accent); font-size:16px; }
   .right { display:flex; flex-direction:column; min-width:0; }
@@ -80,7 +81,7 @@
   <span id="s-time"></span>
 </footer>
 <script type="module">
-import { compile, toVtt, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel, SR } from '../src/index.js';
+import { compile, toVtt, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel, SR, quickFix } from '../src/index.js';
 
 const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'countdown', 'jingle', 'request-flow', 'passwords', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
 const $ = (id) => document.getElementById(id), src = $('src'), stage = $('stage');
@@ -101,6 +102,14 @@ function problems(list) {
     if (ln && (RANK[k] > (RANK[marks.get(ln)] ?? 0))) marks.set(ln, k);
     d.className = k; d.textContent = `${{ e: 'error', w: 'warning', n: 'note' }[k]}: ${msg}`;
     if (ln) d.onclick = () => selectLine(ln);
+    // a "did you mean" becomes a fix button: one click edits the line and rebuilds
+    const fixed = quickFix(src.value, msg);
+    if (fixed !== null) {
+      const b = document.createElement('button');
+      b.className = 'fix'; b.textContent = 'fix'; b.title = 'apply the suggestion';
+      b.onclick = (ev) => { ev.stopPropagation(); src.value = fixed; gutter(); clearTimeout(timer); build(); };
+      d.append(' ', b);
+    }
     return d;
   }));
   gutter();

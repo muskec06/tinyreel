@@ -209,3 +209,31 @@ test('did you mean: typos name the nearest known word, nothing when none is clos
 test('a duplicate id names the line that has it and a new name', () => {
   assert.throws(() => parse('reel 320x180 4s\nrect a 1,1 2x2\ncircle a 5,5 3\n'), /line 3: duplicate id "a": line 2 already has it; give each shape its own id, e\.g\. a2/);
 });
+
+test('quickFix applies a did-you-mean on its line, and nothing else', async () => {
+  const { quickFix } = await import('../src/near.js');
+  const S = 'reel 320x180 4s\nrcet box 1,1 2x2 fil=#fff\nfade a,bxo 0s..1s ease=otu\ntext t 1,1 "satrt" anchor=satrt in=bxo\n';
+  const fix = (msg) => quickFix(S, msg)?.split('\n');
+  assert.equal(fix('line 2: unknown command "rcet"; did you mean "rect"?')[1], 'rect box 1,1 2x2 fil=#fff');
+  assert.equal(fix('line 2: unknown key fil= (ignored); did you mean "fill"?')[1], 'rcet box 1,1 2x2 fill=#fff');
+  assert.equal(fix('Error: line 3: no object "bxo"; did you mean "box"? Or write the shape first')[2], 'fade a,box 0s..1s ease=otu');
+  assert.equal(fix('line 3: unknown ease "otu"; did you mean "out"? (in, out)')[2], 'fade a,bxo 0s..1s ease=out');
+  assert.equal(fix('line 4: anchor=satrt is not one of start, middle, end (ignored); did you mean "start"?')[3], 'text t 1,1 "satrt" anchor=start in=bxo');
+  assert.equal(fix('line 4: in=bxo must name an earlier object; did you mean "box"?')[3], 'text t 1,1 "satrt" anchor=satrt in=box');
+  assert.equal(quickFix(S, 'line 2: bad number "x", e.g. 12'), null);
+  assert.equal(quickFix(S, 'line 9: unknown command "zz"; did you mean "rect"?'), null);
+  assert.equal(quickFix(S, 'line 2: unknown icon "strr"; did you mean "star"?'), null); // the word is not on that line
+});
+
+test('tinyreel check --fix mends typos in place and prints each change', async () => {
+  const { mkdtempSync, writeFileSync, readFileSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const f = join(mkdtempSync(join(tmpdir(), 'tinyreel-fix-')), 'a.reel');
+  writeFileSync(f, 'reel 320x180 4s\nrcet box 20,20 40x40 fil=#38bdf8\nfade bxo 0s..1s ease=otu\n');
+  const out = execFileSync(process.execPath, ['bin/tinyreel.js', 'check', '--fix', f], { encoding: 'utf8' });
+  assert.equal(readFileSync(f, 'utf8'), 'reel 320x180 4s\nrect box 20,20 40x40 fill=#38bdf8\nfade box 0s..1s ease=out\n');
+  assert.equal(out.split('\n').filter((l) => l.includes('→')).length, 4);
+  assert.match(out, /a\.reel: ok/);
+});

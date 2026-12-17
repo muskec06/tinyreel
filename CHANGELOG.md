@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- One-click fix: `quickFix(src, message)` (src/near.js, exported) applies a `did you mean`; the playground shows a "fix" button on such problems; `tinyreel check --fix a.reel` applies them in place (up to 20, rechecking after each) and prints each change. In the fuzz, `--fix` turns 1,017 of 1,140 typo scenes (89 %) back into the original. AGENTS.md step 3 uses it.
 
 ## 0.76.0 — 2026-12-17 (What models reach for)
 - tools/reach.mjs (bench/REACH.md): in 1,446 saved model answers, the commands, keys and values tinyreel does not have, and why answers fail. No unknown word comes from two models, so nothing is added (D-080). `duplicate id`, the most common failure, now names the line that has the id and a new name (`e.g. num2`).

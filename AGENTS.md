@@ -6,7 +6,7 @@ When a user asks you to "use tinyreel" to make a video, explainer, demo or jingl
 1. **Set up:** `npm install`. Optional: `sudo apt install espeak-ng` (voices) or Piper + `TINYREEL_PIPER_MODEL` (natural voice, see README), Chrome + ffmpeg (MP4).
 2. **Learn the language:** read [`ai/SYSTEM_PROMPT.md`](ai/SYSTEM_PROMPT.md) once (~1,300 tokens). Do not copy an example; write the user's scene.
 3. **Write and check:** save as `out/<name>.reel` (`out/` is git-ignored), then
-   `node bin/tinyreel.js check out/<name>.reel` and fix every `file:line:` error.
+   `node bin/tinyreel.js check --fix out/<name>.reel` (`--fix` applies each `did you mean` for you) and fix every `file:line:` error left.
    Over 15 s: write `reel 640x360 auto` and `part 8s <name>` blocks; each part's times start at 0, and warnings name the part.
 4. **Build:** `node bin/tinyreel.js build out/<name>.reel -o out/<name>.svg`. A warning such as `voice starts at 3.40s while line 29 speaks until 3.94s` gives the fix: move that `say`, or write `say +0.2s "…"` to start it 0.2 s after the voice before (or lengthen the reel). The `voice times:` line after it shows where every voice really starts and ends, so one move does not cause the next overlap. To test one effect, use a small scene under another name; if a build replaces most of the scene, the MCP server says so (`since the last build: 11 shapes → 1`): build the whole scene again before you finish.
 5. **Look before you render:** `node tools/render.mjs out/<name>.svg -o out/<name>.png --still 3`, open the PNG, fix overlaps (subtitles use the bottom 40 px).

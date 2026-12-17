@@ -145,6 +145,7 @@ git clone https://github.com/muskec06/tinyreel && cd tinyreel && npm install
 sudo apt install espeak-ng            # optional: offline voices for `say` (robotic)
 node bin/tinyreel.js build examples/hello.reel -o out/hello.svg
 node bin/tinyreel.js check my-scene.reel        # "file:line: message" errors
+node bin/tinyreel.js check --fix my-scene.reel  # first apply each "did you mean" (typos) in place
 node bin/tinyreel.js stats out/hello.svg        # picture / sound / player sizes
 node bin/tinyreel.js audio voice.wav -o voice.xml   # any WAV as a codeaudio track
 node bin/tinyreel.js share my-scene.reel        # playground link with the scene in it (nothing uploaded)

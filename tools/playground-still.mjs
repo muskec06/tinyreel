@@ -58,7 +58,16 @@ await page.screenshot({ path: out.replace(/\.png$/, '-error.png') });
 await page.click('#err .e');
 const picked = await page.evaluate(() => { const s = document.getElementById('src'); return s.value.slice(0, s.selectionStart).split('\n').length; });
 if (picked !== n) errors.push(`clicking the error selected line ${picked}, not ${n}`);
+// A typo shows a "fix" button; one click puts the suggested word on the line and the error goes away.
+await page.evaluate(() => { const s = document.getElementById('src'); s.value = 'reel 320x180 2s\nrcet box 20,20 40x40\n'; s.dispatchEvent(new Event('input')); });
+await page.waitForSelector('#err .fix', { timeout: 10000 }).catch(() => errors.push('no fix button for "rcet"'));
+if (await page.$('#err .fix')) {
+  await page.click('#err .fix');
+  await page.waitForFunction(() => !document.querySelector('#err .e'), null, { timeout: 10000 }).catch(() => errors.push('the error stayed after the fix'));
+  const line = await page.evaluate(() => document.getElementById('src').value.split('\n')[1]);
+  if (line !== 'rect box 20,20 40x40') errors.push(`the fix button wrote "${line}"`);
+}
 await browser.close();
 server.close();
 if (err || errors.length) { console.error(`playground: ${err || errors.join('; ')}`); process.exit(1); }
-console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; ${cap.hidden ? 'no subtitles, no captions button' : `captions button saves ${cap.cues} cues`}; a broken line is marked in the gutter`);
+console.log(`${out}  playground built "${ex}" without errors; sound ${sound}; ${bars.length} voices in the lane; ${cap.hidden ? 'no subtitles, no captions button' : `captions button saves ${cap.cues} cues`}; a fix button mends a typo; a broken line is marked in the gutter`);

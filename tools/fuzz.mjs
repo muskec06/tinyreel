@@ -10,7 +10,7 @@
 //   node tools/fuzz.mjs [--write]
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
-import { compile } from '../src/index.js';
+import { compile, quickFix } from '../src/index.js';
 
 /** Token-level mutations of one line: [what, new line]. */
 export function mutations(line) {
@@ -105,14 +105,23 @@ if (isMainThread && import.meta.url === `file://${process.argv[1]}`) {
     rows.push(`| ${f.replace('.reel', '')} | ${counts.ok} | ${counts.warned} | ${counts.named} | ${counts.crash} | ${counts.hang} |`);
   }
   // Typos: does the error or a warning name the word that was meant?
-  const ty = { n: 0, named: 0, error: 0, warning: 0, silent: 0, other: 0 }, missed = new Map();
+  const ty = { n: 0, named: 0, error: 0, warning: 0, silent: 0, other: 0, restored: 0, clean: 0 }, missed = new Map(), unfixed = [];
   for (const f of handWritten()) {
     const lines = readFileSync(`examples/${f}`, 'utf8').split('\n');
     for (let i = 0; i < lines.length; i++) {
       if (!lines[i].trim() || lines[i].startsWith('#')) continue;
       for (const [what, line, w] of typos(lines[i])) {
-        const r = await c.run(lines.map((l, j) => (j === i ? line : l)).join('\n')), says = [r.error ?? '', ...(r.warnings ?? [])].join('\n');
+        const broken = lines.map((l, j) => (j === i ? line : l)).join('\n'), r = await c.run(broken), says = [r.error ?? '', ...(r.warnings ?? [])].join('\n');
         ty.n++;
+        // what `tinyreel check --fix` does: apply the first fix, recheck, up to 20 times
+        let text = broken, now = r;
+        for (let k = 0; k < 20; k++) {
+          const next = [now.error, ...(now.warnings ?? [])].filter(Boolean).map((m) => quickFix(text, m)).find((x) => x !== null);
+          if (next === undefined) break;
+          text = next; now = await c.run(text);
+        }
+        const flat = (x) => x.split('\n').map((l) => l.trim().split(/\s+/).join(' ')).join('\n'); // typos() joins tokens with one space
+        if (flat(text) === flat(lines.join('\n'))) ty.restored++; else if (!now.error && text !== broken) ty.clean++; else if (says.includes('did you mean')) unfixed.push(`${f}:${i + 1} ${w} → ${text.split('\n')[i].trim().slice(0, 70)}`);
         if (says.includes(`did you mean "${w}"`)) { ty.named++; r.error ? ty.error++ : ty.warning++; }
         else { r.error ? ty.other++ : ty.silent++; const k = `${what.replace(/ \d+/, '')}: ${r.error ? 'error without the word' : 'compiles, nothing said'}`; missed.set(k, [...(missed.get(k) || []), `${f.replace('.reel', '')}:${i + 1} ${w} → ${line.trim().slice(0, 60)}`]); }
       }
@@ -129,7 +138,7 @@ if (isMainThread && import.meta.url === `file://${process.argv[1]}`) {
   for (const m of allNamed) { const k = errorKind(m), e = ek.get(k) || { n: 0, fix: showsFix(m), ex: m.replace(/^Error: /, '') }; e.n++; ek.set(k, e); }
   const fixN = allNamed.filter(showsFix).length;
   md += `\n## Errors that name their line, by kind\n\n${allNamed.length} errors in ${ek.size} kinds; ${fixN} (${Math.round((100 * fixN) / allNamed.length)} %) show the expected form (an \`e.g.\`, a \`use\`/\`write\` hint or a key=value form).\n\n| kind | errors | shows the fix | example |\n|---|---:|:-:|---|\n${[...ek].sort((a, b) => b[1].n - a[1].n).slice(0, 25).map(([k, e]) => `| ${k.replace(/\|/g, '\\|').slice(0, 80)} | ${e.n} | ${e.fix ? 'yes' : '**no**'} | ${e.ex.replace(/\|/g, '\\|').slice(0, 90)} |`).join('\n')}\n`;
-  md += `\n## Typos: did you mean\n\nEvery word that names something (command, key, word value, motion id, bare word) with two letters swapped, one per scene: ${ty.n} scenes. **${ty.named} (${Math.round((100 * ty.named) / ty.n)} %) name the word that was meant** (${ty.error} in the error, ${ty.warning} in a warning); ${ty.other} fail without naming it (nearly all a shape's own id misspelt: the lines that use it then fail with \`no object "ask"; did you mean "aks"?\`, the same pair the other way round); ${ty.silent} compile and say nothing (an id nothing uses, a colour such as \`fill=nnoe\`, a font).\n\n| missed | cases | example |\n|---|---:|---|\n${[...missed].sort((a, b) => b[1].length - a[1].length).map(([k, v]) => `| ${k} | ${v.length} | \`${v[0].replace(/\|/g, '\\|')}\` |`).join('\n')}\n`;
+  md += `\n## Typos: did you mean\n\nEvery word that names something (command, key, word value, motion id, bare word) with two letters swapped, one per scene: ${ty.n} scenes. **${ty.named} (${Math.round((100 * ty.named) / ty.n)} %) name the word that was meant** (${ty.error} in the error, ${ty.warning} in a warning), and **\`tinyreel check --fix\` turns ${ty.restored} (${Math.round((100 * ty.restored) / ty.n)} %) back into the original scene** and ${ty.clean} more into another scene that compiles (a shape's own id misspelt: the fix renames its uses to match); ${ty.other} fail without naming it (nearly all a shape's own id misspelt: the lines that use it then fail with \`no object "ask"; did you mean "aks"?\`, the same pair the other way round); ${ty.silent} compile and say nothing (an id nothing uses, a colour such as \`fill=nnoe\`, a font).\n\n| missed | cases | example |\n|---|---:|---|\n${[...missed].sort((a, b) => b[1].length - a[1].length).map(([k, v]) => `| ${k} | ${v.length} | \`${v[0].replace(/\|/g, '\\|')}\` |`).join('\n')}\n`;
   if (process.argv.includes('--write')) writeFileSync('bench/FUZZ.md', md);
   console.log(md);
 }
