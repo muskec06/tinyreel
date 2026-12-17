@@ -65,7 +65,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-silent-check](steps/phase-47/01-silent-check.md) | done | 090685b |
 | [02-gallery-needs-voice](steps/phase-47/02-gallery-needs-voice.md) | done | d64e8a8 |
-| [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | done | HASH |
+| [03-phase47-gate](steps/phase-47/03-phase47-gate.md) | done | 8954336 |
 
 ## Phase 48 — One voice per language
 
@@ -86,7 +86,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-47/03-phase47-gate — done (HASH)
+### phase-47/03-phase47-gate — done (8954336)
 - What exists: report docs/reports/2026-12-17-phase-47.md, 0.48.0, phase-48 step files (a check for one voice per language in the gallery; gate).
 - Next step will use: tools/svg-check.mjs gallery loop, `silentVoices` as the pattern, track attributes `voice=` and `lang=`. Left: none.
 
