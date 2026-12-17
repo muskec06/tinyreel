@@ -37,7 +37,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | ca1b97f |
 | [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | done | 60c88cd |
-| [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | done | HASH |
+| [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | done | e2e4e77 |
 
 ## Phase 20 — Covered words, fixed
 
@@ -58,7 +58,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-19/03-phase19-gate — done (HASH)
+### phase-19/03-phase19-gate — done (e2e4e77)
 - What exists: report docs/reports/2026-12-17-phase-19.md, 0.20.0, phase-20 step files (agent fix runs, prompt hint if it pays, gate).
 - Next step will use: tools/agent-eval.mjs `--plain` (as evals/agent-v4), bench/AGENT.md, tools/poster-stills.mjs.
 - Left: none.
