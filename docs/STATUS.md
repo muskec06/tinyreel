@@ -75,7 +75,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-short-windows](steps/phase-58/01-short-windows.md) | done | 0ff816e |
-| [02-phase58-gate](steps/phase-58/02-phase58-gate.md) | done | HASH |
+| [02-phase58-gate](steps/phase-58/02-phase58-gate.md) | done | b6ce19b |
 
 ## Phase 59 — Short windows in the format
 
@@ -95,7 +95,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-58/02-phase58-gate — done (HASH)
+### phase-58/02-phase58-gate — done (b6ce19b)
 - What exists: report docs/reports/2026-12-17-phase-58.md, 0.59.0, D-074 (short windows adopted), phase-59 step files (decoder, encoder, gate).
 - Next step will use: src/codeaudio.js decodeModel/xmlToModel/domToModel (embedded, self-contained), tools/short-windows.mjs as the reference. Left: none.
 
