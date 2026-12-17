@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-64/01-loudness](steps/phase-64/01-loudness.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-64/02-loudness-fix](steps/phase-64/02-loudness-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63
 
 ## Phases
@@ -86,7 +86,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-loudness](steps/phase-64/01-loudness.md) | pending | |
+| [01-loudness](steps/phase-64/01-loudness.md) | done | HASH |
 | [02-loudness-fix](steps/phase-64/02-loudness-fix.md) | pending | |
 | [03-phase64-gate](steps/phase-64/03-phase64-gate.md) | pending | |
 
@@ -100,6 +100,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-64/01-loudness — done (HASH)
+- What exists: tools/loudness.mjs (`loudness(model)`, `activeLevel`), bench/LOUDNESS.md, a test on a two-track model.
+- Numbers: voices −22.4 … −16.4 dBFS across 18 scenes (6.0 dB spread); effects and music louder than the voice in 8 of 16 mixed scenes (up to 3.7 dB, ohms-law); only agent-edit is scaled, by 0.1 dB.
+- Next step will use: where the compiler sets a track's vol (say/sfx/notes/drums), Piper's peak-normalised output; the fix is a level, not the normaliser. Left: none.
+
 ### phase-63/02-phase63-gate — done (e388990)
 - What exists: report docs/reports/2026-12-17-phase-63.md, 0.64.0, phase-64 step files (loudness across scenes: measure, then fix or record why not; gate).
 - Next step will use: `decodeModel` (the 0.98 peak normalisation at its end), xmlToModel, track `kind`/labels in the model, docs/gallery/*.svg. Left: none.
@@ -108,7 +113,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: playground/listen.html (17 sounds made, encoded and decoded in the browser in about 0.5 s; source / coded / A-B; bytes/s, band error, pre-echo) and tools/fidelity.mjs (bandError, measure, padded, sounds, roundTrip; no Node imports; quality.mjs and sfx-fidelity.mjs re-export).
 - Checked: a Chromium run shows the same numbers as bench/SFX-FIDELITY.md (test checks one row in Node); links in the playground header and README Sound.
 - Open: voices are not on the page (their Piper originals are not in git). Left: none.
-
-### phase-62/03-phase62-gate — done (2831948)
-- What exists: report docs/reports/2026-12-17-phase-62.md, 0.63.0, phase-63 step files (a listening page in the browser; gate).
-- Next step will use: tools/sfx-fidelity.mjs (`sounds`, `padded`, `measure`), tools/quality.mjs `bandError`, src/synth.js, playground/ (how it imports ../src). Left: none.

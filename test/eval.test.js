@@ -259,3 +259,15 @@ test('listen page: its module has no Node imports, and a sound measures as in be
   const row = readFileSync('bench/SFX-FIDELITY.md', 'utf8').split('\n').find((l) => l.startsWith(`| ${name} |`));
   assert.ok(row.includes(`| ${r.err.toFixed(2)} dB |`) && row.includes(`${r.echo.toFixed(1)} dB`), `${row} vs ${r.err.toFixed(2)}, ${r.echo.toFixed(1)}`);
 });
+
+test('loudness: a track is measured at its level in the mix; a mix past 0.98 is scaled as the player scales it', async () => {
+  const { loudness, activeLevel } = await import('../tools/loudness.mjs');
+  const { encodeTrack, SR, HOP } = await import('../src/index.js');
+  const sine = (a) => Float32Array.from({ length: SR }, (_, i) => a * Math.sin((2 * Math.PI * 440 * i) / SR));
+  assert.ok(Math.abs(activeLevel(sine(0.5), 507) - (20 * Math.log10(0.5 / Math.SQRT2))) < 0.1);
+  const model = (a, b) => ({ sr: SR, hop: HOP, samples: SR + 2 * HOP, tracks: [{ ...encodeTrack(sine(a), { kMax: 64 }), kind: 'voice', at: 0, vol: 1 }, { ...encodeTrack(sine(b), { kMax: 64 }), kind: 'sfx', at: 0, vol: 1 }] });
+  const quiet = loudness(model(0.2, 0.2));
+  assert.ok(Math.abs(quiet.scale) < 0.01 && Math.abs(quiet.voice - quiet.other) < 0.2 && Math.abs(quiet.voice - (20 * Math.log10(0.2 / Math.SQRT2))) < 0.5, JSON.stringify(quiet));
+  const loud = loudness(model(0.8, 0.8));
+  assert.ok(loud.peak > 3 && Math.abs(loud.peak + loud.scale - 20 * Math.log10(0.98)) < 0.01, JSON.stringify(loud));
+});

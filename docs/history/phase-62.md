@@ -9,3 +9,7 @@
 - What exists: examples/sound-check.reel (10 s: drums, click/pop, notes, a Piper voice; sub lines say what to listen for), gallery SVG 150.9 KB, README gallery row, stills reference.
 - Decision: it is hand-written, so the bench counts it: eleven scenes, 7,664 vs 37,566 tokens, 4.9× (was 5.1× for ten); README and launch posts updated through readme-numbers.
 - Open: its MP4/JPG appear after the next CI media run. Left: none.
+
+### phase-62/03-phase62-gate — done (2831948)
+- What exists: report docs/reports/2026-12-17-phase-62.md, 0.63.0, phase-63 step files (a listening page in the browser; gate).
+- Next step will use: tools/sfx-fidelity.mjs (`sounds`, `padded`, `measure`), tools/quality.mjs `bandError`, src/synth.js, playground/ (how it imports ../src). Left: none.
