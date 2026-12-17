@@ -13,6 +13,7 @@ jobs:
       - run: node tools/bench.mjs
       - run: node tools/warning-counts.mjs --check
       - run: node tools/models-page.mjs --check
+      - run: node tools/edit-eval.mjs --check
       - run: node tools/readme-numbers.mjs --check
   render:
     runs-on: ubuntu-latest

@@ -1,0 +1,26 @@
+```reel
+# Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)
+reel 640x360 8s bg=#0d1117 poster=6
+
+text title 60,52 "Orders per quarter (sample data)" size=20 weight=600 fill=#e6edf3 anchor=start
+chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4 values=1.2k,1.4k,1.7k,2.4k
+path arrow "M175 165 C 260 145, 380 118, 465 98" stroke=#3cff9a width=2 dash=6,6 fill=none
+
+fade title 0s..0.6s
+draw q-axis 0.2s..0.8s
+scale q-1 0.8s..1.4s 0..1
+scale q-2 1.2s..1.8s 0..1
+scale q-3 1.6s..2.2s 0..1
+scale q-4 2.0s..2.8s 0..1
+fade q-v1 1.4s..1.7s
+fade q-v2 1.8s..2.1s
+fade q-v3 2.2s..2.5s
+fade q-v4 2.8s..3.1s
+color q-4 3.6s..4s #ff8a3d
+color q-v4 3.6s..4s #ff8a3d
+fade arrow 4.2s..4.8s
+
+say 0.5s "Orders grew every quarter this year."
+say 3.6s "The fourth quarter doubled the first, at two point four thousand."
+sfx 3.6s chime vol=0.6
+```

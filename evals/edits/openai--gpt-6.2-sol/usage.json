@@ -1,0 +1,77 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "answers": {
+  "hello-title": {
+   "prompt": 1946,
+   "completion": 604,
+   "cost": 0.010903,
+   "finish": "stop"
+  },
+  "hello-led": {
+   "prompt": 1951,
+   "completion": 604,
+   "cost": 0.007796,
+   "finish": "stop"
+  },
+  "greeting-french": {
+   "prompt": 1745,
+   "completion": 431,
+   "cost": 0.005551,
+   "finish": "stop"
+  },
+  "greeting-spin": {
+   "prompt": 1734,
+   "completion": 392,
+   "cost": 0.005134,
+   "finish": "stop"
+  },
+  "data-q5": {
+   "prompt": 1787,
+   "completion": 613,
+   "cost": 0.007476,
+   "finish": "stop"
+  },
+  "data-orange": {
+   "prompt": 1786,
+   "completion": 435,
+   "cost": 0.005693,
+   "finish": "stop"
+  },
+  "flow-latency": {
+   "prompt": 1883,
+   "completion": 538,
+   "cost": 0.006966,
+   "finish": "stop"
+  },
+  "flow-voice": {
+   "prompt": 1889,
+   "completion": 726,
+   "cost": 0.008861,
+   "finish": "stop"
+  },
+  "ohm-slow": {
+   "prompt": 2116,
+   "completion": 799,
+   "cost": 0.010159,
+   "finish": "stop"
+  },
+  "ohm-no-r": {
+   "prompt": 2110,
+   "completion": 729,
+   "cost": 0.009444,
+   "finish": "stop"
+  },
+  "tap-rename": {
+   "prompt": 2135,
+   "completion": 788,
+   "cost": 0.010096,
+   "finish": "stop"
+  },
+  "tap-dark": {
+   "prompt": 2139,
+   "completion": 844,
+   "cost": 0.010666,
+   "finish": "stop"
+  }
+ }
+}

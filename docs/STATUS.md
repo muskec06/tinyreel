@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-16/01-edit-eval](steps/phase-16/01-edit-eval.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-16/02-edit-showcase](steps/phase-16/02-edit-showcase.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 
 ## Phases
@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-edit-eval](steps/phase-16/01-edit-eval.md) | pending | |
+| [01-edit-eval](steps/phase-16/01-edit-eval.md) | done | HASH |
 | [02-edit-showcase](steps/phase-16/02-edit-showcase.md) | pending | |
 | [03-phase16-gate](steps/phase-16/03-phase16-gate.md) | pending | |
 
@@ -54,6 +54,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-16/01-edit-eval — done (HASH)
+- What exists: tools/edit-eval.mjs (`scoreEdit`, `scoreAll`, `lineDiff`, `--self`, `--live`, `--write`, `--check`), evals/edits.jsonl (12 cases, regex/voice checks), evals/edits/ (4 models), bench/EDIT.md, evals/EDIT-NOTES.md.
+- Result: 48/48 landed, median 2 lines rewritten, 1 new warning (Gemini voice overlap). Spend $0.25; README total $8.99 (readme-numbers counts evals/edits).
+- Decision: D-050 whole-reel answers, no diff form. Next step will use: bench/EDIT.md, `scoreAll()`, tools/models-page.mjs (stills pattern), tools/readme-numbers.mjs.
+- Left: none.
+
 ### phase-15/03-phase15-gate — done (87d9862)
 - What exists: report docs/reports/2026-12-17-phase-15.md, 0.16.0, phase-16 step files (edit eval, edit showcase, gate).
 - Next step will use: examples/agent-edit.reel as a model case, tools/eval.mjs (OpenRouter, `--max-usd`), tools/readme-numbers.mjs.
@@ -63,7 +69,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/readme-numbers.mjs (`patterns()`, `spend()`, `savedAnswers()`; `--check` in check.sh and CI) covering 18 README numbers; README fixed where stale.
 - Not scripted, sourced in bench/AGENT.md and evals/NOTES.md: agent-run figures, the phase-3 prompt history, data-story 651 → 407 (git history). Rule: after an eval or compiler change, run it and fix README.
 - Left: none.
-
-### phase-15/01-models-page — done (5cf9692)
-- What exists: tools/models-page.mjs (`--write`, `--check` in check.sh and CI, `--stills` in Pages → media/models/*.jpg, 78 stills ≈ 0.9 MB), docs/MODELS.md (80 v7 answers, 78 compile, 72 clean), README link.
-- Looked at 16 stills locally; they match the answers (flaws included). Left: none.

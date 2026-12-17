@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+//
+// Edit eval: a working reel and a one-sentence change request; does a model change only a few lines, and does the change land?
+//   node tools/edit-eval.mjs [--write|--check]   score evals/edits/<model>/<id>.txt; --write -> bench/EDIT.md, --check: it is current
+//   node tools/edit-eval.mjs --self         each case's check fails on the unedited reel (the checks test the change)
+//   node tools/edit-eval.mjs --live --model a/b,c/d [--max-usd 1] [--max-tokens 16000]
+//       one pass through OpenRouter with ai/SYSTEM_PROMPT.md as the system prompt; answers + usage saved, spend limit kept.
+// Cases: evals/edits.jsonl — { id, file, request, must?: [regex], mustNot?: [regex], voices?: n } (regexes use the m flag).
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getEncoding } from 'js-tiktoken';
+import { compile } from '../src/index.js';
+import { extractReel, modelDir } from './eval.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const enc = getEncoding('o200k_base');
+const BASE = join(ROOT, 'evals/edits');
+
+export const loadCases = () => readFileSync(join(ROOT, 'evals/edits.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+
+export const userMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nReply with the whole edited scene in one \`\`\`reel block.\n`;
+
+/** Lines added and removed between two sources (multiset of trimmed lines; blank lines ignored). */
+export function lineDiff(a, b) {
+  const bag = (s) => s.split('\n').map((l) => l.trim()).filter(Boolean);
+  const left = new Map();
+  for (const l of bag(a)) left.set(l, (left.get(l) || 0) + 1);
+  let added = 0;
+  for (const l of bag(b)) left.get(l) ? left.set(l, left.get(l) - 1) : added++;
+  const removed = [...left.values()].reduce((s, n) => s + n, 0);
+  return { added, removed };
+}
+
+const stubs = { voice: null, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
+
+/** Score one edited reel against its case: { valid, landed, failed: [why], warnings, added, removed, tokens }. */
+export async function scoreEdit(c, src) {
+  const orig = readFileSync(join(ROOT, c.file), 'utf8');
+  const r = { valid: false, landed: false, failed: [], warnings: [], ...lineDiff(orig, src), tokens: enc.encode(src).length };
+  if (!src) return { ...r, failed: ['no reel in the answer'] };
+  let out;
+  try { out = await compile(src, stubs); r.valid = true; } catch (e) { return { ...r, failed: [String(e.message)] }; }
+  r.warnings = out.warnings.filter((w) => !/no voice engine/.test(w));
+  for (const m of c.must || []) if (!new RegExp(m, 'm').test(src)) r.failed.push(`missing /${m}/`);
+  for (const m of c.mustNot || []) if (new RegExp(m, 'm').test(src)) r.failed.push(`still /${m}/`);
+  if (c.voices != null && out.voices.length !== c.voices) r.failed.push(`${out.voices.length} voices, want ${c.voices}`);
+  r.landed = r.failed.length === 0;
+  return r;
+}
+
+async function live(models, cases, maxUsd, maxTokens) {
+  const system = readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
+  const key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
+  let spent = 0;
+  for (const model of models) {
+    const dir = join(BASE, modelDir(model)), uf = join(dir, 'usage.json');
+    mkdirSync(dir, { recursive: true });
+    const usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model, answers: {} };
+    for (const c of cases) {
+      if (existsSync(join(dir, `${c.id}.txt`))) continue;
+      if (spent >= maxUsd) { console.error(`spend limit $${maxUsd} reached`); return spent; }
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, temperature: 0, max_tokens: maxTokens, usage: { include: true },
+          messages: [{ role: 'system', content: system }, { role: 'user', content: userMessage(c) }] }),
+      });
+      const j = await res.json().catch(() => ({}));
+      const ch = j.choices?.[0], text = ch?.message?.content || '';
+      if (!res.ok || !ch) { console.error(`${model}/${c.id}: ${res.status} ${JSON.stringify(j.error || j).slice(0, 200)}`); continue; }
+      const u = j.usage || {}, cost = +(u.cost || 0);
+      spent += cost;
+      writeFileSync(join(dir, `${c.id}.txt`), text.trimEnd() + '\n');
+      usage.answers[c.id] = { prompt: u.prompt_tokens, completion: u.completion_tokens, cost: +cost.toFixed(6), finish: ch.finish_reason };
+      writeFileSync(uf, JSON.stringify(usage, null, 1) + '\n');
+      console.error(`${model}/${c.id}: ${u.completion_tokens} tokens, $${cost.toFixed(4)} (total $${spent.toFixed(3)})`);
+    }
+  }
+  return spent;
+}
+
+/** Every saved answer scored: [{ model, id, ...score, completion, cost }]. */
+export async function scoreAll(cases = loadCases()) {
+  const rows = [];
+  if (!existsSync(BASE)) return rows;
+  for (const m of readdirSync(BASE).sort()) {
+    const uf = join(BASE, m, 'usage.json'), usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model: m, answers: {} };
+    for (const c of cases) {
+      const f = join(BASE, m, `${c.id}.txt`);
+      if (!existsSync(f)) continue;
+      const s = await scoreEdit(c, extractReel(readFileSync(f, 'utf8')));
+      const u = usage.answers[c.id] || {};
+      rows.push({ model: usage.model, id: c.id, ...s, completion: u.completion, cost: u.cost || 0 });
+    }
+  }
+  return rows;
+}
+
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0; };
+
+async function table() {
+  const cases = loadCases(), rows = await scoreAll(cases);
+  const models = [...new Set(rows.map((r) => r.model))];
+  const L = ['| model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | cost |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |'];
+  for (const m of models) {
+    const rs = rows.filter((r) => r.model === m);
+    L.push(`| ${m} | ${rs.length}/${cases.length} | ${rs.filter((r) => r.valid).length} | ${rs.filter((r) => r.landed).length} | ${rs.filter((r) => r.landed && !r.warnings.length).length} | ${median(rs.map((r) => r.added))} / ${median(rs.map((r) => r.removed))} | ${median(rs.map((r) => r.completion || 0))} | $${rs.reduce((s, r) => s + r.cost, 0).toFixed(3)} |`);
+  }
+  const all = rows.length, landed = rows.filter((r) => r.landed);
+  const miss = rows.filter((r) => !r.landed || r.warnings.length).map((r) => `- ${r.model} · ${r.id}: ${[...r.failed, ...r.warnings].join('; ').slice(0, 200)}`);
+  const per = cases.map((c) => { const rs = rows.filter((r) => r.id === c.id); return `| ${c.id} | ${c.request.replace(/\|/g, '\\|')} | ${enc.encode(readFileSync(join(ROOT, c.file), 'utf8')).length} | ${rs.filter((r) => r.landed).length}/${rs.length} | ${median(rs.map((r) => r.added + r.removed))} |`; });
+  return `# Edit eval
+
+<!-- written by: node tools/edit-eval.mjs --write -->
+
+A working reel from examples/ and a one-sentence change request, one pass, no tools: the model gets [\`ai/SYSTEM_PROMPT.md\`](../ai/SYSTEM_PROMPT.md) and returns the whole edited scene. The change **landed** when a check written with the case passes (a regex on the result, or the count of voices); lines changed count trimmed lines added and removed against the original (comments and blank lines included in the reel, blank lines ignored). Cases: [\`evals/edits.jsonl\`](../evals/edits.jsonl); answers: [\`evals/edits/\`](../evals/edits/).
+
+| ${''}All answers | landed | median lines changed (added + removed) |
+| --- | ---: | ---: |
+| ${all} | ${landed.length} | ${median(rows.map((r) => r.added + r.removed))} |
+
+${L.join('\n')}
+
+| case | request | reel tokens | landed | median lines changed |
+| --- | --- | ---: | ---: | ---: |
+${per.join('\n')}
+
+## Not landed, or with warnings
+
+${miss.join('\n') || '- none'}
+`;
+}
+
+async function main() {
+  const args = process.argv.slice(2), cases = loadCases();
+  if (args.includes('--self')) {
+    let bad = 0;
+    for (const c of cases) { const s = await scoreEdit(c, readFileSync(join(ROOT, c.file), 'utf8')); if (s.landed || !s.valid) { bad++; console.log(`${c.id}: check ${s.landed ? 'passes on the unedited reel' : 'reel does not compile'}`); } }
+    console.log(bad ? `${bad} bad cases` : `${cases.length} cases: every check fails on the unedited reel`);
+    process.exit(bad ? 1 : 0);
+  }
+  if (args.includes('--live')) {
+    const mi = args.indexOf('--model'), ui = args.indexOf('--max-usd'), ti = args.indexOf('--max-tokens');
+    if (mi < 0) throw new Error('--live needs --model <openrouter id>[,<id>...]');
+    const usd = await live(args[mi + 1].split(','), cases, ui < 0 ? 1 : +args[ui + 1], ti < 0 ? 16000 : +args[ti + 1]);
+    console.error(`spent $${usd.toFixed(3)}`);
+  }
+  const md = await table();
+  if (args.includes('--check')) { const ok = readFileSync(join(ROOT, 'bench/EDIT.md'), 'utf8') === md; console.log(ok ? 'bench/EDIT.md is current' : 'bench/EDIT.md is stale: node tools/edit-eval.mjs --write'); process.exit(ok ? 0 : 1); }
+  if (args.includes('--write')) { writeFileSync(join(ROOT, 'bench/EDIT.md'), md); console.log('wrote bench/EDIT.md'); } else console.log(md);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });

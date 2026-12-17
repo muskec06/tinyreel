@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval (tools/edit-eval.mjs, evals/edits.jsonl, bench/EDIT.md; `--check` in check.sh and CI): 12 change requests on six examples, four models, one pass, $0.25. All 48 edits compiled and landed; median 2 lines rewritten; one new warning (a voice placed over the one before). Recorded spend now counts these runs ($8.99).
 
 ## 0.16.0 — 2026-12-17 (Show what models make)
 - tools/readme-numbers.mjs `--check` (check.sh, CI): 18 README numbers worked out from their sources (bench, eval tables, saved runs' recorded spend, patterns in saved answers). Fixed on the way: 154 → 155 of 160 compile, Haiku v5 19 → 20 clean, spend $8.55 → $8.74 recorded, the silent-mistake counts now from a script (they were from one-off measures), the Opus comparison reduced to bitrates.

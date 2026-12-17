@@ -45,3 +45,17 @@ test('eval: the system prompt stays under 1,300 tokens and states how long speec
   assert.match(p, /0\.4 s per word/);
   assert.match(p, /part 8s name/);
 });
+
+test('edit eval: checks fail on the unedited reel and pass on a hand edit; lines counted', async () => {
+  const { loadCases, scoreEdit, lineDiff } = await import('../tools/edit-eval.mjs');
+  const { readFileSync } = await import('node:fs');
+  const cases = loadCases();
+  assert.equal(new Set(cases.map((c) => c.id)).size, cases.length);
+  for (const c of cases) assert.equal((await scoreEdit(c, readFileSync(c.file, 'utf8'))).landed, false, c.id);
+  const c = cases.find((x) => x.id === 'tap-rename');
+  const edited = readFileSync(c.file, 'utf8').replace('"Sensors"', '"Plant check"').replace('"Run check"', '"Check now"');
+  const s = await scoreEdit(c, edited);
+  assert.ok(s.landed && s.valid, s.failed.join());
+  assert.deepEqual([s.added, s.removed], [2, 2]);
+  assert.deepEqual(lineDiff('a\nb\n\nb', 'b\nc\na'), { added: 1, removed: 1 });
+});
