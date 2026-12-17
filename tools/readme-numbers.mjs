@@ -12,6 +12,7 @@ import { getEncoding } from 'js-tiktoken';
 import { parse, runtimeSource } from '../src/index.js';
 import { ICON_NAMES } from '../src/icons.js';
 import { extractReel } from './eval.mjs';
+import { scan as counterScan } from './counter-count.mjs';
 
 const read = (f) => readFileSync(f, 'utf8'), fmt = (n) => n.toLocaleString('en-US');
 const json = (f) => JSON.parse(read(f));
@@ -116,6 +117,7 @@ export function numbers() {
     ['edit eval', (() => { const m = /\| All answers[^\n]*\n[^\n]*\n\| (\d+) \| (\d+) \| (\d+) \/ (\d+) \|/.exec(read('bench/EDIT.md')); return `${m[2]} of ${m[1]} changes landed; the median edit took out ${m[4]} lines and put in ${m[3]}`; })()],
     ['long videos clean', (() => { const t = read('bench/EVAL.md'), s = t.slice(t.indexOf('## Long videos in parts')), five = ['anthropic--claude-haiku-5.5', 'anthropic--claude-sonnet-5.5', 'anthropic--claude-opus-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash']; return `${five.reduce((n, m) => n + +new RegExp(`\\| ${m} \\| [^|]+ \\| \\d+ \\| (\\d+) \\|`).exec(s)[1], 0)} of 30 without warnings`; })()],
     ['covers-text answers', `An icon or text laid over other text is a warning too (${/\| covers-text \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers`],
+    ['faked counters', (() => { const l = counterScan(), g = l.flatMap((r) => r.groups), all = l.reduce((x, r) => x + r.answerTokens, 0); return `${l.filter((r) => r.groups.length).length} of ${l.length} answers build a counting number from a stack of texts that take turns (${(100 * g.reduce((x, y) => x + y.saved, 0) / all).toFixed(1)} % of all answer tokens; in ${l.filter((r) => r.groups.some((y) => y.both)).length}, two numbers show at once)`; })()],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
   ];
 }

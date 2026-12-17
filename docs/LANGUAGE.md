@@ -247,6 +247,19 @@ type c 0s..2s cursor
 ![type](https://muskec06.github.io/tinyreel/media/lang/type.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FctBDsIgEAXQPaf4abeGDFRru-AwFqeGZATCYGI9venbv8YsmDx93UKYFNsrjMTu7mfUop1bcNabWJ6MiCtd1huGXN9IWftDBD3lozHLAE0_Dm7GnkTCyJ6XnUw_6hlJrfWK-GlamvkD)
 
+### count
+`count id 1s..4s 0..100`: the number in a text counts from the first value to the second, reaching it at the end of
+the span; the words around it stay (`"0%"` → `"40%"`). It counts by 1 (by 0.1 if a value has one decimal), or by
+`step=5`. One text and one line for any counter: no stack of texts taking turns. `count n 0s..2s 3..1` counts down.
+
+```reel
+reel 320x180 3s bg=#0e1726 poster=1.5
+text p 160,100 "0%" size=40 weight=700 fill=#38bdf8
+count p 0s..2.5s 0..100 step=5
+```
+![count](https://muskec06.github.io/tinyreel/media/lang/count.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FctBCoMwEAXQfU4xKN2V4SdpNJu5jO1oA6GKE6n09MW3f7tqpRhw-gyKRtMiPdSPYaBttaa7eE6u6dloIz_g7gHqcOvIyk_lAfpqWd5NRoDmUqv0MU-vObvnenyuBGMOnIzAfGVruklyfw)
+
 ### Many shapes, one line: stagger
 Give several ids with commas; `stagger=` starts each next one that much later.
 

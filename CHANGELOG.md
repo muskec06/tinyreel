@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Language: `count id 1s..4s 0..100 [step=5]`: the number in a text counts to the second value by the end of the span, keeping the words around it (`"0%"` → `"40%"`, `"T-3"` counts down). One text and one keyframe animation, whatever the count. Prompt row added (1,297 tokens); docs/LANGUAGE.md section; data-story counts "+100%" as the narrator says "doubled".
+- tools/counter-count.mjs, evals/COUNTER-NOTES.md: 74 of 821 saved answers fake a counter with stacked texts (3.2 % of answer tokens); in 10 two numbers show at once.
 
 ## 0.24.0 — 2026-12-17 (The note, live)
 - Fix: a `show`, `hide` or fade point at or after the reel's end wrote a second keyframe at 100 %, which turned the switch before it into a fade over the whole reel (`show x 5s` in a 5 s reel showed x faintly from the start). Keyframes now end on the value the shape has at the end. A shape that is only shown at the end is a warning (`it shows at 5s, the end of the 5s reel`); one more saved answer has it (never-seen 4 → 5). Gallery: the last frame of the pulsed words in hello and greeting keeps its peak.

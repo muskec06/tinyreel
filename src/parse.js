@@ -4,7 +4,7 @@
 // .reel parser: one command per line, "#" comments. Errors are "line N: ...".
 
 export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart'];
-export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type'];
+export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type', 'count'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
 
 function tokenize(line, ln) {

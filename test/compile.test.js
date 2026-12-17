@@ -264,3 +264,23 @@ test('a show or hide at the end of the reel stays a switch at the end, not a fad
   assert.ok(frames.some((f) => f.includes('20.020%{opacity:1}100.000%{opacity:1}100%{opacity:1')), frames.join(' '));
   assert.ok(frames.some((f) => f === '0%{opacity:0}100.000%{opacity:0}100%{opacity:0'), frames.join(' '));
 });
+
+test('count: one text counts in steps, keeps its words, counts down, and says what it cannot count', async () => {
+  const r = await compile('reel 320x180 3s\ntext p 160,100 "0%" size=40\ncount p 0s..2s 0..100 step=5\ntext n 160,150 "T-3" size=20\ncount n 0s..2s 3..1', { voice: null });
+  assert.deepEqual(r.warnings, []);
+  const p = /<g id="p">([\s\S]*?)<\/text>/.exec(r.svg)[1];
+  assert.equal((p.match(/<tspan /g) || []).length, 21);
+  assert.match(p, /<tspan x="160">0%<\/tspan><tspan x="160" dy="64">5%<\/tspan>/);
+  assert.match(p, />100%<\/tspan>$/);
+  assert.match(r.svg, /@keyframes k0\{0%\{transform:translate\(0px,0px\)\}0\.000%\{transform:translate\(0px,0px\);animation-timing-function:steps\(20,end\)\}66\.667%\{transform:translate\(0px,-1280px\)\}/);
+  const n = /<g id="n">([\s\S]*?)<\/text>/.exec(r.svg)[1];
+  assert.deepEqual([...n.matchAll(/>(T-\d)<\/tspan>/g)].map((m) => m[1]), ['T-3', 'T-2', 'T-1']);
+  // decimals count by 0.1; very long counts take bigger steps, with a note
+  const d = await compile('reel 320x180 2s\ntext a 100,100 "$0.0k"\ncount a 0s..1s 0..0.5\ntext b 100,150 "0"\ncount b 0s..1s 0..100000', { voice: null });
+  assert.deepEqual([...d.svg.matchAll(/>(\$[\d.]+k)<\/tspan>/g)].map((m) => m[1]), ['$0.0k', '$0.1k', '$0.2k', '$0.3k', '$0.4k', '$0.5k']);
+  assert.match(d.notes.join('\n'), /line 5: counting 0\.\.100000 by 1 is over 400 values, so it counts by 250/);
+  const bad = async (src) => compile(`reel 320x180 2s\n${src}`, { voice: null }).then(() => '', (e) => e.message);
+  assert.match(await bad('rect a 0,0 10x10\ncount a 0s..1s 0..9'), /line 3: count needs a text object, "a" is a rect/);
+  assert.match(await bad('text a 0,0 "Score"\ncount a 0s..1s 0..9'), /line 3: count needs a number in the text of "a"/);
+  assert.match(await bad('text a 0,0 "0"\ncount a 0s..1s'), /line 3: count needs a time span and a range/);
+});

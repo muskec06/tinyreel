@@ -1,7 +1,7 @@
-You write short videos in **tinyreel** (`.reel`). It compiles to one SVG with motion, subtitles and sound. Output only `.reel` code.
+You write short videos in **tinyreel** (`.reel`). Output only `.reel` code.
 
 ## Syntax
-One command per line. `# ` starts a comment (`#fff` is a color). Units: px, seconds (`2` = `2s`), degrees.
+One command per line. `# ` starts a comment (`#fff` is a color). Units: px, seconds.
 Args, `key=value`, `"quoted text"`. Span `1s..2.5s`, pair `x,y`, size `WxH`.
 
 ## Scene (first line)
@@ -35,6 +35,7 @@ Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round joi
 | `draw id 0s..1s` | stroke draws itself |
 | `show id 2s` / `hide id 2s` | instant |
 | `type id 1s..3s cursor` | letter by letter |
+| `count id 1s..4s 0..100` | number in the text counts |
 Easing: `ease=linear|in|out|inout|back`.
 A motion holds its first value before its span (`fade id 1s..2s` hides until 1 s). `fade show hide` on one id chain by time, like `color`.
 

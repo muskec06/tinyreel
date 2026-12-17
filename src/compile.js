@@ -444,6 +444,39 @@ function typeMotion(m, o, name, D) {
   return { ln, name, css, svg: `<clipPath id="${name}">${rects.join('')}</clipPath>`, cursor };
 }
 
+/**
+ * `count id t0..t1 a..b [step=s]`: the number in a text counts from a to b. Every value is a line of one text, stacked
+ * under a clip as tall as one line, and one steps() keyframe moves the stack a line at a time, so a counter costs one
+ * text and one animation however many values it shows. The text's own words around its number stay ("0%" -> "40%").
+ */
+const COUNT_MAX = 400;
+function countMotion(m, o, name, D, notes) {
+  const { args: a, kw, ln } = m;
+  if (o.kind !== 'text') throw new Error(`line ${ln}: count needs a text object, "${o.id}" is a ${o.kind}`);
+  const raw = String(o.args[1] ?? ''), hit = /(?<![\w-])-?\d+(?:\.\d+)?|\d+(?:\.\d+)?/.exec(raw); // a minus after a letter is a dash ("T-3")
+  if (!hit) throw new Error(`line ${ln}: count needs a number in the text of "${o.id}", e.g. text ${o.id} 320,180 "0%"`);
+  if (a[1] === undefined || !String(a[1]).includes('..')) throw new Error(`line ${ln}: count needs a time span and a range, e.g. count ${o.id} 1s..4s 0..100`);
+  const [t0, t1] = String(a[0]).includes('..') ? span(a[0], ln) : [num(a[0], ln, 'time'), num(a[0], ln, 'time')];
+  const [v0, v1] = String(a[1]).split('..').map((v) => num(v, ln));
+  const dec = (v) => (String(v).split('.')[1] || '').length, places = Math.max(dec(String(a[1]).split('..')[0]), dec(String(a[1]).split('..')[1]), kw.step !== undefined ? dec(kw.step) : 0);
+  let step = kw.step !== undefined ? Math.abs(num(kw.step, ln)) : 10 ** -places;
+  if (!(step > 0)) throw new Error(`line ${ln}: step= must be above 0`);
+  if (Math.abs(v1 - v0) / step > COUNT_MAX) {
+    const k = Math.ceil(Math.abs(v1 - v0) / step / COUNT_MAX);
+    notes.push(`line ${ln}: counting ${v0}..${v1} by ${step} is over ${COUNT_MAX} values, so it counts by ${+(step * k).toFixed(places)}`);
+    step *= k;
+  }
+  const n = Math.floor(Math.abs(v1 - v0) / step + 1e-9), sgn = v1 >= v0 ? 1 : -1, values = [];
+  for (let i = 0; i <= n; i++) values.push(v0 + sgn * i * step);
+  if (Math.abs(values.at(-1) - v1) > 1e-9) values.push(v1);
+  const words = values.map((v) => raw.slice(0, hit.index) + (+v.toFixed(places)).toFixed(places) + raw.slice(hit.index + hit[0].length));
+  const size = +(o.kw.size ?? 16), gap = +(size * 1.6).toFixed(1), k = values.length - 1;
+  const css = k ? [kf(name, 'transform', [[t0, 'translate(0px,0px)'], [Math.max(t1, t0 + 0.001), `translate(0px,${-k * gap}px)`]], D, `steps(${k},end)`)] : [];
+  const [, Y] = pair(o.args[0], o.ln);
+  const clip = `<clipPath id="${name}"><rect x="-10000" y="${+(Y - size * 1.1).toFixed(1)}" width="20000" height="${+(size * 1.5).toFixed(1)}"/></clipPath>`;
+  return { ln, name, css, clip, words, gap, x: pair(o.args[0], o.ln)[0] };
+}
+
 async function soundPcm(s, opts, warnings) {
   const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
   const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
@@ -520,7 +553,7 @@ async function compileOnce(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set(), drawNames = {};
-  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, colored = {};
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, counted = {}, colored = {};
   // several colors on one id and property become one animation, in time order (D-044)
   for (const m of ast.motions) if (m.kind === 'color') (colored[`${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`] ||= []).push(m);
   const chained = new Map();
@@ -542,6 +575,13 @@ async function compileOnce(src, opts = {}) {
   coverText(ast, S, warnings, shown);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
+    if (m.kind === 'count') {
+      if (counted[m.id]) throw new Error(`line ${m.ln}: "${m.id}" is already counted by line ${counted[m.id].ln}`);
+      if (!byId[m.id]) throw new Error(`line ${m.ln}: unknown id "${m.id}"`);
+      counted[m.id] = countMotion(m, byId[m.id], name, D, notes);
+      css.push(...counted[m.id].css);
+      return;
+    }
     if (m.kind === 'type') {
       if (typed[m.id]) throw new Error(`line ${m.ln}: "${m.id}" is already typed by line ${typed[m.id].ln}`);
       typed[m.id] = typeMotion(m, byId[m.id], name, D);
@@ -665,7 +705,15 @@ async function compileOnce(src, opts = {}) {
     }
     const ty = typed[o.id];
     if (ty) extra.push(`clip-path="url(#${ty.name})"`);
-    let inner = maskSvg + (ty ? ty.svg : '') + shape(o, extra.join(' ')) + (ty ? ty.cursor : '') + (kids[o.id] || []).map(render).join('');
+    if (ty && counted[o.id]) throw new Error(`line ${counted[o.id].ln}: "${o.id}" is typed and counted; use one`);
+    let body = shape(o, extra.join(' '));
+    const co = counted[o.id];
+    if (co) {
+      const lines = co.words.map((w, i) => `<tspan x="${co.x}"${i ? ` dy="${co.gap}"` : ''}>${esc(w)}</tspan>`).join('');
+      body = body.replace(/>[^<]*<\/text>$/, `>${lines}</text>`);
+      body = `${co.clip}<g clip-path="url(#${co.name})"><g${co.css.length ? ` class="a" style="animation-name:${co.name}"` : ''}>${body}</g></g>`;
+    }
+    let inner = maskSvg + (ty ? ty.svg : '') + body + (ty ? ty.cursor : '') + (kids[o.id] || []).map(render).join('');
     for (const w of (wraps[o.id] || []).slice().reverse()) {
       const org = w.origin ? `transform-box:view-box;transform-origin:${w.origin.replace(',', 'px ')}px;` : 'transform-box:fill-box;transform-origin:center;';
       inner = `<g class="a" style="${org}animation-name:${w.name}">${inner}</g>`;
