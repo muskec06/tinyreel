@@ -9,3 +9,7 @@
 - What exists: tone and notes use short frames for attacks like every other kind (D-076); `short: false` gone from src/compile.js; spec bullet; sfx-fidelity rows and notes; test that a first note onset is a short frame; gallery rebuilt (4 scenes, deterministic).
 - Numbers: notes and chord pre-echo −29.4 → −41.6 dB on average, band error +0.03 dB, bytes −0.8 %.
 - Next step will use: the phase-60 gate. Left: none.
+
+### phase-60/03-phase60-gate — done (f4d545d)
+- What exists: report docs/reports/2026-12-17-phase-60.md, 0.61.0, phase-61 step files (FFT-based inverse MDCT in the embedded decoder; gate).
+- Next step will use: `decodeModel` in src/codeaudio.js (synthesis loop, long and short frames), test/compile.test.js player-size and self-containment tests. Left: none.

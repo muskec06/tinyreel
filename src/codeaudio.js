@@ -17,30 +17,56 @@ export const HOP = 512;
 export const BANDS = [0, 4, 8, 16, 24, 32, 48, 64, 96, 128, 256, 512];
 const GROUP = 16, KNOT = 4, QMAX = 9;
 
-function tables(M) {
-  const L = 8 * M, cos = new Float64Array(L), win = new Float64Array(2 * M);
-  for (let i = 0; i < L; i++) cos[i] = Math.cos((2 * Math.PI * i) / L);
+// DCT-IV of N points (v -> out, out[k] = sum v[n] cos(pi/N (n+1/2)(k+1/2))) through an N/2-point complex FFT:
+// pre-twiddle, radix-2 FFT, post-twiddle. The same construction as the decoder's inverse (decodeModel), which is
+// embedded and so keeps its own copy.
+const plans = {};
+function dct4(v, N, out) {
+  let p = plans[N];
+  if (!p) {
+    const H = N / 2, bits = Math.round(Math.log2(H)), pre = new Float64Array(N), post = new Float64Array(N), tw = new Float64Array(H), rev = new Uint16Array(H);
+    for (let k = 0; k < H; k++) { pre[2 * k] = Math.cos((-Math.PI * k) / N); pre[2 * k + 1] = Math.sin((-Math.PI * k) / N); post[2 * k] = Math.cos((-Math.PI * (k + 0.25)) / N); post[2 * k + 1] = Math.sin((-Math.PI * (k + 0.25)) / N); }
+    for (let j = 0; j < H / 2; j++) { tw[2 * j] = Math.cos((-2 * Math.PI * j) / H); tw[2 * j + 1] = Math.sin((-2 * Math.PI * j) / H); }
+    for (let i = 0; i < H; i++) { let r = 0; for (let b = 0; b < bits; b++) r = (r << 1) | ((i >> b) & 1); rev[i] = r; }
+    p = plans[N] = { H, pre, post, tw, rev, re: new Float64Array(H), im: new Float64Array(H) };
+  }
+  const { H, pre, post, tw, rev, re, im } = p;
+  for (let k = 0; k < H; k++) { const a = v[2 * k], b = v[N - 1 - 2 * k], c = pre[2 * k], s = pre[2 * k + 1], r = rev[k]; re[r] = a * c - b * s; im[r] = a * s + b * c; }
+  for (let len = 2; len <= H; len <<= 1) {
+    const half = len >> 1, step = H / len;
+    for (let i = 0; i < H; i += len) for (let j = 0; j < half; j++) {
+      const wr = tw[2 * j * step], wi = tw[2 * j * step + 1], a = i + j, b = a + half, tr = re[b] * wr - im[b] * wi, ti = re[b] * wi + im[b] * wr;
+      re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+    }
+  }
+  for (let n = 0; n < H; n++) { const c = post[2 * n], s = post[2 * n + 1]; out[2 * n] = re[n] * c - im[n] * s; out[N - 1 - 2 * n] = -(re[n] * s + im[n] * c); }
+  return out;
+}
+
+/** MDCT of 2N samples of x from offset o under window w (N coefficients): fold to N samples, then a DCT-IV. */
+function mdctAt(x, o, w, N) {
+  const v = new Float64Array(N), h = N / 2, z = (n) => (x[o + n] || 0) * w[n];
+  for (let n = 0; n < h; n++) {
+    v[n] = -z(3 * h - 1 - n) - z(3 * h + n);
+    v[h + n] = z(n) - z(N - 1 - n);
+  }
+  return dct4(v, N, new Float64Array(N));
+}
+
+/** Sine window of 2M samples. */
+function sineWin(M) {
+  const win = new Float64Array(2 * M);
   for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
-  return { L, cos, win };
+  return win;
 }
 
 /** MDCT of a mono signal; returns Float64Array[] (one row of HOP coefficients per frame). */
 export function mdct(x, M = HOP) {
-  const { L, cos, win } = tables(M);
+  const win = sineWin(M);
   const pad = new Float64Array(x.length + 3 * M);
   pad.set(x, M);
-  const F = Math.floor((pad.length - 2 * M) / M) + 1, out = [], w = new Float64Array(2 * M);
-  for (let i = 0; i < F; i++) {
-    for (let n = 0; n < 2 * M; n++) w[n] = win[n] * pad[i * M + n];
-    const row = new Float64Array(M);
-    for (let k = 0; k < M; k++) {
-      const kk = 2 * k + 1;
-      let s = 0;
-      for (let n = 0; n < 2 * M; n++) s += w[n] * cos[((2 * n + 1 + M) * kk) % L];
-      row[k] = s;
-    }
-    out.push(row);
-  }
+  const F = Math.floor((pad.length - 2 * M) / M) + 1, out = [];
+  for (let i = 0; i < F; i++) out.push(mdctAt(pad, i * M, win, M));
   return out;
 }
 
@@ -60,13 +86,6 @@ export const HITS = { kMax: 128, relDb: -50, knot: 1 };
 
 /** Short blocks per short frame (spec: `short="8"`). */
 export const SHORT = 8;
-
-/** MDCT of 2N samples of x from offset o under window w (N coefficients). */
-function mdctAt(x, o, w, N) {
-  const { L, cos } = tables(N), row = new Float64Array(N);
-  for (let k = 0; k < N; k++) { const kk = 2 * k + 1; let s = 0; for (let n = 0; n < 2 * N; n++) s += (x[o + n] || 0) * w[n] * cos[((2 * n + 1 + N) * kk) % L]; row[k] = s; }
-  return row;
-}
 
 /**
  * Frames that hold an attack (pad = the input with M zeros in front, as mdct pads it): a block of m = M / S samples in
@@ -90,7 +109,7 @@ export function encodeTrack(pcm, opts = {}) {
   // start and stop windows, so their rows are computed again
   const pad = new Float64Array(pcm.length + 3 * M);
   pad.set(pcm, M);
-  const sh = useShort ? attackFrames(pad, F, M, S) : new Uint8Array(F + 1), { win } = tables(M), ws = tables(m).win;
+  const sh = useShort ? attackFrames(pad, F, M, S) : new Uint8Array(F + 1), win = sineWin(M), ws = sineWin(m);
   for (let i = 0; i < F; i++) {
     if (sh[i]) { const row = new Float64Array(M); for (let j = 0; j < S; j++) row.set(mdctAt(pad, i * M + a + j * m, ws, m), j * m); C[i] = row; continue; }
     if (!(i > 0 && sh[i - 1]) && !sh[i + 1]) continue;

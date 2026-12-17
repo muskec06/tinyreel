@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-62/01-fast-mdct](steps/phase-62/01-fast-mdct.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-62/02-sound-check](steps/phase-62/02-sound-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61
 
 ## Phases
@@ -84,7 +84,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-fast-mdct](steps/phase-62/01-fast-mdct.md) | pending | |
+| [01-fast-mdct](steps/phase-62/01-fast-mdct.md) | done | HASH |
 | [02-sound-check](steps/phase-62/02-sound-check.md) | pending | |
 | [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | pending | |
 
@@ -98,6 +98,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-62/01-fast-mdct — done (HASH)
+- What exists: `mdct`/`mdctAt` in src/codeaudio.js fold to N samples and run `dct4` (N/2-point FFT); `mdctPlain` in tools/decode-speed.mjs is the reference (test: within 1e-9, long and short).
+- Numbers: MDCT 113–156× faster (passwords 2321 → 20 ms); full encode of 36 s now 219 ms. Gallery rebuilt: 0 files changed (byte-identical).
+- Next step will use: examples/*.reel for drums, sfx, notes and say; tools/stills-check.mjs, svg-check, README gallery table. Left: none.
+
 ### phase-61/02-phase61-gate — done (1811cad)
 - What exists: report docs/reports/2026-12-17-phase-61.md, 0.62.0, phase-62 step files (forward MDCT through the FFT; a sound-check gallery scene; gate).
 - Next step will use: `mdct`/`mdctAt` and `tables` in src/codeaudio.js, the `imdct` construction inside `decodeModel`, tools/decode-speed.mjs. Left: none.
@@ -107,7 +112,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Numbers (Node): 10–50× faster, passwords 36 s of sound 1,810 → 39 ms, hello 498 → 12 ms. Player 8.6 → 10.5 KB (README "10 KB").
 - Gallery rebuilt (player changed), deterministic, stills unchanged.
 - Next step will use: the phase-61 gate. Left: none.
-
-### phase-60/03-phase60-gate — done (f4d545d)
-- What exists: report docs/reports/2026-12-17-phase-60.md, 0.61.0, phase-61 step files (FFT-based inverse MDCT in the embedded decoder; gate).
-- Next step will use: `decodeModel` in src/codeaudio.js (synthesis loop, long and short frames), test/compile.test.js player-size and self-containment tests. Left: none.

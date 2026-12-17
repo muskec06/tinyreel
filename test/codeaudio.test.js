@@ -71,3 +71,15 @@ test('an attack is coded as a short frame, and pre-echo falls against long frame
   assert.match(short.xml, /short="8" gainOffsetDb="(-?\d+,){7}-?\d+"/);
   assert.ok(short.echo < long.echo - 8, `pre-echo ${long.echo.toFixed(1)} → ${short.echo.toFixed(1)} dB`);
 });
+
+test('the fast MDCT (fold + DCT-IV through an FFT) matches the plain sum, long and short', async () => {
+  const { mdctPlain } = await import('../tools/decode-speed.mjs');
+  const x = Float64Array.from({ length: 6000 }, (_, i) => Math.sin(i * 0.07) * 0.5 + ((i * 7919) % 101) / 300 - 0.17);
+  for (const M of [512, 64]) {
+    const A = mdctPlain(x, M), B = mdct(x, M);
+    let e = 0, top = 0;
+    for (let i = 0; i < A.length; i++) for (let k = 0; k < M; k++) { e = Math.max(e, Math.abs(A[i][k] - B[i][k])); top = Math.max(top, Math.abs(A[i][k])); }
+    assert.equal(A.length, B.length);
+    assert.ok(e < 1e-9 * top, `M=${M}: ${e} of ${top}`);
+  }
+});

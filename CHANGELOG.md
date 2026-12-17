@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The encoder computes its MDCT by folding the windowed frame to M samples and a DCT-IV through an FFT instead of a plain sum: over 100× faster (36 s of sound: 2.3 s → 20 ms), so builds and clips dropped in the playground encode sooner. Coefficients within 1e-9 of before; every gallery file is byte-identical. Encode-time rows in bench/DECODE-SPEED.md.
 
 ## 0.62.0 — 2026-12-17 (Faster decoding)
 - The embedded decoder computes each inverse MDCT through an N/2-point complex FFT instead of a plain sum: 10–50× faster in Node (36 s of sound in 39 ms instead of 1.8 s), so the first sound comes sooner on phones. Output within 1e-5 of before. The player grows to about 10.5 KB. `tools/decode-speed.mjs` (bench/DECODE-SPEED.md).
