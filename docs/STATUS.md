@@ -54,7 +54,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | 07a90c0 |
-| [02-v13-causes](steps/phase-30/02-v13-causes.md) | done, no fix | HASH |
+| [02-v13-causes](steps/phase-30/02-v13-causes.md) | done, no fix | f206ddb |
 | [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -68,7 +68,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-30/02-v13-causes — done, no fix (HASH)
+### phase-30/02-v13-causes — done, no fix (f206ddb)
 - What exists: evals/NOTES.md v13 causes: 3 voice overlaps at fixed times 0.5–1.1 s early (D-043 case), 2 empty Qwen answers (thinking used the 16,000 tokens), 1 late voice. No compiler fix is right for most.
 - Next step will use: v13 numbers for the phase-30 report.
 - Decision: none new (D-043 holds). Left: none.
