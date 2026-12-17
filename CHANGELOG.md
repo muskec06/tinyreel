@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.72.0 — 2026-12-17 (Errors that always name a line)
 - Every broken line the fuzz found now fails with an error that names its line and what is expected: a reel length of 0 or less, a `pulse` period under 0.05 s (it hung the compiler), a tone length or note step of 0 or less (or over 60 s), a bpm outside 20–400, a bad note name. bench/FUZZ.md: 0 crashes, 0 hangs in 5,777 broken scenes.
 - tools/fuzz.mjs (bench/FUZZ.md): every line of every hand-written example broken in fixed ways and compiled; a failing compile must name its line. Found: a negative `pulse` period hangs the compiler, negative note lengths and a negative reel length crash, a bad note name has no line.
 
