@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- docs/MODELS.md: every eval-v7 answer (four models × 20 briefs, none picked) as a still at its poster frame with tokens, warnings and a playground link. tools/models-page.mjs writes and checks the page (check.sh, CI); Pages renders the stills to media/models/.
+
 ## 0.15.0 — 2026-12-17 (Fixes in the loop)
 - Playground: a voice lane under the editor, one bar per `say` on the reel's clock (red when it talks over the one before); a click selects the line. `compile()` voices carry `abs` times.
 - Agent eval v4 (evals/agent-v4, bench/AGENT.md): three voice-heavy briefs, three models, build only, $0.25. All nine runs ended without warnings; the two with overlaps fixed them in one rebuild. `tools/agent-eval.mjs --plain` and per-build overlap counts.

@@ -19,6 +19,8 @@ jobs:
         run: CHROME_PATH=$(command -v google-chrome || command -v chromium) node tools/media.mjs
       - name: Stills for docs/LANGUAGE.md -> /media/lang/
         run: CHROME_PATH=$(command -v google-chrome || command -v chromium) node tools/language-stills.mjs --out media/lang
+      - name: Stills for docs/MODELS.md -> /media/models/
+        run: CHROME_PATH=$(command -v google-chrome || command -v chromium) node tools/models-page.mjs --stills --out media/models
       - run: rm -rf node_modules evals   # keep the Pages artifact small
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
