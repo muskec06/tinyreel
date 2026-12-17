@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.75.0 — 2026-12-17 (Did you mean)
 - Did you mean: a misspelt command, motion id, `in=` id, icon, sfx, wave, ease, `audio=` or part transition names the nearest known word (src/near.js, edit distance with swaps; words under 3 letters get no guess). An unknown `key=` and an `anchor`/`cap`/`join`/`sub` value that is not one of its words are lint warnings (they were silently ignored); over every example and saved model answer (1,417 scenes) the new warnings fire only on 8 real mistakes. bench/FUZZ.md: 90 % of 1,140 typo scenes name the word that was meant.
 - tools/fix-eval.mjs freezes its sample in evals/fix/sample.json, so later message changes do not move it.
 

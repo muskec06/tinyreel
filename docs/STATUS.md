@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-74/02-phase74-gate](steps/phase-74/02-phase74-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73
+**Next step:** [phase-75/01-reach](steps/phase-75/01-reach.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74
 
 ## Phases
 
@@ -83,21 +83,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 71 | Errors that always name a line | 3 | done |
 | 72 | Errors that show the fix | 2 | done |
 | 73 | Do examples help repair | 2 | done |
-| 74 | Did you mean | 2 | active |
-
-## Phase 73 — Do examples help repair
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-fix-eval](steps/phase-73/01-fix-eval.md) | done | 290fbd6 |
-| [02-phase73-gate](steps/phase-73/02-phase73-gate.md) | done | eec5694 |
+| 74 | Did you mean | 2 | done |
+| 75 | What models reach for | 2 | active |
 
 ## Phase 74 — Did you mean
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-did-you-mean](steps/phase-74/01-did-you-mean.md) | done | 93f9875 |
-| [02-phase74-gate](steps/phase-74/02-phase74-gate.md) | pending | |
+| [02-phase74-gate](steps/phase-74/02-phase74-gate.md) | done | HASH |
+
+## Phase 75 — What models reach for
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-reach](steps/phase-75/01-reach.md) | pending | |
+| [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -109,6 +110,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-74/02-phase74-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-74.md, 0.75.0, phase-75 step files (what models reach for; gate).
+- Next step will use: `extractReel` (tools/eval.mjs), `errorKind` (tools/fuzz.mjs), `KEYS`/`VALUES`/`COMMANDS` (src/parse.js), the answer folders under evals/. Left: none.
+
 ### phase-74/01-did-you-mean — done (93f9875)
 - What exists: src/near.js (`distance`, `nearest`, `didYouMean`); used for commands, motion ids, `in=`, icons, sfx, waves, eases, `audio=`, part transitions. `KEYS` and `VALUES` in src/parse.js: unknown `key=` and bad anchor/cap/join/sub values are lint warnings.
 - Fuzz typos (tools/fuzz.mjs `typos`): 1,021 of 1,140 (90 %) name the meant word; 0 crash, 0 hang. New warnings over 1,417 saved scenes: 8, all real mistakes.
@@ -118,10 +123,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-73/02-phase73-gate — done (eec5694)
 - What exists: report docs/reports/2026-12-17-phase-73.md, 0.74.0, phase-74 step files (did you mean; gate).
 - Next step will use: `EXAMPLE`, `need`, the unknown-id check in src/parse.js; key and icon checks in src/compile.js; `mutations` in tools/fuzz.mjs. Left: none.
-
-### phase-73/01-fix-eval — done (290fbd6)
-- What exists: tools/fix-eval.mjs (`sample`, `keepsScene`, `sameLine`, old messages from git 7073f73 in a temp folder), answers in evals/fix/{old,new}, bench/FIX.md.
-- Result (claude-haiku-5.5, 30 scenes, $0.06): 100 % clean both ways; keeps the scene 21 → 24, original line back 12 → 15. A lean, not proof.
-- Found: the model rewrites `period=1.2s` as `period=1.2` (the system prompt's form), and some answers drop a line with the broken one.
-- Run: `node tools/fix-eval.mjs --write` (no network) · Decision: messages stay as they are; no more prompt or message work for this.
-- Left: none.
