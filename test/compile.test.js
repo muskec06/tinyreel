@@ -177,6 +177,12 @@ test('show and hide on one id are a state: the last switch wins; a part window s
   assert.deepEqual(p.warnings, []);
 });
 
+test('op=0 on a shape that is faded, shown or pulsed in is dropped with a note', async () => {
+  const r = await compile('reel 320x180 4s\nrect a 0,0 10x10 op=0\nrect b 0,0 10x10 op=0\ntext c 160,90 "Hi" op=0\nfade a 1s..2s\nfade b 1s..2s 1..0\nshow c 2s', { voice: null });
+  assert.deepEqual(r.notes, ['line 2: "a" has op=0 and line 5 brings it in, so op= is dropped (the fade sets its opacity)', 'line 4: "c" has op=0 and line 7 brings it in, so op= is dropped (the show sets its opacity)']);
+  assert.equal((r.svg.match(/opacity="0"/g) || []).length, 1); // b: a fade out from op=0 is left as written
+});
+
 test('an empty poster frame is a warning; a poster on a part boundary is not', async () => {
   const w = async (src) => (await compile(src, { voice: null })).warnings.filter((x) => /poster frame|no shapes/.test(x));
   assert.match((await w('reel 320x180 4s poster=1\nrect a 0,0 10x10\nfade a 2s..3s'))[0], /line 1: nothing is visible at the poster frame \(1s\).*most shapes are on screen at 3s \(poster=3\)/);

@@ -25,7 +25,8 @@ sub 0.2s..1.8s "Dark subtitles on light"
 
 ## Shapes: `kind id geometry [options]`
 
-Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round join=round`.
+Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round join=round`. A shape with `op=0` that a
+`fade`, `show` or `pulse` brings in loses its `op=` (with a note): the motion sets its opacity.
 
 ### rect
 `rect id x,y WxH`, `r=` rounds the corners.

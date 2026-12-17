@@ -7,7 +7,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic--claude-haiku-5.5 | 20/20 | 20 | 16 | 371 | 0.25 | $0.021 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
-| anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 19 | 300 | 0.05 | $0.021 |
+| anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-opus-5.5 | 20/20 | 20 | 15 | 699 | 0.3 | $0.758 |
 | anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
 | anthropic--claude-sonnet-5.5 | 20/20 | 20 | 17 | 530 | 0.2 | $0.366 |
@@ -15,7 +15,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | deepseek--deepseek-v4.1-flash | 20/20 | 19 | 15 | 506 | 0.3 | $0.035 |
 | deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
 | deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
-| google--gemini-3.8-flash | 20/20 | 20 | 16 | 629 | 0.3 | $0.336 |
+| google--gemini-3.8-flash | 20/20 | 20 | 17 | 629 | 0.25 | $0.336 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 17 | 690 | 0.2 | $0.286 |
 | google--gemini-3.8-flash@v3 | 20/20 | 20 | 17 | 678 | 0.15 | $0.319 |
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 15 | 709 | 0.2 | $0.285 |
@@ -25,10 +25,10 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol | 20/20 | 20 | 18 | 387 | 0.1 | $0.086 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 18 | 416 | 0.1 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 19 | 370 | 0.05 | $0.086 |
-| qwen--qwen3.8-flash | 20/20 | 18 | 15 | 310 | 0.15 | $0.045 |
-| qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.05 | $0.052 |
-| qwen--qwen3.8-flash@v3 | 20/20 | 20 | 19 | 494 | 0.05 | $0.062 |
-| qwen--qwen3.8-flash@v4 | 20/20 | 19 | 17 | 346 | 0.15 | $0.063 |
+| qwen--qwen3.8-flash | 20/20 | 18 | 16 | 310 | 0.1 | $0.045 |
+| qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
+| qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
+| qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
 | qwen--qwen3.8-flash@v5 | 19/20 | 18 | 16 | 314 | 0.11 | $0.065 |
 
 ## Long videos in parts
@@ -86,7 +86,6 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - anthropic--claude-haiku-5.5/code: line 15: voice ends at 12.26s, after the reel (8s)
 - anthropic--claude-haiku-5.5/steps: line 37: voice starts at 2.40s while line 36 speaks until 3.26s; move it to 3.5s or later
 - anthropic--claude-haiku-5.5/compare: line 38: voice starts at 6.40s while line 37 speaks until 8.66s; move it to 8.9s or later
-- anthropic--claude-haiku-5.5@v5/countdown: line 1: nothing is visible at the poster frame (3.6s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
 - anthropic--claude-opus-5.5/ohm: line 119: voice starts at 10.40s while line 118 speaks until 11.22s; move it to 11.4s or later
 - anthropic--claude-opus-5.5/login: line 64: voice starts at 3.60s while line 59 speaks until 4.65s; move it to 4.8s or later
 - anthropic--claude-opus-5.5/request: line 81: voice starts at 5.00s while line 56 speaks until 5.73s; move it to 5.9s or later
@@ -108,14 +107,13 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - deepseek--deepseek-v4.1-flash@v3/ohm: no reel line in the answer
 - google--gemini-3.8-flash/request: line 37: voice starts at 2.60s while line 30 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash/steps: line 43: voice starts at 5.00s while line 30 speaks until 5.67s; move it to 5.9s or later
-- google--gemini-3.8-flash/jingle: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later
 - google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later
 - google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later
 - google--gemini-3.8-flash@v3/steps: line 43: voice starts at 5.40s while line 38 speaks until 6.03s; move it to 6.2s or later
-- google--gemini-3.8-flash@v3/jingle: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
+- google--gemini-3.8-flash@v3/jingle: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.1s (poster=2.1)
 - google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later
 - google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later
 - google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"
@@ -149,21 +147,17 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later
 - openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later
-- qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
-- qwen--qwen3.8-flash/countdown: line 1: nothing is visible at the poster frame (2s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
+- qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
-- qwen--qwen3.8-flash/jingle: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
-- qwen--qwen3.8-flash@v2/countdown: line 1: nothing is visible at the poster frame (3s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
+- qwen--qwen3.8-flash/jingle: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.6s (poster=2.6)
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
-- qwen--qwen3.8-flash@v3/countdown: line 1: nothing is visible at the poster frame (3.6s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
 - qwen--qwen3.8-flash@v4/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v4/request: line 67: voice starts at 2.60s while line 66 speaks until 3.22s; move it to 3.4s or later
-- qwen--qwen3.8-flash@v4/jingle: line 1: nothing is visible at the poster frame (3s): every shape is faded, hidden or scaled to 0 then; set poster= to a moment with something on screen
 - qwen--qwen3.8-flash@v5/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v5/login: line 31: voice starts at 3.25s while line 28 speaks until 3.77s; move it to 4.0s or later
 - qwen--qwen3.8-flash@v5/request: line 40: voice starts at 4.30s while line 39 speaks until 4.95s; move it to 5.1s or later

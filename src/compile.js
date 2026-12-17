@@ -394,6 +394,13 @@ async function compileOnce(src, opts = {}) {
   const sw = switches(ast.motions), firstSwitch = new Map();
   for (const list of Object.values(sw)) if (list.length > 1) firstSwitch.set(ast.motions[list[0][2]], list);
   const notes = [];
+  // op=0 on a shape that a fade, show or pulse brings in means "start hidden"; the motion already does that, and op=0
+  // would multiply with it and keep the shape hidden for the whole reel (D-047)
+  const fadesIn = (m) => { try { const [a, b] = level(m.args[1], m.ln); return b > a; } catch { return false; } };
+  for (const o of ast.objects) if (o.kw.op !== undefined && +o.kw.op <= 0.02) {
+    const m = ast.motions.find((x) => x.id === o.id && !x.part && (x.kind === 'show' || x.kind === 'pulse' || (x.kind === 'fade' && fadesIn(x))));
+    if (m) { notes.push(`line ${o.ln}: "${o.id}" has op=${o.kw.op} and line ${m.ln} brings it in, so op= is dropped (the ${m.kind} sets its opacity)`); delete o.kw.op; }
+  }
   offFrame(ast, S, warnings, notes);
   emptyPoster(ast, S, warnings, notes);
   ast.motions.forEach((m, i) => {

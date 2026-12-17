@@ -41,6 +41,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [02-poster-pick](steps/phase-12/02-poster-pick.md) | done | 733a9d8 |
 | [02b-show-hide-state](steps/phase-12/02b-show-hide-state.md) | done | a23dbe9 |
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | done | e54928b |
+| [03b-op-zero](steps/phase-12/03b-op-zero.md) | done | HASH |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | pending | |
 | [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | pending | |
 
@@ -54,6 +55,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-12/03b-op-zero — done (HASH)
+- What exists: compileOnce drops `op=0` from a shape that its own fade-in, show or pulse brings in, with a note (D-047). 100 shapes in 28 of 487 answers were invisible; empty-poster answers 5 → 4.
+- Gallery byte-identical. Left: none.
+
 ### phase-12/03-voice-timing — done (e54928b)
 - What exists: `voiceTimes(r)` (src/compile.js, exported); `compile()` returns `voices` [{ln,t0,t1,part?}] part-local; CLI build, MCP build and check print `voice times: line 3 0.50–4.04 s · …` only when a voice warning fires.
 - AGENTS.md step 4 mentions it. Test in test/mcp.test.js. Left: none.
@@ -62,8 +67,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: `switches()` in compile.js; author show/hide on one id → one opacity wrapper, last switch wins (D-046); parse marks part-made show/hide `part: true` (separate gate); emptyPoster uses the same model.
 - Result: empty-poster answers 9 → 5; the qwen countdown that was blank now plays 3-2-1-Go. Gallery byte-identical.
 - Open: `op=0` on a shape plus `fade 0..1` stays invisible (op multiplies; 2 gemini jingles). Candidate for a later step.
-
-### phase-12/02-poster-pick — done (733a9d8)
-- What exists: emptyPoster picks the poster when none is set (D-045), names a better time when poster= is set, and warns "nothing is visible at any time".
-- Found: 45 of 485 answers write `hide x 0s … show x 1s` on one id; show/hide multiply (one opacity wrapper each), so x never shows. New step 02b makes them a state.
-- Run: `node tools/warning-counts.mjs --show empty-poster` · Left: none.
