@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Compiler: the icon-beside-text fix also applies when icon and text move only with the same parent (an error card that shakes); covers-text answers 42 → 25 (D-063). tools/covers-causes.mjs sorts what is left by cause.
 
 ## 0.29.0 — 2026-12-17 (Icons beside words)
 - Compiler: an icon laid on a centred text puts the text beside it (`anchor=start` after the icon, or `end` before it) with a note, when both are still and it fits; covers-text answers 78 → 42 (D-062).

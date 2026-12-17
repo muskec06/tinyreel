@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-29/02-covers-fix](steps/phase-29/02-covers-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-29/03-phase29-gate](steps/phase-29/03-phase29-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28
 
 ## Phases
@@ -53,7 +53,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | a2a40b3 |
-| [02-covers-fix](steps/phase-29/02-covers-fix.md) | pending | |
+| [02-covers-fix](steps/phase-29/02-covers-fix.md) | done | HASH |
 | [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -67,6 +67,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-29/02-covers-fix — done (HASH)
+- What exists: `besideIcon()` lets the fix through when icon and text move only with the same parents (`movers()`); covers-text answers 42 → 25, covers warnings 70 → 50.
+- Next step will use: tools/covers-causes.mjs counts for the phase-29 report.
+- Run: `node tools/covers-causes.mjs` · `node --test test/compile.test.js`
+- Decision: D-063. Open: stacked texts (16 warnings, 3 answers) and touching rows inside moving cards (12, 4) stay warnings. Left: none.
+
 ### phase-29/01-covers-causes — done (a2a40b3)
 - What exists: tools/covers-causes.mjs (covers warnings by cause), evals/OVERLAP-NOTES.md "What is left": 70 warnings in 42 answers; largest group icon on centred text inside one moving parent (22 in 19).
 - Next step will use: `besideIcon()` in src/compile.js: let the fix through when icon and text move only with the same parents (21 of 25 stay inside).
@@ -75,10 +81,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-28/03-phase28-gate — done (721a31e)
 - What exists: report docs/reports/2026-12-17-phase-28.md, 0.29.0, phase-29 step files (sort the covers-text answers left by cause, fix the largest group only if right, gate).
 - Next step will use: `coverText(..., found)` in src/compile.js, tools/reanchor-count.mjs and tools/overlap-causes.mjs patterns, `answers()` in tools/warning-counts.mjs. Left: none.
-
-### phase-28/02-icon-text-fix — done (ca0a86a)
-- What exists: compile.js `besideIcon()`: an icon on a centred text moves the text beside it (start after / end before) with a note; skipped when either moves or it would leave frame/parent. covers-text answers 78 → 42.
-- Next step will use: bench/WARNINGS.md, evals/OVERLAP-NOTES.md "Re-anchor" for the phase-28 report.
-- Run: `node --test test/compile.test.js` · `node tools/warning-counts.mjs --check`
-- Decision: D-062. Gallery and stills unchanged.
-- Open: texts laid over texts stay a warning. Left: none.

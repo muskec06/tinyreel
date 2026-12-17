@@ -309,5 +309,7 @@ test('an icon on a centred text beside it: the text starts after the icon, with 
   const w = async (src) => (await compile(`reel 640x360 4s\n${src}`, { voice: null })).warnings.filter((x) => /covers text/.test(x)).length;
   const moved = await compile('reel 640x360 4s\nicon ok 100,100 check size=32\ntext t 110,108 "Hello" size=20\nmove t 1s..2s to=0,40', { voice: null });
   assert.deepEqual(moved.notes.filter((n) => /covered text/.test(n)), [], 'a moving text is left alone');
+  const shake = await compile('reel 640x360 4s\nrect card 200,120 240x80\nicon ok 240,160 x size=32 in=card\ntext t 260,168 "Wrong" size=20 in=card\nmove card 1s..1.2s to=-8,0\nmove card 1.2s..1.4s to=8,0', { voice: null });
+  assert.deepEqual([shake.warnings, shake.notes.filter((n) => /covered text/.test(n)).length], [[], 1], 'both shake with their card');
   assert.equal(await w('rect card 80,60 120x80\nicon ok 100,100 check in=card\ntext t 120,108 "A very long message" in=card'), 1);
 });

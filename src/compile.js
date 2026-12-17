@@ -199,16 +199,17 @@ function coverText(ast, S, warnings, shown, found = null) {
 
 /**
  * An icon that covers a centred text beside it: the text starts just after the icon instead (anchor=start at the icon's
- * edge + 0.15 × its size; anchor=end before an icon on the right), with a note (D-062). Only where neither has moved to
- * another place, the text still fits the frame and its parent rect; what is left is warned about by coverText.
+ * edge + 0.15 × its size; anchor=end before an icon on the right), with a note (D-062). Only where both move only with
+ * the same parents (D-063), the text still fits the frame and its parent rect; what is left is warned about by coverText.
  */
 function besideIcon(ast, S, notes, shown) {
   const found = [];
   coverText(ast, S, null, shown, found);
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), done = new Set();
-  const away = (o, d = 0) => ast.motions.some((m) => m.id === o.id && m.kind === 'move' && m.kw.to && m.kw.to !== '0,0') || (!!o.kw.in && d < 20 && !!byId[o.kw.in] && away(byId[o.kw.in], d + 1));
+  // the shapes that carry o elsewhere: itself and its parents with a move; a card that shakes carries both alike
+  const movers = (o, d = 0) => [...(ast.motions.some((m) => m.id === o.id && m.kind === 'move' && m.kw.to && m.kw.to !== '0,0') ? [o.id] : []), ...(o.kw.in && d < 20 && byId[o.kw.in] ? movers(byId[o.kw.in], d + 1) : [])].sort().join();
   for (const { c: icon, b: text } of found) {
-    if (icon.kind !== 'icon' || text.kind !== 'text' || done.has(text.id) || (text.kw.anchor ?? 'middle') !== 'middle' || away(icon) || away(text)) continue;
+    if (icon.kind !== 'icon' || text.kind !== 'text' || done.has(text.id) || (text.kw.anchor ?? 'middle') !== 'middle' || movers(icon) !== movers(text)) continue;
     try {
       const [cx] = pair(icon.args[0], icon.ln), [tx, ty] = pair(text.args[0], text.ln), size = num(icon.kw.size ?? 48, icon.ln), right = cx <= tx;
       const x = Math.round(right ? cx + size * 0.65 : cx - size * 0.65), w = String(text.args[1] ?? '').length * +(text.kw.size ?? 16) * 0.5;
