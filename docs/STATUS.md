@@ -68,7 +68,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-bytes](steps/phase-51/01-voice-bytes.md) | done | 50eb9b8 |
-| [02-phase51-gate](steps/phase-51/02-phase51-gate.md) | done | HASH |
+| [02-phase51-gate](steps/phase-51/02-phase51-gate.md) | done | 836073c |
 
 ## Phase 52 — A compact frame form, measured
 
@@ -89,7 +89,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-51/02-phase51-gate — done (HASH)
+### phase-51/02-phase51-gate — done (836073c)
 - What exists: report docs/reports/2026-12-17-phase-51.md, 0.52.0, phase-52 step files (measure a compact frame form with a tools-only writer/reader; a proposal for the owner; gate).
 - Next step will use: tools/voice-bytes.mjs, src/codeaudio.js `xmlToModel`/`trackToXml`, spec/CODEAUDIO.md "Elements". Left: none.
 
