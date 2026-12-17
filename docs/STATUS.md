@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-43/03-phase43-gate](steps/phase-43/03-phase43-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42
+**Next step:** [phase-44/01-prompt-usage](steps/phase-44/01-prompt-usage.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43
 
 ## Phases
 
@@ -52,15 +52,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 40 | Captions travel | 3 | done |
 | 41 | Agents hand over captions | 3 | done |
 | 42 | Captions in the playground | 3 | done |
-| 43 | A clean video for platforms | 3 | active |
-
-## Phase 42 — Captions in the playground
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-playground-vtt](steps/phase-42/01-playground-vtt.md) | done | c11190f |
-| [02-playground-check](steps/phase-42/02-playground-check.md) | done | 33e13d1 |
-| [03-phase42-gate](steps/phase-42/03-phase42-gate.md) | done | 82c517e |
+| 43 | A clean video for platforms | 3 | done |
+| 44 | Room in the prompt | 3 | active |
 
 ## Phase 43 — A clean video for platforms
 
@@ -68,7 +61,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | done | 5f19086 |
 | [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | done | d874103 |
-| [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | pending | |
+| [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | done | HASH |
+
+## Phase 44 — Room in the prompt
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-prompt-usage](steps/phase-44/01-prompt-usage.md) | pending | |
+| [02-eval-v14](steps/phase-44/02-eval-v14.md) | pending | |
+| [03-phase44-gate](steps/phase-44/03-phase44-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -82,6 +83,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-43/03-phase43-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-43.md, 0.44.0, phase-44 step files (prompt line usage over saved answers; eval v14 with a trim, cap $0.60; gate).
+- Next step will use: ai/SYSTEM_PROMPT.md, evals/ answers for v11 and v13, tools/tokens (prompt count). Left: none.
+
 ### phase-43/02-mcp-no-subs — done (d874103)
 - What exists: MCP `tinyreel_render` takes `subs: false` (passes `--no-subs`; result says "no drawn subtitles"); the description, AGENTS.md step 6, README's render line and MCP paragraph say when to use it. mcp.test covers it.
 - Next step will use: the phase-43 gate. Left: none.
@@ -90,7 +95,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: `tools/render.mjs --no-subs` hides `.sub` groups (MP4 and still), the .vtt is still written ("subtitles only in …"). Fixed on the way: the frame loop hung forever when ffmpeg exited early; input is now marked mjpeg (a 320×180 scale-1 render failed to probe).
 - Test: player.test.js renders a scene with a say line using --no-subs and gets the same PNG as the scene without it; the MP4 run writes the .vtt.
 - Next step will use: bin/tinyreel-mcp.js render tool (how it calls tools/render.mjs), AGENTS.md step 6. Left: none.
-
-### phase-42/03-phase42-gate — done (82c517e)
-- What exists: report docs/reports/2026-12-17-phase-42.md, 0.43.0, phase-43 step files (render an MP4 without drawn subtitles; the MCP option; gate).
-- Next step will use: tools/render.mjs (frame loop, the .vtt write at the end), the `.sub` class on subtitle groups. Left: none.

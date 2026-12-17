@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.44.0 — 2026-12-17 (A clean video for platforms)
 - MCP: `tinyreel_render` takes `subs: false` for that clean MP4; AGENTS.md and README say when to use it.
 - `tools/render.mjs --no-subs`: an MP4 (or still) without the drawn subtitles, for sites that show the .vtt as captions; the .vtt is still written.
 - `tools/render.mjs` no longer hangs when ffmpeg stops early, and tells ffmpeg the frames are JPEG (small renders failed to probe).
