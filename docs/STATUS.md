@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-12/05-phase12-gate](steps/phase-12/05-phase12-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11
+**Next step:** [phase-13/01-never-seen](steps/phase-13/01-never-seen.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12
 
 ## Phases
 
@@ -21,17 +21,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 9 | Share and check | 5 | done |
 | 10 | Catch what frames catch | 5 | done |
 | 11 | Voices that fit | 5 | done |
-| 12 | Fewer warnings left | 5 | active |
-
-## Phase 11 — Voices that fit
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-voice-past-end](steps/phase-11/01-voice-past-end.md) | done | 8a2cc85 |
-| [02-overlap-sizes](steps/phase-11/02-overlap-sizes.md) | done (kept 0.5 s) | 721e697 |
-| [03-agent-eval-v3](steps/phase-11/03-agent-eval-v3.md) | done | 56830f6 |
-| [04-warnings-table](steps/phase-11/04-warnings-table.md) | done | 9f42fe7 |
-| [05-phase11-gate](steps/phase-11/05-phase11-gate.md) | done | 2a984c4 |
+| 12 | Fewer warnings left | 7 | done |
+| 13 | Silent mistakes | 4 | active |
 
 ## Phase 12 — Fewer warnings left
 
@@ -43,7 +34,16 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [03-voice-timing](steps/phase-12/03-voice-timing.md) | done | e54928b |
 | [03b-op-zero](steps/phase-12/03b-op-zero.md) | done | a9e6a07 |
 | [04-eval-v6](steps/phase-12/04-eval-v6.md) | done | 4fc3fac |
-| [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | pending | |
+| [05-phase12-gate](steps/phase-12/05-phase12-gate.md) | done | HASH |
+
+## Phase 13 — Silent mistakes
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-never-seen](steps/phase-13/01-never-seen.md) | pending | |
+| [02-say-after](steps/phase-13/02-say-after.md) | pending | |
+| [03-eval-v7](steps/phase-13/03-eval-v7.md) | pending | |
+| [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -55,6 +55,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-12/05-phase12-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-12.md, 0.13.0, phase-13 step files (never-seen, say-after, eval-v7, gate).
+- Next step will use: emptyPoster's level model (src/compile.js) for a per-shape check. Open: release (owner, last).
+
 ### phase-12/04-eval-v6 — done (4fc3fac)
 - What exists: evals/responses/*@v6 (4 models × 20), bench/EVAL.md and WARNINGS.md regenerated, NOTES v6, README eval paragraph (three silent traps, v6 72/80, total $8.11).
 - Result: v6 72 of 80 clean vs v5 re-scored 70; tokens 423 → 426 (noise). Spend $0.46. Left: none.
@@ -62,7 +66,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-12/03b-op-zero — done (a9e6a07)
 - What exists: compileOnce drops `op=0` from a shape that its own fade-in, show or pulse brings in, with a note (D-047). 100 shapes in 28 of 487 answers were invisible; empty-poster answers 5 → 4.
 - Gallery byte-identical. Left: none.
-
-### phase-12/03-voice-timing — done (e54928b)
-- What exists: `voiceTimes(r)` (src/compile.js, exported); `compile()` returns `voices` [{ln,t0,t1,part?}] part-local; CLI build, MCP build and check print `voice times: line 3 0.50–4.04 s · …` only when a voice warning fires.
-- AGENTS.md step 4 mentions it. Test in test/mcp.test.js. Left: none.

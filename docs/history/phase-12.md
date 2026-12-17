@@ -14,3 +14,7 @@
 - What exists: `switches()` in compile.js; author show/hide on one id → one opacity wrapper, last switch wins (D-046); parse marks part-made show/hide `part: true` (separate gate); emptyPoster uses the same model.
 - Result: empty-poster answers 9 → 5; the qwen countdown that was blank now plays 3-2-1-Go. Gallery byte-identical.
 - Open: `op=0` on a shape plus `fade 0..1` stays invisible (op multiplies; 2 gemini jingles). Candidate for a later step.
+
+### phase-12/03-voice-timing — done (e54928b)
+- What exists: `voiceTimes(r)` (src/compile.js, exported); `compile()` returns `voices` [{ln,t0,t1,part?}] part-local; CLI build, MCP build and check print `voice times: line 3 0.50–4.04 s · …` only when a voice warning fires.
+- AGENTS.md step 4 mentions it. Test in test/mcp.test.js. Left: none.

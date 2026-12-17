@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 — 2026-12-17 (Fewer warnings left)
 - Eval v6 (four models, 20 briefs, $0.46): 72 of 80 without warnings; earlier answers re-scored 414 → 420 of 474. evals/NOTES.md, bench/EVAL.md.
 - `op=0` on a shape that a `fade`, `show` or `pulse` brings in is dropped, with a note. `op=` multiplies with motions, so those shapes stayed hidden for the whole reel: 100 shapes in 28 of 487 saved answers.
 - A voice warning now comes with a `voice times:` line (CLI `build`, MCP `tinyreel_build` and `tinyreel_check`): each `say` line's real start and end after nudges, from its part's start inside a part. `compile()` returns `voices`.
