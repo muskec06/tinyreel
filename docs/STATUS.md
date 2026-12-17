@@ -85,7 +85,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-fast-mdct](steps/phase-62/01-fast-mdct.md) | done | 3904930 |
-| [02-sound-check](steps/phase-62/02-sound-check.md) | done | HASH |
+| [02-sound-check](steps/phase-62/02-sound-check.md) | done | d6b69c8 |
 | [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | pending | |
 
 ## Tried and rejected
@@ -98,7 +98,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-62/02-sound-check — done (HASH)
+### phase-62/02-sound-check — done (d6b69c8)
 - What exists: examples/sound-check.reel (10 s: drums, click/pop, notes, a Piper voice; sub lines say what to listen for), gallery SVG 150.9 KB, README gallery row, stills reference.
 - Decision: it is hand-written, so the bench counts it: eleven scenes, 7,664 vs 37,566 tokens, 4.9× (was 5.1× for ten); README and launch posts updated through readme-numbers.
 - Open: its MP4/JPG appear after the next CI media run. Left: none.
