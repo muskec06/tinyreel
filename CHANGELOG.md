@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- README overview and the Show HN post say what the file gives people without eyes and video sites (title and script, keyboard, `.vtt`, `--no-subs`).
 
 ## 0.50.0 — 2026-12-17 (Narration you can hear)
 - `tools/media.mjs` (Pages) reads each MP4's peak level and fails when a scene with voices peaks below −30 dB; media/index.json has `peakDb`.

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-50/01-first-screen](steps/phase-50/01-first-screen.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-50/02-phase50-gate](steps/phase-50/02-phase50-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49
 
 ## Phases
@@ -72,7 +72,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-first-screen](steps/phase-50/01-first-screen.md) | pending | |
+| [01-first-screen](steps/phase-50/01-first-screen.md) | done | HASH |
 | [02-phase50-gate](steps/phase-50/02-phase50-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -87,6 +87,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-50/01-first-screen — done (HASH)
+- What exists: README "Overview" has one new paragraph (screen readers get title and voice script, keyboard, .vtt beside every MP4 and from the playground, --no-subs); Show HN one sentence. No new numbers.
+- Next step will use: the phase-50 gate. Left: none.
+
 ### phase-49/02-phase49-gate — done (5fece32)
 - What exists: report docs/reports/2026-12-17-phase-49.md, 0.50.0, phase-50 step files (README first screen names captions, screen readers, keyboard, --no-subs; gate).
 - Next step will use: README "Overview" (line ~16-21), docs/launch/*.md feature lists, tools/readme-numbers.mjs. Left: none.
@@ -95,7 +99,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/media.mjs `peakDb` (ffmpeg volumedetect) per MP4, in the log line and media/index.json; a scene with voice tracks below −30 dB sets exit 1. Tried: hello −1.8 dB, banner −8.6 dB, a voice-only scene built without an engine −91 dB → failed.
 - Open: a silent voice under music or tones still peaks loud; the SVG checks (phase 47) cover that case.
 - Next step will use: the phase-49 gate. Left: none.
-
-### phase-48/02-phase48-gate — done (666773f)
-- What exists: report docs/reports/2026-12-17-phase-48.md, 0.49.0, phase-49 step files (MP4 loudness check in the Pages media step; gate).
-- Next step will use: tools/media.mjs (`run`, per-scene log line), ffmpeg volumedetect. Left: none.

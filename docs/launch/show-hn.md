@@ -12,6 +12,8 @@ Numbers (from `npm run bench`, o200k_base): ten hand-written scenes take 6,845 t
 
 Models: eight models each wrote 20 scenes from one-line briefs, given only that guide; 155 of 160 answers compile. The four I rerun on every prompt change give 74 of 80 answers with no warning at all. Sent back once with the compiler's messages, 11 of 11 failed or warned answers then compile and 9 have no warning; so write, check, fix once gives 78 of 80 clean answers. Agents edit a scene like code: in 56 of 56 requested changes the edit landed, with a median diff of 2 lines out and 2 in. A counter or a countdown is one line: `count n 0.4s..3.4s 3..1 pop`.
 
+The subtitles also leave as a `.vtt` beside every MP4, and screen readers get the scene's title and voice script.
+
 Limits: sound costs about 6 KB per second as text, so it is not a compression format; 16 kHz only; flat shapes.
 
 The codec idea comes from the Qwen-SVG report, which published no code; this is an independent Apache-2.0 implementation. Files you make are yours under any terms.

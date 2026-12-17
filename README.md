@@ -20,6 +20,8 @@ Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a p
 
 tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 7 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
 
+The file is also readable without eyes: screen readers get its title and voice script, and the player works from the keyboard. Every MP4 gets its subtitles beside it as a `.vtt` (the playground saves one too), and `--no-subs` leaves them out of the picture for sites that show captions themselves.
+
 ## One file for picture, motion, words and sound
 
 <a href="https://muskec06.github.io/tinyreel/media/code-to-video.mp4"><img src="https://muskec06.github.io/tinyreel/media/code-to-video.webp" width="100%" alt="Left: the hello scene's source, each line typed when it takes effect. Right: the scene playing."></a>
