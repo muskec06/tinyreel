@@ -133,3 +133,11 @@ test('mcp: a rebuild that drops most shapes or every voice says so', async () =>
     assert.equal(dropped(null, { shapes: 1, voices: 0 }, 'x'), '');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('note replay: fires on a drop, tells a run that grew back from one that ended small', async () => {
+  const { replay } = await import('../tools/note-replay.mjs');
+  const h = (shapes, voices = 1) => ({ shapes, voices, chars: 0 });
+  assert.deepEqual(replay([h(11), h(11), h(1, 0), h(2, 0)]), { fires: [2], endedSmall: true, grewBack: false });
+  assert.deepEqual(replay([h(4), h(2, 0), h(3), h(23)]), { fires: [1], endedSmall: false, grewBack: true });
+  assert.deepEqual(replay([h(2), h(4), h(7)]).fires, []);
+});
