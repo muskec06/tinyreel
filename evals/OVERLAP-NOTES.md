@@ -28,3 +28,9 @@ Against the browser counts above: 110 warned pairs, 106 of them also found in th
 pairs are not warned (76 % found), mostly where the estimate of a proportional font is short or a label sits just
 above another. No example or gallery scene warns. Clean answers after it: v6 71 → 67, v7 72 → 68, v8 73 → 66 of 80;
 long videos 29 → 27 of 30. bench/WARNINGS.md: covers-text in 52 answers.
+
+## Re-anchor (phase-28/01)
+`node tools/reanchor-count.mjs` (no model calls): every "icon covers text" warning in saved answers, with the text rewritten to `anchor=start` at the icon's right edge + 0.15 × its size (`anchor=end` before it when the icon is on the right) and the answer compiled again.
+- 106 such warnings in 58 answers; every covered text was centred (the default anchor). The icon is on the left in 104, on the right in 2.
+- Re-anchored, the warning goes away in all 106, with no new warning in 105, and the text stays inside its parent rect in 102 (96 %).
+- Ten answers rendered before and after at their poster frame: in eight the fixed frame is plainly what the author meant ("✓ Welcome back", "☁ Uploading", "✕ Incorrect password", a lock beside the password dots); in two the pair is not on screen at the poster. In comparison tables the tool fixed one row per run, leaving its siblings covered: a compiler fix must take every pair.
