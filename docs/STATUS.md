@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-19/02-overlap-warning](steps/phase-19/02-overlap-warning.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-19/03-phase19-gate](steps/phase-19/03-phase19-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 
 ## Phases
@@ -43,7 +43,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | ca1b97f |
-| [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | pending | |
+| [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | done | HASH |
 | [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -57,6 +57,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-19/02-overlap-warning — done (HASH)
+- What exists: src/compile.js `coverText()` (D-053), test, warning kind covers-text in tools/warning-counts.mjs, README sentences checked by readme-numbers (long videos clean, covers-text count).
+- Result: 106 of 110 warned pairs confirmed by the browser count, 76 % of browser pairs found; no example warns. Clean answers: v8 66/80, long 27/30.
+- Compare script: compile each answer and match warnings to `overlap-count --json` pairs (kept in OVERLAP-NOTES.md as numbers only). Left: none.
+
 ### phase-19/01-overlap-count — done (ca1b97f)
 - What exists: tools/overlap-count.mjs (browser, `--min`, `--json`; boxes per line, typed text after typing), evals/OVERLAP-NOTES.md.
 - Result: 140 pairs in 62/752 scenes, none in examples; 17 of 20 sampled pairs are mistakes (icons at a row's left on centred text, number badges on titles, crossfading labels).
@@ -66,9 +71,4 @@ States: pending · partial · done · skipped · deferred
 ### phase-18/03-phase18-gate — done (d4fd634)
 - What exists: report docs/reports/2026-12-17-phase-18.md, 0.19.0, phase-19 step files (overlap count, warning if right, gate).
 - Next step will use: src/compile.js `textLines`, `showing()` and the off-frame warning; tools/poster-stills.mjs; evals/responses*/.
-- Left: none.
-
-### phase-18/02-newest-run — done (d2dd48f)
-- What exists: tools/models-page.mjs `TAG = 'v8'`, docs/MODELS.md on v8 (77 stills, looked at a sample), README "71 (v6), 72 (v7) and 73 (v8)" checked by readme-numbers.
-- Seen in stills: icons laid over text in a few answers (an ✕ on "Invalid password", a logo on "PYTHON"); no warning covers overlapping shapes and text.
 - Left: none.

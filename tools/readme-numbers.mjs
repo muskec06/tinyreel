@@ -114,6 +114,8 @@ export function numbers() {
     ['several colors', `several \`color\` lines on one shape, where the last one won (${p.colors})`],
     ['never-seen answers', `a shape that never shows is a warning (${/\| never-seen \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers left)`],
     ['edit eval', (() => { const m = /\| All answers[^\n]*\n[^\n]*\n\| (\d+) \| (\d+) \| (\d+) \/ (\d+) \|/.exec(read('bench/EDIT.md')); return `${m[2]} of ${m[1]} changes landed; the median edit took out ${m[4]} lines and put in ${m[3]}`; })()],
+    ['long videos clean', (() => { const t = read('bench/EVAL.md'), s = t.slice(t.indexOf('## Long videos in parts')), five = ['anthropic--claude-haiku-5.5', 'anthropic--claude-sonnet-5.5', 'anthropic--claude-opus-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash']; return `${five.reduce((n, m) => n + +new RegExp(`\\| ${m} \\| [^|]+ \\| \\d+ \\| (\\d+) \\|`).exec(s)[1], 0)} of 30 without warnings`; })()],
+    ['covers-text answers', `An icon or text laid over other text is a warning too (${/\| covers-text \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers`],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
   ];
 }

@@ -132,6 +132,68 @@ function neverSeen(ast, S, warnings, shown, chains) {
   }
 }
 
+/**
+ * Warn when an icon or a text covers part of another text while both show (D-053). Boxes are estimated where each
+ * shape rests (its place plus its and its parents' move offsets), per line for code, and a pair counts
+ * when it covers at least a fifth of the smaller box. Checked on a 0.25 s grid and just after every motion edge;
+ * one warning per covered text. Text drawn inside the other (`in=`) is meant to sit on it and is not a pair.
+ */
+function coverText(ast, S, warnings, shown) {
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
+  // moves add up and each holds its end, so a shape rests at its place plus the sum of its (and its parents') `to`
+  const rest = {};
+  for (const m of ast.motions) if (m.kind === 'move' && m.kw.to) { try { const [dx, dy] = pair(m.kw.to, m.ln), r = (rest[m.id] ||= [0, 0]); r[0] += dx; r[1] += dy; } catch { rest[m.id] = [NaN, NaN]; } }
+  const shift = (o, d = 0) => { const r = rest[o.id] || [0, 0], p = o.kw.in && byId[o.kw.in] && d < 20 ? shift(byId[o.kw.in], d + 1) : [0, 0]; return [r[0] + p[0], r[1] + p[1]]; };
+  // and only once its last move (or a parent's) has ended: before that it is somewhere on the way
+  const ends = {};
+  for (const m of ast.motions) if (m.kind === 'move') { const e = parseFloat(String(m.args[0] ?? '').split('..').pop()); if (e >= 0) ends[m.id] = Math.max(ends[m.id] ?? 0, e); }
+  const settled = (o, d = 0) => Math.max(ends[o.id] ?? 0, o.kw.in && byId[o.kw.in] && d < 20 ? settled(byId[o.kw.in], d + 1) : 0);
+  const under = (o, p, d = 0) => !!o.kw.in && d < 20 && (o.kw.in === p || (byId[o.kw.in] && under(byId[o.kw.in], p, d + 1)));
+  const boxes = {};
+  ast.objects.forEach((o, i) => {
+    const [ox, oy] = shift(o);
+    if (!Number.isFinite(ox + oy)) return;
+    try {
+      if (o.kind === 'icon') { const [X, Y] = pair(o.args[0], o.ln), r = num(o.kw.size ?? 48, o.ln) * 0.42; boxes[o.id] = { i, o, at: settled(o), text: false, rs: [[X + ox - r, Y + oy - r, X + ox + r, Y + oy + r]] }; }
+      else if (o.kind === 'text' || o.kind === 'code') {
+        const L = textLines(o), rs = [];
+        L.lines.forEach((l, k) => { if (l.trim()) rs.push([L.x[k] + ox, L.y[k] + oy - L.size * 0.72, L.x[k] + ox + L.w[k], L.y[k] + oy + L.size * 0.22]); });
+        if (rs.length) boxes[o.id] = { i, o, at: settled(o), text: true, rs };
+      }
+    } catch { /* a bad geometry is reported elsewhere */ }
+  });
+  const list = Object.values(boxes);
+  if (list.length < 2) return;
+  const share = (a, b) => {
+    let best = 0;
+    for (const p of a.rs) for (const q of b.rs) {
+      const w = Math.min(p[2], q[2]) - Math.max(p[0], q[0]), h = Math.min(p[3], q[3]) - Math.max(p[1], q[1]);
+      if (w > 0 && h > 0) best = Math.max(best, (w * h) / Math.min((p[2] - p[0]) * (p[3] - p[1]), (q[2] - q[0]) * (q[3] - q[1])));
+    }
+    return best;
+  };
+  const pairs = [];
+  for (const b of list) if (b.text) for (const c of list) {
+    if (c === b || (c.text && c.i > b.i) || under(b.o, c.o.id) || under(c.o, b.o.id)) continue;
+    if (share(b, c) >= 0.2) pairs.push([c, b]);
+  }
+  if (!pairs.length) return;
+  const times = new Set();
+  for (let i = 1; i * 0.25 < S.dur; i++) times.add(i * 0.25);
+  for (const m of ast.motions) for (const x of String(m.args[0] ?? '').split('..')) { const v = parseFloat(x); if (v >= 0 && v < S.dur) times.add(+(v + 0.01).toFixed(2)); }
+  const sorted = [...times].sort((x, y) => x - y), done = new Set();
+  for (const t of sorted) {
+    const lv = shown(t);
+    for (const [c, b] of pairs) {
+      const key = c.text ? [c.o.id, b.o.id].sort().join() : b.o.id;
+      if (done.has(key) || t < c.at || t < b.at || lv[c.i] <= 0.5 || lv[b.i] <= 0.5) continue;
+      done.add(key);
+      const hint = c.text ? 'both show at once; hide one first or move it' : b.o.kind === 'text' && (b.o.kw.anchor ?? 'middle') === 'middle' ? 'text is centred on x: anchor=start after the icon, or move one' : 'move one of them';
+      warnings.push(`line ${c.o.ln}: ${c.o.kind} "${c.o.id}" covers ${b.o.kind} "${b.o.id}" (line ${b.o.ln}) at ${+t.toFixed(2)}s; ${hint}`);
+    }
+  }
+}
+
 /** Rough luminance 0..1 of #rgb / #rrggbb, so dark colours are not drawn on a dark panel. */
 const lum = (c) => { const h = c.length < 6 ? c.slice(1, 4).replace(/./g, '$&$&') : c.slice(1, 7); return (0.3 * parseInt(h.slice(0, 2), 16) + 0.59 * parseInt(h.slice(2, 4), 16) + 0.11 * parseInt(h.slice(4, 6), 16)) / 255; };
 
@@ -462,6 +524,7 @@ async function compileOnce(src, opts = {}) {
   offFrame(ast, S, warnings, notes);
   const shown = showing(ast, chains);
   if (emptyPoster(ast, S, warnings, notes, shown)) neverSeen(ast, S, warnings, shown, chains);
+  coverText(ast, S, warnings, shown);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
     if (m.kind === 'type') {

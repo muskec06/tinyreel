@@ -18,3 +18,13 @@ than half visible. Typed text counts once its typing ends. Subtitles are not sce
 So 17 of 20 found pairs (85 %) are mistakes a person would fix. The common shape: an icon placed at the left of a
 row whose text is centred on the same x (`text` defaults to `anchor=middle`), and crossfades of two labels in one place.
 Step 02 may add a warning.
+
+## The warning (phase-19/02)
+The compiler now warns `icon "x" covers text "msg" (line 4) at 1s; text is centred on x: anchor=start after the icon, or
+move one` (D-053). It estimates boxes from the source (no browser): where each shape rests (place plus the sum of its
+and its parents' move offsets), only once their moves have ended, per line for code, a fifth of the smaller box, both
+more than half visible, one warning per covered text; text inside the other (`in=`) is meant to sit on it.
+Against the browser counts above: 110 warned pairs, 106 of them also found in the browser (96 %); 33 of the 139 browser
+pairs are not warned (76 % found), mostly where the estimate of a proportional font is short or a label sits just
+above another. No example or gallery scene warns. Clean answers after it: v6 71 → 67, v7 72 → 68, v8 73 → 66 of 80;
+long videos 29 → 27 of 30. bench/WARNINGS.md: covers-text in 52 answers.

@@ -240,3 +240,16 @@ test('lint: true skips audio encoding but keeps warnings, notes and track length
   assert.deepEqual(b.svg.match(/frames="\d+"/g), a.svg.match(/frames="\d+"/g));
   assert.ok(b.stats.audioBytes < a.stats.audioBytes);
 });
+
+test('an icon or text on top of another text while both show is a warning; text on its own panel is not', async () => {
+  const w = async (src) => (await compile(src, { voice: null })).warnings.filter((x) => /covers/.test(x));
+  const icon = await w('reel 400x200 2s\nicon x 150,100 x size=32\ntext msg 200,108 "Invalid password" size=20');
+  assert.equal(icon.length, 1);
+  assert.match(icon[0], /line 2: icon "x" covers text "msg" \(line 3\) at 0\.25s; text is centred on x: anchor=start/);
+  assert.deepEqual(await w('reel 400x200 2s\nicon x 150,100 x size=32\ntext msg 180,108 "Invalid password" size=20 anchor=start'), []);
+  const swap = 'reel 400x200 4s\ntext a 200,100 "80%" size=20\ntext b 200,100 "90%" size=20\n';
+  assert.equal((await w(swap + 'fade b 1s..2s')).length, 1, 'b fades in while a still shows');
+  assert.deepEqual(await w(swap + 'hide a 1s\nshow b 1s'), [], 'one replaces the other');
+  assert.deepEqual(await w('reel 400x200 2s\nrect btn 100,80 200x40\ntext l 200,106 "Go" in=btn\ntext m 200,106 "Go" in=l'), [], 'nested text is meant');
+  assert.deepEqual(await w('reel 400x200 2s\nicon x 150,100 x size=32\ntext msg 200,108 "Invalid password" size=20\nmove msg 0s..0.5s to=0,60'), [], 'moved away at rest');
+});

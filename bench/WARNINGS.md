@@ -10,4 +10,5 @@
 | voice-late | 5 | 0.6 % |
 | second-color | 0 | 0.0 % |
 | never-seen | 4 | 0.5 % |
+| covers-text | 52 | 6.7 % |
 | other | 0 | 0.0 % |

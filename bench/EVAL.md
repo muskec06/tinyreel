@@ -10,36 +10,36 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
 | anthropic--claude-haiku-5.5@v7 | 20/20 | 20 | 19 | 304 | 0.05 | $0.020 |
-| anthropic--claude-haiku-5.5@v8 | 20/20 | 19 | 18 | 315 | 0.05 | $0.020 |
-| anthropic--claude-opus-5.5 | 20/20 | 20 | 15 | 699 | 0.3 | $0.758 |
-| anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 19 | 694 | 0.05 | $0.759 |
-| anthropic--claude-sonnet-5.5 | 20/20 | 20 | 17 | 530 | 0.2 | $0.366 |
-| anthropic--claude-sonnet-5.5@v2 | 20/20 | 20 | 20 | 543 | 0 | $0.383 |
+| anthropic--claude-haiku-5.5@v8 | 20/20 | 19 | 17 | 315 | 0.1 | $0.020 |
+| anthropic--claude-opus-5.5 | 20/20 | 20 | 14 | 699 | 0.7 | $0.758 |
+| anthropic--claude-opus-5.5@v2 | 20/20 | 20 | 16 | 694 | 0.5 | $0.759 |
+| anthropic--claude-sonnet-5.5 | 20/20 | 20 | 15 | 530 | 0.3 | $0.366 |
+| anthropic--claude-sonnet-5.5@v2 | 20/20 | 20 | 19 | 543 | 0.05 | $0.383 |
 | deepseek--deepseek-v4.1-flash | 20/20 | 19 | 15 | 506 | 0.3 | $0.035 |
-| deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 17 | 398 | 0 | $0.034 |
+| deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 16 | 398 | 0.5 | $0.034 |
 | deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
-| google--gemini-3.8-flash | 20/20 | 20 | 17 | 629 | 0.25 | $0.336 |
-| google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
-| google--gemini-3.8-flash@v3 | 20/20 | 20 | 18 | 678 | 0.1 | $0.319 |
-| google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.25 | $0.285 |
-| google--gemini-3.8-flash@v6 | 20/20 | 19 | 15 | 695 | 0.25 | $0.291 |
-| google--gemini-3.8-flash@v7 | 20/20 | 19 | 16 | 691 | 0.25 | $0.275 |
-| google--gemini-3.8-flash@v8 | 20/20 | 20 | 18 | 673 | 0.25 | $0.270 |
-| meta-llama--llama-4-maverick | 20/20 | 18 | 15 | 220 | 0.3 | $0.010 |
-| meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 12 | 209 | 0.8 | $0.009 |
+| google--gemini-3.8-flash | 20/20 | 20 | 14 | 629 | 0.6 | $0.336 |
+| google--gemini-3.8-flash@v2 | 20/20 | 20 | 13 | 690 | 0.7 | $0.286 |
+| google--gemini-3.8-flash@v3 | 20/20 | 20 | 14 | 678 | 0.7 | $0.319 |
+| google--gemini-3.8-flash@v5 | 20/20 | 19 | 12 | 709 | 0.7 | $0.285 |
+| google--gemini-3.8-flash@v6 | 20/20 | 19 | 12 | 695 | 0.5 | $0.291 |
+| google--gemini-3.8-flash@v7 | 20/20 | 19 | 13 | 691 | 0.55 | $0.275 |
+| google--gemini-3.8-flash@v8 | 20/20 | 20 | 14 | 673 | 0.7 | $0.270 |
+| meta-llama--llama-4-maverick | 20/20 | 18 | 14 | 220 | 0.35 | $0.010 |
+| meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 11 | 209 | 0.85 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
-| openai--gpt-6.2-sol | 20/20 | 20 | 18 | 387 | 0.1 | $0.086 |
-| openai--gpt-6.2-sol@v2 | 20/20 | 20 | 18 | 416 | 0.1 | $0.094 |
-| openai--gpt-6.2-sol@v5 | 20/20 | 20 | 19 | 370 | 0.05 | $0.086 |
+| openai--gpt-6.2-sol | 20/20 | 20 | 16 | 387 | 0.2 | $0.086 |
+| openai--gpt-6.2-sol@v2 | 20/20 | 20 | 16 | 416 | 0.25 | $0.094 |
+| openai--gpt-6.2-sol@v5 | 20/20 | 20 | 17 | 370 | 0.25 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
-| openai--gpt-6.2-sol@v7 | 20/20 | 20 | 19 | 362 | 0.05 | $0.082 |
-| openai--gpt-6.2-sol@v8 | 20/20 | 20 | 19 | 386 | 0.1 | $0.085 |
+| openai--gpt-6.2-sol@v7 | 20/20 | 20 | 18 | 362 | 0.1 | $0.082 |
+| openai--gpt-6.2-sol@v8 | 20/20 | 20 | 17 | 386 | 0.2 | $0.085 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
-| qwen--qwen3.8-flash@v2 | 20/20 | 15 | 15 | 227 | 0 | $0.052 |
+| qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
-| qwen--qwen3.8-flash@v5 | 19/20 | 18 | 16 | 314 | 0.11 | $0.065 |
-| qwen--qwen3.8-flash@v6 | 19/20 | 17 | 17 | 314 | 0 | $0.061 |
+| qwen--qwen3.8-flash@v5 | 19/20 | 18 | 15 | 314 | 0.16 | $0.065 |
+| qwen--qwen3.8-flash@v6 | 19/20 | 17 | 16 | 314 | 0.16 | $0.061 |
 | qwen--qwen3.8-flash@v7 | 20/20 | 19 | 18 | 367 | 0.1 | $0.064 |
 | qwen--qwen3.8-flash@v8 | 20/20 | 18 | 18 | 333 | 0 | $0.062 |
 
@@ -52,7 +52,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5 | 6/6 | 6 | 6 | 921 | 0 | $0.013 |
 | anthropic--claude-opus-5.5 | 6/6 | 6 | 6 | 2039 | 0 | $0.529 |
 | anthropic--claude-sonnet-5.5 | 6/6 | 6 | 5 | 2078 | 0.17 | $0.443 |
-| google--gemini-3.8-flash | 6/6 | 6 | 5 | 2368 | 0.33 | $0.175 |
+| google--gemini-3.8-flash | 6/6 | 6 | 4 | 2368 | 0.5 | $0.175 |
 | openai--gpt-6.2-sol | 6/6 | 6 | 6 | 1693 | 0 | $0.114 |
 | qwen--qwen3.8-flash | 6/6 | 1 | 1 | 308 | 0 | $0.044 |
 
@@ -100,6 +100,13 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 ### Voice overlaps by size (phase-11/02)
 80 overlaps over 0.5 s in 52 saved answers (estimated lengths): 25 up to 0.75 s, 43 up to 1 s, 61 up to 1.5 s, 19 larger. Read in context, the 0.5–0.8 s cases are mostly voices timed to the picture (one bar per second with a pop on each, a step per card): moving one by 0.6 s would push every later line too and lose the sync, so the compiler keeps the 0.5 s limit and warns above it (D-043).
 
+## v8 (phase-18/01): the prompt after phase 17
+Same four models and 20 briefs, temperature 0, 16,000 tokens, $0.44. The prompt gained `trend=` on charts and lost three table words ("SVG path data", "polygon", "small picture").
+- 77 of 80 compile, 73 without warnings (v7: 78 and 72). Mean .reel tokens per scene 427 (v7: 431).
+- Not compiling: Qwen 3.8 Flash ran out of its 16,000 tokens while thinking twice (no scene, or one cut off mid-line), Claude Haiku 5.5 faded an id it never made ("u"). Gemini's `steps` answer first came back cut off by a provider error (no usage, finish "error"); it was asked again, as with earlier provider failures.
+- Warnings: voice overlaps only (5 answers), the kind the compiler names a fix for and agents fix in one rebuild (bench/AGENT.md).
+- The trimmed cells: answers using `path` 8 (v7: 10), `poly` 0 (1), `image` 0 (0). Two answers draw a chart, as in v7; neither used `trend=` (neither brief asks for a trend line).
+- Every saved scene opens in a browser (tools/svg-check.mjs: 814 of 814).
 
 ## First problem per answer
 
@@ -110,15 +117,23 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - anthropic--claude-haiku-5.5@v7/steps: line 30: voice starts at 5.70s while line 21 speaks until 6.75s; move it to 7.0s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v8/request: line 18: no object "u"
 - anthropic--claude-haiku-5.5@v8/steps: line 31: voice starts at 5.50s while line 30 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v8/error: line 3: icon "warn" covers text "msg" (line 4) at 0.93s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-opus-5.5/ohm: line 119: voice starts at 10.40s while line 118 speaks until 11.22s; move it to 11.4s or later (or write say +0.2s)
-- anthropic--claude-opus-5.5/login: line 64: voice starts at 3.60s while line 59 speaks until 4.65s; move it to 4.8s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/login: line 26: icon "ticon" covers text "tt" (line 27) at 3.71s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-opus-5.5/request: line 81: voice starts at 5.00s while line 56 speaks until 5.73s; move it to 5.9s or later (or write say +0.2s)
-- anthropic--claude-opus-5.5/compare: line 52: voice starts at 3.70s while line 40 speaks until 5.12s; move it to 5.3s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/compare: line 10: icon "aI1" covers text "aF1" (line 11) at 0.91s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-opus-5.5/timeline: line 50: voice starts at 3.60s while line 49 speaks until 4.38s; move it to 4.6s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5/error: line 14: icon "xi" covers text "msg" (line 15) at 1.81s; text is centred on x: anchor=start after the icon, or move one
+- anthropic--claude-opus-5.5@v2/progress: line 5: icon "up" covers text "label" (line 6) at 0.5s; text is centred on x: anchor=start after the icon, or move one
+- anthropic--claude-opus-5.5@v2/compare: line 10: icon "aI1" covers text "aF1" (line 11) at 1.21s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-opus-5.5@v2/timeline: line 54: voice starts at 4.70s while line 45 speaks until 5.36s; move it to 5.6s or later (or write say +0.2s)
+- anthropic--claude-opus-5.5@v2/error: line 6: icon "ic" covers text "title" (line 7) at 1.43s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-sonnet-5.5/bars: line 49: voice starts at 2.40s while line 48 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- anthropic--claude-sonnet-5.5/login: line 17: icon "toasticon" covers text "toastt" (line 18) at 3.91s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-sonnet-5.5/request: line 57: voice starts at 3.60s while line 56 speaks until 4.59s; move it to 4.8s or later (or write say +0.2s)
 - anthropic--claude-sonnet-5.5/compare: line 39: voice starts at 5.20s while line 38 speaks until 6.10s; move it to 6.3s or later (or write say +0.2s)
+- anthropic--claude-sonnet-5.5/error: line 3: icon "ic" covers text "title" (line 4) at 1.71s; text is centred on x: anchor=start after the icon, or move one
+- anthropic--claude-sonnet-5.5@v2/error: line 3: icon "err" covers text "title" (line 4) at 1.43s; text is centred on x: anchor=start after the icon, or move one
 - deepseek--deepseek-v4.1-flash/ohm: no reel line in the answer
 - deepseek--deepseek-v4.1-flash/request: line 55: voice starts at 3.60s while line 54 speaks until 4.65s; move it to 4.8s or later (or write say +0.2s)
 - deepseek--deepseek-v4.1-flash/steps: line 55: voice starts at 1.80s while line 54 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
@@ -127,39 +142,63 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - deepseek--deepseek-v4.1-flash@v2/traffic: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v2/ohm: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v2/request: no reel line in the answer
+- deepseek--deepseek-v4.1-flash@v2/progress: line 6: text "p0" covers text "p1" (line 7) at 0.25s; both show at once; hide one first or move it
 - deepseek--deepseek-v4.1-flash@v3/bars: no reel line in the answer
 - deepseek--deepseek-v4.1-flash@v3/ohm: no reel line in the answer
+- google--gemini-3.8-flash/login: line 27: icon "toast_chk" covers text "toast_msg" (line 28) at 2.81s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash/request: line 37: voice starts at 2.60s while line 30 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash/steps: line 43: voice starts at 5.00s while line 30 speaks until 5.67s; move it to 5.9s or later (or write say +0.2s)
+- google--gemini-3.8-flash/compare: line 12: icon "icA1" covers text "txA1" (line 13) at 0.91s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash/error: line 10: icon "lock_ico" covers text "dots" (line 11) at 1.69s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
+- google--gemini-3.8-flash@v2/login: line 46: icon "chk" covers text "toast_t" (line 47) at 2.41s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
-- google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v2/code: line 12: icon "out_icon" covers text "out_val" (line 13) at 3.91s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v2/compare: line 17: icon "check_a1" covers text "feat_a1" (line 18) at 1.11s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v2/timeline: line 71: voice starts at 2.50s while line 70 speaks until 3.52s; move it to 3.7s or later (or write say +0.2s)
-- google--gemini-3.8-flash@v3/login: line 60: voice starts at 3.00s while line 59 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v2/error: line 10: icon "lock" covers text "pwd" (line 11) at 1.41s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v3/login: line 22: icon "toast_ico" covers text "toast_txt" (line 23) at 2.91s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v3/code: line 16: icon "prompt" covers text "out" (line 17) at 4.5s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v3/steps: line 43: voice starts at 5.40s while line 38 speaks until 6.03s; move it to 6.2s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v3/progress: line 9: icon "ic_upload" covers text "txt_upload" (line 15) at 0.61s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v3/compare: line 13: icon "chkA1" covers text "featA1" (line 14) at 0.81s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v3/error: line 5: icon "lock_icon" covers text "title" (line 6) at 1.41s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v5/hello: line 2: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v5/login: line 51: icon "toast_ic" covers text "toast_title" (line 52) at 2.5s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"
-- google--gemini-3.8-flash@v5/compare: line 64: voice starts at 4.80s while line 62 speaks until 6.14s; move it to 6.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v5/compare: line 28: icon "chkA1" covers text "featA1" (line 29) at 0.81s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v5/timeline: line 60: voice starts at 2.50s while line 57 speaks until 3.52s; move it to 3.7s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v5/error: line 8: icon "err_icn" covers text "err_txt" (line 9) at 1.21s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v6/ohm: line 63: expected an x,y pair, got "0=-30"
+- google--gemini-3.8-flash@v6/login: line 7: icon "user_ic" covers text "input_val" (line 8) at 0.5s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v6/request: line 69: voice starts at 2.80s while line 65 speaks until 3.98s; move it to 4.2s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v6/steps: line 45: voice starts at 4.00s while line 32 speaks until 4.95s; move it to 5.1s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v6/progress: line 5: icon "up_cloud" covers text "status_up" (line 9) at 0.5s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v6/timeline: line 52: voice starts at 2.80s while line 35 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v6/error: line 6: icon "lock-icon" covers text "dots" (line 7) at 1.41s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v6/outro: line 3: "glow" is never visible: op=0.1 multiplies its fades (up to 0.12), so it shows at most 1.2 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v7/ohm: line 93: voice starts at 3.30s while line 91 speaks until 4.66s; move it to 4.9s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v7/login: line 28: icon "toast_chk" covers text "toast_txt" (line 29) at 2.5s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v7/request: line 77: voice starts at 4.60s while line 73 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v7/bilingual: line 11: text "t1_code" covers text "t1_text" (line 12) at 1.71s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v7/progress: line 9: icon "up_icon" covers text "status" (line 13) at 0.61s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v7/compare: line 20: fade needs an id and a time
 - google--gemini-3.8-flash@v7/timeline: line 65: voice starts at 2.80s while line 64 speaks until 4.14s; move it to 4.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v8/ohm: line 89: voice starts at 6.60s while line 86 speaks until 7.60s; move it to 7.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v8/login: line 32: icon "toast_ic" covers text "toast_txt" (line 33) at 2.5s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v8/request: line 53: voice starts at 2.80s while line 49 speaks until 4.14s; move it to 4.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v8/code: line 21: text "prompt" covers text "out" (line 22) at 5.21s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v8/compare: line 14: icon "iA1" covers text "tA1" (line 15) at 0.61s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v8/error: line 14: icon "err_ico" covers text "err_txt" (line 15) at 1.43s; text is centred on x: anchor=start after the icon, or move one
 - meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
 - meta-llama--llama-4-maverick/request: line 23: voice starts at 2.20s while line 16 speaks until 2.80s; move it to 3.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/code: line 4: voice ends at 7.62s, after the reel (6s)
+- meta-llama--llama-4-maverick/steps: line 15: text "num3" covers text "t3" (line 16) at 4s; both show at once; hide one first or move it
 - meta-llama--llama-4-maverick@v2/countdown: line 4: duplicate id "count"
 - meta-llama--llama-4-maverick@v2/bars: line 20: voice starts at 1.60s while line 19 speaks until 3.68s; move it to 3.9s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/ohm: line 51: voice starts at 2.50s while line 50 speaks until 4.02s; move it to 4.2s or later (or write say +0.2s)
@@ -168,6 +207,7 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - meta-llama--llama-4-maverick@v2/steps: line 25: voice starts at 1.30s while line 24 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/compare: line 3: duplicate id "a"
 - meta-llama--llama-4-maverick@v2/timeline: line 17: voice starts at 1.80s while line 12 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
+- meta-llama--llama-4-maverick@v2/outro: line 5: icon "arrow" covers text "subscribe" (line 4) at 0.5s; text is centred on x: anchor=start after the icon, or move one
 - meta-llama--llama-4-maverick@v3/countdown: line 5: duplicate id "count"
 - meta-llama--llama-4-maverick@v3/bars: line 17: voice starts at 2.00s while line 15 speaks until 2.74s; move it to 2.9s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/ohm: line 87: voice starts at 2.00s while line 86 speaks until 4.50s; move it to 4.7s or later (or write say +0.2s)
@@ -179,19 +219,29 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - meta-llama--llama-4-maverick@v3/timeline: line 13: voice starts at 1.60s while line 10 speaks until 2.14s; move it to 2.3s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/outro: line 2: bad number ""
 - openai--gpt-6.2-sol/ohm: line 42: voice starts at 6.80s while line 41 speaks until 7.89s; move it to 8.1s or later (or write say +0.2s)
+- openai--gpt-6.2-sol/login: line 11: icon "tick" covers text "greeting" (line 12) at 1.95s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol/request: line 44: voice starts at 4.20s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol/error: line 4: text "mark" covers text "message" (line 5) at 1.11s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v2/login: line 3: text "title" covers text "welcome" (line 11) at 2.21s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v2/error: line 4: text "mark" covers text "message" (line 5) at 0.97s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v5/login: line 17: icon "tick" covers text "message" (line 18) at 2.36s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v5/steps: line 6: text "num1" covers text "title1" (line 7) at 1s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v6/request: line 44: voice starts at 4.00s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v7/login: line 4: icon "lockMark" covers text "toastText" (line 13) at 2.09s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol@v7/request: line 43: voice starts at 6.00s while line 42 speaks until 7.06s; move it to 7.3s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v8/login: line 22: icon "checkmark" covers text "welcome" (line 23) at 2.53s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol@v8/request: line 43: voice starts at 2.65s while line 42 speaks until 3.43s; move it to 3.6s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v8/error: line 3: icon "mark" covers text "message" (line 4) at 1.19s; text is centred on x: anchor=start after the icon, or move one
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer
+- qwen--qwen3.8-flash@v2/steps: line 9: text "num1" covers text "title1" (line 10) at 0.81s; both show at once; hide one first or move it
 - qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
 - qwen--qwen3.8-flash@v4/ohm: no reel line in the answer
@@ -199,13 +249,16 @@ Voices past the end in saved answers (estimated lengths): 49 answers; overshoot 
 - qwen--qwen3.8-flash@v5/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v5/login: line 31: voice starts at 3.25s while line 28 speaks until 3.77s; move it to 4.0s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v5/request: line 40: voice starts at 4.30s while line 39 speaks until 4.95s; move it to 5.1s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v5/error: line 3: icon "alert" covers text "msg" (line 4) at 1.21s; text is centred on x: anchor=start after the icon, or move one
 - qwen--qwen3.8-flash@v6/bars: no reel line in the answer
 - qwen--qwen3.8-flash@v6/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v6/steps: line 4: text "num1" covers text "s1" (line 6) at 0.91s; both show at once; hide one first or move it
 - qwen--qwen3.8-flash@v7/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v7/steps: line 34: voice starts at 2.10s while line 33 speaks until 2.70s; move it to 2.9s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v8/ohm: line 26: fade needs an id and a time
 - qwen--qwen3.8-flash@v8/steps: no reel line in the answer
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- long: google--gemini-3.8-flash/photosynthesis: line 110: text "wt1" covers text "wt2" (line 111) at 17.81s; both show at once; hide one first or move it (in part "roots", which starts at 10s)
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer
