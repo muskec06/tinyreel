@@ -35,7 +35,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-edit-judge](steps/phase-17/01-edit-judge.md) | done | 301251f |
 | [02-follow-fix](steps/phase-17/02-follow-fix.md) | done | 98318d4 |
-| [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | done | HASH |
+| [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | done | b932432 |
 
 ## Phase 18 — Today's prompt, measured
 
@@ -56,7 +56,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-17/03-phase17-gate — done (HASH)
+### phase-17/03-phase17-gate — done (b932432)
 - What exists: report docs/reports/2026-12-17-phase-17.md, 0.18.0, phase-18 step files (eval v8, pages on v8, gate).
 - Next step will use: tools/eval.mjs `--live --tag v8`, tools/warning-counts.mjs, tools/svg-check.mjs, tools/models-page.mjs `TAG`.
 - Left: none.
