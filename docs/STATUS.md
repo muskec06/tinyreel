@@ -76,7 +76,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-fidelity](steps/phase-53/01-voice-fidelity.md) | done | a5b818e |
-| [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | done | HASH |
+| [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | done | 38ed5bd |
 | [03-phase53-gate](steps/phase-53/03-phase53-gate.md) | pending | |
 
 ## Tried and rejected
@@ -89,7 +89,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-53/02-voice-noise-every-frame — done (HASH)
+### phase-53/02-voice-noise-every-frame — done (38ed5bd)
 - What exists: explainer reels regenerated from the new hello voice (tools/explainers.mjs), stills updated. Compile encodes say tracks with `knot: 1` (noise level every frame); tools/build-gallery.mjs `TINYREEL_REVOICE=1` speaks every line again; gallery re-voiced with Piper (en LJSpeech, de Thorsten) and espeak-ng (tr); a plain rebuild is byte-identical. bench/VOICE-FIDELITY.md "as built": band error 3.1 dB, pauses −49 → −47 dBFS; bench/QUALITY.md voice row uses knot 1; README/Show HN "about 9 KB per second" (was 6; checked by readme-numbers).
 - Listen: out/listen/hello-original.wav vs hello-before.wav vs hello-as-built.wav (not committed).
 - Next step will use: the phase-53 gate. Open: more coefficients (k96: SNR 14.7 dB) is the next fidelity lever, measured but not chosen. Left: none.
