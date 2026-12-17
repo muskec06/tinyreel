@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.29.0 — 2026-12-17 (Icons beside words)
 - Compiler: an icon laid on a centred text puts the text beside it (`anchor=start` after the icon, or `end` before it) with a note, when both are still and it fits; covers-text answers 78 → 42 (D-062).
 
 ## 0.28.0 — 2026-12-17 (Countdowns in one line)

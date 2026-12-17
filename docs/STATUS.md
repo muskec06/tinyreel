@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-28/03-phase28-gate](steps/phase-28/03-phase28-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+**Next step:** [phase-29/01-covers-causes](steps/phase-29/01-covers-causes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28
 
 ## Phases
 
@@ -37,15 +37,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 25 | Counting, measured | 3 | done |
 | 26 | Voices that wait their turn | 3 | done |
 | 27 | Countdowns in one line | 3 | done |
-| 28 | Icons beside words | 3 | active |
-
-## Phase 27 — Countdowns in one line
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | done | 99810f0 |
-| [02-count-pop](steps/phase-27/02-count-pop.md) | done | c601090 |
-| [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | done | 156564a |
+| 28 | Icons beside words | 3 | done |
+| 29 | What still covers text | 3 | active |
 
 ## Phase 28 — Icons beside words
 
@@ -53,7 +46,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-icon-text-count](steps/phase-28/01-icon-text-count.md) | done | 8f60c92 |
 | [02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) | done | ca0a86a |
-| [03-phase28-gate](steps/phase-28/03-phase28-gate.md) | pending | |
+| [03-phase28-gate](steps/phase-28/03-phase28-gate.md) | done | HASH |
+
+## Phase 29 — What still covers text
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-covers-causes](steps/phase-29/01-covers-causes.md) | pending | |
+| [02-covers-fix](steps/phase-29/02-covers-fix.md) | pending | |
+| [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -66,6 +67,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-28/03-phase28-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-28.md, 0.29.0, phase-29 step files (sort the covers-text answers left by cause, fix the largest group only if right, gate).
+- Next step will use: `coverText(..., found)` in src/compile.js, tools/reanchor-count.mjs and tools/overlap-causes.mjs patterns, `answers()` in tools/warning-counts.mjs. Left: none.
+
 ### phase-28/02-icon-text-fix — done (ca0a86a)
 - What exists: compile.js `besideIcon()`: an icon on a centred text moves the text beside it (start after / end before) with a note; skipped when either moves or it would leave frame/parent. covers-text answers 78 → 42.
 - Next step will use: bench/WARNINGS.md, evals/OVERLAP-NOTES.md "Re-anchor" for the phase-28 report.
@@ -77,7 +82,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/reanchor-count.mjs (`reanchor()`, `count()`), evals/OVERLAP-NOTES.md "Re-anchor".
 - Result: 106 icon-on-centred-text warnings in 58 answers; re-anchoring clears all, 105 with no new warning, 102 inside the parent (96 %); 8 of 10 stills plainly intended, 2 not on screen at the poster.
 - Next step will use: `coverText()` (collect pairs), `offFrame()` note pattern (D-040). Left: none.
-
-### phase-27/03-phase27-gate — done (156564a)
-- What exists: report docs/reports/2026-12-17-phase-27.md, 0.28.0, phase-28 step files (icons on centred text: measure a re-anchor, fix with a note only if right, gate).
-- Next step will use: `coverText()` boxes in src/compile.js, `offFrame()` (D-040) for the note pattern, tools/warning-counts.mjs `answers()`. Left: none.
