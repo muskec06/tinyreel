@@ -57,7 +57,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-long-v13](steps/phase-34/01-long-v13.md) | done | HASH |
+| [01-long-v13](steps/phase-34/01-long-v13.md) | done | 343accf |
 | [02-long-causes](steps/phase-34/02-long-causes.md) | pending | |
 | [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | pending | |
 
@@ -73,7 +73,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-34/01-long-v13 — done (HASH)
+### phase-34/01-long-v13 — done (343accf)
 - What exists: long briefs with today's prompt (`--set long --tag v13`, $0.32): valid 15 of 24, clean 13 (phase 6: 19, 17); all answers use parts; Qwen empty in 4 of 6. evals/NOTES.md "Long videos, v13"; spend $13.40.
 - Next step will use: the 7 failures there (each a different one-line slip) and the cause counts over all 1,218 saved answers.
 - Run: `node tools/eval.mjs --write`. Left: none.
