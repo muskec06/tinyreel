@@ -48,7 +48,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | 07a90c0 |
 | [02-v13-causes](steps/phase-30/02-v13-causes.md) | done, no fix | f206ddb |
-| [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | done | HASH |
+| [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | done | 0cdabae |
 
 ## Phase 31 — A countdown in the gallery
 
@@ -69,7 +69,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-30/03-phase30-gate — done (HASH)
+### phase-30/03-phase30-gate — done (0cdabae)
 - What exists: report docs/reports/2026-12-17-phase-30.md, 0.31.0, phase-31 step files (a countdown example in the gallery, point agents and the playground at it, gate).
 - Next step will use: examples/data-story.reel (count), docs/LANGUAGE.md count/pop, tools/stills-check.mjs, npm run bench. Left: none.
 
