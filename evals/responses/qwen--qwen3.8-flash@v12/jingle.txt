@@ -1,0 +1,11 @@
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+rect card 160,80 320x200 r=24 fill=#1d2b4a
+move card 0s..0.8s from=0,40 ease=back
+fade card 0s..0.5s
+path check "M270 180 L315 225 L375 135" fill=none stroke=#7ef29d width=18 cap=round join=round
+hide check 0s
+show check 3s
+draw check 3s..3.8s
+notes 0s C4,D4,E4,F4,G4,A4,B4,C5 0.22 wave=bell vol=0.8
+notes 2.2s C5+E5+G5+C6 0.8 wave=bell vol=0.9
+sfx 3s success vol=0.7

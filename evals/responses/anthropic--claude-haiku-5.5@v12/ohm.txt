@@ -1,0 +1,52 @@
+```
+reel 640x360 10s bg=#0e1726 poster=7 audio=speech
+
+text eq 320,60 "V = I × R" size=28 weight=700 anchor=middle fill=#f5b942
+fade eq 0s..0.6s
+move eq 0s..0.6s from=0,-10
+
+path wire "M120 110 L520 110 L520 250 L120 250 Z" stroke=#8aa0c0 width=3 fill=none
+draw wire 0.3s..1.3s
+
+line bp 104,172 136,172 stroke=#ffffff width=4
+line bm 112,188 128,188 stroke=#ffffff width=2
+text v9 88,184 "9 V battery" size=13 anchor=end fill=#cfd8e6
+fade bp 1.2s..1.6s
+fade bm 1.2s..1.6s
+fade v9 1.2s..1.6s
+
+rect res 290,100 60x20 r=3 fill=#1d2b4a stroke=#f5b942 width=2
+text rlab 320,94 "R = 3 Ω" size=14 anchor=middle fill=#f5b942
+fade res 4.8s..5.2s
+fade rlab 4.8s..5.2s
+
+circle t1 120,110 r=5 fill=#7fd1ff
+circle t2 120,110 r=5 fill=#7fd1ff
+circle t3 120,110 r=5 fill=#7fd1ff
+show t1 3s
+move t1 3s..5s from=0,0 to=400,0
+hide t1 5.05s
+show t2 3.5s
+move t2 3.5s..5.5s from=0,0 to=400,0
+hide t2 5.55s
+show t3 4s
+move t3 4s..6s from=0,0 to=400,0
+hide t3 6.05s
+
+circle b1 520,250 r=5 fill=#7fd1ff
+circle b2 520,250 r=5 fill=#7fd1ff
+show b1 6.5s
+move b1 6.5s..8.5s from=0,0 to=-400,0
+hide b1 8.55s
+show b2 7s
+move b2 7s..9s from=0,0 to=-400,0
+hide b2 9.05s
+
+text ilab 320,170 "I = V ÷ R = 3 A" size=20 weight=700 anchor=middle fill=#7fd1ff
+fade ilab 7.5s..8s
+move ilab 7.5s..8s from=0,8
+
+say 0.5s "Ohm's law: V equals I times R."
+say +0.3s "The battery pushes current around the wire."
+say +0.3s "The resistor slows it down."
+```

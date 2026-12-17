@@ -1,0 +1,31 @@
+```
+reel 640x360 8s bg=#0e1726 poster=2 audio=speech
+
+rect c1 60,100 180x140 r=14 fill=#1d2b4a
+circle b1 150,140 20 fill=#4f8cff in=c1
+text n1 150,147 "1" size=20 weight=700 anchor=middle in=c1
+text h1 150,192 "Sign up" size=16 weight=700 anchor=middle in=c1
+text d1 150,216 "Make an account" size=12 fill=#9fb3d1 anchor=middle in=c1
+move c1 0.2s..0.9s from=0,20
+fade c1 0.2s..0.7s
+
+rect c2 230,100 180x140 r=14 fill=#1d2b4a
+circle b2 320,140 20 fill=#4f8cff in=c2
+text n2 320,147 "2" size=20 weight=700 anchor=middle in=c2
+text h2 320,192 "Set up profile" size=16 weight=700 anchor=middle in=c2
+text d2 320,216 "Add your details" size=12 fill=#9fb3d1 anchor=middle in=c2
+move c2 2.9s..3.6s from=0,20
+fade c2 2.9s..3.4s
+
+rect c3 400,100 180x140 r=14 fill=#1d2b4a
+circle b3 490,140 20 fill=#4f8cff in=c3
+text n3 490,147 "3" size=20 weight=700 anchor=middle in=c3
+text h3 490,192 "Start exploring" size=16 weight=700 anchor=middle in=c3
+text d3 490,216 "Try the features" size=12 fill=#9fb3d1 anchor=middle in=c3
+move c3 5.6s..6.3s from=0,20
+fade c3 5.6s..6.1s
+
+say 0.5s "First, sign up for an account."
+say 3.2s "Next, set up your profile."
+say 5.9s "Finally, start exploring the app."
+```

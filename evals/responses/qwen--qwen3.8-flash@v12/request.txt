@@ -1,0 +1,43 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+rect panel 60,110 520x140 r=18 fill=#16233d
+line l1 150,180 290,180 stroke=#334155 width=3
+line l2 350,180 490,180 stroke=#334155 width=3
+icon user 120,180 user size=52 stroke=#7dd3fc
+icon server 320,180 server size=52 stroke=#a7f3d0
+icon database 520,180 database size=52 stroke=#fca5a5
+text lu 120,245 "User" size=16 anchor=middle fill=#cbd5e1
+text ls 320,245 "Server" size=16 anchor=middle fill=#cbd5e1
+text ld 520,245 "Database" size=16 anchor=middle fill=#cbd5e1
+circle d1 120,180 8 fill=#fbbf24 op=0
+circle d2 320,180 8 fill=#fbbf24 op=0
+circle d3 520,180 8 fill=#34d399 op=0
+circle d4 320,180 8 fill=#34d399 op=0
+fade panel 0s..0.5s
+move panel 0s..0.6s from=0,20 ease=out
+fade user,server,database 0.3s..0.8s stagger=0.15
+fade lu,ls,ld 0.6s..1.0s stagger=0.15
+draw l1 0.8s..1.4s
+draw l2 1.0s..1.6s
+fade d1 0.9s..1.2s 1
+say 0.6s "A user sends a request to the server."
+move d1 1.2s..2.4s from=0,0 to=200,0 ease=inout
+sfx 1.2s whoosh
+pulse server 2.5s..4.0s period=0.6 min=0.35
+sfx 2.4s click
+fade d2 3.9s..4.2s 1
+say +0.3s "The server queries the database."
+move d2 4.2s..5.4s from=0,0 to=200,0 ease=inout
+sfx 4.2s whoosh
+pulse database 4.3s..5.5s period=0.5 min=0.35
+hide d1 4.0s
+sfx 5.4s chime
+fade d3 6.1s..6.4s 1
+say +0.3s "The response comes back."
+move d3 6.4s..7.1s from=0,0 to=-200,0 ease=inout
+sfx 6.4s whoosh
+hide d2 6.1s
+fade d4 6.9s..7.1s 1
+move d4 7.1s..7.8s from=0,0 to=-200,0 ease=inout
+hide d3 7.1s
+pulse user 7.2s..8.0s period=0.4 min=0.45
+sfx 7.8s success

@@ -250,7 +250,8 @@ type c 0s..2s cursor
 ### count
 `count id 1s..4s 0..100`: the number in a text counts from the first value to the second, reaching it at the end of
 the span; the words around it stay (`"0%"` → `"40%"`). It counts by 1 (by 0.1 if a value has one decimal), or by
-`step=5`. One text and one line for any counter: no stack of texts taking turns. `count n 0s..2s 3..1` counts down.
+`step=5`. One text and one line for any counter: no stack of texts taking turns. `count n 0s..2s 3..1` counts down;
+add `pop` and each value, the first one too, scales in at its turn (a countdown that pops on each beat).
 
 ```reel
 reel 320x180 3s bg=#0e1726 poster=1.5

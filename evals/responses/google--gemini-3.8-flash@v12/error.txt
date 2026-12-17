@@ -1,0 +1,32 @@
+```reel
+reel 640x360 4s bg=#0b0f19 poster=1.5 sub=words
+
+circle lockbg 320,105 24 fill=#1e293b stroke=#334155 width=1.5
+icon lk 320,105 lock stroke=#94a3b8 size=22
+
+rect alert 170,150 300x56 r=10 fill=#172033 stroke=#334155 width=1.5
+icon icn 200,178 x stroke=#64748b size=20 in=alert
+text msg 222,183 "Incorrect password" size=16 weight=600 fill=#94a3b8 anchor=start in=alert
+
+fade lockbg,lk 0s..0.4s
+fade alert 0s..0.4s
+scale alert 0s..0.4s 0.9..1 ease=out
+
+sfx 0.8s error
+
+color lockbg 0.8s..1s #1e293b>#3b1419
+color lk 0.8s..1s #94a3b8>#ef4444 prop=stroke
+color alert 0.8s..1s #172033>#2c1517
+color alert 0.8s..1s #334155>#ef4444 prop=stroke
+color icn 0.8s..1s #64748b>#ef4444 prop=stroke
+color msg 0.8s..1s #94a3b8>#fca5a5
+
+move alert 0.8s..0.88s to=-10,0
+move alert 0.88s..0.96s to=10,0
+move alert 0.96s..1.04s to=-8,0
+move alert 1.04s..1.12s to=8,0
+move alert 1.12s..1.2s to=-4,0
+move alert 1.2s..1.28s to=0,0
+
+say 1.4s "Check your password."
+```

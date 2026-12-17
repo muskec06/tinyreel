@@ -86,3 +86,13 @@ models and briefs, $0.46.
   Qwen 3.8 Flash 18.
 - One Qwen answer crashed the compiler: `pulse db 4.4s..1.0s` (start and length, not start and end). A span that ends
   before it starts is now a parse error that shows the right form.
+
+## v12 (phase-27/02): `count … pop` in the prompt, not kept
+28 of 46 saved countdowns pop every digit (evals/COUNTER-NOTES.md), so `count` gained `pop` and the prompt's count row
+named it, paid for by the `image` row (used in 0 saved answers); 1,295 tokens. Same four models and briefs, $0.40.
+- No countdown used `count` (0 of 4; all four stacked "3", "2", "1" again). `count` in 8 answers (v11: 5): progress,
+  pie-less and one bar chart.
+- Without warnings: 64 of 80 (v11 69). Claude Haiku 5.5 18, Gemini 3.8 Flash 14, GPT-6.2 Sol 14, Qwen 3.8 Flash 18. The
+  warnings are the usual kinds (covered text, never-visible glows, a voice overlap); none involves `count` or images.
+- With no uptake and no gain, the prompt went back to v11's text; `pop` stays in the language for agents that read
+  docs/LANGUAGE.md. README and docs/MODELS.md stay on v11 (the current prompt).

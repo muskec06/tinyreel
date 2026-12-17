@@ -1,0 +1,18 @@
+reel 640x360 6s bg=#0e1726 poster=2 sub=dark,words audio=speech
+line track 70,190 570,190 stroke=#334155 width=4 cap=round
+draw track 0s..1.2s ease=inout
+circle dot1 110,190 r=9 fill=#38bdf8
+text label1 110,150 "2020" size=22 weight=700 anchor=middle fill=#e2e8f0
+circle dot2 320,190 r=9 fill=#fbbf24
+text label2 320,150 "2022" size=22 weight=700 anchor=middle fill=#e2e8f0
+circle dot3 530,190 r=9 fill=#f472b6
+text label3 530,150 "2024" size=22 weight=700 anchor=middle fill=#e2e8f0
+scale dot1 1.0s..1.4s 0..1 ease=back
+fade label1 1.2s..1.6s 0..1
+say 1.0s "2020."
+scale dot2 2.0s..2.4s 0..1 ease=back
+fade label2 2.2s..2.6s 0..1
+say 2.0s "2022."
+scale dot3 3.0s..3.4s 0..1 ease=back
+fade label3 3.2s..3.6s 0..1
+say 3.0s "2024."

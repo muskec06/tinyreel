@@ -1,0 +1,39 @@
+```reel
+reel 640x360 6s bg=#0f172a langs=tr,de sub=words poster=2
+
+# Background card
+rect card 120,50 400x240 r=20 fill=#1e293b stroke=#334155 width=2
+fade card 0s..0.5s
+scale card 0s..0.6s 0.85..1 ease=back
+
+# Badge pill
+rect pill 240,80 160x30 r=15 fill=#2563eb op=0.2 in=card
+text pill_txt 320,100 "WELCOME" tr="HOŞ GELDİNİZ" de="WILLKOMMEN" size=12 weight=700 anchor=middle fill=#60a5fa in=card
+fade pill,pill_txt 0.3s..0.7s
+
+# Main greeting
+text title 320,160 "Hello, friend!" tr="Merhaba, dostum!" de="Hallo, mein Freund!" size=36 weight=700 anchor=middle fill=#f8fafc in=card
+move title 0.4s..0.9s from=0,18 ease=out
+fade title 0.4s..0.8s
+
+# Subtitle message
+text desc 320,200 "It is wonderful to see you here." tr="Seni burada görmek harika." de="Schön, dich hier zu sehen." size=16 weight=400 anchor=middle fill=#94a3b8 in=card
+move desc 0.7s..1.2s from=0,12 ease=out
+fade desc 0.7s..1.1s
+
+# Language tags
+rect tag_en 180,230 70x28 r=8 fill=#0f172a in=card
+text txt_en 215,249 "EN" size=12 weight=700 anchor=middle fill=#94a3b8 in=card
+rect tag_tr 285,230 70x28 r=8 fill=#0f172a in=card
+text txt_tr 320,249 "TR" size=12 weight=700 anchor=middle fill=#94a3b8 in=card
+rect tag_de 390,230 70x28 r=8 fill=#0f172a in=card
+text txt_de 425,249 "DE" size=12 weight=700 anchor=middle fill=#94a3b8 in=card
+
+fade tag_en,txt_en 1.0s..1.3s
+fade tag_tr,txt_tr 1.1s..1.4s
+fade tag_de,txt_de 1.2s..1.5s
+
+# Audio
+sfx 0.2s chime
+say 0.8s "Hello, friend! It is wonderful to see you here." tr="Merhaba, dostum! Seni burada görmek harika." de="Hallo, mein Freund! Schön, dich hier zu sehen."
+```

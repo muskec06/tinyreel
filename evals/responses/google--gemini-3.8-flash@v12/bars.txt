@@ -1,0 +1,31 @@
+```reel
+reel 640x360 7.5s bg=#0f172a poster=3.5 sub=words
+
+rect card 100,30 440x260 r=16 fill=#1e293b stroke=#334155 width=1
+text title 320,64 "Monthly Revenue (k$)" size=18 weight=700 fill=#f8fafc anchor=middle
+
+chart sales 130,100 380x150 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#3b82f6
+
+rect badge 427,70 70x24 r=12 fill=#10b981 op=0
+text badge-txt 462,86 "Best: 24" size=11 weight=700 fill=#ffffff anchor=middle op=0
+
+scale sales-1 0.5s..1.0s 0..1 axis=y ease=out
+sfx 0.5s pop
+
+scale sales-2 1.0s..1.5s 0..1 axis=y ease=out
+sfx 1.0s pop
+
+scale sales-3 1.5s..2.0s 0..1 axis=y ease=out
+sfx 1.5s pop
+
+scale sales-4 2.0s..2.6s 0..1 axis=y ease=out
+sfx 2.0s pop
+
+color sales-4 3.0s..3.4s #3b82f6>#10b981
+fade badge,badge-txt 3.1s..3.5s
+move badge,badge-txt 3.1s..3.5s from=0,10
+sfx 3.1s chime
+
+say 0.4s "Here is our performance across the first four months."
+say +0.3s "April takes the lead as our strongest month yet!"
+```

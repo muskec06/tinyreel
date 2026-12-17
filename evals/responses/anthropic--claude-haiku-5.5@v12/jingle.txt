@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726 audio=music
+notes 0.2s C4,E4,G4,C5,E5,G5,C6 0.3 wave=tri
+path check "M270 185 L305 220 L370 150" stroke=#7ee787 width=14 cap=round join=round fill=none
+draw check 2.6s..3.4s
+sfx 2.6s chime vol=0.6
+```

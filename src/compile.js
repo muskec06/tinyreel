@@ -473,9 +473,19 @@ function countMotion(m, o, name, D, notes) {
   const words = values.map((v) => raw.slice(0, hit.index) + (+v.toFixed(places)).toFixed(places) + raw.slice(hit.index + hit[0].length));
   const size = +(o.kw.size ?? 16), gap = +(size * 1.6).toFixed(1), k = values.length - 1;
   const css = k ? [kf(name, 'transform', [[t0, 'translate(0px,0px)'], [Math.max(t1, t0 + 0.001), `translate(0px,${-k * gap}px)`]], D, `steps(${k},end)`)] : [];
-  const [, Y] = pair(o.args[0], o.ln);
+  const [X, Y] = pair(o.args[0], o.ln);
+  // pop: each value (the first at t0 too) scales in from 0 at its turn, as `scale 0..1 ease=back` would (D-061)
+  let pop = null;
+  if (a.slice(2).includes('pop') || kw.pop !== undefined) {
+    const t1b = Math.max(t1, t0 + 0.001), at = [t0, ...Array.from({ length: k }, (_, j) => t0 + ((j + 1) * (t1b - t0)) / k)];
+    const d = k ? Math.min(0.3, (0.6 * (t1b - t0)) / k) : 0.3, pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`;
+    const rows = ['0%{transform:scale(1)}', ...at.flatMap((t) => [`${pct(t - 0.001)}{transform:scale(1)}`, `${pct(t)}{transform:scale(0);animation-timing-function:${EASE.back}}`, `${pct(t + d)}{transform:scale(1)}`]), '100%{transform:scale(1)}'];
+    const w = Math.max(...words.map((x) => x.length)) * size * 0.58, cx = X + ({ start: w / 2, end: -w / 2 }[o.kw.anchor] ?? 0);
+    pop = { name: `${name}p`, css: `@keyframes ${name}p{${rows.join('')}}`, origin: `${+cx.toFixed(1)}px ${+(Y - size * 0.35).toFixed(1)}px` };
+    css.push(pop.css);
+  }
   const clip = `<clipPath id="${name}"><rect x="-10000" y="${+(Y - size * 1.1).toFixed(1)}" width="20000" height="${+(size * 1.5).toFixed(1)}"/></clipPath>`;
-  return { ln, name, css, clip, words, gap, x: pair(o.args[0], o.ln)[0] };
+  return { ln, name, css, clip, words, gap, x: X, pop };
 }
 
 async function soundPcm(s, opts, warnings) {
@@ -715,7 +725,8 @@ async function compileOnce(src, opts = {}) {
     if (co) {
       const lines = co.words.map((w, i) => `<tspan x="${co.x}"${i ? ` dy="${co.gap}"` : ''}>${esc(w)}</tspan>`).join('');
       body = body.replace(/>[^<]*<\/text>$/, `>${lines}</text>`);
-      body = `${co.clip}<g clip-path="url(#${co.name})"><g${co.css.length ? ` class="a" style="animation-name:${co.name}"` : ''}>${body}</g></g>`;
+      body = `${co.clip}<g clip-path="url(#${co.name})"><g${co.css.length && co.css[0].startsWith(`@keyframes ${co.name}{`) ? ` class="a" style="animation-name:${co.name}"` : ''}>${body}</g></g>`;
+      if (co.pop) body = `<g class="a" style="transform-box:view-box;transform-origin:${co.pop.origin};animation-name:${co.pop.name}">${body}</g>`;
     }
     let inner = maskSvg + (ty ? ty.svg : '') + body + (ty ? ty.cursor : '') + (kids[o.id] || []).map(render).join('');
     for (const w of (wraps[o.id] || []).slice().reverse()) {

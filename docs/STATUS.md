@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-27/02-count-pop](steps/phase-27/02-count-pop.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-27/03-phase27-gate](steps/phase-27/03-phase27-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
 
 ## Phases
@@ -51,7 +51,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | done | 99810f0 |
-| [02-count-pop](steps/phase-27/02-count-pop.md) | pending | |
+| [02-count-pop](steps/phase-27/02-count-pop.md) | done | HASH |
 | [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -65,6 +65,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-27/02-count-pop — done, prompt not kept (HASH)
+- What exists: `count … pop` (src/compile.js `countMotion()`), test, docs/LANGUAGE.md, D-061; eval v12 (80, prompt with `pop`), evals/NOTES.md "v12".
+- Result: no countdown used `pop` or `count` (0 of 4), clean 64 of 80 (v11 69, noise-sized kinds); the prompt is back to v11's text (1,298 tokens), README/MODELS stay on v11. Spend $0.40.
+- Next step will use: report numbers. Open: countdowns stay stacked texts; one more prompt line did not move them. Left: none.
+
 ### phase-27/01-countdown-digits — done (99810f0)
 - What exists: `--effects` in tools/counter-count.mjs (per-value pop, colour, pulse, sound; falling vs rising), evals/COUNTER-NOTES.md "Countdowns".
 - Result: 46 countdowns; a pop on every digit in 28 (61 %), a sound on every digit in 41; 5,718 + 2,254 tokens.
@@ -73,8 +78,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-26/03-phase26-gate — done (cb1387f)
 - What exists: report docs/reports/2026-12-17-phase-26.md, 0.27.0, phase-27 step files (countdown digits, `count … pop` only if it pays, gate).
 - Next step will use: tools/counter-count.mjs `counters()` groups, src/compile.js `countMotion()`. Left: none.
-
-### phase-26/02-overlap-fix — done (d2dd7e2)
-- What exists: prompt style line + two-voice example with `say +0.3s` (1,298 tokens), `LATE_CHAIN` 5 s for a last `say +…` voice (src/compile.js), parse error for backward spans, pulse span error, tests, D-060, eval v11 (80), MODELS.md on v11.
-- Result: `say +` 0 → 13 answers, overlapping answers 5 → 3, clean 65 → 69 of 80. Spend $0.46.
-- Next step will use: evals/NOTES.md v10/v11 for the report. Left: none.

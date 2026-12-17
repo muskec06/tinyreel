@@ -1,0 +1,42 @@
+```reel
+reel 640x360 8s bg=#060913 poster=4 audio=music
+
+circle s1 110,65 1.5 fill=#ffffff op=0.3
+circle s2 520,80 2 fill=#93c5fd op=0.5
+circle s3 160,290 1 fill=#ffffff op=0.3
+circle s4 490,270 1.5 fill=#ffffff op=0.4
+circle s5 260,45 1.5 fill=#ffffff op=0.35
+circle s6 390,320 2 fill=#cbd5e1 op=0.45
+circle s7 80,190 1 fill=#93c5fd op=0.4
+circle s8 570,180 1.5 fill=#ffffff op=0.3
+
+circle orbit 320,180 110 fill=none stroke=#38bdf8 op=0.18 width=1.5 dash=4,8
+fade orbit 0s..1.2s
+
+circle sun_halo 320,180 50 fill=#f59e0b op=0.12
+circle sun_glow 320,180 34 fill=#f59e0b op=0.25
+circle sun 320,180 20 fill=#fbbf24
+
+scale sun 0s..1s 0..1 ease=back
+scale sun_glow 0s..1s 0..1 ease=back
+scale sun_halo 0s..1.2s 0..1
+pulse sun_halo 0s..8s period=4 min=0.5
+pulse sun_glow 0s..8s period=2.5 min=0.7
+
+circle planet_glow 430,180 10 fill=#38bdf8 op=0.25
+circle planet 430,180 6 fill=#38bdf8
+circle planet_core 430,180 3 fill=#e0f2fe
+
+fade planet_glow 0s..0.8s
+fade planet 0s..0.8s
+fade planet_core 0s..0.8s
+
+spin planet_glow 0s..8s 360 origin=320,180 ease=linear
+spin planet 0s..8s 360 origin=320,180 ease=linear
+spin planet_core 0s..8s 360 origin=320,180 ease=linear
+
+notes 0.4s E5,-,B4,-,G4,-,E4 0.3 wave=bell vol=0.35
+notes 2.4s G5,-,D5,-,B4,-,G4 0.3 wave=bell vol=0.35
+notes 4.4s A5,-,E5,-,C5,-,A4 0.3 wave=bell vol=0.35
+notes 6.4s B5,-,G5,-,E5,-,B4 0.3 wave=bell vol=0.35
+```

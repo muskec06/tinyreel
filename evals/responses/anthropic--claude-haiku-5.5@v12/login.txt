@@ -1,0 +1,35 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=words audio=small
+
+# Login button
+rect button 240,150 160x48 r=24 fill=#3b82f6
+text label 320,180 "Log in" size=18 weight=600 anchor=middle fill=#fff in=button
+
+# Finger tap indicator
+circle tap 320,174 10 fill=#fff op=0.8
+move tap 0.3s..1.2s from=80,70 to=0,0 ease=out
+fade tap 0.3s..0.6s
+hide tap 1.4s
+
+# Ripple from the tap point
+circle ripple 320,174 80 fill=#60a5fa op=0.35
+show ripple 1.4s
+scale ripple 1.4s..2.6s 0.1..1 ease=out
+fade ripple 1.4s..2.6s 0
+hide ripple 2.6s
+
+# Button turns green on success
+color button 1.4s..2s #3b82f6>#22c55e
+
+# Toast: "Welcome back"
+rect toast 170,246 300x44 r=22 fill=#f8fafc
+text toastText 320,273 "Welcome back" size=16 weight=600 anchor=middle fill=#0e1726 in=toast
+fade toast 2.2s..2.7s
+move toast 2.2s..2.7s from=0,20 ease=back
+
+# Audio
+sfx 1.4s click vol=0.6
+sfx 2.2s success vol=0.6
+say 0.4s "Tap log in."
+say +0.3s "Welcome back."
+```

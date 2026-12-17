@@ -1,0 +1,53 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+line ret 160,215 480,215 stroke=#475569 width=2 dash=4,6
+
+rect user_card 60,110 100x90 r=10 fill=#1d2b4a
+icon user_i 110,150 user size=44 stroke=#7dd3fc
+text user_t 110,190 "User" size=16 weight=600 anchor=middle fill=#e2e8f0
+
+rect srv_card 270,110 100x90 r=10 fill=#1d2b4a
+icon srv_i 320,150 server size=44 stroke=#7dd3fc
+text srv_t 320,190 "Server" size=16 weight=600 anchor=middle fill=#e2e8f0
+
+rect db_card 480,110 100x90 r=10 fill=#1d2b4a
+icon db_i 530,150 database size=44 stroke=#7dd3fc
+text db_t 530,190 "Database" size=16 weight=600 anchor=middle fill=#e2e8f0
+
+icon arr1 215,150 arrow-right size=24 stroke=#94a3b8
+icon arr2 425,150 arrow-right size=24 stroke=#94a3b8
+text lbl1 215,128 "request" size=12 anchor=middle fill=#94a3b8
+text lbl2 425,128 "query" size=12 anchor=middle fill=#94a3b8
+text lbl3 320,250 "result" size=12 anchor=middle fill=#94a3b8
+
+circle pkt1 160,150 6 fill=#fbbf24
+circle pkt2 370,150 6 fill=#fbbf24
+circle pkt3 480,215 6 fill=#34d399
+
+fade user_card 0s..0.5s
+fade user_i 0s..0.5s
+fade user_t 0s..0.5s
+fade srv_card 1.5s..2s
+fade srv_i 1.5s..2s
+fade srv_t 1.5s..2s
+fade db_card 3.6s..4.1s
+fade db_i 3.6s..4.1s
+fade db_t 3.6s..4.1s
+
+show pkt1 1s
+move pkt1 1s..2s from=0,0 to=110,0
+hide pkt1 2s
+
+show pkt2 3.5s
+move pkt2 3.5s..4.4s from=0,0 to=110,0
+hide pkt2 4.4s
+
+show pkt3 5.8s
+move pkt3 5.8s..7.4s from=0,0 to=-320,0
+hide pkt3 7.4s
+
+say 0.4s "A user sends a request to a server."
+say +0.3s "The server asks the database."
+say +0.3s "The answer travels back."
+```

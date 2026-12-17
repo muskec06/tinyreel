@@ -1,0 +1,64 @@
+```reel
+reel 640x360 11s bg=#0b1120 poster=4 words
+rect wire 110,80 240x180 r=18 fill=none stroke=#334155 width=5
+rect b_bg 92,135 36x70 fill=#0b1120
+rect batt 94,142 32x56 r=6 fill=#1e293b stroke=#38bdf8 width=2
+rect bcap 104,136 12x6 r=2 fill=#38bdf8
+text bplus 110,162 "+" size=18 weight=800 fill=#38bdf8 anchor=middle
+text bminus 110,186 "−" size=18 weight=800 fill=#64748b anchor=middle
+text v_label 64,172 "V" size=24 weight=800 fill=#38bdf8 anchor=middle
+text v_sub 64,192 "Voltage" size=11 weight=600 fill=#94a3b8 anchor=middle
+rect r_bg 340,135 20x70 fill=#0b1120
+rect res 340,140 20x60 r=4 fill=#78350f stroke=#f59e0b width=2
+rect band1 340,148 20x4 fill=#ef4444
+rect band2 340,158 20x4 fill=#10b981
+rect band3 340,168 20x4 fill=#3b82f6
+text r_label 388,172 "R" size=24 weight=800 fill=#f59e0b anchor=middle
+text r_sub 388,192 "Resistance" size=11 weight=600 fill=#94a3b8 anchor=middle
+icon i_arrow 230,68 arrow-right size=18 stroke=#4ade80 width=2
+text i_label 230,50 "I (Current)" size=13 weight=700 fill=#4ade80 anchor=middle
+circle tdot1 130,80 4 fill=#4ade80
+circle tdot2 130,80 4 fill=#4ade80
+circle rdot1 350,90 4 fill=#4ade80
+circle bdot1 340,260 4 fill=#4ade80
+circle ldot1 110,250 4 fill=#4ade80
+rect fcard 430,65 180x210 r=12 fill=#111c33 stroke=#1e293b width=2
+text ftitle 520,95 "Ohm's Law" size=16 weight=700 fill=#f8fafc anchor=middle
+rect eq_box 442,112 156x52 r=8 fill=#0b1120 stroke=#334155 width=1
+text eq_v 466,146 "V" size=30 weight=800 fill=#38bdf8 anchor=middle
+text eq_eq 490,145 "=" size=22 weight=600 fill=#94a3b8 anchor=middle
+text eq_i 514,146 "I" size=30 weight=800 fill=#4ade80 anchor=middle
+text eq_mul 538,145 "×" size=18 weight=600 fill=#94a3b8 anchor=middle
+text eq_r 562,146 "R" size=30 weight=800 fill=#f59e0b anchor=middle
+text def_v 452,185 "V : Volts (push)" size=11 weight=600 fill=#38bdf8 anchor=start
+text def_i 452,205 "I  : Amps (flow)" size=11 weight=600 fill=#4ade80 anchor=start
+text def_r 452,225 "R : Ohms (drag)" size=11 weight=600 fill=#f59e0b anchor=start
+fade fcard,ftitle,eq_box,eq_v,eq_eq,eq_i,eq_mul,eq_r,def_v,def_i,def_r 0s..0.5s
+move fcard,ftitle,eq_box,eq_v,eq_eq,eq_i,eq_mul,eq_r,def_v,def_i,def_r 0s..0.6s from=20,0
+fade i_arrow,i_label,tdot1,tdot2,rdot1,bdot1,ldot1 0s..0.1s 0
+sfx 0.3s pop
+say 0.4s "Voltage, V, acts like electrical pressure pushing charge."
+scale batt,v_label 0.4s..0.9s 1.15 ease=back
+scale batt,v_label 1.0s..1.4s 1.0
+sfx 2.6s whoosh
+say 2.8s "That moving flow of charge is Current, labeled I."
+fade i_arrow,i_label 2.6s..3.0s 1
+fade tdot1 2.8s..3.1s 1
+move tdot1 2.8s..6.0s from=0,0 to=210,0
+fade tdot2 4.0s..4.3s 1
+move tdot2 4.0s..7.2s from=0,0 to=210,0
+fade rdot1 3.5s..3.8s 1
+move rdot1 3.5s..6.7s from=0,0 to=0,160
+fade bdot1 4.2s..4.5s 1
+move bdot1 4.2s..7.4s from=0,0 to=-220,0
+fade ldot1 5.0s..5.3s 1
+move ldot1 5.0s..8.2s from=0,0 to=0,-160
+sfx 5.8s click
+say 6.0s "The resistor opposes that flow with Resistance, R."
+scale res,r_label 6.0s..6.4s 1.2 ease=back
+scale res,r_label 6.5s..6.8s 1.0
+sfx 8.4s chime
+say 8.5s "Ohm's law ties them all together: V equals I times R."
+scale eq_box 8.5s..9.0s 1.08 ease=back
+scale eq_box 9.1s..9.4s 1.0
+```

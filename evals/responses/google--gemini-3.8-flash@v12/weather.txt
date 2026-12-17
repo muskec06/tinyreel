@@ -1,0 +1,16 @@
+```
+reel 640x360 4s bg=#0f172a poster=2
+
+rect card 190,95 260x160 r=20 fill=#1e293b stroke=#334155 width=1.5
+text badge 230,132 "TODAY" size=11 weight=700 fill=#64748b in=card
+icon w_cloud 262,182 cloud size=52 stroke=#93c5fd width=2.5 in=card
+text temp 312,182 "18°C" size=42 weight=700 fill=#f8fafc anchor=start in=card
+text desc 314,210 "Cloudy" size=15 weight=500 fill=#94a3b8 anchor=start in=card
+
+fade card 0s..0.5s
+move card 0s..0.7s from=0,30 ease=out
+scale w_cloud 0.2s..0.7s 0..1 ease=back
+
+sfx 0.2s pop
+say 0.5s "Mild and cloudy today."
+```

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Language: `count id 0s..2s 3..1 pop`: each value, the first too, scales in at its turn (a countdown that pops on each beat); 28 of 46 saved countdowns popped every digit with its own `scale` line. Eval v12 ($0.40) with `pop` in the prompt: no countdown used it (0 of 4), 64 of 80 without warnings (v11: 69); the prompt keeps v11's text (D-061).
+- tools/counter-count.mjs `--effects`: what each value of a faked counter gets (pop, colour, pulse, sound).
 
 ## 0.27.0 — 2026-12-17 (Voices that wait their turn)
 - Prompt: every voice after the first is `say +0.3s` (style line and a two-line example), 1,298 tokens. Eval v11 ($0.46): `say +` in 13 answers (v10: 0), answers with overlapping voices 5 → 3, 69 of 80 without warnings (v10: 65). docs/MODELS.md shows v11.

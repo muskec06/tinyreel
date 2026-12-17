@@ -1,0 +1,21 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words langs=tr,de
+rect card 120,80 400x200 r=20 fill=#16233b stroke=#2f4b7c width=2
+circle d1 150,110 r=6 fill=#ff595e in=card
+circle d2 170,110 r=6 fill=#ffca3a in=card
+circle d3 190,110 r=6 fill=#8ac926 in=card
+line sep 140,135 500,135 stroke=#2f4b7c width=2 in=card
+text enLabel 150,170 "EN" size=18 anchor=start fill=#8ecae6 in=card
+text en 185,168 "Hello!" size=36 weight=800 anchor=start fill=#ffffff in=card
+text trLabel 150,210 "TR" size=18 anchor=start fill=#ffd166 in=card
+text trText 185,208 "Merhaba!" size=30 anchor=start fill=#ffd166 in=card
+text deLabel 150,245 "DE" size=18 anchor=start fill=#8ac926 in=card
+text deText 185,243 "Hallo!" size=30 anchor=start fill=#8ac926 in=card
+move card 0s..0.8s from=0,70 ease=out
+fade card 0s..0.5s
+fade d1,d2,d3 0.3s..0.7s stagger=0.1
+draw sep 0.5s..1.0s
+fade enLabel,en 0.7s..1.0s
+say 1.0s "Hello!" voice=en-us rate=150 tr="Merhaba!" de="Hallo!"
+fade trLabel,trText 1.2s..1.5s
+fade deLabel,deText 1.4s..1.7s
+sfx 1.8s chime

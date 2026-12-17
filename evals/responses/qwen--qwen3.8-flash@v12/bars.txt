@@ -1,0 +1,45 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text title 320,42 "Monthly Sales" size=26 weight=700 anchor=middle fill=#e6edf7
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-16 ease=out
+line base 100,260 540,260 stroke=#334155 width=2
+draw base 0.2s..0.8s
+rect b1 130,170 60x90 r=6 fill=#4f8cff
+scale b1 0.8s..1.6s 0..1 axis=y origin=160,260 ease=out
+text l1 160,278 "Jan" size=16 anchor=middle fill=#9fb2d0
+fade l1 0.8s..1.2s
+text v1 160,150 "12" size=18 weight=700 anchor=middle fill=#c7d7f5
+fade v1 1.2s..1.5s
+count v1 1.2s..1.6s 0..12
+rect b2 230,125 60x135 r=6 fill=#43c46f
+scale b2 1.8s..2.6s 0..1 axis=y origin=260,260 ease=out
+text l2 260,278 "Feb" size=16 anchor=middle fill=#9fb2d0
+fade l2 1.8s..2.2s
+text v2 260,105 "18" size=18 weight=700 anchor=middle fill=#c7d7f5
+fade v2 2.2s..2.5s
+count v2 2.2s..2.6s 0..18
+rect b3 330,192 60x68 r=6 fill=#f59e0b
+scale b3 2.8s..3.4s 0..1 axis=y origin=360,260 ease=out
+text l3 360,278 "Mar" size=16 anchor=middle fill=#9fb2d0
+fade l3 2.8s..3.2s
+text v3 360,172 "9" size=18 weight=700 anchor=middle fill=#c7d7f5
+fade v3 3.2s..3.4s
+count v3 3.2s..3.4s 0..9
+rect b4 430,80 60x180 r=6 fill=#ef4444
+scale b4 3.6s..4.6s 0..1 axis=y origin=460,260 ease=out
+text l4 460,278 "Apr" size=16 anchor=middle fill=#9fb2d0
+fade l4 3.6s..4.0s
+text v4 460,60 "24" size=20 weight=700 anchor=middle fill=#ffd166
+fade v4 4.0s..4.4s
+count v4 4.0s..4.6s 0..24
+text best 460,32 "Best" size=16 weight=700 anchor=middle fill=#ffd166
+fade best 4.8s..5.2s
+move best 4.8s..5.4s from=0,10 ease=out
+color b4 4.8s..5.4s #ef4444>#ffd166
+color l4 4.8s..5.2s #9fb2d0>#ffd166
+pulse b4 5.4s..7.4s period=0.8 min=0.65
+say 0.5s "Four months of sales."
+sfx 0.2s whoosh
+sfx 3.6s pop
+say 5.0s "April is the best month."
+sfx 5.0s success

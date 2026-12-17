@@ -1,0 +1,8 @@
+reel 640x360 5s bg=#0e1726 poster=3
+rect card 100,103 440x130 r=20 fill=#18253a
+text status 128,155 "Uploading" size=26 weight=700 fill=#f1f5ff
+text percent 512,155 "0%" size=26 weight=700 anchor=end fill=#65e6c2
+rect track 128,178 384x16 r=8 fill=#30415a
+rect progress 128,178 384x16 r=8 fill=#65e6c2
+scale progress 0s..5s 0..1 axis=x origin=128,186 ease=linear
+count percent 0s..5s 0..100 ease=linear

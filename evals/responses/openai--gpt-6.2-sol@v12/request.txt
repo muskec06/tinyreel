@@ -1,0 +1,40 @@
+reel 640x360 8s bg=#0e1726 poster=2.2 audio=speech
+text title 320,65 "A request’s round trip" size=32 weight=700 anchor=middle fill=#f1f5f9
+line link1 167,174 279,174 stroke=#34455f width=3 cap=round
+line link2 361,174 473,174 stroke=#34455f width=3 cap=round
+circle c1 125,174 42 fill=#1d2b42
+circle c2 320,174 42 fill=#1d2b42
+circle c3 515,174 42 fill=#1d2b42
+icon user 125,174 user size=42 stroke=#e2e8f0
+icon server 320,174 server size=42 stroke=#e2e8f0
+icon db 515,174 database size=42 stroke=#e2e8f0
+text u 125,246 "User" size=19 anchor=middle fill=#cbd5e1
+text s 320,246 "Server" size=19 anchor=middle fill=#cbd5e1
+text d 515,246 "Database" size=19 anchor=middle fill=#cbd5e1
+icon request 181,174 arrow-right size=24 stroke=#67e8f9
+icon query 375,174 arrow-right size=24 stroke=#67e8f9
+circle result 459,174 7 fill=#86efac
+circle response 265,174 7 fill=#86efac
+text outgoing 320,292 "Request →" size=19 weight=700 anchor=middle fill=#67e8f9
+text incoming 320,292 "← Response" size=19 weight=700 anchor=middle fill=#86efac
+fade title 0s..0.35s
+fade request 0.65s..0.85s
+move request 0.75s..2.2s from=0,0 to=84,0 ease=inout
+hide request 2.25s
+fade query 2.5s..2.7s
+move query 2.6s..3.85s from=0,0 to=84,0 ease=inout
+hide query 3.9s
+fade outgoing 0.65s..0.85s
+hide outgoing 4s
+fade incoming 4.05s..4.25s
+fade result 4.05s..4.25s
+move result 4.15s..5.35s from=0,0 to=-84,0 ease=inout
+hide result 5.4s
+fade response 5.65s..5.85s
+move response 5.75s..7.2s from=0,0 to=-84,0 ease=inout
+hide response 7.25s
+color c1 7.25s..7.55s #1d2b42>#205548
+say 0.45s "You send a request."
+say 2.25s "The server queries the database."
+say 4.15s "Results go back to the server."
+say 6.45s "You get a reply."

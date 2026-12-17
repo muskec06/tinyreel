@@ -1,0 +1,65 @@
+```reel
+reel 640x360 9s bg=#0b1120 poster=4 sub=words
+
+# Header
+text title 320,40 "CHOOSE YOUR STRATEGY" size=13 weight=700 anchor=middle fill=#64748b
+move title 0s..0.6s from=0,-15 ease=out
+fade title 0s..0.5s
+
+# Plan A Card
+rect card_a 80,68 215x215 r=14 fill=#131d31 stroke=#1e293b width=2
+text plan_a_title 110,102 "Plan A" size=18 weight=700 fill=#cbd5e1
+text plan_a_sub 110,122 "Starter Tier" size=11 weight=500 fill=#64748b
+text plan_a_price 110,152 "$19" size=26 weight=800 fill=#94a3b8
+text plan_a_mo 158,152 "/mo" size=12 weight=500 fill=#64748b
+
+icon a_chk1 118,182 check size=14 stroke=#64748b width=2
+text a_feat1 134,186 "10 GB Storage" size=12 fill=#94a3b8
+icon a_chk2 118,208 check size=14 stroke=#64748b width=2
+text a_feat2 134,212 "Single Workspace" size=12 fill=#94a3b8
+icon a_chk3 118,234 check size=14 stroke=#64748b width=2
+text a_feat3 134,238 "Standard Support" size=12 fill=#94a3b8
+
+# Plan B Card (Recommended)
+rect card_b_glow 345,64 225x223 r=18 fill=#1d4ed8 op=0
+rect card_b 350,68 215x215 r=14 fill=#172554 stroke=#3b82f6 width=2
+
+rect badge 368,82 108x20 r=10 fill=#2563eb
+text badge_lbl 422,95 "BEST VALUE" size=10 weight=700 anchor=middle fill=#eff6ff
+
+text plan_b_title 370,118 "Plan B" size=18 weight=700 fill=#60a5fa
+text plan_b_sub 370,134 "Pro Growth" size=11 weight=500 fill=#93c5fd
+text plan_b_price 370,164 "$29" size=26 weight=800 fill=#f8fafc
+text plan_b_mo 420,164 "/mo" size=12 weight=500 fill=#93c5fd
+
+icon b_chk1 378,192 check size=14 stroke=#38bdf8 width=2
+text b_feat1 394,196 "Unlimited Storage" size=12 weight=600 fill=#f8fafc
+icon b_chk2 378,218 check size=14 stroke=#38bdf8 width=2
+text b_feat2 394,222 "Unlimited Workspaces" size=12 weight=600 fill=#f8fafc
+icon b_chk3 378,244 check size=14 stroke=#38bdf8 width=2
+text b_feat3 394,248 "24/7 Priority Support" size=12 weight=600 fill=#f8fafc
+
+# Entrance animations
+move card_a 0.2s..0.8s from=-30,0 ease=out
+fade card_a 0.2s..0.6s
+fade plan_a_title,plan_a_sub,plan_a_price,plan_a_mo 0.3s..0.7s
+fade a_chk1,a_feat1,a_chk2,a_feat2,a_chk3,a_feat3 0.4s..0.8s stagger=0.1
+
+move card_b 0.4s..1.0s from=30,0 ease=out
+fade card_b 0.4s..0.8s
+fade badge,badge_lbl,plan_b_title,plan_b_sub,plan_b_price,plan_b_mo 0.5s..0.9s
+fade b_chk1,b_feat1,b_chk2,b_feat2,b_chk3,b_feat3 0.6s..1.0s stagger=0.1
+
+# Plan B highlight & pulse
+sfx 3.2s chime
+fade card_b_glow 3.2s..3.6s 0.35
+pulse card_b_glow 3.6s..8.5s period=1.2 min=0.1
+scale card_b 3.2s..3.6s 1.04 ease=out
+scale card_b 3.6s..4.0s 1.02 ease=inout
+fade card_a 3.2s..3.8s 0.45
+
+# Voice narration
+say 0.5s "Plan A covers the basic tools to get you started."
+say +0.4s "But Plan B unlocks unlimited storage and dedicated support."
+say +0.3s "For just ten dollars more, Plan B is built to scale with you."
+```

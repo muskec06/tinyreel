@@ -1,0 +1,6 @@
+reel 640x360 6s bg=#0e1726 poster=3
+text pct 320,120 "Uploading 0%" size=32 weight=700 anchor=middle fill=#e5e7eb
+line track 120,180 520,180 stroke=#2a3b5c width=14 cap=round
+line bar 120,180 520,180 stroke=#4ade80 width=14 cap=round
+draw bar 0s..5s ease=linear
+count pct 0s..5s 0..100 ease=linear

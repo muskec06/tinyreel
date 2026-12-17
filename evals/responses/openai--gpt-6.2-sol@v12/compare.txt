@@ -1,0 +1,19 @@
+reel 640x360 10s bg=#0e1726 poster=6 sub=words audio=speech
+text title 320,58 "Same goal, different timelines" size=28 weight=700 anchor=middle fill=#f2f6ff
+rect cardA 42,100 266x176 r=16 fill=#1d2b42 stroke=#42516b width=2
+rect cardB 332,100 266x176 r=16 fill=#153636 stroke=#3c716b width=2
+text titleA 64,144 "Plan A" size=25 weight=700 fill=#f2f6ff in=cardA
+text titleB 354,144 "Plan B" size=25 weight=700 fill=#f2f6ff in=cardB
+text timeA 64,202 "4 weeks" size=40 weight=700 fill=#f2f6ff in=cardA
+text timeB 354,202 "2 weeks" size=40 weight=700 fill=#75f2d2 in=cardB
+text costA 64,245 "Same budget" size=18 fill=#bbc9dd in=cardA
+text costB 354,245 "Same budget" size=18 fill=#bbdfd8 in=cardB
+rect ringB 332,100 266x176 r=16 fill=none stroke=#75f2d2 width=3
+fade title 0s..0.4s
+fade cardA,cardB 0.2s..0.7s stagger=0.15
+move cardA 0.2s..0.7s from=0,16 ease=out
+move cardB 0.35s..0.85s from=0,16 ease=out
+fade ringB 3.8s..4.1s
+pulse ringB 4.1s..9.8s period=1.3 min=0.35
+say 0.9s "Plan A gets us there in four weeks."
+say 4.1s "I'd pick Plan B. It takes half the time without costing more."

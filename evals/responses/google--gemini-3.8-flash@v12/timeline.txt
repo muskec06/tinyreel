@@ -1,0 +1,55 @@
+```reel
+reel 640x360 7.5s bg=#090d16 poster=4.5 sub=words audio=speech
+
+text title 320,50 "COMPANY ROADMAP" size=12 weight=700 anchor=middle fill=#64748b
+text subtitle 320,74 "Key Milestones" size=20 weight=700 anchor=middle fill=#f8fafc
+
+line track 140,175 500,175 stroke=#1e293b width=4 cap=round
+line seg1 140,175 320,175 stroke=#38bdf8 width=4 cap=round
+line seg2 320,175 500,175 stroke=#818cf8 width=4 cap=round
+
+circle ring1 140,175 16 fill=#090d16 stroke=#38bdf8 width=3
+circle dot1 140,175 7 fill=#38bdf8
+text y1 140,140 "2020" size=20 weight=700 anchor=middle fill=#38bdf8
+text desc1 140,215 "Platform Launch" size=13 weight=600 anchor=middle fill=#f1f5f9
+text sub1 140,233 "v1.0 Release" size=11 weight=400 anchor=middle fill=#64748b
+
+circle ring2 320,175 16 fill=#090d16 stroke=#818cf8 width=3
+circle dot2 320,175 7 fill=#818cf8
+text y2 320,140 "2022" size=20 weight=700 anchor=middle fill=#818cf8
+text desc2 320,215 "Rapid Scale" size=13 weight=600 anchor=middle fill=#f1f5f9
+text sub2 320,233 "1M active users" size=11 weight=400 anchor=middle fill=#64748b
+
+circle ring3 500,175 16 fill=#090d16 stroke=#34d399 width=3
+circle dot3 500,175 7 fill=#34d399
+text y3 500,140 "2024" size=20 weight=700 anchor=middle fill=#34d399
+text desc3 500,215 "Global Reach" size=13 weight=600 anchor=middle fill=#f1f5f9
+text sub3 500,233 "50+ countries" size=11 weight=400 anchor=middle fill=#64748b
+
+fade title,subtitle 0.2s..0.6s
+move title,subtitle 0.2s..0.6s from=0,-8
+fade track 0.3s..0.7s
+
+sfx 0.7s pop
+scale ring1,dot1 0.7s..1.0s 0..1 ease=back
+fade y1,desc1,sub1 0.8s..1.1s
+move y1 0.8s..1.1s from=0,8
+move desc1,sub1 0.8s..1.1s from=0,-8
+say 0.7s "In 2020, we launched the platform."
+
+draw seg1 1.7s..2.4s ease=inout
+sfx 2.4s pop
+scale ring2,dot2 2.4s..2.7s 0..1 ease=back
+fade y2,desc2,sub2 2.5s..2.8s
+move y2 2.5s..2.8s from=0,8
+move desc2,sub2 2.5s..2.8s from=0,-8
+say +0.4s "By 2022, we reached rapid scale."
+
+draw seg2 3.6s..4.3s ease=inout
+sfx 4.3s pop
+scale ring3,dot3 4.3s..4.6s 0..1 ease=back
+fade y3,desc3,sub3 4.4s..4.7s
+move y3 4.4s..4.7s from=0,8
+move desc3,sub3 4.4s..4.7s from=0,-8
+say +0.4s "And in 2024, our reach went global."
+```

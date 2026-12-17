@@ -1,0 +1,13 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 audio=speech
+text title 320,90 "Where our water goes" size=28 weight=700 anchor=middle
+text label 60,135 "Farming" size=18 anchor=start
+rect track 60,150 520x40 r=20 fill=#1d2b4a
+rect bar 60,150 364x40 r=20 fill=#3b9cff
+text pct 580,230 "0%" size=36 weight=700 anchor=end
+fade title 0s..0.5s
+fade track 0s..0.4s
+scale bar 0.5s..3s 0..1 axis=x origin=60,170 ease=out
+count pct 0.5s..3s 0..70
+say 0.5s "Farming uses seventy percent of all the fresh water we take."
+```

@@ -1,0 +1,54 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=3
+
+# Login Card
+rect card 200,80 240x180 r=14 fill=#111827 stroke=#1f2937 width=1
+text title 320,114 "Sign In" size=18 weight=700 anchor=middle fill=#f8fafc in=card
+rect input 220,132 200x34 r=8 fill=#1e293b stroke=#334155 width=1 in=card
+icon user_ic 236,149 user size=14 stroke=#64748b in=card
+text email 252,153 "alex@acme.co" size=12 fill=#94a3b8 anchor=start in=card
+rect btn 220,182 200x38 r=8 fill=#2563eb in=card
+text btn_txt 320,205 "Continue" size=13 weight=600 anchor=middle fill=#ffffff in=card
+
+# Ripple effect inside button
+circle ripple 320,201 6 fill=#ffffff op=0
+
+# Cursor
+path cursor "M320 201 L320 217 L324 213 L328 221 L331 219 L327 212 L333 212 Z" fill=#ffffff stroke=#0b0f19 width=1.5
+
+# Toast notification
+rect toast 200,20 240x44 r=10 fill=#0f172a stroke=#334155 width=1
+circle t_chk 222,42 10 fill=#10b981
+icon t_ico 222,42 check size=12 stroke=#ffffff width=2
+text t_msg 240,39 "Welcome back!" size=12 weight=600 fill=#f8fafc anchor=start
+text t_sub 240,51 "Successfully signed in" size=9 fill=#94a3b8 anchor=start
+
+# Card entrance
+fade card,title,input,user_ic,email,btn,btn_txt 0s..0.4s
+move card,title,input,user_ic,email,btn,btn_txt 0s..0.5s from=0,16 to=0,0 ease=out
+
+# Cursor movement & tap
+fade cursor 0.5s..0.7s
+move cursor 0.5s..1.2s from=70,60 to=0,0 ease=out
+scale cursor 1.35s..1.45s 0.85
+scale cursor 1.45s..1.6s 1
+fade cursor 1.8s..2.1s 1>0
+
+# Click action
+sfx 1.4s click
+scale btn 1.4s..1.5s 0.96
+scale btn 1.5s..1.65s 1
+color btn 1.4s..1.7s #2563eb>#1d4ed8
+
+# Ripple expansion
+fade ripple 1.4s..1.48s 0..0.35
+fade ripple 1.48s..1.9s 0.35>0
+scale ripple 1.4s..1.9s 0..8 ease=out
+
+# Toast entrance & chime
+sfx 1.9s chime
+fade toast,t_chk,t_ico,t_msg,t_sub 1.9s..2.2s
+move toast,t_chk,t_ico,t_msg,t_sub 1.9s..2.3s from=0,-24 to=0,0 ease=back
+
+say 2.2s "Welcome back!"
+```

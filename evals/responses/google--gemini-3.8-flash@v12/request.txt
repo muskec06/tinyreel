@@ -1,0 +1,71 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=3 sub=words
+
+# Background connection tracks
+line path1 130,150 290,150 stroke=#1e293b width=4 dash=6,6
+line path2 350,150 510,150 stroke=#1e293b width=4 dash=6,6
+
+# Node cards
+rect card_u 80,105 80x90 r=16 fill=#131f37 stroke=#1e293b width=1
+icon ic_u 120,140 user size=36 stroke=#38bdf8
+text lbl_u 120,180 "Client" size=12 weight=600 anchor=middle fill=#94a3b8
+
+rect card_s 280,105 80x90 r=16 fill=#131f37 stroke=#1e293b width=1
+icon ic_s 320,140 server size=36 stroke=#a855f7
+text lbl_s 320,180 "Server" size=12 weight=600 anchor=middle fill=#94a3b8
+
+rect card_d 480,105 80x90 r=16 fill=#131f37 stroke=#1e293b width=1
+icon ic_d 520,140 database size=36 stroke=#34d399
+text lbl_d 520,180 "Database" size=12 weight=600 anchor=middle fill=#94a3b8
+
+# Request packet (forward)
+circle pkt_req 120,150 9 fill=#38bdf8
+# Response packet (backward)
+circle pkt_res 520,150 9 fill=#34d399
+
+# Intro cards
+fade card_u,card_s,card_d 0s..0.4s
+scale card_u,card_s,card_d 0s..0.5s 0..1 ease=back
+fade ic_u,lbl_u,ic_s,lbl_s,ic_d,lbl_d 0.2s..0.6s
+
+# Step 1: User -> Server
+hide pkt_res 0s
+fade pkt_req 0.8s..1s
+move pkt_req 0.8s..2.0s from=0,0 to=200,0 ease=inout
+sfx 0.8s whoosh
+say 0.4s "A user sends a request to the server."
+
+# Server acknowledges
+color card_s 2.0s..2.3s #131f37>#2e1b4d
+sfx 2.0s pop
+
+# Step 2: Server -> Database
+move pkt_req 2.2s..3.4s from=200,0 to=400,0 ease=inout
+sfx 2.2s whoosh
+say +0.2s "The server queries the database..."
+
+# Database processing
+color card_d 3.4s..3.7s #131f37>#0f3d32
+sfx 3.4s pop
+hide pkt_req 3.5s
+
+# Step 3: Database -> Server (Response)
+show pkt_res 3.7s
+fade pkt_res 3.7s..3.9s
+move pkt_res 3.9s..5.1s from=0,0 to=-200,0 ease=inout
+sfx 3.9s whoosh
+say +0.2s "...and returns the response."
+
+# Server passes to Client
+color card_s 5.1s..5.4s #2e1b4d>#131f37
+move pkt_res 5.3s..6.5s from=-200,0 to=-400,0 ease=inout
+sfx 5.3s whoosh
+
+# Completion
+fade pkt_res 6.5s..6.8s 1..0
+color card_u 6.5s..6.8s #131f37>#064e3b
+icon ok 120,70 check size=24 stroke=#34d399
+fade ok 6.6s..6.9s
+scale ok 6.6s..6.9s 0..1 ease=back
+sfx 6.6s success
+```

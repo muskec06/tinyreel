@@ -1,0 +1,8 @@
+reel 640x360 6s bg=#0e1726 poster=4 audio=speech
+text title 320,89 "Global freshwater withdrawals" size=28 weight=700 anchor=middle fill=#f2f7ff
+rect track 60,164 520x34 r=17 fill=#29394f
+rect farming 60,164 364x34 r=17 fill=#51ddbf
+scale farming 0.6s..3.8s 0..1 axis=x origin=60,181 ease=inout
+text share 60,241 "70% for farming" size=27 weight=700 fill=#51ddbf
+fade share 3.5s..4s
+say 0.6s "Farming accounts for about seventy percent of global freshwater withdrawals."

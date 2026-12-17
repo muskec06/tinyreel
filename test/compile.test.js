@@ -284,3 +284,15 @@ test('count: one text counts in steps, keeps its words, counts down, and says wh
   assert.match(await bad('text a 0,0 "Score"\ncount a 0s..1s 0..9'), /line 3: count needs a number in the text of "a"/);
   assert.match(await bad('text a 0,0 "0"\ncount a 0s..1s'), /line 3: count needs a time span and a range/);
 });
+
+test('count … pop: each value, the first too, scales in from 0 at its turn around the number', async () => {
+  const r = await compile('reel 320x180 4s\ntext n 160,120 "3" size=100\ncount n 0s..2s 3..1 pop', { voice: null });
+  assert.deepEqual(r.warnings, []);
+  const kfp = /@keyframes k0p\{([^@]*?)\}\}/.exec(r.svg)[1];
+  // pops at 0 s, 1 s and 2 s (25 % and 50 % of 4 s), each 0.3 s long
+  for (const at of ['0.000%{transform:scale(0)', '25.000%{transform:scale(0)', '50.000%{transform:scale(0)']) assert.ok(kfp.includes(at), kfp);
+  assert.ok(kfp.includes('32.500%{transform:scale(1)}') && kfp.includes('57.500%{transform:scale(1)}'), kfp);
+  assert.match(r.svg, /<g class="a" style="transform-box:view-box;transform-origin:160px 85px;animation-name:k0p"><clipPath id="k0">/);
+  // without pop there is no pop animation
+  assert.doesNotMatch((await compile('reel 320x180 4s\ntext n 160,120 "3"\ncount n 0s..2s 3..1', { voice: null })).svg, /k0p/);
+});

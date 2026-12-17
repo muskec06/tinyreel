@@ -1,0 +1,11 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+rect panel 34,44 572x190 r=14 fill=#152238 stroke=#2a3f63 width=1
+move panel 0s..0.6s from=0,20 ease=out
+fade panel 0s..0.5s
+code py 62,78 "x = 2\ny = 3\nprint(x + y)" size=18 lh=1.5 fill=#e8f1ff
+type py 0.2s..2.6s cursor
+text out 62,175 "Output: 5" size=20 weight=700 anchor=start fill=#7ee787
+fade out 5.1s..5.6s
+move out 5.1s..5.9s from=0,12 ease=out
+say 2.9s "It adds two and three."
+say 5.2s "It prints five."

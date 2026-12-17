@@ -1,0 +1,13 @@
+```
+reel 640x360 9s bg=#0e1726 poster=8 audio=speech
+text l1 40,120 "x = 2 + 3" size=22 font=mono fill=#e6edf3
+text l2 40,160 "y = x * 4" size=22 font=mono fill=#e6edf3
+text l3 40,200 "print(y)" size=22 font=mono fill=#e6edf3
+type l1 0.3s..1.3s cursor
+type l2 1.5s..2.6s cursor
+type l3 2.8s..3.6s cursor
+say 3.8s "This code stores two plus three in x, multiplies that by four, and prints the result."
+text out 40,260 "20" size=26 font=mono weight=700 fill=#7fd1ae
+fade out 6.5s..7s
+say +0.3s "So the output is twenty."
+```

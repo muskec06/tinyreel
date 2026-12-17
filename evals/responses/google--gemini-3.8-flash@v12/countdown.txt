@@ -1,0 +1,40 @@
+```reel
+reel 640x360 5s bg=#0a0f1d poster=3
+
+circle ring 320,180 90 fill=#111827 stroke=#1f293d width=6
+circle pulse 320,180 90 fill=none stroke=#38bdf8 width=2 op=0
+
+text n3 320,215 "3" size=110 weight=900 anchor=middle fill=#f59e0b
+text n2 320,215 "2" size=110 weight=900 anchor=middle fill=#f97316
+text n1 320,215 "1" size=110 weight=900 anchor=middle fill=#ef4444
+text go 320,218 "GO!" size=110 weight=900 anchor=middle fill=#22c55e
+circle burst 320,180 30 fill=none stroke=#22c55e width=4 op=0
+
+# Countdown 3
+scale n3 0.5s..0.8s 0..1 ease=back
+fade n3 0.5s..0.7s 0..1
+fade n3 1.3s..1.5s 1..0
+tone 0.5s E5 0.15 wave=sine
+
+# Countdown 2
+scale n2 1.5s..1.8s 0..1 ease=back
+fade n2 1.5s..1.7s 0..1
+fade n2 2.3s..2.5s 1..0
+tone 1.5s E5 0.15 wave=sine
+
+# Countdown 1
+scale n1 2.5s..2.8s 0..1 ease=back
+fade n1 2.5s..2.7s 0..1
+fade n1 3.3s..3.5s 1..0
+tone 2.5s E5 0.15 wave=sine
+
+# GO!
+scale go 3.5s..3.8s 0..1 ease=back
+fade go 3.5s..3.7s 0..1
+color ring 3.5s..3.7s #1f293d>#22c55e prop=stroke
+fade burst 3.5s..3.6s 0..1
+fade burst 3.6s..4.2s 1..0
+scale burst 3.5s..4.2s 1..4 ease=out
+tone 3.5s E6 0.45 wave=sine
+sfx 3.5s chime
+```

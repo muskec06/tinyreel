@@ -1,0 +1,32 @@
+```
+reel 640x360 9s bg=#0e1726 poster=3 audio=speech
+
+text title 320,50 "Plan A vs Plan B" size=24 weight=700 anchor=middle fill=#ffffff
+
+rect a 60,90 220x190 r=12 fill=#1d2b4a
+text a_t 170,125 "Plan A" size=24 weight=700 anchor=middle fill=#ffffff in=a
+text a1 90,170 "Lower cost" size=16 anchor=start fill=#9fb3d1 in=a
+text a2 90,200 "Basic support" size=16 anchor=start fill=#9fb3d1 in=a
+text a3 90,230 "Manual setup" size=16 anchor=start fill=#9fb3d1 in=a
+
+rect b 360,90 220x190 r=12 fill=#1d2b4a
+text b_t 470,125 "Plan B" size=24 weight=700 anchor=middle fill=#ffffff in=b
+text b1 390,170 "Faster setup" size=16 anchor=start fill=#9fb3d1 in=b
+text b2 390,200 "24/7 support" size=16 anchor=start fill=#9fb3d1 in=b
+text b3 390,230 "Auto backups" size=16 anchor=start fill=#9fb3d1 in=b
+
+rect hl 352,82 236x206 r=16 fill=none stroke=#f5b942 width=3
+
+move a 0s..0.6s from=-30,0
+move b 0s..0.6s from=30,0
+fade a,b 0s..0.5s
+fade a1,a2,a3 0.4s..0.9s stagger=0.2
+fade b1,b2,b3 0.4s..0.9s stagger=0.2
+fade hl 3s..3.5s
+pulse hl 3.5s..9s period=1 min=0.4
+
+say 0.6s "Here are two plans."
+say +0.3s "Plan A costs less."
+say +0.3s "Plan B is the better pick."
+say +0.3s "It sets up faster and includes 24/7 support."
+```

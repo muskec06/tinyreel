@@ -1,0 +1,33 @@
+```reel
+reel 640x360 4s bg=#0b1120 audio=music poster=2.8
+
+circle bglow 320,150 180 fill=#1e293b op=0.35
+
+rect b1 263,160 14x24 r=7 fill=#38bdf8
+rect b2 288,142 14x42 r=7 fill=#60a5fa
+rect b3 313,124 14x60 r=7 fill=#818cf8
+rect b4 338,106 14x78 r=7 fill=#a855f7
+rect b5 363,88 14x96 r=7 fill=#c084fc
+
+circle glow 320,150 78 fill=#10b981 op=0.18
+circle ring 320,150 56 fill=#064e3b stroke=#10b981 width=5
+path check "M295 152 L313 170 L346 134" stroke=#ecfdf5 width=7 cap=round join=round
+text title 320,245 "Ready" size=26 weight=700 fill=#f8fafc anchor=middle
+
+notes 0.3s C4,E4,G4,B4,C5 0.22 wave=bell vol=0.75
+scale b1 0.3s..0.5s 0..1 ease=back
+scale b2 0.52s..0.72s 0..1 ease=back
+scale b3 0.74s..0.94s 0..1 ease=back
+scale b4 0.96s..1.16s 0..1 ease=back
+scale b5 1.18s..1.38s 0..1 ease=back
+
+scale b1,b2,b3,b4,b5 1.55s..1.75s 0 ease=in
+
+notes 1.7s C5+G5+C6 1.8 wave=bell vol=0.9
+scale glow,ring 1.7s..2.05s 0..1 ease=back
+sfx 1.95s chime
+draw check 1.95s..2.45s ease=out
+
+fade title 2.1s..2.4s 0..1
+move title 2.1s..2.5s from=0,16 ease=out
+```

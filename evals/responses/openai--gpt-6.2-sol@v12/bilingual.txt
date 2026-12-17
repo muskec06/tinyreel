@@ -1,0 +1,7 @@
+reel 640x360 6s bg=#0e1726 poster=3 langs=tr,de audio=speech
+rect card 65,82 510x180 r=24 fill=#1d2b4a
+text label 320,140 "A WARM WELCOME" tr="SICAK BİR KARŞILAMA" de="EIN HERZLICHES WILLKOMMEN" anchor=middle size=16 weight=700 fill=#7ee7d1 in=card
+text greeting 320,203 "Hello and welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo und herzlich willkommen!" anchor=middle size=30 weight=700 fill=#fff in=card
+fade card 0s..0.5s
+move card 0s..0.7s from=0,20 ease=out
+say 0.7s "Hello and welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo und herzlich willkommen!"

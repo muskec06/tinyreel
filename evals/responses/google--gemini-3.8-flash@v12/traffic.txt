@@ -1,0 +1,61 @@
+```reel
+reel 640x360 7s bg=#0b0f19 poster=1
+
+# Housing and mounting pole
+rect pole 252,280 16x80 r=4 fill=#1e293b
+rect housing 200,35 120x245 r=26 fill=#111827 stroke=#1f2937 width=4
+rect housing_inner 208,43 104x229 r=18 fill=#0b0f19
+
+# Inactive sockets (dim lamps)
+circle r_off 260,82 26 fill=#3b0707
+circle y_off 260,158 26 fill=#422006
+circle g_off 260,234 26 fill=#052e16
+
+# Red state (0.5s - 2.5s)
+circle r_glow 260,82 42 fill=#ef4444 op=0.35
+circle r_on 260,82 26 fill=#ef4444
+text t_stop 360,84 "STOP" size=30 weight=800 fill=#ef4444
+text sub_stop 360,104 "Red light active" size=13 weight=500 fill=#94a3b8
+
+show r_glow 0.5s
+hide r_glow 2.5s
+show r_on 0.5s
+hide r_on 2.5s
+show t_stop 0.5s
+hide t_stop 2.5s
+show sub_stop 0.5s
+hide sub_stop 2.5s
+sfx 0.5s click
+
+# Yellow state (2.5s - 4.5s)
+circle y_glow 260,158 42 fill=#eab308 op=0.35
+circle y_on 260,158 26 fill=#eab308
+text t_wait 360,160 "WAIT" size=30 weight=800 fill=#eab308
+text sub_wait 360,180 "Prepare to move" size=13 weight=500 fill=#94a3b8
+
+show y_glow 2.5s
+hide y_glow 4.5s
+show y_on 2.5s
+hide y_on 4.5s
+show t_wait 2.5s
+hide t_wait 4.5s
+show sub_wait 2.5s
+hide sub_wait 4.5s
+sfx 2.5s click
+
+# Green state (4.5s - 6.5s)
+circle g_glow 260,234 42 fill=#22c55e op=0.35
+circle g_on 260,234 26 fill=#22c55e
+text t_go 360,236 "GO" size=30 weight=800 fill=#22c55e
+text sub_go 360,256 "Proceed safely" size=13 weight=500 fill=#94a3b8
+
+show g_glow 4.5s
+hide g_glow 6.5s
+show g_on 4.5s
+hide g_on 6.5s
+show t_go 4.5s
+hide t_go 6.5s
+show sub_go 4.5s
+hide sub_go 6.5s
+sfx 4.5s click
+```

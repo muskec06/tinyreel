@@ -1,0 +1,47 @@
+```reel
+reel 640x360 7.2s bg=#090d16 poster=6 words
+
+# Header
+text title 320,42 "Get Started in 3 Steps" size=18 weight=700 anchor=middle fill=#f8fafc
+fade title 0.1s..0.5s
+
+# Card 1: Sign up
+rect c1 45,72 170x200 r=14 fill=#121a2d stroke=#1e293b width=1.5
+circle n1 75,102 13 fill=#2563eb in=c1
+text nt1 75,107 "1" size=12 weight=700 anchor=middle fill=#ffffff in=c1
+icon ic1 130,145 user size=36 stroke=#60a5fa in=c1
+text t1 130,198 "Sign Up" size=15 weight=700 anchor=middle fill=#f1f5f9 in=c1
+text d1 130,224 "Create your profile" size=12 anchor=middle fill=#64748b in=c1
+
+# Card 2: Customize
+rect c2 235,72 170x200 r=14 fill=#121a2d stroke=#1e293b width=1.5
+circle n2 265,102 13 fill=#6366f1 in=c2
+text nt2 265,107 "2" size=12 weight=700 anchor=middle fill=#ffffff in=c2
+icon ic2 320,145 gear size=36 stroke=#818cf8 in=c2
+text t2 320,198 "Customize" size=15 weight=700 anchor=middle fill=#f1f5f9 in=c2
+text d2 320,224 "Set preferences" size=12 anchor=middle fill=#64748b in=c2
+
+# Card 3: Launch
+rect c3 425,72 170x200 r=14 fill=#121a2d stroke=#1e293b width=1.5
+circle n3 455,102 13 fill=#10b981 in=c3
+text nt3 455,107 "3" size=12 weight=700 anchor=middle fill=#ffffff in=c3
+icon ic3 510,145 check size=36 stroke=#34d399 in=c3
+text t3 510,198 "Launch" size=15 weight=700 anchor=middle fill=#f1f5f9 in=c3
+text d3 510,224 "Start exploring" size=12 anchor=middle fill=#64748b in=c3
+
+# Animations & Sound
+fade c1 0.4s..0.8s
+move c1 0.4s..0.9s from=0,35 ease=out
+sfx 0.4s pop
+say 0.6s "Step one: create your account."
+
+fade c2 2.5s..2.9s
+move c2 2.5s..3.0s from=0,35 ease=out
+sfx 2.5s pop
+say 2.7s "Step two: customize your preferences."
+
+fade c3 4.6s..5.0s
+move c3 4.6s..5.1s from=0,35 ease=out
+sfx 4.6s chime
+say 4.8s "Step three: launch and start exploring."
+```

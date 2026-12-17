@@ -1,0 +1,18 @@
+reel 640x360 4s bg=#0e1726 poster=3.7 audio=music
+circle badge 320,165 76 fill=#172c40 stroke=#28465c width=2
+scale badge 0s..0.45s 0..1 ease=back
+circle n1 266,275 5 fill=#70d8ff
+circle n2 293,275 5 fill=#70d8ff
+circle n3 320,275 5 fill=#70d8ff
+circle n4 347,275 5 fill=#70d8ff
+circle n5 374,275 5 fill=#70d8ff
+scale n1 0.35s..0.55s 0..1 ease=back
+scale n2 0.85s..1.05s 0..1 ease=back
+scale n3 1.35s..1.55s 0..1 ease=back
+scale n4 1.85s..2.05s 0..1 ease=back
+scale n5 2.35s..2.55s 0..1 ease=back
+notes 0.35s C5,D5,E5,G5,A5 0.5 wave=tri vol=0.42
+path check "M282 166 L308 192 L360 140" fill=none stroke=#76f4bb width=12 cap=round join=round
+fade check 2.8s..2.9s 0..1
+draw check 2.8s..3.38s ease=out
+tone 3.38s C6 0.55 wave=bell vol=0.5

@@ -1,0 +1,17 @@
+reel 640x360 6s bg=#0e1726 poster=5 audio=small
+rect pole 311,266 18x52 fill=#475569
+rect housing 266,26 108x252 r=22 fill=#172033 stroke=#64748b width=3
+circle red_off 320,76 29 fill=#481e27
+circle yellow_off 320,152 29 fill=#493c20
+circle green_off 320,228 29 fill=#173e32
+circle red 320,76 29 fill=#ff474f
+circle yellow 320,152 29 fill=#ffd447
+circle green 320,228 29 fill=#36eb8a
+show red 0s
+hide red 2s
+show yellow 2s
+hide yellow 4s
+show green 4s
+sfx 0s click
+sfx 2s click
+sfx 4s click

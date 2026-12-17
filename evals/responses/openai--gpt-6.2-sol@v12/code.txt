@@ -1,0 +1,11 @@
+reel 640x360 10s bg=#0e1726 poster=6 sub=words audio=speech
+rect editor 76,48 488x194 r=16 fill=#17263d stroke=#304766 width=1
+text filename 102,81 "greet.py" size=16 font=mono fill=#9fb3cf
+line divider 100,96 540,96 stroke=#304766 width=1
+code python 102,130 "name = \"Ada\"\ngreeting = f\"Hello, {name}!\"\nprint(greeting)" size=22 lh=1.55 fill=#eef5ff
+type python 0.4s..3.7s cursor
+rect output 76,256 488x52 r=12 fill=#12352f
+text label 102,288 "OUTPUT" size=13 weight=700 fill=#91d4bc
+text result 188,290 "Hello, Ada!" size=23 font=mono fill=#d4ffeb
+fade output,label,result 3.9s..4.2s
+say 4.2s "It prints Hello, Ada! The f-string puts Ada's name inside the greeting."

@@ -1,0 +1,9 @@
+```
+reel 640x360 6s bg=#0e1726 poster=6 audio=small
+circle ring 320,150 60 fill=none stroke=#7dd3fc width=6 cap=round
+draw ring 0s..1.2s
+text name 320,250 "Nova" size=48 weight=700 anchor=middle fill=#ffffff
+move name 1.2s..2.2s from=-80,0 to=0,0 ease=out
+fade name 1.2s..2s 0..1
+sfx 1.2s whoosh
+```
