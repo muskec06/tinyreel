@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Fix: a `show`, `hide` or fade point at or after the reel's end wrote a second keyframe at 100 %, which turned the switch before it into a fade over the whole reel (`show x 5s` in a 5 s reel showed x faintly from the start). Keyframes now end on the value the shape has at the end. A shape that is only shown at the end is a warning (`it shows at 5s, the end of the 5s reel`); one more saved answer has it (never-seen 4 → 5). Gallery: the last frame of the pulsed words in hello and greeting keeps its peak.
+- Agent eval v6b complete (evals/agent-v6b): Gemini 3.8 Flash re-run on progress and steps with the drop note; all three runs end on the whole scene without warnings, $0.17 with the judge.
 
 ## 0.23.0 — 2026-12-17 (The note, checked offline)
 - tools/note-replay.mjs: replays saved agent builds through the MCP drop note. It fires in 2 of 19 runs, both where the scene had shrunk to a test, and never where a small test grew into the scene; the threshold stays (D-056).

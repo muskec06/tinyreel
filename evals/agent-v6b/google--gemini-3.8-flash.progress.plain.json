@@ -1,0 +1,66 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "progress",
+ "still": false,
+ "turns": 12,
+ "cost": 0.06746,
+ "builds": 4,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 5s bg=#0e1726 poster=2.5\nrect track 120,180 400x16 r=8 fill=#1e293b\nrect bar 120,180 400x16 r=8 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=120,188 ease=linear\ntext title 320,140 \"Uploading\" size=24 weight=600 anchor=middle fill=#f8fafc\n",
+  "reel 640x360 5s bg=#0e1726 poster=2.5\nline track 120,188 520,188 stroke=#1e293b width=16 cap=round\nline bar 120,188 520,188 stroke=#38bdf8 width=16 cap=round\ndraw bar 0s..5s ease=linear\ntext title 320,140 \"Uploading\" size=24 weight=600 anchor=middle fill=#f8fafc\n",
+  "reel 640x360 5s bg=#0e1726 poster=2.5\ntext p0 500,140 \"0%\" size=20 anchor=end fill=#94a3b8\ntext p20 500,140 \"20%\" size=20 anchor=end fill=#94a3b8\ntext p40 500,140 \"40%\" size=20 anchor=end fill=#94a3b8\ntext p60 500,140 \"60%\" size=20 anchor=end fill=#94a3b8\ntext p80 500,140 \"80%\" size=20 anchor=end fill=#94a3b8\ntext p100 500,140 \"100%\" size=20 anchor=end fill=#38bdf8\nhide p0 1s\nshow p20 1s\nhide p20 2s\nshow p40 2s\nhide p40 3s\nshow p60 3s\nhide p60 4s\nshow p80 4s\nhide p80 5s\nshow p100 5s\n",
+  "reel 640x360 5s bg=#0e1726 poster=2.5\nrect card 100,100 440x160 r=16 fill=#1e293b\nicon cloud 130,140 cloud size=28 stroke=#38bdf8 in=card\ntext label 170,148 \"Uploading\" size=20 weight=600 anchor=start fill=#f8fafc in=card\ntext pct0 490,148 \"0%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct20 490,148 \"20%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct40 490,148 \"40%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct60 490,148 \"60%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct80 490,148 \"80%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct100 490,148 \"100%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\nhide pct0 1s\nshow pct20 1s\nhide pct20 2s\nshow pct40 2s\nhide pct40 3s\nshow pct60 3s\nhide pct60 4s\nshow pct80 4s\nhide pct80 5s\nshow pct100 5s\n\nrect track 130,185 380x12 r=6 fill=#0f172a in=card\nrect bar 130,185 380x12 r=6 fill=#38bdf8 in=card\nscale bar 0s..5s 0..1 axis=x origin=130,191 ease=linear\n"
+ ],
+ "holds": [
+  {
+   "shapes": 3,
+   "voices": 0,
+   "chars": 9
+  },
+  {
+   "shapes": 3,
+   "voices": 0,
+   "chars": 9
+  },
+  {
+   "shapes": 6,
+   "voices": 0,
+   "chars": 18
+  },
+  {
+   "shapes": 11,
+   "voices": 0,
+   "chars": 27
+  }
+ ],
+ "reel": "reel 640x360 5s bg=#0e1726 poster=2.5\nrect card 100,100 440x160 r=16 fill=#1e293b\nicon cloud 130,140 cloud size=28 stroke=#38bdf8 in=card\ntext label 170,148 \"Uploading\" size=20 weight=600 anchor=start fill=#f8fafc in=card\ntext pct0 490,148 \"0%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct20 490,148 \"20%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct40 490,148 \"40%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct60 490,148 \"60%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct80 490,148 \"80%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\ntext pct100 490,148 \"100%\" size=18 weight=600 anchor=end fill=#38bdf8 font=mono in=card\nhide pct0 1s\nshow pct20 1s\nhide pct20 2s\nshow pct40 2s\nhide pct40 3s\nshow pct60 3s\nhide pct60 4s\nshow pct80 4s\nhide pct80 5s\nshow pct100 5s\n\nrect track 130,185 380x12 r=6 fill=#0f172a in=card\nrect bar 130,185 380x12 r=6 fill=#38bdf8 in=card\nscale bar 0s..5s 0..1 axis=x origin=130,191 ease=linear\n",
+ "judge": {
+  "layout": 3,
+  "text": 2,
+  "brief": 3,
+  "score": 2.67,
+  "note": "The percentage text shows overlapping digits (e.g. '140%' and '160%' rendered on top of each other), making it unreadable, though the card, bar and 'Uploading' label are clean and the bar fills as asked.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   2.5,
+   4
+  ],
+  "cost": 0.00267
+ }
+}

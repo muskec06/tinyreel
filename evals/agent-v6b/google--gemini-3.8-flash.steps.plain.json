@@ -1,0 +1,82 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "steps",
+ "still": false,
+ "turns": 12,
+ "cost": 0.08861,
+ "builds": 6,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0b1120\ntext heading 320,50 \"Get Started in 3 Steps\" size=20 weight=700 anchor=middle fill=#ffffff\nrect card1 60,90 160x180 r=12 fill=#1e293b stroke=#334155 width=1\ncircle badge1 140,130 20 fill=#3b82f6 in=card1\ntext num1 140,136 \"1\" size=18 weight=700 anchor=middle fill=#ffffff in=card1\ntext t1 140,180 \"Create Account\" size=14 weight=700 anchor=middle fill=#ffffff in=card1\ntext d1 140,205 \"Sign up in seconds\" size=11 anchor=middle fill=#94a3b8 in=card1\nfade card1 0.5s..1s\nmove card1 0.5s..1s from=0,30 ease=out\nsay 0.5s \"Step one: Create your account.\"\n",
+  "reel 640x360 9s bg=#0b1120 poster=6.5\nsay 0.8s \"Step one: Create your account.\"\nsay 3.2s \"Step two: Customize your workspace.\"\nsay 5.6s \"Step three: Launch and invite your team.\"\n",
+  "reel 640x360 9.5s bg=#0b1120 poster=7\nsay 0.8s \"Step one: Create your account.\"\nsay 3.3s \"Step two: Customize your workspace.\"\nsay 6.3s \"Step three: Launch and collaborate.\"\n",
+  "reel 640x360 9.5s bg=#0b1120\nrect card1 45,85 170x185 r=14 fill=#162032 stroke=#334155 width=1\ncircle badge1 130,122 20 fill=#2563eb in=card1\ntext num1 130,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext title1 130,165 \"Create Account\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext sub1 130,188 \"Sign up with your email\" size=11 anchor=middle fill=#94a3b8 in=card1\nfade card1 0.8s..1.2s\nmove card1 0.8s..1.3s from=0,25 ease=out\nsay 0.8s \"Step one: Create your account.\"\n",
+  "reel 640x360 9.5s bg=#0b1120\nrect card1 45,85 170x185 r=14 fill=#162032 stroke=#334155 width=1\ncircle badge1 130,122 20 fill=#2563eb in=card1\ntext num1 130,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext title1 130,165 \"Create Account\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext sub1 130,188 \"Sign up with your email\" size=11 anchor=middle fill=#94a3b8 in=card1\n\nrect card2 235,85 170x185 r=14 fill=#162032 stroke=#334155 width=1\ncircle badge2 320,122 20 fill=#8b5cf6 in=card2\ntext num2 320,128 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext title2 320,165 \"Customize Setup\" size=14 weight=700 anchor=middle fill=#f8fafc in=card2\ntext sub2 320,188 \"Pick your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\n\nrect card3 425,85 170x185 r=14 fill=#162032 stroke=#334155 width=1\ncircle badge3 510,122 20 fill=#10b981 in=card3\ntext num3 510,128 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext title3 510,165 \"Start Creating\" size=14 weight=700 anchor=middle fill=#f8fafc in=card3\ntext sub3 510,188 \"Collaborate with team\" size=11 anchor=middle fill=#94a3b8 in=card3\n\nfade card1 0.8s..1.2s\nmove card1 0.8s..1.3s from=0,25 ease=out\nsay 0.8s \"Step one: Create your account.\"\n\nfade card2 3.3s..3.7s\nmove card2 3.3s..3.8s from=0,25 ease=out\nsay 3.3s \"Step two: Customize your workspace.\"\n\nfade card3 6.3s..6.7s\nmove card3 6.3s..6.8s from=0,25 ease=out\nsay 6.3s \"Step three: Start creating together.\"\n",
+  "reel 640x360 9.5s bg=#0b1120 poster=7.5\n\ncircle glow1 130,170 110 fill=#3b82f6 op=0.07\ncircle glow2 320,170 110 fill=#8b5cf6 op=0.07\ncircle glow3 510,170 110 fill=#10b981 op=0.07\n\ntext tag 320,36 \"ONBOARDING GUIDE\" size=11 weight=700 anchor=middle fill=#38bdf8\ntext heading 320,58 \"Three Steps to Get Started\" size=20 weight=700 anchor=middle fill=#ffffff\nfade tag 0s..0.5s\nfade heading 0s..0.5s\n\nline conn1 215,122 235,122 stroke=#3b82f6 width=2 op=0.6\nline conn2 405,122 425,122 stroke=#8b5cf6 width=2 op=0.6\nfade conn1 3.0s..3.3s\nfade conn2 6.0s..6.3s\n\nrect card1 45,85 170x175 r=14 fill=#141d2e stroke=#334155 width=1\ncircle ring1 130,122 25 fill=none stroke=#3b82f6 op=0.3 width=1.5 in=card1\ncircle badge1 130,122 20 fill=#2563eb in=card1\ntext num1 130,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext title1 130,165 \"Create Account\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext sub1 130,188 \"Sign up with your email\" size=11 anchor=middle fill=#94a3b8 in=card1\nrect tag1 85,212 90x22 r=11 fill=#1e293b stroke=#2563eb width=1 op=0.8 in=card1\ntext tagt1 130,226 \"Quick Setup\" size=10 weight=600 anchor=middle fill=#60a5fa in=card1\n\nrect card2 235,85 170x175 r=14 fill=#141d2e stroke=#334155 width=1\ncircle ring2 320,122 25 fill=none stroke=#8b5cf6 op=0.3 width=1.5 in=card2\ncircle badge2 320,122 20 fill=#7c3aed in=card2\ntext num2 320,128 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext title2 320,165 \"Customize Setup\" size=14 weight=700 anchor=middle fill=#f8fafc in=card2\ntext sub2 320,188 \"Choose your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\nrect tag2 275,212 90x22 r=11 fill=#1e293b stroke=#7c3aed width=1 op=0.8 in=card2\ntext tagt2 320,226 \"Preferences\" size=10 weight=600 anchor=middle fill=#a78bfa in=card2\n\nrect card3 425,85 170x175 r=14 fill=#141d2e stroke=#334155 width=1\ncircle ring3 510,122 25 fill=none stroke=#10b981 op=0.3 width=1.5 in=card3\ncircle badge3 510,122 20 fill=#059669 in=card3\ntext num3 510,128 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext title3 510,165 \"Start Creating\" size=14 weight=700 anchor=middle fill=#f8fafc in=card3\ntext sub3 510,188 \"Collaborate with team\" size=11 anchor=middle fill=#94a3b8 in=card3\nrect tag3 465,212 90x22 r=11 fill=#1e293b stroke=#059669 width=1 op=0.8 in=card3\ntext tagt3 510,226 \"Ready to Go\" size=10 weight=600 anchor=middle fill=#34d399 in=card3\n\nfade card1 0.8s..1.2s\nmove card1 0.8s..1.3s from=0,25 ease=out\nsfx 0.8s pop\nsay 0.8s \"Step one: Create your account.\"\n\nfade card2 3.3s..3.7s\nmove card2 3.3s..3.8s from=0,25 ease=out\nsfx 3.3s pop\nsay 3.3s \"Step two: Customize your workspace.\"\n\nfade card3 6.3s..6.7s\nmove card3 6.3s..6.8s from=0,25 ease=out\nsfx 6.3s pop\nsay 6.3s \"Step three: Start creating together.\"\nsfx 8.5s chime"
+ ],
+ "holds": [
+  {
+   "shapes": 6,
+   "voices": 1,
+   "chars": 55
+  },
+  {
+   "shapes": 0,
+   "voices": 3,
+   "chars": 0
+  },
+  {
+   "shapes": 0,
+   "voices": 3,
+   "chars": 0
+  },
+  {
+   "shapes": 5,
+   "voices": 1,
+   "chars": 38
+  },
+  {
+   "shapes": 15,
+   "voices": 3,
+   "chars": 111
+  },
+  {
+   "shapes": 31,
+   "voices": 3,
+   "chars": 188
+  }
+ ],
+ "reel": "reel 640x360 9.5s bg=#0b1120 poster=7.5\n\ncircle glow1 130,170 110 fill=#3b82f6 op=0.07\ncircle glow2 320,170 110 fill=#8b5cf6 op=0.07\ncircle glow3 510,170 110 fill=#10b981 op=0.07\n\ntext tag 320,36 \"ONBOARDING GUIDE\" size=11 weight=700 anchor=middle fill=#38bdf8\ntext heading 320,58 \"Three Steps to Get Started\" size=20 weight=700 anchor=middle fill=#ffffff\nfade tag 0s..0.5s\nfade heading 0s..0.5s\n\nline conn1 215,122 235,122 stroke=#3b82f6 width=2 op=0.6\nline conn2 405,122 425,122 stroke=#8b5cf6 width=2 op=0.6\nfade conn1 3.0s..3.3s\nfade conn2 6.0s..6.3s\n\nrect card1 45,85 170x175 r=14 fill=#141d2e stroke=#334155 width=1\ncircle ring1 130,122 25 fill=none stroke=#3b82f6 op=0.3 width=1.5 in=card1\ncircle badge1 130,122 20 fill=#2563eb in=card1\ntext num1 130,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext title1 130,165 \"Create Account\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext sub1 130,188 \"Sign up with your email\" size=11 anchor=middle fill=#94a3b8 in=card1\nrect tag1 85,212 90x22 r=11 fill=#1e293b stroke=#2563eb width=1 op=0.8 in=card1\ntext tagt1 130,226 \"Quick Setup\" size=10 weight=600 anchor=middle fill=#60a5fa in=card1\n\nrect card2 235,85 170x175 r=14 fill=#141d2e stroke=#334155 width=1\ncircle ring2 320,122 25 fill=none stroke=#8b5cf6 op=0.3 width=1.5 in=card2\ncircle badge2 320,122 20 fill=#7c3aed in=card2\ntext num2 320,128 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext title2 320,165 \"Customize Setup\" size=14 weight=700 anchor=middle fill=#f8fafc in=card2\ntext sub2 320,188 \"Choose your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\nrect tag2 275,212 90x22 r=11 fill=#1e293b stroke=#7c3aed width=1 op=0.8 in=card2\ntext tagt2 320,226 \"Preferences\" size=10 weight=600 anchor=middle fill=#a78bfa in=card2\n\nrect card3 425,85 170x175 r=14 fill=#141d2e stroke=#334155 width=1\ncircle ring3 510,122 25 fill=none stroke=#10b981 op=0.3 width=1.5 in=card3\ncircle badge3 510,122 20 fill=#059669 in=card3\ntext num3 510,128 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext title3 510,165 \"Start Creating\" size=14 weight=700 anchor=middle fill=#f8fafc in=card3\ntext sub3 510,188 \"Collaborate with team\" size=11 anchor=middle fill=#94a3b8 in=card3\nrect tag3 465,212 90x22 r=11 fill=#1e293b stroke=#059669 width=1 op=0.8 in=card3\ntext tagt3 510,226 \"Ready to Go\" size=10 weight=600 anchor=middle fill=#34d399 in=card3\n\nfade card1 0.8s..1.2s\nmove card1 0.8s..1.3s from=0,25 ease=out\nsfx 0.8s pop\nsay 0.8s \"Step one: Create your account.\"\n\nfade card2 3.3s..3.7s\nmove card2 3.3s..3.8s from=0,25 ease=out\nsfx 3.3s pop\nsay 3.3s \"Step two: Customize your workspace.\"\n\nfade card3 6.3s..6.7s\nmove card3 6.3s..6.8s from=0,25 ease=out\nsfx 6.3s pop\nsay 6.3s \"Step three: Start creating together.\"\nsfx 8.5s chime",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 4,
+  "score": 4,
+  "note": "Three numbered cards are cleanly laid out with a readable subtitle that doesn't cover content; the poster frame already shows all three cards, so the one-after-another reveal isn't visible, and the small card text is somewhat tiny.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   7.5,
+   7.6
+  ],
+  "cost": 0.00269
+ }
+}

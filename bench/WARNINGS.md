@@ -9,6 +9,6 @@
 | voice-overlap | 71 | 8.4 % |
 | voice-late | 5 | 0.6 % |
 | second-color | 1 | 0.1 % |
-| never-seen | 4 | 0.5 % |
+| never-seen | 5 | 0.6 % |
 | covers-text | 57 | 6.7 % |
 | other | 0 | 0.0 % |

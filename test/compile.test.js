@@ -253,3 +253,14 @@ test('an icon or text on top of another text while both show is a warning; text 
   assert.deepEqual(await w('reel 400x200 2s\nrect btn 100,80 200x40\ntext l 200,106 "Go" in=btn\ntext m 200,106 "Go" in=l'), [], 'nested text is meant');
   assert.deepEqual(await w('reel 400x200 2s\nicon x 150,100 x size=32\ntext msg 200,108 "Invalid password" size=20\nmove msg 0s..0.5s to=0,60'), [], 'moved away at rest');
 });
+
+test('a show or hide at the end of the reel stays a switch at the end, not a fade over the reel', async () => {
+  const r = await compile('reel 320x180 5s\nrect a 0,0 10x10\nrect b 0,0 10x10\nhide a 0s\nshow a 1s\nhide a 5s\nshow b 5s', { voice: null });
+  assert.deepEqual(r.warnings, ['line 7: "b" is never visible: it shows at 5s, the end of the 5s reel; show it earlier or make the reel longer']);
+  const frames = [...r.svg.matchAll(/@keyframes k\d+\{([^@]*?)\}\}/g)].map((m) => m[1]);
+  // no keyframe list may name 100 % twice: the second would turn the switch into a fade
+  for (const f of frames) assert.ok((f.match(/100(\.000)?%\{/g) || []).length <= 2 && !/100\.000%\{[^}]*\}100\.000%/.test(f), f);
+  // a stays shown to the end (hide at 5s is the last instant); b stays hidden
+  assert.ok(frames.some((f) => f.includes('20.020%{opacity:1}100.000%{opacity:1}100%{opacity:1')), frames.join(' '));
+  assert.ok(frames.some((f) => f === '0%{opacity:0}100.000%{opacity:0}100%{opacity:0'), frames.join(' '));
+});

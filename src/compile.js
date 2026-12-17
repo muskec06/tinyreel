@@ -117,16 +117,18 @@ function neverSeen(ast, S, warnings, shown, chains) {
   const times = new Set();
   for (let i = 0; i <= Math.round(S.dur * 10); i++) times.add(i / 10);
   // a switch or fade can show a shape for less than the grid step: look just after every motion edge too
-  for (const m of ast.motions) for (const x of String(m.args[0] ?? '').split('..')) { const t = parseFloat(x); if (t >= 0 && t <= S.dur) times.add(t + 0.01); }
+  for (const m of ast.motions) for (const x of String(m.args[0] ?? '').split('..')) { const t = parseFloat(x); if (t >= 0 && t <= S.dur) times.add(Math.min(t + 0.01, S.dur)); }
   const most = ast.objects.map(() => 0);
   for (const t of times) shown(t).forEach((v, i) => { if (v > most[i]) most[i] = v; });
   const never = new Set(ast.objects.filter((o, i) => !most[i]).map((o) => o.id));
   for (const o of ast.objects) {
     if (!never.has(o.id) || never.has(o.kw.in)) continue;
     const own = ast.motions.filter((m) => m.id === o.id && !m.part && ['fade', 'scale', 'show', 'hide', 'type'].includes(m.kind)).map((m) => m.ln);
+    const late = ast.motions.find((m) => m.id === o.id && !m.part && (m.kind === 'show' || m.kind === 'fade') && parseFloat(String(m.args[0] ?? '')) >= S.dur - 1e-9);
     const top = chains[o.id] ? Math.max(...chains[o.id].pts.map((p) => p[1])) : 1;
     if (o.kw.op !== undefined && +o.kw.op > 0.02 && top < 1 && +o.kw.op * top <= 0.02) warnings.push(`line ${o.ln}: "${o.id}" is never visible: op=${o.kw.op} multiplies its fades (up to ${top}), so it shows at most ${+(100 * o.kw.op * top).toFixed(1)} %; drop op= or fade to 1`);
     else if (o.kw.op !== undefined && +o.kw.op <= 0.02) warnings.push(`line ${o.ln}: "${o.id}" is never visible: it has op=${o.kw.op} and nothing fades it in; remove op= or add a fade`);
+    else if (late) warnings.push(`line ${late.ln}: "${o.id}" is never visible: it ${late.kind}s at ${String(late.args[0]).split('..')[0]}, the end of the ${S.dur}s reel; ${late.kind} it earlier or make the reel longer`);
     else if (own.length) warnings.push(`line ${o.ln}: "${o.id}" is never visible: line${own.length > 1 ? 's' : ''} ${own.join(', ')} keep${own.length > 1 ? '' : 's'} it at 0 for the whole reel`);
     else warnings.push(`line ${o.ln}: "${o.id}" is never visible during the reel`);
   }
@@ -255,8 +257,20 @@ function shape(o, extra) {
   }
 }
 
+/**
+ * Points at or after the reel's end all land on 100 %, where the last one would win and the switch before it would
+ * become a fade over the whole reel (`show x 5s` in a 5 s reel); keep what lies before the end and end on the value
+ * the shape has at the end. Numeric values only; others are returned as they are.
+ */
+function clipEnd(pts, D) {
+  if (pts.length < 2 || pts[pts.length - 1][0] < D - 1e-9 || pts.some(([, v]) => typeof v !== 'number')) return pts;
+  const before = pts.filter(([t]) => t < D - 1e-9);
+  return [...before, [D, +chainAt(pts, D).toFixed(6)]];
+}
+
 /** Absolute-timeline keyframes; values hold before the first and after the last point. */
 function kf(name, prop, pts, D, ease) {
+  pts = clipEnd(pts, D);
   const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`;
   const tf = ease && ease !== 'linear' ? `;animation-timing-function:${ease}` : '';
   const rows = [`0%{${prop}:${pts[0][1]}}`];
@@ -371,6 +385,7 @@ function colorChain(list, obj, warnings) {
 
 /** Keyframes through several points; a point with an ease eases the segment that starts there. */
 function chainCss(name, prop, pts, D) {
+  pts = clipEnd(pts, D);
   const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`;
   const rows = [`0%{${prop}:${pts[0][1]}}`, ...pts.map(([t, v, e]) => `${pct(t)}{${prop}:${v}${e && e !== 'linear' ? `;animation-timing-function:${e}` : ''}}`), `100%{${prop}:${pts[pts.length - 1][1]}}`];
   return `@keyframes ${name}{${rows.join('')}}`;

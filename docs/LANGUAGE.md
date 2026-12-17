@@ -223,7 +223,8 @@ draw p 0s..1s
 
 ### show, hide
 `show id 2s` and `hide id 2s` switch instantly. With other `fade`/`show`/`hide` lines on the same id
-they chain in time order, so `hide x 0s` then `show x 1s` shows x from 1 s.
+they chain in time order, so `hide x 0s` then `show x 1s` shows x from 1 s. A `show` at the reel's last moment
+(`show x 5s` in a 5 s reel) is never seen and is a warning; the last frame keeps what was on screen.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=1.2

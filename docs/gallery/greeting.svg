@@ -4,7 +4,7 @@
 @keyframes k0{0%{transform:scale(0)}0.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}9.333%{transform:scale(1)}100%{transform:scale(1)}}
 @keyframes k1{0%{transform:rotate(0deg)}6.667%{transform:rotate(0deg)}100.000%{transform:rotate(720deg)}100%{transform:rotate(720deg)}}
 @keyframes k2{0%{transform:scale(0)}13.333%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.667%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes k3{0%{opacity:0.2}18.667%{opacity:0.2}23.333%{opacity:1}32.000%{opacity:0.2}32.000%{opacity:0.2}36.667%{opacity:1}45.333%{opacity:0.2}45.333%{opacity:0.2}50.000%{opacity:1}58.667%{opacity:0.2}58.667%{opacity:0.2}63.333%{opacity:1}72.000%{opacity:0.2}72.000%{opacity:0.2}76.667%{opacity:1}85.333%{opacity:0.2}85.333%{opacity:0.2}90.000%{opacity:1}98.667%{opacity:0.2}98.667%{opacity:0.2}100.000%{opacity:1}100.000%{opacity:0.2}100%{opacity:0.2}}
+@keyframes k3{0%{opacity:0.2}18.667%{opacity:0.2}23.333%{opacity:1}32.000%{opacity:0.2}32.000%{opacity:0.2}36.667%{opacity:1}45.333%{opacity:0.2}45.333%{opacity:0.2}50.000%{opacity:1}58.667%{opacity:0.2}58.667%{opacity:0.2}63.333%{opacity:1}72.000%{opacity:0.2}72.000%{opacity:0.2}76.667%{opacity:1}85.333%{opacity:0.2}85.333%{opacity:0.2}90.000%{opacity:1}98.667%{opacity:0.2}98.667%{opacity:0.2}100.000%{opacity:1}100%{opacity:1}}
 @keyframes k4_0{0%{width:0px}16.000%{width:0px;animation-timing-function:steps(5,end)}24.000%{width:150.2px}100%{width:150.2px}}
 @keyframes k5{0%{opacity:0}26.667%{opacity:0}34.667%{opacity:1}100%{opacity:1}}
 @keyframes u0{0%{opacity:0}8.000%{opacity:0}9.600%{opacity:1}46.827%{opacity:1}48.827%{opacity:0}100%{opacity:0}}
