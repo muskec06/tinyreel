@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { getEncoding } from 'js-tiktoken';
-import { parse, runtimeSource } from '../src/index.js';
+import { parse, runtimeSource, decodeModel } from '../src/index.js';
 import { ICON_NAMES } from '../src/icons.js';
 import { extractReel } from './eval.mjs';
 import { scan as counterScan } from './counter-count.mjs';
@@ -124,6 +124,7 @@ export function numbers() {
     ['repair', (() => { const m = /\| \*\*all\*\* \| (\d+) \(\d+ failed, \d+ warned\) \| (\d+) \| (\d+) \|/.exec(read('bench/REPAIR.md')); return `${m[2]} of ${m[1]} failed or warned v13 answers then compile and ${m[3]} have no warning`; })()],
     ['loop', (() => { const r = (set) => new RegExp(`\\| ${set} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|`).exec(read('bench/REPAIR.md')), s = r('short'), l = r('long'); return `${s[2]} of ${s[1]} short v13 answers are clean in one pass and ${s[3]} after one repair (${s[4]} were empty); long scenes ${l[2]} and ${l[3]} of ${l[1]}`; })()],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
+    ['voice band error in the overview', `voices are kept at 22,050 Hz with a band error of ${voiceErr()} dB against their Piper original`],
   ];
 }
 
@@ -156,9 +157,17 @@ export function launchNumbers() {
     ...['show-hn.md', 'reddit-localllama.md', 'linkedin.md'].map((f) => [f, 'first eight models', `${eight} of 160 answers compile`]),
     ['show-hn.md', 'clean', `give ${v13} of 80 answers with no warning`],
     ['reddit-localllama.md', 'clean', `${v13} of 80 answers with no warning, Qwen ${rows['qwen--qwen3.8-flash@v13'][2]} of 20`],
+    ['show-hn.md', 'sound fidelity', `voices stay at 22,050 Hz, with a band error of ${voiceErr()} dB against their Piper original`],
+    ['reddit-webdev.md', 'decoder lines', `decoded by a ${decodeModel.toString().split('\n').length}-line function`],
+    ['reddit-webdev.md', 'file sizes', `Files are ${sizeRange()} for 5–12 s scenes`],
     ['show-hn.md', 'edits', `in ${edits[1]} of ${edits[2]} requested changes the edit landed, with a median diff of ${edits[3]} lines out and ${edits[4]} in`],
   ];
 }
+
+/** Band error of the voices as built against their Piper original (bench/VOICE-FIDELITY.md). */
+const voiceErr = () => /\| as built[^|]*\| [\d.]+ dB \| ([\d.]+) dB \|/.exec(read('bench/VOICE-FIDELITY.md'))[1];
+/** Size range of the hand-written scenes up to 12 s (bench/RESULTS.md, passwords is 36 s), in tens of KB. */
+const sizeRange = () => { const kb = [...read('bench/RESULTS.md').matchAll(/^\| ([\w-]+)\.reel \|[^\n]*\| ([\d.]+) KB \|$/gm)].filter(([, k]) => k !== 'passwords').map(([, , v]) => +v); return `${Math.floor(Math.min(...kb) / 10) * 10}–${Math.ceil(Math.max(...kb) / 10) * 10} KB`; };
 
 /** docs/SOUND.md's numbers, from the sound bench files: [what, text]. */
 export function soundNumbers() {

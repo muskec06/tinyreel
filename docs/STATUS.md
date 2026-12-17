@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-67/01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-67/02-phase67-gate](steps/phase-67/02-phase67-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66
 
 ## Phases
@@ -89,7 +89,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | pending | |
+| [01-first-screen-sound](steps/phase-67/01-first-screen-sound.md) | done | HASH |
 | [02-phase67-gate](steps/phase-67/02-phase67-gate.md) | pending | |
 
 ## Tried and rejected
@@ -102,6 +102,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-67/01-first-screen-sound — done (HASH)
+- What exists: a sound paragraph in the README overview (band error 2.55 dB, short windows, levelled voices, listening page, docs/SOUND.md); one sentence each in show-hn, linkedin; reddit-webdev corrected (files 80–160 KB, not 30–75; a 94-line decoder, not 60).
+- Checked: 4 new numbers in tools/readme-numbers.mjs (`voiceErr`, `sizeRange`, decoder lines). Left: none.
+
 ### phase-66/02-phase66-gate — done (cf8659b)
 - What exists: report docs/reports/2026-12-17-phase-66.md, 0.67.0, phase-67 step files (README overview and launch posts on sound, numbers checked; gate).
 - Next step will use: README top section, docs/launch/*.md, tools/readme-numbers.mjs `numbers()`/`launchNumbers()`/`soundNumbers()`. Left: none.
@@ -109,7 +113,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-66/01-explain-attacks — done (35f3b1b)
 - What exists: `attackData`, `attacks`, `say99` in tools/explainers.mjs → examples/explain-attacks.reel (17.5 s, Piper voice, rows source / long / short with pre-echo −11 and −25 dB from the data, the 8 short windows drawn); gallery, README Sound row 5, docs/SOUND.md link, stills, test.
 - Next step will use: docs/reports, PROJECT.md §5. Open: its MP4 comes with the next CI media run. Left: none.
-
-### phase-65/02-phase65-gate — done (9fabaa5)
-- What exists: report docs/reports/2026-12-17-phase-65.md, 0.66.0, phase-66 step files (explain-attacks from real codec data; gate).
-- Next step will use: tools/explainers.mjs (scene writers, path helpers, `voiceData`), test/explainers.test.js, encodeTrack `short` option, drums('s'). Left: none.

@@ -22,6 +22,8 @@ tinyreel keeps the whole thing as **text in one file**. A model writes a few lin
 
 The file is also readable without eyes: screen readers get its title and voice script, and the player works from the keyboard. Every MP4 gets its subtitles beside it as a `.vtt` (the playground saves one too), and `--no-subs` leaves them out of the picture for sites that show captions themselves.
 
+The sound aims to stay close to its source, not to be small: voices are kept at 22,050 Hz with a band error of 2.55 dB against their Piper original, clicks and drum hits are coded with short windows so they stay sharp, and every voice plays at the same level. Hear each effect against its source on the [listening page](https://muskec06.github.io/tinyreel/playground/listen.html), or read [how close each kind of sound is](docs/SOUND.md).
+
 ## One file for picture, motion, words and sound
 
 <a href="https://muskec06.github.io/tinyreel/media/code-to-video.mp4"><img src="https://muskec06.github.io/tinyreel/media/code-to-video.webp" width="100%" alt="Left: the hello scene's source, each line typed when it takes effect. Right: the scene playing."></a>

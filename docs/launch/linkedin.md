@@ -6,6 +6,8 @@ My answer is tinyreel, an open-source scene language. A model writes about 600 t
 
 Measured with `npm run bench`: eleven scenes need 4.9× fewer tokens than writing the same animation as SVG and CSS, and the full language guide is about 1,300 tokens. Given only that guide, eight models wrote 20 scenes each; 155 of 160 answers compile.
 
+The sound is kept close to its source rather than small: voices at 22,050 Hz, attacks without pre-echo, one level for every voice.
+
 What I like most is that the explainer videos in the README are made with tinyreel itself, from the real codec data of their own voice track.
 
 It is Apache-2.0, runs offline, and anything you make with it is yours.
