@@ -4,7 +4,8 @@
 //
 // The README's numbers that a script can work out, from their sources: bench/RESULTS.md (npm run bench), the
 // player's size, the prompt's tokens, the icon set, bench/EVAL.md, the saved runs' recorded spend and patterns in
-// saved answers. Prints each with the README text it should appear as; --check fails when README lacks one.
+// saved answers. Prints each with the README text it should appear as; --check fails when README lacks one. The
+// launch posts in docs/launch are checked for the same numbers (launchNumbers).
 //   node tools/readme-numbers.mjs [--check]
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -124,8 +125,33 @@ export function numbers() {
   ];
 }
 
+/** The same numbers where the launch posts in docs/launch say them: [file, what, text]. */
+export function launchNumbers() {
+  const bench = read('bench/RESULTS.md'), [, t1, t2, x] = /\| \*\*total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*([\d.]+)×\*\*/.exec(bench);
+  const n = (bench.match(/^\| [\w-]+\.reel \|/gm) || []).length;
+  const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
+  const short = fmt(shortMean()), player = Math.round(runtimeSource().length / 1024);
+  const voice = Math.round(+/\| voice[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000);
+  const prompt = getEncoding('o200k_base').encode(read('ai/SYSTEM_PROMPT.md')).length, about = prompt < 1300 && prompt > 1200 ? '1,300' : fmt(Math.round(prompt / 100) * 100);
+  return [
+    ['show-hn.md', 'title', `in ~${short} tokens`],
+    ['show-hn.md', 'bench', `${word} hand-written scenes take ${fmt(+t1)} tokens of .reel versus ${fmt(+t2)} tokens of the equivalent SVG + CSS for picture and motion alone, ${x}× fewer`],
+    ['show-hn.md', 'sound', `sound costs about ${voice} KB per second as text`],
+    ['reddit-localllama.md', 'title', `in ~${short} tokens`],
+    ['reddit-localllama.md', 'bench', `${word} hand-written scenes are ${fmt(+t1)} tokens of .reel vs ${fmt(+t2)} for the same picture and motion in SVG + CSS (${x}×`],
+    ['reddit-localllama.md', 'prompt', `~${about} tokens`],
+    ['reddit-webdev.md', 'player', `${player} KB player`],
+    ['reddit-webdev.md', 'scene', `a scene costs ~${short} tokens`],
+    ['linkedin.md', 'scene', `A model writes about ${short} tokens`],
+    ['linkedin.md', 'bench', `${word} scenes need ${x}× fewer tokens`],
+    ['linkedin.md', 'prompt', `about ${about} tokens`],
+  ];
+}
+
 if (process.argv[1] && process.argv[1].endsWith('readme-numbers.mjs')) {
   const readme = read('README.md'), list = numbers(), missing = list.filter(([, t]) => !readme.includes(t));
   for (const [k, t] of list) console.log(`${readme.includes(t) ? 'ok  ' : 'MISS'} ${k}: ${t}`);
-  if (process.argv.includes('--check') && missing.length) { console.error(`README: ${missing.length} number(s) differ from their source`); process.exit(1); }
+  const launch = launchNumbers().filter(([f, , t]) => !read(join('docs/launch', f)).includes(t));
+  for (const [f, k, t] of launch) console.log(`MISS docs/launch/${f} ${k}: ${t}`);
+  if (process.argv.includes('--check') && (missing.length || launch.length)) { console.error(`README: ${missing.length}, docs/launch: ${launch.length} number(s) differ from their source`); process.exit(1); }
 }

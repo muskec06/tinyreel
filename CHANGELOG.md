@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/readme-numbers.mjs also checks the launch posts in docs/launch (bench totals, scene count, player size, prompt and scene tokens); the stale bench totals and player size there are fixed.
 
 ## 0.33.0 — 2026-12-17 (Room to answer)
 - tools/eval.mjs `--think N` caps a model's thinking (OpenRouter `reasoning.max_tokens`). Qwen with 6,000: no empty answer, but 14 clean of 20 against 18; not the default (D-064).

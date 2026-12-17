@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-33/01-launch-numbers](steps/phase-33/01-launch-numbers.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-33/02-launch-news](steps/phase-33/02-launch-news.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
 
 ## Phases
@@ -56,7 +56,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | pending | |
+| [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | done | HASH |
 | [02-launch-news](steps/phase-33/02-launch-news.md) | pending | |
 | [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | pending | |
 
@@ -72,6 +72,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-33/01-launch-numbers — done (HASH)
+- What exists: `launchNumbers()` in tools/readme-numbers.mjs: 11 numbers in the four posts checked like the README's (check.sh fails on a stale one). Fixed: nine → ten scenes, 6,393/32,379 → 6,845/34,789, 7 → 8 KB player.
+- Next step will use: docs/launch/*.md as they are now.
+- Run: `node tools/readme-numbers.mjs --check`. Left: none.
+
 ### phase-32/03-phase32-gate — done (9e9f2d2)
 - What exists: report docs/reports/2026-12-17-phase-32.md, 0.33.0, phase-33 step files (launch posts checked like the README, then brought up to date, gate).
 - Next step will use: the entries list in tools/readme-numbers.mjs, docs/launch/*.md. Left: none.
@@ -79,8 +84,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-32/02-think-default — done, not default (28443d7)
 - What exists: D-064: live evals keep full thinking; `--think` stays for trials. "Tried and rejected" has the line.
 - Next step will use: phase-32 numbers (v13 vs v13b) for the report. Left: none.
-
-### phase-32/01-think-cap — done (3518a34)
-- What exists: tools/eval.mjs `--think N` (OpenRouter `reasoning.max_tokens`); Qwen v13b with 6,000: no empty answer, but valid 18, clean 14 (v13: 18, 18), $0.02. evals/NOTES.md "v13b"; spend $13.08.
-- Next step will use: those counts: the cap does not help, so 02 keeps runs as they are.
-- Run: `node tools/eval.mjs --live --model … --think 6000`. Left: none.
