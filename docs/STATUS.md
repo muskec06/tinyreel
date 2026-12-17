@@ -77,7 +77,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-short-decode](steps/phase-59/01-short-decode.md) | done | 64da125 |
 | [02-short-encode](steps/phase-59/02-short-encode.md) | done | d05da4e |
-| [03-phase59-gate](steps/phase-59/03-phase59-gate.md) | done | HASH |
+| [03-phase59-gate](steps/phase-59/03-phase59-gate.md) | done | 8f15908 |
 
 ## Phase 60 — A fair band error
 
@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-59/03-phase59-gate — done (HASH)
+### phase-59/03-phase59-gate — done (8f15908)
 - What exists: report docs/reports/2026-12-17-phase-59.md, 0.60.0, phase-60 step files (fair band error; short frames for tone/notes only if it helps; gate).
 - Next step will use: `bandError` in tools/quality.mjs and every tool importing it (grep -l bandError tools/). Left: none.
 
