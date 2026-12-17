@@ -10,3 +10,7 @@
 - Next step will use: tools/covers-causes.mjs counts for the phase-29 report.
 - Run: `node tools/covers-causes.mjs` · `node --test test/compile.test.js`
 - Decision: D-063. Open: stacked texts (16 warnings, 3 answers) and touching rows inside moving cards (12, 4) stay warnings. Left: none.
+
+### phase-29/03-phase29-gate — done (a85f63d)
+- What exists: report docs/reports/2026-12-17-phase-29.md, 0.30.0, phase-30 step files (eval v13 with the v11 prompt, sort what it gets wrong, gate).
+- Next step will use: tools/eval.mjs (--live, --write), evals/NOTES.md, tools/readme-numbers.mjs and tools/models-page.mjs (TAG). Left: none.

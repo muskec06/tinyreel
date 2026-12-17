@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.31.0 — 2026-12-17 (A fresh look)
+- Eval v13: v11's prompt run again, 74 of 80 without warnings (v11 with today's compiler: 72), $0.41; README lists every run built with today's compiler. What is left is sorted in evals/NOTES.md (no compiler fix).
+
 ## 0.30.0 — 2026-12-17 (What still covers text)
 - Compiler: the icon-beside-text fix also applies when icon and text move only with the same parent (an error card that shakes); covers-text answers 42 → 25 (D-063). tools/covers-causes.mjs sorts what is left by cause.
 

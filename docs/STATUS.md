@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-30/03-phase30-gate](steps/phase-30/03-phase30-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+**Next step:** [phase-31/01-countdown-example](steps/phase-31/01-countdown-example.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
 
 ## Phases
 
@@ -39,15 +39,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 27 | Countdowns in one line | 3 | done |
 | 28 | Icons beside words | 3 | done |
 | 29 | What still covers text | 3 | done |
-| 30 | A fresh look | 3 | active |
-
-## Phase 29 — What still covers text
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-covers-causes](steps/phase-29/01-covers-causes.md) | done | a2a40b3 |
-| [02-covers-fix](steps/phase-29/02-covers-fix.md) | done | eb42487 |
-| [03-phase29-gate](steps/phase-29/03-phase29-gate.md) | done | a85f63d |
+| 30 | A fresh look | 3 | done |
+| 31 | A countdown in the gallery | 3 | active |
 
 ## Phase 30 — A fresh look
 
@@ -55,7 +48,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | 07a90c0 |
 | [02-v13-causes](steps/phase-30/02-v13-causes.md) | done, no fix | f206ddb |
-| [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | pending | |
+| [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | done | HASH |
+
+## Phase 31 — A countdown in the gallery
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-countdown-example](steps/phase-31/01-countdown-example.md) | pending | |
+| [02-show-it](steps/phase-31/02-show-it.md) | pending | |
+| [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -68,6 +69,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-30/03-phase30-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-30.md, 0.31.0, phase-31 step files (a countdown example in the gallery, point agents and the playground at it, gate).
+- Next step will use: examples/data-story.reel (count), docs/LANGUAGE.md count/pop, tools/stills-check.mjs, npm run bench. Left: none.
+
 ### phase-30/02-v13-causes — done, no fix (f206ddb)
 - What exists: evals/NOTES.md v13 causes: 3 voice overlaps at fixed times 0.5–1.1 s early (D-043 case), 2 empty Qwen answers (thinking used the 16,000 tokens), 1 late voice. No compiler fix is right for most.
 - Next step will use: v13 numbers for the phase-30 report.
@@ -77,7 +82,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: eval v13 (v11 prompt, $0.41): 74 of 80 without warnings; v11 rebuilt today 72. evals/NOTES.md "v13"; README runs line lists v6–v13 with today's compiler; spend $13.06.
 - Next step will use: bench/EVAL.md v13 failures: 3 voice overlaps, 1 late voice, 2 Qwen answers with no reel line (16,000-token cap).
 - Run: `node tools/eval.mjs --write` · `node tools/readme-numbers.mjs --check`. Left: none.
-
-### phase-29/03-phase29-gate — done (a85f63d)
-- What exists: report docs/reports/2026-12-17-phase-29.md, 0.30.0, phase-30 step files (eval v13 with the v11 prompt, sort what it gets wrong, gate).
-- Next step will use: tools/eval.mjs (--live, --write), evals/NOTES.md, tools/readme-numbers.mjs and tools/models-page.mjs (TAG). Left: none.
