@@ -53,7 +53,8 @@ function compiler(ms = 5000) {
 }
 
 /** Compile every mutation of every line of src; returns { counts, crashes: [{ line, what, src, message }] }. */
-export async function fuzz(name, src, c = compiler()) {
+export async function fuzz(name, src, given) {
+  const c = given ?? compiler();
   const lines = src.split('\n'), counts = { ok: 0, warned: 0, named: 0, crash: 0, hang: 0 }, crashes = [];
   for (let n = 0; n < lines.length; n++) {
     if (!lines[n].trim() || lines[n].startsWith('#')) continue;
@@ -65,6 +66,7 @@ export async function fuzz(name, src, c = compiler()) {
       else { counts.crash++; crashes.push({ name, line: n + 1, what, src: line, message: r.error }); }
     }
   }
+  if (!given) c.close();
   return { counts, crashes };
 }
 

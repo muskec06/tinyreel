@@ -417,3 +417,16 @@ test('loudness: vol= is applied once; a voice is brought to VOICE_DB; effects si
   m.tracks[0].vol = gv;
   assert.ok(Math.abs(activeLevel(decodeModel(m), 507) - VOICE_DB) < 0.3, `voice level ${activeLevel(decodeModel(m), 507)}`);
 });
+
+test('broken lines the fuzz found fail with an error that names the line (bench/FUZZ.md)', async () => {
+  const cases = [
+    ['reel 320x180 -4s\nrect r 0,0 10x10', /^Error: line 1: the reel needs a length above 0/],
+    ['reel 320x180 4s\nrect r 0,0 10x10\npulse r 0s..3s period=-1s', /^Error: line 3: pulse period must be at least 0.05s/],
+    ['reel 320x180 4s\nrect r 0,0 10x10\npulse r 0s..3s period=0s', /^Error: line 3: pulse period/],
+    ['reel 320x180 4s\ntone 0.4s Aabc 0.12', /^Error: line 2: bad note "Aabc"/],
+    ['reel 320x180 4s\nnotes 0.2s C5,E5 -0.2s', /^Error: line 2: note step must be above 0/],
+    ['reel 320x180 4s\ntone 0.2s C4+E4 -0.9s', /^Error: line 2: tone length must be above 0/],
+    ['reel 320x180 4s\ndrums 0s..2s "khsh" bpm=0', /^Error: line 2: bpm must be from 20 to 400/],
+  ];
+  for (const [src, re] of cases) await assert.rejects(async () => compile(src, { voice: null, lint: true }), re, src);
+});

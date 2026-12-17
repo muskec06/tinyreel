@@ -338,6 +338,7 @@ function motionCss(m, name, D, obj = {}) {
     }
     case 'pulse': {
       const [t0, t1] = span(a[0], ln), p = num(kw.period ?? 1, ln), lo = kw.min ?? 0.2, pts = [];
+      if (!(p >= 0.05)) throw new Error(`line ${ln}: pulse period must be at least 0.05s, e.g. period=0.8s`);
       for (let t = t0; t < t1 - 1e-6; t += p) pts.push([t, lo], [Math.min(t + p * 0.35, t1), 1], [Math.min(t + p, t1), lo]);
       if (!pts.length) throw new Error(`line ${ln}: pulse needs a span that lasts, e.g. ${t0}s..${+(t0 + 2).toFixed(3)}s`);
       return { wrap: true, css: kf(name, 'opacity', pts, D) };
@@ -548,15 +549,24 @@ async function soundPcm(s, opts, warnings, sr) {
 
 /** tone, sfx, drums and notes lines at full level (vol= is the track's gain in the mix); synchronous, so atRate holds for the whole render. */
 function synthPcm(s) {
+  try { return synthLine(s); } catch (e) { throw /^line \d+/.test(e.message) ? e : new Error(`line ${s.ln}: ${e.message}`); }
+}
+
+/** A positive length in seconds (tone length, notes step), at most a minute. */
+const length = (v, ln, what) => { const x = num(v, ln, what); if (!(x > 0 && x <= 60)) throw new Error(`line ${ln}: ${what} must be above 0 and at most 60s, e.g. 0.2s`); return x; };
+
+function synthLine(s) {
   const { args: a, kw, ln } = s;
   switch (s.kind) {
     case 'sfx': return sfx(a[0]);
-    case 'tone': return chord(a[0], num(a[1] ?? 0.3, ln), kw.wave ?? 'sine', 0.45);
+    case 'tone': return chord(a[0], length(a[1] ?? 0.3, ln, 'tone length'), kw.wave ?? 'sine', 0.45);
     case 'drums': {
-      const step = 30 / num(kw.bpm ?? 120, ln), len = String(a[0]).replace(/\s+/g, '').length * step;
+      const bpm = num(kw.bpm ?? 120, ln, 'bpm');
+      if (!(bpm >= 20 && bpm <= 400)) throw new Error(`line ${ln}: bpm must be from 20 to 400, e.g. bpm=120`);
+      const step = 30 / bpm, len = String(a[0]).replace(/\s+/g, '').length * step;
       return drums(a[0], step, s.until == null ? 1 : Math.max(1, Math.floor((s.until - s.at) / len + 1e-9)));
     }
-    case 'notes': return notes(String(a[0]).split(','), num(a[1] ?? 0.2, ln), kw.wave ?? 'tri', 0.4);
+    case 'notes': return notes(String(a[0]).split(','), length(a[1] ?? 0.2, ln, 'note step'), kw.wave ?? 'tri', 0.4);
   }
 }
 

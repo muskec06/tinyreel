@@ -271,3 +271,11 @@ test('loudness: a track is measured at its level in the mix; a mix past 0.98 is 
   const loud = loudness(model(0.8, 0.8));
   assert.ok(loud.peak > 3 && Math.abs(loud.peak + loud.scale - 20 * Math.log10(0.98)) < 0.01, JSON.stringify(loud));
 });
+
+test('fuzz: every broken line of the countdown example compiles or names its line; none crashes or hangs', { timeout: 120000 }, async () => {
+  const { fuzz } = await import('../tools/fuzz.mjs');
+  const { readFileSync } = await import('node:fs');
+  const { counts, crashes } = await fuzz('countdown.reel', readFileSync('examples/countdown.reel', 'utf8'));
+  assert.deepEqual(crashes, []);
+  assert.ok(counts.named > 100 && counts.crash === 0 && counts.hang === 0, JSON.stringify(counts));
+});
