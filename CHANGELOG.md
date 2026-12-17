@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.64.0 — 2026-12-17 (A listening page)
 - A listening page, playground/listen.html: every effect, drum and note line is made in the browser, encoded as the compiler encodes it and decoded, with source / coded / A-B buttons, bytes per second, band error and pre-echo (the numbers of bench/SFX-FIDELITY.md). Linked from the playground header and the README sound section. The measures moved to tools/fidelity.mjs (no Node imports).
 
 ## 0.63.0 — 2026-12-17 (Faster encoding and a sound showcase)

@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-63/02-phase63-gate](steps/phase-63/02-phase63-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62
+**Next step:** [phase-64/01-loudness](steps/phase-64/01-loudness.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63
 
 ## Phases
 
@@ -72,22 +72,23 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 60 | A fair band error | 3 | done |
 | 61 | Faster decoding | 2 | done |
 | 62 | Faster encoding and a sound showcase | 3 | done |
-| 63 | A listening page | 2 | active |
-
-## Phase 62 — Faster encoding and a sound showcase
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-fast-mdct](steps/phase-62/01-fast-mdct.md) | done | 3904930 |
-| [02-sound-check](steps/phase-62/02-sound-check.md) | done | d6b69c8 |
-| [03-phase62-gate](steps/phase-62/03-phase62-gate.md) | done | 2831948 |
+| 63 | A listening page | 2 | done |
+| 64 | Loudness across scenes | 3 | active |
 
 ## Phase 63 — A listening page
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-listen-page](steps/phase-63/01-listen-page.md) | done | 61cce21 |
-| [02-phase63-gate](steps/phase-63/02-phase63-gate.md) | pending | |
+| [02-phase63-gate](steps/phase-63/02-phase63-gate.md) | done | HASH |
+
+## Phase 64 — Loudness across scenes
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-loudness](steps/phase-64/01-loudness.md) | pending | |
+| [02-loudness-fix](steps/phase-64/02-loudness-fix.md) | pending | |
+| [03-phase64-gate](steps/phase-64/03-phase64-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -99,6 +100,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-63/02-phase63-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-63.md, 0.64.0, phase-64 step files (loudness across scenes: measure, then fix or record why not; gate).
+- Next step will use: `decodeModel` (the 0.98 peak normalisation at its end), xmlToModel, track `kind`/labels in the model, docs/gallery/*.svg. Left: none.
+
 ### phase-63/01-listen-page — done (61cce21)
 - What exists: playground/listen.html (17 sounds made, encoded and decoded in the browser in about 0.5 s; source / coded / A-B; bytes/s, band error, pre-echo) and tools/fidelity.mjs (bandError, measure, padded, sounds, roundTrip; no Node imports; quality.mjs and sfx-fidelity.mjs re-export).
 - Checked: a Chromium run shows the same numbers as bench/SFX-FIDELITY.md (test checks one row in Node); links in the playground header and README Sound.
@@ -107,8 +112,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-62/03-phase62-gate — done (2831948)
 - What exists: report docs/reports/2026-12-17-phase-62.md, 0.63.0, phase-63 step files (a listening page in the browser; gate).
 - Next step will use: tools/sfx-fidelity.mjs (`sounds`, `padded`, `measure`), tools/quality.mjs `bandError`, src/synth.js, playground/ (how it imports ../src). Left: none.
-
-### phase-62/02-sound-check — done (d6b69c8)
-- What exists: examples/sound-check.reel (10 s: drums, click/pop, notes, a Piper voice; sub lines say what to listen for), gallery SVG 150.9 KB, README gallery row, stills reference.
-- Decision: it is hand-written, so the bench counts it: eleven scenes, 7,664 vs 37,566 tokens, 4.9× (was 5.1× for ten); README and launch posts updated through readme-numbers.
-- Open: its MP4/JPG appear after the next CI media run. Left: none.
