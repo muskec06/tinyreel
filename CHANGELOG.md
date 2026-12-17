@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/overlap-count.mjs: icons and text that cover other text, measured in the browser over each saved scene. 140 pairs in 62 of 752 scenes (8 of 80 v8 answers); of 20 looked at by hand, 17 are mistakes (evals/OVERLAP-NOTES.md).
 
 ## 0.19.0 — 2026-12-17 (Today's prompt, measured)
 - docs/MODELS.md shows the v8 answers (77 stills); README names v6, v7 and v8 clean counts, checked by tools/readme-numbers.mjs.
