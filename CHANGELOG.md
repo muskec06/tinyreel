@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.32.0 — 2026-12-17 (A countdown in the gallery)
 - Gallery: examples/countdown.reel, a release countdown in one `count … pop` line with a tone on each beat and a last voice written `say +0.5s`; also in the playground's example menu.
 
 ## 0.31.0 — 2026-12-17 (A fresh look)

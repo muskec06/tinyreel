@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-31/03-phase31-gate](steps/phase-31/03-phase31-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+**Next step:** [phase-32/01-think-cap](steps/phase-32/01-think-cap.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
 
 ## Phases
 
@@ -40,15 +40,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 28 | Icons beside words | 3 | done |
 | 29 | What still covers text | 3 | done |
 | 30 | A fresh look | 3 | done |
-| 31 | A countdown in the gallery | 3 | active |
-
-## Phase 30 — A fresh look
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-eval-v13](steps/phase-30/01-eval-v13.md) | done | 07a90c0 |
-| [02-v13-causes](steps/phase-30/02-v13-causes.md) | done, no fix | f206ddb |
-| [03-phase30-gate](steps/phase-30/03-phase30-gate.md) | done | 0cdabae |
+| 31 | A countdown in the gallery | 3 | done |
+| 32 | Room to answer | 3 | active |
 
 ## Phase 31 — A countdown in the gallery
 
@@ -56,7 +49,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | 976f5bd |
 | [02-show-it](steps/phase-31/02-show-it.md) | done | c602e56 |
-| [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | pending | |
+| [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | done | HASH |
+
+## Phase 32 — Room to answer
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-think-cap](steps/phase-32/01-think-cap.md) | pending | |
+| [02-think-default](steps/phase-32/02-think-default.md) | pending | |
+| [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -69,6 +70,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-31/03-phase31-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-31.md, 0.32.0, phase-32 step files (cap model thinking in live evals, rerun Qwen, keep the cap only if it helps, gate).
+- Next step will use: the request body in tools/eval.mjs (line ~81), evals/responses/qwen--qwen3.8-flash@v13. Left: none.
+
 ### phase-31/02-show-it — done (c602e56)
 - What exists: the playground's example menu lists countdown (after data-story). AGENTS.md lists no examples (it says not to copy one), so it stays as is.
 - Next step will use: the phase-31 commits for the report. Left: none.
@@ -77,7 +82,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: examples/countdown.reel (6 s: `count n 0.4s..3.4s 3..1 pop`, tones on the beats, `say +0.5s`), in docs/gallery, stills (19 scenes), bench (452 vs 2,410 tokens, 5.3×) and the README gallery and bench tables.
 - Next step will use: `EXAMPLES` in playground/index.html, the examples list in AGENTS.md if any.
 - Run: `node bin/tinyreel.js check examples/countdown.reel`. Left: none.
-
-### phase-30/03-phase30-gate — done (0cdabae)
-- What exists: report docs/reports/2026-12-17-phase-30.md, 0.31.0, phase-31 step files (a countdown example in the gallery, point agents and the playground at it, gate).
-- Next step will use: examples/data-story.reel (count), docs/LANGUAGE.md count/pop, tools/stills-check.mjs, npm run bench. Left: none.

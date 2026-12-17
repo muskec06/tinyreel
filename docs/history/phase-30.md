@@ -9,3 +9,7 @@
 - What exists: evals/NOTES.md v13 causes: 3 voice overlaps at fixed times 0.5–1.1 s early (D-043 case), 2 empty Qwen answers (thinking used the 16,000 tokens), 1 late voice. No compiler fix is right for most.
 - Next step will use: v13 numbers for the phase-30 report.
 - Decision: none new (D-043 holds). Left: none.
+
+### phase-30/03-phase30-gate — done (0cdabae)
+- What exists: report docs/reports/2026-12-17-phase-30.md, 0.31.0, phase-31 step files (a countdown example in the gallery, point agents and the playground at it, gate).
+- Next step will use: examples/data-story.reel (count), docs/LANGUAGE.md count/pop, tools/stills-check.mjs, npm run bench. Left: none.
