@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-17/03-phase17-gate](steps/phase-17/03-phase17-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+**Next step:** [phase-18/01-eval-v8](steps/phase-18/01-eval-v8.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 
 ## Phases
 
@@ -26,15 +26,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 14 | Fixes in the loop | 3 | done |
 | 15 | Show what models make | 3 | done |
 | 16 | Edits, measured | 3 | done |
-| 17 | Edits that follow through | 3 | active |
-
-## Phase 16 — Edits, measured
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-edit-eval](steps/phase-16/01-edit-eval.md) | done | 183cd09 |
-| [02-edit-showcase](steps/phase-16/02-edit-showcase.md) | done | 87969db |
-| [03-phase16-gate](steps/phase-16/03-phase16-gate.md) | done | b95e21d |
+| 17 | Edits that follow through | 3 | done |
+| 18 | Today's prompt, measured | 3 | active |
 
 ## Phase 17 — Edits that follow through
 
@@ -42,7 +35,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-edit-judge](steps/phase-17/01-edit-judge.md) | done | 301251f |
 | [02-follow-fix](steps/phase-17/02-follow-fix.md) | done | 98318d4 |
-| [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | pending | |
+| [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | done | HASH |
+
+## Phase 18 — Today's prompt, measured
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-eval-v8](steps/phase-18/01-eval-v8.md) | pending | |
+| [02-newest-run](steps/phase-18/02-newest-run.md) | pending | |
+| [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -55,6 +56,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-17/03-phase17-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-17.md, 0.18.0, phase-18 step files (eval v8, pages on v8, gate).
+- Next step will use: tools/eval.mjs `--live --tag v8`, tools/warning-counts.mjs, tools/svg-check.mjs, tools/models-page.mjs `TAG`.
+- Left: none.
+
 ### phase-17/02-follow-fix — done (98318d4)
 - What exists: chart `trend=` (src/parse.js `chartParts`, D-051), draw on dashed shapes via mask (src/compile.js `render`, D-052), tools/svg-check.mjs (`repeatedAttribute`, check.sh, CI), frozen edit bases evals/edit-bases/, cases trend-q5/trend-orange, prompt 1,299 tokens.
 - Result: trend-q5 judged 5,5,5,5 (data-q5 was 2,2,2,3). 18 saved scenes that never opened now do. Spend $9.36.
@@ -64,9 +70,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/edit-judge.mjs (Sonnet 5.5, 4 frames, `follow` 1–5 + cause), evals/edits/*/<id>.judge.json, judge columns and causes in bench/EDIT.md (edit-eval `scoreAll()` reads them), notes by hand in evals/EDIT-NOTES.md.
 - Result: 32/48 score 5, 8 ≤ 3: data-q5 arrow by fixed points (4, all models), flow-voice case contradicts its scene (3, my case), stale "three languages" (1).
 - Next step will use: the data-q5 answers, src/compile.js chart layout. Open: flow-voice request could be reworded (would need new answers).
-- Left: none.
-
-### phase-16/03-phase16-gate — done (b95e21d)
-- What exists: report docs/reports/2026-12-17-phase-16.md, 0.17.0, phase-17 step files (edit judge, follow-up fix if one cause dominates, gate).
-- Next step will use: tools/agent-judge.mjs (vision call, cost), tools/poster-stills.mjs, tools/edit-eval.mjs `scoreAll()`, evals/edits/.
 - Left: none.

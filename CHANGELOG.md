@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.18.0 — 2026-12-17 (Edits that follow through)
 - `chart … bars … trend=#color`: a dashed `id-trend` line over the bar tops, laid out with the bars, so it follows when the data changes (data-story uses it). In the edit eval, "add a fifth quarter" went from judge scores 2, 2, 2, 3 (hand-placed arrow) to 5, 5, 5, 5. Prompt names it (1,299 tokens).
 - Fix: `draw` on a `dash=` path wrote `stroke-dasharray` twice, so the SVG did not open at all (18 of 729 saved scenes); now the dashes draw in through a mask. tools/svg-check.mjs checks every kept scene for repeated attributes (check.sh, CI).
 - Edit judge (tools/edit-judge.mjs): one judge model rates whether the rest of the scene still fits each of the 48 edits, from frames before and after ($0.27). 32 score 5, 8 score 3 or lower: four are a chart arrow placed by fixed points that no edit of the chart moves, three come from a case whose request contradicts its own scene. bench/EDIT.md gets judge columns and a causes table; recorded spend $9.26.
