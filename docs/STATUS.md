@@ -85,7 +85,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-even-voices](steps/phase-68/01-even-voices.md) | done | 969c45e |
-| [02-phase68-gate](steps/phase-68/02-phase68-gate.md) | done | HASH |
+| [02-phase68-gate](steps/phase-68/02-phase68-gate.md) | done | a1e238a |
 
 ## Phase 69 — Parts as chapters
 
@@ -104,7 +104,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-68/02-phase68-gate — done (HASH)
+### phase-68/02-phase68-gate — done (a1e238a)
 - What exists: report docs/reports/2026-12-17-phase-68.md, 0.69.0, phase-69 step files (parts as chapters in the player and as WebVTT; gate).
 - Next step will use: src/runtime.js (attachPlayer: bar, keys, aria), the parts in src/compile.js (part starts and names), `toVtt`, bin/tinyreel.js vtt, test/player.test.js. Left: none.
 
