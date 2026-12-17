@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-79/02-phase79-gate](steps/phase-79/02-phase79-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78
+**Next step:** [phase-80/01-undo-fix](steps/phase-80/01-undo-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79
 
 ## Phases
 
@@ -88,22 +88,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 76 | One-click fix | 2 | done |
 | 77 | Fix through MCP | 2 | done |
 | 78 | Build time | 3 | done |
-| 79 | Every word documented | 2 | active |
-
-## Phase 78 — Build time
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-build-time](steps/phase-78/01-build-time.md) | done | 72a2be4 |
-| [02-speed-up](steps/phase-78/02-speed-up.md) | done | 8c3ec28 |
-| [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | done | 28cc12e |
+| 79 | Every word documented | 2 | done |
+| 80 | Playground fixes you can undo | 2 | active |
 
 ## Phase 79 — Every word documented
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-every-word](steps/phase-79/01-every-word.md) | done | 68f90ce |
-| [02-phase79-gate](steps/phase-79/02-phase79-gate.md) | pending | |
+| [02-phase79-gate](steps/phase-79/02-phase79-gate.md) | done | HASH |
+
+## Phase 80 — Playground fixes you can undo
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-undo-fix](steps/phase-80/01-undo-fix.md) | pending | |
+| [02-phase80-gate](steps/phase-80/02-phase80-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -115,6 +115,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-79/02-phase79-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-79.md, 0.80.0, phase-80 step files (playground fixes you can undo; gate).
+- Next step will use: `problems()` and the fix button in playground/index.html, `quickFix`, tools/playground-still.mjs. Left: none.
+
 ### phase-79/01-every-word — done (68f90ce)
 - What exists: docs/LANGUAGE.md entries for `shot`, `clip`, `fit=`, `lang=` (code and reel), `values=`; `cursor`, `pop`, `nosub`, `loop` are bare words and were already named. Tests in test/language.test.js: every command and key named; the rarer forms compile.
 - Decision: ai/SYSTEM_PROMPT.md unchanged (bench/REACH.md shows no model reaching for these). No new stills (shot, clip, image need files).
@@ -123,7 +127,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-78/03-phase78-gate — done (28cc12e)
 - What exists: report docs/reports/2026-12-17-phase-78.md, 0.79.0, phase-79 step files (every word documented; gate).
 - Next step will use: `COMMANDS`, `KEYS` (src/parse.js), docs/LANGUAGE.md sections, tools/language-stills.mjs. Left: none.
-
-### phase-78/02-speed-up — done (8c3ec28)
-- What exists: D-081 (no speed-up; builds ≤ 116 ms against a 450 ms debounce). No code change.
-- Next step will use: bench/BUILD-TIME.md numbers for the gate report. Left: none.

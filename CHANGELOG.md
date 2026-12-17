@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.80.0 — 2026-12-17 (Every word documented)
 - docs/LANGUAGE.md names every word the parser knows: new `shot` and `clip` entries, and `fit=cover` (image), `lang=none` (code), `values=` (chart), `lang=` (reel). A test keeps every command in `COMMANDS` and key in `KEYS` documented, and the forms given for files and rarer keys compile.
 
 ## 0.79.0 — 2026-12-17 (Build time)
