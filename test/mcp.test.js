@@ -44,6 +44,7 @@ test('mcp: initialize, list tools, check, build a file', async () => {
     assert.equal(bad.result.isError, true);
     assert.match(bad.result.content[0].text, /line 2/);
     assert.match(build.result.content[0].text, /wrote .*demo\.svg/);
+    assert.match(build.result.content[0].text, /\ntitle \(what a screen reader says first\): "[^"]+"; set it with reel title="…"\n/);
     assert.match(readFileSync(join(dir, 'demo.svg'), 'utf8'), /^<svg/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -107,7 +108,9 @@ test('mcp: render writes an MP4 next to the SVG, or says what is missing', async
     assert.match((await callTool('tinyreel_render', { name: 'v' }, env, io)).content[0].text, /build it first/);
     await callTool('tinyreel_build', { reel: 'reel 100x100 1s\nrect a 0,0 9x9', name: 'v', voice: 'none' }, env);
     const r = await callTool('tinyreel_render', { name: 'v', fps: 500 }, env, io);
-    assert.match(r.content[0].text, /wrote .*v\.mp4 \(0\.00 MB, 60 fps\)/);
+    assert.match(r.content[0].text, /wrote .*v\.mp4 \(0\.00 MB, 60 fps\)$/);
+    const withSubs = { render: async (svg, mp4) => { writeFileSync(mp4, Buffer.alloc(9)); writeFileSync(mp4.replace(/mp4$/, 'vtt'), 'WEBVTT\n'); } };
+    assert.match((await callTool('tinyreel_render', { name: 'v' }, env, withSubs)).content[0].text, /fps\) and its subtitles .*v\.vtt$/);
     assert.deepEqual([got.svg, got.mp4], [join(dir, 'v.svg'), join(dir, 'v.mp4')]);
     const no = await callTool('tinyreel_render', { name: 'v' }, env, { render: async () => { throw new Error('ffmpeg not found: install it'); } });
     assert.equal(no.isError, true);

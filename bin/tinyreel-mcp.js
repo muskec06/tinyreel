@@ -123,7 +123,8 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
     if (!existsSync(file)) return text(`no ${file}: build it first with tinyreel_build (name "${base}")`, true);
     try {
       await io.render(file, mp4, fps, env);
-      return text(`wrote ${mp4} (${(readFileSync(mp4).length / 1048576).toFixed(2)} MB, ${fps} fps)`);
+      const vtt = mp4.replace(/\.mp4$/, '.vtt');
+      return text(`wrote ${mp4} (${(readFileSync(mp4).length / 1048576).toFixed(2)} MB, ${fps} fps)${existsSync(vtt) ? ` and its subtitles ${vtt}` : ''}`);
     } catch (e) { return text(String(e.message), true); }
   }
   if (name === 'tinyreel_still') {
@@ -171,6 +172,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
       return text([
         `wrote ${file}`,
         `${kb(s.bytes)}: picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}; ${s.duration} s; voice ${v.name}`,
+        `title (what a screen reader says first): "${((/<title id="tinyreel\.title">([^<]*)<\/title>/.exec(r.svg) || [])[1] || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&quot;/g, '"')}"; set it with reel title="…"`,
         'Open it in a browser and click to play.',
         ...(r.warnings.length ? ['warnings:', ...r.warnings] : []),
         ...(voiceTimes(r) ? [voiceTimes(r)] : []),
