@@ -63,7 +63,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-player-strip](steps/phase-45/01-player-strip.md) | done | 1aad862 |
 | [02-player-numbers](steps/phase-45/02-player-numbers.md) | done | 5eed54b |
-| [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | done | HASH |
+| [03-phase45-gate](steps/phase-45/03-phase45-gate.md) | done | 598e12c |
 
 ## Phase 46 — Smaller voices
 
@@ -85,7 +85,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-45/03-phase45-gate — done (HASH)
+### phase-45/03-phase45-gate — done (598e12c)
 - What exists: report docs/reports/2026-12-17-phase-45.md, 0.46.0, phase-46 step files (sweep the speech preset against tools/quality.mjs; change it only if quality holds; gate).
 - Next step will use: src/codeaudio.js PRESETS and encodeTrack, tools/quality.mjs, the voice tracks in docs/gallery SVGs. Left: none.
 
