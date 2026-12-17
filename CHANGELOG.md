@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.61.0 — 2026-12-17 (A fair band error)
+- tools/quality.mjs `bandError` no longer counts frames more than 40 dB below the signal's loudest as loud ones (a quiet frame just before an onset scored 22 dB for a chime with short windows); bench/QUALITY.md, SFX-FIDELITY.md, SHORT-WINDOWS.md and VOICE-FIDELITY.md regenerated.
+- tone and notes tracks use short frames for attacks too: pre-echo before note onsets −29 → −42 dB on average, band error unchanged (+0.03 dB), bytes −0.8 %.
+
 ## 0.60.0 — 2026-12-17 (Short windows in the format)
 - codeaudio v0.2: a frame that holds an attack may be written `<cosine short="8" gainOffsetDb="a,…,h">`: 8 short MDCTs of 64 coefficients with their own gains; the long frames next to it use start and stop windows (block switching). Files without short frames decode exactly as before, and every file carries its own decoder.
 - The encoder uses short frames for attacks in voice, sfx, drums and clip tracks: pre-echo before a click −11.8 → −24.0 dB, a snare −10.9 → −25.3 dB, a kick −24.9 → −38.7 dB; voices 12.2 → 13.0 dB SNR against the original. tone and notes keep long frames. The player grows to about 8.6 KB. Gallery voiced again.

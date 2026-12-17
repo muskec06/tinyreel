@@ -10,3 +10,7 @@
 - Gallery re-voiced with Piper (voices needed re-encoding to get short frames), deterministic, svg-check clean; explainers draw long frames only.
 - Numbers: click pre-echo −11.8 → −24.0 dB, snare −10.9 → −25.3, kick −24.9 → −38.7; voices SNR 12.2 → 13.0 dB; voice text 17 → 18 KB/s.
 - Next step will use: the phase-59 gate. Left: none.
+
+### phase-59/03-phase59-gate — done (8f15908)
+- What exists: report docs/reports/2026-12-17-phase-59.md, 0.60.0, phase-60 step files (fair band error; short frames for tone/notes only if it helps; gate).
+- Next step will use: `bandError` in tools/quality.mjs and every tool importing it (grep -l bandError tools/). Left: none.
