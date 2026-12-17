@@ -4,3 +4,7 @@
 - What exists: tools/repair-eval.mjs (answers in evals/repair/<set>/, apart from one-pass runs), bench/REPAIR.md: 11 sent back, 11 compile, 9 clean, $0.18; 6 empty Qwen answers not sent. Spend $13.58 (readme-numbers counts repairs).
 - Next step will use: bench/REPAIR.md `**all**` row for a README and Show HN line.
 - Run: `node tools/repair-eval.mjs --write`. Left: none.
+
+### phase-35/02-repair-numbers — done (527e708)
+- What exists: README (after the MODELS link) and docs/launch/show-hn.md give the repair result; readme-numbers checks both from bench/REPAIR.md. evals/NOTES.md "Repair (v13)" says what the two Gemini scenes still warn about.
+- Next step will use: the phase-35 commits for the report. Left: none.
