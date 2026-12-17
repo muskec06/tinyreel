@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-33/03-phase33-gate](steps/phase-33/03-phase33-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
+**Next step:** [phase-34/01-long-v13](steps/phase-34/01-long-v13.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33
 
 ## Phases
 
@@ -42,15 +42,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 30 | A fresh look | 3 | done |
 | 31 | A countdown in the gallery | 3 | done |
 | 32 | Room to answer | 3 | done |
-| 33 | Launch texts that stay true | 3 | active |
-
-## Phase 32 — Room to answer
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-think-cap](steps/phase-32/01-think-cap.md) | done | 3518a34 |
-| [02-think-default](steps/phase-32/02-think-default.md) | done, not default | 28443d7 |
-| [03-phase32-gate](steps/phase-32/03-phase32-gate.md) | done | 9e9f2d2 |
+| 33 | Launch texts that stay true | 3 | done |
+| 34 | Long videos today | 3 | active |
 
 ## Phase 33 — Launch texts that stay true
 
@@ -58,7 +51,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-launch-numbers](steps/phase-33/01-launch-numbers.md) | done | 3bb1501 |
 | [02-launch-news](steps/phase-33/02-launch-news.md) | done | 6b75ce2 |
-| [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | pending | |
+| [03-phase33-gate](steps/phase-33/03-phase33-gate.md) | done | HASH |
+
+## Phase 34 — Long videos today
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-long-v13](steps/phase-34/01-long-v13.md) | pending | |
+| [02-long-causes](steps/phase-34/02-long-causes.md) | pending | |
+| [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -72,6 +73,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-33/03-phase33-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-33.md, 0.34.0, phase-34 step files (the long briefs with today's prompt, sort what goes wrong, gate).
+- Next step will use: tools/eval.mjs `--set long`, evals/responses-long/, evals/NOTES.md "Long videos, wider" (phase 6). Left: none.
+
 ### phase-33/02-launch-news — done (6b75ce2)
 - What exists: the posts now give the model eval (155 of 160 compile, 74 of 80 clean), the edit eval and `count … pop` (Show HN); r/LocalLLaMA lost its stale "no eval yet". 18 launch numbers are checked; phase-5/04 says so.
 - Next step will use: the phase-33 commits for the report. Left: none.
@@ -80,7 +85,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: `launchNumbers()` in tools/readme-numbers.mjs: 11 numbers in the four posts checked like the README's (check.sh fails on a stale one). Fixed: nine → ten scenes, 6,393/32,379 → 6,845/34,789, 7 → 8 KB player.
 - Next step will use: docs/launch/*.md as they are now.
 - Run: `node tools/readme-numbers.mjs --check`. Left: none.
-
-### phase-32/03-phase32-gate — done (9e9f2d2)
-- What exists: report docs/reports/2026-12-17-phase-32.md, 0.33.0, phase-33 step files (launch posts checked like the README, then brought up to date, gate).
-- Next step will use: the entries list in tools/readme-numbers.mjs, docs/launch/*.md. Left: none.

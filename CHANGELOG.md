@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.34.0 — 2026-12-17 (Launch texts that stay true)
 - Launch posts: the model eval (155 of 160 compile; 74 of 80 without warnings for the four rerun models), the edit eval and one-line counters, all checked; r/LocalLLaMA no longer says the eval is still to come.
 - tools/readme-numbers.mjs also checks the launch posts in docs/launch (bench totals, scene count, player size, prompt and scene tokens); the stale bench totals and player size there are fixed.
 
