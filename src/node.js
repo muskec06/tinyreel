@@ -8,8 +8,8 @@ import { tmpdir } from 'node:os';
 import { join, dirname, basename } from 'node:path';
 import { SR } from './codeaudio.js';
 
-/** Read a 16-bit PCM or 32-bit float WAV; returns mono Float32Array resampled to 16 kHz. */
-export function readWav(buf) {
+/** Read a 16-bit PCM or 32-bit float WAV; returns mono Float32Array resampled to `to` Hz (default 16 kHz). */
+export function readWav(buf, to = SR) {
   if (typeof buf === 'string') buf = readFileSync(buf);
   if (buf.toString('ascii', 0, 4) !== 'RIFF') throw new Error('not a WAV file');
   let p = 12, fmt, data;
@@ -29,7 +29,7 @@ export function readWav(buf) {
     }
     mono[i] = s / fmt.ch;
   }
-  return resample(mono, fmt.rate, SR);
+  return resample(mono, fmt.rate, to);
 }
 
 /** Kaiser window weight for |u| <= 1 (I0 by its power series). */
@@ -91,11 +91,11 @@ function withTmp(fn) {
 }
 
 /** espeak-ng voice backend: trimmed, peak-normalised speech at 16 kHz, or null if unavailable. */
-export async function espeakVoice(text, { voice = 'en-us', rate = 150 } = {}) {
+export async function espeakVoice(text, { voice = 'en-us', rate = 150, sr = SR } = {}) {
   if (!hasEspeak()) return null;
   return withTmp((f) => {
     execFileSync('espeak-ng', ['-v', voice, '-s', String(rate), '-w', f, '--', text]);
-    return tidyVoice(readWav(f));
+    return tidyVoice(readWav(f, sr));
   });
 }
 
@@ -113,12 +113,12 @@ export function piperVoice({ env = process.env, run = (bin, args, input) => exec
     if (/[\\/]|\.onnx$/.test(name)) return name;
     return model ? join(dirname(model), `${name}.onnx`) : `${name}.onnx`;
   };
-  return async (text, { voice, rate = 150 } = {}) => {
+  return async (text, { voice, rate = 150, sr = SR } = {}) => {
     const m = resolveModel(voice);
     if (!m) return null;
     return withTmp((f) => {
       run(bin, ['-m', m, '-f', f, '--length-scale', (150 / rate).toFixed(3)], text);
-      return tidyVoice(readWav(f));
+      return tidyVoice(readWav(f, sr));
     });
   };
 }

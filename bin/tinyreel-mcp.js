@@ -112,10 +112,10 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
     if (!p.startsWith(outDir + sep)) throw new Error(`image "${f}" must be inside ${outDir}`);
     return `data:${MIME[p.split('.').pop().toLowerCase()] || 'application/octet-stream'};base64,${readFileSync(p).toString('base64')}`;
   };
-  const clip = async (f) => {
+  const clip = async (f, o = {}) => {
     const p = resolve(outDir, f);
     if (!p.startsWith(outDir + sep)) throw new Error(`clip "${f}" must be inside ${outDir}`);
-    return readWav(readFileSync(p));
+    return readWav(readFileSync(p), o.sr);
   };
   if (name === 'tinyreel_guide') return text(GUIDE());
   if (name === 'tinyreel_render') {

@@ -357,3 +357,27 @@ test('voices keep more of the original than the scene preset, unless the scene a
   const [normal, small] = [await size(''), await size(' audio=small')];
   assert.ok(normal > 1.5 * small, `${normal} vs ${small}`);
 });
+
+test('a build at 22,050 Hz keeps pitch, length and voice timing; 16 kHz stays the default', async () => {
+  const { xmlToModel, decodeModel, voiceCache } = await import('../src/index.js');
+  const src = 'reel 320x180 2s\ntone 0s A4 1\nsay 1s "hi"';
+  const seen = [];
+  const voice = async (t, o) => { seen.push(o.sr); return new Float32Array(Math.round(0.5 * o.sr)).map((_, i) => 0.3 * Math.sin((2 * Math.PI * 300 * i) / o.sr)); };
+  const a = await compile(src, { voice }), b = await compile(src, { voice, sr: 22050 });
+  assert.match(a.svg, /<audio-code sr="16000"/);
+  assert.match(b.svg, /<audio-code sr="22050" hop="512" samples="44100"/);
+  assert.deepEqual(seen, [16000, 22050]);
+  const m = xmlToModel(b.svg), pcm = decodeModel(m);
+  assert.equal(m.sr, 22050);
+  assert.equal(pcm.length, 44100);
+  // pitch: zero crossings of the tone in 0.2..0.8 s give 440 Hz
+  let z = 0; const i0 = 0.2 * 22050, i1 = 0.8 * 22050;
+  for (let i = i0 + 1; i < i1; i++) if (pcm[i - 1] < 0 && pcm[i] >= 0) z++;
+  assert.ok(Math.abs(z / 0.6 - 440) < 5, `tone at ${z / 0.6} Hz`);
+  // the voice track lasts as long at either rate, and reuse never crosses rates
+  const t = (svg) => +/data-t="1\.00\.\.([\d.]+)"/.exec(svg)[1];
+  assert.ok(Math.abs(t(a.svg) - t(b.svg)) < 0.05, `${t(a.svg)} vs ${t(b.svg)}`);
+  assert.ok([...voiceCache(b.svg).keys()].every((k) => k.endsWith('|22050')));
+  assert.ok([...voiceCache(a.svg).keys()].every((k) => !k.endsWith('|22050')));
+  await assert.rejects(() => compile(src, { sr: 1000 }), /8000 to 48000/);
+});

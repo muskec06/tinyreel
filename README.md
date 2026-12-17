@@ -178,8 +178,8 @@ For Claude Desktop and other clients, add `"tinyreel": { "command": "node", "arg
 ## Honest limits
 
 - **Not a compression format.** A voice costs about 13 KB per second as text ([`bench/QUALITY.md`](bench/QUALITY.md)), about six times a 16 kbit/s Opus stream: it is encoded to stay close to the original voice ([`bench/VOICE-FIDELITY.md`](bench/VOICE-FIDELITY.md)). The point is that it is editable, diffable and lives in the same file.
-- **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns 16 kHz samples can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
-- **16 kHz.** Fine for speech and effects; music above 8 kHz is cut.
+- **The voice is only as good as the engine.** espeak-ng is robotic, Piper sounds natural; any engine that returns samples at the asked rate (16 kHz by default) can be plugged in (`compile(src, { voice })`). The gallery uses Piper (LJSpeech).
+- **16 kHz by default.** Fine for speech and effects; music above 8 kHz is cut unless built with `--sr 22050`.
 - **Flat shapes.** No bitmaps, filters or 3D yet. Typing uses an estimated character width for proportional fonts.
 
 ## Credits

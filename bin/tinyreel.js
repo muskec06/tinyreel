@@ -8,7 +8,7 @@ import { selectVoice, readWav, writeWav } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
 
-  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--voice espeak|piper|none] [--lang tr]
+  tinyreel build <scene.reel> [-o out.svg] [--preview] [--reuse old.svg] [--voice espeak|piper|none] [--lang tr] [--sr 22050]
                                           voice default: piper if TINYREEL_PIPER_MODEL is set, else espeak-ng, else none
   tinyreel check <scene.reel>...          parse and validate, print errors as "file:line: ..."
   tinyreel stats <out.svg>                size of picture, sound and player parts
@@ -33,15 +33,15 @@ async function tokenizer() {
 
 async function main() {
   if (cmd === 'build') {
-    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), lang = opt('--lang'), file = argv[0];
+    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), lang = opt('--lang'), sr = opt('--sr'), file = argv[0];
     if (!file) throw new Error('build needs a .reel file');
     const src = readFileSync(file, 'utf8'), base = dirname(resolve(file)), v = selectVoice(noVoice ? 'none' : want || undefined);
     const old = reuse && existsSync(reuse) ? readFileSync(reuse, 'utf8') : null, kept = !want && v.name !== 'piper' && old && (builtVoice(old) || '').startsWith('piper:') && builtVoice(old);
     if (kept) Object.assign(v, { name: `reused ${kept}`, voice: null, defaultVoice: kept, voiceFor: () => kept }); // keep a Piper-voiced file Piper
     const r = await compile(src, {
-      preview, lang: lang ?? undefined,
+      preview, lang: lang ?? undefined, sr: sr ? +sr : undefined,
       voice: v.voice, defaultVoice: v.defaultVoice, voiceFor: v.voiceFor,
-      clip: async (name) => readWav(resolve(base, name)),
+      clip: async (name, o = {}) => readWav(resolve(base, name), o.sr),
       image: async (name) => dataUri(resolve(base, name)),
       shot: async (name) => readFileSync(resolve(base, name), 'utf8'),
       reuse: old ? voiceCache(old) : null,

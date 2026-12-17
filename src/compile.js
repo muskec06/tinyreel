@@ -6,7 +6,7 @@
 
 import { parse, num, pair, span } from './parse.js';
 import { SR, HOP, PRESETS, VOICE, encodeTrack, trackToXml } from './codeaudio.js';
-import { sfx, tone, notes, chord, drums, noteHz } from './synth.js';
+import { sfx, tone, notes, chord, drums, noteHz, atRate } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
 
@@ -518,14 +518,24 @@ function countMotion(m, o, name, D, notes) {
 }
 
 async function soundPcm(s, opts, warnings) {
+  const sr = opts.sr ?? SR;
+  if (!['say', 'clip'].includes(s.kind)) return atRate(sr, () => synthPcm(s));
+  const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
+  const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
+  if (s.kind === 'say') {
+    const pcm = opts.voice ? await opts.voice(a[0], { voice: kw.voice ?? opts.defaultVoice ?? 'en-us', rate: kw.rate ?? 150, sr }) : null;
+    if (!pcm) warnings.push(`line ${ln}: no voice engine; subtitle timed by estimate, voice left to the player`);
+    return pcm && scale(pcm);
+  }
+  if (!opts.clip) throw new Error(`line ${ln}: clip needs a file loader (CLI or playground drop)`);
+  return scale(await opts.clip(a[0], { sr }));
+}
+
+/** tone, sfx, drums and notes lines; synchronous, so atRate holds for the whole render. */
+function synthPcm(s) {
   const { args: a, kw, ln } = s, vol = kw.vol !== undefined ? num(kw.vol, ln) : 1;
   const scale = (x) => { if (vol !== 1) for (let i = 0; i < x.length; i++) x[i] *= vol; return x; };
   switch (s.kind) {
-    case 'say': {
-      const pcm = opts.voice ? await opts.voice(a[0], { voice: kw.voice ?? opts.defaultVoice ?? 'en-us', rate: kw.rate ?? 150 }) : null;
-      if (!pcm) warnings.push(`line ${ln}: no voice engine; subtitle timed by estimate, voice left to the player`);
-      return pcm && scale(pcm);
-    }
     case 'sfx': return scale(sfx(a[0]));
     case 'tone': return scale(chord(a[0], num(a[1] ?? 0.3, ln), kw.wave ?? 'sine', 0.45));
     case 'drums': {
@@ -533,17 +543,14 @@ async function soundPcm(s, opts, warnings) {
       return scale(drums(a[0], step, s.until == null ? 1 : Math.max(1, Math.floor((s.until - s.at) / len + 1e-9))));
     }
     case 'notes': return scale(notes(String(a[0]).split(','), num(a[1] ?? 0.2, ln), kw.wave ?? 'tri', 0.4));
-    case 'clip': {
-      if (!opts.clip) throw new Error(`line ${ln}: clip needs a file loader (CLI or playground drop)`);
-      return scale(await opts.clip(a[0]));
-    }
   }
 }
 
 /**
  * Compile .reel source to an SVG string.
- * opts.voice(text, {voice, rate}) -> Float32Array at 16 kHz, or null
- * opts.clip(name) -> Float32Array at 16 kHz
+ * opts.sr: sample rate of the sound (default 16000); synths, track times and <audio-code sr> follow it
+ * opts.voice(text, {voice, rate, sr}) -> Float32Array at sr Hz, or null
+ * opts.clip(name, {sr}) -> Float32Array at sr Hz
  * opts.image(name) -> data URI string for `image` lines
  * opts.preview: autoplaying loop without sound or script (for <img> embeds)
  * opts.reuse: Map of "text|voice" -> track XML from an earlier build
@@ -653,11 +660,13 @@ async function compileOnce(src, opts = {}) {
   let soundBytes = 0;
   const dv = opts.defaultVoice ?? 'en-us', voices = [];
   if (!PRESETS[S.audio]) throw new Error(`line ${S.ln}: unknown audio="${S.audio}" (${Object.keys(PRESETS).join(', ')})`);
+  const sr = opts.sr ?? SR;
+  if (!Number.isInteger(sr) || sr < 8000 || sr > 48000) throw new Error(`sample rate ${sr}: use a whole number of Hz from 8000 to 48000`);
   const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them
   for (const s of ast.sounds) {
     if (s.after !== undefined) { const p = voices.at(-1); s.at = +(Math.max(p ? p.t1 : 0, s.at) + s.after).toFixed(3); }
     const vname = s.kw.voice ?? dv;
-    const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}${enc && `|${enc}`}` : null;
+    const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}${enc && `|${enc}`}${sr !== SR ? `|${sr}` : ''}` : null;
     const reused = key && opts.reuse && opts.reuse.get(key);
     let dur, xml;
     const attrs = { id: `s${tracks.length}`, kind: s.kind === 'say' ? 'voice' : s.kind, at: `${s.at.toFixed(3)}s` };
@@ -666,7 +675,7 @@ async function compileOnce(src, opts = {}) {
     if (enc) attrs.enc = enc;
     if (reused) {
       xml = reused.replace(/ at="[^"]*"/, ` at="${s.at.toFixed(3)}s"`);
-      dur = (+/frames="(\d+)"/.exec(reused)[1] * HOP) / SR;
+      dur = (+/frames="(\d+)"/.exec(reused)[1] * HOP) / sr;
     } else {
       const pcm = await soundPcm(s, opts, warnings);
       if (pcm) {
@@ -674,8 +683,8 @@ async function compileOnce(src, opts = {}) {
         // opts.lint: warnings and timing only; the track keeps its length but no sound (the MDCT is most of the build time)
         const tr = opts.lint ? { frames: Math.floor((pcm.length + HOP) / HOP) + 1, groups: [], bands: [] }
           : encodeTrack(pcm, { preset: S.audio, ...(['sfx', 'drums', 'say'].includes(s.kind) ? { knot: 1 } : {}), ...(s.kind === 'say' && S.audio !== 'small' ? VOICE : {}), ...opts.encode });
-        xml = trackToXml(tr, attrs);
-        dur = (tr.frames * HOP) / SR; // same as a reused track, so rebuilds are byte-identical
+        xml = trackToXml(tr, attrs, sr);
+        dur = (tr.frames * HOP) / sr; // same as a reused track, so rebuilds are byte-identical
       } else {
         xml = trackToXml({ frames: 0, groups: [], bands: [] }, { ...attrs, lang: langOf(vname) });
         dur = estimateSpeech(s.args[0]);
@@ -796,7 +805,7 @@ async function compileOnce(src, opts = {}) {
     ? `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}\n@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-${+(S.poster ?? D / 2).toFixed(3)}s}}`
     : `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}`;
   const audio = !opts.preview && tracks.length
-    ? `<audio-code sr="${SR}" hop="${HOP}" samples="${Math.round(D * SR)}">\n${tracks.join('\n')}\n</audio-code>` : '';
+    ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${tracks.join('\n')}\n</audio-code>` : '';
   const script = opts.preview ? '' : `<script><![CDATA[\n${runtimeSource()}\n]]></script>`;
   const visual = `<style>${base}\n${css.join('\n')}</style>\n<rect width="${S.w}" height="${S.h}" fill="${esc(S.bg)}"/>\n${body.join('\n')}`;
   // a name and the voice script for screen readers: reel title=, else the first text line; ids no scene id can take
@@ -835,10 +844,10 @@ export const builtVoice = (svg) => (/<track\b[^>]*kind="voice"[^>]*voice="([^"]+
 
 /** Collect "text|voice|rate" -> track XML from an earlier build, for reuse. */
 export function voiceCache(svg) {
-  const m = new Map();
+  const m = new Map(), sr = +(/<audio-code sr="(\d+)"/.exec(svg) || [0, SR])[1]; // a track at another rate is reused only at that rate
   for (const [xml] of svg.matchAll(/<track\b[^>]*kind="voice"[^>]*>[\s\S]*?<\/track>/g)) {
     const a = (k) => (new RegExp(` ${k}="([^"]*)"`).exec(xml) || [])[1];
-    if (+a('frames') > 0) m.set(`${a('text').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')}|${a('voice')}|${a('rate')}${a('enc') ? `|${a('enc')}` : ''}`, xml);
+    if (+a('frames') > 0) m.set(`${a('text').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')}|${a('voice')}|${a('rate')}${a('enc') ? `|${a('enc')}` : ''}${sr !== SR ? `|${sr}` : ''}`, xml);
   }
   return m;
 }

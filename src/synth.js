@@ -1,9 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
-// Procedural sounds: named effects and musical notes, rendered at 16 kHz.
+// Procedural sounds: named effects and musical notes, rendered at 16 kHz (or the rate atRate sets).
 
-import { SR } from './codeaudio.js';
+import { SR as SR0 } from './codeaudio.js';
+
+let SR = SR0;
+/** Run f with the synths rendering at `rate` Hz (they are synchronous, so the rate cannot leak). */
+export function atRate(rate, f) {
+  const was = SR; SR = rate;
+  try { return f(); } finally { SR = was; }
+}
 
 const NOTE = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
 

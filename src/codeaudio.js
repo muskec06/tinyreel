@@ -106,22 +106,22 @@ export function encodeTrack(pcm, opts = {}) {
   return { frames: F, groups, bands };
 }
 
-const t3 = (frame) => (frame * HOP / SR).toFixed(3) + 's';
+const t3 = (frame, sr) => (frame * HOP / sr).toFixed(3) + 's';
 
-/** Serialise one track model (plus attributes such as id, at, kind, text) to XML. */
-export function trackToXml(tr, attrs = {}) {
+/** Serialise one track model (plus attributes such as id, at, kind, text) to XML; times use the rate sr. */
+export function trackToXml(tr, attrs = {}, sr = SR) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const a = Object.entries({ ...attrs, frames: tr.frames }).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
   const out = [`<track ${a}>`];
   for (const g of tr.groups) {
-    out.push(`<g at="${t3(g.frame)}" gainDb="${g.gainDb}">`);
+    out.push(`<g at="${t3(g.frame, sr)}" gainDb="${g.gainDb}">`);
     for (const c of g.cos) {
       const bins = c.runs.map(([lo, v]) => `${lo}:${v.join(',')}`).join(' ');
-      out.push(`<cosine at="${t3(c.frame)}" gainOffsetDb="${c.off}" bins="${bins}"/>`);
+      out.push(`<cosine at="${t3(c.frame, sr)}" gainOffsetDb="${c.off}" bins="${bins}"/>`);
     }
     out.push('</g>');
   }
-  for (const b of tr.bands) out.push(`<band lo="${b.lo}" hi="${b.hi}" knots="${b.knots.map(([f, d]) => `${t3(f)}:${d}`).join(' ')}"/>`);
+  for (const b of tr.bands) out.push(`<band lo="${b.lo}" hi="${b.hi}" knots="${b.knots.map(([f, d]) => `${t3(f, sr)}:${d}`).join(' ')}"/>`);
   out.push('</track>');
   return out.join('\n');
 }
