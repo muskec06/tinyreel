@@ -131,3 +131,9 @@ test('decoders follow the sample rate a file names (a 22,050 Hz model decodes at
   let zc = 0; for (let i = 1000; i < 21000; i++) if (y[i - 1] < 0 && y[i] >= 0) zc++;
   assert.ok(Math.abs(zc - 907) < 10, `about 1,000 Hz at ${sr} Hz: ${zc} upward crossings in 20,000 samples`);
 });
+
+test('resample: nothing above the new Nyquist folds back, and the band passes unchanged', async () => {
+  const { aliasDb } = await import('../tools/above-8k.mjs');
+  for (const hz of [8500, 9000, 11000]) assert.ok(aliasDb(hz) < -60, `${hz} Hz left at ${aliasDb(hz).toFixed(1)} dB`);
+  assert.ok(Math.abs(aliasDb(1000)) < 0.1 && Math.abs(aliasDb(6000)) < 0.1, 'in-band tones keep their level');
+});

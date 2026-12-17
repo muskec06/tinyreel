@@ -6,14 +6,14 @@ Level left by a tone above 8 kHz after `resample(x, 22050, 16000)` (src/node.js)
 
 | tone | left |
 |---|---:|
-| 8,500 Hz | -3.8 dB |
-| 9,000 Hz | -4.1 dB |
-| 10,000 Hz | -4.6 dB |
-| 11,000 Hz | -4.8 dB |
+| 8,500 Hz | -90.9 dB |
+| 9,000 Hz | -99.3 dB |
+| 10,000 Hz | -99.5 dB |
+| 11,000 Hz | -103.0 dB |
 
 | voice (three lines, Piper en_US-ljspeech-medium) | |
 |---|---:|
 | Piper sample rate | 22,050 Hz |
-| energy above 7 kHz / above 8 kHz | 17.7 % / 9.6 % |
-| codec at 16,000 Hz against its own input: SNR / band error | 12.5 / 2.45 dB |
-| codec at 22,050 Hz against its own input: SNR / band error | 11.9 / 2.85 dB |
+| energy above 7 kHz / above 8 kHz | 16.6 % / 8.4 % |
+| codec at 16,000 Hz against its own input: SNR / band error | 14.0 / 2.47 dB |
+| codec at 22,050 Hz against its own input: SNR / band error | 12.3 / 2.67 dB |

@@ -32,18 +32,30 @@ export function readWav(buf) {
   return resample(mono, fmt.rate, SR);
 }
 
-/** Linear-interpolation resampler with a crude box pre-filter when downsampling. */
+/** Kaiser window weight for |u| <= 1 (I0 by its power series). */
+function kaiser(u, beta) {
+  const i0 = (x) => { let s = 1, t = 1; for (let k = 1; k < 30; k++) { t *= (x / (2 * k)) ** 2; s += t; } return s; };
+  return i0(beta * Math.sqrt(Math.max(0, 1 - u * u))) / i0(beta);
+}
+
+/**
+ * Band-limited resampler: windowed-sinc low-pass at 94 % of the lower Nyquist, 64 zero crossings a side,
+ * Kaiser beta 8 (about 80 dB stopband), so nothing above the new Nyquist folds back (bench/ABOVE-8K.md).
+ */
 export function resample(x, from, to) {
   if (from === to) return x;
-  let src = x;
-  if (from > to) {
-    const k = Math.max(1, Math.round(from / to)), y = new Float32Array(x.length);
-    let acc = 0;
-    for (let i = 0; i < x.length; i++) { acc += x[i] - (i >= k ? x[i - k] : 0); y[i] = acc / k; }
-    src = y;
+  const fc = (0.47 * Math.min(from, to)) / from, W = Math.ceil(32 / fc), n = Math.floor((x.length * to) / from), out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = (i * from) / to, j0 = Math.ceil(t - W), j1 = Math.floor(t + W);
+    let acc = 0, norm = 0;
+    for (let j = j0; j <= j1; j++) {
+      const d = t - j, a = 2 * Math.PI * fc * d;
+      const h = (d === 0 ? 2 * fc : Math.sin(a) / (Math.PI * d)) * kaiser(d / W, 8);
+      norm += h;
+      if (j >= 0 && j < x.length) acc += x[j] * h;
+    }
+    out[i] = acc / norm;
   }
-  const n = Math.floor((src.length * to) / from), out = new Float32Array(n);
-  for (let i = 0; i < n; i++) { const p = (i * from) / to, j = Math.floor(p), f = p - j; out[i] = (src[j] ?? 0) * (1 - f) + (src[j + 1] ?? 0) * f; }
   return out;
 }
 

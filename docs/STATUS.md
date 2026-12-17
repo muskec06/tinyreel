@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-54/01b-resampler](steps/phase-54/01b-resampler.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-54/02-phase54-gate](steps/phase-54/02-phase54-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
 
 ## Phases
@@ -79,7 +79,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-above-8k](steps/phase-54/01-above-8k.md) | done | 8e957d0 |
-| [01b-resampler](steps/phase-54/01b-resampler.md) | pending | |
+| [01b-resampler](steps/phase-54/01b-resampler.md) | done | HASH |
 | [02-phase54-gate](steps/phase-54/02-phase54-gate.md) | pending | |
 
 ## Tried and rejected
@@ -92,6 +92,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-54/01b-resampler — done (HASH)
+- What exists: `resample` in src/node.js: windowed-sinc low-pass at 94 % of the lower Nyquist, 64 zero crossings, Kaiser β 8, normalised taps; 22,050 → 16,000: 7 kHz −0.0 dB, 7.5 kHz −4.8, 8–11 kHz −90 to −120 dB; about 0.34 s per second of audio. Test in eval.test.js.
+- Gallery re-voiced, explainers regenerated, build deterministic, stills match. bench/ABOVE-8K.md, VOICE-FIDELITY.md (as built: SNR 13.9 dB, band error 2.46), QUALITY.md rewritten. Listen: out/listen/.
+- Next step will use: the phase-54 gate. Open: raising SR keeps the 7.7 % above 8 kHz but needs a writer change (times use SR). Left: none.
+
 ### phase-54/01-above-8k — done (8e957d0)
 - What exists: tools/above-8k.mjs → bench/ABOVE-8K.md. Piper voice: 16.0 % of energy above 7 kHz, 7.7 % above 8 kHz. src/node.js `resample` 22,050 → 16,000: the box pre-filter rounds to length 1 (no filter), so tones at 8.5–11 kHz come through at −3.8 to −4.8 dB as aliases (a good resampler: below −60 dB). Against soxr the voice differs by 12.3 dB SNR, as much as the codec's own error.
 - Decoders follow `sr` (test); trackToXml writes times with the 16 kHz SR, so a higher rate also needs a writer change.
@@ -100,8 +105,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-53/03-phase53-gate — done (e550153)
 - What exists: report docs/reports/2026-12-17-phase-53.md, 0.54.0, phase-54 step files (what 16 kHz loses from Piper's 22 kHz voices; whether decoders follow `sr`; gate).
 - Next step will use: tools/voice-fidelity.mjs, src/node.js (Piper WAV read and resample), `SR` in src/codeaudio.js, decodeModel and attachPlayer. Left: none.
-
-### phase-53/02b-voice-coefficients — done (d9617f8)
-- What exists: `VOICE = { kMax: 64, relDb: -45, knot: 1 }` in src/codeaudio.js for say tracks unless audio=small (D-070); gallery re-voiced, explainers regenerated, stills updated, build deterministic. Sweep (fresh Piper, noise every frame): 0–4 kHz left to noise 28: 5.6 %, 48: 3.6, 64: 2.9, 96: 2.2, 128: 1.9; segSNR 9.8 / 12.0 / 13.1 / 14.5 / 15.3 dB; bytes 8.0 / 10.2 / 11.8 / 15.0 / 17.9 KB/s.
-- bench/VOICE-FIDELITY.md "as built": SNR 12.4 dB, band error 2.37 dB, pauses −49 → −47 dBFS; bench/QUALITY.md has a "voice as built" row, which README's "13 KB per second" now reads. Listen: out/listen/hello-*.wav.
-- Next step will use: the phase-53 gate. Left: none.
