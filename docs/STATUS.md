@@ -39,7 +39,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-voice-fix](steps/phase-14/01-agent-voice-fix.md) | done | 86102ac |
-| [02-voice-lane](steps/phase-14/02-voice-lane.md) | done | HASH |
+| [02-voice-lane](steps/phase-14/02-voice-lane.md) | done | 0fc8285 |
 | [03-phase14-gate](steps/phase-14/03-phase14-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -53,7 +53,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-14/02-voice-lane — done (HASH)
+### phase-14/02-voice-lane — done (0fc8285)
 - What exists: playground `#lane` + `lane()` (bars from `r.voices[].abs`, red from overlap warnings, click → selectLine); tools/playground-still.mjs checks bars = say lines and the click.
 - Run: `node tools/playground-still.mjs passwords -o /tmp/pg.png` (9 voices). Left: none.
 
