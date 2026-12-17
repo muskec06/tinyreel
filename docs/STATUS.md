@@ -101,7 +101,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-build-time](steps/phase-78/01-build-time.md) | done | 72a2be4 |
-| [02-speed-up](steps/phase-78/02-speed-up.md) | done | HASH |
+| [02-speed-up](steps/phase-78/02-speed-up.md) | done | 8c3ec28 |
 | [03-phase78-gate](steps/phase-78/03-phase78-gate.md) | pending | |
 
 ## Tried and rejected
@@ -114,7 +114,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-78/02-speed-up — done (HASH)
+### phase-78/02-speed-up — done (8c3ec28)
 - What exists: D-081 (no speed-up; builds ≤ 116 ms against a 450 ms debounce). No code change.
 - Next step will use: bench/BUILD-TIME.md numbers for the gate report. Left: none.
 
