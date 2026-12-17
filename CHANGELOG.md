@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- `tools/voice-fidelity.mjs` (bench/VOICE-FIDELITY.md): voices against their Piper original. No sound is added in silence (about −115 dBFS), but the pauses between words come out about 8 dB louder than the original: the noise bands are set every 4 frames and carry speech into the gaps; set every frame, the gap is about 2 dB.
+- The compact frame form (phase 52) is not adopted: small files are not the goal (D-069).
 
 ## 0.53.0 — 2026-12-17 (A compact frame form, measured)
 - `tools/compact-frames.mjs` (bench/COMPACT-FRAMES.md) and spec/proposals/compact-frames.md: a lossless compact form for voice tracks would cut their text by 23.2 %; a proposal for the owner, the codec is unchanged.

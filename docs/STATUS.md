@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-53/01-compact-reader](steps/phase-53/01-compact-reader.md) (waits for the owner: yes/no on spec/proposals/compact-frames.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-53/02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52
 
 ## Phases
@@ -62,7 +62,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 50 | The first screen | 2 | done |
 | 51 | Where voice bytes go | 2 | done |
 | 52 | A compact frame form, measured | 2 | done |
-| 53 | Compact frames (owner decision first) | 4 | waiting for the owner |
+| 53 | Voice fidelity | 3 | active |
 
 ## Phase 52 — A compact frame form, measured
 
@@ -71,16 +71,13 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-compact-frames](steps/phase-52/01-compact-frames.md) | done | 835aba4 |
 | [02-phase52-gate](steps/phase-52/02-phase52-gate.md) | done | f04c25b |
 
-## Phase 53 — Compact frames (owner decision first)
+## Phase 53 — Voice fidelity
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-compact-reader](steps/phase-53/01-compact-reader.md) | waiting for the owner | |
-| [02-compact-writer](steps/phase-53/02-compact-writer.md) | pending | |
-| [03-compact-default](steps/phase-53/03-compact-default.md) | pending | |
-| [04-phase53-gate](steps/phase-53/04-phase53-gate.md) | pending | |
-
-States: pending · partial · done · skipped · deferred
+| [01-voice-fidelity](steps/phase-53/01-voice-fidelity.md) | done | HASH |
+| [02-voice-noise-every-frame](steps/phase-53/02-voice-noise-every-frame.md) | pending | |
+| [03-phase53-gate](steps/phase-53/03-phase53-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -92,6 +89,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-53/01-voice-fidelity — done (HASH)
+- What exists: tools/voice-fidelity.mjs → bench/VOICE-FIDELITY.md (Piper originals with 0.4 s silence, 5 encodings). As built: SNR 9.8 dB, band error 6.6 dB, silence −178 → −117 dBFS (nothing audible added), pauses −48 → −39 dBFS (noise fill smeared into gaps), 4–8 kHz −1.3 dB (no hiss). Noise level every frame: error 3.1 dB, pauses −46; +44 % bytes (vf2 sweep in the handoff chat). WAVs: out/listen (not committed).
+- Decision: D-069 (compact frames not adopted). Phase 53 re-planned from the owner's note.
+- Next step will use: src/compile.js line ~675 (`knot: 1` for sfx/drums), tools/build-gallery.mjs reuse (needs a re-voice switch). Left: none.
+
 ### phase-52/02-phase52-gate — done (f04c25b)
 - What exists: report docs/reports/2026-12-17-phase-52.md, 0.53.0, phase-53 step files (compact frames: reader, writer, default, gate).
 - Open: phase 53 waits for the owner's yes on spec/proposals/compact-frames.md (a format decision). Next step will use: tools/compact-frames.mjs as the reference. Left: none.
@@ -100,7 +102,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/compact-frames.mjs (writer + reader, tools only) → bench/COMPACT-FRAMES.md: gallery voice track text 743,802 → 571,411 bytes (−23.2 %), 45 of 45 tracks read back to the same model. spec/proposals/compact-frames.md: the form (`<g d>`, `<c o b [f]>`, `<n l h k>`, frames written only after gaps), `form="2"` for compatibility. Test in eval.test.js.
 - Open (owner): adopt it as a second form? It touches the spec and every player.
 - Next step will use: the phase-52 gate. Left: none.
-
-### phase-51/02-phase51-gate — done (836073c)
-- What exists: report docs/reports/2026-12-17-phase-51.md, 0.52.0, phase-52 step files (measure a compact frame form with a tools-only writer/reader; a proposal for the owner; gate).
-- Next step will use: tools/voice-bytes.mjs, src/codeaudio.js `xmlToModel`/`trackToXml`, spec/CODEAUDIO.md "Elements". Left: none.

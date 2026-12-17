@@ -108,3 +108,14 @@ test('compact frames: a compiled voice track reads back to the same model', asyn
   assert.deepEqual(readCompact(c), { groups: tr.groups, bands: tr.bands });
   assert.ok(!/\bat="/.test(c));
 });
+
+test('voice fidelity: a copy is exact, and sound added in a silence is seen', async () => {
+  const { compare } = await import('../tools/voice-fidelity.mjs');
+  const x = new Float32Array(16000);
+  for (let i = 4000; i < 12000; i++) x[i] = 0.3 * Math.sin(i / 7);
+  const same = compare(x, x);
+  assert.equal(same.silence[0], same.silence[1]);
+  const y = Float32Array.from(x, (v, i) => (i < 4000 ? v + 0.01 * Math.sin(i) : v));
+  const c = compare(x, y);
+  assert.ok(c.silence[1] - c.silence[0] > 50, 'a -43 dBFS tone in digital silence');
+});

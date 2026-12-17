@@ -1,6 +1,6 @@
 # Proposal: a compact frame form for codeaudio tracks
 
-Status: proposal for the owner (phase 52). Nothing in `src/` reads or writes it yet.
+Status: not adopted (D-069): the owner does not want smaller files at the cost of a second form; kept as a record. Nothing in `src/` reads or writes it.
 
 ## Why
 bench/VOICE-BYTES.md: in the gallery's voice text, the `<cosine at="…" gainOffsetDb="…" bins="…"/>` markup is

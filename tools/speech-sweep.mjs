@@ -19,7 +19,7 @@ const K = [12, 16, 20, 24, 28], REL = [-24, -28, -32];
 const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
 /** One PCM per scene: its voice lines spoken fresh by Piper, one after another; null without Piper. */
-async function fresh() {
+export async function fresh() {
   if (!process.env.TINYREEL_PIPER_MODEL) return null;
   const say = piperVoice();
   return Promise.all(SCENES.map(async (n) => {
