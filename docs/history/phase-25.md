@@ -9,3 +9,7 @@
 ### phase-25/02-stacked-warning — skipped (0494d25)
 - Why: 0 answers show stacked numbers at once once scale and parts are read (01); covered-text already warns on that case. D-059.
 - Left: none.
+
+### phase-25/03-phase25-gate — done (2a962fc)
+- What exists: report docs/reports/2026-12-17-phase-25.md, 0.26.0, phase-26 step files (voice-overlap causes, one fix if it covers most, gate).
+- Next step will use: bench/WARNINGS.md (voice-overlap), tools/warning-counts.mjs `answers()`, src/compile.js voice timing (D-043). Left: none.

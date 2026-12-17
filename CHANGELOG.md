@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.27.0 — 2026-12-17 (Voices that wait their turn)
 - Prompt: every voice after the first is `say +0.3s` (style line and a two-line example), 1,298 tokens. Eval v11 ($0.46): `say +` in 13 answers (v10: 0), answers with overlapping voices 5 → 3, 69 of 80 without warnings (v10: 65). docs/MODELS.md shows v11.
 - A last voice written `say +…` lengthens the reel by up to 5 s (absolute times: 1.5 s, D-042), so a chain of voices is not cut off.
 - Errors instead of a crash: a motion span that ends before it starts (`pulse a 4.4s..1.0s`), and a pulse with an empty span.

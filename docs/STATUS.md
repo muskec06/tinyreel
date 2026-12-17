@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-26/03-phase26-gate](steps/phase-26/03-phase26-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
+**Next step:** [phase-27/01-countdown-digits](steps/phase-27/01-countdown-digits.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
 
 ## Phases
 
@@ -35,15 +35,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 23 | The note, live | 2 | done |
 | 24 | Numbers that count | 3 | done |
 | 25 | Counting, measured | 3 | done |
-| 26 | Voices that wait their turn | 3 | active |
-
-## Phase 25 — Counting, measured
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-eval-v10](steps/phase-25/01-eval-v10.md) | done | 9978770 |
-| [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | skipped | 0494d25 |
-| [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | done | 2a962fc |
+| 26 | Voices that wait their turn | 3 | done |
+| 27 | Countdowns in one line | 3 | active |
 
 ## Phase 26 — Voices that wait their turn
 
@@ -51,7 +44,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | 9884892 |
 | [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | done | d2dd7e2 |
-| [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | pending | |
+| [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | done | HASH |
+
+## Phase 27 — Countdowns in one line
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-countdown-digits](steps/phase-27/01-countdown-digits.md) | pending | |
+| [02-count-pop](steps/phase-27/02-count-pop.md) | pending | |
+| [03-phase27-gate](steps/phase-27/03-phase27-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -64,6 +65,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-26/03-phase26-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-26.md, 0.27.0, phase-27 step files (countdown digits, `count … pop` only if it pays, gate).
+- Next step will use: tools/counter-count.mjs `counters()` groups, src/compile.js `countMotion()`. Left: none.
+
 ### phase-26/02-overlap-fix — done (d2dd7e2)
 - What exists: prompt style line + two-voice example with `say +0.3s` (1,298 tokens), `LATE_CHAIN` 5 s for a last `say +…` voice (src/compile.js), parse error for backward spans, pulse span error, tests, D-060, eval v11 (80), MODELS.md on v11.
 - Result: `say +` 0 → 13 answers, overlapping answers 5 → 3, clean 65 → 69 of 80. Spend $0.46.
@@ -73,7 +78,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/overlap-causes.mjs (`causes()`), evals/VOICE-NOTES.md.
 - Result: 115 overlaps in 76 answers; 100 % absolute times (`say +` never overlaps), 97 % left less than 0.4 s a word (median 70 % of it); a motion starts with the late voice in 34 %.
 - Next step will use: ai/SYSTEM_PROMPT.md (1,297 tokens; style line and example), tools/eval.mjs v11 (cap $0.5). Left: none.
-
-### phase-25/03-phase25-gate — done (2a962fc)
-- What exists: report docs/reports/2026-12-17-phase-25.md, 0.26.0, phase-26 step files (voice-overlap causes, one fix if it covers most, gate).
-- Next step will use: bench/WARNINGS.md (voice-overlap), tools/warning-counts.mjs `answers()`, src/compile.js voice timing (D-043). Left: none.
