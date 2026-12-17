@@ -12,3 +12,7 @@
 - Explainers follow the file's rate (46 ms windows, 23 ms apart; spoken line updated); README codec notes, bench table (was stale since phase 53) and KB/s from tools.
 - Old 16 kHz files decode as before; voice reuse never crosses rates (key carries |16000).
 - Next step will use: the phase-55 gate (report, 0.56.0, phase 56 plan). Open: media/ MP4s on Pages are rebuilt by CI. Left: none.
+
+### phase-55/03-phase55-gate — done (92bb83e)
+- What exists: report docs/reports/2026-12-17-phase-55.md, 0.56.0, phase-56 step files (effects and music against their synth source; fix only what is clearly audible; gate).
+- Next step will use: src/synth.js (sfx, drums, notes), compile's encodeTrack options per kind, tools/voice-fidelity.mjs `compare`. Left: none.

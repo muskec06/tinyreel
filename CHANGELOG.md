@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.57.0 — 2026-12-17 (Effects and music against their source)
+- sfx and drum tracks keep up to 128 coefficients within 50 dB (`HITS`), unless the scene asks for `audio=small`: hits keep their peak (hi-hat −3.8 → +0.6 dB, click −4.2 → −1.4 dB) and band error falls from about 2.6 to 1.5 dB. Short hits cost little in a scene (jingle 67 → 88 KB). No format change.
+- `tools/sfx-fidelity.mjs` (bench/SFX-FIDELITY.md): every sfx, drum hit and note wave against its synth source: band error, peak, pre-echo, added sound after the tail. Nothing is added after tails; pre-echo before sharp attacks (about −12 dB in the 30 ms before a click) is a limit of the format's 46 ms windows.
+
 ## 0.56.0 — 2026-12-17 (Voices at 22 kHz)
 - Sound is built at 22,050 Hz by default (Piper's and espeak-ng's own rate): against the original voice the band error falls 16.2 → 2.7 dB and the 8–11 kHz sibilants are kept, for about 37 % more voice text. `audio=small` scenes build at 16 kHz. Files built earlier carry `sr="16000"` and play as before. Gallery voiced again.
 - `compile(src, { sr })` and `tinyreel build --sr 16000|22050`: synths, track times and the voice and clip loaders (`{ sr }`) follow the rate; a reused voice is never taken from a file of another rate.
