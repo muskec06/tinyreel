@@ -33,7 +33,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-models-page](steps/phase-15/01-models-page.md) | done | 5cf9692 |
 | [02-claims-check](steps/phase-15/02-claims-check.md) | done | 22518c8 |
-| [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | done | HASH |
+| [03-phase15-gate](steps/phase-15/03-phase15-gate.md) | done | 87d9862 |
 
 ## Phase 16 — Edits, measured
 
@@ -54,7 +54,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-15/03-phase15-gate — done (HASH)
+### phase-15/03-phase15-gate — done (87d9862)
 - What exists: report docs/reports/2026-12-17-phase-15.md, 0.16.0, phase-16 step files (edit eval, edit showcase, gate).
 - Next step will use: examples/agent-edit.reel as a model case, tools/eval.mjs (OpenRouter, `--max-usd`), tools/readme-numbers.mjs.
 - Decision: phase 16 measures the README edit claim (one hand-made example so far). Left: none.
