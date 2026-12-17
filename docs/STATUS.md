@@ -45,7 +45,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-build-history](steps/phase-21/01-build-history.md) | done | c32020d |
-| [02-dropped-note](steps/phase-21/02-dropped-note.md) | done | HASH |
+| [02-dropped-note](steps/phase-21/02-dropped-note.md) | done | cb1caaa |
 | [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -59,7 +59,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-21/02-dropped-note — done (HASH)
+### phase-21/02-dropped-note — done (cb1caaa)
 - What exists: bin/tinyreel-mcp.js `dropped()` + per-name last build; note in build result; test in test/mcp.test.js; AGENTS.md step 4; D-055; evals/agent-v6b (one run).
 - Result: Gemini login built tests (4 → 2 → 3 shapes), then the full scene (23 shapes) after the note. Progress/steps re-runs stopped: OpenRouter credit is used up (not judged).
 - Next step will use: bench/AGENT.md, evals/AGENT-V6-NOTES.md for the gate report. Open: more live evals need OpenRouter credit (owner). Left: none.
