@@ -95,7 +95,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-fuzz](steps/phase-71/01-fuzz.md) | done | 4ee20a5 |
-| [02-fuzz-fix](steps/phase-71/02-fuzz-fix.md) | done | HASH |
+| [02-fuzz-fix](steps/phase-71/02-fuzz-fix.md) | done | 124f963 |
 | [03-phase71-gate](steps/phase-71/03-phase71-gate.md) | pending | |
 
 ## Tried and rejected
@@ -108,7 +108,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-71/02-fuzz-fix — done (HASH)
+### phase-71/02-fuzz-fix — done (124f963)
 - What exists: line-naming checks for reel length, pulse period (≥ 0.05 s), tone length / note step (0 < x ≤ 60 s), bpm (20–400); synth errors (bad note) get their line (`synthPcm` wraps `synthLine`). Test with one case per class; a fuzz test on countdown.reel (0 crashes, 0 hangs).
 - Numbers: bench/FUZZ.md 5,777 broken scenes: 24 crashes + 15 hangs → 0; 2,550 name their line.
 - Left: none.
