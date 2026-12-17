@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.54.0 — 2026-12-17 (Voice fidelity)
 - Voices keep 64 coefficients within 45 dB of each frame's peak (was 28 within 32), unless the scene asks for `audio=small`: band error against the original 3.1 → 2.4 dB, waveform SNR 9.2 → 12.4 dB, the share of 0–4 kHz left to noise fill 5.6 → 2.9 %; a voice is about 13 KB per second of text. `VOICE` in src/codeaudio.js; gallery voiced again.
 - Voices: the noise-band level is now set every frame (as for sfx and drums): pauses between words stay near the original instead of filling with noise; band error against the original 6.6 → 3.1 dB, voice text about 44 % larger. No format change; the gallery was voiced again with Piper (`TINYREEL_REVOICE=1 npm run build`).
 - `tools/voice-fidelity.mjs` (bench/VOICE-FIDELITY.md): voices against their Piper original. No sound is added in silence (about −115 dBFS), but the pauses between words come out about 8 dB louder than the original: the noise bands are set every 4 frames and carry speech into the gaps; set every frame, the gap is about 2 dB.
