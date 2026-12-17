@@ -31,6 +31,17 @@ export function silentVoices(svg) {
   return [...svg.matchAll(/<track [^>]*>/g)].map((m) => m[0]).filter((t) => /\bkind="voice"/.test(t) && /\bframes="0"/.test(t)).map((t) => (/\btext="([^"]*)"/.exec(t) || [])[1] ?? '?');
 }
 
+/** Languages whose gallery voices differ: { lang: { voice: [files] } }. A file's language is its name's
+ *  `<scene>.<lang>.svg` part, else "main" (tracks do not always store one). */
+export function mixedVoices(files) {
+  const by = {};
+  for (const [f, svg] of files) {
+    const lang = (/^[^.]+\.([\w-]+)\.svg$/.exec(f) || [, 'main'])[1];
+    for (const [t] of svg.matchAll(/<track [^>]*kind="voice"[^>]*>/g)) ((by[lang] ??= {})[(/\bvoice="([^"]*)"/.exec(t) || [, '?'])[1]] ??= new Set()).add(f);
+  }
+  return Object.fromEntries(Object.entries(by).filter(([, v]) => Object.keys(v).length > 1).map(([l, v]) => [l, Object.fromEntries(Object.entries(v).map(([k, fs]) => [k, [...fs]]))]));
+}
+
 export function repeatedAttribute(svg) {
   const body = svg.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/g, '');
   for (const m of body.matchAll(/<[a-zA-Z][^<>]*>/g)) {
@@ -64,7 +75,10 @@ if (process.argv[1] && process.argv[1].endsWith('svg-check.mjs')) {
     const quiet = f.includes('.preview.') ? [] : silentVoices(svg);
     if (quiet.length) bad.push(`docs/gallery/${f}: ${quiet.length} silent voice(s), e.g. "${quiet[0]}": rebuild with TINYREEL_PIPER_MODEL set`);
   }
+  // one voice per language: a scene built with another engine sounds like a different narrator
+  const full = gallery.filter((f) => !f.includes('.preview.')).map((f) => [f, readFileSync(join('docs/gallery', f), 'utf8')]);
+  for (const [lang, voices] of Object.entries(mixedVoices(full))) bad.push(`docs/gallery: language ${lang} has ${Object.keys(voices).length} voices: ${Object.entries(voices).map(([v, fs]) => `${v} (${fs.slice(0, 3).join(', ')}${fs.length > 3 ? ', …' : ''})`).join('; ')}`);
   for (const b of bad) console.log(b);
-  console.log(`svg: ${n} compiled scenes and ${gallery.length} gallery files checked, ${bad.length} problem(s) (repeated attributes; title, description, reduced motion; silent voices)`);
+  console.log(`svg: ${n} compiled scenes and ${gallery.length} gallery files checked, ${bad.length} problem(s) (repeated attributes; title, description, reduced motion; silent voices; one voice per language)`);
   if (process.argv.includes('--check') && bad.length) process.exit(1);
 }

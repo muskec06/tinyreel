@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/svg-check.mjs` fails when gallery scenes of one language use different voices (the old countdown: espeak-ng among Piper scenes).
 
 ## 0.48.0 — 2026-12-17 (No silent narration)
 - `npm run build` (gallery) stops before writing a scene whose new voice line no engine spoke, and says how to get Piper; rebuilds with every voice reused still work with `TINYREEL_VOICE=none`.

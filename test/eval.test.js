@@ -81,3 +81,10 @@ test('svg-check: a voice line built without an engine is silent, and found', asy
   assert.deepEqual(silentVoices(svg), ['Nobody hears this.']);
   assert.deepEqual(silentVoices(svg.replace(/frames="0"/, 'frames="12"')), []);
 });
+
+test('svg-check: one voice per language across the gallery', async () => {
+  const { mixedVoices } = await import('../tools/svg-check.mjs');
+  const tr = (voice, lang = 'en-us') => `<track id="s1" kind="voice" at="0s" text="Hi" voice="${voice}" lang="${lang}" frames="9">`;
+  assert.deepEqual(mixedVoices([['a.svg', tr('piper:x')], ['b.svg', tr('piper:x')], ['a.tr.svg', tr('tr', 'tr')]]), {});
+  assert.deepEqual(mixedVoices([['a.svg', tr('piper:x')], ['b.svg', tr('en-us')]]), { main: { 'piper:x': ['a.svg'], 'en-us': ['b.svg'] } });
+});
