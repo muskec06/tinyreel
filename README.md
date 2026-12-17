@@ -118,11 +118,11 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 773 | 3,474 | 4.5× | 145.6 KB |
 | app-tap | 764 | 2,072 | 2.7× | 114.5 KB |
-| countdown | 452 | 2,410 | 5.3× | 84.7 KB |
+| countdown | 452 | 2,410 | 5.3× | 85.4 KB |
 | data-story | 431 | 2,708 | 6.3× | 130.7 KB |
 | greeting | 371 | 1,248 | 3.4× | 92.9 KB |
 | hello | 579 | 2,050 | 3.5× | 154.5 KB |
-| jingle | 679 | 2,248 | 3.3× | 102.7 KB |
+| jingle | 679 | 2,248 | 3.3× | 103.5 KB |
 | ohms-law | 746 | 2,652 | 3.6× | 143.2 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 555.7 KB |
 | request-flow | 514 | 2,373 | 4.6× | 153.5 KB |
