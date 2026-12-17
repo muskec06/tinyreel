@@ -67,7 +67,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-render-no-subs](steps/phase-43/01-render-no-subs.md) | done | 5f19086 |
-| [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | done | HASH |
+| [02-mcp-no-subs](steps/phase-43/02-mcp-no-subs.md) | done | d874103 |
 | [03-phase43-gate](steps/phase-43/03-phase43-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -82,7 +82,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-43/02-mcp-no-subs — done (HASH)
+### phase-43/02-mcp-no-subs — done (d874103)
 - What exists: MCP `tinyreel_render` takes `subs: false` (passes `--no-subs`; result says "no drawn subtitles"); the description, AGENTS.md step 6, README's render line and MCP paragraph say when to use it. mcp.test covers it.
 - Next step will use: the phase-43 gate. Left: none.
 
