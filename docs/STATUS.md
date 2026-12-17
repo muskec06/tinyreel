@@ -46,7 +46,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-note-replay](steps/phase-22/01-note-replay.md) | done | 96f2c95 |
-| [02-note-threshold](steps/phase-22/02-note-threshold.md) | skipped | HASH |
+| [02-note-threshold](steps/phase-22/02-note-threshold.md) | skipped | 48dd0c1 |
 | [03-phase22-gate](steps/phase-22/03-phase22-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -60,7 +60,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-22/02-note-threshold — skipped (HASH)
+### phase-22/02-note-threshold — skipped (48dd0c1)
 - Why: 01's replay shows no misfire and no miss (fires in 2 of 19 runs, both on a scene shrunk to a test); threshold stays, D-056.
 - Next step will use: report numbers from bench/AGENT.md and 01's counts. Left: none.
 
