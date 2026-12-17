@@ -1,0 +1,50 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "compare",
+ "still": false,
+ "turns": 6,
+ "cost": 0.05714,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8.5s bg=#0e1726 poster=3 sub=words\ntext title 320,40 \"Compare Options\" size=22 weight=700 fill=#f8fafc anchor=middle\ntext subtitle 320,62 \"Find the right fit for your workflow\" size=13 fill=#94a3b8 anchor=middle\n\nrect card_a 80,78 220x218 r=14 fill=#1e293b stroke=#334155 width=1.5\ntext plan_a_title 190,112 \"Plan A\" size=20 weight=700 fill=#cbd5e1 anchor=middle\ntext plan_a_price 190,135 \"$19 / month\" size=14 weight=600 fill=#64748b anchor=middle\nline div_a 105,148 275,148 stroke=#334155 width=1\nicon f1_a 108,175 check size=16 stroke=#94a3b8\ntext t1_a 124,180 \"5 GB Cloud Storage\" size=12 fill=#94a3b8 anchor=start\nicon f2_a 108,202 check size=16 stroke=#94a3b8\ntext t2_a 124,207 \"Manual File Sync\" size=12 fill=#94a3b8 anchor=start\nicon f3_a 108,229 check size=16 stroke=#94a3b8\ntext t3_a 124,234 \"Standard Support\" size=12 fill=#94a3b8 anchor=start\ntext tag_a 190,268 \"Basic Starter\" size=12 weight=600 fill=#64748b anchor=middle\n\nrect glow_b 336,74 228x226 r=18 fill=#38bdf8 op=0.15 stroke=#38bdf8 width=3\nrect card_b 340,78 220x218 r=14 fill=#0f172a stroke=#38bdf8 width=2\nrect badge_b 395,66 110x22 r=11 fill=#38bdf8\ntext badge_txt 450,81 \"RECOMMENDED\" size=10 weight=700 fill=#0f172a anchor=middle\ntext plan_b_title 450,112 \"Plan B\" size=20 weight=700 fill=#38bdf8 anchor=middle\ntext plan_b_price 450,135 \"$29 / month\" size=14 weight=600 fill=#38bdf8 anchor=middle\nline div_b 365,148 535,148 stroke=#1e293b width=1\nicon f1_b 368,175 check size=16 stroke=#38bdf8\ntext t1_b 384,180 \"Unlimited Storage\" size=12 weight=600 fill=#f1f5f9 anchor=start\nicon f2_b 368,202 check size=16 stroke=#38bdf8\ntext t2_b 384,207 \"Real-Time Auto Sync\" size=12 weight=600 fill=#f1f5f9 anchor=start\nicon f3_b 368,229 check size=16 stroke=#38bdf8\ntext t3_b 384,234 \"24/7 Priority Support\" size=12 weight=600 fill=#f1f5f9 anchor=start\nrect cta_b 365,257 170x24 r=6 fill=#38bdf8\ntext cta_txt 450,273 \"Double Performance\" size=11 weight=700 fill=#0f172a anchor=middle\n\nfade card_a,plan_a_title,plan_a_price,div_a,f1_a,t1_a,f2_a,t2_a,f3_a,t3_a,tag_a 0s..0.6s\nmove card_a,plan_a_title,plan_a_price,div_a,f1_a,t1_a,f2_a,t2_a,f3_a,t3_a,tag_a 0s..0.6s from=0,25 ease=out\n\nfade glow_b,card_b,badge_b,badge_txt,plan_b_title,plan_b_price,div_b,f1_b,t1_b,f2_b,t2_b,f3_b,t3_b,cta_b,cta_txt 0.3s..0.9s\nmove glow_b,card_b,badge_b,badge_txt,plan_b_title,plan_b_price,div_b,f1_b,t1_b,f2_b,t2_b,f3_b,t3_b,cta_b,cta_txt 0.3s..0.9s from=0,25 ease=out\n\npulse glow_b 2.2s..8.2s period=1.2 min=0.25\nsfx 2.2s chime\n\nsay 0.5s \"While Plan A covers the basics...\"\nsay +0.3s \"Plan B is the better choice because it adds real-time sync, unlimited storage, and priority support.\"\n",
+  "reel 640x360 10s bg=#0e1726 poster=3 sub=words\ntext title 320,40 \"Compare Options\" size=22 weight=700 fill=#f8fafc anchor=middle\ntext subtitle 320,62 \"Find the right fit for your workflow\" size=13 fill=#94a3b8 anchor=middle\n\nrect card_a 80,78 220x218 r=14 fill=#1e293b stroke=#334155 width=1.5\ntext plan_a_title 190,112 \"Plan A\" size=20 weight=700 fill=#cbd5e1 anchor=middle\ntext plan_a_price 190,135 \"$19 / month\" size=14 weight=600 fill=#64748b anchor=middle\nline div_a 105,148 275,148 stroke=#334155 width=1\nicon f1_a 108,175 check size=16 stroke=#94a3b8\ntext t1_a 124,180 \"5 GB Cloud Storage\" size=12 fill=#94a3b8 anchor=start\nicon f2_a 108,202 check size=16 stroke=#94a3b8\ntext t2_a 124,207 \"Manual File Sync\" size=12 fill=#94a3b8 anchor=start\nicon f3_a 108,229 check size=16 stroke=#94a3b8\ntext t3_a 124,234 \"Standard Support\" size=12 fill=#94a3b8 anchor=start\ntext tag_a 190,268 \"Basic Starter\" size=12 weight=600 fill=#64748b anchor=middle\n\nrect glow_b 336,74 228x226 r=18 fill=#38bdf8 op=0.15 stroke=#38bdf8 width=3\nrect card_b 340,78 220x218 r=14 fill=#0f172a stroke=#38bdf8 width=2\nrect badge_b 395,66 110x22 r=11 fill=#38bdf8\ntext badge_txt 450,81 \"RECOMMENDED\" size=10 weight=700 fill=#0f172a anchor=middle\ntext plan_b_title 450,112 \"Plan B\" size=20 weight=700 fill=#38bdf8 anchor=middle\ntext plan_b_price 450,135 \"$29 / month\" size=14 weight=600 fill=#38bdf8 anchor=middle\nline div_b 365,148 535,148 stroke=#1e293b width=1\nicon f1_b 368,175 check size=16 stroke=#38bdf8\ntext t1_b 384,180 \"Unlimited Storage\" size=12 weight=600 fill=#f1f5f9 anchor=start\nicon f2_b 368,202 check size=16 stroke=#38bdf8\ntext t2_b 384,207 \"Real-Time Auto Sync\" size=12 weight=600 fill=#f1f5f9 anchor=start\nicon f3_b 368,229 check size=16 stroke=#38bdf8\ntext t3_b 384,234 \"24/7 Priority Support\" size=12 weight=600 fill=#f1f5f9 anchor=start\nrect cta_b 365,257 170x24 r=6 fill=#38bdf8\ntext cta_txt 450,273 \"Double Performance\" size=11 weight=700 fill=#0f172a anchor=middle\n\nfade card_a,plan_a_title,plan_a_price,div_a,f1_a,t1_a,f2_a,t2_a,f3_a,t3_a,tag_a 0s..0.6s\nmove card_a,plan_a_title,plan_a_price,div_a,f1_a,t1_a,f2_a,t2_a,f3_a,t3_a,tag_a 0s..0.6s from=0,25 ease=out\n\nfade glow_b,card_b,badge_b,badge_txt,plan_b_title,plan_b_price,div_b,f1_b,t1_b,f2_b,t2_b,f3_b,t3_b,cta_b,cta_txt 0.3s..0.9s\nmove glow_b,card_b,badge_b,badge_txt,plan_b_title,plan_b_price,div_b,f1_b,t1_b,f2_b,t2_b,f3_b,t3_b,cta_b,cta_txt 0.3s..0.9s from=0,25 ease=out\n\npulse glow_b 2.2s..9.8s period=1.2 min=0.25\nsfx 2.2s chime\n\nsay 0.5s \"While Plan A covers the basics...\"\nsay +0.3s \"Plan B is the better choice because it adds real-time sync, unlimited storage, and priority support.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 28,
+   "voices": 2,
+   "chars": 234
+  },
+  {
+   "shapes": 28,
+   "voices": 2,
+   "chars": 234
+  }
+ ],
+ "reel": "reel 640x360 10s bg=#0e1726 poster=3 sub=words\ntext title 320,40 \"Compare Options\" size=22 weight=700 fill=#f8fafc anchor=middle\ntext subtitle 320,62 \"Find the right fit for your workflow\" size=13 fill=#94a3b8 anchor=middle\n\nrect card_a 80,78 220x218 r=14 fill=#1e293b stroke=#334155 width=1.5\ntext plan_a_title 190,112 \"Plan A\" size=20 weight=700 fill=#cbd5e1 anchor=middle\ntext plan_a_price 190,135 \"$19 / month\" size=14 weight=600 fill=#64748b anchor=middle\nline div_a 105,148 275,148 stroke=#334155 width=1\nicon f1_a 108,175 check size=16 stroke=#94a3b8\ntext t1_a 124,180 \"5 GB Cloud Storage\" size=12 fill=#94a3b8 anchor=start\nicon f2_a 108,202 check size=16 stroke=#94a3b8\ntext t2_a 124,207 \"Manual File Sync\" size=12 fill=#94a3b8 anchor=start\nicon f3_a 108,229 check size=16 stroke=#94a3b8\ntext t3_a 124,234 \"Standard Support\" size=12 fill=#94a3b8 anchor=start\ntext tag_a 190,268 \"Basic Starter\" size=12 weight=600 fill=#64748b anchor=middle\n\nrect glow_b 336,74 228x226 r=18 fill=#38bdf8 op=0.15 stroke=#38bdf8 width=3\nrect card_b 340,78 220x218 r=14 fill=#0f172a stroke=#38bdf8 width=2\nrect badge_b 395,66 110x22 r=11 fill=#38bdf8\ntext badge_txt 450,81 \"RECOMMENDED\" size=10 weight=700 fill=#0f172a anchor=middle\ntext plan_b_title 450,112 \"Plan B\" size=20 weight=700 fill=#38bdf8 anchor=middle\ntext plan_b_price 450,135 \"$29 / month\" size=14 weight=600 fill=#38bdf8 anchor=middle\nline div_b 365,148 535,148 stroke=#1e293b width=1\nicon f1_b 368,175 check size=16 stroke=#38bdf8\ntext t1_b 384,180 \"Unlimited Storage\" size=12 weight=600 fill=#f1f5f9 anchor=start\nicon f2_b 368,202 check size=16 stroke=#38bdf8\ntext t2_b 384,207 \"Real-Time Auto Sync\" size=12 weight=600 fill=#f1f5f9 anchor=start\nicon f3_b 368,229 check size=16 stroke=#38bdf8\ntext t3_b 384,234 \"24/7 Priority Support\" size=12 weight=600 fill=#f1f5f9 anchor=start\nrect cta_b 365,257 170x24 r=6 fill=#38bdf8\ntext cta_txt 450,273 \"Double Performance\" size=11 weight=700 fill=#0f172a anchor=middle\n\nfade card_a,plan_a_title,plan_a_price,div_a,f1_a,t1_a,f2_a,t2_a,f3_a,t3_a,tag_a 0s..0.6s\nmove card_a,plan_a_title,plan_a_price,div_a,f1_a,t1_a,f2_a,t2_a,f3_a,t3_a,tag_a 0s..0.6s from=0,25 ease=out\n\nfade glow_b,card_b,badge_b,badge_txt,plan_b_title,plan_b_price,div_b,f1_b,t1_b,f2_b,t2_b,f3_b,t3_b,cta_b,cta_txt 0.3s..0.9s\nmove glow_b,card_b,badge_b,badge_txt,plan_b_title,plan_b_price,div_b,f1_b,t1_b,f2_b,t2_b,f3_b,t3_b,cta_b,cta_txt 0.3s..0.9s from=0,25 ease=out\n\npulse glow_b 2.2s..9.8s period=1.2 min=0.25\nsfx 2.2s chime\n\nsay 0.5s \"While Plan A covers the basics...\"\nsay +0.3s \"Plan B is the better choice because it adds real-time sync, unlimited storage, and priority support.\"\n",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Clear side-by-side with Plan B highlighted and recommended; in the second frame the two-line subtitle sits very close to the card bottoms, almost touching, but covers no content.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   8
+  ],
+  "cost": 0.00255
+ }
+}

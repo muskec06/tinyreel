@@ -89,3 +89,39 @@ Phase 20 (2026-12-17): nine build-only runs on the briefs where covered words we
 - All nine ended without warnings. Only two first builds or later builds had a covered text (GPT-6.2 Sol login, first build; Gemini 3.8 Flash login, fifth build), and both were gone in the next build. GPT-6.2 Sol's fix put the check icon beside "Welcome back" (looked at in a still).
 - The judge found what no warning shows: Gemini 3.8 Flash's login run built seven times and ended with only a blank blue button (judge 1.33): no label, no card, no toast. It reached zero warnings by losing the scene. The other eight score 3.33–4.67.
 - So the warning is fixed in one step when it fires, and in these briefs agents rarely make the mistake at all (2 of 20 builds); one-pass answers make it more (compare 7 of the 17 sampled mistakes in phase 19).
+
+## Phase 21 runs that keep every build (evals/agent-v6/)
+
+Build only, six briefs; each run keeps the scene of every successful build and what it holds.
+
+| model | tools | runs | built | warnings left (mean) | turns (mean) | frames looked at | cost (mean) | judge score (1–5, mean) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | build only | 6 | 6 | 0.00 | 3.8 | 0 | $0.0030 | 4.16 |
+| google/gemini-3.8-flash | build only | 6 | 6 | 0.00 | 10.2 | 0 | $0.0647 | 3.78 |
+| openai/gpt-6.2-sol | build only | 6 | 6 | 0.00 | 3.8 | 0 | $0.0229 | 4.28 |
+
+| model | brief | builds | shapes / voices / text characters per build | judge |
+| --- | --- | ---: | --- | ---: |
+| anthropic/claude-haiku-5.5 | compare | 1 | 11/1/120 | 5 |
+| anthropic/claude-haiku-5.5 | error | 1 | 4/1/24 | 4.33 |
+| anthropic/claude-haiku-5.5 | login | 1 | 5/1/18 | 3.33 |
+| anthropic/claude-haiku-5.5 | progress | 1 | 14/0/42 | 3.67 |
+| anthropic/claude-haiku-5.5 | request | 1 | 18/3/41 | 4.33 |
+| anthropic/claude-haiku-5.5 | steps | 2 | 12/3/46 → 12/3/46 | 4.33 |
+| google/gemini-3.8-flash | compare | 2 | 28/2/234 → 28/2/234 | 4.33 |
+| google/gemini-3.8-flash | error | 2 | 2/1/18 → 4/1/32 | 4 |
+| google/gemini-3.8-flash | login | 4 | 11/2/42 → 11/2/42 → 1/0/0 → 2/0/0 | 2 |
+| google/gemini-3.8-flash | progress | 3 | 2/0/0 → 4/0/9 → 7/0/15 | 4.33 |
+| google/gemini-3.8-flash | request | 2 | 9/3/20 → 9/3/18 | 3.67 |
+| google/gemini-3.8-flash | steps | 3 | 3/1/1 → 26/3/147 → 26/3/147 | 4.33 |
+| openai/gpt-6.2-sol | compare | 2 | 15/2/116 → 15/2/116 | 4.33 |
+| openai/gpt-6.2-sol | error | 2 | 8/1/41 → 8/1/41 | 4.67 |
+| openai/gpt-6.2-sol | login | 2 | 19/0/83 → 19/0/83 | 3.33 |
+| openai/gpt-6.2-sol | progress | 1 | 25/0/71 | 4.67 |
+| openai/gpt-6.2-sol | request | 2 | 20/4/55 → 20/4/55 | 5 |
+| openai/gpt-6.2-sol | steps | 2 | 18/0/182 → 18/0/182 | 3.67 |
+
+Phase 21 (2026-12-17): 18 build-only runs (six briefs, three models), $0.42 with the judge's $0.05. Every run keeps the scene of each successful build.
+- All 18 ended without warnings. 12 rebuilt at least once; in 11 of them the scene kept or grew what it held.
+- One large drop: Gemini 3.8 Flash on login went 11 shapes, 2 voices, 42 characters of text → 1 shape, 0 voices, 0 characters at its third build, and ended there (judge 2). The scenes show why: it built a three-line scene with only the ripple to test one effect, then a four-line one, and ran out of its 12 turns. Its phase-20 run on the same brief ended the same way (a blank button, judge 1.33). Two runs, one model, one brief: debugging by replacing the scene with a small test, and no step that says "now build the whole scene again".
+- Two other runs grew from a small first scene (Gemini progress 2 → 7 shapes, steps 3 → 26): a test first, then the scene. Small scenes are a way of working, not a mistake; finishing on one is.

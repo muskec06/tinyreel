@@ -1,0 +1,50 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "error",
+ "still": false,
+ "turns": 4,
+ "cost": 0.01811,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  1,
+  0
+ ],
+ "reels": [
+  "reel 640x360 3.5s bg=#101522 poster=1.6 sub=words\nrect panel 102,55 436x234 r=24 fill=#191f30 stroke=#30394f width=1\nicon lockmark 146,98 lock size=23 stroke=#aab7cc\ntext heading 170,105 \"Sign in\" size=23 weight=700 fill=#f4f6fb\ntext label 134,146 \"Password\" size=13 weight=600 fill=#aab7cc\nrect input 134,157 372x45 r=9 fill=#111625 stroke=#46516b width=1\ntext masked 151,187 \"••••••••\" size=21 fill=#e7edf7\nrect errorbox 134,216 372x43 r=9 fill=#232b3e stroke=#46516b width=1\ntext message 154,243 \"Incorrect password\" size=16 weight=700 fill=#cbd5e6 in=errorbox\nmove errorbox 0.7s..0.76s from=0,0 to=-10,0 ease=out\nmove errorbox 0.76s..0.86s from=-10,0 to=10,0 ease=inout\nmove errorbox 0.86s..0.96s from=10,0 to=-7,0 ease=inout\nmove errorbox 0.96s..1.05s from=-7,0 to=4,0 ease=inout\nmove errorbox 1.05s..1.13s from=4,0 to=0,0 ease=out\ncolor errorbox 0.85s..1.13s #232b3e>#391c2b\ncolor errorbox 0.85s..1.13s #46516b>#ec6678 prop=stroke\ncolor message 0.85s..1.13s #cbd5e6>#ff8190\nsay 1.15s \"Check your password\"",
+  "reel 640x360 3.5s bg=#101522 poster=1.6 sub=words\nrect panel 102,55 436x234 r=24 fill=#191f30 stroke=#30394f width=1\nicon lockmark 146,98 lock size=23 stroke=#aab7cc\ntext heading 170,105 \"Sign in\" size=23 weight=700 anchor=start fill=#f4f6fb\ntext label 134,146 \"Password\" size=13 weight=600 anchor=start fill=#aab7cc\nrect input 134,157 372x45 r=9 fill=#111625 stroke=#46516b width=1\ntext masked 151,187 \"••••••••\" size=21 anchor=start fill=#e7edf7\nrect errorbox 134,216 372x43 r=9 fill=#232b3e stroke=#46516b width=1\ntext message 154,243 \"Incorrect password\" size=16 weight=700 anchor=start fill=#cbd5e6 in=errorbox\nmove errorbox 0.7s..0.76s from=0,0 to=-10,0 ease=out\nmove errorbox 0.76s..0.86s from=-10,0 to=10,0 ease=inout\nmove errorbox 0.86s..0.96s from=10,0 to=-7,0 ease=inout\nmove errorbox 0.96s..1.05s from=-7,0 to=4,0 ease=inout\nmove errorbox 1.05s..1.13s from=4,0 to=0,0 ease=out\ncolor errorbox 0.85s..1.13s #232b3e>#391c2b\ncolor errorbox 0.85s..1.13s #46516b>#ec6678 prop=stroke\ncolor message 0.85s..1.13s #cbd5e6>#ff8190\nsay 1.15s \"Check your password\""
+ ],
+ "holds": [
+  {
+   "shapes": 8,
+   "voices": 1,
+   "chars": 41
+  },
+  {
+   "shapes": 8,
+   "voices": 1,
+   "chars": 41
+  }
+ ],
+ "reel": "reel 640x360 3.5s bg=#101522 poster=1.6 sub=words\nrect panel 102,55 436x234 r=24 fill=#191f30 stroke=#30394f width=1\nicon lockmark 146,98 lock size=23 stroke=#aab7cc\ntext heading 170,105 \"Sign in\" size=23 weight=700 anchor=start fill=#f4f6fb\ntext label 134,146 \"Password\" size=13 weight=600 anchor=start fill=#aab7cc\nrect input 134,157 372x45 r=9 fill=#111625 stroke=#46516b width=1\ntext masked 151,187 \"••••••••\" size=21 anchor=start fill=#e7edf7\nrect errorbox 134,216 372x43 r=9 fill=#232b3e stroke=#46516b width=1\ntext message 154,243 \"Incorrect password\" size=16 weight=700 anchor=start fill=#cbd5e6 in=errorbox\nmove errorbox 0.7s..0.76s from=0,0 to=-10,0 ease=out\nmove errorbox 0.76s..0.86s from=-10,0 to=10,0 ease=inout\nmove errorbox 0.86s..0.96s from=10,0 to=-7,0 ease=inout\nmove errorbox 0.96s..1.05s from=-7,0 to=4,0 ease=inout\nmove errorbox 1.05s..1.13s from=4,0 to=0,0 ease=out\ncolor errorbox 0.85s..1.13s #232b3e>#391c2b\ncolor errorbox 0.85s..1.13s #46516b>#ec6678 prop=stroke\ncolor message 0.85s..1.13s #cbd5e6>#ff8190\nsay 1.15s \"Check your password\"",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 4,
+  "score": 4.67,
+  "note": "Clean sign-in card with a red 'Incorrect password' error and the subtitle 'Check your password' in the first frame; shaking can't be judged from stills, and the later frame has no subtitle.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   1.6,
+   2.8
+  ],
+  "cost": 0.00257
+ }
+}

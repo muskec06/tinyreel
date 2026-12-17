@@ -1,0 +1,42 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "progress",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00303,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 640x360 7s bg=#0e1726 poster=5.5\ntext label 320,130 \"Uploading\" size=28 weight=600 anchor=middle fill=#e6edf7\nrect track 120,200 400x24 r=12 fill=#1d2b4a\nrect bar 120,200 400x24 r=12 fill=#3ddc97\nscale bar 0s..5s 0..1 axis=x origin=120,212 ease=linear\ntext p0 320,270 \"0%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p10 320,270 \"10%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p20 320,270 \"20%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p30 320,270 \"30%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p40 320,270 \"40%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p50 320,270 \"50%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p60 320,270 \"60%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p70 320,270 \"70%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p80 320,270 \"80%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p90 320,270 \"90%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p100 320,270 \"100%\" size=32 weight=700 anchor=middle fill=#e6edf7\nshow p0 0s\nhide p0 0.5s\nshow p10 0.5s\nhide p10 1s\nshow p20 1s\nhide p20 1.5s\nshow p30 1.5s\nhide p30 2s\nshow p40 2s\nhide p40 2.5s\nshow p50 2.5s\nhide p50 3s\nshow p60 3s\nhide p60 3.5s\nshow p70 3.5s\nhide p70 4s\nshow p80 4s\nhide p80 4.5s\nshow p90 4.5s\nhide p90 5s\nshow p100 5s"
+ ],
+ "holds": [
+  {
+   "shapes": 14,
+   "voices": 0,
+   "chars": 42
+  }
+ ],
+ "reel": "reel 640x360 7s bg=#0e1726 poster=5.5\ntext label 320,130 \"Uploading\" size=28 weight=600 anchor=middle fill=#e6edf7\nrect track 120,200 400x24 r=12 fill=#1d2b4a\nrect bar 120,200 400x24 r=12 fill=#3ddc97\nscale bar 0s..5s 0..1 axis=x origin=120,212 ease=linear\ntext p0 320,270 \"0%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p10 320,270 \"10%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p20 320,270 \"20%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p30 320,270 \"30%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p40 320,270 \"40%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p50 320,270 \"50%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p60 320,270 \"60%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p70 320,270 \"70%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p80 320,270 \"80%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p90 320,270 \"90%\" size=32 weight=700 anchor=middle fill=#e6edf7\ntext p100 320,270 \"100%\" size=32 weight=700 anchor=middle fill=#e6edf7\nshow p0 0s\nhide p0 0.5s\nshow p10 0.5s\nhide p10 1s\nshow p20 1s\nhide p20 1.5s\nshow p30 1.5s\nhide p30 2s\nshow p40 2s\nhide p40 2.5s\nshow p50 2.5s\nhide p50 3s\nshow p60 3s\nhide p60 3.5s\nshow p70 3.5s\nhide p70 4s\nshow p80 4s\nhide p80 4.5s\nshow p90 4.5s\nhide p90 5s\nshow p100 5s",
+ "judge": {
+  "layout": 4,
+  "text": 5,
+  "brief": 2,
+  "score": 3.67,
+  "note": "The layout is clean and the text is legible, but the poster frame already shows 100% and a full bar, so the 0-to-100% fill isn't visible. The 80% frame should show about 80%, yet it also reads 100%.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5.5,
+   5.6
+  ],
+  "cost": 0.00267
+ }
+}

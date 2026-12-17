@@ -1,0 +1,50 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "request",
+ "still": false,
+ "turns": 12,
+ "cost": 0.07632,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0b101b poster=4\nrect c_user 45,95 126,125 r=14 fill=#111c30 stroke=#2563eb width=1.5\nicon i_user 108,145 user size=40 stroke=#60a5fa in=c_user\ntext t_user 108,195 \"Client\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_user\n\nrect c_srv 257,95 126,125 r=14 fill=#181c35 stroke=#7c3aed width=1.5\nicon i_srv 320,145 server size=40 stroke=#a78bfa in=c_srv\ntext t_srv 320,195 \"Server\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_srv\n\nrect c_db 469,95 126,125 r=14 fill=#122428 stroke=#059669 width=1.5\nicon i_db 532,145 database size=40 stroke=#34d399 in=c_db\ntext t_db 532,195 \"Database\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_db\n\nsay 0.4s \"A user's request is sent to the server.\"\nsay 2.8s \"The server queries the database for the data.\"\nsay 5.2s \"And the result returns all the way back.\"\n",
+  "reel 640x360 8s bg=#0b101b poster=4\nrect c_user 45,95 126,125 r=14 fill=#111c30 stroke=#2563eb width=1.5\nicon i_user 108,145 user size=40 stroke=#60a5fa in=c_user\ntext t_user 108,195 \"User\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_user\n\nrect c_srv 257,95 126,125 r=14 fill=#181c35 stroke=#7c3aed width=1.5\nicon i_srv 320,145 server size=40 stroke=#a78bfa in=c_srv\ntext t_srv 320,195 \"Server\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_srv\n\nrect c_db 469,95 126,125 r=14 fill=#122428 stroke=#059669 width=1.5\nicon i_db 532,145 database size=40 stroke=#34d399 in=c_db\ntext t_db 532,195 \"Database\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_db\n\nsay 0.3s \"A user request goes to the server.\" rate=160\nsay 2.7s \"The server queries the database.\" rate=160\nsay 5.1s \"And the response flows all the way back.\" rate=160\n"
+ ],
+ "holds": [
+  {
+   "shapes": 9,
+   "voices": 3,
+   "chars": 20
+  },
+  {
+   "shapes": 9,
+   "voices": 3,
+   "chars": 18
+  }
+ ],
+ "reel": "reel 640x360 8s bg=#0b101b poster=4\nrect c_user 45,95 126,125 r=14 fill=#111c30 stroke=#2563eb width=1.5\nicon i_user 108,145 user size=40 stroke=#60a5fa in=c_user\ntext t_user 108,195 \"User\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_user\n\nrect c_srv 257,95 126,125 r=14 fill=#181c35 stroke=#7c3aed width=1.5\nicon i_srv 320,145 server size=40 stroke=#a78bfa in=c_srv\ntext t_srv 320,195 \"Server\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_srv\n\nrect c_db 469,95 126,125 r=14 fill=#122428 stroke=#059669 width=1.5\nicon i_db 532,145 database size=40 stroke=#34d399 in=c_db\ntext t_db 532,195 \"Database\" size=14 weight=600 anchor=middle fill=#e2e8f0 in=c_db\n\nsay 0.3s \"A user request goes to the server.\" rate=160\nsay 2.7s \"The server queries the database.\" rate=160\nsay 5.1s \"And the response flows all the way back.\" rate=160\n",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 3,
+  "score": 3.67,
+  "note": "Clean, balanced icon boxes with readable subtitles, but no arrows or motion show the request or response flowing between User, Server and Database, so the flow is not visible in either frame.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   7.2
+  ],
+  "cost": 0.00253
+ }
+}

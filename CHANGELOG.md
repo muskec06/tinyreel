@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Agent eval v6 (evals/agent-v6, bench/AGENT.md): 18 build-only runs that keep every build and what it holds (shapes, voices, text), $0.42 with the judge. All end without warnings; one run (Gemini, login, as in phase 20) ended on a three-line test scene after replacing an 11-shape scene to debug one effect.
 
 ## 0.21.0 — 2026-12-17 (Covered words, fixed)
 - Prompt: the example puts an icon beside its text (`anchor=start`), 1,298 tokens. Eval v9 ($0.46): 71 of 80 without warnings (v8: 66), covered texts in 5 answers (7). docs/MODELS.md shows v9.

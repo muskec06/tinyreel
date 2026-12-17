@@ -1,0 +1,42 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "progress",
+ "still": false,
+ "turns": 3,
+ "cost": 0.02005,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 640x360 5.6s bg=#101827 poster=3\nrect card 80,112 480x136 r=18 fill=#192538 stroke=#304059 width=1\ntext status 112,169 \"Uploading\" size=24 weight=700 anchor=start fill=#f4f8ff\nrect track 112,193 416x12 r=6 fill=#34445b\nrect fillbar 112,193 416x12 r=6 fill=#55dec5\nscale fillbar 0s..5s 0..1 axis=x origin=112,199 ease=linear\ntext p0 528,169 \"0%\" size=22 font=mono anchor=end fill=#55dec5\nhide p0 0.25s\ntext p5 528,169 \"5%\" size=22 font=mono anchor=end fill=#55dec5\nshow p5 0.25s\nhide p5 0.5s\ntext p10 528,169 \"10%\" size=22 font=mono anchor=end fill=#55dec5\nshow p10 0.5s\nhide p10 0.75s\ntext p15 528,169 \"15%\" size=22 font=mono anchor=end fill=#55dec5\nshow p15 0.75s\nhide p15 1s\ntext p20 528,169 \"20%\" size=22 font=mono anchor=end fill=#55dec5\nshow p20 1s\nhide p20 1.25s\ntext p25 528,169 \"25%\" size=22 font=mono anchor=end fill=#55dec5\nshow p25 1.25s\nhide p25 1.5s\ntext p30 528,169 \"30%\" size=22 font=mono anchor=end fill=#55dec5\nshow p30 1.5s\nhide p30 1.75s\ntext p35 528,169 \"35%\" size=22 font=mono anchor=end fill=#55dec5\nshow p35 1.75s\nhide p35 2s\ntext p40 528,169 \"40%\" size=22 font=mono anchor=end fill=#55dec5\nshow p40 2s\nhide p40 2.25s\ntext p45 528,169 \"45%\" size=22 font=mono anchor=end fill=#55dec5\nshow p45 2.25s\nhide p45 2.5s\ntext p50 528,169 \"50%\" size=22 font=mono anchor=end fill=#55dec5\nshow p50 2.5s\nhide p50 2.75s\ntext p55 528,169 \"55%\" size=22 font=mono anchor=end fill=#55dec5\nshow p55 2.75s\nhide p55 3s\ntext p60 528,169 \"60%\" size=22 font=mono anchor=end fill=#55dec5\nshow p60 3s\nhide p60 3.25s\ntext p65 528,169 \"65%\" size=22 font=mono anchor=end fill=#55dec5\nshow p65 3.25s\nhide p65 3.5s\ntext p70 528,169 \"70%\" size=22 font=mono anchor=end fill=#55dec5\nshow p70 3.5s\nhide p70 3.75s\ntext p75 528,169 \"75%\" size=22 font=mono anchor=end fill=#55dec5\nshow p75 3.75s\nhide p75 4s\ntext p80 528,169 \"80%\" size=22 font=mono anchor=end fill=#55dec5\nshow p80 4s\nhide p80 4.25s\ntext p85 528,169 \"85%\" size=22 font=mono anchor=end fill=#55dec5\nshow p85 4.25s\nhide p85 4.5s\ntext p90 528,169 \"90%\" size=22 font=mono anchor=end fill=#55dec5\nshow p90 4.5s\nhide p90 4.75s\ntext p95 528,169 \"95%\" size=22 font=mono anchor=end fill=#55dec5\nshow p95 4.75s\nhide p95 5s\ntext p100 528,169 \"100%\" size=22 font=mono anchor=end fill=#55dec5\nshow p100 5s"
+ ],
+ "holds": [
+  {
+   "shapes": 25,
+   "voices": 0,
+   "chars": 71
+  }
+ ],
+ "reel": "reel 640x360 5.6s bg=#101827 poster=3\nrect card 80,112 480x136 r=18 fill=#192538 stroke=#304059 width=1\ntext status 112,169 \"Uploading\" size=24 weight=700 anchor=start fill=#f4f8ff\nrect track 112,193 416x12 r=6 fill=#34445b\nrect fillbar 112,193 416x12 r=6 fill=#55dec5\nscale fillbar 0s..5s 0..1 axis=x origin=112,199 ease=linear\ntext p0 528,169 \"0%\" size=22 font=mono anchor=end fill=#55dec5\nhide p0 0.25s\ntext p5 528,169 \"5%\" size=22 font=mono anchor=end fill=#55dec5\nshow p5 0.25s\nhide p5 0.5s\ntext p10 528,169 \"10%\" size=22 font=mono anchor=end fill=#55dec5\nshow p10 0.5s\nhide p10 0.75s\ntext p15 528,169 \"15%\" size=22 font=mono anchor=end fill=#55dec5\nshow p15 0.75s\nhide p15 1s\ntext p20 528,169 \"20%\" size=22 font=mono anchor=end fill=#55dec5\nshow p20 1s\nhide p20 1.25s\ntext p25 528,169 \"25%\" size=22 font=mono anchor=end fill=#55dec5\nshow p25 1.25s\nhide p25 1.5s\ntext p30 528,169 \"30%\" size=22 font=mono anchor=end fill=#55dec5\nshow p30 1.5s\nhide p30 1.75s\ntext p35 528,169 \"35%\" size=22 font=mono anchor=end fill=#55dec5\nshow p35 1.75s\nhide p35 2s\ntext p40 528,169 \"40%\" size=22 font=mono anchor=end fill=#55dec5\nshow p40 2s\nhide p40 2.25s\ntext p45 528,169 \"45%\" size=22 font=mono anchor=end fill=#55dec5\nshow p45 2.25s\nhide p45 2.5s\ntext p50 528,169 \"50%\" size=22 font=mono anchor=end fill=#55dec5\nshow p50 2.5s\nhide p50 2.75s\ntext p55 528,169 \"55%\" size=22 font=mono anchor=end fill=#55dec5\nshow p55 2.75s\nhide p55 3s\ntext p60 528,169 \"60%\" size=22 font=mono anchor=end fill=#55dec5\nshow p60 3s\nhide p60 3.25s\ntext p65 528,169 \"65%\" size=22 font=mono anchor=end fill=#55dec5\nshow p65 3.25s\nhide p65 3.5s\ntext p70 528,169 \"70%\" size=22 font=mono anchor=end fill=#55dec5\nshow p70 3.5s\nhide p70 3.75s\ntext p75 528,169 \"75%\" size=22 font=mono anchor=end fill=#55dec5\nshow p75 3.75s\nhide p75 4s\ntext p80 528,169 \"80%\" size=22 font=mono anchor=end fill=#55dec5\nshow p80 4s\nhide p80 4.25s\ntext p85 528,169 \"85%\" size=22 font=mono anchor=end fill=#55dec5\nshow p85 4.25s\nhide p85 4.5s\ntext p90 528,169 \"90%\" size=22 font=mono anchor=end fill=#55dec5\nshow p90 4.5s\nhide p90 4.75s\ntext p95 528,169 \"95%\" size=22 font=mono anchor=end fill=#55dec5\nshow p95 4.75s\nhide p95 5s\ntext p100 528,169 \"100%\" size=22 font=mono anchor=end fill=#55dec5\nshow p100 5s",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 4,
+  "score": 4.67,
+  "note": "Clean card with 'Uploading' label, percentage and a filling bar; at the poster frame the bar is already around 55% rather than 0%, and the bar fill appears slightly ahead of the percentage (about 60% shown vs 55%).",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   4.48
+  ],
+  "cost": 0.00275
+ }
+}

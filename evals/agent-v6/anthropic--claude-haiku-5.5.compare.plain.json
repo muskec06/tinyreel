@@ -1,0 +1,42 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "compare",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00316,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 640x360 9s bg=#0e1726 poster=3 sub=words audio=speech\nrect cardA 60,80 220x200 r=12 fill=#1d2b4a\nrect cardB 360,80 220x200 r=12 fill=#1d2b4a\ntext titleA 170,125 \"Plan A\" size=26 weight=700 anchor=middle fill=#e6edf7\ntext titleB 470,125 \"Plan B\" size=26 weight=700 anchor=middle fill=#e6edf7\ntext a1 90,170 \"• Lower upfront cost\" size=16 anchor=start fill=#aab7cc\ntext a2 90,206 \"• Slower rollout\" size=16 anchor=start fill=#aab7cc\ntext a3 90,242 \"• Manual upkeep\" size=16 anchor=start fill=#aab7cc\ntext b1 390,170 \"• Automated setup\" size=16 anchor=start fill=#aab7cc\ntext b2 390,206 \"• Ships in two weeks\" size=16 anchor=start fill=#aab7cc\ntext b3 390,242 \"• Scales with demand\" size=16 anchor=start fill=#aab7cc\nrect hl 352,72 236x220 r=16 fill=none stroke=#ffd166 width=3\nmove cardA 0s..0.8s from=-30,0\nfade cardA 0s..0.6s\nmove cardB 0.2s..1s from=30,0\nfade cardB 0.2s..0.8s\nfade titleA,titleB 0.3s..0.9s\nfade a1,a2,a3 0.8s..1.4s stagger=0.2\nfade b1,b2,b3 1.0s..1.6s stagger=0.2\nfade hl 2.4s..2.9s\npulse hl 3s..9s period=1 min=0.4\nsfx 2.4s chime\nsay 2.5s \"Plan B is my pick: it ships in two weeks and scales with demand.\""
+ ],
+ "holds": [
+  {
+   "shapes": 11,
+   "voices": 1,
+   "chars": 120
+  }
+ ],
+ "reel": "reel 640x360 9s bg=#0e1726 poster=3 sub=words audio=speech\nrect cardA 60,80 220x200 r=12 fill=#1d2b4a\nrect cardB 360,80 220x200 r=12 fill=#1d2b4a\ntext titleA 170,125 \"Plan A\" size=26 weight=700 anchor=middle fill=#e6edf7\ntext titleB 470,125 \"Plan B\" size=26 weight=700 anchor=middle fill=#e6edf7\ntext a1 90,170 \"• Lower upfront cost\" size=16 anchor=start fill=#aab7cc\ntext a2 90,206 \"• Slower rollout\" size=16 anchor=start fill=#aab7cc\ntext a3 90,242 \"• Manual upkeep\" size=16 anchor=start fill=#aab7cc\ntext b1 390,170 \"• Automated setup\" size=16 anchor=start fill=#aab7cc\ntext b2 390,206 \"• Ships in two weeks\" size=16 anchor=start fill=#aab7cc\ntext b3 390,242 \"• Scales with demand\" size=16 anchor=start fill=#aab7cc\nrect hl 352,72 236x220 r=16 fill=none stroke=#ffd166 width=3\nmove cardA 0s..0.8s from=-30,0\nfade cardA 0s..0.6s\nmove cardB 0.2s..1s from=30,0\nfade cardB 0.2s..0.8s\nfade titleA,titleB 0.3s..0.9s\nfade a1,a2,a3 0.8s..1.4s stagger=0.2\nfade b1,b2,b3 1.0s..1.6s stagger=0.2\nfade hl 2.4s..2.9s\npulse hl 3s..9s period=1 min=0.4\nsfx 2.4s chime\nsay 2.5s \"Plan B is my pick: it ships in two weeks and scales with demand.\"",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 5,
+  "score": 5,
+  "note": "Two balanced cards side by side with Plan B outlined in gold (brighter in the later frame, consistent with a pulse); the subtitle sits clear below with a highlighted word and all text is legible.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   7.2
+  ],
+  "cost": 0.00261
+ }
+}

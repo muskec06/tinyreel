@@ -1,0 +1,66 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "login",
+ "still": false,
+ "turns": 12,
+ "cost": 0.05881,
+ "builds": 4,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0b0f19 poster=3\nrect card 200,75 240x205 r=16 fill=#1e293b stroke=#334155 width=1\nicon user_icon 320,115 user size=28 stroke=#94a3b8\ntext title 320,145 \"Welcome\" size=16 weight=600 anchor=middle fill=#f8fafc\nrect input 220,165 200x34 r=8 fill=#0f172a stroke=#334155 width=1\ntext intext 235,186 \"alex@example.com\" size=12 fill=#94a3b8 anchor=start\nrect btn 220,215 200x40 r=8 fill=#3b82f6\ntext btn_lbl 320,240 \"Log In\" size=14 weight=600 anchor=middle fill=#ffffff\ncircle ripple 320,235 6 fill=#ffffff op=0 in=btn\nrect toast 200,16 240x44 r=22 fill=#0f172a stroke=#22c55e width=1.5\nicon toast_icon 224,38 check size=18 stroke=#22c55e\ntext toast_msg 244,43 \"Welcome back!\" size=13 weight=600 anchor=start fill=#f8fafc\nmove card 0s..0.6s from=0,30 ease=out\nfade card 0s..0.5s\nsfx 1.8s click\nscale btn 1.8s..1.95s 0.95 ease=inout\nscale btn 1.95s..2.1s 1.0 ease=out\nfade ripple 1.8s..1.85s 0..0.4\nscale ripple 1.8s..2.3s 0..8 ease=out\nfade ripple 2.1s..2.4s 0.4..0\nsfx 2.5s chime\nmove toast 2.5s..2.9s from=0,-30 ease=back\nfade toast 2.5s..2.7s\nsay 0.4s \"A quick tap to log in.\"\nsay 2.6s \"Welcome back!\"\n",
+  "reel 640x360 6s bg=#0b0f19 poster=3\nrect card 200,75 240x205 r=16 fill=#1e293b stroke=#334155 width=1\nicon user_icon 320,115 user size=28 stroke=#94a3b8 in=card\ntext title 320,145 \"Welcome\" size=16 weight=600 anchor=middle fill=#f8fafc in=card\nrect input 220,165 200x34 r=8 fill=#0f172a stroke=#334155 width=1 in=card\ntext intext 235,186 \"alex@example.com\" size=12 fill=#94a3b8 anchor=start in=card\nrect btn 220,215 200x40 r=8 fill=#3b82f6 in=card\ntext btn_lbl 320,240 \"Log In\" size=14 weight=600 anchor=middle fill=#ffffff in=card\ncircle ripple 320,235 6 fill=#ffffff op=0.4 in=btn\nrect toast 200,16 240x44 r=22 fill=#0f172a stroke=#22c55e width=1.5\nicon toast_icon 224,38 check size=18 stroke=#22c55e in=toast\ntext toast_msg 244,43 \"Welcome back!\" size=13 weight=600 anchor=start fill=#f8fafc in=toast\nmove card 0s..0.6s from=0,30 ease=out\nfade card 0s..0.5s\nsfx 1.8s click\nscale btn 1.8s..1.95s 0.95 ease=inout\nscale btn 1.95s..2.1s 1.0 ease=out\nfade ripple 1.8s 0\nscale ripple 1.8s..2.3s 0..8 ease=out\nfade ripple 1.8s..2.4s 0.4..0\nsfx 2.5s chime\nmove toast 2.5s..2.9s from=0,-30 ease=back\nfade toast 2.5s..2.7s\nsay 0.4s \"A quick tap to log in.\"\nsay 2.6s \"Welcome back!\"\n",
+  "reel 640x360 6s bg=#0b0f19\ncircle ripple 320,235 6 fill=#ffffff\nhide ripple 0s\nshow ripple 1.8s\nfade ripple 1.8s..2.4s 0.4..0\n",
+  "reel 640x360 4s bg=#0b0f19\nrect btn 220,200 200x44 r=8 fill=#3b82f6\ncircle rip 320,222 10 fill=#ffffff op=0.4 in=btn\nscale rip 1s..2s 0..6\n"
+ ],
+ "holds": [
+  {
+   "shapes": 11,
+   "voices": 2,
+   "chars": 42
+  },
+  {
+   "shapes": 11,
+   "voices": 2,
+   "chars": 42
+  },
+  {
+   "shapes": 1,
+   "voices": 0,
+   "chars": 0
+  },
+  {
+   "shapes": 2,
+   "voices": 0,
+   "chars": 0
+  }
+ ],
+ "reel": "reel 640x360 4s bg=#0b0f19\nrect btn 220,200 200x44 r=8 fill=#3b82f6\ncircle rip 320,222 10 fill=#ffffff op=0.4 in=btn\nscale rip 1s..2s 0..6\n",
+ "judge": {
+  "layout": 3,
+  "text": 1,
+  "brief": 2,
+  "score": 2,
+  "note": "The button and ripple show, but the button has no 'Login' label and no 'Welcome back' toast appears at 80%. The ripple also spills past the button as a grey circle, and the composition is sparse.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   1.3333333333333333,
+   3.2
+  ],
+  "cost": 0.00259
+ }
+}

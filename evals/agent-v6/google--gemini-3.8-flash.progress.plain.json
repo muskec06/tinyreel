@@ -1,0 +1,58 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "progress",
+ "still": false,
+ "turns": 12,
+ "cost": 0.07492,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0f172a poster=3\nrect track 120,170 400x20 r=10 fill=#1e293b\nrect bar 120,170 400x20 r=10 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=120,180 ease=linear\n",
+  "reel 640x360 6s bg=#0b1120 poster=3\nrect card 90,90 460x180 r=16 fill=#1e293b stroke=#334155 width=1\nrect track 130,180 380x16 r=8 fill=#0f172a\nrect bar 130,180 380x16 r=8 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=130,188 ease=linear\ntext pct 320,145 \"Uploading\" size=20 weight=600 anchor=middle fill=#f8fafc\nsfx 5s success\n",
+  "reel 640x360 6s bg=#0b1120 poster=2.5\nrect card 120,70 400x220 r=16 fill=#1e293b stroke=#334155 width=1\nicon cloud_icon 320,115 cloud size=36 stroke=#38bdf8 width=2\ntext pct 320,165 \"Uploading\" size=22 weight=600 anchor=middle fill=#f8fafc\nrect track 160,205 320x16 r=8 fill=#0f172a\nrect bar 160,205 320x16 r=8 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=160,213 ease=linear\ncolor bar 5s..5.3s #38bdf8>#22c55e\ntext p0 160,238 \"0%\" size=13 weight=500 fill=#64748b\ntext p100 480,238 \"100%\" size=13 weight=500 anchor=end fill=#64748b\nsfx 5s success\n"
+ ],
+ "holds": [
+  {
+   "shapes": 2,
+   "voices": 0,
+   "chars": 0
+  },
+  {
+   "shapes": 4,
+   "voices": 0,
+   "chars": 9
+  },
+  {
+   "shapes": 7,
+   "voices": 0,
+   "chars": 15
+  }
+ ],
+ "reel": "reel 640x360 6s bg=#0b1120 poster=2.5\nrect card 120,70 400x220 r=16 fill=#1e293b stroke=#334155 width=1\nicon cloud_icon 320,115 cloud size=36 stroke=#38bdf8 width=2\ntext pct 320,165 \"Uploading\" size=22 weight=600 anchor=middle fill=#f8fafc\nrect track 160,205 320x16 r=8 fill=#0f172a\nrect bar 160,205 320x16 r=8 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=160,213 ease=linear\ncolor bar 5s..5.3s #38bdf8>#22c55e\ntext p0 160,238 \"0%\" size=13 weight=500 fill=#64748b\ntext p100 480,238 \"100%\" size=13 weight=500 anchor=end fill=#64748b\nsfx 5s success\n",
+ "judge": {
+  "layout": 5,
+  "text": 4,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Clean, balanced card with a bar that fills over time and an 'Uploading' label; the 0%/100% labels are small and dim, and no live percentage value is shown.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   2.5,
+   4.8
+  ],
+  "cost": 0.0025
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "request",
+ "still": false,
+ "turns": 4,
+ "cost": 0.03215,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#101829 poster=3.2 sub=words\ntext title 40,55 \"A request’s round trip\" size=29 weight=700 fill=#f8fafc\ncircle legendOut 45,87 4 fill=#62e3ff\ntext legendRequest 57,92 \"Request\" size=13 fill=#c1cee1\ncircle legendIn 133,87 4 fill=#a8f0aa\ntext legendReply 145,92 \"Response\" size=13 fill=#c1cee1\nline trackA 168,179 254,179 stroke=#536a88 width=2 dash=4,6\nline trackB 386,179 472,179 stroke=#536a88 width=2 dash=4,6\nrect userCard 36,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nrect serverCard 254,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nrect dbCard 472,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nicon user 102,174 user size=45 stroke=#c3defe\nicon server 320,174 server size=45 stroke=#c3defe\nicon db 538,174 database size=45 stroke=#c3defe\ntext userLabel 102,232 \"User\" size=17 weight=700 anchor=middle fill=#f1f5f9\ntext serverLabel 320,232 \"Server\" size=17 weight=700 anchor=middle fill=#f1f5f9\ntext dbLabel 538,232 \"Database\" size=17 weight=700 anchor=middle fill=#f1f5f9\npath outA \"M161 173 H179 M173 167 L179 173 L173 179\" fill=none stroke=#62e3ff width=3 cap=round join=round\npath outB \"M379 173 H397 M391 167 L397 173 L391 179\" fill=none stroke=#62e3ff width=3 cap=round join=round\npath backB \"M479 185 H461 M467 179 L461 185 L467 191\" fill=none stroke=#a8f0aa width=3 cap=round join=round\npath backA \"M261 185 H243 M249 179 L243 185 L249 191\" fill=none stroke=#a8f0aa width=3 cap=round join=round\nshow outA 0.65s\nmove outA 0.65s..1.85s to=86,0 ease=inout\nhide outA 1.85s\nshow outB 2.45s\nmove outB 2.45s..3.7s to=86,0 ease=inout\nhide outB 3.7s\nshow backB 4.2s\nmove backB 4.2s..5.4s to=-86,0 ease=inout\nhide backB 5.4s\nshow backA 5.85s\nmove backA 5.85s..7.1s to=-86,0 ease=inout\nhide backA 7.1s\ncolor serverCard 1.85s..2.05s #354c6c>#62e3ff prop=stroke\ncolor serverCard 2.4s..2.65s #62e3ff>#354c6c prop=stroke\ncolor dbCard 3.7s..3.9s #354c6c>#62e3ff prop=stroke\ncolor dbCard 4.15s..4.4s #62e3ff>#354c6c prop=stroke\ncolor serverCard 5.4s..5.6s #354c6c>#a8f0aa prop=stroke\ncolor serverCard 5.85s..6.1s #a8f0aa>#354c6c prop=stroke\ncolor userCard 7.1s..7.3s #354c6c>#a8f0aa prop=stroke\nsay 0.25s \"Your request reaches the server.\" rate=175\nsay 2.12s \"It asks the database for data.\" rate=185\nsay 4.12s \"The data comes back to the server,\" rate=185\nsay 6.12s \"then back to you.\" rate=175",
+  "reel 640x360 8s bg=#101829 poster=3.2 sub=words\ntext title 40,55 \"A request’s round trip\" size=29 weight=700 anchor=start fill=#f8fafc\ncircle legendOut 45,87 4 fill=#62e3ff\ntext legendRequest 57,92 \"Request\" size=13 anchor=start fill=#c1cee1\ncircle legendIn 133,87 4 fill=#a8f0aa\ntext legendReply 145,92 \"Response\" size=13 anchor=start fill=#c1cee1\nline trackA 168,179 254,179 stroke=#536a88 width=2 dash=4,6\nline trackB 386,179 472,179 stroke=#536a88 width=2 dash=4,6\nrect userCard 36,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nrect serverCard 254,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nrect dbCard 472,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nicon user 102,174 user size=45 stroke=#c3defe\nicon server 320,174 server size=45 stroke=#c3defe\nicon db 538,174 database size=45 stroke=#c3defe\ntext userLabel 102,232 \"User\" size=17 weight=700 anchor=middle fill=#f1f5f9\ntext serverLabel 320,232 \"Server\" size=17 weight=700 anchor=middle fill=#f1f5f9\ntext dbLabel 538,232 \"Database\" size=17 weight=700 anchor=middle fill=#f1f5f9\npath outA \"M161 173 H179 M173 167 L179 173 L173 179\" fill=none stroke=#62e3ff width=3 cap=round join=round\npath outB \"M379 173 H397 M391 167 L397 173 L391 179\" fill=none stroke=#62e3ff width=3 cap=round join=round\npath backB \"M479 185 H461 M467 179 L461 185 L467 191\" fill=none stroke=#a8f0aa width=3 cap=round join=round\npath backA \"M261 185 H243 M249 179 L243 185 L249 191\" fill=none stroke=#a8f0aa width=3 cap=round join=round\nshow outA 0.65s\nmove outA 0.65s..1.85s to=86,0 ease=inout\nhide outA 1.85s\nshow outB 2.45s\nmove outB 2.45s..3.7s to=86,0 ease=inout\nhide outB 3.7s\nshow backB 4.2s\nmove backB 4.2s..5.4s to=-86,0 ease=inout\nhide backB 5.4s\nshow backA 5.85s\nmove backA 5.85s..7.1s to=-86,0 ease=inout\nhide backA 7.1s\ncolor serverCard 1.85s..2.05s #354c6c>#62e3ff prop=stroke\ncolor serverCard 2.4s..2.65s #62e3ff>#354c6c prop=stroke\ncolor dbCard 3.7s..3.9s #354c6c>#62e3ff prop=stroke\ncolor dbCard 4.15s..4.4s #62e3ff>#354c6c prop=stroke\ncolor serverCard 5.4s..5.6s #354c6c>#a8f0aa prop=stroke\ncolor serverCard 5.85s..6.1s #a8f0aa>#354c6c prop=stroke\ncolor userCard 7.1s..7.3s #354c6c>#a8f0aa prop=stroke\nsay 0.25s \"Your request reaches the server.\" rate=175\nsay 2.12s \"It asks the database for data.\" rate=185\nsay 4.12s \"The data comes back to the server,\" rate=185\nsay 6.12s \"then back to you.\" rate=175"
+ ],
+ "holds": [
+  {
+   "shapes": 20,
+   "voices": 4,
+   "chars": 55
+  },
+  {
+   "shapes": 20,
+   "voices": 4,
+   "chars": 55
+  }
+ ],
+ "reel": "reel 640x360 8s bg=#101829 poster=3.2 sub=words\ntext title 40,55 \"A request’s round trip\" size=29 weight=700 anchor=start fill=#f8fafc\ncircle legendOut 45,87 4 fill=#62e3ff\ntext legendRequest 57,92 \"Request\" size=13 anchor=start fill=#c1cee1\ncircle legendIn 133,87 4 fill=#a8f0aa\ntext legendReply 145,92 \"Response\" size=13 anchor=start fill=#c1cee1\nline trackA 168,179 254,179 stroke=#536a88 width=2 dash=4,6\nline trackB 386,179 472,179 stroke=#536a88 width=2 dash=4,6\nrect userCard 36,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nrect serverCard 254,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nrect dbCard 472,126 132x132 r=16 fill=#1b2a42 stroke=#354c6c width=2\nicon user 102,174 user size=45 stroke=#c3defe\nicon server 320,174 server size=45 stroke=#c3defe\nicon db 538,174 database size=45 stroke=#c3defe\ntext userLabel 102,232 \"User\" size=17 weight=700 anchor=middle fill=#f1f5f9\ntext serverLabel 320,232 \"Server\" size=17 weight=700 anchor=middle fill=#f1f5f9\ntext dbLabel 538,232 \"Database\" size=17 weight=700 anchor=middle fill=#f1f5f9\npath outA \"M161 173 H179 M173 167 L179 173 L173 179\" fill=none stroke=#62e3ff width=3 cap=round join=round\npath outB \"M379 173 H397 M391 167 L397 173 L391 179\" fill=none stroke=#62e3ff width=3 cap=round join=round\npath backB \"M479 185 H461 M467 179 L461 185 L467 191\" fill=none stroke=#a8f0aa width=3 cap=round join=round\npath backA \"M261 185 H243 M249 179 L243 185 L249 191\" fill=none stroke=#a8f0aa width=3 cap=round join=round\nshow outA 0.65s\nmove outA 0.65s..1.85s to=86,0 ease=inout\nhide outA 1.85s\nshow outB 2.45s\nmove outB 2.45s..3.7s to=86,0 ease=inout\nhide outB 3.7s\nshow backB 4.2s\nmove backB 4.2s..5.4s to=-86,0 ease=inout\nhide backB 5.4s\nshow backA 5.85s\nmove backA 5.85s..7.1s to=-86,0 ease=inout\nhide backA 7.1s\ncolor serverCard 1.85s..2.05s #354c6c>#62e3ff prop=stroke\ncolor serverCard 2.4s..2.65s #62e3ff>#354c6c prop=stroke\ncolor dbCard 3.7s..3.9s #354c6c>#62e3ff prop=stroke\ncolor dbCard 4.15s..4.4s #62e3ff>#354c6c prop=stroke\ncolor serverCard 5.4s..5.6s #354c6c>#a8f0aa prop=stroke\ncolor serverCard 5.85s..6.1s #a8f0aa>#354c6c prop=stroke\ncolor userCard 7.1s..7.3s #354c6c>#a8f0aa prop=stroke\nsay 0.25s \"Your request reaches the server.\" rate=175\nsay 2.12s \"It asks the database for data.\" rate=185\nsay 4.12s \"The data comes back to the server,\" rate=185\nsay 6.12s \"then back to you.\" rate=175",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 5,
+  "score": 5,
+  "note": "Clean, balanced User→Server→Database layout with icons, a legend and subtitles that don't cover content; the arrows show the request going out and the response coming back.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3.2,
+   6.4
+  ],
+  "cost": 0.00246
+ }
+}

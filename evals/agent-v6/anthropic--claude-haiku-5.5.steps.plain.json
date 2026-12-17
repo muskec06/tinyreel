@@ -1,0 +1,50 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "steps",
+ "still": false,
+ "turns": 5,
+ "cost": 0.00335,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0e1726 poster=7\nrect c1 40,110 180x130 r=12 fill=#1d2b4a\ncircle n1 130,150 20 fill=#4f8cff in=c1\ntext t1 130,158 \"1\" size=22 weight=700 anchor=middle in=c1\ntext l1 130,208 \"Create account\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c1\nrect c2 230,110 180x130 r=12 fill=#1d2b4a\ncircle n2 320,150 20 fill=#4f8cff in=c2\ntext t2 320,158 \"2\" size=22 weight=700 anchor=middle in=c2\ntext l2 320,208 \"Add a project\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c2\nrect c3 420,110 180x130 r=12 fill=#1d2b4a\ncircle n3 510,150 20 fill=#4f8cff in=c3\ntext t3 510,158 \"3\" size=22 weight=700 anchor=middle in=c3\ntext l3 510,208 \"Invite your team\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c3\nmove c1 0.5s..1.2s from=0,30\nfade c1 0.5s..1s\nmove c2 3s..3.7s from=0,30\nfade c2 3s..3.5s\nmove c3 5.5s..6.2s from=0,30\nfade c3 5.5s..6s\nsay 0.6s \"Step one: create your account.\"\nsay 3.1s \"Step two: add your first project.\"\nsay 5.6s \"Step three: invite your team.\"",
+  "reel 640x360 9s bg=#0e1726 poster=8\nrect c1 40,110 180x130 r=12 fill=#1d2b4a\ncircle n1 130,150 20 fill=#4f8cff in=c1\ntext t1 130,158 \"1\" size=22 weight=700 anchor=middle in=c1\ntext l1 130,208 \"Create account\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c1\nrect c2 230,110 180x130 r=12 fill=#1d2b4a\ncircle n2 320,150 20 fill=#4f8cff in=c2\ntext t2 320,158 \"2\" size=22 weight=700 anchor=middle in=c2\ntext l2 320,208 \"Add a project\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c2\nrect c3 420,110 180x130 r=12 fill=#1d2b4a\ncircle n3 510,150 20 fill=#4f8cff in=c3\ntext t3 510,158 \"3\" size=22 weight=700 anchor=middle in=c3\ntext l3 510,208 \"Invite your team\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c3\nmove c1 0.5s..1.2s from=0,30\nfade c1 0.5s..1s\nmove c2 3s..3.7s from=0,30\nfade c2 3s..3.5s\nmove c3 5.5s..6.2s from=0,30\nfade c3 5.5s..6s\nsay 0.6s \"Step one: create your account.\"\nsay 3.1s \"Step two: add your first project.\"\nsay 5.6s \"Step three: invite your team.\""
+ ],
+ "holds": [
+  {
+   "shapes": 12,
+   "voices": 3,
+   "chars": 46
+  },
+  {
+   "shapes": 12,
+   "voices": 3,
+   "chars": 46
+  }
+ ],
+ "reel": "reel 640x360 9s bg=#0e1726 poster=8\nrect c1 40,110 180x130 r=12 fill=#1d2b4a\ncircle n1 130,150 20 fill=#4f8cff in=c1\ntext t1 130,158 \"1\" size=22 weight=700 anchor=middle in=c1\ntext l1 130,208 \"Create account\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c1\nrect c2 230,110 180x130 r=12 fill=#1d2b4a\ncircle n2 320,150 20 fill=#4f8cff in=c2\ntext t2 320,158 \"2\" size=22 weight=700 anchor=middle in=c2\ntext l2 320,208 \"Add a project\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c2\nrect c3 420,110 180x130 r=12 fill=#1d2b4a\ncircle n3 510,150 20 fill=#4f8cff in=c3\ntext t3 510,158 \"3\" size=22 weight=700 anchor=middle in=c3\ntext l3 510,208 \"Invite your team\" size=18 weight=600 anchor=middle fill=#e6edf7 in=c3\nmove c1 0.5s..1.2s from=0,30\nfade c1 0.5s..1s\nmove c2 3s..3.7s from=0,30\nfade c2 3s..3.5s\nmove c3 5.5s..6.2s from=0,30\nfade c3 5.5s..6s\nsay 0.6s \"Step one: create your account.\"\nsay 3.1s \"Step two: add your first project.\"\nsay 5.6s \"Step three: invite your team.\"",
+ "judge": {
+  "layout": 5,
+  "text": 5,
+  "brief": 3,
+  "score": 4.33,
+  "note": "Clean, balanced numbered cards with a legible subtitle, but the poster frame already shows all three cards and no subtitle, so the one-after-another reveal isn't visible in these frames.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   8,
+   7.2
+  ],
+  "cost": 0.00255
+ }
+}

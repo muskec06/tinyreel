@@ -1,0 +1,50 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "compare",
+ "still": false,
+ "turns": 4,
+ "cost": 0.01927,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 10s bg=#0B1424 poster=5 sub=words\ntext kicker 40,37 \"ILLUSTRATIVE COMPARISON\" size=12 weight=700 fill=#7DDDD3\ntext title 40,76 \"Which plan is easier to launch?\" size=30 weight=700 fill=#F5F8FF\nrect a 40,108 268x186 r=16 fill=#162439 stroke=#40516A width=1\nrect b 332,108 268x186 r=16 fill=#102F35 stroke=#3E807D width=1\nrect halo 332,108 268x186 r=16 fill=none stroke=#5CF5D7 width=3\ntext ta 60,151 \"Plan A\" size=26 weight=700 fill=#F5F8FF\ntext tb 352,151 \"Plan B\" size=26 weight=700 fill=#F5F8FF\nline la 60,166 288,166 stroke=#40516A width=1\nline lb 352,166 580,166 stroke=#3E807D width=1\ntext va 60,213 \"3 steps\" size=34 weight=700 fill=#F5F8FF\ntext vb 352,213 \"2 steps\" size=34 weight=700 fill=#82F6E1\ntext da 60,244 \"to get started\" size=17 fill=#CBD6E9\ntext db 352,244 \"to get started\" size=17 fill=#CDF3EE\nrect badge 490,128 90x28 r=14 fill=#82F6E1\ntext bt 535,147 \"TOP PICK\" size=11 weight=700 anchor=middle fill=#102F35\nfade halo,badge,bt 3s..3.35s 0..1\npulse halo 3.35s..9.85s period=1.3 min=0.3\nsay 0.5s \"Plan A takes three steps to get started.\"\nsay 3.65s \"Plan B takes just two. That's why it's the better pick when you want a simpler launch.\"",
+  "reel 640x360 10s bg=#0B1424 poster=5 sub=words\ntext kicker 40,37 \"ILLUSTRATIVE COMPARISON\" size=12 weight=700 anchor=start fill=#7DDDD3\ntext title 40,76 \"Which plan is easier to launch?\" size=30 weight=700 anchor=start fill=#F5F8FF\nrect a 40,108 268x186 r=16 fill=#162439 stroke=#40516A width=1\nrect b 332,108 268x186 r=16 fill=#102F35 stroke=#3E807D width=1\nrect halo 332,108 268x186 r=16 fill=none stroke=#5CF5D7 width=3\ntext ta 60,151 \"Plan A\" size=26 weight=700 anchor=start fill=#F5F8FF\ntext tb 352,151 \"Plan B\" size=26 weight=700 anchor=start fill=#F5F8FF\nline la 60,166 288,166 stroke=#40516A width=1\nline lb 352,166 580,166 stroke=#3E807D width=1\ntext va 60,213 \"3 steps\" size=34 weight=700 anchor=start fill=#F5F8FF\ntext vb 352,213 \"2 steps\" size=34 weight=700 anchor=start fill=#82F6E1\ntext da 60,244 \"to get started\" size=17 anchor=start fill=#CBD6E9\ntext db 352,244 \"to get started\" size=17 anchor=start fill=#CDF3EE\nrect badge 490,128 90x28 r=14 fill=#82F6E1\ntext bt 535,147 \"TOP PICK\" size=11 weight=700 anchor=middle fill=#102F35\nfade halo,badge,bt 3s..3.35s 0..1\npulse halo 3.35s..9.85s period=1.3 min=0.3\nsay 0.5s \"Plan A takes three steps to get started.\"\nsay 3.65s \"Plan B takes just two. That's why it's the better pick when you want a simpler launch.\""
+ ],
+ "holds": [
+  {
+   "shapes": 15,
+   "voices": 2,
+   "chars": 116
+  },
+  {
+   "shapes": 15,
+   "voices": 2,
+   "chars": 116
+  }
+ ],
+ "reel": "reel 640x360 10s bg=#0B1424 poster=5 sub=words\ntext kicker 40,37 \"ILLUSTRATIVE COMPARISON\" size=12 weight=700 anchor=start fill=#7DDDD3\ntext title 40,76 \"Which plan is easier to launch?\" size=30 weight=700 anchor=start fill=#F5F8FF\nrect a 40,108 268x186 r=16 fill=#162439 stroke=#40516A width=1\nrect b 332,108 268x186 r=16 fill=#102F35 stroke=#3E807D width=1\nrect halo 332,108 268x186 r=16 fill=none stroke=#5CF5D7 width=3\ntext ta 60,151 \"Plan A\" size=26 weight=700 anchor=start fill=#F5F8FF\ntext tb 352,151 \"Plan B\" size=26 weight=700 anchor=start fill=#F5F8FF\nline la 60,166 288,166 stroke=#40516A width=1\nline lb 352,166 580,166 stroke=#3E807D width=1\ntext va 60,213 \"3 steps\" size=34 weight=700 anchor=start fill=#F5F8FF\ntext vb 352,213 \"2 steps\" size=34 weight=700 anchor=start fill=#82F6E1\ntext da 60,244 \"to get started\" size=17 anchor=start fill=#CBD6E9\ntext db 352,244 \"to get started\" size=17 anchor=start fill=#CDF3EE\nrect badge 490,128 90x28 r=14 fill=#82F6E1\ntext bt 535,147 \"TOP PICK\" size=11 weight=700 anchor=middle fill=#102F35\nfade halo,badge,bt 3s..3.35s 0..1\npulse halo 3.35s..9.85s period=1.3 min=0.3\nsay 0.5s \"Plan A takes three steps to get started.\"\nsay 3.65s \"Plan B takes just two. That's why it's the better pick when you want a simpler launch.\"",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Clear side-by-side Plan A vs Plan B with B highlighted by a teal border and 'Top Pick' badge; the subtitle sits close to the card bottoms but does not cover content.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   5,
+   8.32
+  ],
+  "cost": 0.0026
+ }
+}

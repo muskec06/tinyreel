@@ -1,0 +1,42 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": false,
+ "turns": 3,
+ "cost": 0.0041,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=small\ntext title 320,50 \"One request, round trip\" size=22 weight=700 anchor=middle\nfade title 0s..0.6s\nline a1 160,145 280,145 stroke=#334155 width=3\nline a2 360,145 490,145 stroke=#334155 width=3\nline r1 490,180 360,180 stroke=#334155 width=3\nline r2 280,180 160,180 stroke=#334155 width=3\ndraw a1 0.8s..1.2s\ndraw a2 2.4s..2.8s\ndraw r1 3.8s..4.2s\ndraw r2 5.0s..5.4s\ncircle n1 110,160 40 fill=#1d2b4a stroke=#7dd3fc width=2\nicon i1 110,160 user size=44 stroke=#7dd3fc\ncircle n2 320,160 40 fill=#1d2b4a stroke=#7dd3fc width=2\nicon i2 320,160 server size=44 stroke=#7dd3fc\ncircle n3 530,160 40 fill=#1d2b4a stroke=#7dd3fc width=2\nicon i3 530,160 database size=44 stroke=#7dd3fc\nscale n1 0.2s..0.8s 0..1 ease=back\nscale i1 0.2s..0.8s 0..1 ease=back\nscale n2 0.2s..0.8s 0..1 ease=back\nscale i2 0.2s..0.8s 0..1 ease=back\nscale n3 0.2s..0.8s 0..1 ease=back\nscale i3 0.2s..0.8s 0..1 ease=back\ntext l1 110,230 \"User\" size=16 anchor=middle\ntext l2 320,230 \"Server\" size=16 anchor=middle\ntext l3 530,230 \"Database\" size=16 anchor=middle\nfade l1 0.5s..1s\nfade l2 0.5s..1s\nfade l3 0.5s..1s\ncircle p1 160,145 7 fill=#fbbf24\nshow p1 1s\nmove p1 1s..2s from=0,0 to=120,0\nhide p1 2s\ncircle p2 360,145 7 fill=#fbbf24\nshow p2 2.6s\nmove p2 2.6s..3.6s from=0,0 to=130,0\nhide p2 3.6s\ncircle p3 490,180 7 fill=#34d399\nshow p3 4s\nmove p3 4s..5s from=0,0 to=-130,0\nhide p3 5s\ncircle p4 300,180 7 fill=#34d399\nshow p4 5.2s\nmove p4 5.2s..6.2s from=0,0 to=-140,0\nhide p4 6.2s\nsay 0.4s \"Your request goes to the server.\"\nsay 2.9s \"The server asks the database for the data.\"\nsay 6.3s \"The answer travels back.\""
+ ],
+ "holds": [
+  {
+   "shapes": 18,
+   "voices": 3,
+   "chars": 41
+  }
+ ],
+ "reel": "reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=small\ntext title 320,50 \"One request, round trip\" size=22 weight=700 anchor=middle\nfade title 0s..0.6s\nline a1 160,145 280,145 stroke=#334155 width=3\nline a2 360,145 490,145 stroke=#334155 width=3\nline r1 490,180 360,180 stroke=#334155 width=3\nline r2 280,180 160,180 stroke=#334155 width=3\ndraw a1 0.8s..1.2s\ndraw a2 2.4s..2.8s\ndraw r1 3.8s..4.2s\ndraw r2 5.0s..5.4s\ncircle n1 110,160 40 fill=#1d2b4a stroke=#7dd3fc width=2\nicon i1 110,160 user size=44 stroke=#7dd3fc\ncircle n2 320,160 40 fill=#1d2b4a stroke=#7dd3fc width=2\nicon i2 320,160 server size=44 stroke=#7dd3fc\ncircle n3 530,160 40 fill=#1d2b4a stroke=#7dd3fc width=2\nicon i3 530,160 database size=44 stroke=#7dd3fc\nscale n1 0.2s..0.8s 0..1 ease=back\nscale i1 0.2s..0.8s 0..1 ease=back\nscale n2 0.2s..0.8s 0..1 ease=back\nscale i2 0.2s..0.8s 0..1 ease=back\nscale n3 0.2s..0.8s 0..1 ease=back\nscale i3 0.2s..0.8s 0..1 ease=back\ntext l1 110,230 \"User\" size=16 anchor=middle\ntext l2 320,230 \"Server\" size=16 anchor=middle\ntext l3 530,230 \"Database\" size=16 anchor=middle\nfade l1 0.5s..1s\nfade l2 0.5s..1s\nfade l3 0.5s..1s\ncircle p1 160,145 7 fill=#fbbf24\nshow p1 1s\nmove p1 1s..2s from=0,0 to=120,0\nhide p1 2s\ncircle p2 360,145 7 fill=#fbbf24\nshow p2 2.6s\nmove p2 2.6s..3.6s from=0,0 to=130,0\nhide p2 3.6s\ncircle p3 490,180 7 fill=#34d399\nshow p3 4s\nmove p3 4s..5s from=0,0 to=-130,0\nhide p3 5s\ncircle p4 300,180 7 fill=#34d399\nshow p4 5.2s\nmove p4 5.2s..6.2s from=0,0 to=-140,0\nhide p4 6.2s\nsay 0.4s \"Your request goes to the server.\"\nsay 2.9s \"The server asks the database for the data.\"\nsay 6.3s \"The answer travels back.\"",
+ "judge": {
+  "layout": 4,
+  "text": 5,
+  "brief": 4,
+  "score": 4.33,
+  "note": "Clear icon flow of User, Server and Database with legible labels and subtitles; the return path is shown as a second line, but the 80% frame has no visible moving packet, so the motion is less obvious.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   3,
+   6.4
+  ],
+  "cost": 0.00258
+ }
+}

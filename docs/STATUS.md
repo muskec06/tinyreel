@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-21/01-build-history](steps/phase-21/01-build-history.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-21/02-dropped-note](steps/phase-21/02-dropped-note.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
 
 ## Phases
@@ -44,7 +44,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-build-history](steps/phase-21/01-build-history.md) | pending | |
+| [01-build-history](steps/phase-21/01-build-history.md) | done | HASH |
 | [02-dropped-note](steps/phase-21/02-dropped-note.md) | pending | |
 | [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | pending | |
 
@@ -59,6 +59,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-21/01-build-history — done (HASH)
+- What exists: tools/agent-eval.mjs keeps `reels` and `holds` (`holds()`: shapes, voices, text chars) per build; evals/agent-v6 (18 runs, judged); bench/AGENT.md phase-21 section; evals/AGENT-V6-NOTES.md.
+- Result: 1 large drop in 18 runs (Gemini login: 11 shapes → 1, test scene left at the turn limit), the same brief and model as phase 20's: two runs in all.
+- Next step will use: bin/tinyreel-mcp.js build tool (session state), test/mcp.test.js, AGENTS.md step 4. Left: none.
+
 ### phase-20/03-phase20-gate — done (8ffc7b9)
 - What exists: report docs/reports/2026-12-17-phase-20.md, 0.21.0, phase-21 step files (build history, dropped-content note if it pays, gate).
 - Next step will use: tools/agent-eval.mjs (`run()`, `--plain`, `--dir`), tools/agent-judge.mjs, bin/tinyreel-mcp.js build result.
@@ -68,8 +73,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: ai/SYSTEM_PROMPT.md example with icon + `anchor=start` (1,298 tokens, D-054), evals/responses/*@v9 (80, full run instead of five briefs: same cap), evals/NOTES.md "v9", MODELS.md on v9.
 - Result: clean 66 → 71 of 80, covered texts 7 → 5, `anchor=start` 6 → 13 answers.
 - Next step will use: bench/EVAL.md, evals/NOTES.md v9 for the report. Left: none.
-
-### phase-20/01-agent-cover-fix — done (fa4220b)
-- What exists: evals/agent-v5 (9 runs, judged), `covers` per build in tools/agent-eval.mjs, bench/AGENT.md phase-20 section, evals/AGENT-V5-NOTES.md.
-- Result: 9/9 end clean; covered text in 2 of 20 builds, both fixed next build. Gemini login ended as a blank button (judge 1.33): zero warnings by losing the scene.
-- Open: runs keep only the last scene, so how the content was lost cannot be seen; keeping every build's reel would show it. Left: none.

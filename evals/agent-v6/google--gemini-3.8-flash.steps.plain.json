@@ -1,0 +1,58 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "steps",
+ "still": false,
+ "turns": 7,
+ "cost": 0.06516,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  1,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0f172a\nrect card1 45,85 170x190 r=16 fill=#1e293b\ncircle num1 130,125 18 fill=#3b82f6 in=card1\ntext n1 130,131 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\nfade card1 0.8s..1.3s\nmove card1 0.8s..1.3s from=0,40 ease=back\nsay 0.8s \"Step one: create your profile.\"\n",
+  "reel 640x360 9s bg=#0b1120 poster=4\ntext tag 320,38 \"ONBOARDING\" size=11 weight=700 anchor=middle fill=#38bdf8 font=mono\ntext title 320,58 \"Get Started in Three Steps\" size=18 weight=700 anchor=middle fill=#f8fafc\nfade tag,title 0.1s..0.5s\n\nrect card1 32,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b1 120,122 18 fill=#2563eb in=card1\ntext n1 120,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\nicon ic1 120,166 user size=32 stroke=#60a5fa width=2 in=card1\ntext t1 120,206 \"Set Up Profile\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,226 \"Add your details\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card1\nrect tagbg1 80,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card1\ntext tag1 120,262 \"STEP 1\" size=10 weight=600 anchor=middle fill=#60a5fa font=mono in=card1\n\nrect card2 232,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b2 320,122 18 fill=#7c3aed in=card2\ntext n2 320,128 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\nicon ic2 320,166 cloud size=32 stroke=#a78bfa width=2 in=card2\ntext t2 320,206 \"Connect Cloud\" size=14 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,226 \"Link your storage\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card2\nrect tagbg2 280,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card2\ntext tag2 320,262 \"STEP 2\" size=10 weight=600 anchor=middle fill=#c084fc font=mono in=card2\n\nrect card3 432,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b3 520,122 18 fill=#059669 in=card3\ntext n3 520,128 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\nicon ic3 520,166 check size=32 stroke=#34d399 width=2 in=card3\ntext t3 520,206 \"Start Exploring\" size=14 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,226 \"Ready to launch\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card3\nrect tagbg3 480,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card3\ntext tag3 520,262 \"STEP 3\" size=10 weight=600 anchor=middle fill=#34d399 font=mono in=card3\n\nfade card1 0.5s..0.9s\nmove card1 0.5s..0.9s from=0,35 ease=back\nsfx 0.5s pop\nsay 0.6s \"Step one: set up your profile.\"\n\nfade card2 2.9s..3.3s\nmove card2 2.9s..3.3s from=0,35 ease=back\nsfx 2.9s pop\nsay 3.0s \"Step two: connect your cloud workspace.\"\n\nfade card3 5.3s..5.7s\nmove card3 5.3s..5.7s from=0,35 ease=back\nsfx 5.3s pop\nsay 5.4s \"Step three: you are ready to explore.\"\nsfx 7.4s success",
+  "reel 640x360 9s bg=#0b1120 poster=4\ntext tag 320,38 \"ONBOARDING\" size=11 weight=700 anchor=middle fill=#38bdf8 font=mono\ntext title 320,58 \"Get Started in Three Steps\" size=18 weight=700 anchor=middle fill=#f8fafc\nfade tag,title 0.1s..0.5s\n\nrect card1 32,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b1 120,122 18 fill=#2563eb in=card1\ntext n1 120,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\nicon ic1 120,166 user size=32 stroke=#60a5fa width=2 in=card1\ntext t1 120,206 \"Set Up Profile\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,226 \"Add your details\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card1\nrect tagbg1 80,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card1\ntext tag1 120,262 \"STEP 1\" size=10 weight=600 anchor=middle fill=#60a5fa font=mono in=card1\n\nrect card2 232,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b2 320,122 18 fill=#7c3aed in=card2\ntext n2 320,128 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\nicon ic2 320,166 cloud size=32 stroke=#a78bfa width=2 in=card2\ntext t2 320,206 \"Connect Cloud\" size=14 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,226 \"Link your storage\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card2\nrect tagbg2 280,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card2\ntext tag2 320,262 \"STEP 2\" size=10 weight=600 anchor=middle fill=#c084fc font=mono in=card2\n\nrect card3 432,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b3 520,122 18 fill=#059669 in=card3\ntext n3 520,128 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\nicon ic3 520,166 check size=32 stroke=#34d399 width=2 in=card3\ntext t3 520,206 \"Start Exploring\" size=14 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,226 \"Ready to launch\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card3\nrect tagbg3 480,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card3\ntext tag3 520,262 \"STEP 3\" size=10 weight=600 anchor=middle fill=#34d399 font=mono in=card3\n\nfade card1 0.5s..0.9s\nmove card1 0.5s..0.9s from=0,35 ease=back\nsfx 0.5s pop\nsay 0.6s \"Step one: set up your profile.\"\n\nfade card2 3.2s..3.6s\nmove card2 3.2s..3.6s from=0,35 ease=back\nsfx 3.2s pop\nsay 3.3s \"Step two: connect your cloud workspace.\"\n\nfade card3 6.1s..6.5s\nmove card3 6.1s..6.5s from=0,35 ease=back\nsfx 6.1s pop\nsay 6.2s \"Step three: start exploring.\"\nsfx 8.2s success"
+ ],
+ "holds": [
+  {
+   "shapes": 3,
+   "voices": 1,
+   "chars": 1
+  },
+  {
+   "shapes": 26,
+   "voices": 3,
+   "chars": 147
+  },
+  {
+   "shapes": 26,
+   "voices": 3,
+   "chars": 147
+  }
+ ],
+ "reel": "reel 640x360 9s bg=#0b1120 poster=4\ntext tag 320,38 \"ONBOARDING\" size=11 weight=700 anchor=middle fill=#38bdf8 font=mono\ntext title 320,58 \"Get Started in Three Steps\" size=18 weight=700 anchor=middle fill=#f8fafc\nfade tag,title 0.1s..0.5s\n\nrect card1 32,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b1 120,122 18 fill=#2563eb in=card1\ntext n1 120,128 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\nicon ic1 120,166 user size=32 stroke=#60a5fa width=2 in=card1\ntext t1 120,206 \"Set Up Profile\" size=14 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,226 \"Add your details\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card1\nrect tagbg1 80,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card1\ntext tag1 120,262 \"STEP 1\" size=10 weight=600 anchor=middle fill=#60a5fa font=mono in=card1\n\nrect card2 232,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b2 320,122 18 fill=#7c3aed in=card2\ntext n2 320,128 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\nicon ic2 320,166 cloud size=32 stroke=#a78bfa width=2 in=card2\ntext t2 320,206 \"Connect Cloud\" size=14 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,226 \"Link your storage\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card2\nrect tagbg2 280,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card2\ntext tag2 320,262 \"STEP 2\" size=10 weight=600 anchor=middle fill=#c084fc font=mono in=card2\n\nrect card3 432,84 176x200 r=16 fill=#1e293b stroke=#334155 width=1.5\ncircle b3 520,122 18 fill=#059669 in=card3\ntext n3 520,128 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\nicon ic3 520,166 check size=32 stroke=#34d399 width=2 in=card3\ntext t3 520,206 \"Start Exploring\" size=14 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,226 \"Ready to launch\" size=11 weight=400 anchor=middle fill=#94a3b8 in=card3\nrect tagbg3 480,248 80x20 r=10 fill=#0f172a stroke=#334155 width=1 in=card3\ntext tag3 520,262 \"STEP 3\" size=10 weight=600 anchor=middle fill=#34d399 font=mono in=card3\n\nfade card1 0.5s..0.9s\nmove card1 0.5s..0.9s from=0,35 ease=back\nsfx 0.5s pop\nsay 0.6s \"Step one: set up your profile.\"\n\nfade card2 3.2s..3.6s\nmove card2 3.2s..3.6s from=0,35 ease=back\nsfx 3.2s pop\nsay 3.3s \"Step two: connect your cloud workspace.\"\n\nfade card3 6.1s..6.5s\nmove card3 6.1s..6.5s from=0,35 ease=back\nsfx 6.1s pop\nsay 6.2s \"Step three: start exploring.\"\nsfx 8.2s success",
+ "judge": {
+  "layout": 3,
+  "text": 5,
+  "brief": 5,
+  "score": 4.33,
+  "note": "Numbered cards appear in sequence with matching subtitles and clear text. The first frame leaves the right third empty, which looks unbalanced, though the third card fills it later.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   4,
+   7.2
+  ],
+  "cost": 0.00249
+ }
+}

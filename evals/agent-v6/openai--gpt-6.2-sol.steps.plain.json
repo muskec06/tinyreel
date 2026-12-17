@@ -1,0 +1,50 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "steps",
+ "still": false,
+ "turns": 4,
+ "cost": 0.02264,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 960x540 7.5s bg=#101820 poster=6.7\ntext eyebrow 64,83 \"QUICK START\" size=17 weight=700 fill=#9FE7CD\ntext title 64,151 \"Get up and running\" size=53 weight=700 fill=#F5F7F2\ntext intro 66,192 \"Your first three steps\" size=23 fill=#ABBFC1\nrect one 64,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgeone 108,287 20 fill=#9FE7CD in=one\ntext numone 108,294 \"1\" size=20 weight=700 anchor=middle fill=#142924 in=one\ntext headone 88,372 \"Create an account\" size=23 weight=700 fill=#F5F7F2 in=one\ntext subone 88,414 \"Sign up with your email.\" size=16 fill=#BFD0D1 in=one\nrect two 348,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgetwo 392,287 20 fill=#ADCBFF in=two\ntext numtwo 392,294 \"2\" size=20 weight=700 anchor=middle fill=#142338 in=two\ntext headtwo 372,372 \"Set up your profile\" size=23 weight=700 fill=#F5F7F2 in=two\ntext subtwo 372,414 \"Add your name and photo.\" size=16 fill=#BFD0D1 in=two\nrect three 632,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgethree 676,287 20 fill=#FFD39A in=three\ntext numthree 676,294 \"3\" size=20 weight=700 anchor=middle fill=#352719 in=three\ntext headthree 656,372 \"Take a quick tour\" size=23 weight=700 fill=#F5F7F2 in=three\ntext subthree 656,414 \"See where everything lives.\" size=16 fill=#BFD0D1 in=three\nmove one 0.45s..1s from=0,24 ease=out\nfade one 0.45s..1s 0..1 ease=out\nmove two 2.35s..2.9s from=0,24 ease=out\nfade two 2.35s..2.9s 0..1 ease=out\nmove three 4.25s..4.8s from=0,24 ease=out\nfade three 4.25s..4.8s 0..1 ease=out",
+  "reel 960x540 7.5s bg=#101820 poster=6.7\ntext eyebrow 64,83 \"QUICK START\" size=17 weight=700 anchor=start fill=#9FE7CD\ntext title 64,151 \"Get up and running\" size=53 weight=700 anchor=start fill=#F5F7F2\ntext intro 66,192 \"Your first three steps\" size=23 anchor=start fill=#ABBFC1\nrect one 64,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgeone 108,287 20 fill=#9FE7CD in=one\ntext numone 108,294 \"1\" size=20 weight=700 anchor=middle fill=#142924 in=one\ntext headone 88,372 \"Create an account\" size=23 weight=700 anchor=start fill=#F5F7F2 in=one\ntext subone 88,414 \"Sign up with your email.\" size=16 anchor=start fill=#BFD0D1 in=one\nrect two 348,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgetwo 392,287 20 fill=#ADCBFF in=two\ntext numtwo 392,294 \"2\" size=20 weight=700 anchor=middle fill=#142338 in=two\ntext headtwo 372,372 \"Set up your profile\" size=23 weight=700 anchor=start fill=#F5F7F2 in=two\ntext subtwo 372,414 \"Add your name and photo.\" size=16 anchor=start fill=#BFD0D1 in=two\nrect three 632,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgethree 676,287 20 fill=#FFD39A in=three\ntext numthree 676,294 \"3\" size=20 weight=700 anchor=middle fill=#352719 in=three\ntext headthree 656,372 \"Take a quick tour\" size=23 weight=700 anchor=start fill=#F5F7F2 in=three\ntext subthree 656,414 \"See where everything lives.\" size=16 anchor=start fill=#BFD0D1 in=three\nmove one 0.45s..1s from=0,24 ease=out\nfade one 0.45s..1s 0..1 ease=out\nmove two 2.35s..2.9s from=0,24 ease=out\nfade two 2.35s..2.9s 0..1 ease=out\nmove three 4.25s..4.8s from=0,24 ease=out\nfade three 4.25s..4.8s 0..1 ease=out"
+ ],
+ "holds": [
+  {
+   "shapes": 18,
+   "voices": 0,
+   "chars": 182
+  },
+  {
+   "shapes": 18,
+   "voices": 0,
+   "chars": 182
+  }
+ ],
+ "reel": "reel 960x540 7.5s bg=#101820 poster=6.7\ntext eyebrow 64,83 \"QUICK START\" size=17 weight=700 anchor=start fill=#9FE7CD\ntext title 64,151 \"Get up and running\" size=53 weight=700 anchor=start fill=#F5F7F2\ntext intro 66,192 \"Your first three steps\" size=23 anchor=start fill=#ABBFC1\nrect one 64,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgeone 108,287 20 fill=#9FE7CD in=one\ntext numone 108,294 \"1\" size=20 weight=700 anchor=middle fill=#142924 in=one\ntext headone 88,372 \"Create an account\" size=23 weight=700 anchor=start fill=#F5F7F2 in=one\ntext subone 88,414 \"Sign up with your email.\" size=16 anchor=start fill=#BFD0D1 in=one\nrect two 348,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgetwo 392,287 20 fill=#ADCBFF in=two\ntext numtwo 392,294 \"2\" size=20 weight=700 anchor=middle fill=#142338 in=two\ntext headtwo 372,372 \"Set up your profile\" size=23 weight=700 anchor=start fill=#F5F7F2 in=two\ntext subtwo 372,414 \"Add your name and photo.\" size=16 anchor=start fill=#BFD0D1 in=two\nrect three 632,242 264x226 r=22 fill=#1C2B33 stroke=#34505A width=1\ncircle badgethree 676,287 20 fill=#FFD39A in=three\ntext numthree 676,294 \"3\" size=20 weight=700 anchor=middle fill=#352719 in=three\ntext headthree 656,372 \"Take a quick tour\" size=23 weight=700 anchor=start fill=#F5F7F2 in=three\ntext subthree 656,414 \"See where everything lives.\" size=16 anchor=start fill=#BFD0D1 in=three\nmove one 0.45s..1s from=0,24 ease=out\nfade one 0.45s..1s 0..1 ease=out\nmove two 2.35s..2.9s from=0,24 ease=out\nfade two 2.35s..2.9s 0..1 ease=out\nmove three 4.25s..4.8s from=0,24 ease=out\nfade three 4.25s..4.8s 0..1 ease=out",
+ "judge": {
+  "layout": 4,
+  "text": 4,
+  "brief": 3,
+  "score": 3.67,
+  "note": "Clean, balanced layout with three numbered cards and readable text; the poster frame already shows all three cards, so the one-after-another reveal can't be confirmed, and the bottom is a bit empty.",
+  "model": "anthropic/claude-sonnet-5.5",
+  "at": [
+   6.7,
+   6
+  ],
+  "cost": 0.00419
+ }
+}
