@@ -71,7 +71,7 @@ One scene can carry several languages: `reel … langs=tr,de`, then `tr="…" de
 
 ### Sound
 
-Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats (`drums 1s..5s "khsh"`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs):
+Voice, effects (`sfx chime`), notes and chords (`notes 2s C5,E5+G5`), drum beats (`drums 1s..5s "khsh"`) and audio files (`clip`) all become `<audio-code>` text inside the SVG. These four scenes explain how, and are tinyreel scenes themselves, generated from the real codec data of the hello voice by [`tools/explainers.mjs`](tools/explainers.mjs) (to hear every effect, drum and note against its source, made in your browser: [listen](https://muskec06.github.io/tinyreel/playground/listen.html)):
 
 | | |
 |:-:|:-:|

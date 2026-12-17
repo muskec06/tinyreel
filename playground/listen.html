@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tinyreel — listen: each sound against its source</title>
+<meta name="description" content="Every tinyreel sound effect, drum and note line, made in your browser, encoded as the compiler encodes it and played next to its source.">
+<style>
+  :root { --bg:#0b1020; --panel:#121a31; --line:#1f2a49; --text:#dbe4ff; --dim:#8090b8; --accent:#3cff9a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 6px; } h1 b { color:var(--accent); }
+  p { color:var(--dim); margin:6px 0 14px; } a { color:var(--accent); text-decoration:none; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child, th:last-child { text-align:left; } th { color:var(--dim); font-weight:500; font-size:13px; }
+  td.play { text-align:left; }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:7px; padding:4px 9px; font:inherit; font-size:13px; cursor:pointer; }
+  button:hover, button:focus-visible { border-color:var(--accent); } button.on { background:var(--accent); color:#06210f; }
+  #status { color:var(--dim); }
+</style>
+</head>
+<body>
+<main>
+<h1><b>tinyreel</b> listen</h1>
+<p>Every sound effect, drum and note line is made here, in your browser, by the same synth the compiler uses, at 22,050 Hz; then encoded as the compiler encodes it (short windows for attacks), decoded by the player's decoder, and set next to its source. <b>A/B</b> plays the source, then the coded copy. Band error: lower is closer (a voice as built is about 2.6 dB). Pre-echo: the loudest 5 ms just before the sound starts, against the sound (the source is silent there). The same numbers are in <a href="https://github.com/muskec06/tinyreel/blob/main/bench/SFX-FIDELITY.md">bench/SFX-FIDELITY.md</a>. <a href="./">Back to the playground</a></p>
+<p id="status">Encoding…</p>
+<table hidden>
+  <thead><tr><th>sound</th><th>bytes / s</th><th>band error</th><th>pre-echo</th><th>listen</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</main>
+<script type="module">
+import { SR } from '../src/index.js';
+import { sounds, roundTrip } from '../tools/fidelity.mjs';
+let ctx, playing = null;
+const stop = () => { if (playing) { playing.src.onended = null; playing.src.stop(); playing.btn.classList.remove('on'); playing = null; } };
+/** Play the PCM arrays one after the other (with 0.3 s between), lighting btn while they play. */
+function play(btn, parts) {
+  const again = playing && playing.btn === btn;
+  stop();
+  if (again) return;
+  ctx = ctx || new AudioContext();
+  const gap = Math.round(0.3 * SR), n = parts.reduce((s, p) => s + p.length + gap, 0), buf = ctx.createBuffer(1, n, SR), d = buf.getChannelData(0);
+  let o = 0;
+  for (const p of parts) { d.set(p, o); o += p.length + gap; }
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); src.start();
+  btn.classList.add('on');
+  playing = { src, btn };
+  src.onended = () => { if (playing && playing.src === src) stop(); };
+}
+const fmt = (v) => (v < -99 ? '< −99' : v.toFixed(1).replace('-', '−'));
+const rows = document.getElementById('rows'), list = sounds();
+let i = 0;
+// one sound per task, so the page draws while it encodes
+function next() {
+  if (i === list.length) { document.getElementById('status').textContent = `${list.length} sounds, made and encoded in this browser.`; return; }
+  const [name, pcm, opts] = list[i++], r = roundTrip(pcm, opts), tr = document.createElement('tr');
+  tr.innerHTML = `<td>${name}</td><td>${Math.round(r.bytes / (r.secs + 0.7)).toLocaleString('en')}</td><td>${r.err.toFixed(2)} dB</td><td>${fmt(r.echo)} dB</td><td class="play"></td>`;
+  const cell = tr.lastChild;
+  for (const [label, parts] of [['source', [r.x]], ['coded', [r.y]], ['A/B', [r.x, r.y]]]) {
+    const b = document.createElement('button');
+    b.textContent = label; b.setAttribute('aria-label', `${label}: ${name}`);
+    b.onclick = () => play(b, parts);
+    cell.append(b, ' ');
+  }
+  rows.append(tr);
+  rows.parentElement.hidden = false;
+  document.getElementById('status').textContent = `Encoding… ${i} of ${list.length}`;
+  setTimeout(next, 0);
+}
+next();
+</script>
+</body>
+</html>

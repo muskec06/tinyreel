@@ -248,3 +248,14 @@ test('the FFT decoder plays every gallery file within 1e-5 of the plain-sum deco
     assert.ok(a.length === b.length && e < 1e-5, `${f}: max difference ${e}`);
   }
 });
+
+test('listen page: its module has no Node imports, and a sound measures as in bench/SFX-FIDELITY.md', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const page = readFileSync('playground/listen.html', 'utf8'), mod = readFileSync('tools/fidelity.mjs', 'utf8');
+  for (const [, f] of page.matchAll(/from '(\.\.\/[^']+)'/g)) assert.ok(existsSync(f.replace('../', '')), f);
+  assert.ok(!/from 'node:/.test(mod), 'tools/fidelity.mjs loads in the browser');
+  const { sounds, roundTrip } = await import('../tools/fidelity.mjs');
+  const [name, pcm, opts] = sounds().find(([n]) => n === 'sfx click'), r = roundTrip(pcm, opts);
+  const row = readFileSync('bench/SFX-FIDELITY.md', 'utf8').split('\n').find((l) => l.startsWith(`| ${name} |`));
+  assert.ok(row.includes(`| ${r.err.toFixed(2)} dB |`) && row.includes(`${r.echo.toFixed(1)} dB`), `${row} vs ${r.err.toFixed(2)}, ${r.echo.toFixed(1)}`);
+});

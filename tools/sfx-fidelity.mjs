@@ -8,54 +8,10 @@
 //   (pre-echo, against the source's loudest 5 ms), the level in the silence after the tail, and bytes of track text.
 //   node tools/sfx-fidelity.mjs [--write]
 import { writeFileSync } from 'node:fs';
-import { SR, HOP as M, HITS, VOICE, encodeTrack, decodeModel, trackToXml, sfx, drums, notes, chord, SFX_NAMES } from '../src/index.js';
-import { bandError } from './quality.mjs';
+import { SR, HOP as M, encodeTrack, decodeModel, trackToXml } from '../src/index.js';
+import { sounds, padded, measure } from './fidelity.mjs';
 
-const dbs = (x) => 10 * Math.log10(x + 1e-20);
-/** Mean square of x[a..b). */
-const ms = (x, a, b) => { let e = 0; for (let i = Math.max(0, a); i < b; i++) e += x[i] * x[i]; return e / Math.max(1, b - a); };
-/** The loudest 5 ms window (mean square) in x[a..b), in steps of 1 ms. */
-function loudest(x, a, b, sr) {
-  const w = Math.round(0.005 * sr), s = Math.max(1, Math.round(0.001 * sr));
-  let m = 0;
-  for (let i = a; i + w <= b; i += s) m = Math.max(m, ms(x, i, i + w));
-  return m;
-}
-
-/**
- * Compare a source with its decoded copy. `pre` and `post` are the samples of silence put before and after the
- * sound. Returns dB: err (band error), peak (decoded − source peak), echo (loudest 5 ms in the 30 ms before the
- * onset, against the source's loudest 5 ms), tail (mean level of the silence after the sound, same reference).
- */
-export function measure(src, dec, pre, post, sr = SR) {
-  const n = Math.min(src.length, dec.length), top = loudest(src, 0, n, sr);
-  const peak = (x) => x.slice(0, n).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-  return {
-    err: bandError(src.slice(0, n), dec.slice(0, n)),
-    peak: 20 * Math.log10(peak(dec) / peak(src)),
-    echo: dbs(loudest(dec, pre - Math.round(0.03 * sr), pre, sr)) - dbs(top),
-    tail: dbs(ms(dec, n - post, n)) - dbs(top),
-  };
-}
-
-/** A sound with 0.3 s of silence before and 0.4 s after it. */
-export function padded(x, sr = SR) {
-  const pre = Math.round(0.3 * sr), post = Math.round(0.4 * sr), out = new Float32Array(pre + x.length + post);
-  out.set(x, pre);
-  return { x: out, pre, post };
-}
-
-const WAVES = ['sine', 'tri', 'square', 'saw', 'bell'];
-/** Every sound kind as the compiler makes it: [name, pcm, encoder options]. */
-export function sounds(hits = HITS, tonal = VOICE, short = true) {
-  const rows = [];
-  for (const n of SFX_NAMES) rows.push([`sfx ${n}`, sfx(n), { preset: 'speech', knot: 1, short, ...hits }]);
-  for (const h of ['k', 's', 'h']) rows.push([`drums ${h}`, drums(h, 0.5), { preset: 'speech', knot: 1, short, ...hits }]);
-  rows.push(['drums khsh (bar)', drums('khsh', 0.25, 2), { preset: 'speech', knot: 1, short, ...hits }]);
-  for (const w of WAVES) rows.push([`notes ${w}`, notes(['C4', 'E4', 'G4', 'C5'], 0.25, w, 0.4), { preset: 'speech', short, ...tonal }]);
-  rows.push(['tone C4+E4+G4 sine', chord('C4+E4+G4', 1, 'sine', 0.45), { preset: 'speech', short, ...tonal }]);
-  return rows;
-}
+export { measure, padded, sounds } from './fidelity.mjs';
 
 export function run(hits, tonal, short) {
   return sounds(hits, tonal, short).map(([name, pcm, opts]) => {
