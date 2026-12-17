@@ -11,6 +11,8 @@ grep -F "**total**" /tmp/bench.log
 # warning counts on saved answers must match the compiler (bench/WARNINGS.md)
 node tools/warning-counts.mjs --check > /tmp/warnings.log 2>&1 || { tail -2 /tmp/warnings.log; exit 1; }
 node tools/models-page.mjs --check > /tmp/models.log 2>&1 || { tail -2 /tmp/models.log; exit 1; }
+# README numbers that a script can work out must match their sources
+node tools/readme-numbers.mjs --check > /tmp/readme.log 2>&1 || { grep -E 'MISS|differ' /tmp/readme.log; exit 1; }
 # the gallery must match the compiler (Pages checks the same; voices are reused from the committed files)
 if git diff --quiet docs/gallery; then
   TINYREEL_VOICE=none npm run build >/tmp/gallery.log 2>&1 || { tail -5 /tmp/gallery.log; exit 1; }

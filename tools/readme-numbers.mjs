@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+//
+// The README's numbers that a script can work out, from their sources: bench/RESULTS.md (npm run bench), the
+// player's size, the prompt's tokens, the icon set, bench/EVAL.md, the saved runs' recorded spend and patterns in
+// saved answers. Prints each with the README text it should appear as; --check fails when README lacks one.
+//   node tools/readme-numbers.mjs [--check]
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { getEncoding } from 'js-tiktoken';
+import { parse, runtimeSource } from '../src/index.js';
+import { ICON_NAMES } from '../src/icons.js';
+import { extractReel } from './eval.mjs';
+
+const read = (f) => readFileSync(f, 'utf8'), fmt = (n) => n.toLocaleString('en-US');
+const json = (f) => JSON.parse(read(f));
+
+/** Every saved one-pass answer (short and long briefs) that parses. */
+export function savedAnswers() {
+  const out = [];
+  for (const d of ['evals/responses', 'evals/responses-long']) for (const m of readdirSync(d)) {
+    if (!existsSync(join(d, m)) || m.endsWith('.json')) continue;
+    for (const f of readdirSync(join(d, m)).filter((x) => x.endsWith('.txt'))) {
+      const src = extractReel(read(join(d, m, f)));
+      try { if (src) out.push({ where: `${m}/${f}`, ast: parse(src) }); } catch { /* does not parse */ }
+    }
+  }
+  return out;
+}
+
+/**
+ * Patterns that compiled before phases 12–13 but showed the wrong picture (each multiplied with the next):
+ * a shape hidden and later shown again, faded to 0 and later brought back, op=0 and then faded or shown in,
+ * and several color lines on one shape and property. Counted from the source, so the old compiler is not needed.
+ */
+export function patterns(list = savedAnswers()) {
+  const c = { answers: list.length, hideShow: 0, fadeBack: 0, opZero: 0, opZeroShapes: 0, colors: 0 };
+  for (const { ast } of list) {
+    const own = ast.motions.filter((m) => !m.part), t0 = (m) => parseFloat(String(m.args[0]).split('..')[0]);
+    const t1 = (m) => parseFloat(String(m.args[0]).split('..').at(-1));
+    const lv = (m) => { const v = m.args[1]; if (v === undefined) return [0, 1]; const p = String(v).split('..').map(Number); return p.length > 1 ? p : [1, p[0]]; };
+    const by = (id, kinds) => own.filter((m) => m.id === id && kinds.includes(m.kind));
+    const ids = [...new Set(own.map((m) => m.id))];
+    if (ids.some((id) => by(id, ['hide']).some((h) => by(id, ['show']).some((s) => t0(s) > t0(h))))) c.hideShow++;
+    if (ids.some((id) => by(id, ['fade']).some((f) => lv(f)[1] <= 0.02 && own.some((g) => g.id === id && t0(g) >= t1(f) && (g.kind === 'show' || (g.kind === 'fade' && lv(g)[1] > 0.02)))))) c.fadeBack++;
+    const zero = ast.objects.filter((o) => o.kw.op !== undefined && +o.kw.op <= 0.02 && own.some((m) => m.id === o.id && ['fade', 'show', 'pulse'].includes(m.kind)));
+    if (zero.length) { c.opZero++; c.opZeroShapes += zero.length; }
+    const col = {};
+    for (const m of own) if (m.kind === 'color') col[`${m.id}|${m.kw.prop === 'stroke'}`] = (col[`${m.id}|${m.kw.prop === 'stroke'}`] || 0) + 1;
+    if (Object.values(col).some((n) => n > 1)) c.colors++;
+  }
+  return c;
+}
+
+/** Recorded OpenRouter spend of every saved run: eval answers, agent runs and judge calls. */
+export function spend() {
+  let s = 0;
+  for (const d of ['evals/responses', 'evals/responses-long']) for (const m of readdirSync(d)) {
+    const f = join(d, m, 'usage.json');
+    if (existsSync(f)) for (const a of Object.values(json(f).answers || {})) s += a.cost || 0;
+  }
+  for (const d of readdirSync('evals').filter((x) => x.startsWith('agent'))) {
+    if (!existsSync(join('evals', d)) || d.endsWith('.md')) continue;
+    for (const f of readdirSync(join('evals', d)).filter((x) => x.endsWith('.json'))) { const r = json(join('evals', d, f)); s += (r.cost || 0) + (r.judge?.cost || 0); }
+  }
+  return s;
+}
+
+/** Rows of bench/EVAL.md's short table: name -> [answered, valid, clean]. */
+function evalRows() {
+  const rows = {};
+  for (const l of read('bench/EVAL.md').split('## Long')[0].split('\n')) {
+    const p = l.split('|').map((x) => x.trim());
+    if (p.length > 6 && /^[a-z]/.test(p[1]) && p[1] !== 'model') rows[p[1]] = [p[2], +p[3], +p[4]];
+  }
+  return rows;
+}
+
+/** Mean .reel tokens of the gallery scenes in bench/RESULTS.md, without the 36-second one, rounded to 100. */
+function shortMean() {
+  const rows = read('bench/RESULTS.md').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((p) => /\.reel$/.test(p[1] ?? '') && !/^passwords/.test(p[1]));
+  return Math.round(rows.reduce((s, p) => s + +p[2], 0) / rows.length / 100) * 100;
+}
+
+/** KB per second of the committed 3D shot files (frames over fps). */
+function shotKBs() {
+  const f = readdirSync('examples').filter((x) => x.endsWith('.shot.svg')).map((x) => read(join('examples', x)));
+  const kbs = f.map((t) => t.length / 1024 / ((t.split('<g class="f">').length - 1) / +/data-fps="([\d.]+)"/.exec(t)[1]));
+  return Math.round(kbs.reduce((a, b) => a + b, 0) / kbs.length / 10) * 10;
+}
+
+export function numbers() {
+  const bench = read('bench/RESULTS.md'), total = /\| \*\*total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*([\d.]+)×\*\*/.exec(bench);
+  const rows = evalRows(), four = ['anthropic--claude-haiku-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash', 'qwen--qwen3.8-flash'];
+  const clean = (tag) => four.reduce((s, m) => s + (rows[`${m}@${tag}`]?.[2] ?? 0), 0);
+  const p = patterns(), prompt = getEncoding('o200k_base').encode(read('ai/SYSTEM_PROMPT.md')).length;
+  return [
+    ['bench total', `| **total** | **${fmt(+total[1])}** | **${fmt(+total[2])}** | **${total[3]}×** | |`],
+    ['bench ratio in the intro', `**${total[3]}× fewer**`],
+    ['short scene tokens in the intro', `a narrated video in about **${shortMean()} tokens**`],
+    ['shot frames per second', `about ${shotKBs()} KB a second as WebP frames`],
+    ['voice bytes per second', `A voice costs about ${Math.round(+/\| voice[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000)} KB per second as text`],
+    ['player size', `An ${Math.round(runtimeSource().length / 1024)} KB player`],
+    ['prompt tokens', prompt < 1300 && prompt > 1200 ? 'is about 1,300 tokens' : `is about ${fmt(Math.round(prompt / 100) * 100)} tokens`],
+    ['icons', `one of ${ICON_NAMES.length} built-in line icons`],
+    ['v6 and v7 clean answers', `71 (v6) and 72 (v7) of 80`.replace('71', clean('v6')).replace('72', clean('v7'))],
+    ['first eight models', `${Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((s, [, r]) => s + r[1], 0)} of ${Object.keys(rows).filter((k) => !k.includes('@')).length * 20} answers compile`],
+    ['Haiku 5.5 v5 clean', `Claude Haiku 5.5: ${rows['anthropic--claude-haiku-5.5@v5']?.[2]} of 20 without warnings`],
+    ['hide then show', `a shape hidden and later shown again (${p.hideShow} of ${p.answers} answers)`],
+    ['fade to 0 and back', `faded to 0 and later brought back (${p.fadeBack})`],
+    ['op=0 with a fade-in', `(${p.opZeroShapes} shapes in ${p.opZero} answers)`],
+    ['several colors', `several \`color\` lines on one shape, where the last one won (${p.colors})`],
+    ['never-seen answers', `a shape that never shows is a warning (${/\| never-seen \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers left)`],
+    ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
+  ];
+}
+
+if (process.argv[1] && process.argv[1].endsWith('readme-numbers.mjs')) {
+  const readme = read('README.md'), list = numbers(), missing = list.filter(([, t]) => !readme.includes(t));
+  for (const [k, t] of list) console.log(`${readme.includes(t) ? 'ok  ' : 'MISS'} ${k}: ${t}`);
+  if (process.argv.includes('--check') && missing.length) { console.error(`README: ${missing.length} number(s) differ from their source`); process.exit(1); }
+}

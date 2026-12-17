@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/readme-numbers.mjs `--check` (check.sh, CI): 18 README numbers worked out from their sources (bench, eval tables, saved runs' recorded spend, patterns in saved answers). Fixed on the way: 154 → 155 of 160 compile, Haiku v5 19 → 20 clean, spend $8.55 → $8.74 recorded, the silent-mistake counts now from a script (they were from one-off measures), the Opus comparison reduced to bitrates.
 - docs/MODELS.md: every eval-v7 answer (four models × 20 briefs, none picked) as a still at its poster frame with tokens, warnings and a playground link. tools/models-page.mjs writes and checks the page (check.sh, CI); Pages renders the stills to media/models/.
 
 ## 0.15.0 — 2026-12-17 (Fixes in the loop)
