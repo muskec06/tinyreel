@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-21/02-dropped-note](steps/phase-21/02-dropped-note.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-21/03-phase21-gate](steps/phase-21/03-phase21-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
 
 ## Phases
@@ -45,7 +45,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-build-history](steps/phase-21/01-build-history.md) | done | c32020d |
-| [02-dropped-note](steps/phase-21/02-dropped-note.md) | pending | |
+| [02-dropped-note](steps/phase-21/02-dropped-note.md) | done | HASH |
 | [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -59,6 +59,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-21/02-dropped-note — done (HASH)
+- What exists: bin/tinyreel-mcp.js `dropped()` + per-name last build; note in build result; test in test/mcp.test.js; AGENTS.md step 4; D-055; evals/agent-v6b (one run).
+- Result: Gemini login built tests (4 → 2 → 3 shapes), then the full scene (23 shapes) after the note. Progress/steps re-runs stopped: OpenRouter credit is used up (not judged).
+- Next step will use: bench/AGENT.md, evals/AGENT-V6-NOTES.md for the gate report. Open: more live evals need OpenRouter credit (owner). Left: none.
+
 ### phase-21/01-build-history — done (c32020d)
 - What exists: tools/agent-eval.mjs keeps `reels` and `holds` (`holds()`: shapes, voices, text chars) per build; evals/agent-v6 (18 runs, judged); bench/AGENT.md phase-21 section; evals/AGENT-V6-NOTES.md.
 - Result: 1 large drop in 18 runs (Gemini login: 11 shapes → 1, test scene left at the turn limit), the same brief and model as phase 20's: two runs in all.
@@ -68,8 +73,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: report docs/reports/2026-12-17-phase-20.md, 0.21.0, phase-21 step files (build history, dropped-content note if it pays, gate).
 - Next step will use: tools/agent-eval.mjs (`run()`, `--plain`, `--dir`), tools/agent-judge.mjs, bin/tinyreel-mcp.js build result.
 - Left: none.
-
-### phase-20/02-cover-hint — done (23aeba1)
-- What exists: ai/SYSTEM_PROMPT.md example with icon + `anchor=start` (1,298 tokens, D-054), evals/responses/*@v9 (80, full run instead of five briefs: same cap), evals/NOTES.md "v9", MODELS.md on v9.
-- Result: clean 66 → 71 of 80, covered texts 7 → 5, `anchor=start` 6 → 13 answers.
-- Next step will use: bench/EVAL.md, evals/NOTES.md v9 for the report. Left: none.

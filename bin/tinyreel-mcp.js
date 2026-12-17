@@ -18,6 +18,15 @@ import { selectVoice, readWav } from '../src/node.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 const GUIDE = () => readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
+// what the last build of each file held in this session, so a rebuild that drops most of the scene is named (D-055)
+const lastBuild = new Map();
+/** A line for the build result when a rebuild keeps under two thirds of the shapes or loses every voice, else ''. */
+export function dropped(prev, now, name) {
+  if (!prev) return '';
+  const shapes = now.shapes < prev.shapes * (2 / 3), voices = prev.voices > 0 && now.voices === 0;
+  if (!shapes && !voices) return '';
+  return `since the last build of "${name}": ${prev.shapes} shapes → ${now.shapes}, ${prev.voices} voice line${prev.voices === 1 ? '' : 's'} → ${now.voices}. If that was a test, build the whole scene again before you finish.`;
+}
 const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webp: 'image/webp', gif: 'image/gif' };
 
 const TOOLS = [
@@ -155,6 +164,9 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
       });
       mkdirSync(outDir, { recursive: true });
       writeFileSync(file, r.svg);
+      const ast = parse(args.reel), now = { shapes: ast.objects.length, voices: ast.sounds.filter((x) => x.kind === 'say').length };
+      const drop = dropped(lastBuild.get(file), now, safeName(args.name));
+      lastBuild.set(file, now);
       const s = r.stats, kb = (n) => `${(n / 1024).toFixed(1)} KB`;
       return text([
         `wrote ${file}`,
@@ -163,6 +175,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
         ...(r.warnings.length ? ['warnings:', ...r.warnings] : []),
         ...(voiceTimes(r) ? [voiceTimes(r)] : []),
         ...(r.notes?.length ? ['notes (fixed for you):', ...r.notes] : []),
+        ...(drop ? [drop] : []),
       ].join('\n'));
     } catch (e) { return text(String(e.message), true); }
   }

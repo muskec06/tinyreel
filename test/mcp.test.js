@@ -120,3 +120,16 @@ test('mcp: null arguments are treated as none', async () => {
   assert.equal(r.result.isError, true);
   assert.match(r.result.content[0].text, /missing "reel"/);
 });
+
+test('mcp: a rebuild that drops most shapes or every voice says so', async () => {
+  const { callTool, dropped } = await import('../bin/tinyreel-mcp.js');
+  const dir = mkdtempSync(join(tmpdir(), 'tr-drop-'));
+  try {
+    const full = 'reel 320x180 3s\nrect a 0,0 10x10\nrect b 20,0 10x10\nrect c 40,0 10x10\nsay 0.5s "Hi."';
+    const build = async (reel) => (await callTool('tinyreel_build', { reel, name: 'd', voice: 'none' }, { TINYREEL_OUT: dir })).content[0].text;
+    assert.doesNotMatch(await build(full), /since the last build/);
+    assert.doesNotMatch(await build(full.replace('rect c 40,0 10x10\n', '')), /since the last build/, '3 → 2 shapes keeps two thirds');
+    assert.match(await build('reel 320x180 3s\nrect a 0,0 10x10'), /since the last build of "d": 2 shapes → 1, 1 voice line → 0\. If that was a test, build the whole scene again/);
+    assert.equal(dropped(null, { shapes: 1, voices: 0 }, 'x'), '');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
