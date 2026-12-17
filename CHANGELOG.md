@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.20.0 — 2026-12-17 (Shapes on top of words)
 - Warning: an icon or text that covers part of another text while both show (`icon "x" covers text "msg" … anchor=start after the icon, or move one`). Estimated from the source where shapes rest; 96 % of its pairs are also found by measuring in the browser. Clean saved answers drop where it fires (v8 73 → 66 of 80); README and bench tables follow.
 - tools/overlap-count.mjs: icons and text that cover other text, measured in the browser over each saved scene. 140 pairs in 62 of 752 scenes (8 of 80 v8 answers); of 20 looked at by hand, 17 are mistakes (evals/OVERLAP-NOTES.md).
 

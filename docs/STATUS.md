@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-19/03-phase19-gate](steps/phase-19/03-phase19-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+**Next step:** [phase-20/01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 
 ## Phases
 
@@ -28,15 +28,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 16 | Edits, measured | 3 | done |
 | 17 | Edits that follow through | 3 | done |
 | 18 | Today's prompt, measured | 3 | done |
-| 19 | Shapes on top of words | 3 | active |
-
-## Phase 18 — Today's prompt, measured
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-eval-v8](steps/phase-18/01-eval-v8.md) | done | efd817c |
-| [02-newest-run](steps/phase-18/02-newest-run.md) | done | d2dd48f |
-| [03-phase18-gate](steps/phase-18/03-phase18-gate.md) | done | d4fd634 |
+| 19 | Shapes on top of words | 3 | done |
+| 20 | Covered words, fixed | 3 | active |
 
 ## Phase 19 — Shapes on top of words
 
@@ -44,7 +37,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | ca1b97f |
 | [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | done | 60c88cd |
-| [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | pending | |
+| [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | done | HASH |
+
+## Phase 20 — Covered words, fixed
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | pending | |
+| [02-cover-hint](steps/phase-20/02-cover-hint.md) | pending | |
+| [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -57,6 +58,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-19/03-phase19-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-19.md, 0.20.0, phase-20 step files (agent fix runs, prompt hint if it pays, gate).
+- Next step will use: tools/agent-eval.mjs `--plain` (as evals/agent-v4), bench/AGENT.md, tools/poster-stills.mjs.
+- Left: none.
+
 ### phase-19/02-overlap-warning — done (60c88cd)
 - What exists: src/compile.js `coverText()` (D-053), test, warning kind covers-text in tools/warning-counts.mjs, README sentences checked by readme-numbers (long videos clean, covers-text count).
 - Result: 106 of 110 warned pairs confirmed by the browser count, 76 % of browser pairs found; no example warns. Clean answers: v8 66/80, long 27/30.
@@ -66,9 +72,4 @@ States: pending · partial · done · skipped · deferred
 - What exists: tools/overlap-count.mjs (browser, `--min`, `--json`; boxes per line, typed text after typing), evals/OVERLAP-NOTES.md.
 - Result: 140 pairs in 62/752 scenes, none in examples; 17 of 20 sampled pairs are mistakes (icons at a row's left on centred text, number badges on titles, crossfading labels).
 - Decision: measured in the browser rather than estimated, so it is ground truth for a compiler estimate. Next step will use: the JSON (`--json`) to compare a compiler-side warning against it; src/compile.js `textLines`.
-- Left: none.
-
-### phase-18/03-phase18-gate — done (d4fd634)
-- What exists: report docs/reports/2026-12-17-phase-18.md, 0.19.0, phase-19 step files (overlap count, warning if right, gate).
-- Next step will use: src/compile.js `textLines`, `showing()` and the off-frame warning; tools/poster-stills.mjs; evals/responses*/.
 - Left: none.
