@@ -58,7 +58,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-long-v13](steps/phase-34/01-long-v13.md) | done | 343accf |
-| [02-long-causes](steps/phase-34/02-long-causes.md) | done, no fix | HASH |
+| [02-long-causes](steps/phase-34/02-long-causes.md) | done, no fix | e9b47ab |
 | [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -73,7 +73,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-34/02-long-causes — done, no fix (HASH)
+### phase-34/02-long-causes — done, no fix (e9b47ab)
 - What exists: the long v13 failures sorted (evals/NOTES.md): 7 different one-line slips, none above 3 in all 1,218 saved answers; Qwen's empty answers are its thinking cap (D-064). No compiler change.
 - Next step will use: phase-34 numbers for the report. Left: none.
 
