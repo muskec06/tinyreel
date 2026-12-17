@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.70.0 — 2026-12-17 (Parts as chapters)
 - Parts are chapters: a scene in parts carries its part starts and names (`data-parts` on the root), the player shows a tick per part on its progress bar and PageUp/PageDown jump between parts, and `tinyreel vtt --chapters` (and `tools/render.mjs`, beside each MP4) writes WebVTT chapters. The player grows to about 11 KB.
 
 ## 0.69.0 — 2026-12-17 (Even voices)
