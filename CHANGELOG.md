@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.50.0 — 2026-12-17 (Narration you can hear)
 - `tools/media.mjs` (Pages) reads each MP4's peak level and fails when a scene with voices peaks below −30 dB; media/index.json has `peakDb`.
 
 ## 0.49.0 — 2026-12-17 (One voice per language)
