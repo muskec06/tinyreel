@@ -160,10 +160,37 @@ export function launchNumbers() {
   ];
 }
 
+/** docs/SOUND.md's numbers, from the sound bench files: [what, text]. */
+export function soundNumbers() {
+  const vf = read('bench/VOICE-FIDELITY.md'), sf = read('bench/SFX-FIDELITY.md'), ld = read('bench/LOUDNESS.md'), ds = read('bench/DECODE-SPEED.md');
+  const built = /\| as built[^|]*\| ([\d.]+) dB \| ([\d.]+) dB \| (-\d+) → (-\d+) dBFS \|/.exec(vf), before = /\| before phase 53[^|]*\| [\d.]+ dB \| ([\d.]+) dB \|/.exec(vf);
+  const r16 = /\| 16,000 Hz \| [\d.]+ dB \| ([\d.]+) dB \|/.exec(vf), r22 = /\| 22,050 Hz \| [\d.]+ dB \| ([\d.]+) dB \|/.exec(vf);
+  const first = sf.slice(0, sf.indexOf('## Before')), rows = [...first.matchAll(/^\| ((?:sfx|drums|notes|tone)[^|]*) \| ([\d.]+) dB \| [^|]+ \| ([^|]+) dB \| ([^|]+) dB \|/gm)];
+  const err = rows.map((r) => +r[2]), echo = (n) => rows.find((r) => r[1] === n)[3].trim(), tails = rows.map((r) => r[4].trim()).filter((t) => !t.startsWith('<')).map(Number);
+  const old = sf.slice(sf.indexOf('## Before'), sf.indexOf('## Long')), oecho = (n) => new RegExp(`\\| ${n} \\| [\\d.]+ dB \\| [^|]+ \\| ([^|]+) dB`).exec(old)[1].trim();
+  const voice = /Voice level across scenes: (\S+) … (\S+) dBFS \(spread ([\d.]+) dB/.exec(ld), dec = /\| passwords \| [\d.]+ s \| (\d+) ms \| (\d+) ms \|/.exec(ds), enc = /\| passwords \| [\d.]+ s \| (\d+) ms \| (\d+) ms \| [\d.]+× \| (\d+) ms \|/.exec(ds.slice(ds.indexOf('## Encoding')));
+  const kbs = Math.round(+/\| voice as built[^|]*\| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000);
+  return [
+    ['voice as built', `SNR ${built[1]} dB, band error ${built[2]} dB`],
+    ['voice before phase 53', `band error ${before[1]} dB before phase 53`],
+    ['voice silence', `${built[3]} dBFS in the original, ${built[4]} dBFS decoded`],
+    ['voice rate', `${r16[1]} dB at 16 kHz, ${r22[1]} dB at 22,050 Hz`],
+    ['voice size', `about ${kbs} KB per second`],
+    ['effects band error', `${Math.min(...err).toFixed(2)} to ${Math.max(...err).toFixed(2)} dB (mean ${(err.reduce((a, b) => a + b, 0) / err.length).toFixed(2)} dB) over ${err.length} sounds`],
+    ['effects tail', `${Math.max(...tails).toFixed(1)} dB at most`],
+    ['pre-echo click and snare', `click ${oecho('sfx click')} → ${echo('sfx click')} dB, snare ${oecho('drums s')} → ${echo('drums s')} dB`],
+    ['loudness', `voices play at ${voice[1]} to ${voice[2]} dBFS (spread ${voice[3]} dB)`],
+    ['decode speed', `36 s of sound decodes in ${dec[2]} ms (${dec[1]} ms before 0.62)`],
+    ['encode speed', `its MDCT takes ${enc[2]} ms (${enc[1]} ms before 0.63), the whole encode ${enc[3]} ms`],
+  ];
+}
+
 if (process.argv[1] && process.argv[1].endsWith('readme-numbers.mjs')) {
   const readme = read('README.md'), list = numbers(), missing = list.filter(([, t]) => !readme.includes(t));
   for (const [k, t] of list) console.log(`${readme.includes(t) ? 'ok  ' : 'MISS'} ${k}: ${t}`);
   const launch = launchNumbers().filter(([f, , t]) => !read(join('docs/launch', f)).includes(t));
   for (const [f, k, t] of launch) console.log(`MISS docs/launch/${f} ${k}: ${t}`);
-  if (process.argv.includes('--check') && (missing.length || launch.length)) { console.error(`README: ${missing.length}, docs/launch: ${launch.length} number(s) differ from their source`); process.exit(1); }
+  const sound = existsSync('docs/SOUND.md') ? read('docs/SOUND.md') : '', sm = soundNumbers().filter(([, t]) => !sound.includes(t));
+  for (const [k, t] of sm) console.log(`MISS docs/SOUND.md ${k}: ${t}`);
+  if (process.argv.includes('--check') && (missing.length || launch.length || sm.length)) { console.error(`README: ${missing.length}, docs/launch: ${launch.length}, docs/SOUND.md: ${sm.length} number(s) differ from their source`); process.exit(1); }
 }

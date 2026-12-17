@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs/SOUND.md: what happens to a sound line and how close it is to its source, on one page; its numbers come from the bench files and `tools/readme-numbers.mjs --check` checks them.
 
 ## 0.65.0 — 2026-12-17 (Loudness across scenes)
 - The mix is levelled: every voice plays at −19 dBFS (6 dB spread across the gallery → 2.4 dB), and in a scene with a voice, effects and music play at half level, under it. Fixed: `vol=` was applied twice (`vol=0.5` played at a quarter). Format unchanged.
