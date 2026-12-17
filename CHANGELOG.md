@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.76.0 — 2026-12-17 (What models reach for)
 - tools/reach.mjs (bench/REACH.md): in 1,446 saved model answers, the commands, keys and values tinyreel does not have, and why answers fail. No unknown word comes from two models, so nothing is added (D-080). `duplicate id`, the most common failure, now names the line that has the id and a new name (`e.g. num2`).
 
 ## 0.75.0 — 2026-12-17 (Did you mean)

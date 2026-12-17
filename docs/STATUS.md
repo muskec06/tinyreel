@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-75/02-phase75-gate](steps/phase-75/02-phase75-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74
+**Next step:** [phase-76/01-quick-fix](steps/phase-76/01-quick-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75
 
 ## Phases
 
@@ -84,21 +84,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 72 | Errors that show the fix | 2 | done |
 | 73 | Do examples help repair | 2 | done |
 | 74 | Did you mean | 2 | done |
-| 75 | What models reach for | 2 | active |
-
-## Phase 74 — Did you mean
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-did-you-mean](steps/phase-74/01-did-you-mean.md) | done | 93f9875 |
-| [02-phase74-gate](steps/phase-74/02-phase74-gate.md) | done | 9f1b2cb |
+| 75 | What models reach for | 2 | done |
+| 76 | One-click fix | 2 | active |
 
 ## Phase 75 — What models reach for
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-reach](steps/phase-75/01-reach.md) | done | 5ea466d |
-| [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | pending | |
+| [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | done | HASH |
+
+## Phase 76 — One-click fix
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-quick-fix](steps/phase-76/01-quick-fix.md) | pending | |
+| [02-phase76-gate](steps/phase-76/02-phase76-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -110,6 +111,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-75/02-phase75-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-75.md, 0.76.0, phase-76 step files (one-click fix; gate).
+- Next step will use: `didYouMean` (src/near.js), `problems()` in playground/index.html, the `check` command in bin/tinyreel.js, `typos` in tools/fuzz.mjs. Left: none.
+
 ### phase-75/01-reach — done (5ea466d)
 - What exists: tools/reach.mjs (`answers`, `unknownWords`, `reach`) and bench/REACH.md over 1,446 saved answers from 8 models.
 - Found: unknown keys are rare and each from one model (`spin=`, `delay=`, `suffix=`, `x=`, `y=`, `by=`); the top failure is `duplicate id` (5 answers, 2 models), then x,y pairs and unknown icons.
@@ -119,9 +124,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-74/02-phase74-gate — done (9f1b2cb)
 - What exists: report docs/reports/2026-12-17-phase-74.md, 0.75.0, phase-75 step files (what models reach for; gate).
 - Next step will use: `extractReel` (tools/eval.mjs), `errorKind` (tools/fuzz.mjs), `KEYS`/`VALUES`/`COMMANDS` (src/parse.js), the answer folders under evals/. Left: none.
-
-### phase-74/01-did-you-mean — done (93f9875)
-- What exists: src/near.js (`distance`, `nearest`, `didYouMean`); used for commands, motion ids, `in=`, icons, sfx, waves, eases, `audio=`, part transitions. `KEYS` and `VALUES` in src/parse.js: unknown `key=` and bad anchor/cap/join/sub values are lint warnings.
-- Fuzz typos (tools/fuzz.mjs `typos`): 1,021 of 1,140 (90 %) name the meant word; 0 crash, 0 hang. New warnings over 1,417 saved scenes: 8, all real mistakes.
-- Decision: no guess for words under 3 letters (`y=` is as near `r` as anything). fix-eval sample frozen in evals/fix/sample.json.
-- Run: `node tools/fuzz.mjs --write`. Left: none.
