@@ -96,7 +96,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-every-word](steps/phase-79/01-every-word.md) | done | 68f90ce |
-| [02-phase79-gate](steps/phase-79/02-phase79-gate.md) | done | HASH |
+| [02-phase79-gate](steps/phase-79/02-phase79-gate.md) | done | 0c45c61 |
 
 ## Phase 80 — Playground fixes you can undo
 
@@ -115,7 +115,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-79/02-phase79-gate — done (HASH)
+### phase-79/02-phase79-gate — done (0c45c61)
 - What exists: report docs/reports/2026-12-17-phase-79.md, 0.80.0, phase-80 step files (playground fixes you can undo; gate).
 - Next step will use: `problems()` and the fix button in playground/index.html, `quickFix`, tools/playground-still.mjs. Left: none.
 
