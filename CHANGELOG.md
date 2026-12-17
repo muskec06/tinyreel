@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Voices with sharp peaks reach the common level: a look-ahead peak limiter brings down only the peaks that would clip at −19 dBFS before a voice is encoded (bench/VOICE-PEAKS.md: band error unchanged, SNR −0.1 dB on the lines it touches). Voice level across the gallery: 0.7 dB spread, from 2.4. The gallery is re-voiced.
 
 ## 0.68.0 — 2026-12-17 (The first screen, sound)
 - README overview and the launch posts say what the sound is now (22,050 Hz voices close to their original, short windows for attacks, one level for every voice) and link the listening page; reddit-webdev had stale file sizes (30–75 KB, now 80–160 KB) and decoder length. These numbers are checked by tools/readme-numbers.mjs.

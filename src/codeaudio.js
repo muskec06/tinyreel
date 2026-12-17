@@ -84,6 +84,27 @@ export function activeLevel(x, w) {
 }
 
 /**
+ * A copy of x whose peaks would pass ceilDb once x is brought to targetDb (activeLevel) come down; the rest is
+ * untouched. Look-ahead gain: the gain each sample needs, its minimum over the next 1 ms, a 1 ms ramp down before a
+ * peak and a 50 ms recovery after it. Returns x itself when no peak needs it.
+ */
+export function limitPeaks(x, sr, targetDb, ceilDb = -1.5) {
+  const level = activeLevel(x, Math.round(sr * 0.023));
+  if (level == null) return x;
+  const c = Math.pow(10, (ceilDb - (targetDb - level)) / 20), n = x.length, L = Math.max(1, Math.round(sr * 0.001));
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(x[i]));
+  if (peak <= c) return x;
+  const need = new Float64Array(n), g = new Float64Array(n);
+  for (let i = 0; i < n; i++) need[i] = Math.min(1, c / (Math.abs(x[i]) + 1e-12));
+  for (let i = 0; i < n; i++) { let m = need[i]; for (let j = i + 1; j <= i + L && j < n; j++) m = Math.min(m, need[j]); g[i] = m; }
+  const rel = 1 - Math.exp(-1 / (0.05 * sr)), att = 1 - Math.exp(-1 / (0.001 * sr));
+  for (let i = 1; i < n; i++) g[i] = Math.min(g[i], g[i - 1] + (1 - g[i - 1]) * rel);
+  for (let i = n - 2; i >= 0; i--) g[i] = Math.min(g[i], g[i + 1] + (1 - g[i + 1]) * att);
+  return Float32Array.from(x, (v, i) => v * g[i]);
+}
+
+/**
  * Encode mono PCM (at the track's rate, about -1..1) into a track model.
  * opts: preset (small|speech|music) or kMax (coefficients per frame), relDb (selection floor below
  * the frame peak), floorDb (silence gate).

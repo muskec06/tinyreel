@@ -11,7 +11,8 @@
 //   TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx node tools/voice-fidelity.mjs [--write] [--wav out/listen]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SR, SR_SMALL, HOP as M, VOICE, mdct, encodeTrack, decodeModel, trackToXml } from '../src/index.js';
+import { SR, SR_SMALL, HOP as M, VOICE, mdct, encodeTrack, decodeModel, trackToXml, limitPeaks } from '../src/index.js';
+import { VOICE_DB } from '../src/compile.js';
 import { writeWav, resample } from '../src/node.js';
 import { fresh, SCENES } from './speech-sweep.mjs';
 import { bandError } from './quality.mjs';
@@ -68,9 +69,10 @@ export const VARIANTS = [
   ['before phase 53 (noise level every 4 frames)', (x) => encodeTrack(x, { preset: 'speech' })],
   ['speech preset, noise bands off', (x) => ({ ...encodeTrack(x, { preset: 'speech' }), bands: [] })],
   ['speech preset, noise level every frame', (x) => encodeTrack(x, { preset: 'speech', knot: 1 })],
-  ['as built: 64 coefficients, -45 dB, noise every frame', (x) => encodeTrack(x, VOICE)],
+  ['before phase 68: 64 coefficients, -45 dB, noise every frame, no peak limiter', (x) => encodeTrack(x, VOICE)],
   ['music preset (48 coefficients)', (x) => encodeTrack(x, { preset: 'music' })],
   ['96 coefficients, -50 dB, noise every frame', (x) => encodeTrack(x, { kMax: 96, relDb: -50, knot: 1 })],
+  ['as built: the same, peaks limited for VOICE_DB first (D-078)', (x) => encodeTrack(limitPeaks(x, SR, VOICE_DB), VOICE)],
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -84,7 +86,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const [name, enc] of VARIANTS) {
     const r = voices.map((x, i) => {
       const y = decode(enc(x), x.length);
-      if (wavDir && i === 0) writeWav(join(wavDir, `${SCENES[0]}-${['before', 'no-noise', 'knot1', 'as-built', 'music', 'k96'][VARIANTS.findIndex(([n]) => n === name)]}.wav`), y);
+      if (wavDir && i === 0) writeWav(join(wavDir, `${SCENES[0]}-${['before', 'no-noise', 'knot1', 'as-built', 'music', 'k96', 'limited'][VARIANTS.findIndex(([n]) => n === name)]}.wav`), y);
       return compare(x, y);
     });
     const m = (f) => r.reduce((p, q) => p + f(q), 0) / r.length;

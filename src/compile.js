@@ -5,7 +5,7 @@
 // timeline, subtitles, <audio-code> sound tracks and the player runtime.
 
 import { parse, num, pair, span } from './parse.js';
-import { SR, SR_SMALL, HOP, PRESETS, VOICE, HITS, encodeTrack, trackToXml, xmlToModel, decodeModel, activeLevel } from './codeaudio.js';
+import { SR, SR_SMALL, HOP, PRESETS, VOICE, HITS, encodeTrack, trackToXml, xmlToModel, decodeModel, activeLevel, limitPeaks } from './codeaudio.js';
 import { sfx, tone, notes, chord, drums, noteHz, atRate } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
@@ -539,7 +539,8 @@ async function soundPcm(s, opts, warnings, sr) {
   if (s.kind === 'say') {
     const pcm = opts.voice ? await opts.voice(a[0], { voice: kw.voice ?? opts.defaultVoice ?? 'en-us', rate: kw.rate ?? 150, sr }) : null;
     if (!pcm) warnings.push(`line ${ln}: no voice engine; subtitle timed by estimate, voice left to the player`);
-    return pcm;
+    // peaks that would clip at VOICE_DB come down first, so every voice can reach it (bench/VOICE-PEAKS.md, D-078)
+    return pcm && limitPeaks(pcm, sr, VOICE_DB);
   }
   if (!opts.clip) throw new Error(`line ${ln}: clip needs a file loader (CLI or playground drop)`);
   return opts.clip(a[0], { sr });

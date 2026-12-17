@@ -83,3 +83,14 @@ test('the fast MDCT (fold + DCT-IV through an FFT) matches the plain sum, long a
     assert.ok(e < 1e-9 * top, `M=${M}: ${e} of ${top}`);
   }
 });
+
+test('limitPeaks: only a peak that would clip at the target level comes down, over about a millisecond', async () => {
+  const { limitPeaks, activeLevel } = await import('../src/index.js');
+  const x = Float32Array.from({ length: SR }, (_, i) => 0.1 * Math.sin((2 * Math.PI * 200 * i) / SR));
+  assert.equal(limitPeaks(x, SR, -19), x, 'a sine has no peak to bring down');
+  x[11025] = 0.9;
+  const lv = activeLevel(x, 507), y = limitPeaks(x, SR, -19), c = Math.pow(10, (-1.5 - (-19 - lv)) / 20);
+  assert.ok(Math.abs(y[11025]) <= c + 1e-6 && Math.abs(y[11025]) > 0.9 * c, `peak ${y[11025]} against ${c}`);
+  assert.ok(Math.abs(y[11025 - 200] - x[11025 - 200]) < 1e-4, '9 ms before the peak is as it was (within 0.01 dB)');
+  assert.ok(Math.abs(y[11025 + 11000] - x[11025 + 11000]) < 1e-4, 'recovered 0.5 s after (50 ms recovery)');
+});

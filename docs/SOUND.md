@@ -23,10 +23,10 @@ drum and note line in your browser, encodes it as the compiler does, and plays i
 
 ## How close
 
-**Voices** against a fresh Piper original ([bench/VOICE-FIDELITY.md](../bench/VOICE-FIDELITY.md)): SNR 12.6 dB, band error 2.55 dB,
-against band error 5.22 dB before phase 53. Band error is the mean difference of the spectrum in 32 bands, in dB:
-lower is closer. Nothing is added in silences: -182 dBFS in the original, -132 dBFS decoded. The sample rate matters
-most: the same voices have a band error of 15.37 dB at 16 kHz, 2.56 dB at 22,050 Hz, because Piper speaks up to 11 kHz
+**Voices** against a fresh Piper original ([bench/VOICE-FIDELITY.md](../bench/VOICE-FIDELITY.md)): SNR 12.3 dB, band error 2.54 dB,
+against band error 5.29 dB before phase 53. Band error is the mean difference of the spectrum in 32 bands, in dB:
+lower is closer. Nothing is added in silences: -177 dBFS in the original, -128 dBFS decoded. The sample rate matters
+most: the same voices have a band error of 15.27 dB at 16 kHz, 2.54 dB at 22,050 Hz, because Piper speaks up to 11 kHz
 and the `s` and `t` sounds live there.
 
 **Effects and music** against their synth ([bench/SFX-FIDELITY.md](../bench/SFX-FIDELITY.md)): band error 0.30 to 3.13 dB (mean 1.53 dB) over 17 sounds.
@@ -39,9 +39,10 @@ for every hit, for example click -9.4 → -24.0 dB, snare -8.7 → -25.3 dB (the
 onset, against the hit). The fifth explainer scene, [explain-attacks](gallery/explain-attacks.svg), draws
 both from the coded data.
 
-**Loudness** ([bench/LOUDNESS.md](../bench/LOUDNESS.md)): across the gallery, voices play at -21.3 to -18.9 dBFS (spread 2.4 dB);
-what is left of the spread is two voices whose peaks would clip if raised. Effects and music sit under the voice
-in every scene that has one.
+**Loudness** ([bench/LOUDNESS.md](../bench/LOUDNESS.md)): across the gallery, voices play at -19.5 to -18.9 dBFS (spread 0.7 dB);
+a voice whose peaks would clip at that level has them brought down over about a millisecond first, which costs
+no band error ([bench/VOICE-PEAKS.md](../bench/VOICE-PEAKS.md)). Effects and music sit under the voice in every
+scene that has one.
 
 ## What it costs
 
