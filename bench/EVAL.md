@@ -217,8 +217,9 @@ Gemini 3.8 Flash 3 / 1 (6 / 4), Qwen 3.8 Flash 2 / 2 (1 / 1).
 ## Repair (v13, phase-35/01)
 `node tools/repair-eval.mjs`: every v13 answer (short and long) that failed or warned went back once to the same
 model with its `tinyreel check` messages, $0.18 (bench/REPAIR.md). 11 sent back (5 failed, 6 warned): all 11 now
-compile and 9 have no warning. Claude Haiku 3 of 3 clean, GPT-6.2 Sol 2 of 2, Gemini 3.8 Flash 4 of 6: its two left
-are texts that cover others in long scenes, where the fix moved the warning to another pair. The 6 empty Qwen answers
+compile and 9 have no warning. Claude Haiku 3 of 3 clean, GPT-6.2 Sol 2 of 2, Gemini 3.8 Flash 4 of 6: in the tutorial one of two
+covered-text warnings is left; in the sales scene the error (`trend=` on a line chart) is gone and a covered text,
+which the error had hidden, now shows. The 6 empty Qwen answers
 had nothing to send back.
 
 ## First problem per answer
