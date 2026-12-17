@@ -3,9 +3,16 @@
 //
 // .reel parser: one command per line, "#" comments. Errors are "line N: ...".
 
+import { didYouMean } from './near.js';
+
 export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart'];
 export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type', 'count'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
+export const COMMANDS = ['reel', 'part', ...SHAPES, ...MOTIONS, ...SOUNDS, 'sub'];
+/** Keys whose value is one of a few words: another value is a lint warning (the drawing falls back to the default). */
+export const VALUES = { anchor: ['start', 'middle', 'end'], cap: ['butt', 'round', 'square'], join: ['miter', 'round', 'bevel'], sub: ['dark', 'light', 'words'] };
+/** Every key= the compiler reads; others (except the scene's languages) are a lint warning. */
+export const KEYS = ['anchor', 'at', 'audio', 'axis', 'bg', 'bpm', 'cap', 'cursor', 'dash', 'ease', 'fill', 'fit', 'font', 'from', 'in', 'join', 'labels', 'lang', 'langs', 'lh', 'loop', 'min', 'nosub', 'op', 'origin', 'period', 'pop', 'poster', 'prop', 'r', 'rate', 'size', 'stagger', 'step', 'stroke', 'sub', 'title', 'to', 'trend', 'values', 'voice', 'vol', 'wave', 'weight', 'width'];
 /** One line that compiles, per command: error messages show it as the expected form. */
 export const EXAMPLE = {
   rect: 'rect box 20,20 120x60 fill=#38bdf8', circle: 'circle dot 160,90 20 fill=#f43f5e', ellipse: 'ellipse e 160,90 60,30',
@@ -126,6 +133,10 @@ export function parse(src) {
     if (!line) return;
     const toks = tokenize(line, ln), cmd = toks[0].val, pos = [], kw = {};
     for (const t of toks.slice(1)) (t.key ? (kw[t.key] = t.val) : pos.push(t.val));
+    for (const k of Object.keys(kw)) if (!KEYS.includes(k) && !(scene?.langs ?? []).includes(k) && k !== (scene?.lang ?? 'en') && !(cmd === 'reel' && /^[a-z]{2}$/.test(k)))
+      warnings.push(`line ${ln}: unknown key ${k}= (ignored)${didYouMean(k, KEYS)}`);
+    for (const [k, ok] of Object.entries(VALUES)) for (const v of kw[k] === undefined ? [] : String(kw[k]).split(k === 'sub' ? ',' : /$^/))
+      if (!ok.includes(v)) warnings.push(`line ${ln}: ${k}=${v} is not one of ${ok.join(', ')} (ignored)${didYouMean(v, ok)}`);
     const need = (n, usage) => { if (pos.length < n) throw new Error(`line ${ln}: ${cmd} needs ${usage}${EXAMPLE[cmd] ? `, e.g. ${EXAMPLE[cmd]}` : ''}`); };
     if (cmd === 'reel') {
       need(2, 'WxH and a duration, e.g. reel 640x360 6s');
@@ -134,7 +145,7 @@ export function parse(src) {
       scene = { w, h, dur: pos[1] === 'auto' ? 'auto' : num(pos[1], ln, 'duration'), bg: kw.bg ?? '#0e1726', font: kw.font ?? 'system-ui, sans-serif', poster: kw.poster !== undefined ? num(kw.poster, ln) : null, sub: String(kw.sub ?? '').split(',').includes('dark') ? 'dark' : 'light', words: String(kw.sub ?? '').split(',').includes('words'), audio: kw.audio ?? 'speech', lang: kw.lang ?? 'en', langs: kw.langs ? String(kw.langs).split(',') : [], title: kw.title ?? null, ln };
     } else if (cmd === 'part') {
       need(1, 'a length, e.g. part 8s intro');
-      if (kw.in !== undefined && !TRANSITIONS.includes(kw.in)) throw new Error(`line ${ln}: part in=${kw.in}: use ${TRANSITIONS.join(', ')}`);
+      if (kw.in !== undefined && !TRANSITIONS.includes(kw.in)) throw new Error(`line ${ln}: part in=${kw.in}${didYouMean(kw.in, TRANSITIONS)}: use ${TRANSITIONS.join(', ')}`);
       closePart();
       const t0 = part ? r6(part.t0 + part.len) : 0;
       part = { t0, len: num(pos[0], ln, 'length'), name: pos[1] ?? `${parts.length + 1}`, ln, ids: [], tops: [], in: kw.in };
@@ -152,7 +163,7 @@ export function parse(src) {
       }
       alias.set(u, id); owner.set(id, part); ids.add(id);
       if (kw.in) kw.in = alias.get(kw.in) ?? kw.in;
-      if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object`);
+      if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object${didYouMean(kw.in, [...ids].filter((i) => !i.startsWith('_')))}`);
       if (part) { part.ids.push(id); if (!kw.in) part.tops.push(id); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
       objects.push({ kind: cmd, id, args: pos.slice(1), kw, ln });
       if (cmd === 'chart') for (const c of chartParts(id, pos.slice(1), kw, ln)) {
@@ -187,7 +198,7 @@ export function parse(src) {
       const [t0, t1] = span(shift(pos[0], ln), ln);
       subs.push({ t0, t1, text: pos[1], kw, ln });
     } else {
-      throw new Error(`line ${ln}: unknown command "${cmd}"`);
+      throw new Error(`line ${ln}: unknown command "${cmd}"${didYouMean(cmd, COMMANDS)}`);
     }
   });
   if (!scene) throw new Error('line 1: a scene must start with "reel WxH duration"');
@@ -202,6 +213,6 @@ export function parse(src) {
     if (p.t0 > 0) motions.push({ kind: 'show', id, args: [`${p.t0}s`], kw: {}, ln: p.ln, part: true });
     if (p !== parts.at(-1) || p.t0 + p.len < scene.dur - 1e-6) motions.push({ kind: 'hide', id, args: [`${r6(p.t0 + p.len)}s`], kw: {}, ln: p.ln, part: true });
   }
-  for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}": write the shape first, e.g. rect ${/^[A-Za-z_][\w-]*$/.test(m.id) ? m.id : 'box'} 20,20 120x60${ids.size ? ` (ids so far: ${[...ids].filter((i) => !i.startsWith('_')).slice(0, 8).join(', ')})` : ''}`);
+  for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}"${didYouMean(m.id, [...ids].filter((i) => !i.startsWith('_')))}${didYouMean(m.id, [...ids].filter((i) => !i.startsWith('_'))) ? ' Or' : ':'} write the shape first, e.g. rect ${/^[A-Za-z_][\w-]*$/.test(m.id) ? m.id : 'box'} 20,20 120x60${ids.size ? ` (ids so far: ${[...ids].filter((i) => !i.startsWith('_')).slice(0, 8).join(', ')})` : ''}`);
   return { scene, objects, motions, sounds, subs, parts, warnings };
 }

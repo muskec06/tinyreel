@@ -9,6 +9,7 @@ import { SR, SR_SMALL, HOP, PRESETS, VOICE, HITS, encodeTrack, trackToXml, xmlTo
 import { sfx, tone, notes, chord, drums, noteHz, atRate } from './synth.js';
 import { runtimeSource } from './runtime.js';
 import { ICONS, ICON_NAMES } from './icons.js';
+import { didYouMean } from './near.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const EASE = { linear: 'linear', in: 'cubic-bezier(.55,0,.9,.3)', out: 'cubic-bezier(.2,.8,.2,1)', inout: 'cubic-bezier(.65,0,.35,1)', back: 'cubic-bezier(.34,1.56,.64,1)' };
@@ -265,7 +266,7 @@ function shape(o, extra) {
     }
     case 'icon': {
       const [X, Y] = pair(a[0], ln), d = ICONS[a[1]], sz = num(kw.size ?? 48, ln);
-      if (!d) throw new Error(`line ${ln}: unknown icon "${a[1]}" (${ICON_NAMES.join(' ')})`);
+      if (!d) throw new Error(`line ${ln}: unknown icon "${a[1]}"${didYouMean(a[1], ICON_NAMES)} (${ICON_NAMES.join(' ')})`);
       return `<g transform="translate(${+(X - sz / 2).toFixed(2)},${+(Y - sz / 2).toFixed(2)}) scale(${+(sz / 24).toFixed(4)})"${kw.op ? ` opacity="${kw.op}"` : ''}><path d="${d}" fill="${esc(kw.fill ?? 'none')}" stroke="${esc(kw.stroke ?? '#ffffff')}" stroke-width="${kw.width ?? 2}" stroke-linecap="round" stroke-linejoin="round"${x}/></g>`;
     }
     case 'image': {
@@ -315,7 +316,7 @@ const levelOf = level;
 
 function motionCss(m, name, D, obj = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
-  if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}" (${Object.keys(EASE).join(', ')})`);
+  if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}"${didYouMean(kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
   const at = () => num(a[0], ln, 'time');
   switch (m.kind) {
     case 'move': {
@@ -366,7 +367,7 @@ function opacityChains(ast, warnings) {
       const { args: a, ln, kw } = m, fade = m.kind === 'fade';
       const [t0, t1] = fade ? when(a[0], ln) : ((t) => [t, t + 0.001])(num(a[0], ln, 'time'));
       const ease = fade ? EASE[kw.ease ?? 'linear'] : 'linear';
-      if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}" (${Object.keys(EASE).join(', ')})`);
+      if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}"${didYouMean(kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
       // a fade with one value, show and hide go from wherever the shape is; a fade with "a..b" (or none: 0..1) names its start
       const named = fade && (a[1] === undefined || String(a[1]).includes('..'));
       const [v0, v1] = fade ? level(a[1], ln) : m.kind === 'show' ? [0, 1] : [1, 0];
@@ -406,7 +407,7 @@ function colorChain(list, obj, warnings) {
     const c = String(a[1] ?? '').includes('>') || !prev ? String(a[1] ?? '').split('>') : [prev, String(a[1])];
     if (c.length !== 2 || !c[1]) throw new Error(`line ${ln}: color needs "#from>#to"${prev ? '' : ` (or give "${m.id}" a ${prop}= to start from)`}`);
     const ease = EASE[m.kw.ease ?? 'linear'];
-    if (!ease) throw new Error(`line ${ln}: unknown ease "${m.kw.ease}" (${Object.keys(EASE).join(', ')})`);
+    if (!ease) throw new Error(`line ${ln}: unknown ease "${m.kw.ease}"${didYouMean(m.kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
     if (t[0] < end - 1e-6) warnings.push(`line ${ln}: this color starts at ${t[0]}s while line ${endLn} is still changing "${m.id}" until ${end}s; start it later`);
     pts.push([Math.max(t[0], end), c[0], ease], [Math.max(t[1], end), c[1]]);
     prev = c[1]; end = Math.max(t[1], end); endLn = ln;
@@ -683,7 +684,7 @@ async function compileOnce(src, opts = {}) {
   const tracks = [], subs = ast.subs.map((s) => ({ ...s }));
   let soundBytes = 0;
   const dv = opts.defaultVoice ?? 'en-us', voices = [];
-  if (!PRESETS[S.audio]) throw new Error(`line ${S.ln}: unknown audio="${S.audio}" (${Object.keys(PRESETS).join(', ')})`);
+  if (!PRESETS[S.audio]) throw new Error(`line ${S.ln}: unknown audio="${S.audio}"${didYouMean(S.audio, Object.keys(PRESETS))} (${Object.keys(PRESETS).join(', ')})`);
   const sr = opts.sr ?? (S.audio === 'small' ? SR_SMALL : SR); // small keeps 16 kHz: fewer frames a second
   if (!Number.isInteger(sr) || sr < 8000 || sr > 48000) throw new Error(`sample rate ${sr}: use a whole number of Hz from 8000 to 48000`);
   const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them

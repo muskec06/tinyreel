@@ -37,8 +37,16 @@ catch (e) { console.log(\`\${e.constructor.name}: \${e.message}\`); }`;
   };
 }
 
-/** Every broken scene that fails with a line error whose message changed, then a fixed pick spread over kinds. */
+/** The sample as sent by --live, frozen in evals/fix/sample.json (later message changes must not move it); else built. */
 export async function sample(size = SIZE) {
+  const f = 'evals/fix/sample.json';
+  if (!existsSync(f)) return build(size);
+  const { scenes, items } = JSON.parse(readFileSync(f, 'utf8'));
+  return items.map((c) => ({ ...c, orig: scenes[c.name], src: scenes[c.name].split('\n').map((l, i) => (i === c.line ? c.broken : l)).join('\n') }));
+}
+
+/** Every broken scene that fails with a line error whose message changed, then a fixed pick spread over kinds. */
+export async function build(size = SIZE) {
   const old = oldCompiler(), all = [];
   for (const name of SCENES) {
     const src = readFileSync(`examples/${name}.reel`, 'utf8'), lines = src.split('\n');
@@ -73,7 +81,9 @@ const ask = (c, msg) => `This .reel scene fails to compile.\n\n\`\`\`reel\n${c.s
 async function live(maxUsd) {
   const system = readFileSync('ai/SYSTEM_PROMPT.md', 'utf8'), key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
   let spent = 0;
-  for (const c of await sample()) for (const [ver, msg] of [['old', c.then], ['new', c.now]]) {
+  const picked = await sample();
+  if (!existsSync('evals/fix/sample.json')) { mkdirSync('evals/fix', { recursive: true }); writeFileSync('evals/fix/sample.json', JSON.stringify({ scenes: Object.fromEntries(picked.map((c) => [c.name, c.orig])), items: picked.map(({ id, name, line, what, then, now, kind, src }) => ({ id, name, line, what, then, now, kind, broken: src.split('\n')[line] })) }, null, 1) + '\n'); }
+  for (const c of picked) for (const [ver, msg] of [['old', c.then], ['new', c.now]]) {
     const dir = join('evals/fix', ver), f = join(dir, `${c.id}.txt`), uf = join(dir, 'usage.json');
     if (existsSync(f)) continue;
     if (spent >= maxUsd) { console.error(`spend limit $${maxUsd} reached`); return; }

@@ -184,3 +184,24 @@ test('every example an error shows is a line that parses and compiles', async ()
   await assert.rejects(compile('reel 320x180 4s\ncircle dot 160 20\n'), /e\.g\. 120,80/);
   assert.throws(() => parse('reel 320x180 4s\ntext t 1,2 "Hi\n'), /unclosed quote: .*e\.g\./);
 });
+
+test('did you mean: typos name the nearest known word, nothing when none is close', async () => {
+  const { nearest, distance } = await import('../src/near.js');
+  const { compile } = await import('../src/index.js');
+  assert.equal(distance('bxo', 'box'), 1);
+  assert.equal(nearest('rcet', ['rect', 'circle']), 'rect');
+  assert.equal(nearest('zzzz', ['rect', 'circle']), null);
+  assert.equal(nearest('y', ['r', 'op']), null); // too short to guess
+  const R = 'reel 320x180 4s\n';
+  assert.throws(() => parse(`${R}rcet box 1,1 2x2\n`), /unknown command "rcet"; did you mean "rect"\?/);
+  assert.throws(() => parse(`${R}rect box 1,1 2x2\nfade bxo 0s..1s\n`), /no object "bxo"; did you mean "box"\? Or write the shape first/);
+  assert.throws(() => parse(`${R}rect box 1,1 2x2\ncircle c 1,1 2 in=bxo\n`), /in=bxo must name an earlier object; did you mean "box"\?/);
+  const w = parse(`${R}rect box 1,1 2x2 fil=#fff\ntext t 9,9 "a" anchor=satrt\n`).warnings;
+  assert.ok(w.some((x) => /line 2: unknown key fil= \(ignored\); did you mean "fill"\?/.test(x)), w.join('\n'));
+  assert.ok(w.some((x) => /line 3: anchor=satrt is not one of start, middle, end \(ignored\); did you mean "start"\?/.test(x)), w.join('\n'));
+  assert.ok(!parse(`reel 320x180 4s langs=tr\ntext t 9,9 "a" tr="b"\nsay 1s "Hi" tr="Selam"\n`).warnings.some((x) => /unknown key/.test(x)));
+  await assert.rejects(compile(`${R}icon i 9,9 strr\n`), /unknown icon "strr"; did you mean "star"\?/);
+  await assert.rejects(compile(`${R}rect box 1,1 2x2\nfade box 0s..1s ease=otu\n`), /did you mean "out"\?/);
+  await assert.rejects(compile(`${R}sfx 1s clikc\n`), /unknown sfx "clikc"; did you mean "click"\?/);
+  await assert.rejects(compile(`${R}tone 1s C4 0.5s wave=sien\n`), /did you mean "sine"\?/);
+});

@@ -4,6 +4,7 @@
 // Procedural sounds: named effects and musical notes, rendered at SR (or the rate atRate sets).
 
 import { SR as SR0 } from './codeaudio.js';
+import { didYouMean } from './near.js';
 
 let SR = SR0;
 /** Run f with the synths rendering at `rate` Hz (they are synchronous, so the rate cannot leak). */
@@ -34,7 +35,7 @@ const WAVES = {
 /** One note with a short attack and exponential release. */
 export function tone(hz, dur, wave = 'sine', vol = 0.5) {
   const f = WAVES[wave];
-  if (!f) throw new Error(`unknown wave "${wave}" (${Object.keys(WAVES).join(', ')})`);
+  if (!f) throw new Error(`unknown wave "${wave}"${didYouMean(wave, Object.keys(WAVES))} (${Object.keys(WAVES).join(', ')})`);
   const n = Math.round((dur + 0.25) * SR), out = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const t = i / SR, env = Math.min(1, t / 0.01) * (t < dur ? 1 : Math.exp(-(t - dur) * 18)) * Math.exp(-t * 1.5);
@@ -98,6 +99,6 @@ function mixAt(parts) {
 
 export function sfx(name) {
   const f = SFX[name];
-  if (!f) throw new Error(`unknown sfx "${name}" (${SFX_NAMES.join(', ')})`);
+  if (!f) throw new Error(`unknown sfx "${name}"${didYouMean(name, SFX_NAMES)} (${SFX_NAMES.join(', ')})`);
   return f();
 }

@@ -1,0 +1,313 @@
+{
+ "note": "The 30 broken scenes sent by --live (phase 73), frozen so later message changes do not move the sample.",
+ "scenes": {
+  "hello": "# A board wakes up and says hello. Picture, motion, subtitles and voice: one file.\nreel 640x360 8.2s bg=#0e1726 poster=2.4\n\ntext title   320,58 \"tinyreel\" size=34 weight=600 fill=#e8eef7\ntext tagline 320,86 \"picture \u00b7 motion \u00b7 subtitles \u00b7 sound \u2014 one file\" size=14 fill=#8fa3bf\nrect board   200,140 240x120 r=10 fill=#14664a stroke=#1f8a63 width=2\npath pinsTop \"M214 140 H426\" in=board stroke=#c9a227 width=10 dash=4,8\npath pinsBot \"M214 260 H426\" in=board stroke=#c9a227 width=10 dash=4,8\nrect chip    270,168 84x64 r=4 in=board fill=#1c1f24\ntext chipLbl 312,205 \"MCU\" in=board size=13 fill=#7d8794\ncircle led   410,166 8 in=board fill=#3a3f46\npath wave1   \"M462 186 A18 18 0 0 1 462 214\" stroke=#3cff9a width=3 cap=round fill=none\npath wave2   \"M474 176 A32 32 0 0 1 474 224\" stroke=#3cff9a width=3 cap=round fill=none\npath wave3   \"M486 166 A46 46 0 0 1 486 234\" stroke=#3cff9a width=3 cap=round fill=none\n\nfade  title   0.1s..0.8s\nfade  tagline 0.5s..1.2s\nmove  board   0s..0.9s from=0,70\nfade  board   0s..0.6s\ncolor led     1.4s #3a3f46>#3cff9a\nshow  wave1   1.5s\nshow  wave2   1.7s\nshow  wave3   1.9s\npulse wave1   1.5s..8.2s period=1.2s\npulse wave2   1.7s..8.2s period=1.2s\npulse wave3   1.9s..8.2s period=1.2s\n\nsfx 1.4s chime\nsay 0.4s \"Hello. This little scene is a single SVG file.\"\nsay 4.0s \"Picture, motion, subtitles, and voice. All of it is code.\"\n",
+  "countdown": "# A countdown in one line: `count \u2026 pop` pops each digit in on its beat; the last voice follows the one before with `say +`.\nreel 640x360 6s bg=#0b1020 poster=4.6 sub=words audio=speech\n\ntext  cap  320,70 \"Release goes live in\" size=20 fill=#94a3b8\ncircle ring 320,190 74 fill=none stroke=#38bdf8 width=6\ntext  n    320,214 \"3\" size=72 weight=800 fill=#f8fafc\ncircle glow 320,190 74 fill=#22c55e\nicon  live 320,190 globe size=64 stroke=#04140a\ntext  done 320,312 \"Live everywhere\" size=26 weight=700 fill=#4ade80\n\nfade  cap  0s..0.4s\ndraw  ring 0s..3.4s\ncount n    0.4s..3.4s 3..1 pop\npulse ring 0.4s..3.4s period=1s min=0.7\nhide  n    3.4s\nhide  cap  3.4s\nfade  glow 3.4s..3.7s\nscale glow 3.4s..3.8s 0.4..1 ease=back\nfade  live 3.6s..3.9s\nfade  done 3.8s..4.2s\nmove  done 3.8s..4.2s to=0,-8\n\ntone 0.4s A4 0.12 wave=sine vol=0.5\ntone 1.4s A4 0.12 wave=sine vol=0.5\ntone 2.4s A4 0.12 wave=sine vol=0.5\nnotes 3.4s C5+E5+G5,C6 0.25 wave=bell vol=0.6\nsay 0.4s \"Three.\"\nsay 1.4s \"Two.\"\nsay 2.4s \"One.\"\nsay +0.5s \"And it is live.\"\n",
+  "jingle": "# Music without a voice: a melody, a chord, a drum beat and an equalizer that follows them.\nreel 640x360 5s bg=#120d24 poster=2.2 audio=music\n\ntext title 300,72 \"build passed\" size=30 weight=700 fill=#f4f0ff\ntext sub   300,100 \"written as notes, not samples\" size=14 fill=#a99ad6\nrect b1 196,140 28x150 r=6 fill=#7c5cff\nrect b2 240,140 28x150 r=6 fill=#9a7bff\nrect b3 284,140 28x150 r=6 fill=#b49bff\nrect b4 328,140 28x150 r=6 fill=#ff7ad9\nrect b5 372,140 28x150 r=6 fill=#ff9ae4\nrect b6 416,140 28x150 r=6 fill=#ffc2ef\ncircle done 520,82 22 fill=#3cff9a\npath tick \"M510 83 l7 7 l14 -15\" stroke=#0b2a1a width=5 cap=round join=round fill=none\n\nfade  title 0s..0.5s\nfade  sub   0.3s..0.8s\nscale b1 0.2s..0.5s 0.05..1 axis=y origin=210,290 ease=back\nscale b2 0.4s..0.7s 0.05..0.7 axis=y origin=254,290 ease=back\nscale b3 0.6s..0.9s 0.05..0.85 axis=y origin=298,290 ease=back\nscale b4 0.8s..1.1s 0.05..0.55 axis=y origin=342,290 ease=back\nscale b5 1.0s..1.3s 0.05..0.9 axis=y origin=386,290 ease=back\nscale b6 1.2s..1.5s 0.05..0.65 axis=y origin=430,290 ease=back\npulse b1 1.6s..5s period=0.5s min=0.6\npulse b3 1.7s..5s period=0.5s min=0.6\npulse b5 1.8s..5s period=0.5s min=0.6\nfade  done 2.1s..2.4s\nscale done 2.1s..2.5s 0.3..1 ease=back\ndraw  tick 2.4s..2.8s\n\nnotes 0.2s C5,E5,G5,C6,-,G5,C6 0.2s wave=tri\ntone  1.7s C4+E4+G4 0.9s wave=sine vol=0.6\ndrums 1.6s..4.6s \"khsh\" bpm=120 vol=0.7\nsfx   2.4s success\n",
+  "greeting": "# One scene, three languages: build with --lang tr or --lang de.\nreel 640x360 7.5s bg=#0e1726 poster=3 langs=tr,de\n\ncircle globe 320,150 70 fill=#14325c stroke=#3c7dd9 width=2\nellipse mer 320,150 30,70 in=globe fill=none stroke=#3c7dd9 width=1.5\nline eq 250,150 390,150 in=globe stroke=#3c7dd9 width=1.5\ncircle pin 350,120 7 fill=#ff8a3d\ntext hi 320,262 \"Hello\" size=38 weight=700 fill=#e8eef7 tr=\"Merhaba\" de=\"Hallo\"\ntext note 320,292 \"one scene \u00b7 three languages\" size=14 fill=#8fa3bf tr=\"tek sahne \u00b7 \u00fc\u00e7 dil\" de=\"eine Szene \u00b7 drei Sprachen\"\n\nscale globe 0s..0.7s 0..1 ease=back\nspin mer 0.5s..7.5s 720 origin=320,150\nscale pin 1s..1.4s 0..1 ease=back\npulse pin 1.4s..7.5s period=1\ntype hi 1.2s..1.8s\nfade note 2s..2.6s\n\nsfx 1s pop\nsay 0.6s \"Hello! The same scene speaks your language.\" tr=\"Merhaba! Ayn\u0131 sahne senin dilini konu\u015fuyor.\" de=\"Hallo! Dieselbe Szene spricht deine Sprache.\"\nsay 4.6s \"Only the words change.\" tr=\"Yaln\u0131zca s\u00f6zc\u00fckler de\u011fi\u015fiyor.\" de=\"Nur die W\u00f6rter \u00e4ndern sich.\"\n",
+  "data-story": "# Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)\nreel 640x360 8s bg=#0d1117 poster=6\n\ntext title 60,52 \"Orders per quarter (sample data)\" size=20 weight=600 fill=#e6edf3 anchor=start\nchart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4 values=1.2k,1.4k,1.7k,2.4k trend=#3cff9a\ntext g 580,52 \"+0%\" size=22 weight=700 fill=#3cff9a anchor=end\n\nfade title 0s..0.6s\ndraw q-axis 0.2s..0.8s\nscale q-1 0.8s..1.4s 0..1\nscale q-2 1.2s..1.8s 0..1\nscale q-3 1.6s..2.2s 0..1\nscale q-4 2.0s..2.8s 0..1\nfade q-v1 1.4s..1.7s\nfade q-v2 1.8s..2.1s\nfade q-v3 2.2s..2.5s\nfade q-v4 2.8s..3.1s\ncolor q-4 3.6s..4s #3cff9a\ncolor q-v4 3.6s..4s #3cff9a\ndraw q-trend 4.2s..4.8s\nfade g 3.6s..3.8s\ncount g 3.6s..4.6s 0..100 step=5\n\nsay 0.5s \"Orders grew every quarter this year.\"\nsay 3.6s \"The fourth quarter doubled the first, at two point four thousand.\"\nsfx 3.6s chime vol=0.6\n",
+  "request-flow": "# Icons: a request travels from a phone to the database and back, in 40 lines.\nreel 640x360 8s bg=#0e1726 poster=4.4\n\ntext title 320,44 \"One request, end to end\" size=20 weight=600 fill=#e8eef7\nrect lane 40,96 560x120 r=14 fill=#14213a\nicon phone 100,156 user size=44 stroke=#82aaff in=lane\nicon app 220,156 phone size=44 stroke=#82aaff in=lane\nicon net 320,156 cloud size=52 stroke=#c792ea in=lane\nicon api 420,156 server size=44 stroke=#f5a97f in=lane\ncircle glow 540,156 34 fill=#3cff9a op=0.22 in=lane\nicon db 540,156 database size=44 stroke=#3cff9a in=lane\ncircle pkt 150,156 6 fill=#ffd166\nicon ok 540,262 check size=40 stroke=#3cff9a width=2.5\ntext lbl 320,268 \"about 120 ms\" size=14 fill=#8fa3bf\n\nfade title 0s..0.5s\nfade lane 0.2s..0.6s\nscale phone,app,net,api,db 0.4s..0.8s 0..1 ease=back stagger=0.2\nfade pkt 1.8s..1.9s\nmove pkt 1.9s..3.9s to=390,0 ease=inout\nfade glow 3.9s..4s\nfade glow 4.4s..4.9s 1..0\nmove pkt 4.2s..5.8s to=-390,0 ease=inout\nfade pkt 5.8s..6s 1..0\nscale ok 5.9s..6.3s 0..1 ease=back\ndraw ok 5.9s..6.4s\nfade lbl 6.2s..6.6s\n\nsfx 1.9s whoosh vol=0.5\nsfx 3.9s click\nsfx 5.9s success\nsay 0.4s \"A tap sends a request through the cloud to the server.\"\nsay 4.3s \"The database answers, and the screen updates.\"\n"
+ },
+ "items": [
+  {
+   "id": "hello-29-quote-3-removed",
+   "name": "hello",
+   "line": 28,
+   "what": "quote 3 removed",
+   "then": "Error: line 29: unclosed quote",
+   "now": "Error: line 29: unclosed quote: text goes between two quotes, e.g. text t 160,40 \"Hello\"",
+   "kind": "unclosed quote: text goes between two quotes, e.g. \u2026",
+   "broken": "say 0.4s Hello. This little scene is a single SVG file.\""
+  },
+  {
+   "id": "hello-6-number-4-as-a-word",
+   "name": "hello",
+   "line": 5,
+   "what": "number 4 as a word",
+   "then": "Error: line 6: bad number \"abc\"",
+   "now": "Error: line 6: bad number \"abc\", e.g. 12",
+   "kind": "bad number \"\u2026\", e.g. \u2026",
+   "broken": "rect board 200,140 abcx120 r=10 fill=#14664a stroke=#1f8a63 width=2"
+  },
+  {
+   "id": "countdown-18-id-unknown",
+   "name": "countdown",
+   "line": 17,
+   "what": "id unknown",
+   "then": "Error: line 18: no object \"nosuchid\"",
+   "now": "Error: line 18: no object \"nosuchid\": write the shape first, e.g. rect nosuchid 20,20 120x60 (ids so far: cap, ring, n, glow, live, done)",
+   "kind": "no object \"\u2026\": write the shape first, e.g. \u2026",
+   "broken": "scale nosuchid 3.4s..3.8s 0.4..1 ease=back"
+  },
+  {
+   "id": "jingle-15-number-3-as-a-word",
+   "name": "jingle",
+   "line": 14,
+   "what": "number 3 as a word",
+   "then": "Error: line 15: bad time \"abcs\"",
+   "now": "Error: line 15: bad time \"abcs\", e.g. 1.5s",
+   "kind": "bad time \"\u2026\", e.g. \u2026",
+   "broken": "fade title abcs..0.5s"
+  },
+  {
+   "id": "greeting-16-drop-token-2",
+   "name": "greeting",
+   "line": 15,
+   "what": "drop token 2",
+   "then": "Error: line 16: fade needs an id and a time",
+   "now": "Error: line 16: fade needs an id and a time, e.g. fade box 0s..0.5s",
+   "kind": "fade needs an id and a time, e.g. \u2026",
+   "broken": "fade 2s..2.6s"
+  },
+  {
+   "id": "hello-21-drop-token-2",
+   "name": "hello",
+   "line": 20,
+   "what": "drop token 2",
+   "then": "Error: line 21: show needs an id and a time",
+   "now": "Error: line 21: show needs an id and a time, e.g. show box 1s",
+   "kind": "show needs an id and a time, e.g. \u2026",
+   "broken": "show 1.5s"
+  },
+  {
+   "id": "jingle-10-drop-token-3",
+   "name": "jingle",
+   "line": 9,
+   "what": "drop token 3",
+   "then": "Error: line 10: expected an x,y pair, got \"28x150\"",
+   "now": "Error: line 10: expected an x,y pair, e.g. 120,80, got \"28x150\"",
+   "kind": "expected an x,y pair, e.g. \u2026",
+   "broken": "rect b5 28x150 r=6 fill=#ff9ae4"
+  },
+  {
+   "id": "jingle-32-drop-token-3",
+   "name": "jingle",
+   "line": 31,
+   "what": "drop token 3",
+   "then": "Error: line 32: drums needs a start time and an argument",
+   "now": "Error: line 32: drums needs a start time and an argument, e.g. drums 0s..2s \"khsh\" bpm=120",
+   "kind": "drums needs a start time and an argument, e.g. \u2026",
+   "broken": "drums 1.6s..4.6s bpm=120 vol=0.7"
+  },
+  {
+   "id": "data-story-5-drop-token-6",
+   "name": "data-story",
+   "line": 4,
+   "what": "drop token 6",
+   "then": "Error: line 5: bad chart value \"\"",
+   "now": "Error: line 5: bad chart value \"\", e.g. 12",
+   "kind": "bad chart value \"\u2026\", e.g. \u2026",
+   "broken": "chart q 80,70 480x240 bars labels=Q1,Q2,Q3,Q4 values=1.2k,1.4k,1.7k,2.4k trend=#3cff9a"
+  },
+  {
+   "id": "data-story-26-drop-token-3",
+   "name": "data-story",
+   "line": 25,
+   "what": "drop token 3",
+   "then": "Error: line 26: sfx needs a start time and an argument",
+   "now": "Error: line 26: sfx needs a start time and an argument, e.g. sfx 1s click",
+   "kind": "sfx needs a start time and an argument, e.g. \u2026",
+   "broken": "sfx 3.6s vol=0.6"
+  },
+  {
+   "id": "hello-8-drop-token-3",
+   "name": "hello",
+   "line": 7,
+   "what": "drop token 3",
+   "then": "Error: line 8: path needs an id and a position",
+   "now": "Error: line 8: path needs an id and a position, e.g. path p \"M20 90 L300 90\" stroke=#ffffff",
+   "kind": "path needs an id and a position, e.g. \u2026",
+   "broken": "path pinsBot in=board stroke=#c9a227 width=10 dash=4,8"
+  },
+  {
+   "id": "jingle-10-drop-token-2",
+   "name": "jingle",
+   "line": 9,
+   "what": "drop token 2",
+   "then": "Error: line 10: bad id \"372,140\"",
+   "now": "Error: line 10: bad id \"372,140\": an id is a word written before the position, e.g. rect box 20,20 120x60 fill=#38bdf8",
+   "kind": "bad id \"\u2026\": an id is a word written before the position, e.g. \u2026",
+   "broken": "rect 372,140 28x150 r=6 fill=#ff9ae4"
+  },
+  {
+   "id": "request-flow-33-drop-token-2",
+   "name": "request-flow",
+   "line": 32,
+   "what": "drop token 2",
+   "then": "Error: line 33: say needs a start time and an argument",
+   "now": "Error: line 33: say needs a start time and an argument, e.g. say 0.5s \"Hello.\"",
+   "kind": "say needs a start time and an argument, e.g. \u2026",
+   "broken": "say \"The database answers, and the screen updates.\""
+  },
+  {
+   "id": "countdown-7-number-4-as-a-word",
+   "name": "countdown",
+   "line": 6,
+   "what": "number 4 as a word",
+   "then": "Error: line 7: bad radius \"abc\"",
+   "now": "Error: line 7: bad radius \"abc\", e.g. 12",
+   "kind": "bad radius \"\u2026\", e.g. \u2026",
+   "broken": "circle glow 320,190 abc fill=#22c55e"
+  },
+  {
+   "id": "jingle-32-number-4-as-a-word",
+   "name": "jingle",
+   "line": 31,
+   "what": "number 4 as a word",
+   "then": "Error: line 32: bad bpm \"abc\"",
+   "now": "Error: line 32: bad bpm \"abc\", e.g. 12",
+   "kind": "bad bpm \"\u2026\", e.g. \u2026",
+   "broken": "drums 1.6s..4.6s \"khsh\" bpm=abc vol=0.7"
+  },
+  {
+   "id": "jingle-23-drop-token-3",
+   "name": "jingle",
+   "line": 22,
+   "what": "drop token 3",
+   "then": "Error: line 23: pulse needs an id and a time",
+   "now": "Error: line 23: pulse needs an id and a time, e.g. pulse box 0s..3s period=0.8s",
+   "kind": "pulse needs an id and a time, e.g. \u2026",
+   "broken": "pulse b1 period=0.5s min=0.6"
+  },
+  {
+   "id": "data-story-9-drop-token-3",
+   "name": "data-story",
+   "line": 8,
+   "what": "drop token 3",
+   "then": "Error: line 9: draw needs an id and a time",
+   "now": "Error: line 9: draw needs an id and a time, e.g. draw p 0s..1s",
+   "kind": "draw needs an id and a time, e.g. \u2026",
+   "broken": "draw q-axis"
+  },
+  {
+   "id": "request-flow-20-drop-token-3",
+   "name": "request-flow",
+   "line": 19,
+   "what": "drop token 3",
+   "then": "Error: line 20: move needs an id and a time",
+   "now": "Error: line 20: move needs an id and a time, e.g. move box 0s..1s to=100,0",
+   "kind": "move needs an id and a time, e.g. \u2026",
+   "broken": "move pkt to=390,0 ease=inout"
+  },
+  {
+   "id": "countdown-25-swap-tokens-3-and-4",
+   "name": "countdown",
+   "line": 24,
+   "what": "swap tokens 3 and 4",
+   "then": "Error: line 25: bad tone length \"A4\"",
+   "now": "Error: line 25: bad tone length \"A4\", e.g. 12",
+   "kind": "bad tone length \"\u2026\", e.g. \u2026",
+   "broken": "tone 2.4s 0.12 A4 wave=sine vol=0.5"
+  },
+  {
+   "id": "hello-9-drop-token-4",
+   "name": "hello",
+   "line": 8,
+   "what": "drop token 4",
+   "then": "Error: line 9: expected a WxH size, got \"undefined\"",
+   "now": "Error: line 9: expected a WxH size, e.g. 120x60, got \"undefined\"",
+   "kind": "expected a WxH size, e.g. \u2026",
+   "broken": "rect chip 270,168 r=4 in=board fill=#1c1f24"
+  },
+  {
+   "id": "jingle-30-swap-tokens-3-and-4",
+   "name": "jingle",
+   "line": 29,
+   "what": "swap tokens 3 and 4",
+   "then": "Error: line 30: bad note step \"C5,E5,G5,C6,-,G5,C6\"",
+   "now": "Error: line 30: bad note step \"C5,E5,G5,C6,-,G5,C6\", e.g. 12",
+   "kind": "bad note step \"\u2026\", e.g. \u2026",
+   "broken": "notes 0.2s 0.2s C5,E5,G5,C6,-,G5,C6 wave=tri"
+  },
+  {
+   "id": "countdown-16-drop-token-2",
+   "name": "countdown",
+   "line": 15,
+   "what": "drop token 2",
+   "then": "Error: line 16: hide needs an id and a time",
+   "now": "Error: line 16: hide needs an id and a time, e.g. hide box 2s",
+   "kind": "hide needs an id and a time, e.g. \u2026",
+   "broken": "hide 3.4s"
+  },
+  {
+   "id": "request-flow-2-number-3-as-a-word",
+   "name": "request-flow",
+   "line": 1,
+   "what": "number 3 as a word",
+   "then": "Error: line 2: bad duration \"abcs\"",
+   "now": "Error: line 2: bad duration \"abcs\", e.g. 8s",
+   "kind": "bad duration \"\u2026\", e.g. \u2026",
+   "broken": "reel 640x360 abcs bg=#0e1726 poster=4.4"
+  },
+  {
+   "id": "greeting-15-drop-token-3",
+   "name": "greeting",
+   "line": 14,
+   "what": "drop token 3",
+   "then": "Error: line 15: type needs an id and a time",
+   "now": "Error: line 15: type needs an id and a time, e.g. type c 0s..2s",
+   "kind": "type needs an id and a time, e.g. \u2026",
+   "broken": "type hi"
+  },
+  {
+   "id": "request-flow-18-number-6-as-a-word",
+   "name": "request-flow",
+   "line": 17,
+   "what": "number 6 as a word",
+   "then": "Error: line 18: bad stagger \"abc\"",
+   "now": "Error: line 18: bad stagger \"abc\", e.g. 12",
+   "kind": "bad stagger \"\u2026\", e.g. \u2026",
+   "broken": "scale phone,app,net,api,db 0.4s..0.8s 0..1 ease=back stagger=abc"
+  },
+  {
+   "id": "greeting-19-drop-token-9",
+   "name": "greeting",
+   "line": 18,
+   "what": "drop token 9",
+   "then": "Error: line 19: unclosed quote",
+   "now": "Error: line 19: unclosed quote: text goes between two quotes, e.g. text t 160,40 \"Hello\"",
+   "kind": "unclosed quote: text goes between two quotes, e.g. \u2026",
+   "broken": "say 0.6s \"Hello! The same scene speaks your language.\" tr=\"Merhaba! Ayn\u0131 sahne senin dilini de=\"Hallo! Dieselbe Szene spricht deine Sprache.\""
+  },
+  {
+   "id": "hello-11-number-3-as-a-word",
+   "name": "hello",
+   "line": 10,
+   "what": "number 3 as a word",
+   "then": "Error: line 11: bad number \"abc\"",
+   "now": "Error: line 11: bad number \"abc\", e.g. 12",
+   "kind": "bad number \"\u2026\", e.g. \u2026",
+   "broken": "circle led abc,166 8 in=board fill=#3a3f46"
+  },
+  {
+   "id": "hello-24-number-2-as-a-word",
+   "name": "hello",
+   "line": 23,
+   "what": "number 2 as a word",
+   "then": "Error: line 24: no object \"waveabc\"",
+   "now": "Error: line 24: no object \"waveabc\": write the shape first, e.g. rect waveabc 20,20 120x60 (ids so far: title, tagline, board, pinsTop, pinsBot, chip, chipLbl, led)",
+   "kind": "no object \"\u2026\": write the shape first, e.g. \u2026",
+   "broken": "pulse waveabc 1.5s..8.2s period=1.2s"
+  },
+  {
+   "id": "request-flow-21-number-3-as-a-word",
+   "name": "request-flow",
+   "line": 20,
+   "what": "number 3 as a word",
+   "then": "Error: line 21: bad time \"abcs\"",
+   "now": "Error: line 21: bad time \"abcs\", e.g. 1.5s",
+   "kind": "bad time \"\u2026\", e.g. \u2026",
+   "broken": "fade glow abcs..4s"
+  },
+  {
+   "id": "request-flow-21-drop-token-3",
+   "name": "request-flow",
+   "line": 20,
+   "what": "drop token 3",
+   "then": "Error: line 21: fade needs an id and a time",
+   "now": "Error: line 21: fade needs an id and a time, e.g. fade box 0s..0.5s",
+   "kind": "fade needs an id and a time, e.g. \u2026",
+   "broken": "fade glow"
+  }
+ ]
+}

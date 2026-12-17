@@ -7,6 +7,9 @@ Models get the same rules in about 1,300 tokens: [`ai/SYSTEM_PROMPT.md`](../ai/S
 Basics: `# ` starts a comment (`#fff` is a colour). Numbers are px, seconds (`2` = `2s`) or degrees. A span is
 `1s..2.5s`, a pair `x,y`, a size `WxH`. Options are `key=value`; text is `"quoted"`.
 
+An error names its line and shows a line that works (`e.g. fade box 0s..0.5s`); a misspelt command, id, key or value
+names the nearest known one (`did you mean "fill"?`); an unknown `key=` is a warning, not silence.
+
 Build any block: save it as `a.reel`, then `node bin/tinyreel.js build a.reel` (or `npx tinyreel build` once published) and open `a.svg`.
 
 ## Scene

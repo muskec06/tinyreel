@@ -11,4 +11,5 @@
 | second-color | 1 | 0.1 % |
 | never-seen | 10 | 0.8 % |
 | covers-text | 29 | 2.3 % |
+| unknown-key | 5 | 0.4 % |
 | other | 1 | 0.1 % |
