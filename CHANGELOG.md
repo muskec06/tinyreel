@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/fuzz.mjs (bench/FUZZ.md): every line of every hand-written example broken in fixed ways and compiled; a failing compile must name its line. Found: a negative `pulse` period hangs the compiler, negative note lengths and a negative reel length crash, a bad note name has no line.
 
 ## 0.71.0 — 2026-12-17 (Player cost per frame)
 - tools/player-cost.mjs (bench/PLAYER-COST.md): the player's work per frame on every gallery scene with the CPU slowed 4×: at most about 2 ms a frame (passwords, 174 animations), 60 frames a second throughout.
