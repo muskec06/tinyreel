@@ -129,4 +129,4 @@ Gemini 3.8 Flash 3 / 1 (6 / 4), Qwen 3.8 Flash 2 / 2 (1 / 1).
   warnings, a voice 0.9 s early and two texts at one place. Across all 1,218 saved answers unknown icons are 3 failures
   and a split x,y pair 3: no single cause is big enough for a fix.
 - Six briefs a model is a small sample: one slip is a sixth of a score. The drop is real for Gemini (3 errors), not
-  a pattern.
+  a pattern. Phase-34/02: no compiler fix; each cause is 3 or fewer of 1,218 answers.

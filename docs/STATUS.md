@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-34/02-long-causes](steps/phase-34/02-long-causes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-34/03-phase34-gate](steps/phase-34/03-phase34-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33
 
 ## Phases
@@ -58,7 +58,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-long-v13](steps/phase-34/01-long-v13.md) | done | 343accf |
-| [02-long-causes](steps/phase-34/02-long-causes.md) | pending | |
+| [02-long-causes](steps/phase-34/02-long-causes.md) | done, no fix | HASH |
 | [03-phase34-gate](steps/phase-34/03-phase34-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -73,6 +73,10 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-34/02-long-causes — done, no fix (HASH)
+- What exists: the long v13 failures sorted (evals/NOTES.md): 7 different one-line slips, none above 3 in all 1,218 saved answers; Qwen's empty answers are its thinking cap (D-064). No compiler change.
+- Next step will use: phase-34 numbers for the report. Left: none.
+
 ### phase-34/01-long-v13 — done (343accf)
 - What exists: long briefs with today's prompt (`--set long --tag v13`, $0.32): valid 15 of 24, clean 13 (phase 6: 19, 17); all answers use parts; Qwen empty in 4 of 6. evals/NOTES.md "Long videos, v13"; spend $13.40.
 - Next step will use: the 7 failures there (each a different one-line slip) and the cause counts over all 1,218 saved answers.
@@ -81,7 +85,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-33/03-phase33-gate — done (00ab7b6)
 - What exists: report docs/reports/2026-12-17-phase-33.md, 0.34.0, phase-34 step files (the long briefs with today's prompt, sort what goes wrong, gate).
 - Next step will use: tools/eval.mjs `--set long`, evals/responses-long/, evals/NOTES.md "Long videos, wider" (phase 6). Left: none.
-
-### phase-33/02-launch-news — done (6b75ce2)
-- What exists: the posts now give the model eval (155 of 160 compile, 74 of 80 clean), the edit eval and `count … pop` (Show HN); r/LocalLLaMA lost its stale "no eval yet". 18 launch numbers are checked; phase-5/04 says so.
-- Next step will use: the phase-33 commits for the report. Left: none.
