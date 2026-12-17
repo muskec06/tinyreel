@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-26/01-overlap-causes](steps/phase-26/01-overlap-causes.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-26/02-overlap-fix](steps/phase-26/02-overlap-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
 
 ## Phases
@@ -49,7 +49,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | pending | |
+| [01-overlap-causes](steps/phase-26/01-overlap-causes.md) | done | HASH |
 | [02-overlap-fix](steps/phase-26/02-overlap-fix.md) | pending | |
 | [03-phase26-gate](steps/phase-26/03-phase26-gate.md) | pending | |
 
@@ -64,6 +64,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-26/01-overlap-causes — done (HASH)
+- What exists: tools/overlap-causes.mjs (`causes()`), evals/VOICE-NOTES.md.
+- Result: 115 overlaps in 76 answers; 100 % absolute times (`say +` never overlaps), 97 % left less than 0.4 s a word (median 70 % of it); a motion starts with the late voice in 34 %.
+- Next step will use: ai/SYSTEM_PROMPT.md (1,297 tokens; style line and example), tools/eval.mjs v11 (cap $0.5). Left: none.
+
 ### phase-25/03-phase25-gate — done (2a962fc)
 - What exists: report docs/reports/2026-12-17-phase-25.md, 0.26.0, phase-26 step files (voice-overlap causes, one fix if it covers most, gate).
 - Next step will use: bench/WARNINGS.md (voice-overlap), tools/warning-counts.mjs `answers()`, src/compile.js voice timing (D-043). Left: none.
@@ -71,9 +76,3 @@ States: pending · partial · done · skipped · deferred
 ### phase-25/02-stacked-warning — skipped (0494d25)
 - Why: 0 answers show stacked numbers at once once scale and parts are read (01); covered-text already warns on that case. D-059.
 - Left: none.
-
-### phase-25/01-eval-v10 — done (9978770)
-- What exists: evals/responses/*@v10 (80), bench/EVAL.md, evals/NOTES.md "v10", docs/MODELS.md on v10, README v10 numbers; tools/counter-count.mjs fixed (scale, parts).
-- Result: clean 65 of 80 (v9 71; Gemini 18 → 12, its usual range); `count` in all 4 progress answers (2,167 → 850 tokens), countdowns still stacked. Spend $0.43.
-- Correction: "10 answers show two numbers at once" (phase 24) was a tool error; it is 0, and covered-text already warns on stacked texts that show at once → 02 has no case.
-- Next step will use: 02 skipped with these counts. Left: none.
