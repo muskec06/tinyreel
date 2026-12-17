@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-70/02-player-fix](steps/phase-70/02-player-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-70/03-phase70-gate](steps/phase-70/03-phase70-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69
 
 ## Phases
@@ -93,7 +93,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-player-cost](steps/phase-70/01-player-cost.md) | done | 4eb5fd1 |
-| [02-player-fix](steps/phase-70/02-player-fix.md) | pending | |
+| [02-player-fix](steps/phase-70/02-player-fix.md) | done | HASH |
 | [03-phase70-gate](steps/phase-70/03-phase70-gate.md) | pending | |
 
 ## Tried and rejected
@@ -106,6 +106,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-70/02-player-fix — done (HASH)
+- Decision: no change to the player (D-079): every scene is under the 4 ms bar slowed 4× (at most about 2 ms, passwords), 60 fps throughout.
+- Next step will use: docs/reports, PROJECT.md §5. Left: none.
+
 ### phase-70/01-player-cost — done (4eb5fd1)
 - What exists: tools/player-cost.mjs (`run(rate, files)`; Chromium, CDP CPU throttling 4×, 120 seeks from the poster), bench/PLAYER-COST.md.
 - Numbers: seek median 0.1–1.4 ms, 95 % at most 2.0 ms (passwords, 174 animations; banner 82: 1.2 ms); frames 16.7 ms median and 95 % in every scene.
@@ -114,8 +118,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-69/02-phase69-gate — done (ddcf32b)
 - What exists: report docs/reports/2026-12-17-phase-69.md, 0.70.0, phase-70 step files (player cost per frame: measure, fix or record; gate).
 - Next step will use: src/runtime.js (`anims`, `tick`, `seek`), test/player.test.js (how Chromium is found), playwright CDP throttling. Left: none.
-
-### phase-69/01-chapters — done (72b8e3a)
-- What exists: `data-parts="t name|…"` on the root of a scene in parts (src/compile.js); player ticks + PageUp/PageDown (src/runtime.js, aria-keyshortcuts); `toChapters` (src/vtt.js), `tinyreel vtt --chapters`, tools/render.mjs writes out.chapters.vtt beside the MP4. Docs: LANGUAGE.md parts, README keyboard sentence.
-- Numbers: player 10.5 → 11.0 KB (+0.47, within the step's +0.5); README and launch posts say "11 KB player" (checked). Tests 110.
-- Left: none.
