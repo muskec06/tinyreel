@@ -1,0 +1,57 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+# Nodes
+icon user 120,150 user size=64 stroke=#7dd3fc
+text lu 120,236 "User" size=16 weight=600 anchor=middle fill=#e2e8f0
+icon srv 320,150 server size=64 stroke=#a78bfa
+text ls 320,236 "Server" size=16 weight=600 anchor=middle fill=#e2e8f0
+icon db 520,150 database size=64 stroke=#34d399
+text ld 520,236 "Database" size=16 weight=600 anchor=middle fill=#e2e8f0
+
+# Request arrows (forward)
+icon a1 270,150 arrow-right size=28 stroke=#94a3b8
+icon a2 470,150 arrow-right size=28 stroke=#94a3b8
+
+# Response path (back), dashed, with arrowhead at the user
+path ret "M 520 200 L 124 200" stroke=#fbbf24 width=2 dash=4,6 cap=round
+poly rhead "120,200 132,194 132,206" fill=#fbbf24
+
+# Request dots
+circle d1 120,150 7 fill=#fbbf24
+circle d2 320,150 7 fill=#fbbf24
+circle d3 520,200 7 fill=#fbbf24
+
+# Motion: nodes and arrows appear in turn
+fade user 0s..0.5s
+fade lu 0.2s..0.7s
+fade srv 1.5s..2s
+fade ls 1.7s..2.2s
+fade a1 1.2s..1.6s
+fade db 3.2s..3.7s
+fade ld 3.4s..3.9s
+fade a2 3s..3.4s
+pulse db 4s..5.5s period=0.8 min=0.6
+
+# Request leg 1: user to server
+fade d1 0.5s..0.6s
+move d1 0.5s..2s from=0,0 to=200,0 ease=inout
+hide d1 2.1s
+
+# Request leg 2: server to database
+fade d2 3.8s..3.9s
+move d2 3.8s..5.4s from=0,0 to=200,0 ease=inout
+hide d2 5.5s
+
+# Response leg: database back to user
+draw ret 6s..7.2s
+fade rhead 6.8s..7s
+fade d3 6s..6.1s
+move d3 6s..7.6s from=0,0 to=-400,0 ease=inout
+hide d3 7.7s
+
+# Narration
+say 0.3s "The user sends a request to the server."
+say 3.7s "The server asks the database."
+say 5.9s "The answer travels back."
+```

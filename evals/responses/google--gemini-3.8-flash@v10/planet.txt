@@ -1,0 +1,40 @@
+```reel
+reel 640x360 8s bg=#060916 poster=4 audio=music
+
+# Distant stars
+circle s1 85,60 1.2 fill=#ffffff op=0.6
+circle s2 520,75 1.5 fill=#ffffff op=0.7
+circle s3 140,290 1 fill=#ffffff op=0.4
+circle s4 490,270 1.5 fill=#ffffff op=0.5
+circle s5 240,45 1.2 fill=#ffffff op=0.6
+circle s6 390,315 1.8 fill=#ffffff op=0.6
+circle s7 570,180 1 fill=#ffffff op=0.4
+circle s8 70,195 1.5 fill=#ffffff op=0.5
+pulse s2 0s..8s period=2.6 min=0.2
+pulse s6 0s..8s period=3.4 min=0.3
+
+# Orbit path
+circle orbit 320,170 120 fill=none stroke=#334155 width=1.5 dash=5,7 op=0.5
+fade orbit 0s..1.2s
+
+# Sun and aura
+circle aura 320,170 65 fill=#ffaa00 op=0.18
+circle sun_glow 320,170 42 fill=#f59e0b op=0.35
+circle sun 320,170 26 fill=#fbbf24
+circle sun_core 320,170 17 fill=#fef08a
+pulse aura 0s..8s period=3 min=0.1
+pulse sun_glow 0s..8s period=2 min=0.2
+
+# Orbiting planet (120px radius from center 320,170)
+circle planet 440,170 8 fill=#38bdf8
+circle planet_shading 442,168 8 fill=#0284c7 op=0.4 in=planet
+fade planet 0s..0.5s
+spin planet 0s..8s 360 origin=320,170 ease=linear
+
+# Ambient harmony and celestial bells
+tone 0.3s C4+G4 3.6 wave=sine vol=0.3
+notes 0.6s E5,-,G5,D5,-,C5,B4,C5 0.4 wave=bell vol=0.45
+
+tone 4.0s F3+C4 3.8 wave=sine vol=0.3
+notes 4.2s A4,-,C5,E5,D5,-,C5,- 0.4 wave=bell vol=0.45
+```

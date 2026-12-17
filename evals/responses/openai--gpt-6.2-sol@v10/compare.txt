@@ -1,0 +1,19 @@
+reel 640x360 9s bg=#0e1726 poster=5 audio=speech
+text title 320,66 "Which plan fits?" size=32 weight=700 anchor=middle fill=#f4f7fc
+rect cardA 40,105 268x175 r=16 fill=#17243a stroke=#42536d width=2
+rect cardB 332,105 268x175 r=16 fill=#142e32 stroke=#46746d width=2
+text nameA 64,149 "Plan A" size=27 weight=700 fill=#f4f7fc in=cardA
+text timeA 64,193 "2 weeks to launch" size=19 fill=#d0d9e8 in=cardA
+text detailA 64,229 "More customization" size=19 fill=#d0d9e8 in=cardA
+text nameB 356,149 "Plan B" size=27 weight=700 fill=#f4f7fc in=cardB
+text timeB 356,193 "1 week to launch" size=19 fill=#b9f5e1 in=cardB
+text detailB 356,229 "Standard setup" size=19 fill=#b9f5e1 in=cardB
+rect outlineB 332,105 268x175 r=16 fill=none stroke=#63f4c6 width=3
+fade title 0s..0.4s
+fade cardA,cardB 0.25s..0.75s stagger=0.12
+move cardA 0.25s..0.75s from=0,16 ease=out
+move cardB 0.37s..0.87s from=0,16 ease=out
+fade outlineB 3.8s..4.1s
+pulse outlineB 4.1s..9s period=1.3 min=0.3
+say 0.85s "Plan A offers more customization, but takes two weeks."
+say 4s "Choose Plan B if speed matters. The standard setup gets you live in one week." rate=190

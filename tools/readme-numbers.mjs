@@ -107,7 +107,8 @@ export function numbers() {
     ['player size', `An ${Math.round(runtimeSource().length / 1024)} KB player`],
     ['prompt tokens', prompt < 1300 && prompt > 1200 ? 'is about 1,300 tokens' : `is about ${fmt(Math.round(prompt / 100) * 100)} tokens`],
     ['icons', `one of ${ICON_NAMES.length} built-in line icons`],
-    ['v6 to v9 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7), ${clean('v8')} (v8) and ${clean('v9')} (v9) of 80`],
+    ['v6 to v10 clean answers', `${clean('v6')} (v6), ${clean('v7')} (v7), ${clean('v8')} (v8), ${clean('v9')} (v9) and ${clean('v10')} (v10) of 80`],
+    ['progress with count', (() => { const enc = getEncoding('o200k_base'), t = (tag) => four.reduce((x, m) => x + enc.encode(extractReel(read(join('evals/responses', `${m}@${tag}`, 'progress.txt')))).length, 0); return `the four progress bars took ${fmt(t('v9'))} tokens (v9) and ${fmt(t('v10'))} with \`count\` (v10)`; })()],
     ['first eight models', `${Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((s, [, r]) => s + r[1], 0)} of ${Object.keys(rows).filter((k) => !k.includes('@')).length * 20} answers compile`],
     ['Haiku 5.5 v5 clean', `Claude Haiku 5.5: ${rows['anthropic--claude-haiku-5.5@v5']?.[2]} of 20 without warnings`],
     ['hide then show', `a shape hidden and later shown again (${p.hideShow} of ${p.answers} answers)`],
@@ -118,7 +119,7 @@ export function numbers() {
     ['edit eval', (() => { const m = /\| All answers[^\n]*\n[^\n]*\n\| (\d+) \| (\d+) \| (\d+) \/ (\d+) \|/.exec(read('bench/EDIT.md')); return `${m[2]} of ${m[1]} changes landed; the median edit took out ${m[4]} lines and put in ${m[3]}`; })()],
     ['long videos clean', (() => { const t = read('bench/EVAL.md'), s = t.slice(t.indexOf('## Long videos in parts')), five = ['anthropic--claude-haiku-5.5', 'anthropic--claude-sonnet-5.5', 'anthropic--claude-opus-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash']; return `${five.reduce((n, m) => n + +new RegExp(`\\| ${m} \\| [^|]+ \\| \\d+ \\| (\\d+) \\|`).exec(s)[1], 0)} of 30 without warnings`; })()],
     ['covers-text answers', `An icon or text laid over other text is a warning too (${/\| covers-text \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers`],
-    ['faked counters', (() => { const l = counterScan(), g = l.flatMap((r) => r.groups), all = l.reduce((x, r) => x + r.answerTokens, 0); return `${l.filter((r) => r.groups.length).length} of ${l.length} answers build a counting number from a stack of texts that take turns (${(100 * g.reduce((x, y) => x + y.saved, 0) / all).toFixed(1)} % of all answer tokens; in ${l.filter((r) => r.groups.some((y) => y.both)).length}, two numbers show at once)`; })()],
+    ['faked counters', (() => { const l = counterScan(), g = l.flatMap((r) => r.groups), all = l.reduce((x, r) => x + r.answerTokens, 0); return `${l.filter((r) => r.groups.length).length} of ${l.length} answers build a counting number from a stack of texts that take turns (${(100 * g.reduce((x, y) => x + y.saved, 0) / all).toFixed(1)} % of all answer tokens)`; })()],
     ['recorded spend', `All saved runs: $${spend().toFixed(2)} through OpenRouter`],
   ];
 }

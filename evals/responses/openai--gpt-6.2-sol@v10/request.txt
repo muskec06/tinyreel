@@ -1,0 +1,36 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text title 320,62 "The request round trip" size=29 weight=700 anchor=middle fill=#f1f5f9
+line linkA 151,174 279,174 stroke=#475569 width=3 cap=round
+line linkB 361,174 489,174 stroke=#475569 width=3 cap=round
+circle userBg 110,174 40 fill=#1e293b
+circle serverBg 320,174 40 fill=#1e293b
+circle dbBg 530,174 40 fill=#1e293b
+icon person 110,174 user size=38 stroke=#e2e8f0
+icon host 320,174 server size=38 stroke=#e2e8f0
+icon store 530,174 database size=38 stroke=#e2e8f0
+text userLabel 110,242 "User" size=18 anchor=middle fill=#e2e8f0
+text serverLabel 320,242 "Server" size=18 anchor=middle fill=#e2e8f0
+text dbLabel 530,242 "Database" size=18 anchor=middle fill=#e2e8f0
+icon request 155,174 arrow-right size=28 stroke=#67e8f9
+icon query 365,174 arrow-right size=28 stroke=#67e8f9
+icon result 485,174 arrow-right size=28 stroke=#86efac
+icon reply 275,174 arrow-right size=28 stroke=#86efac
+move request 0.35s..1.7s from=0,0 to=120,0 ease=inout
+fade request 0.3s..0.5s 0..1
+fade request 1.65s..1.8s 1..0
+move query 2.3s..3.6s from=0,0 to=120,0 ease=inout
+fade query 2.25s..2.45s 0..1
+fade query 3.55s..3.7s 1..0
+spin result 4s..4.01s 180
+move result 4.2s..5.45s from=0,0 to=-120,0 ease=inout
+fade result 4.15s..4.35s 0..1
+fade result 5.4s..5.55s 1..0
+spin reply 5.7s..5.71s 180
+move reply 5.9s..7.2s from=0,0 to=-120,0 ease=inout
+fade reply 5.85s..6.05s 0..1
+fade reply 7.15s..7.3s 1..0
+color userBg 7.2s..7.45s #1e293b>#14532d
+say 0.25s "Your request reaches the server."
+say 2.25s "It queries the database."
+say 4.15s "Data comes back."
+say 5.85s "The server replies to you."

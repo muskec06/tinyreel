@@ -1,0 +1,16 @@
+reel 640x360 6s bg=#0e1726 poster=3
+rect housing 270,50 100x260 r=16 fill=#1d2b4a stroke=#000000 width=4
+circle red_base 320,100 r=26 fill=#3a1313
+circle yellow_base 320,180 r=26 fill=#3a2f13
+circle green_base 320,260 r=26 fill=#133a1f
+circle red_lit 320,100 r=26 fill=#ff3b30
+circle yellow_lit 320,180 r=26 fill=#ffd60a
+circle green_lit 320,260 r=26 fill=#34c759
+hide yellow_lit 0s
+hide green_lit 0s
+hide red_lit 2s
+show yellow_lit 2s
+hide yellow_lit 4s
+show green_lit 4s
+sfx 2s click
+sfx 4s click

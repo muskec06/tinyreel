@@ -1,0 +1,27 @@
+reel 640x360 6s bg=#0e1726 poster=5
+line track 90,180 550,180 stroke=#3a4a6b width=4
+circle dot2020 150,180 r=11 fill=#4cc9f0
+text label2020 150,140 "2020" size=22 weight=700 anchor=middle fill=#e6edf7
+circle dot2022 320,180 r=11 fill=#f72585
+text label2022 320,220 "2022" size=22 weight=700 anchor=middle fill=#e6edf7
+circle dot2024 490,180 r=11 fill=#4ade80
+text label2024 490,140 "2024" size=22 weight=700 anchor=middle fill=#e6edf7
+
+draw track 0s..0.9s ease=linear
+fade dot2020 1.0s..1.3s
+scale dot2020 1.0s..1.4s 0..1 ease=back
+fade label2020 1.2s..1.5s
+move label2020 1.2s..1.5s from=0,10 to=0,0 ease=out
+say 1.1s "2020" nosub
+
+fade dot2022 2.2s..2.5s
+scale dot2022 2.2s..2.6s 0..1 ease=back
+fade label2022 2.4s..2.7s
+move label2022 2.4s..2.7s from=0,-10 to=0,0 ease=out
+say 2.3s "2022" nosub
+
+fade dot2024 3.4s..3.7s
+scale dot2024 3.4s..3.8s 0..1 ease=back
+fade label2024 3.6s..3.9s
+move label2024 3.6s..3.9s from=0,10 to=0,0 ease=out
+say 3.5s "2024" nosub

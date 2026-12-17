@@ -1,14 +1,14 @@
 # Compiler warnings on saved answers
 
-850 of 866 saved answers compile (evals/responses, evals/responses-long and the last scene of each agent run, no voice engine). Answers with at least one warning of each kind, with today's compiler; notes (fixed for the model) are not counted. Regenerate: `node tools/warning-counts.mjs --write`; check.sh fails when this file is out of date.
+929 of 945 saved answers compile (evals/responses, evals/responses-long and the last scene of each agent run, no voice engine). Answers with at least one warning of each kind, with today's compiler; notes (fixed for the model) are not counted. Regenerate: `node tools/warning-counts.mjs --write`; check.sh fails when this file is out of date.
 
 | kind | answers | share of compiling answers |
 | --- | ---: | ---: |
 | off-frame | 0 | 0.0 % |
 | empty-poster | 2 | 0.2 % |
-| voice-overlap | 71 | 8.4 % |
-| voice-late | 5 | 0.6 % |
+| voice-overlap | 76 | 8.2 % |
+| voice-late | 6 | 0.6 % |
 | second-color | 1 | 0.1 % |
-| never-seen | 5 | 0.6 % |
-| covers-text | 57 | 6.7 % |
-| other | 0 | 0.0 % |
+| never-seen | 7 | 0.8 % |
+| covers-text | 63 | 6.8 % |
+| other | 1 | 0.1 % |

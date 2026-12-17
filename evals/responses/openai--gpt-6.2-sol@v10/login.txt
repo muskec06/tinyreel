@@ -1,0 +1,22 @@
+reel 640x360 5s bg=#0e1726 poster=3 audio=small
+rect card 174,55 292x218 r=22 fill=#17253b stroke=#2a3b54 width=1
+icon lock 320,105 lock size=28 stroke=#a5baff
+text title 320,151 "Sign in" size=26 weight=700 anchor=middle fill=#f5f7ff
+rect button 222,182 196x48 r=12 fill=#3758c8
+circle ripple 320,206 94 fill=none stroke=#bbcaff width=2
+scale ripple 1.25s..1.95s 0..1 ease=out
+fade ripple 1.25s..1.95s 0.8..0
+color button 1.25s..1.38s #3758c8>#2946ac
+color button 1.38s..1.62s #2946ac>#3758c8
+text label 320,212 "Log in" size=17 weight=700 anchor=middle fill=#ffffff
+circle tap 320,206 9 fill=#ffffff
+fade tap 1.18s..1.25s 0..1
+fade tap 1.25s..1.4s 1..0
+scale tap 1.18s..1.25s 1..0.55
+sfx 1.25s click vol=0.4
+rect toast 217,258 206x48 r=12 fill=#153931 stroke=#2f7861 width=1
+icon ok 242,282 check size=18 stroke=#8af0c3 in=toast
+text message 262,288 "Welcome back" size=17 weight=700 fill=#e5fff4 in=toast
+fade toast 1.85s..2.15s 0..1
+move toast 1.85s..2.15s from=0,12 ease=out
+sfx 1.85s success vol=0.5

@@ -1,0 +1,39 @@
+```reel
+reel 640x360 3.5s bg=#090d16 poster=1
+
+# Card container
+rect card 150,65 340x210 r=16 fill=#111827 stroke=#1f2937 width=1.5
+
+# Input field
+text lbl 175,95 "PASSWORD" size=11 weight=700 fill=#6b7280 font=mono
+rect input 175,105 290x44 r=8 fill=#1f2937 stroke=#374151 width=1.5
+icon lk 195,127 lock size=16 stroke=#6b7280
+text dots 215,133 "••••••••••••" size=20 fill=#9ca3af
+
+# Error message banner
+rect err 175,165 290x44 r=8 fill=#1f2937 stroke=#374151 width=1.5
+icon err_ico 195,187 x size=16 stroke=#9ca3af in=err
+text err_txt 218,193 "Incorrect password" size=14 weight=600 fill=#9ca3af in=err
+
+# Initial entrance
+fade card,lbl,input,lk,dots,err 0s..0.4s
+move card,lbl,input,lk,dots,err 0s..0.4s from=0,16
+
+# Shake animation
+move err 0.6s..0.68s to=-10,0
+move err 0.68s..0.76s from=-10,0 to=10,0
+move err 0.76s..0.84s from=10,0 to=-8,0
+move err 0.84s..0.92s from=-8,0 to=8,0
+move err 0.92s..1.0s from=8,0 to=0,0
+
+# Turn red
+color input 0.6s..0.85s #374151>#ef4444 prop=stroke
+color err 0.6s..0.85s #1f2937>#450a0a
+color err 0.6s..0.85s #374151>#ef4444 prop=stroke
+color err_ico 0.6s..0.85s #9ca3af>#f87171 prop=stroke
+color err_txt 0.6s..0.85s #9ca3af>#fca5a5
+
+# Audio
+sfx 0.6s error
+say 0.8s "Check your password."
+```

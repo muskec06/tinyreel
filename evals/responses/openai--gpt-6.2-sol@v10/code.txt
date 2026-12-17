@@ -1,0 +1,9 @@
+reel 640x360 10s bg=#0e1726 poster=4 audio=speech
+text title 64,66 "Python · Three lines" size=24 weight=700 fill=#f1f5f9
+rect editor 64,88 512x132 r=14 fill=#1d2b42
+code snippet 88,122 "name = 'Ada'\ngreeting = 'Hello, ' + name\nprint(greeting)" size=23 lh=1.5 fill=#b7e3ff
+type snippet 0.3s..3.6s cursor
+text outputLabel 64,269 "OUTPUT" size=14 weight=700 fill=#9eb2cd
+text output 156,271 "Hello, Ada" size=27 font=mono fill=#9bf0bf
+fade outputLabel,output 3.8s..4.1s
+say 4.1s "It joins Hello, a comma and a space, with the name Ada, then prints the greeting." rate=185

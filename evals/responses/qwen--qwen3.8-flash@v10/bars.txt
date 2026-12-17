@@ -1,0 +1,23 @@
+reel 640x360 8s bg=#0e1726 poster=5 audio=speech sub=words
+text title 320,42 "Monthly Totals" size=28 weight=700 anchor=middle fill=#e5e7eb
+fade title 0s..0.5s
+
+chart barchart 80,70 480x200 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8 stroke=#1d2b4a width=2
+fade barchart 0s..0.4s
+
+scale barchart-1 0.5s..1.3s 0..1 axis=y ease=out
+scale barchart-2 1.3s..2.1s 0..1 axis=y ease=out
+scale barchart-3 2.1s..2.9s 0..1 axis=y ease=out
+scale barchart-4 2.9s..3.7s 0..1 axis=y ease=back
+
+color barchart-4 3.7s #38bdf8>#4ade80
+text best 560,45 "Best: April" size=20 weight=700 anchor=end fill=#4ade80
+fade best 3.9s..4.3s
+
+say 4.0s "April is the best month."
+
+sfx 0.5s pop
+sfx 1.3s pop
+sfx 2.1s pop
+sfx 2.9s pop
+sfx 3.7s chime

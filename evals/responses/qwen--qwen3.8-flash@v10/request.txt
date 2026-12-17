@@ -1,0 +1,69 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+icon user 80,170 user size=48 stroke=#e2e8f0
+text lbl1 80,225 "User" size=18 anchor=middle fill=#94a3b8
+icon server 320,170 server size=56 stroke=#7dd3fc
+text lbl2 320,225 "Server" size=18 anchor=middle fill=#94a3b8
+icon db 560,170 database size=56 stroke=#fbbf24
+text lbl3 560,225 "Database" size=18 anchor=middle fill=#94a3b8
+
+line req 115,170 285,170 stroke=#38bdf8 width=4
+line srvdb 350,170 530,170 stroke=#a78bfa width=4
+line back 530,210 350,210 stroke=#34d399 width=4
+line resp 350,250 115,250 stroke=#f472b6 width=4
+
+circle dot1 115,170 r=5 fill=#38bdf8
+circle dot2 350,170 r=5 fill=#a78bfa
+circle dot3 530,210 r=5 fill=#34d399
+circle dot4 350,250 r=5 fill=#f472b6
+
+text reqtxt 200,145 "request" size=14 anchor=middle fill=#64748b
+text qrytxt 440,145 "query" size=14 anchor=middle fill=#64748b
+text datatxt 440,190 "data" size=14 anchor=middle fill=#64748b
+text resptxt 230,235 "response" size=14 anchor=middle fill=#64748b
+
+fade user 0s..0.4s
+fade lbl1 0s..0.4s
+move user 0s..0.4s from=0,20 ease=out
+move lbl1 0s..0.4s from=0,20 ease=out
+
+draw req 0.5s..1.5s
+fade reqtxt 0.7s..1.1s
+fade dot1 0.5s..0.7s
+move dot1 0.6s..1.6s from=0,0 to=170,0 ease=inout
+hide dot1 1.7s
+
+fade server 1.3s..1.8s
+fade lbl2 1.3s..1.8s
+move server 1.3s..1.8s from=0,20 ease=out
+move lbl2 1.3s..1.8s from=0,20 ease=out
+
+draw srvdb 2.1s..3.0s
+fade qrytxt 2.3s..2.7s
+fade dot2 2.1s..2.3s
+move dot2 2.2s..3.2s from=0,0 to=180,0 ease=inout
+hide dot2 3.3s
+
+fade db 2.9s..3.4s
+fade lbl3 2.9s..3.4s
+move db 2.9s..3.4s from=0,20 ease=out
+move lbl3 2.9s..3.4s from=0,20 ease=out
+
+draw back 3.9s..4.8s
+fade datatxt 4.1s..4.5s
+fade dot3 3.9s..4.1s
+move dot3 4.0s..5.0s from=0,0 to=-180,0 ease=inout
+hide dot3 5.1s
+
+draw resp 5.4s..6.4s
+fade resptxt 5.6s..6.0s
+fade dot4 5.4s..5.6s
+move dot4 5.5s..6.5s from=0,0 to=-235,0 ease=inout
+hide dot4 6.6s
+
+pulse user 6.6s..7.3s period=0.4 min=0.5
+
+say 0.4s "User sends request."
+say 2.1s "Server checks database."
+say 4.0s "Database returns data."
+say 5.6s "Response reaches user."

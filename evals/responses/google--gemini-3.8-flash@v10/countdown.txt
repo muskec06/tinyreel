@@ -1,0 +1,42 @@
+```reel
+reel 640x360 4.2s bg=#090d16 poster=3.2 audio=music
+
+circle ring_bg 320,175 84 fill=none stroke=#1e293b width=8
+circle pulse 320,175 84 fill=none stroke=#38bdf8 width=6 op=0
+circle burst 320,175 84 fill=none stroke=#22c55e width=8 op=0
+
+text num3 320,196 "3" size=92 weight=900 anchor=middle fill=#f8fafc op=0
+text num2 320,196 "2" size=92 weight=900 anchor=middle fill=#f8fafc op=0
+text num1 320,196 "1" size=92 weight=900 anchor=middle fill=#f8fafc op=0
+text go 320,200 "GO!" size=104 weight=900 anchor=middle fill=#22c55e op=0
+
+# Count 3
+tone 0.1s G4 0.15 wave=sine
+scale num3 0.1s..0.4s 0..1 ease=back
+fade num3 0.1s..0.2s 0..1
+fade num3 0.85s..1.0s 1..0
+
+# Count 2
+tone 1.0s G4 0.15 wave=sine
+scale num2 1.0s..1.3s 0..1 ease=back
+fade num2 1.0s..1.1s 0..1
+fade num2 1.85s..2.0s 1..0
+
+# Count 1
+tone 2.0s G4 0.15 wave=sine
+scale num1 2.0s..2.3s 0..1 ease=back
+fade num1 2.0s..2.1s 0..1
+fade num1 2.85s..3.0s 1..0
+
+# GO!
+tone 3.0s G5 0.45 wave=bell
+sfx 3.0s chime
+color ring_bg 3.0s #1e293b>#14532d
+scale go 3.0s..3.35s 0..1 ease=back
+fade go 3.0s..3.1s 0..1
+
+# Burst ring on GO!
+fade burst 3.0s..3.1s 0..1
+scale burst 3.0s..3.6s 1..1.8 ease=out
+fade burst 3.3s..3.6s 1..0
+```

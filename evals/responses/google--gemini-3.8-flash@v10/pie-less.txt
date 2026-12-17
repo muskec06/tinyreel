@@ -1,0 +1,33 @@
+```reel
+reel 640x360 7s bg=#0b1329 poster=4
+
+# Header
+text title 320,60 "GLOBAL FRESHWATER USE" size=13 weight=700 fill=#94a3b8 anchor=middle font=mono
+move title 0.2s..0.6s from=0,-10
+fade title 0.2s..0.6s
+
+# Big metric counter
+text pct 320,125 "0%" size=52 weight=800 fill=#38bdf8 anchor=middle
+fade pct 0.4s..0.8s
+count pct 1.0s..3.8s 0..70
+
+# Bar track and active fill (460px total, 70% is 322px)
+rect track 90,165 460x30 r=15 fill=#1e293b
+rect bar 90,165 322x30 r=15 fill=#38bdf8
+fade track 0.4s..0.8s
+fade bar 0.4s..0.8s
+scale bar 1.0s..3.8s 0..1 axis=x origin=90,180 ease=out
+
+# Labels below bar
+text farm_lbl 251,225 "70% Agriculture" size=14 weight=600 fill=#38bdf8 anchor=middle
+text other_lbl 481,225 "30% Other" size=13 weight=500 fill=#64748b anchor=middle
+fade farm_lbl 3.2s..3.8s
+move farm_lbl 3.2s..3.8s from=0,10
+fade other_lbl 3.8s..4.4s
+move other_lbl 3.8s..4.4s from=0,10
+
+# Audio & narration
+sfx 1.0s whoosh
+say 0.6s "Roughly seventy percent of all freshwater is used for agriculture and farming."
+sfx 3.8s chime
+```

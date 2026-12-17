@@ -1,0 +1,36 @@
+```reel
+reel 640x360 6.5s bg=#0f172a poster=3.5 sub=words
+
+rect card 90,50 460x240 r=12 fill=#1e293b stroke=#334155 width=1
+fade card 0s..0.4s
+
+text title 320,78 "Monthly Performance" size=18 weight=700 anchor=middle fill=#f8fafc
+fade title 0s..0.4s
+
+chart sales 120,105 400x155 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+scale sales-1 0.4s..0.8s 0..1 axis=y ease=out
+sfx 0.4s pop
+
+scale sales-2 0.9s..1.3s 0..1 axis=y ease=out
+sfx 0.9s pop
+
+scale sales-3 1.4s..1.8s 0..1 axis=y ease=out
+sfx 1.4s pop
+
+scale sales-4 1.9s..2.4s 0..1 axis=y ease=back
+sfx 1.9s pop
+
+rect tag 434,80 62x22 r=6 fill=#10b981
+text tag-txt 465,91 "24 • BEST" size=10 weight=700 anchor=middle fill=#ffffff
+fade tag 2.8s..3.1s
+move tag 2.8s..3.1s from=0,10
+fade tag-txt 2.8s..3.1s
+move tag-txt 2.8s..3.1s from=0,10
+
+color sales-4 2.8s..3.2s #38bdf8>#10b981
+sfx 2.9s chime
+
+say 0.3s "Tracking our performance across four months..."
+say 2.7s "April clearly came out on top!"
+```

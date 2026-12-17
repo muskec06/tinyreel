@@ -1,0 +1,51 @@
+```reel
+reel 640x360 8s bg=#0b0f19 poster=3
+
+# Header
+text title 320,38 "CHOOSE YOUR PLAN" size=11 weight=700 fill=#64748b anchor=middle
+fade title 0.1s..0.5s
+
+# Plan A Card
+rect cardA 115,64 190x220 r=14 fill=#111827 stroke=#1f2937 width=1.5
+text a_name 140,100 "Plan A" size=18 weight=700 fill=#9ca3af in=cardA
+text a_sub 140,120 "Standard" size=11 weight=500 fill=#4b5563 in=cardA
+text a_price 140,154 "$19" size=28 weight=800 fill=#f3f4f6 in=cardA
+text a_mo 190,154 "/mo" size=12 weight=500 fill=#6b7280 in=cardA
+line a_div 140,172 280,172 stroke=#1f2937 width=1 in=cardA
+text a_f1 140,198 "• 10 GB Storage" size=12 fill=#9ca3af in=cardA
+text a_f2 140,222 "• Standard Speed" size=12 fill=#9ca3af in=cardA
+text a_f3 140,246 "• Email Support" size=12 fill=#6b7280 in=cardA
+
+# Plan B Glowing Highlight
+rect glowB 331,60 198x228 r=18 fill=none stroke=#6366f1 width=3 op=0
+
+# Plan B Card
+rect cardB 335,64 190x220 r=14 fill=#141b33 stroke=#4f46e5 width=2
+rect badge 420,54 90x20 r=10 fill=#4f46e5 in=cardB
+text badge_txt 465,68 "BEST VALUE" size=9 weight=800 fill=#ffffff anchor=middle in=cardB
+text b_name 360,100 "Plan B" size=18 weight=700 fill=#818cf8 in=cardB
+text b_sub 360,120 "Recommended" size=11 weight=500 fill=#6366f1 in=cardB
+text b_price 360,154 "$29" size=28 weight=800 fill=#ffffff in=cardB
+text b_mo 410,154 "/mo" size=12 weight=500 fill=#818cf8 in=cardB
+line b_div 360,172 500,172 stroke=#2e3860 width=1 in=cardB
+text b_f1 360,198 "• Unlimited Storage" size=12 weight=600 fill=#e0e7ff in=cardB
+text b_f2 360,222 "• 10x Turbo Speed" size=12 weight=600 fill=#e0e7ff in=cardB
+text b_f3 360,246 "• 24/7 Priority Support" size=12 weight=600 fill=#a5b4fc in=cardB
+
+# Card entrances
+move cardA 0.3s..0.8s from=0,40 ease=out
+fade cardA 0.3s..0.7s
+sfx 0.3s whoosh
+
+move cardB 0.5s..1.0s from=0,40 ease=out
+fade cardB 0.5s..0.9s
+sfx 0.5s pop
+
+# Highlight and pulse Plan B when spoken about
+fade glowB 2.1s..2.5s 0.8
+pulse glowB 2.5s..7.5s period=1.2 min=0.2
+sfx 2.2s chime
+
+# Voice explanation
+say 0.8s "Plan A covers the basics, but Plan B is the smarter choice—giving you unlimited power and priority support."
+```

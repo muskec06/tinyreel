@@ -1,0 +1,45 @@
+```reel
+reel 640x360 6s bg=#0b1329 poster=2.5 langs=tr,de sub=words audio=speech
+
+circle glow 320,160 180 fill=#1e293b op=0.3
+rect card 80,40 480x245 r=16 fill=#131d38 stroke=#2a3a63 width=2
+
+icon globe 120,78 globe size=26 stroke=#38bdf8
+text title 145,86 "Global Greeting" tr="Evrensel Selamlama" de="Globale Begrüßung" size=18 weight=700 fill=#f8fafc
+
+rect col_en 104,112 132x100 r=10 fill=#1e294b stroke=#334155 width=1.5
+text tag_en 170,138 "EN" size=12 weight=700 fill=#38bdf8 anchor=middle
+text hi_en 170,168 "Hello!" size=18 weight=700 fill=#ffffff anchor=middle
+text desc_en 170,192 "Welcome" size=12 weight=500 fill=#94a3b8 anchor=middle
+
+rect col_tr 254,112 132x100 r=10 fill=#1e294b stroke=#334155 width=1.5
+text tag_tr 320,138 "TR" size=12 weight=700 fill=#f43f5e anchor=middle
+text hi_tr 320,168 "Merhaba!" size=18 weight=700 fill=#ffffff anchor=middle
+text desc_tr 320,192 "Hoş geldiniz" size=12 weight=500 fill=#94a3b8 anchor=middle
+
+rect col_de 404,112 132x100 r=10 fill=#1e294b stroke=#334155 width=1.5
+text tag_de 470,138 "DE" size=12 weight=700 fill=#fbbf24 anchor=middle
+text hi_de 470,168 "Hallo!" size=18 weight=700 fill=#ffffff anchor=middle
+text desc_de 470,192 "Willkommen" size=12 weight=500 fill=#94a3b8 anchor=middle
+
+text phrase 320,252 "Nice to meet you all!" tr="Tanıştığımıza memnun oldum!" de="Schön, Sie kennenzulernen!" size=15 weight=600 fill=#93c5fd anchor=middle
+
+fade card 0s..0.4s
+scale card 0s..0.6s 0.9..1 ease=back
+fade globe,title 0.3s..0.6s
+
+fade col_en,tag_en,hi_en,desc_en 0.4s..0.8s
+move col_en,tag_en,hi_en,desc_en 0.4s..0.8s from=0,20 ease=out
+
+fade col_tr,tag_tr,hi_tr,desc_tr 0.6s..1s
+move col_tr,tag_tr,hi_tr,desc_tr 0.6s..1s from=0,20 ease=out
+
+fade col_de,tag_de,hi_de,desc_de 0.8s..1.2s
+move col_de,tag_de,hi_de,desc_de 0.8s..1.2s from=0,20 ease=out
+
+fade phrase 1.2s..1.6s
+move phrase 1.2s..1.6s from=0,10 ease=out
+
+sfx 0.3s chime
+say 1.2s "Hello and welcome! Nice to meet you all." tr="Merhaba ve hoş geldiniz! Tanıştığımıza memnun oldum." de="Hallo und willkommen! Schön, Sie kennenzulernen."
+```

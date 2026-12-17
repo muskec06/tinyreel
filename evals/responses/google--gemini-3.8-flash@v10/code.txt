@@ -1,0 +1,39 @@
+```reel
+reel 640x360 9.5s bg=#0c1017 poster=6 sub=words
+
+# Editor Window
+rect win 110,35 420x145 r=8 fill=#161b22 stroke=#30363d width=1
+rect win_bar 110,35 420x28 r=8 fill=#21262d in=win
+circle dot_r 126,49 4 fill=#ff5f56 in=win
+circle dot_y 140,49 4 fill=#ffbd2e in=win
+circle dot_g 154,49 4 fill=#27c93f in=win
+text title 320,49 "main.py" size=11 fill=#8b949e anchor=middle font=mono in=win
+
+# Code Area
+text lnums 128,88 "1\n2\n3" size=13 font=mono fill=#484f58 lh=1.6
+code pycode 152,88 "name = \"world\"\ngreeting = f\"hello, {name}!\"\nprint(greeting.upper())" size=13 fill=#79c0ff lh=1.6
+
+# Terminal Window
+rect term 110,190 420x85 r=8 fill=#0d1117 stroke=#30363d width=1
+text term_title 128,208 "TERMINAL" size=10 weight=700 fill=#8b949e font=mono in=term
+text term_prompt 128,230 "$ python main.py" size=12 font=mono fill=#7ee787 in=term
+text term_out 128,252 "HELLO, WORLD!" size=13 weight=700 font=mono fill=#38bdf8 in=term
+
+# Animations
+fade win 0s..0.4s
+scale win 0s..0.4s 0.95..1 ease=out
+fade lnums 0.2s..0.5s
+sfx 0.6s pop
+type pycode 0.6s..3.8s cursor
+
+sfx 4.2s click
+fade term 4.2s..4.5s
+move term 4.2s..4.5s from=0,10 ease=out
+
+fade term_out 4.8s..5.0s
+scale term_out 4.8s..5.1s 0.8..1 ease=back
+sfx 4.8s chime
+
+# Explanation
+say 4.8s "The script formats the greeting and prints: HELLO, WORLD!"
+```

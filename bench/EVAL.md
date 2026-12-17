@@ -6,6 +6,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | model | answered | valid | clean (no warnings) | mean .reel tokens | warnings per answer | cost of the answers |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic--claude-haiku-5.5 | 20/20 | 20 | 16 | 371 | 0.25 | $0.021 |
+| anthropic--claude-haiku-5.5@v10 | 20/20 | 20 | 18 | 278 | 0.1 | $0.018 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
@@ -20,6 +21,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | deepseek--deepseek-v4.1-flash@v2 | 20/20 | 17 | 16 | 398 | 0.5 | $0.034 |
 | deepseek--deepseek-v4.1-flash@v3 | 20/20 | 18 | 18 | 504 | 0 | $0.045 |
 | google--gemini-3.8-flash | 20/20 | 20 | 14 | 629 | 0.6 | $0.336 |
+| google--gemini-3.8-flash@v10 | 20/20 | 20 | 12 | 670 | 1 | $0.273 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 13 | 690 | 0.7 | $0.286 |
 | google--gemini-3.8-flash@v3 | 20/20 | 20 | 14 | 678 | 0.7 | $0.319 |
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 12 | 709 | 0.7 | $0.285 |
@@ -30,7 +32,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | meta-llama--llama-4-maverick | 20/20 | 18 | 14 | 220 | 0.35 | $0.010 |
 | meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 11 | 209 | 0.85 | $0.009 |
 | meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
-| openai--gpt-6.2-sol | 20/20 | 20 | 16 | 387 | 0.2 | $0.086 |
+| openai--gpt-6.2-sol | 20/20 | 20 | 15 | 387 | 0.25 | $0.086 |
+| openai--gpt-6.2-sol@v10 | 20/20 | 20 | 16 | 340 | 0.3 | $0.078 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 16 | 416 | 0.25 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 17 | 370 | 0.25 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
@@ -38,6 +41,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v8 | 20/20 | 20 | 17 | 386 | 0.2 | $0.085 |
 | openai--gpt-6.2-sol@v9 | 20/20 | 20 | 16 | 423 | 0.25 | $0.095 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
+| qwen--qwen3.8-flash@v10 | 20/20 | 19 | 19 | 306 | 0 | $0.050 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
@@ -130,6 +134,8 @@ cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later
 - anthropic--claude-haiku-5.5/code: line 15: voice ends at 12.26s, after the reel (8s)
 - anthropic--claude-haiku-5.5/steps: line 37: voice starts at 2.40s while line 36 speaks until 3.26s; move it to 3.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5/compare: line 38: voice starts at 6.40s while line 37 speaks until 8.66s; move it to 8.9s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v10/ohm: line 48: voice ends at 13.95s, after the reel (12s)
+- anthropic--claude-haiku-5.5@v10/code: line 10: this fade starts at 6s while line 8 is still fading "out" until 6.6s; start it later
 - anthropic--claude-haiku-5.5@v7/steps: line 30: voice starts at 5.70s while line 21 speaks until 6.75s; move it to 7.0s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v8/request: line 18: no object "u"
 - anthropic--claude-haiku-5.5@v8/steps: line 31: voice starts at 5.50s while line 30 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
@@ -167,6 +173,14 @@ cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later
 - google--gemini-3.8-flash/compare: line 12: icon "icA1" covers text "txA1" (line 13) at 0.91s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash/timeline: line 48: voice starts at 3.30s while line 34 speaks until 5.56s; move it to 5.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash/error: line 10: icon "lock_ico" covers text "dots" (line 11) at 1.69s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v10/countdown: line 4: "pulse" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- google--gemini-3.8-flash@v10/ohm: line 32: "badge_v" is never visible: lines 35, 36 keep it at 0 for the whole reel
+- google--gemini-3.8-flash@v10/login: line 56: voice starts at 1.90s while line 29 speaks until 2.76s; move it to 3.0s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v10/request: line 80: voice starts at 2.80s while line 79 speaks until 3.62s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v10/steps: line 62: voice starts at 2.40s while line 60 speaks until 4.00s; move it to 4.2s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v10/bilingual: line 6: icon "globe" covers text "title" (line 7) at 0.5s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v10/timeline: line 48: voice starts at 2.60s while line 47 speaks until 3.26s; move it to 3.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v10/error: line 9: icon "lk" covers text "dots" (line 10) at 0.41s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v2/login: line 46: icon "chk" covers text "toast_t" (line 47) at 2.41s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
@@ -239,7 +253,12 @@ cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later
 - openai--gpt-6.2-sol/ohm: line 42: voice starts at 6.80s while line 41 speaks until 7.89s; move it to 8.1s or later (or write say +0.2s)
 - openai--gpt-6.2-sol/login: line 11: icon "tick" covers text "greeting" (line 12) at 1.95s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol/request: line 44: voice starts at 4.20s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol/progress: line 36: "p100" is never visible: it shows at 5s, the end of the 5s reel; show it earlier or make the reel longer
 - openai--gpt-6.2-sol/error: line 4: text "mark" covers text "message" (line 5) at 1.11s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v10/login: line 18: icon "ok" covers text "message" (line 19) at 2.16s; text is centred on x: anchor=start after the icon, or move one
+- openai--gpt-6.2-sol@v10/code: line 6: text "outputLabel" covers text "output" (line 7) at 4s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v10/steps: line 5: text "num1" covers text "heading1" (line 6) at 1s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v10/error: line 3: icon "mark" covers text "msg" (line 4) at 0.75s; text is centred on x: anchor=start after the icon, or move one
 - openai--gpt-6.2-sol@v2/login: line 3: text "title" covers text "welcome" (line 11) at 2.21s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
@@ -260,6 +279,7 @@ cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later
 - qwen--qwen3.8-flash/hello: line 1: nothing is visible at the poster frame (0s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
 - qwen--qwen3.8-flash/ohm: no reel line in the answer
 - qwen--qwen3.8-flash/request: no reel line in the answer
+- qwen--qwen3.8-flash@v10/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer

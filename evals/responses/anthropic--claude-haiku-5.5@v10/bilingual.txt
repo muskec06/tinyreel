@@ -1,0 +1,12 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 audio=speech langs=tr,de
+rect card 170,110 300x120 r=14 fill=#1d2b4a
+text hello 320,175 "Hello!" tr="Merhaba!" de="Hallo!" size=36 weight=700 anchor=middle fill=#ffffff in=card
+text welcome 320,210 "Welcome." tr="Hoş geldiniz." de="Willkommen." size=20 anchor=middle fill=#9fb3d9 in=card
+move card 0s..0.8s from=0,40
+fade card 0s..0.5s
+fade hello 0.6s..1.2s
+fade welcome 1s..1.6s
+sfx 0.4s chime
+say 0.5s "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen."
+```

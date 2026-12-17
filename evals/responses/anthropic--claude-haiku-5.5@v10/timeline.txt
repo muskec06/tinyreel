@@ -1,0 +1,29 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+line base 80,180 560,180 stroke=#3a4a6b width=3 cap=round
+draw base 0s..1s
+
+circle d1 160,180 10 fill=#4fd1c5
+scale d1 1s..1.6s 0..1 ease=back
+text y1 160,140 "2020" size=26 weight=700 anchor=middle fill=#ffffff
+fade y1 1.2s..1.8s
+move y1 1.2s..1.8s from=0,10
+text l1 160,220 "Founded" size=16 anchor=middle fill=#9fb3d1
+fade l1 1.4s..2s
+
+circle d2 320,180 10 fill=#4fd1c5
+scale d2 3s..3.6s 0..1 ease=back
+text y2 320,140 "2022" size=26 weight=700 anchor=middle fill=#ffffff
+fade y2 3.2s..3.8s
+move y2 3.2s..3.8s from=0,10
+text l2 320,220 "First release" size=16 anchor=middle fill=#9fb3d1
+fade l2 3.4s..4s
+
+circle d3 480,180 10 fill=#4fd1c5
+scale d3 5s..5.6s 0..1 ease=back
+text y3 480,140 "2024" size=26 weight=700 anchor=middle fill=#ffffff
+fade y3 5.2s..5.8s
+move y3 5.2s..5.8s from=0,10
+text l3 480,220 "Global reach" size=16 anchor=middle fill=#9fb3d1
+fade l3 5.4s..6s
+```

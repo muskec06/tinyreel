@@ -61,3 +61,16 @@ cells lost words ("degrees" on spin, ", once per id" on type, "(each 0.3 s later
   alert icon left of a centred message), and GPT-6.2 Sol's weather and login.
 - The two models with one clean answer fewer lost it to a covered text (GPT, weather) and to a thinking run that hit
   16,000 tokens (Qwen, ohm), not to the cut words: no answer misused spin, type or stagger.
+
+## v10 (phase-25/01): `count` in the prompt
+The prompt gained a `count id 1s..4s 0..100` row (D-058) and lost three phrases to pay for it (the intro's "It compiles
+to one SVG…", "(`2` = `2s`)", "degrees"); 1,297 tokens. Same four models and 20 briefs, $0.43.
+- Without warnings: 65 of 80 (v9 71; v6–v8 67, 68, 66). Claude Haiku 5.5 18 (20), Gemini 3.8 Flash 12 (18), GPT-6.2 Sol
+  16 (16), Qwen 3.8 Flash 19 (17). Compile: 79 (79).
+- Gemini is back at its usual level: 12–14 of 20 in every run from v2 to v8; v9's 18 was its best. Four of its eight
+  warnings are a voice that starts while the one before still speaks, a kind every earlier run has. No warning or
+  answer touches the cut phrases (bare-number times, spin angles).
+- `count` is used in 5 answers: all four progress bars (v9: four stacks of 5 to 11 texts) and one pie chart. The four
+  progress answers take 850 tokens (v9: 2,167). The four countdowns still stack "3", "2", "1": each digit pops in on
+  its own `scale`, which a counting text does not do.
+- Shorter answers overall (mean tokens: Haiku 313 → 278, GPT 423 → 340, Qwen 379 → 306, Gemini 680 → 670).

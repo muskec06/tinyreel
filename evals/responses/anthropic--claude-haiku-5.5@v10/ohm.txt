@@ -1,0 +1,50 @@
+```
+reel 640x360 12s bg=#0e1726 poster=6 sub=words audio=speech
+
+# title
+text title 320,50 "Ohm's law" size=34 weight=700 anchor=middle fill=#e6edf7
+fade title 0s..0.8s
+
+# the loop: battery (left), resistor (right), wires
+path wire "M120 110 L520 110 L520 250 L120 250 L120 110" stroke=#8fa3bf width=4 fill=none
+fade wire 0.3s..1s
+
+# battery plates on the left wire
+line p1 100,170 140,170 stroke=#e6edf7 width=5
+line p2 110,182 130,182 stroke=#e6edf7 width=3
+text bat 60,180 "9 V" size=18 weight=700 anchor=end fill=#e6edf7
+fade p1 0.5s..1s
+fade p2 0.5s..1s
+fade bat 0.5s..1s
+
+# resistor on the right wire
+rect res 490,162 60x26 r=4 fill=#1d2b4a stroke=#f5c542 width=3
+text resl 520,180 "R" size=16 weight=700 anchor=middle fill=#f5c542
+fade res 1s..1.5s
+fade resl 1s..1.5s
+
+# current dots flowing along the top wire, left to right
+circle d1 120,110 5 fill=#ffd166
+move d1 1s..4s from=0,0 to=400,0 ease=linear
+fade d1 3.6s..4s 0
+
+circle d2 120,110 5 fill=#ffd166
+move d2 2s..5s from=0,0 to=400,0 ease=linear
+fade d2 4.6s..5s 0
+
+circle d3 120,110 5 fill=#ffd166
+move d3 3s..6s from=0,0 to=400,0 ease=linear
+fade d3 5.6s..6s 0
+
+text cur 320,92 "current I →" size=16 anchor=middle fill=#ffd166
+fade cur 1s..1.6s
+
+# formula
+text f 320,300 "V = I × R" size=36 weight=700 anchor=middle fill=#e6edf7
+move f 4s..5s from=0,20
+fade f 4s..5s
+
+say 0.5s "Ohm's law says voltage equals current times resistance."
+say 6s "The battery pushes current around the loop, and the resistor slows it down."
+say 10.5s "Double the resistance, and the current halves."
+```

@@ -1,0 +1,31 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=3.5
+
+# Card container
+rect card 120,80 400x200 r=16 fill=#131d31 stroke=#1e293b width=2
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20 ease=out
+
+# Upload icon
+icon cloud 320,126 cloud size=36 stroke=#38bdf8 width=2
+fade cloud 0.2s..0.6s
+move cloud 0.2s..0.6s from=0,10 ease=out
+
+# Status & percentage text
+text pct 320,174 "Uploading 0%" size=18 weight=600 fill=#e2e8f0 anchor=middle
+fade pct 0.3s..0.7s
+
+# Progress bar track and fill
+rect track 160,202 320x10 r=5 fill=#1e293b
+rect bar 160,202 320x10 r=5 fill=#38bdf8
+fade track,bar 0.4s..0.8s
+
+# 5-second progress animation (1s to 6s)
+count pct 1s..6s 0..100 ease=linear
+scale bar 1s..6s 0..1 axis=x origin=160,207 ease=linear
+
+# Completion sound and color transition
+color bar 6s..6.3s #38bdf8>#22c55e
+color pct 6s..6.3s #e2e8f0>#22c55e
+sfx 6s success
+```

@@ -1,0 +1,26 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text title 320,60 "Which plan?" size=26 weight=700 anchor=middle
+fade title 0s..0.5s
+rect cardA 80,110 220x180 r=12 fill=#1d2b4a
+rect cardB 340,110 220x180 r=12 fill=#1d2b4a
+move cardA 0s..0.8s from=-40,0
+move cardB 0s..0.8s from=40,0
+fade cardA 0s..0.5s
+fade cardB 0s..0.5s
+rect glow 332,102 236x196 r=16 fill=none stroke=#f5b942 width=3
+fade glow 0.8s..1.2s
+pulse glow 2s..7s period=1 min=0.5
+text ta 100,150 "Plan A" size=22 weight=700 anchor=start fill=#9fb3d1
+text a1 100,190 "Lower upfront cost" size=14 anchor=start fill=#c9d4e5
+text a2 100,220 "Slow manual setup" size=14 anchor=start fill=#c9d4e5
+text a3 100,250 "Extra checks needed" size=14 anchor=start fill=#c9d4e5
+text tb 360,150 "Plan B" size=22 weight=700 anchor=start fill=#f5b942
+text b1 360,190 "Fast automated setup" size=14 anchor=start fill=#ffffff
+text b2 360,220 "Saves time each week" size=14 anchor=start fill=#ffffff
+text b3 360,250 "Fewer manual checks" size=14 anchor=start fill=#ffffff
+icon tick 520,265 check size=28 stroke=#7ee787
+fade ta,a1,a2,a3 0.6s..1.2s stagger=0.2
+fade tb,b1,b2,b3,tick 0.8s..1.4s stagger=0.2
+say 0.5s "Plan A is cheaper up front. Plan B saves more time, so it's our pick."
+```

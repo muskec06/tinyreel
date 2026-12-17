@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=5 sub=words audio=speech
+rect track 120,160 400x40 r=8 fill=#1d2b4a
+rect bar 120,160 280x40 r=8 fill=#3ba3ff
+text pct 320,135 "70%" size=28 weight=700 anchor=middle
+text lbl 320,230 "Farming uses 70% of water" size=20 anchor=middle
+fade track 0s..0.5s
+fade pct 0s..0.5s
+fade lbl 0.5s..1s
+scale bar 0.5s..4.5s 0..1 axis=x origin=120,180 ease=inout
+say 0.5s "Seventy percent of the world's fresh water is used for farming."
+```

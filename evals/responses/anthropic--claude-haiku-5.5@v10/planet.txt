@@ -1,0 +1,11 @@
+```
+reel 640x360 8s bg=#0e1726 poster=2 audio=music
+
+ellipse orbit 320,170 120,120 stroke=#3a4a6b width=2 dash=4,6
+circle sun 320,170 40 fill=#ffb347
+circle glow 320,170 52 fill=#ffb347 op=0.15
+circle planet 440,170 14 fill=#6ec6ff
+spin planet 0s..8s 360 origin=320,170 ease=linear
+
+notes 0s C5,E5,G5,B5,C6,B5,G5,E5,C5,E5,G5,B5,D6,B5,G5,E5 0.5 wave=sine vol=0.2
+```

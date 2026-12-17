@@ -1,0 +1,71 @@
+reel 640x360 14s bg=#0e1726 poster=8 sub=words
+text title 32,49 "Ohm’s law" size=32 weight=700 fill=#f3f7ff
+path wire "M96 164 V100 H344 V149 M344 209 V260 H96 V186" fill=none stroke=#7790ac width=4 cap=round join=round
+line positive 74,164 118,164 stroke=#ffd078 width=5 cap=round
+line negative 84,186 108,186 stroke=#ffd078 width=5 cap=round
+text plus 57,170 "+" size=20 anchor=middle fill=#ffd078
+text minus 67,192 "−" size=20 anchor=middle fill=#ffd078
+text battery 126,182 "Battery" size=17 fill=#ffd078
+path resistor "M344 149 L334 154 L354 164 L334 174 L354 184 L334 194 L354 204 L344 209" fill=none stroke=#ff997f width=4 cap=round join=round
+text resistance 320,185 "Resistor" size=17 anchor=end fill=#ff997f
+text direction 220,82 "Current →" size=16 anchor=middle fill=#63e6d2
+rect card 391,94 220x174 r=16 fill=#1a2b43
+text formula 501,138 "V = I × R" size=35 weight=700 anchor=middle fill=#f3f7ff
+text volts 411,174 "V  Voltage (volts)" size=16 fill=#ffd078
+text amps 411,205 "I   Current (amps)" size=16 fill=#63e6d2
+text ohms 411,236 "R  Resistance (ohms)" size=16 fill=#ff997f
+fade card,formula 3.7s..4.1s
+fade volts,amps,ohms 4.1s..4.5s stagger=0.35
+text example 501,298 "6 V = 2 A × 3 Ω" size=23 weight=700 anchor=middle fill=#f3f7ff
+fade example 8.2s..8.6s
+move example 8.2s..8.6s from=0,10
+circle top1 106,100 5 fill=#63e6d2
+circle bottom1 334,260 5 fill=#63e6d2
+show top1,bottom1 0.8s
+move top1 0.8s..3.2s from=0,0 to=228,0 ease=linear
+move bottom1 0.8s..3.2s from=0,0 to=-228,0 ease=linear
+hide top1,bottom1 3.2s
+circle top2 106,100 5 fill=#63e6d2
+circle bottom2 334,260 5 fill=#63e6d2
+show top2,bottom2 2.4s
+move top2 2.4s..4.8s from=0,0 to=228,0 ease=linear
+move bottom2 2.4s..4.8s from=0,0 to=-228,0 ease=linear
+hide top2,bottom2 4.8s
+circle top3 106,100 5 fill=#63e6d2
+circle bottom3 334,260 5 fill=#63e6d2
+show top3,bottom3 4s
+move top3 4s..6.4s from=0,0 to=228,0 ease=linear
+move bottom3 4s..6.4s from=0,0 to=-228,0 ease=linear
+hide top3,bottom3 6.4s
+circle top4 106,100 5 fill=#63e6d2
+circle bottom4 334,260 5 fill=#63e6d2
+show top4,bottom4 5.6s
+move top4 5.6s..8s from=0,0 to=228,0 ease=linear
+move bottom4 5.6s..8s from=0,0 to=-228,0 ease=linear
+hide top4,bottom4 8s
+circle top5 106,100 5 fill=#63e6d2
+circle bottom5 334,260 5 fill=#63e6d2
+show top5,bottom5 7.2s
+move top5 7.2s..9.6s from=0,0 to=228,0 ease=linear
+move bottom5 7.2s..9.6s from=0,0 to=-228,0 ease=linear
+hide top5,bottom5 9.6s
+circle top6 106,100 5 fill=#63e6d2
+circle bottom6 334,260 5 fill=#63e6d2
+show top6,bottom6 8.8s
+move top6 8.8s..11.2s from=0,0 to=228,0 ease=linear
+move bottom6 8.8s..11.2s from=0,0 to=-228,0 ease=linear
+hide top6,bottom6 11.2s
+circle top7 106,100 5 fill=#63e6d2
+circle bottom7 334,260 5 fill=#63e6d2
+show top7,bottom7 10.4s
+move top7 10.4s..12.8s from=0,0 to=228,0 ease=linear
+move bottom7 10.4s..12.8s from=0,0 to=-228,0 ease=linear
+hide top7,bottom7 12.8s
+circle top8 106,100 5 fill=#63e6d2
+circle bottom8 334,260 5 fill=#63e6d2
+show top8,bottom8 12s
+move top8 12s..14s from=0,0 to=190,0 ease=linear
+move bottom8 12s..14s from=0,0 to=-190,0 ease=linear
+say 0.3s "The battery’s voltage drives current around the closed loop." rate=170
+say 3.8s "Ohm’s law says voltage equals current times resistance." rate=155
+say 8.3s "With six volts across a three-ohm resistor, six divided by three gives two amps." rate=168

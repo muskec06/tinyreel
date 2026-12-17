@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-25/01-eval-v10](steps/phase-25/01-eval-v10.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-25/02-stacked-warning](steps/phase-25/02-stacked-warning.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
 
 ## Phases
@@ -48,7 +48,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-eval-v10](steps/phase-25/01-eval-v10.md) | pending | |
+| [01-eval-v10](steps/phase-25/01-eval-v10.md) | done | HASH |
 | [02-stacked-warning](steps/phase-25/02-stacked-warning.md) | pending | |
 | [03-phase25-gate](steps/phase-25/03-phase25-gate.md) | pending | |
 
@@ -63,6 +63,12 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-25/01-eval-v10 — done (HASH)
+- What exists: evals/responses/*@v10 (80), bench/EVAL.md, evals/NOTES.md "v10", docs/MODELS.md on v10, README v10 numbers; tools/counter-count.mjs fixed (scale, parts).
+- Result: clean 65 of 80 (v9 71; Gemini 18 → 12, its usual range); `count` in all 4 progress answers (2,167 → 850 tokens), countdowns still stacked. Spend $0.43.
+- Correction: "10 answers show two numbers at once" (phase 24) was a tool error; it is 0, and covered-text already warns on stacked texts that show at once → 02 has no case.
+- Next step will use: 02 skipped with these counts. Left: none.
+
 ### phase-24/03-phase24-gate — done (915a8bf)
 - What exists: report docs/reports/2026-12-17-phase-24.md, 0.25.0, phase-25 step files (eval v10, stacked-text warning, gate); launch texts carry the refreshed bench numbers.
 - Next step will use: tools/eval.mjs (`--live --tag v10`), tools/counter-count.mjs, tools/models-page.mjs `TAG`. Left: none.
@@ -71,8 +77,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: `count id t0..t1 a..b [step=]` (`countMotion()` in src/compile.js: values as stacked tspans under a one-line clip, one steps() keyframe), prompt row (1,297 tokens), LANGUAGE.md section, playground help, data-story "+100%", test, D-058.
 - Result: one line replaces 74 answers' stacks of texts (3.2 % of answer tokens).
 - Next step will use: phase report; a later eval (live) would show whether models use `count`. Open: stacked texts at one place still not warned. Left: none.
-
-### phase-24/01-counter-count — done (0ae2f3f)
-- What exists: tools/counter-count.mjs (`counters()`, `scan()`, `agentScan()`), evals/COUNTER-NOTES.md.
-- Result: 74 of 821 answers fake a counter; one counting line would save 3.18 % of answer tokens (bar: 1 %); 10 answers stack numbers that show at once, none warned.
-- Next step will use: src/parse.js MOTIONS, src/compile.js text output and motionCss, decodeModel/domToModel for the format, ai/SYSTEM_PROMPT.md (1,298 tokens). Open: stacked texts at one place are not a covered-text warning. Left: none.

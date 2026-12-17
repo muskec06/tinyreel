@@ -1,0 +1,8 @@
+```
+reel 640x360 4s bg=#0e1726 poster=4 audio=music
+notes 0s C4,E4,G4,C5,E5,G5 0.5 wave=tri
+tone 3s C6 1 wave=sine
+sfx 3s chime
+path tick "M 290 180 L 312 202 L 352 158" fill=none stroke=#7ee8a8 width=12 cap=round join=round
+draw tick 3s..4s
+```

@@ -1,0 +1,62 @@
+```reel
+reel 640x360 6.5s bg=#0b0f17 poster=1 sub=dark
+
+# Stand & Pole
+rect pole 242,280 16x80 fill=#232933 r=2
+rect base 215,350 70x10 fill=#1c212a r=4
+
+# Traffic light housing
+rect housing 195,40 110x240 r=26 fill=#141820 stroke=#232936 width=4
+
+# Glows (behind lenses)
+circle glow_red 250,85 44 fill=#ff3b30 op=0.35
+circle glow_yel 250,160 44 fill=#ffcc00 op=0.35
+circle glow_grn 250,235 44 fill=#34c759 op=0.35
+hide glow_yel 0s
+hide glow_grn 0s
+
+# Light sockets
+circle sock_red 250,85 32 fill=#0e1117 stroke=#1e2430 width=3
+circle sock_yel 250,160 32 fill=#0e1117 stroke=#1e2430 width=3
+circle sock_grn 250,235 32 fill=#0e1117 stroke=#1e2430 width=3
+
+# Light lenses
+circle red 250,85 28 fill=#ff3b30
+circle yellow 250,160 28 fill=#3a2f0b
+circle green 250,235 28 fill=#0e2b19
+
+# Visors
+path visor_red "M218 80 Q250 54 282 80" stroke=#232936 width=5 cap=round fill=none
+path visor_yel "M218 155 Q250 129 282 155" stroke=#232936 width=5 cap=round fill=none
+path visor_grn "M218 230 Q250 204 282 230" stroke=#232936 width=5 cap=round fill=none
+
+# Action text
+text txt_stop 440,165 "STOP" size=46 weight=800 fill=#ff3b30 anchor=middle
+text txt_ready 440,165 "WAIT" size=46 weight=800 fill=#ffcc00 anchor=middle
+text txt_go 440,165 "GO" size=46 weight=800 fill=#34c759 anchor=middle
+hide txt_ready 0s
+hide txt_go 0s
+
+# State switches at 2s (Yellow)
+sfx 0s click
+say 0.1s "Red light. Stop."
+
+sfx 2s click
+say 2.1s "Yellow light. Wait."
+color red 2s #ff3b30>#3a1313
+color yellow 2s #3a2f0b>#ffcc00
+hide glow_red 2s
+show glow_yel 2s
+hide txt_stop 2s
+show txt_ready 2s
+
+# State switches at 4s (Green)
+sfx 4s click
+say 4.1s "Green light. Go!"
+color yellow 4s #ffcc00>#3a2f0b
+color green 4s #0e2b19>#34c759
+hide glow_yel 4s
+show glow_grn 4s
+hide txt_ready 4s
+show txt_go 4s
+```

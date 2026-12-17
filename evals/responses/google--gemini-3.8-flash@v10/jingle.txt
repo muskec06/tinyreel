@@ -1,0 +1,49 @@
+```reel
+reel 640x360 4s bg=#0c1222 poster=2.5 audio=music
+
+# Sound: ascending melody leading into a resolved chime
+notes 0.4s C4,E4,G4,B4,D5,G5 0.18 wave=sine
+notes 1.6s C5+E5+G5+C6 1.4 wave=bell
+sfx 1.6s success
+
+# Stepping pitch bars that bounce up with each note
+rect b1 245,148 12x24 r=6 fill=#38bdf8 op=0
+rect b2 271,142 12x36 r=6 fill=#60a5fa op=0
+rect b3 297,136 12x48 r=6 fill=#818cf8 op=0
+rect b4 323,130 12x60 r=6 fill=#a78bfa op=0
+rect b5 349,124 12x72 r=6 fill=#c084fc op=0
+rect b6 375,116 12x88 r=6 fill=#e879f9 op=0
+
+fade b1 0.4s..0.5s
+scale b1 0.4s..0.55s 0..1 ease=back
+fade b2 0.58s..0.68s
+scale b2 0.58s..0.73s 0..1 ease=back
+fade b3 0.76s..0.86s
+scale b3 0.76s..0.91s 0..1 ease=back
+fade b4 0.94s..1.04s
+scale b4 0.94s..1.09s 0..1 ease=back
+fade b5 1.12s..1.22s
+scale b5 1.12s..1.27s 0..1 ease=back
+fade b6 1.30s..1.40s
+scale b6 1.30s..1.45s 0..1 ease=back
+
+# Bars collapse inward before resolution
+fade b1,b2,b3,b4,b5,b6 1.48s..1.62s 0
+scale b1,b2,b3,b4,b5,b6 1.48s..1.62s 1..0 ease=in
+
+# Success badge and self-drawing checkmark
+circle glow 320,150 64 fill=#10b98125 op=0
+circle ring 320,150 48 fill=#064e3b stroke=#10b981 width=4 op=0
+icon checkmark 320,150 check size=48 stroke=#34d399 width=5 cap=round join=round
+
+fade glow 1.6s..1.9s
+scale glow 1.6s..2.2s 0.8..1.3 ease=out
+fade ring 1.55s..1.75s
+scale ring 1.55s..1.85s 0.4..1 ease=back
+draw checkmark 1.65s..2.3s ease=out
+
+# Resolution text
+text label 320,235 "Complete!" size=24 weight=700 fill=#f8fafc anchor=middle op=0
+fade label 2.0s..2.4s
+move label 2.0s..2.4s from=0,12
+```

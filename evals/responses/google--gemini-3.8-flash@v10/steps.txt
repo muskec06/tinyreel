@@ -1,0 +1,69 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=3 sub=words
+
+# Header
+text title 320,42 "Get Started in 3 Simple Steps" size=20 weight=700 fill=#f8fafc anchor=middle
+text subhead 320,64 "Follow this quick guide to set up your account" size=12 fill=#64748b anchor=middle
+fade title,subhead 0.2s..0.6s
+move title,subhead 0.2s..0.6s from=0,-10 ease=out
+
+# Card 1: Sign Up
+rect card1 60,95 160x185 r=14 fill=#111c33 stroke=#1e293b width=1.5
+rect bar1 60,95 160x4 r=2 fill=#3b82f6
+circle b1 88,122 13 fill=#1d4ed8
+text bn1 88,126 "1" size=11 weight=700 fill=#ffffff anchor=middle
+circle ic_bg1 140,162 24 fill=#1e293b
+icon ic1 140,162 user size=24 stroke=#60a5fa width=2
+text t1 140,212 "Sign Up" size=15 weight=700 fill=#f1f5f9 anchor=middle
+text s1 140,234 "Create your profile" size=12 fill=#94a3b8 anchor=middle
+
+# Connector 1
+icon arr1 230,187 arrow-right size=16 stroke=#334155 width=2
+
+# Card 2: Connect
+rect card2 240,95 160x185 r=14 fill=#111c33 stroke=#1e293b width=1.5
+rect bar2 240,95 160x4 r=2 fill=#10b981
+circle b2 268,122 13 fill=#047857
+text bn2 268,126 "2" size=11 weight=700 fill=#ffffff anchor=middle
+circle ic_bg2 320,162 24 fill=#1e293b
+icon ic2 320,162 database size=24 stroke=#34d399 width=2
+text t2 320,212 "Connect" size=15 weight=700 fill=#f1f5f9 anchor=middle
+text s2 320,234 "Link your workspace" size=12 fill=#94a3b8 anchor=middle
+
+# Connector 2
+icon arr2 410,187 arrow-right size=16 stroke=#334155 width=2
+
+# Card 3: Launch
+rect card3 420,95 160x185 r=14 fill=#111c33 stroke=#1e293b width=1.5
+rect bar3 420,95 160x4 r=2 fill=#8b5cf6
+circle b3 448,122 13 fill=#6d28d9
+text bn3 448,126 "3" size=11 weight=700 fill=#ffffff anchor=middle
+circle ic_bg3 500,162 24 fill=#1e293b
+icon ic3 500,162 check size=24 stroke=#a78bfa width=2.5
+text t3 500,212 "Launch" size=15 weight=700 fill=#f1f5f9 anchor=middle
+text s3 500,234 "You're ready to go" size=12 fill=#94a3b8 anchor=middle
+
+# Card 1 Motion
+fade card1,bar1,b1,bn1,ic_bg1,ic1,t1,s1 2.3s..2.7s
+move card1,bar1,b1,bn1,ic_bg1,ic1,t1,s1 2.3s..2.7s from=0,20 ease=out
+fade arr1 2.8s..3.1s
+
+# Card 2 Motion
+fade card2,bar2,b2,bn2,ic_bg2,ic2,t2,s2 4.0s..4.4s
+move card2,bar2,b2,bn2,ic_bg2,ic2,t2,s2 4.0s..4.4s from=0,20 ease=out
+fade arr2 4.5s..4.8s
+
+# Card 3 Motion
+fade card3,bar3,b3,bn3,ic_bg3,ic3,t3,s3 5.7s..6.1s
+move card3,bar3,b3,bn3,ic_bg3,ic3,t3,s3 5.7s..6.1s from=0,20 ease=out
+
+# Audio & Voiceover
+say 0.1s "Here is how to get started in three simple steps."
+sfx 2.3s pop
+say 2.4s "Step one, create your profile."
+sfx 4.0s pop
+say 4.1s "Step two, link your workspace."
+sfx 5.7s pop
+sfx 6.3s success
+say 5.8s "Step three, launch and start building."
+```

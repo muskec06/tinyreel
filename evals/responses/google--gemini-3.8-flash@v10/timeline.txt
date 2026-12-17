@@ -1,0 +1,51 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 sub=words
+
+# Title
+text title 320,60 "Our Journey" size=24 weight=700 fill=#f8fafc anchor=middle
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-15 ease=out
+
+# Base timeline axis
+line axis 100,180 540,180 stroke=#1e293b width=4 cap=round
+line progress 100,180 540,180 stroke=#38bdf8 width=4 cap=round
+draw progress 0.6s..4.8s ease=linear
+
+# Node 1: 2020
+circle ring1 140,180 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot1 140,180 7 fill=#38bdf8
+text yr1 140,142 "2020" size=18 weight=700 fill=#f8fafc anchor=middle
+text desc1 140,222 "Launch" size=14 weight=500 fill=#94a3b8 anchor=middle
+scale ring1,dot1 1.0s..1.4s 0..1 ease=back
+fade yr1,desc1 1.1s..1.5s
+move yr1 1.1s..1.5s from=0,8 ease=out
+move desc1 1.1s..1.5s from=0,-8 ease=out
+sfx 1.0s pop
+
+# Node 2: 2022
+circle ring2 320,180 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot2 320,180 7 fill=#38bdf8
+text yr2 320,142 "2022" size=18 weight=700 fill=#f8fafc anchor=middle
+text desc2 320,222 "Expansion" size=14 weight=500 fill=#94a3b8 anchor=middle
+scale ring2,dot2 2.8s..3.2s 0..1 ease=back
+fade yr2,desc2 2.9s..3.3s
+move yr2 2.9s..3.3s from=0,8 ease=out
+move desc2 2.9s..3.3s from=0,-8 ease=out
+sfx 2.8s pop
+
+# Node 3: 2024
+circle ring3 500,180 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot3 500,180 7 fill=#38bdf8
+text yr3 500,142 "2024" size=18 weight=700 fill=#f8fafc anchor=middle
+text desc3 500,222 "Global Scale" size=14 weight=500 fill=#94a3b8 anchor=middle
+scale ring3,dot3 4.6s..5.0s 0..1 ease=back
+fade yr3,desc3 4.7s..5.1s
+move yr3 4.7s..5.1s from=0,8 ease=out
+move desc3 4.7s..5.1s from=0,-8 ease=out
+sfx 4.6s chime
+
+# Narration
+say 0.8s "Starting with our launch in 2020,"
+say 2.6s "expanding rapidly across markets in 2022,"
+say 4.4s "and achieving global scale by 2024."
+```

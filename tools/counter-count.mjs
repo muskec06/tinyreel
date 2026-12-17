@@ -15,21 +15,23 @@ const enc = getEncoding('o200k_base'), tok = (s) => enc.encode(s).length;
 export const NUMBER = /^\s*[$€£+-]?\d[\d.,]*\s*(%|[A-Za-z]{1,3}|\/\d+)?\s*$/;
 const t0 = (m) => parseFloat(String(m.args[0] ?? '').split('..')[0]);
 
-/** Visibility of one shape at time t from its own fade/show/hide lines (a simple chain; enough to spot overlaps). */
+/**
+ * Visibility of one shape at time t from its own lines, as the compiler reads them: fade/show/hide are one chain in
+ * time order, and each scale is a factor that holds its first value before its span. Fades count once they end.
+ */
 function level(o, own, t) {
-  const sorted = [...own].sort((a, b) => t0(a) - t0(b));
-  const first = sorted[0];
-  const startsIn = (m) => m.kind === 'show' || (m.kind === 'fade' && (m.args[1] === undefined || String(m.args[1]).startsWith('0..')));
+  const chain = own.filter((m) => m.kind !== 'scale').sort((a, b) => t0(a) - t0(b)), end = (m) => (String(m.args[0]).includes('..') ? parseFloat(String(m.args[0]).split('..')[1]) : t0(m));
+  const first = chain[0], startsIn = (m) => m.kind === 'show' || (m.kind === 'fade' && (m.args[1] === undefined || String(m.args[1]).startsWith('0..')));
   let v = (o.kw.op !== undefined && +o.kw.op <= 0.02) || (first && startsIn(first)) ? 0 : 1;
-  for (const m of sorted) {
+  for (const m of chain) {
     if (t0(m) > t) break;
     if (m.kind === 'show') v = 1;
     else if (m.kind === 'hide') v = 0;
-    else if (m.kind === 'fade') {
-      const end = String(m.args[0]).includes('..') ? parseFloat(String(m.args[0]).split('..')[1]) : t0(m);
-      const to = m.args[1] === undefined ? 1 : parseFloat(String(m.args[1]).split('..').at(-1));
-      if (t >= end) v = to; // inside a fade: keep the value before it (counts as not yet switched)
-    }
+    else if (t >= end(m)) v = m.args[1] === undefined ? 1 : parseFloat(String(m.args[1]).split('..').at(-1));
+  }
+  for (const m of own.filter((x) => x.kind === 'scale')) {
+    const [a, b] = String(m.args[1] ?? '0..1').includes('..') ? String(m.args[1]).split('..').map(Number) : [1, +m.args[1]];
+    v *= t < t0(m) ? a : t >= end(m) ? b : Math.max(a, b);
   }
   return v;
 }
@@ -39,14 +41,16 @@ export function counters(src) {
   const ast = parse(src), lines = src.split('\n'), dur = ast.scene?.dur ?? parseFloat((/^reel\s+\S+\s+([\d.]+)s/m.exec(src) || [])[1] || '5');
   const texts = ast.objects.filter((o) => o.kind === 'text' && NUMBER.test(String(o.args[1] ?? '')));
   const at = {};
-  for (const o of texts) (at[`${o.args[0]}|${o.kw.in ?? ''}`] ||= []).push(o);
+  const partOf = Object.fromEntries((ast.parts || []).flatMap((p, k) => p.ids.map((id) => [id, k])));
+  for (const o of texts) (at[`${o.args[0]}|${o.kw.in ?? ''}|${partOf[o.id] ?? ''}`] ||= []).push(o); // texts in different parts never show together
   const out = [];
   for (const group of Object.values(at)) {
     if (group.length < 2) continue;
     const ids = new Set(group.map((o) => o.id));
-    const motions = ast.motions.filter((m) => ids.has(m.id) && ['show', 'hide', 'fade'].includes(m.kind) && !m.part);
-    if (!motions.length) continue;
-    const used = [...group.map((o) => o.ln), ...motions.map((m) => m.ln)];
+    const motions = ast.motions.filter((m) => ids.has(m.id) && ['show', 'hide', 'fade', 'scale'].includes(m.kind) && !m.part);
+    if (!motions.some((m) => m.kind !== 'scale')) continue;
+    // scale lines decide what shows, but stay with a count line too (a pop-in), so they are not counted as saved
+    const used = [...group.map((o) => o.ln), ...motions.filter((m) => m.kind !== 'scale').map((m) => m.ln)];
     const tokens = used.reduce((s, ln) => s + tok(lines[ln - 1] ?? ''), 0);
     const first = group[0], one = `${lines[first.ln - 1]}\ncount ${first.id} 0s..${dur}s 0..100`;
     let both = false;

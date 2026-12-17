@@ -1,0 +1,29 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+rect c1 150,125 340x120 r=16 fill=#1d2b4a stroke=#2f4370 width=2
+circle n1 195,185 24 fill=#3b82f6 in=c1
+text num1 195,185 "1" size=30 weight=700 anchor=middle fill=#fff in=c1
+text title1 240,165 "Create account" size=26 weight=700 anchor=start fill=#fff in=c1
+text sub1 240,200 "Sign up in seconds" size=16 anchor=start fill=#a9b7d6 in=c1
+fade c1 0s..0.5s
+move c1 0s..0.8s from=0,24 to=0,0 ease=out
+say 0.6s "Step one. Create your account." voice=en-us rate=150 nosub
+fade c1 2.3s..2.6s 0
+
+rect c2 150,125 340x120 r=16 fill=#1d2b4a stroke=#2f4370 width=2
+circle n2 195,185 24 fill=#10b981 in=c2
+text num2 195,185 "2" size=30 weight=700 anchor=middle fill=#fff in=c2
+text title2 240,165 "Add your team" size=26 weight=700 anchor=start fill=#fff in=c2
+text sub2 240,200 "Invite teammates to collaborate" size=16 anchor=start fill=#a9b7d6 in=c2
+fade c2 2.5s..3s
+move c2 2.5s..3.3s from=0,24 to=0,0 ease=out
+say 3.1s "Step two. Add your team." voice=en-us rate=150 nosub
+fade c2 4.8s..5.1s 0
+
+rect c3 150,125 340x120 r=16 fill=#1d2b4a stroke=#2f4370 width=2
+circle n3 195,185 24 fill=#f59e0b in=c3
+text num3 195,185 "3" size=30 weight=700 anchor=middle fill=#fff in=c3
+text title3 240,165 "Launch your workspace" size=26 weight=700 anchor=start fill=#fff in=c3
+text sub3 240,200 "Start with your first project" size=16 anchor=start fill=#a9b7d6 in=c3
+fade c3 5s..5.5s
+move c3 5s..5.8s from=0,24 to=0,0 ease=out
+say 5.6s "Step three. Launch your workspace." voice=en-us rate=150 nosub

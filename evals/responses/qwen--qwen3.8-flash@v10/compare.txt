@@ -1,0 +1,28 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text title 320,48 "Compare options" size=28 weight=700 anchor=middle fill=#e6edf7
+rect cardA 70,95 220x180 r=16 fill=#1d2b4a stroke=#2b3f66 width=2
+rect cardB 350,95 220x180 r=16 fill=#15324f stroke=#4cc9f0 width=3
+text planA 180,128 "Plan A" size=26 weight=700 anchor=middle fill=#9fb0c8 in=cardA
+text a1 180,170 "Basic" size=18 anchor=middle fill=#7f90a8 in=cardA
+text a2 180,200 "Limited" size=18 anchor=middle fill=#7f90a8 in=cardA
+icon crossA 180,245 x size=34 stroke=#ff6b6b in=cardA
+text planB 460,128 "Plan B" size=26 weight=700 anchor=middle fill=#ffffff in=cardB
+text b1 460,170 "Best value" size=18 anchor=middle fill=#b8f1ff in=cardB
+text b2 460,200 "Scales fast" size=18 anchor=middle fill=#b8f1ff in=cardB
+icon checkB 460,245 check size=34 stroke=#4cc9f0 in=cardB
+text vs 320,185 "vs" size=24 weight=700 anchor=middle fill=#7f90a8
+rect badge 390,72 140x28 r=14 fill=#4cc9f0
+text badgeT 460,86 "Recommended" size=14 weight=700 anchor=middle fill=#06202a in=badge
+fade title 0s..0.5s
+move title 0s..0.7s from=0,-20
+fade cardA 0.2s..0.7s
+move cardA 0.2s..0.8s from=-40,0
+fade cardB 0.4s..0.9s
+move cardB 0.4s..1.0s from=40,0
+fade vs 0.9s..1.3s
+move vs 0.9s..1.4s from=0,20
+fade badge,badgeT 1.2s..1.7s
+scale badge 1.2s..1.6s 0..1 ease=back
+pulse cardB 3.2s..6.5s period=0.8 min=0.55
+pulse badge 3.2s..6.5s period=0.8 min=0.55
+say 1.5s "Plan B is highlighted because it costs less and scales faster."

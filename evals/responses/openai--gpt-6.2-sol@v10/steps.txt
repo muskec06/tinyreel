@@ -1,0 +1,23 @@
+reel 640x360 7s bg=#101827 poster=6
+text title 44,64 "Get started" size=34 weight=700 fill=#f8fafc
+rect first 44,96 552x60 r=14 fill=#1e293b
+circle badge1 77,126 18 fill=#a5f3fc in=first
+text num1 77,132 "1" size=18 weight=700 anchor=middle fill=#101827 in=first
+text heading1 108,122 "Create your account" size=18 weight=700 fill=#f8fafc in=first
+text subtitle1 108,143 "Sign up with your email." size=14 fill=#cbd5e1 in=first
+rect second 44,172 552x60 r=14 fill=#1e293b
+circle badge2 77,202 18 fill=#c4b5fd in=second
+text num2 77,208 "2" size=18 weight=700 anchor=middle fill=#101827 in=second
+text heading2 108,198 "Set up your profile" size=18 weight=700 fill=#f8fafc in=second
+text subtitle2 108,219 "Add your name and a photo." size=14 fill=#cbd5e1 in=second
+rect third 44,248 552x60 r=14 fill=#1e293b
+circle badge3 77,278 18 fill=#86efac in=third
+text num3 77,284 "3" size=18 weight=700 anchor=middle fill=#101827 in=third
+text heading3 108,274 "Take a quick tour" size=18 weight=700 fill=#f8fafc in=third
+text subtitle3 108,295 "See where everything lives." size=14 fill=#cbd5e1 in=third
+fade first 0.5s..1s
+move first 0.5s..1s from=0,16 ease=out
+fade second 2.2s..2.7s
+move second 2.2s..2.7s from=0,16 ease=out
+fade third 3.9s..4.4s
+move third 3.9s..4.4s from=0,16 ease=out

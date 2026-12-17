@@ -1,0 +1,36 @@
+```reel
+reel 640x360 5s bg=#0b1120 poster=2.8 sub=words
+
+# Background accent glow and decorative dots
+circle bg_glow 320,180 160 fill=#1e293b op=0.35
+circle dot1 130,90 4 fill=#64748b op=0.5
+circle dot2 510,100 5 fill=#ef4444 op=0.4
+circle dot3 490,260 4 fill=#38bdf8 op=0.5
+circle dot4 150,250 5 fill=#f59e0b op=0.4
+
+# Text
+text title 320,118 "Thanks for watching" size=34 weight=800 fill=#f8fafc anchor=middle
+text subline 320,152 "New videos every week • Don't forget to subscribe" size=14 weight=500 fill=#94a3b8 anchor=middle
+
+# Subscribe button
+rect btn 230,200 180x46 r=23 fill=#ef4444
+poly play_icon "262,216 262,230 274,223" fill=#ffffff
+text btn_text 284,229 "SUBSCRIBE" size=14 weight=700 fill=#ffffff anchor=start
+
+# Intros
+fade title,subline 0.2s..0.8s
+move title,subline 0.2s..0.8s from=0,20
+say 0.4s "Thanks for watching!"
+
+# Button pop-in
+scale btn,play_icon,btn_text 1.0s..1.4s 0..1 ease=back
+fade btn,play_icon,btn_text 1.0s..1.3s 0..1
+
+# Whoosh and bounce
+sfx 2.4s whoosh
+move btn,play_icon,btn_text 2.4s..2.7s to=0,-18 ease=out
+scale btn,play_icon,btn_text 2.4s..2.7s 1..1.14 ease=out
+move btn,play_icon,btn_text 2.7s..3.1s from=0,-18 to=0,0 ease=back
+scale btn,play_icon,btn_text 2.7s..3.1s 1.14..1 ease=back
+sfx 3.1s pop
+```
