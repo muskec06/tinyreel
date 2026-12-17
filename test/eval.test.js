@@ -67,3 +67,10 @@ test('svg-check names what a gallery SVG lacks for screen readers and reduced mo
   assert.deepEqual(a11yMissing((await compile('reel 320x180 2s\ntext t 9,9 "Hi"', { voice: null, preview: true })).svg, true), []);
   assert.deepEqual(a11yMissing('<svg viewBox="0 0 1 1"><style></style><audio-code><track kind="voice"/></audio-code></svg>', true), ['role="img"', 'a title', 'a description (it has a voice)', 'the reduced-motion rule']);
 });
+
+test('prompt usage: a feature is found by its line, not by a word inside text', async () => {
+  const { FEATURES } = await import('../tools/prompt-usage.mjs');
+  const lines = 'reel 320x180 4s poster=2\ntext t 10,10 "draw a line" anchor=start\nfade a,b 0s..1s stagger=0.2'.split('\n').map((s) => ({ s, k: s.split(/\s+/)[0] }));
+  const hit = FEATURES.filter(([, f]) => f(lines)).map(([n]) => n);
+  assert.deepEqual(hit, ['scene: poster=', 'text', 'text anchor=', 'fade', 'stagger=', 'one motion, many ids (a,b)']);
+});

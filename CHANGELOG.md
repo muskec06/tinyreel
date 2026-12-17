@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/prompt-usage.mjs` (bench/PROMPT-USAGE.md): which prompt features 184 saved answers use; a draft prompt `ai/SYSTEM_PROMPT.trim.md` with the same lines as lists, 1,298 → 1,234 tokens.
 
 ## 0.44.0 — 2026-12-17 (A clean video for platforms)
 - MCP: `tinyreel_render` takes `subs: false` for that clean MP4; AGENTS.md and README say when to use it.
