@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-57/02-listen-pack](steps/phase-57/02-listen-pack.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-57/03-phase57-gate](steps/phase-57/03-phase57-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56
 
 ## Phases
@@ -81,7 +81,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-notes-setting](steps/phase-57/01-notes-setting.md) | done | 898bea8 |
-| [02-listen-pack](steps/phase-57/02-listen-pack.md) | pending | |
+| [02-listen-pack](steps/phase-57/02-listen-pack.md) | done | HASH |
 | [03-phase57-gate](steps/phase-57/03-phase57-gate.md) | pending | |
 
 ## Tried and rejected
@@ -94,6 +94,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-57/02-listen-pack — done (HASH)
+- What exists: tools/listen.mjs (`writePairs`) → `--wav out/listen` writes 17 source/decoded pairs (+ a Piper voice when TINYREEL_PIPER_MODEL is set) and index.md with band errors; out/ is gitignored; test; README points to it.
+- Run: `TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx node tools/listen.mjs --wav out/listen`.
+- Next step will use: the phase-57 gate. Left: none.
+
 ### phase-57/01-notes-setting — done (898bea8)
 - What exists: tone and notes use VOICE unless audio=small (D-073); bench/SFX-FIDELITY.md has a chord row and a "before phases 56 and 57" table; spec bullets; test; gallery rebuilt (4 scenes, deterministic).
 - Result: notes band error 3.0 → 1.2 dB on average (triangle 5.4 → 1.6); jingle 88 → 101 KB.
@@ -102,9 +107,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-56/03-phase56-gate — done (6d0fdd0)
 - What exists: report docs/reports/2026-12-17-phase-56.md, 0.57.0, phase-57 step files (tone/notes setting; listening pack; gate).
 - Next step will use: tools/sfx-fidelity.mjs (`sounds`, `run`), the encodeTrack call in src/compile.js, PRESETS. Left: none.
-
-### phase-56/02-sfx-fix — done (736f831)
-- What exists: `HITS = { kMax: 128, relDb: -50, knot: 1 }` for sfx and drums unless audio=small (D-072); bench/SFX-FIDELITY.md shows as built and before; spec encoder bullet; test; gallery rebuilt (voices reused, deterministic).
-- Result: hi-hat peak −3.8 → +0.6 dB, click −4.2 → −1.4, band error about 2.6 → 1.5 dB; jingle 67 → 88 KB.
-- Open: pre-echo (click −12, snare −11 dB in the 30 ms before) is a format limit (19-step values over a 46 ms window); notes tri at the speech preset has 5.4 dB band error (music 3.0).
-- Next step will use: the phase-56 gate. Left: none.

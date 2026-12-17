@@ -146,3 +146,20 @@ test('sfx fidelity: an exact copy has no pre-echo or tail, and noise put before 
   const y = Float32Array.from(x, (v, i) => (i >= pre - 300 && i < pre ? v + 0.05 * Math.sin(i) : v));
   assert.ok(measure(x, y, pre, post).echo > -40, 'a −26 dBFS burst 14 ms before the click');
 });
+
+test('listen pack: a source and a decoded WAV of the same length for each sound, and an index', async () => {
+  const { writePairs } = await import('../tools/listen.mjs');
+  const { readWav } = await import('../src/node.js');
+  const { sfx, SR } = await import('../src/index.js');
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'listen-'));
+  try {
+    const [r] = writePairs(dir, [['sfx pop', sfx('pop'), { kMax: 128, relDb: -50, knot: 1 }]]);
+    assert.deepEqual(r.files, ['sfx-pop-source.wav', 'sfx-pop-decoded.wav']);
+    const [a, b] = r.files.map((f) => readWav(join(dir, f), SR));
+    assert.equal(a.length, b.length);
+    assert.ok(r.err < 5, `band error ${r.err}`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
