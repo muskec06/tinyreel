@@ -288,3 +288,11 @@ test('fix eval: a kept scene ignores spacing and the s after a number, not a cha
   assert.ok(!keepsScene(c, 'reel 320x180 4s\nrect box 1,1 2x2\n'));
   assert.ok(!keepsScene(c, 'reel 320x180 4s\nrect box 1,1 2x2\nfade box 0s..2s\n'));
 });
+
+test('reach: unknown commands, keys and values in an answer; languages are not unknown keys', async () => {
+  const { unknownWords } = await import('../tools/reach.mjs');
+  const u = unknownWords('reel 320x180 4s langs=tr\nrect b 1,1 2x2 fil=#fff\ntext t 1,1 "a" anchor=left tr="b"\nzoom b 0s..1s\n');
+  assert.deepEqual(u.commands.map((x) => x[0]), ['zoom']);
+  assert.deepEqual(u.keys.map((x) => x[0]), ['fil']);
+  assert.deepEqual(u.values.map((x) => x[0]), ['anchor=left']);
+});

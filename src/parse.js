@@ -158,7 +158,7 @@ export function parse(src) {
       let id = u;
       if (ids.has(alias.get(u) ?? u)) {
         const prev = owner.get(alias.get(u) ?? u);
-        if (!part || !prev || prev === part) throw new Error(`line ${ln}: duplicate id "${u}"`);
+        if (!part || !prev || prev === part) throw new Error(`line ${ln}: duplicate id "${u}": line ${objects.find((o) => o.id === (alias.get(u) ?? u))?.ln ?? '?'} already has it; give each shape its own id, e.g. ${u}2`);
         id = `${u}__${parts.length}`;
       }
       alias.set(u, id); owner.set(id, part); ids.add(id);

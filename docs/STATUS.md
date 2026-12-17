@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-75/01-reach](steps/phase-75/01-reach.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-75/02-phase75-gate](steps/phase-75/02-phase75-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74
 
 ## Phases
@@ -97,7 +97,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-reach](steps/phase-75/01-reach.md) | pending | |
+| [01-reach](steps/phase-75/01-reach.md) | done | HASH |
 | [02-phase75-gate](steps/phase-75/02-phase75-gate.md) | pending | |
 
 ## Tried and rejected
@@ -110,6 +110,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-75/01-reach — done (HASH)
+- What exists: tools/reach.mjs (`answers`, `unknownWords`, `reach`) and bench/REACH.md over 1,446 saved answers from 8 models.
+- Found: unknown keys are rare and each from one model (`spin=`, `delay=`, `suffix=`, `x=`, `y=`, `by=`); the top failure is `duplicate id` (5 answers, 2 models), then x,y pairs and unknown icons.
+- Decision: D-080, add nothing; `duplicate id` names the first line and a new name. Run: `node tools/reach.mjs --write`.
+- Next step will use: D-080 (nothing to add) for the phase 76 plan. Left: none.
+
 ### phase-74/02-phase74-gate — done (9f1b2cb)
 - What exists: report docs/reports/2026-12-17-phase-74.md, 0.75.0, phase-75 step files (what models reach for; gate).
 - Next step will use: `extractReel` (tools/eval.mjs), `errorKind` (tools/fuzz.mjs), `KEYS`/`VALUES`/`COMMANDS` (src/parse.js), the answer folders under evals/. Left: none.
@@ -119,7 +125,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Fuzz typos (tools/fuzz.mjs `typos`): 1,021 of 1,140 (90 %) name the meant word; 0 crash, 0 hang. New warnings over 1,417 saved scenes: 8, all real mistakes.
 - Decision: no guess for words under 3 letters (`y=` is as near `r` as anything). fix-eval sample frozen in evals/fix/sample.json.
 - Run: `node tools/fuzz.mjs --write`. Left: none.
-
-### phase-73/02-phase73-gate — done (eec5694)
-- What exists: report docs/reports/2026-12-17-phase-73.md, 0.74.0, phase-74 step files (did you mean; gate).
-- Next step will use: `EXAMPLE`, `need`, the unknown-id check in src/parse.js; key and icon checks in src/compile.js; `mutations` in tools/fuzz.mjs. Left: none.

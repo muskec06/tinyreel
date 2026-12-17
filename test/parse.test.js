@@ -205,3 +205,7 @@ test('did you mean: typos name the nearest known word, nothing when none is clos
   await assert.rejects(compile(`${R}sfx 1s clikc\n`), /unknown sfx "clikc"; did you mean "click"\?/);
   await assert.rejects(compile(`${R}tone 1s C4 0.5s wave=sien\n`), /did you mean "sine"\?/);
 });
+
+test('a duplicate id names the line that has it and a new name', () => {
+  assert.throws(() => parse('reel 320x180 4s\nrect a 1,1 2x2\ncircle a 5,5 3\n'), /line 3: duplicate id "a": line 2 already has it; give each shape its own id, e\.g\. a2/);
+});
