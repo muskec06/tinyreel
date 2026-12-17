@@ -60,7 +60,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-covers-baseline](steps/phase-36/01-covers-baseline.md) | done | 0e2190a |
-| [02-covers-where](steps/phase-36/02-covers-where.md) | skipped | HASH |
+| [02-covers-where](steps/phase-36/02-covers-where.md) | skipped | e1cd1a6 |
 | [03-phase36-gate](steps/phase-36/03-phase36-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -75,7 +75,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-36/02-covers-where — skipped (HASH)
+### phase-36/02-covers-where — skipped (e1cd1a6)
 - Why: 01 found today's message already fixes 12 of 12 covered-text answers in one round; a message that names a place cannot do better on them, and adds tokens to every warning.
 - Decision: D-065. Next step will use: the phase-36 numbers for the report. Left: none.
 
