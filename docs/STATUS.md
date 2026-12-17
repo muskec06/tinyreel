@@ -49,7 +49,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-countdown-example](steps/phase-31/01-countdown-example.md) | done | 976f5bd |
 | [02-show-it](steps/phase-31/02-show-it.md) | done | c602e56 |
-| [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | done | HASH |
+| [03-phase31-gate](steps/phase-31/03-phase31-gate.md) | done | c3eb8cb |
 
 ## Phase 32 — Room to answer
 
@@ -70,7 +70,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-31/03-phase31-gate — done (HASH)
+### phase-31/03-phase31-gate — done (c3eb8cb)
 - What exists: report docs/reports/2026-12-17-phase-31.md, 0.32.0, phase-32 step files (cap model thinking in live evals, rerun Qwen, keep the cap only if it helps, gate).
 - Next step will use: the request body in tools/eval.mjs (line ~81), evals/responses/qwen--qwen3.8-flash@v13. Left: none.
 
