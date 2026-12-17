@@ -59,13 +59,14 @@ const TOOLS = [
   },
   {
     name: 'tinyreel_render',
-    description: 'Render a scene built with tinyreel_build to an MP4 next to the SVG (frame-exact, with sound), plus its subtitles as .vtt. Needs Chrome, ffmpeg and the playwright-core package on this machine; says what is missing otherwise. Takes about as long as the video.',
+    description: 'Render a scene built with tinyreel_build to an MP4 next to the SVG (frame-exact, with sound), plus its subtitles as .vtt. For an upload site that shows the .vtt as captions, pass subs: false so they are not also drawn in the picture. Needs Chrome, ffmpeg and the playwright-core package on this machine; says what is missing otherwise. Takes about as long as the video.',
     inputSchema: {
       type: 'object',
       properties: {
         name: { type: 'string', description: 'The name given to tinyreel_build (default "scene").' },
         lang: { type: 'string', description: 'The translation, if it was built with lang.' },
         fps: { type: 'number', description: 'Frames per second (default 30).' },
+        subs: { type: 'boolean', description: 'false: leave the drawn subtitles out of the MP4 (the .vtt is still written). Default true.' },
       },
     },
   },
@@ -94,9 +95,9 @@ function chromeStill(svgFile, pngFile, w, h, env) {
 }
 
 /** MP4 through tools/render.mjs (playwright-core drives Chrome; one CLI screenshot per frame would take minutes). */
-function renderMp4(svgFile, mp4File, fps, env) {
+function renderMp4(svgFile, mp4File, fps, env, subs = true) {
   if (spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status !== 0) return Promise.reject(new Error('ffmpeg not found: install it (e.g. apt install ffmpeg, brew install ffmpeg)'));
-  return new Promise((ok, no) => execFile(process.execPath, [join(ROOT, 'tools/render.mjs'), svgFile, '-o', mp4File, '--fps', String(fps)], { env, timeout: 15 * 60000, maxBuffer: 1 << 20 },
+  return new Promise((ok, no) => execFile(process.execPath, [join(ROOT, 'tools/render.mjs'), svgFile, '-o', mp4File, '--fps', String(fps), ...(subs ? [] : ['--no-subs'])], { env, timeout: 15 * 60000, maxBuffer: 1 << 20 },
     (e, out, err) => (e ? no(new Error(/playwright-core/.test(`${out}${err}`) ? 'MP4 needs the playwright-core package: npm i -g playwright-core (or add it to this project), and Chrome' : `render failed: ${String(err || e.message).trim().split('\n').slice(-3).join(' ')}`)) : ok(out.trim()))));
 }
 
@@ -122,9 +123,10 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
     const fps = Math.max(1, Math.min(60, Math.round(Number(args.fps) || 30)));
     if (!existsSync(file)) return text(`no ${file}: build it first with tinyreel_build (name "${base}")`, true);
     try {
-      await io.render(file, mp4, fps, env);
+      const subs = args.subs !== false;
+      await io.render(file, mp4, fps, env, subs);
       const vtt = mp4.replace(/\.mp4$/, '.vtt');
-      return text(`wrote ${mp4} (${(readFileSync(mp4).length / 1048576).toFixed(2)} MB, ${fps} fps)${existsSync(vtt) ? ` and its subtitles ${vtt}` : ''}`);
+      return text(`wrote ${mp4} (${(readFileSync(mp4).length / 1048576).toFixed(2)} MB, ${fps} fps${subs ? '' : ', no drawn subtitles'})${existsSync(vtt) ? ` and its subtitles ${vtt}` : ''}`);
     } catch (e) { return text(String(e.message), true); }
   }
   if (name === 'tinyreel_still') {

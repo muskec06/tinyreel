@@ -112,6 +112,10 @@ test('mcp: render writes an MP4 next to the SVG, or says what is missing', async
     const withSubs = { render: async (svg, mp4) => { writeFileSync(mp4, Buffer.alloc(9)); writeFileSync(mp4.replace(/mp4$/, 'vtt'), 'WEBVTT\n'); } };
     assert.match((await callTool('tinyreel_render', { name: 'v' }, env, withSubs)).content[0].text, /fps\) and its subtitles .*v\.vtt$/);
     assert.deepEqual([got.svg, got.mp4], [join(dir, 'v.svg'), join(dir, 'v.mp4')]);
+    let subs = null;
+    const clean = await callTool('tinyreel_render', { name: 'v', subs: false }, env, { render: async (svg, mp4, fps, e, s) => { subs = s; writeFileSync(mp4, Buffer.alloc(9)); } });
+    assert.equal(subs, false);
+    assert.match(clean.content[0].text, /30 fps, no drawn subtitles\)/);
     const no = await callTool('tinyreel_render', { name: 'v' }, env, { render: async () => { throw new Error('ffmpeg not found: install it'); } });
     assert.equal(no.isError, true);
   } finally { rmSync(dir, { recursive: true, force: true }); }
