@@ -1,0 +1,20 @@
+# One scene, three languages: build with --lang tr or --lang de.
+reel 640x360 7.5s bg=#0e1726 poster=3 langs=tr,de
+
+circle globe 320,150 70 fill=#14325c stroke=#3c7dd9 width=2
+ellipse mer 320,150 30,70 in=globe fill=none stroke=#3c7dd9 width=1.5
+line eq 250,150 390,150 in=globe stroke=#3c7dd9 width=1.5
+circle pin 350,120 7 fill=#ff8a3d
+text hi 320,262 "Hello" size=38 weight=700 fill=#e8eef7 tr="Merhaba" de="Hallo"
+text note 320,292 "one scene · three languages" size=14 fill=#8fa3bf tr="tek sahne · üç dil" de="eine Szene · drei Sprachen"
+
+scale globe 0s..0.7s 0..1 ease=back
+spin mer 0.5s..7.5s 720 origin=320,150
+scale pin 1s..1.4s 0..1 ease=back
+pulse pin 1.4s..7.5s period=1
+type hi 1.2s..1.8s
+fade note 2s..2.6s
+
+sfx 1s pop
+say 0.6s "Hello! The same scene speaks your language." tr="Merhaba! Aynı sahne senin dilini konuşuyor." de="Hallo! Dieselbe Szene spricht deine Sprache."
+say 4.6s "Only the words change." tr="Yalnızca sözcükler değişiyor." de="Nur die Wörter ändern sich."

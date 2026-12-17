@@ -141,3 +141,19 @@ test('kind a,b,c time stagger=s: one line becomes one motion per id, each s late
   const p = parse('reel 320x180 auto\npart 2s one\npart 2s two\nrect a 0,0 10x10\nrect b 0,0 10x10\nscale a,b 0s..0.4s 0..1 stagger=0.1');
   assert.deepEqual(p.motions.filter((m) => m.kind === 'scale').map((m) => m.args[0]), ['2s..2.4s', '2.1s..2.5s']);
 });
+
+test('chart trend= adds id-trend over the bar tops; draw on a dashed path keeps one dash array (mask)', async () => {
+  const a = parse('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2 labels=A,B trend=#3cff9a');
+  const t = a.objects.find((o) => o.id === 'c-trend');
+  assert.equal(t.kind, 'path');
+  assert.equal(t.kw.dash, '6,6');
+  assert.throws(() => parse('reel 1x1 1s\nchart c 0,0 9x9 line 1,2 trend=#fff'), /trend= is for bars/);
+  const { repeatedAttribute } = await import('../tools/svg-check.mjs');
+  const { compile } = await import('../src/index.js');
+  const r = await compile('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2 trend=#3cff9a\ndraw c-trend 0.5s..1s', { voice: null });
+  assert.equal(repeatedAttribute(r.svg), null);
+  assert.match(r.svg, /<mask id="dm_c-trend"[^>]*><path [^>]*pathLength="1" stroke-dasharray="1"/);
+  assert.match(r.svg, /mask="url\(#dm_c-trend\)"/);
+  const plain = await compile('reel 9x9 1s\npath p "M0 0 L9 9" stroke=#fff\ndraw p 0s..1s', { voice: null });
+  assert.doesNotMatch(plain.svg, /<mask/);
+});

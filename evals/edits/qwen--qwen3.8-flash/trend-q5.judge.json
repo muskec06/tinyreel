@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Chart, trend line, highlight and caption all match the new Q5 bar, with no overlaps or readability problems.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00616
+}

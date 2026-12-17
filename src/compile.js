@@ -442,7 +442,7 @@ export async function compile(src, opts = {}) {
 async function compileOnce(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
-  const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set();
+  const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set(), drawNames = {};
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, colored = {};
   // several colors on one id and property become one animation, in time order (D-044)
   for (const m of ast.motions) if (m.kind === 'color') (colored[`${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`] ||= []).push(m);
@@ -484,7 +484,7 @@ async function compileOnce(src, opts = {}) {
     css.push(r.css);
     if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin });
     else (shapeAnims[m.id] ||= []).push(name);
-    if (r.draw) drawIds.add(m.id);
+    if (r.draw) drawIds.add(m.id), (drawNames[m.id] ||= []).push(name);
   });
 
   // sound tracks + subtitles
@@ -575,11 +575,19 @@ async function compileOnce(src, opts = {}) {
   for (const o of ast.objects) if (o.kw.in) (kids[o.kw.in] ||= []).push(o);
   const render = (o) => {
     const extra = [];
-    if (shapeAnims[o.id]) extra.push(`class="a" style="animation-name:${shapeAnims[o.id].join(',')}"`);
-    if (drawIds.has(o.id)) extra.push('pathLength="1" stroke-dasharray="1"');
+    let maskSvg = '';
+    // a dashed shape cannot also be drawn by its own dash array: a solid copy in a mask is drawn and shows the dashes
+    const dashDraw = drawIds.has(o.id) && o.kw.dash, own = (shapeAnims[o.id] || []).filter((n) => !dashDraw || !drawNames[o.id].includes(n));
+    if (own.length) extra.push(`class="a" style="animation-name:${own.join(',')}"`);
+    if (drawIds.has(o.id) && !dashDraw) extra.push('pathLength="1" stroke-dasharray="1"');
+    if (dashDraw) {
+      const w = (+o.kw.width || 1) + 2, copy = { ...o, kw: { ...o.kw, dash: undefined, op: undefined, stroke: '#fff', fill: 'none', width: w } };
+      maskSvg = `<mask id="dm_${o.id}" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">${shape(copy, `class="a" style="animation-name:${drawNames[o.id].join(',')}" pathLength="1" stroke-dasharray="1"`)}</mask>`;
+      extra.push(`mask="url(#dm_${o.id})"`);
+    }
     const ty = typed[o.id];
     if (ty) extra.push(`clip-path="url(#${ty.name})"`);
-    let inner = (ty ? ty.svg : '') + shape(o, extra.join(' ')) + (ty ? ty.cursor : '') + (kids[o.id] || []).map(render).join('');
+    let inner = maskSvg + (ty ? ty.svg : '') + shape(o, extra.join(' ')) + (ty ? ty.cursor : '') + (kids[o.id] || []).map(render).join('');
     for (const w of (wraps[o.id] || []).slice().reverse()) {
       const org = w.origin ? `transform-box:view-box;transform-origin:${w.origin.replace(',', 'px ')}px;` : 'transform-box:fill-box;transform-origin:center;';
       inner = `<g class="a" style="${org}animation-name:${w.name}">${inner}</g>`;

@@ -2,8 +2,7 @@
 reel 640x360 8s bg=#0d1117 poster=6
 
 text title 60,52 "Orders per quarter (sample data)" size=20 weight=600 fill=#e6edf3 anchor=start
-chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4 values=1.2k,1.4k,1.7k,2.4k
-path arrow "M175 165 C 260 145, 380 118, 465 98" stroke=#3cff9a width=2 dash=6,6 fill=none
+chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4 values=1.2k,1.4k,1.7k,2.4k trend=#3cff9a
 
 fade title 0s..0.6s
 draw q-axis 0.2s..0.8s
@@ -17,7 +16,7 @@ fade q-v3 2.2s..2.5s
 fade q-v4 2.8s..3.1s
 color q-4 3.6s..4s #3cff9a
 color q-v4 3.6s..4s #3cff9a
-fade arrow 4.2s..4.8s
+draw q-trend 4.2s..4.8s
 
 say 0.5s "Orders grew every quarter this year."
 say 3.6s "The fourth quarter doubled the first, at two point four thousand."

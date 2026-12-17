@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Orange bar and label are clearly visible, and the green dashed trend line, labels and subtitle are still aligned and readable.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.005
+}

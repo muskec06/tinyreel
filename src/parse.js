@@ -54,6 +54,7 @@ const r1 = (v) => +v.toFixed(1);
  * `chart id x,y WxH bars|line 12,18,9 labels=A,B,C values=1.2k,… fill=`: plain shapes inside the chart's group.
  * Bars are `id-1..n` (scale grows them from the base), line charts get `id-line` and dots `id-1..n`;
  * labels `id-l1..n`, values `id-v1..n` (`values=none` hides them), baseline `id-axis`.
+ * `trend=#color` (bars): a dashed `id-trend` path over the bar tops, above the values, so it moves when the data does.
  */
 function chartParts(id, pos, kw, ln) {
   const [x, y] = pair(pos[0], ln), [w, h] = pair(pos[1], ln, 'x'), type = pos[2], raw = String(pos[3] ?? '');
@@ -73,6 +74,11 @@ function chartParts(id, pos, kw, ln) {
     if (labels[i] !== undefined) add('text', `l${i + 1}`, [`${cx(i)},${y + h - 6}`, labels[i]], { size: kw.size ?? 14, fill: '#8b949e' });
     if (shown[i] !== undefined) add('text', `v${i + 1}`, [`${cx(i)},${r1(cy(v) - 9)}`, shown[i]], { size: kw.size ?? 14, weight: 600, fill: '#e6edf3' });
   });
+  if (kw.trend !== undefined) {
+    if (type !== 'bars') throw new Error(`line ${ln}: trend= is for bars charts (a line chart is its own trend)`);
+    const lift = shown.length ? 30 : 12;
+    add('path', 'trend', [data.map((v, i) => `${i ? 'L' : 'M'}${cx(i)} ${r1(cy(v) - lift)}`).join(' ')], { stroke: String(kw.trend), width: 2, dash: '6,6', fill: 'none', join: 'round', cap: 'round' });
+  }
   return out;
 }
 

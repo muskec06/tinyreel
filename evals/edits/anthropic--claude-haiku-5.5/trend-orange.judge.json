@@ -1,0 +1,7 @@
+{
+ "follow": 4,
+ "cause": "color",
+ "note": "The dashed trend line stays green beside the orange Q4 highlight, a minor mismatch, but everything remains legible and aligned.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00506
+}

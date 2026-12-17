@@ -18,3 +18,8 @@ Judge: Claude Sonnet 5.5 through tools/edit-judge.mjs, four frames per edit (pos
 - **A stale count (1).** greeting-french: the note still says "three languages" after a fourth was added (Gemini; Haiku also, scored 4).
 - Below 5 but above 3: the green trend arrow beside a bar turned orange (4, minor), the dark phone frame on a page made dark (3).
 So one cause, coordinates that depend on another shape's place, covers 4 of the 5 low scores that are the model's to fix, all from one case. Step 02 decides whether that is worth a language form.
+
+## The fix (phase-17/02)
+- `chart … trend=#color` (bars) adds `id-trend`, a dashed line over the bar tops and values, laid out with the bars. examples/data-story.reel uses it instead of a hand-placed `path arrow`. The edit bases are frozen copies in evals/edit-bases/, so the first 12 cases keep the scene the answers were written for.
+- Two new cases ask the data-q5 and data-orange requests of the trend version (same four models, with today's prompt, $0.05). Judge on the fifth-quarter edit: 5, 5, 5, 5 (the hand-placed arrow had 2, 2, 2, 3). The orange case: three 5s and one 4 (green trend beside an orange bar, as before).
+- Found on the way: `draw` on a `dash=` path wrote `stroke-dasharray` twice, so the SVG did not parse and showed nothing, with no warning. 18 of 729 saved scenes did that (answers of seven models, none in v7 or the edit eval). Now a solid copy in a mask is drawn and the dashes stay; tools/svg-check.mjs checks every saved scene for a repeated attribute (check.sh, CI).

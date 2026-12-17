@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Bars, labels, trend line and caption all fit the five-bar chart; Q4 stays highlighted, matching the caption.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00741
+}

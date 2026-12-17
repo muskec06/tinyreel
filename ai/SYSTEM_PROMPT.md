@@ -15,13 +15,12 @@ Over 15 s: `reel 640x360 auto`, then `part 8s name [in=fade|slide|wipe]` lines: 
 |---|---|
 | `rect id x,y WxH` | `r=` corner radius |
 | `circle id cx,cy r`, `ellipse id cx,cy rx,ry`, `line id x1,y1 x2,y2` | |
-| `path id "M0 0 L10 10 ..."` | SVG path data |
-| `poly id "x,y x,y ..."` | polygon |
+| `path id "M0 0 L10 10 ..."`, `poly id "x,y x,y ..."` | |
 | `text id x,y "text"` | `size= weight= anchor=start|middle|end font=mono` |
 | `code id x,y "line\nline"` | monospace, `size=14 lh=1.5` |
 | `icon id cx,cy cloud size=48` | line icon (`stroke=`): check x arrow-right user server cloud database lock gear… |
-| `image id x,y WxH "a.png"` | small picture |
-| `chart id x,y WxH bars 3,5,2 labels=A,B,C` | or `line`; bars `id-1`… grow with `scale 0..1` |
+| `image id x,y WxH "a.png"` | |
+| `chart id x,y WxH bars 3,5,2 labels=A,B,C` | or `line`; bars `id-1`… grow with `scale 0..1`; `trend=#fff` adds `id-trend` |
 Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round join=round`. `in=parent`: nest in an earlier shape.
 
 ## Motion: `kind id time [args] [options]`

@@ -72,6 +72,18 @@
    "completion": 3672,
    "cost": 0.002093,
    "finish": "stop"
+  },
+  "trend-q5": {
+   "prompt": 1917,
+   "completion": 9627,
+   "cost": 0.004812,
+   "finish": "stop"
+  },
+  "trend-orange": {
+   "prompt": 1916,
+   "completion": 783,
+   "cost": 0.000655,
+   "finish": "stop"
   }
  }
 }

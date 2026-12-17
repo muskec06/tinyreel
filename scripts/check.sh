@@ -12,6 +12,7 @@ grep -F "**total**" /tmp/bench.log
 node tools/warning-counts.mjs --check > /tmp/warnings.log 2>&1 || { tail -2 /tmp/warnings.log; exit 1; }
 node tools/models-page.mjs --check > /tmp/models.log 2>&1 || { tail -2 /tmp/models.log; exit 1; }
 # README numbers that a script can work out must match their sources
+node tools/svg-check.mjs --check > /tmp/svgcheck.log 2>&1 || { tail -3 /tmp/svgcheck.log; exit 1; }
 node tools/edit-eval.mjs --check > /tmp/edit.log 2>&1 || { tail -1 /tmp/edit.log; exit 1; }
 node tools/edits-page.mjs --check > /tmp/edits.log 2>&1 || { tail -1 /tmp/edits.log; exit 1; }
 node tools/readme-numbers.mjs --check > /tmp/readme.log 2>&1 || { grep -E 'MISS|differ' /tmp/readme.log; exit 1; }

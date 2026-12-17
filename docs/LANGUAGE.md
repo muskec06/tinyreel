@@ -105,14 +105,17 @@ icon s 250,90 server size=56 stroke=#34d399
 ### chart
 `chart id x,y WxH bars 3,5,2 labels=A,B,C` (or `line`). It expands to `id-axis`, `id-1`… (bars), `id-line`,
 labels and values, so each part can move on its own: bars grow with `scale id-1 0s..0.5s 0..1`.
+`trend=#color` (bars) adds `id-trend`, a dashed line over the bar tops and their values. It is laid out with the
+bars, so when the data changes it follows; a `path` drawn by hand over a chart does not.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=1.9
-chart q 40,30 240x120 bars 3,5,2,6 labels=Q1,Q2,Q3,Q4 fill=#38bdf8
+chart q 40,30 240x120 bars 3,5,2,6 labels=Q1,Q2,Q3,Q4 fill=#38bdf8 trend=#3cff9a
 scale q-1,q-2,q-3,q-4 0s..0.5s 0..1 stagger=0.3
+draw q-trend 1.4s..1.8s
 ```
 ![chart](https://muskec06.github.io/tinyreel/media/lang/chart.png)
-[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcFBDoMgEAXQvaf4iduBDANau-AQHAEs2iYkLYwLj9_3Rq0NXvh2G0MU5YwzV_eQFb-vXnVEZ5_T_s7jQkdg8gwJfDthlDwUnhYSWtFyqU1jcpSEkqcUcHxai7PfyuvYJt1zq-jGUTdC3XjqJoDVWraLgq110CufZx2RrZ_-)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=HcxBjsIwDAXQfU_xpW4dy04ClEUO0SOkbVqQImYSV4LjI_EO8HopFcHLRyeBNyxHGqXozV_x_2dn6Un5PqyP3E80RKEg8FE-6gVL7oZAF_J0Rc1LqZZmpdnTHGiO2J-1pjFMy7ZPOHt5bWkM677f82BrrgXNKTXnqblAzUWIMQtfDMKssDMfR-lJOAxbz28090ugHI1ZebLhCw)
 
 ### in= (groups)
 `in=parent` nests a shape in an earlier one: it moves, fades and scales with it.
@@ -208,7 +211,7 @@ pulse dot 0s..3s period=1 min=0.2
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=LcxLDoIwEADQfU8xgS1ppqXyWczKeAFvgDCFJpWSdozE07vQd4CXmSO0Fk8zILQFHivVyKa3HRypCGdCfVFzyHNkWJKAcdiMCMaCDzFSzd4555TwKSBgOmzGDqr77VpBCR8mM8Cbw7oJ9Ygw7fOWMhWZsvwD7706XrH8eixatwUOziEtZOAZdkJt1Rc)
 
 ### draw
-`draw id 0s..1s`: the stroke draws itself.
+`draw id 0s..1s`: the stroke draws itself. A dashed stroke (`dash=`) keeps its dashes while it draws.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=0.6

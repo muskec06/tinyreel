@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-17/02-follow-fix](steps/phase-17/02-follow-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-17/03-phase17-gate](steps/phase-17/03-phase17-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
 
 ## Phases
@@ -41,7 +41,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-judge](steps/phase-17/01-edit-judge.md) | done | 301251f |
-| [02-follow-fix](steps/phase-17/02-follow-fix.md) | pending | |
+| [02-follow-fix](steps/phase-17/02-follow-fix.md) | done | HASH |
 | [03-phase17-gate](steps/phase-17/03-phase17-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -55,6 +55,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-17/02-follow-fix — done (HASH)
+- What exists: chart `trend=` (src/parse.js `chartParts`, D-051), draw on dashed shapes via mask (src/compile.js `render`, D-052), tools/svg-check.mjs (`repeatedAttribute`, check.sh, CI), frozen edit bases evals/edit-bases/, cases trend-q5/trend-orange, prompt 1,299 tokens.
+- Result: trend-q5 judged 5,5,5,5 (data-q5 was 2,2,2,3). 18 saved scenes that never opened now do. Spend $9.36.
+- Next step will use: bench/EDIT.md, evals/EDIT-NOTES.md for the report. Left: none.
+
 ### phase-17/01-edit-judge — done (301251f)
 - What exists: tools/edit-judge.mjs (Sonnet 5.5, 4 frames, `follow` 1–5 + cause), evals/edits/*/<id>.judge.json, judge columns and causes in bench/EDIT.md (edit-eval `scoreAll()` reads them), notes by hand in evals/EDIT-NOTES.md.
 - Result: 32/48 score 5, 8 ≤ 3: data-q5 arrow by fixed points (4, all models), flow-voice case contradicts its scene (3, my case), stale "three languages" (1).
@@ -64,9 +69,4 @@ States: pending · partial · done · skipped · deferred
 ### phase-16/03-phase16-gate — done (b95e21d)
 - What exists: report docs/reports/2026-12-17-phase-16.md, 0.17.0, phase-17 step files (edit judge, follow-up fix if one cause dominates, gate).
 - Next step will use: tools/agent-judge.mjs (vision call, cost), tools/poster-stills.mjs, tools/edit-eval.mjs `scoreAll()`, evals/edits/.
-- Left: none.
-
-### phase-16/02-edit-showcase — done (87969db)
-- What exists: docs/EDITS.md (tools/edits-page.mjs `--write/--check/--stills`, 60 stills on Pages in media/edits/), tools/poster-stills.mjs (shared with models-page), README edit paragraph + heading "Editing changes a line or two" (was "one-line"), checked by readme-numbers.
-- Seen in stills: Haiku's Q5 edit left the old arrow pointing at Q4; GPT's dark page hides the dark phone frame. The checks do not catch layout follow-ups like these.
 - Left: none.

@@ -1,0 +1,7 @@
+{
+ "follow": 5,
+ "cause": "none",
+ "note": "Orange bar and label are legible, the green dashed trend line still reads as its own element, and the layout, caption and timing are unaffected.",
+ "model": "anthropic/claude-sonnet-5.5",
+ "cost": 0.00524
+}
