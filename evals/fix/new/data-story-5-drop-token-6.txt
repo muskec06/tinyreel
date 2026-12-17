@@ -1,0 +1,24 @@
+The chart's data was passed as `values=` with `k` suffixes, but the chart syntax takes bare numbers positionally after `bars`. I also removed lines that referenced shapes the chart doesn't create (`q-axis`, `q-v1`..`q-v4`) and the `step=` option on `count`, which isn't in the syntax.
+
+```reel
+# Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)
+reel 640x360 8s bg=#0d1117 poster=6
+
+text title 60,52 "Orders per quarter (sample data)" size=20 weight=600 fill=#e6edf3 anchor=start
+chart q 80,70 480x240 bars 1200,1400,1700,2400 labels=Q1,Q2,Q3,Q4 trend=#3cff9a
+text g 580,52 "+0%" size=22 weight=700 fill=#3cff9a anchor=end
+
+fade title 0s..0.6s
+scale q-1 0.8s..1.4s 0..1
+scale q-2 1.2s..1.8s 0..1
+scale q-3 1.6s..2.2s 0..1
+scale q-4 2.0s..2.8s 0..1
+color q-4 3.6s..4s #3cff9a
+draw q-trend 4.2s..4.8s
+fade g 3.6s..3.8s
+count g 3.6s..4.6s 0..100
+
+say 0.5s "Orders grew every quarter this year."
+say 3.6s "The fourth quarter doubled the first, at two point four thousand."
+sfx 3.6s chime vol=0.6
+```

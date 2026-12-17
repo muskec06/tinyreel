@@ -279,3 +279,12 @@ test('fuzz: every broken line of the countdown example compiles or names its lin
   assert.deepEqual(crashes, []);
   assert.ok(counts.named > 100 && counts.crash === 0 && counts.hang === 0, JSON.stringify(counts));
 });
+
+test('fix eval: a kept scene ignores spacing and the s after a number, not a changed line', async () => {
+  const { keepsScene, sameLine } = await import('../tools/fix-eval.mjs');
+  assert.equal(sameLine('pulse b  1.6s..5s period=0.5s'), sameLine('pulse b 1.6s..5s period=0.5'));
+  const c = { line: 1, src: 'reel 320x180 4s\nrect box 1 2x2\nfade box 0s..1s\n' };
+  assert.ok(keepsScene(c, 'reel 320x180 4s\nrect box 1,1 2x2\nfade  box 0..1\n'));
+  assert.ok(!keepsScene(c, 'reel 320x180 4s\nrect box 1,1 2x2\n'));
+  assert.ok(!keepsScene(c, 'reel 320x180 4s\nrect box 1,1 2x2\nfade box 0s..2s\n'));
+});

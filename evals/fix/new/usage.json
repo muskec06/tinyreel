@@ -1,0 +1,155 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "answers": {
+  "hello-29-quote-3-removed": {
+   "prompt": 2550,
+   "completion": 1169,
+   "cost": 0.000839
+  },
+  "hello-6-number-4-as-a-word": {
+   "prompt": 2533,
+   "completion": 1470,
+   "cost": 0.000988
+  },
+  "countdown-18-id-unknown": {
+   "prompt": 2437,
+   "completion": 1222,
+   "cost": 0.000855
+  },
+  "jingle-15-number-3-as-a-word": {
+   "prompt": 2662,
+   "completion": 1429,
+   "cost": 0.000981
+  },
+  "greeting-16-drop-token-2": {
+   "prompt": 2357,
+   "completion": 875,
+   "cost": 0.000673
+  },
+  "hello-21-drop-token-2": {
+   "prompt": 2533,
+   "completion": 1272,
+   "cost": 0.000889
+  },
+  "jingle-10-drop-token-3": {
+   "prompt": 2666,
+   "completion": 1568,
+   "cost": 0.001051
+  },
+  "jingle-32-drop-token-3": {
+   "prompt": 2675,
+   "completion": 1663,
+   "cost": 0.001099
+  },
+  "data-story-5-drop-token-6": {
+   "prompt": 2340,
+   "completion": 1338,
+   "cost": 0.000903
+  },
+  "data-story-26-drop-token-3": {
+   "prompt": 2366,
+   "completion": 1124,
+   "cost": 0.000799
+  },
+  "hello-8-drop-token-3": {
+   "prompt": 2545,
+   "completion": 1453,
+   "cost": 0.000981
+  },
+  "jingle-10-drop-token-2": {
+   "prompt": 2687,
+   "completion": 1555,
+   "cost": 0.001046
+  },
+  "request-flow-33-drop-token-2": {
+   "prompt": 2498,
+   "completion": 1069,
+   "cost": 0.000784
+  },
+  "countdown-7-number-4-as-a-word": {
+   "prompt": 2392,
+   "completion": 1107,
+   "cost": 0.000793
+  },
+  "jingle-32-number-4-as-a-word": {
+   "prompt": 2661,
+   "completion": 1454,
+   "cost": 0.000993
+  },
+  "jingle-23-drop-token-3": {
+   "prompt": 2670,
+   "completion": 1690,
+   "cost": 0.001112
+  },
+  "data-story-9-drop-token-3": {
+   "prompt": 2357,
+   "completion": 1136,
+   "cost": 0.000804
+  },
+  "request-flow-20-drop-token-3": {
+   "prompt": 2493,
+   "completion": 1624,
+   "cost": 0.001061
+  },
+  "countdown-25-swap-tokens-3-and-4": {
+   "prompt": 2394,
+   "completion": 1418,
+   "cost": 0.000948
+  },
+  "hello-9-drop-token-4": {
+   "prompt": 2538,
+   "completion": 1477,
+   "cost": 0.000992
+  },
+  "jingle-30-swap-tokens-3-and-4": {
+   "prompt": 2678,
+   "completion": 1428,
+   "cost": 0.000982
+  },
+  "countdown-16-drop-token-2": {
+   "prompt": 2395,
+   "completion": 1090,
+   "cost": 0.000785
+  },
+  "request-flow-2-number-3-as-a-word": {
+   "prompt": 2494,
+   "completion": 1356,
+   "cost": 0.000927
+  },
+  "greeting-15-drop-token-3": {
+   "prompt": 2344,
+   "completion": 849,
+   "cost": 0.000659
+  },
+  "request-flow-18-number-6-as-a-word": {
+   "prompt": 2491,
+   "completion": 1598,
+   "cost": 0.001048
+  },
+  "greeting-19-drop-token-9": {
+   "prompt": 2358,
+   "completion": 872,
+   "cost": 0.000672
+  },
+  "hello-11-number-3-as-a-word": {
+   "prompt": 2532,
+   "completion": 1287,
+   "cost": 0.000897
+  },
+  "hello-24-number-2-as-a-word": {
+   "prompt": 2590,
+   "completion": 1247,
+   "cost": 0.000883
+  },
+  "request-flow-21-number-3-as-a-word": {
+   "prompt": 2492,
+   "completion": 1665,
+   "cost": 0.001082
+  },
+  "request-flow-21-drop-token-3": {
+   "prompt": 2494,
+   "completion": 1815,
+   "cost": 0.001157
+  }
+ }
+}

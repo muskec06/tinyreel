@@ -1,0 +1,32 @@
+```reel
+# A board wakes up and says hello. Picture, motion, subtitles and voice: one file.
+reel 640x360 8.2s bg=#0e1726 poster=2.4
+
+text title   320,58 "tinyreel" size=34 weight=600 fill=#e8eef7
+text tagline 320,86 "picture · motion · subtitles · sound — one file" size=14 fill=#8fa3bf
+rect board   200,140 240x120 r=10 fill=#14664a stroke=#1f8a63 width=2
+path pinsTop "M214 140 H426" in=board stroke=#c9a227 width=10 dash=4,8
+path pinsBot "M214 260 H426" in=board stroke=#c9a227 width=10 dash=4,8
+rect chip    270,168 84x64 r=4 in=board fill=#1c1f24
+text chipLbl 312,205 "MCU" in=board size=13 fill=#7d8794
+circle led   410,166 8 in=board fill=#3a3f46
+path wave1   "M462 186 A18 18 0 0 1 462 214" stroke=#3cff9a width=3 cap=round fill=none
+path wave2   "M474 176 A32 32 0 0 1 474 224" stroke=#3cff9a width=3 cap=round fill=none
+path wave3   "M486 166 A46 46 0 0 1 486 234" stroke=#3cff9a width=3 cap=round fill=none
+
+fade  title   0.1s..0.8s
+fade  tagline 0.5s..1.2s
+move  board   0s..0.9s from=0,70
+fade  board   0s..0.6s
+color led     1.4s #3a3f46>#3cff9a
+show  wave1   1.5s
+show  wave2   1.7s
+show  wave3   1.9s
+pulse wave1   1.5s..8.2s period=1.2
+pulse wave2   1.7s..8.2s period=1.2
+pulse wave3   1.9s..8.2s period=1.2
+
+sfx 1.4s chime
+say 0.4s "Hello. This little scene is a single SVG file."
+say +0.3s "Picture, motion, subtitles, and voice. All of it is code."
+```

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- tools/fix-eval.mjs (bench/FIX.md): 30 broken scenes from the fuzz, each sent once to one cheap model with the 0.72.0 message and with the `e.g.` message. Both fix every line (100 % clean); with the examples 24 of 30 answers keep the rest of the scene (21 before) and 15 put the original line back (12): a small lean, not proof. Cost $0.06.
 
 ## 0.73.0 — 2026-12-17 (Errors that show the fix)
 - Errors show a line that works: every command has one example line (`EXAMPLE` in src/parse.js, each tested to compile), and the common errors (unknown id, bad number or time, missing arguments, x,y pair, WxH size, unclosed quote, bad id) end with `e.g. …`. In the fuzz, 99 % of errors that name their line now show the expected form (3 % before); bench/FUZZ.md groups them by kind.
