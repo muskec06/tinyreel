@@ -5,17 +5,18 @@
 // Render a compiled tinyreel SVG to MP4 (or a PNG still) with headless Chrome + ffmpeg.
 // Frames are taken by seeking the timeline, so output is frame-exact on any machine.
 //
-//   node tools/render.mjs out.svg -o out.mp4 [--fps 30] [--scale 2]
+//   node tools/render.mjs out.svg -o out.mp4 [--fps 30] [--scale 2]   (an SVG with subtitles also gets out.vtt)
 //   node tools/render.mjs out.svg -o still.png --still 2.4
 //
 // Needs: npm i -D playwright-core, ffmpeg on PATH, and Chrome/Chromium
 // (found via $CHROME_PATH, common install paths, or `npx playwright install chromium`).
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { writeWav } from '../src/node.js';
+import { toVtt } from '../src/vtt.js';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -55,6 +56,9 @@ if (still !== null) {
   ff.stdin.end();
   await done;
   rmSync(dir, { recursive: true, force: true });
-  console.log(`${out}  ${n} frames, ${dur}s${sound ? ', with sound' : ''}`);
+  // the subtitles travel with the video as text: players and upload sites read a .vtt beside the MP4
+  const vtt = toVtt(readFileSync(svg, 'utf8')), vf = out.replace(/\.[^./]+$/, '') + '.vtt';
+  if (vtt.includes(' --> ')) writeFileSync(vf, vtt);
+  console.log(`${out}  ${n} frames, ${dur}s${sound ? ', with sound' : ''}${vtt.includes(' --> ') ? `; subtitles in ${vf}` : ''}`);
 }
 await browser.close();

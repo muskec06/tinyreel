@@ -142,7 +142,7 @@ node bin/tinyreel.js check my-scene.reel        # "file:line: message" errors
 node bin/tinyreel.js stats out/hello.svg        # picture / sound / player sizes
 node bin/tinyreel.js audio voice.wav -o voice.xml   # any WAV as a codeaudio track
 node bin/tinyreel.js share my-scene.reel        # playground link with the scene in it (nothing uploaded)
-node tools/render.mjs out/hello.svg -o out/hello.mp4   # frame-exact MP4 (Chrome + ffmpeg)
+node tools/render.mjs out/hello.svg -o out/hello.mp4   # frame-exact MP4 (Chrome + ffmpeg), subtitles beside it as out/hello.vtt
 node tools/split.mjs examples/hello.reel -o out/split.reel   # code → video side by side
 ```
 
