@@ -41,7 +41,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-never-seen](steps/phase-13/01-never-seen.md) | done | ba70ba4 |
-| [02-say-after](steps/phase-13/02-say-after.md) | done | HASH |
+| [02-say-after](steps/phase-13/02-say-after.md) | done | b585add |
 | [03-eval-v7](steps/phase-13/03-eval-v7.md) | pending | |
 | [04-phase13-gate](steps/phase-13/04-phase13-gate.md) | pending | |
 
@@ -55,7 +55,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-13/02-say-after — done (HASH)
+### phase-13/02-say-after — done (b585add)
 - What exists: `say +0.3s` (parse stores `after`; the compile sound loop sets `at` from the last voice's end, floor = part start) (D-049); overlap warning suggests it; LANGUAGE say block shows it; AGENTS step 4.
 - Data: 40 of 83 overlapping voices start at no motion. Prompt 1,297 tokens (cut: easing default, "End before the reel.", "(opacity)").
 - Next step will use: eval v7 counts `say +` use and overlaps. Left: none.
