@@ -52,7 +52,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-icon-text-count](steps/phase-28/01-icon-text-count.md) | done | 8f60c92 |
-| [02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) | done | HASH |
+| [02-icon-text-fix](steps/phase-28/02-icon-text-fix.md) | done | ca0a86a |
 | [03-phase28-gate](steps/phase-28/03-phase28-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
@@ -66,7 +66,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-28/02-icon-text-fix — done (HASH)
+### phase-28/02-icon-text-fix — done (ca0a86a)
 - What exists: compile.js `besideIcon()`: an icon on a centred text moves the text beside it (start after / end before) with a note; skipped when either moves or it would leave frame/parent. covers-text answers 78 → 42.
 - Next step will use: bench/WARNINGS.md, evals/OVERLAP-NOTES.md "Re-anchor" for the phase-28 report.
 - Run: `node --test test/compile.test.js` · `node tools/warning-counts.mjs --check`
