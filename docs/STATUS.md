@@ -59,7 +59,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | 16ae349 |
 | [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | done | e2bfbdf |
-| [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | done | HASH |
+| [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | done | 82e8dd3 |
 
 ## Phase 42 — Captions in the playground
 
@@ -81,7 +81,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-41/03-phase41-gate — done (HASH)
+### phase-41/03-phase41-gate — done (82e8dd3)
 - What exists: report docs/reports/2026-12-17-phase-41.md, 0.42.0, phase-42 step files (a captions download in the playground and a headless check of it; gate).
 - Next step will use: playground/index.html (`$('dl')`, `lastSvg`, the import from ../src/index.js), `toVtt`, tools/playground-still.mjs. Left: none.
 
