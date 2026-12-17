@@ -64,7 +64,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | HASH |
+| [01-mcp-vtt](steps/phase-41/01-mcp-vtt.md) | done | 16ae349 |
 | [02-mcp-docs](steps/phase-41/02-mcp-docs.md) | pending | |
 | [03-phase41-gate](steps/phase-41/03-phase41-gate.md) | pending | |
 
@@ -80,7 +80,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-41/01-mcp-vtt — done (HASH)
+### phase-41/01-mcp-vtt — done (16ae349)
 - What exists: bin/tinyreel-mcp.js: render result adds "and its subtitles <name>.vtt" when tools/render.mjs wrote one; build result has a `title (what a screen reader says first): "…"; set it with reel title="…"` line. test/mcp.test.js covers both (render with a stub).
 - Next step will use: the MCP sections of README and AGENTS.md, tool descriptions in bin/tinyreel-mcp.js. Left: none.
 
