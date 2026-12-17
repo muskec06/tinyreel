@@ -42,7 +42,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | HASH |
+| [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | ca1b97f |
 | [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | pending | |
 | [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | pending | |
 
@@ -57,7 +57,7 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
-### phase-19/01-overlap-count — done (HASH)
+### phase-19/01-overlap-count — done (ca1b97f)
 - What exists: tools/overlap-count.mjs (browser, `--min`, `--json`; boxes per line, typed text after typing), evals/OVERLAP-NOTES.md.
 - Result: 140 pairs in 62/752 scenes, none in examples; 17 of 20 sampled pairs are mistakes (icons at a row's left on centred text, number badges on titles, crossfading labels).
 - Decision: measured in the browser rather than estimated, so it is ground truth for a compiler estimate. Next step will use: the JSON (`--json`) to compare a compiler-side warning against it; src/compile.js `textLines`.
