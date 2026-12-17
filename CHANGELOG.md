@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.21.0 — 2026-12-17 (Covered words, fixed)
 - Prompt: the example puts an icon beside its text (`anchor=start`), 1,298 tokens. Eval v9 ($0.46): 71 of 80 without warnings (v8: 66), covered texts in 5 answers (7). docs/MODELS.md shows v9.
 - Agent eval v5 (evals/agent-v5, bench/AGENT.md): nine build-only runs on compare, login and steps, $0.32 with the judge. All ended without warnings; the two builds with a covered text were fixed in the next build. One run (Gemini, login) reached zero warnings by cutting the scene to a blank button (judge 1.33). tools/agent-eval.mjs records `covers` per build.
 

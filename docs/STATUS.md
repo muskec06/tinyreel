@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-20/03-phase20-gate](steps/phase-20/03-phase20-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+**Next step:** [phase-21/01-build-history](steps/phase-21/01-build-history.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
 
 ## Phases
 
@@ -29,15 +29,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 17 | Edits that follow through | 3 | done |
 | 18 | Today's prompt, measured | 3 | done |
 | 19 | Shapes on top of words | 3 | done |
-| 20 | Covered words, fixed | 3 | active |
-
-## Phase 19 — Shapes on top of words
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-overlap-count](steps/phase-19/01-overlap-count.md) | done | ca1b97f |
-| [02-overlap-warning](steps/phase-19/02-overlap-warning.md) | done | 60c88cd |
-| [03-phase19-gate](steps/phase-19/03-phase19-gate.md) | done | e2e4e77 |
+| 20 | Covered words, fixed | 3 | done |
+| 21 | Agents that keep the scene | 3 | active |
 
 ## Phase 20 — Covered words, fixed
 
@@ -45,7 +38,15 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-agent-cover-fix](steps/phase-20/01-agent-cover-fix.md) | done | fa4220b |
 | [02-cover-hint](steps/phase-20/02-cover-hint.md) | done | 23aeba1 |
-| [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | pending | |
+| [03-phase20-gate](steps/phase-20/03-phase20-gate.md) | done | HASH |
+
+## Phase 21 — Agents that keep the scene
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-build-history](steps/phase-21/01-build-history.md) | pending | |
+| [02-dropped-note](steps/phase-21/02-dropped-note.md) | pending | |
+| [03-phase21-gate](steps/phase-21/03-phase21-gate.md) | pending | |
 
 States: pending · partial · done · skipped · deferred
 
@@ -58,6 +59,11 @@ States: pending · partial · done · skipped · deferred
 
 ## Handoff notes (last 3)
 
+### phase-20/03-phase20-gate — done (HASH)
+- What exists: report docs/reports/2026-12-17-phase-20.md, 0.21.0, phase-21 step files (build history, dropped-content note if it pays, gate).
+- Next step will use: tools/agent-eval.mjs (`run()`, `--plain`, `--dir`), tools/agent-judge.mjs, bin/tinyreel-mcp.js build result.
+- Left: none.
+
 ### phase-20/02-cover-hint — done (23aeba1)
 - What exists: ai/SYSTEM_PROMPT.md example with icon + `anchor=start` (1,298 tokens, D-054), evals/responses/*@v9 (80, full run instead of five briefs: same cap), evals/NOTES.md "v9", MODELS.md on v9.
 - Result: clean 66 → 71 of 80, covered texts 7 → 5, `anchor=start` 6 → 13 answers.
@@ -67,8 +73,3 @@ States: pending · partial · done · skipped · deferred
 - What exists: evals/agent-v5 (9 runs, judged), `covers` per build in tools/agent-eval.mjs, bench/AGENT.md phase-20 section, evals/AGENT-V5-NOTES.md.
 - Result: 9/9 end clean; covered text in 2 of 20 builds, both fixed next build. Gemini login ended as a blank button (judge 1.33): zero warnings by losing the scene.
 - Open: runs keep only the last scene, so how the content was lost cannot be seen; keeping every build's reel would show it. Left: none.
-
-### phase-19/03-phase19-gate — done (e2e4e77)
-- What exists: report docs/reports/2026-12-17-phase-19.md, 0.20.0, phase-20 step files (agent fix runs, prompt hint if it pays, gate).
-- Next step will use: tools/agent-eval.mjs `--plain` (as evals/agent-v4), bench/AGENT.md, tools/poster-stills.mjs.
-- Left: none.
