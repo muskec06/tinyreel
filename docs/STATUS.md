@@ -131,7 +131,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-long-parts](steps/phase-114/01-long-parts.md) | done | 7b66ca3 |
-| [02-phase114-gate](steps/phase-114/02-phase114-gate.md) | done | HASH |
+| [02-phase114-gate](steps/phase-114/02-phase114-gate.md) | done | 7149e0d |
 
 ## Phase 115 — Seeks while the whole mix decodes
 
@@ -150,7 +150,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-114/02-phase114-gate — done (HASH)
+### phase-114/02-phase114-gate — done (7149e0d)
 - What exists: report docs/reports/2026-12-18-phase-114.md, 0.115.0, phase-115 step files (seeks while the whole mix decodes; gate).
 - Next step will use: src/runtime.js worker jobs and askPart, tools/slow-check.mjs seek pass, test/player.test.js. Left: none.
 
