@@ -58,8 +58,8 @@ export function attachPlayer(root, decodeModel, domToModel) {
       const PS = 'h=>{const r={k:[]},s=[r];for(const m of h.matchAll(/<(\\/?)([\\w-]+)([^>]*?)(\\/?)>/g)){if(m[1]){s.pop();continue}const n={t:m[2].toLowerCase(),a:{},k:[]};for(const x of m[3].matchAll(/([\\w:-]+)="([^"]*)"/g))n.a[x[1]]=x[2];s[s.length-1].k.push(n);if(!m[4])s.push(n)}return r.k[0]}';
       const ES = 'n=>({getAttribute:x=>n.a[x]??null,querySelectorAll:q=>{const o=[],w=m=>{for(const c of m.k){if(c.t===q)o.push(E(c));w(c)}};w(n);return o}})';
       // the job, run in the worker: $d (read and decode a text) and postMessage are the worker's own
-      const job = ({ p, f, u, h }) => { const y = p ? $d(p).slice(f, u) : $d(h); postMessage(p ? { y, f, u } : { y }, [y.buffer]); };
-      w = new Worker(URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h)=>(${decodeModel})((${domToModel})(E(P(h))));onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' })));
+      const job = ({ p, f, u, h }) => { const y = p ? $d(p, [f, u]).slice(f, u) : $d(h); postMessage(p ? { y, f, u } : { y }, [y.buffer]); };
+      w = new Worker(URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h,r)=>(${decodeModel})((${domToModel})(E(P(h))),r);onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' })));
       w.onmessage = (e) => { const d = e.data; if (d.f !== undefined) got.push(d); else { w.terminate(); w = null; if (d.y) pcm = d.y; work = 2; } wake(); };
       w.onerror = (e) => { e.preventDefault(); w.terminate(); w = null; work = 2; wake(); };
       work = 1;

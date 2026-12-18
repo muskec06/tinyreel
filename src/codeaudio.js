@@ -290,9 +290,13 @@ export function xmlToModel(xml) {
   return { sr, hop, samples: +head.samples, tracks };
 }
 
-/** Decode a model into one mono Float32Array mix. Self-contained: embedded in every SVG. */
-export function decodeModel(model) {
-  const { sr, hop: M, samples: N } = model;
+/**
+ * Decode a model into one mono Float32Array mix. Self-contained: embedded in every SVG.
+ * range = [from, to] in samples: only that stretch is made (byte-identical to the whole decode there): every noise
+ * value is still drawn in order, but frames that do not reach the stretch skip the inverse transform (the player's parts).
+ */
+export function decodeModel(model, range) {
+  const { sr, hop: M, samples: N } = model, R0 = range ? range[0] : 0, R1 = range ? range[1] : N;
   // damaged data: a header out of range is an error; a track that cannot fit is skipped; unreadable values are silence
   if (!(sr >= 3000 && sr <= 192000) || !(M >= 16 && M <= 8192 && (M & (M - 1)) === 0) || !(Number.isInteger(N) && N >= 0 && N <= sr * 3600)) throw new Error(`damaged sound data: sr=${sr} hop=${M} samples=${N}`);
   const win = new Float32Array(2 * M);
@@ -322,6 +326,13 @@ export function decodeModel(model) {
   };
   for (let n = 0; n < 2 * M; n++) win[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * M));
   const mix = new Float32Array(N);
+  // a band's noise level in dB at frame i, linear between its knots
+  const level = (ks, i) => {
+    if (i <= ks[0][0]) return ks[0][1];
+    if (i >= ks[ks.length - 1][0]) return ks[ks.length - 1][1];
+    let k = 0; while (ks[k + 1][0] < i) k++;
+    return ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]);
+  };
   let seed = 1;
   const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   for (const tr of model.tracks) {
@@ -338,13 +349,15 @@ export function decodeModel(model) {
       });
     }
     seed = 1;
+    const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
+    // frame i reaches the mix at off + (i - 1) M … off + (i + 1) M; outside a range its noise draws are skipped at
+    // once (the generator adds a constant per draw, so n draws are one step: the values after it are the same)
+    const away = (i) => off + (i + 1) * M <= R0 || off + (i - 1) * M >= R1;
     for (const b of tr.bands) {
       const ks = b.knots;
       for (let i = 0; i < F; i++) {
-        let d;
-        if (i <= ks[0][0]) d = ks[0][1];
-        else if (i >= ks[ks.length - 1][0]) d = ks[ks.length - 1][1];
-        else { let k = 0; while (ks[k + 1][0] < i) k++; d = ks[k][1] + (ks[k + 1][1] - ks[k][1]) * (i - ks[k][0]) / (ks[k + 1][0] - ks[k][0]); }
+        if (range && away(i)) { const S = short[i], n = S ? S * Math.max(0, Math.floor(b.hi / S) - Math.ceil(b.lo / S) + 1) : b.hi - b.lo + 1; if (!(level(ks, i) <= -89)) seed = (seed + Math.imul(n, 0x6d2b79f5)) | 0; continue; }
+        const d = level(ks, i);
         if (d <= -89) continue;
         const rms = Math.pow(10, d / 20) * 0.7, S = short[i];
         // in a short frame a band covers coefficients ceil(lo / S) … floor(hi / S) of every block
@@ -357,6 +370,7 @@ export function decodeModel(model) {
     // a long frame next to a short one is flat where the short blocks need room (start and stop windows)
     const sw = (S) => { const m = M / S, w = new Float32Array(2 * m); for (let n = 0; n < 2 * m; n++) w[n] = Math.sin((Math.PI * (n + 0.5)) / (2 * m)); return { m, a: (M - m) / 2, w }; };
     for (let i = 0; i < F; i++) {
+      if (away(i)) continue;
       if (short[i]) {
         const { m, a, w } = sw(short[i]), f2 = new Float64Array(2 * m);
         for (let j = 0; j < short[i]; j++) {
@@ -379,12 +393,11 @@ export function decodeModel(model) {
       }
       if (any) for (let n = 0; n < 2 * M; n++) out[i * M + n] += wl[n] * fr[n] * (2 / M);
     }
-    const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
-    for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
+    for (let n = Math.max(0, R0 - off), e = Math.min(F * M, R1 - off); n < e; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
   }
-  for (let i = 0; i < N; i++) if (!Number.isFinite(mix[i])) mix[i] = 0;
+  for (let i = Math.max(0, R0); i < Math.min(N, R1); i++) if (!Number.isFinite(mix[i])) mix[i] = 0;
   let peak = 0;
-  for (const v of mix) peak = Math.max(peak, Math.abs(v));
+  for (let i = Math.max(0, R0); i < Math.min(N, R1); i++) peak = Math.max(peak, Math.abs(mix[i]));
   if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;
   return mix;
 }

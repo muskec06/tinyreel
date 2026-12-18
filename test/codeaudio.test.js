@@ -115,3 +115,18 @@ test('a scene without sound has no <audio-code>, even though the player source i
   assert.equal(xmlToModel(svg), null);
   assert.equal(xmlToModel(svg.slice(0, Math.floor(svg.length / 2))), null);
 });
+
+test('decodeModel with a range makes that stretch byte-identical to the whole decode (gallery and a long scene, edges and short frames)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { compile } = await import('../src/index.js');
+  const { longScene } = await import('../tools/long-check.mjs');
+  const svgs = ['hello', 'countdown', 'explain-attacks', 'jingle'].map((n) => readFileSync(`docs/gallery/${n}.svg`, 'utf8'));
+  svgs.push((await compile(longScene(1), { voice: null })).svg);
+  for (const svg of svgs) {
+    const m = xmlToModel(svg), whole = decodeModel(m), sr = m.sr, N = m.samples;
+    for (const [a, b] of [[0, 15], [1.234, 4.5], [N / sr / 2, N / sr / 2 + 15], [N / sr - 3, N / sr + 1]]) {
+      const f = Math.max(0, Math.floor(a * sr)), u = Math.min(N, Math.ceil(b * sr)), part = decodeModel(m, [f, u]).slice(f, u);
+      assert.equal(Buffer.compare(Buffer.from(part.buffer), Buffer.from(whole.slice(f, u).buffer)), 0, `${svg.slice(0, 0)}${f}..${u}`);
+    }
+  }
+});

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-111/01-range-decode](steps/phase-111/01-range-decode.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-111/02-phase111-gate](steps/phase-111/02-phase111-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
 
 ## Phases
@@ -133,7 +133,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-range-decode](steps/phase-111/01-range-decode.md) | pending | |
+| [01-range-decode](steps/phase-111/01-range-decode.md) | done | HASH |
 | [02-phase111-gate](steps/phase-111/02-phase111-gate.md) | pending | |
 
 ## Tried and rejected
@@ -146,6 +146,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-111/01-range-decode — done (HASH)
+- What exists: `decodeModel(model, [from, to])`: frames that do not reach the range skip the IMDCT; their noise draws are jumped with `seed += n * 0x6d2b79f5` (mulberry32's state is additive); the worker passes the part's range. `level()` helper for band dB.
+- Result: 15 s part of the long scene 140 → 63 ms in Node; click to sound 5/10 min ~250 ms (was ~300); spread worst median 351 → 290 ms (margin 1.7×). Whole decode not slower.
+- Test: range decode equals the whole decode on 4 gallery files (short frames included) and a long scene at edges. Gallery rebuilt, stills 21, tests 145, many/a11y/embed ok.
+- Next step will use: the gate. Left: none.
+
 ### phase-110/02-phase110-gate — done (7948e65)
 - What exists: report docs/reports/2026-12-18-phase-110.md, 0.111.0, phase-111 step files (decode only a part's frames; gate).
 - Next step will use: src/codeaudio.js decodeModel, the player worker job, tools/long-check.mjs, tools/check-spread.mjs. Left: none.
@@ -155,7 +161,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Spread over 5 runs: click to sound (median) 289–351 ms of 500 (1.4×); longest task ≤ 51 of 1000; playground freeze ≤ 530 of 2000; damage answer ≤ 8 of 2000.
 - Proof: a player delayed 1.5 s (by hand, reverted) measured 1,882 ms and failed long-check.
 - Open: the first check.sh after a container restart measured a median of 542 ms (343, 552, 542); not reproduced in 4 later runs (283–335). Watch it; a slower machine needs its own spread run. Next: the gate.
-
-### phase-109/02-phase109-gate — done (40bc4ab)
-- What exists: report docs/reports/2026-12-18-phase-109.md, 0.110.0, phase-110 step files (timing checks steady: spread tool, medians; gate).
-- Next step will use: scripts/check.sh, tools/long-check.mjs, playground-fuzz, damage-fuzz. Left: none.
