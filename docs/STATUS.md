@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-100/01-readme-run](steps/phase-100/01-readme-run.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-100/02-phase100-gate](steps/phase-100/02-phase100-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99
 
 ## Phases
@@ -122,7 +122,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-readme-run](steps/phase-100/01-readme-run.md) | pending | |
+| [01-readme-run](steps/phase-100/01-readme-run.md) | done | HASH |
 | [02-phase100-gate](steps/phase-100/02-phase100-gate.md) | pending | |
 
 ## Tried and rejected
@@ -135,6 +135,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-100/01-readme-run — done (HASH)
+- What exists: tools/readme-run.mjs (about 30 s, in check.sh with Chromium), bench/README-RUN.md: 14 commands from README.md and docs/SOUND.md run in a fresh local clone, all pass (incl. render to MP4); 7 skipped with reasons; 102 relative links and anchors, none broken.
+- Nothing to fix: the docs were right. The link check was tested with a missing file and a missing heading (both caught).
+- Decision: D-090 (a clone, not the package: the README addresses a clone; pack-check covers the package).
+- Next step will use: the phase-100 gate. Open: none. Left: nothing.
+
 ### phase-99/02-phase99-gate — done (7aaf35e)
 - What exists: report docs/reports/2026-12-18-phase-99.md, 0.100.0, phase-100 step files (README commands run against the packed package; links resolve; gate).
 - Next step will use: tools/pack-check.mjs (npm pack in a temp folder), README.md and AGENTS.md code blocks, docs/*.md links. Left: none.
@@ -145,7 +151,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Already fine: Tab + visible focus, Space/Enter, arrows, reduced motion (still until play), subtitle contrast 14–20 : 1.
 - Player 9,703 B (+369; still "9 KB" by readme-numbers rounding); gallery rebuilt, stills unchanged, README bench rows updated.
 - Next step will use: the phase-99 gate. Open: none. Left: nothing.
-
-### phase-98/02-phase98-gate — done (5115de5)
-- What exists: report docs/reports/2026-12-18-phase-98.md, 0.99.0, phase-99 step files (keyboard, screen reader, reduced motion, caption contrast; gate).
-- Next step will use: src/runtime.js (player: tabindex, aria, keys), compile.js title/desc and subtitles, tools/playground-fuzz.mjs (server + Playwright pattern). Left: none.

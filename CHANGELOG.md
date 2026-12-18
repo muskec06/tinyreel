@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The README runs as written: tools/readme-run.mjs runs every command in the `bash`/`sh` blocks of README.md, AGENTS.md and docs/*.md in a fresh local clone (14 run, all pass; 7 skipped with the reason: network, system installs, Claude Code) and checks the 102 relative links and their anchors (none broken); bench/README-RUN.md, part of scripts/check.sh.
 
 ## 0.100.0 — 2026-12-18 (The player for everyone)
 - The player for everyone: tools/a11y-check.mjs checks keyboard use (Tab, visible focus, Space/Enter, arrows), the name and description a screen reader gets, play state announcements, reduced motion and subtitle contrast (worst 10 % of glyph pixels) on three gallery videos, and the playground's control names; bench/A11Y.md, part of scripts/check.sh. Fixed: play and pause were not announced; the player now exposes the SVG as a group named by its title and described by its speech, with a status line that says "playing" or "paused". Player 9,703 bytes.

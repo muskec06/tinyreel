@@ -43,6 +43,9 @@ if [ -e /opt/pw-browsers/chromium ] || [ -e /usr/bin/chromium ] || [ -e /usr/bin
   # the player for everyone: keyboard, screen reader name and state, reduced motion, subtitle contrast (about 20 s)
   node tools/a11y-check.mjs > /tmp/a11y.log 2>&1 || { tail -5 /tmp/a11y.log; exit 1; }
   tail -1 /tmp/a11y.log
+  # the README runs as written: its commands in a fresh clone, its relative links resolve (about 30 s)
+  node tools/readme-run.mjs > /tmp/readme-run.log 2>&1 || { tail -5 /tmp/readme-run.log; exit 1; }
+  tail -1 /tmp/readme-run.log
 fi
 # the package as npm ships it: installed from its tarball in an empty project, the CLI and the MCP server work
 node tools/pack-check.mjs > /tmp/pack.log 2>&1 || { grep -E "FAIL|pack:" /tmp/pack.log; exit 1; }
