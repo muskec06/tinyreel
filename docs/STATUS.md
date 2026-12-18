@@ -131,7 +131,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-gzip-wire](steps/phase-109/01-gzip-wire.md) | done | HASH |
+| [01-gzip-wire](steps/phase-109/01-gzip-wire.md) | done | f04b506 |
 | [02-phase109-gate](steps/phase-109/02-phase109-gate.md) | pending | |
 
 ## Tried and rejected
@@ -144,7 +144,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-109/01-gzip-wire — done (HASH)
+### phase-109/01-gzip-wire — done (f04b506)
 - What exists: tools/slow-check.mjs `--gzip` (Content-Encoding gzip, default zlib level) writing bench/SLOW-GZIP.md (a separate file, linked from SLOW.md, so each run writes one file); docs/EMBED.md "Serving" (MIME, compression, cache, a curl check).
 - Result: no hold-back by the decompressor; 10 min no repeats (8.9 MB, ~2.6 MB on the wire) first sound 1.3 s, in at 14 s (46 s plain); gallery sound ≤ 0.7 s; seeks and hand-over pass (drift 72 ms of 116 allowed).
 - Measured, not assumed: GitHub Pages and raw.githubusercontent.com send the gallery SVG as image/svg+xml with gzip (curl, 2026-12-18).
