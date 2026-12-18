@@ -113,7 +113,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cli-fuzz](steps/phase-96/01-cli-fuzz.md) | done | d9c9ae1 |
-| [02-phase96-gate](steps/phase-96/02-phase96-gate.md) | done | HASH |
+| [02-phase96-gate](steps/phase-96/02-phase96-gate.md) | done | 0bf8f8b |
 
 ## Phase 97 — The playground under bad input
 
@@ -132,7 +132,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-96/02-phase96-gate — done (HASH)
+### phase-96/02-phase96-gate — done (0bf8f8b)
 - What exists: report docs/reports/2026-12-18-phase-96.md, 0.97.0, tools/cli-fuzz.mjs in scripts/check.sh, phase-97 step files (playground fuzz; gate).
 - Next step will use: playground/ (editor, build, share), tools/playground-still.mjs (local server, Playwright). Left: none.
 
