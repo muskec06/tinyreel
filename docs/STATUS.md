@@ -113,7 +113,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | done | HASH |
+| [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | done | af2a2f8 |
 | [02-phase91-gate](steps/phase-91/02-phase91-gate.md) | pending | |
 
 ## Tried and rejected
@@ -126,7 +126,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-91/01-agent-edit-scene — done (HASH)
+### phase-91/01-agent-edit-scene — done (af2a2f8)
 - What exists: examples/agent-edit.reel types the MCP call (`tinyreel_build {name, edits: [2 pairs]}`) at 6.5–7.5 s and the reply line; the button changes at 7.9 s; new voice "One call sends both edits, and the video follows." (Piper, ljspeech-medium); 11.5 s as before.
 - Gallery rebuilt (only agent-edit changed; deterministic), stills updated, bench rows, README total and launch posts (7,747 / 38,114 tokens; files 80–170 KB).
 - Run: a changed voice line needs `TINYREEL_VOICE=piper TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx npm run build` once; then `TINYREEL_VOICE=none` rebuilds reuse it.
