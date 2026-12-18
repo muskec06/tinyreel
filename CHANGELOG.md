@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.110.0 — 2026-12-18 (Compressed on the wire)
 - Sent compressed: tools/slow-check.mjs `--gzip` serves the same files with `Content-Encoding: gzip` (bench/SLOW-GZIP.md). The browser still hands the player the tracks as they arrive: at 1.6 Mbit/s the 10-minute scene without repeats (8.9 MB file) plays after 1.3 s and is in after 14 s instead of 46 s; gallery files play within 0.7 s. docs/EMBED.md "Serving": MIME type, compression, caching and how to check a host (GitHub Pages and raw.githubusercontent.com send the gallery SVGs gzipped, checked with curl).
 
 ## 0.109.0 — 2026-12-18 (Repeated sounds once)

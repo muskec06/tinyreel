@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-109/02-phase109-gate](steps/phase-109/02-phase109-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108
+**Next step:** [phase-110/01-steady-checks](steps/phase-110/01-steady-checks.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109
 
 ## Phases
 
@@ -118,21 +118,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 106 | Play before the whole file arrives | 2 | done |
 | 107 | Seeking while it loads | 2 | done |
 | 108 | Repeated sounds once | 2 | done |
-| 109 | Compressed on the wire | 2 | active |
-
-## Phase 108 — Repeated sounds once
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-same-tracks](steps/phase-108/01-same-tracks.md) | done | 3478225 |
-| [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | done | e7610db |
+| 109 | Compressed on the wire | 2 | done |
+| 110 | Checks that do not flake | 2 | active |
 
 ## Phase 109 — Compressed on the wire
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-gzip-wire](steps/phase-109/01-gzip-wire.md) | done | f04b506 |
-| [02-phase109-gate](steps/phase-109/02-phase109-gate.md) | pending | |
+| [02-phase109-gate](steps/phase-109/02-phase109-gate.md) | done | HASH |
+
+## Phase 110 — Checks that do not flake
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-steady-checks](steps/phase-110/01-steady-checks.md) | pending | |
+| [02-phase110-gate](steps/phase-110/02-phase110-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -144,6 +145,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-109/02-phase109-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-109.md, 0.110.0, phase-110 step files (timing checks steady: spread tool, medians; gate).
+- Next step will use: scripts/check.sh, tools/long-check.mjs, playground-fuzz, damage-fuzz. Left: none.
+
 ### phase-109/01-gzip-wire — done (f04b506)
 - What exists: tools/slow-check.mjs `--gzip` (Content-Encoding gzip, default zlib level) writing bench/SLOW-GZIP.md (a separate file, linked from SLOW.md, so each run writes one file); docs/EMBED.md "Serving" (MIME, compression, cache, a curl check).
 - Result: no hold-back by the decompressor; 10 min no repeats (8.9 MB, ~2.6 MB on the wire) first sound 1.3 s, in at 14 s (46 s plain); gallery sound ≤ 0.7 s; seeks and hand-over pass (drift 72 ms of 116 allowed).
@@ -153,9 +158,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-108/02-phase108-gate — done (e7610db)
 - What exists: report docs/reports/2026-12-18-phase-108.md, 0.109.0, phase-109 step files (gzip on the wire, a "Serving" note; gate).
 - Next step will use: tools/slow-check.mjs (server, seek pass), docs/EMBED.md. Left: none.
-
-### phase-108/01-same-tracks — done (3478225)
-- What exists: `sameOnce()` in src/compile.js writes a repeated track as `<track … same="sK"></track>` (after the start-order sort, K the first full copy); xmlToModel and domToModel copy K's data; a bad reference is silent; the player sends referenced tracks with a part; voiceCache skips references; spec v0.3 (D-097).
-- Result: long 10 min 12.4 MB → 0.64 MB (gzip 158 KB), countdown 89 → 81 KB; slow-check: first sound 3.6 s, file in 3.5 s; LONG.md updated (all lengths pass).
-- `longScene(min, { vary: true })` (a drum tempo per part, 8.9 MB) keeps the streaming and seek checks honest. Tests 144 (decode equality written-out vs references, damaged reference, sameOnce, voiceCache).
-- Next step will use: the gate. Left: none. Open: a sound that differs slightly (a voice line said twice with different timing) is not matched.
