@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-103/02-phase103-gate](steps/phase-103/02-phase103-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102
+**Next step:** [phase-104/01-embed-guide](steps/phase-104/01-embed-guide.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103
 
 ## Phases
 
@@ -112,21 +112,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 100 | The README runs as written | 2 | done |
 | 101 | Long videos | 2 | done |
 | 102 | Fast first sound | 2 | done |
-| 103 | Many videos on one page | 2 | active |
-
-## Phase 102 — Fast first sound
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-first-sound](steps/phase-102/01-first-sound.md) | done | e4ab0f6 |
-| [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | done | 9dd70bb |
+| 103 | Many videos on one page | 2 | done |
+| 104 | Putting a video in a page | 2 | active |
 
 ## Phase 103 — Many videos on one page
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-many-check](steps/phase-103/01-many-check.md) | done | ecc08bd |
-| [02-phase103-gate](steps/phase-103/02-phase103-gate.md) | pending | |
+| [02-phase103-gate](steps/phase-103/02-phase103-gate.md) | done | HASH |
+
+## Phase 104 — Putting a video in a page
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-embed-guide](steps/phase-104/01-embed-guide.md) | pending | |
+| [02-phase104-gate](steps/phase-104/02-phase104-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -138,6 +139,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-103/02-phase103-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-103.md, 0.104.0, phase-104 step files (docs/EMBED.md with tested snippets; gate).
+- Next step will use: tools/many-check.mjs (inline/object/iframe/img page in Chromium), tools/render.mjs (poster + MP4), README gallery section. Left: none.
+
 ### phase-103/01-many-check — done (ecc08bd)
 - What exists: tools/many-check.mjs (12 checks, about 10 s, in check.sh with Chromium), bench/MANY.md: 12 of 12 (before: 21 shared keyframe names, every inline video on a 36 s clock, two titles wrong).
 - Compiler: scopeNames() after the picture is built: keyframes and animation-name lists, ids that url(#)/href point to, `#P .a{`/`#P .w{`; root id P; title/desc ids P_title/P_desc. P = r + FNV(picture+name+said) base36 (D-093).
@@ -147,10 +152,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-102/02-phase102-gate — done (9dd70bb)
 - What exists: report docs/reports/2026-12-18-phase-102.md, 0.103.0, phase-103 step files (several videos inline on one page: ids, keyframes, handles; gate).
 - Next step will use: src/compile.js (ids, @keyframes names, title/desc ids), src/runtime.js (root.tinyreel, window.tinyreel), tools/a11y-check.mjs (server + Playwright pattern). Left: none.
-
-### phase-102/01-first-sound — done (e4ab0f6)
-- What exists: player startWork(): the page picks tracks sounding in [t, t+15 s] from their attributes and posts them first; the worker decodes that part, then the page sends the whole text; whole() swaps buffers 0.1 s ahead on the audio clock. Only for scenes over 15 s with tracks left out.
-- Numbers (bench/LONG.md): click to sound 235–439 ms for 1–10 min (was up to 2,128 ms); longest task ≤ 86 ms; seek during decode keeps sound; samples identical. long-check fails above 500 ms.
-- Exactness: test/player.test.js (part == whole slice at 0, 20.3, 50 s). Peak scaling would break it; no gallery or long scene needs it (D-092). No format change.
-- Player 11,703 B ("11 KB"); gallery rebuilt, stills unchanged. Fix found by damage-fuzz: the player's template held `<audio-code`, so `stats` read a soundless file as "0 tracks, NaN s"; now localName, and xmlToModel skips scripts (test).
-- Next step will use: the phase-102 gate. Open: 10 min is 439 ms, near the 500 ms line on slow machines (check.sh runs 5 min). Left: nothing.

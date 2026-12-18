@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.104.0 — 2026-12-18 (Many videos on one page)
 - Many videos on one page: tools/many-check.mjs pastes three gallery SVGs inline into one HTML page (plus `<img>`, `<object>`, `<iframe>`); bench/MANY.md, part of scripts/check.sh. Inline, they shared 21 keyframe names, one `.a` clock (every video ran 36 s) and the title id. The compiler now prefixes keyframes, referenced ids, the title and desc ids with a hash of the video (`r` + 5 characters; same scene, same bytes) and scopes the `.a`/`.w` rules to the root's id; shape ids stay as written. `tinyreel_build` and tools/svg-check read the title by its element, not its id.
 
 ## 0.103.0 — 2026-12-18 (Fast first sound)
