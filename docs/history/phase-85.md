@@ -7,3 +7,7 @@
 - Run: after any change to src/runtime.js or src/codeaudio.js decoder: `node tools/player-min.mjs --write-src --write`, then rebuild the gallery.
 - Gallery rebuilt; README and launch posts say "9 KB player".
 - Next step will use: phase-85/02 gate (0.86.0, plan phase 86).
+
+### phase-85/02-phase85-gate — done (6ba90a8)
+- What exists: report docs/reports/2026-12-18-phase-85.md, 0.86.0, phase-86 step files (time to first sound; start sooner if needed; gate).
+- Next step will use: src/runtime.js (when the player is ready), docs/gallery/*.svg, Playwright with a CDP session. Left: none.

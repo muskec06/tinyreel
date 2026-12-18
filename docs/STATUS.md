@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-86/03-phase86-gate](steps/phase-86/03-phase86-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85
+**Next step:** [phase-87/01-mcp-file](steps/phase-87/01-mcp-file.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86
 
 ## Phases
 
@@ -95,14 +95,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 83 | The player on a touch screen | 2 | done |
 | 84 | A seek bar you can see | 2 | done |
 | 85 | A smaller player | 2 | done |
-| 86 | Time to first sound | 3 | active |
-
-## Phase 85 — A smaller player
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-player-min](steps/phase-85/01-player-min.md) | done | 37a792c |
-| [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | done | 6ba90a8 |
+| 86 | Time to first sound | 3 | done |
+| 87 | Build from a file over MCP | 2 | active |
 
 ## Phase 86 — Time to first sound
 
@@ -110,7 +104,14 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-start-time](steps/phase-86/01-start-time.md) | done | 3bcacf2 |
 | [02-start-sooner](steps/phase-86/02-start-sooner.md) | done | 3891d62 |
-| [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | pending | |
+| [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | done | HASH |
+
+## Phase 87 — Build from a file over MCP
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-mcp-file](steps/phase-87/01-mcp-file.md) | pending | |
+| [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -122,6 +123,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-86/03-phase86-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-86.md, 0.87.0, phase-87 step files (build from a file over MCP; gate).
+- Next step will use: bin/tinyreel-mcp.js, test/mcp.test.js, AGENTS.md, evals/ agent transcripts, bench/EDIT.md. Left: none.
+
 ### phase-86/02-start-sooner — done (3891d62)
 - What exists: D-083 (no change): the slowest open-to-sound, CPU 4× slower, is 0.71 s (passwords), under the 1 s bar; player and SVGs unchanged.
 - Open: a scene several times longer than passwords would pass 1 s; re-run `node tools/start-time.mjs --write` when a gallery file grows past ~1 MB.
@@ -131,7 +136,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: tools/start-time.mjs (Chromium, median of 3, CPU normal and 4× slower; ready = player controls on screen, decode = first decode at the click) → bench/START-TIME.md. No SVG change.
 - Numbers (4× slower): every file is ready in ≤ 170 ms; decode 160–535 ms; slowest open-to-sound is passwords, ~0.7 s, under the 1 s bar.
 - Next step will use: bench/START-TIME.md for D-083 (below 1 s: likely change nothing). Run: `node tools/start-time.mjs [names] [--write]` (about 4 min for all).
-
-### phase-85/02-phase85-gate — done (6ba90a8)
-- What exists: report docs/reports/2026-12-18-phase-85.md, 0.86.0, phase-86 step files (time to first sound; start sooner if needed; gate).
-- Next step will use: src/runtime.js (when the player is ready), docs/gallery/*.svg, Playwright with a CDP session. Left: none.

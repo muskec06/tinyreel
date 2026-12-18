@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.87.0 — 2026-12-18 (Time to first sound)
 - Time to first sound: tools/start-time.mjs opens each gallery SVG in Chromium and times the player's start and the first decode of its audio (at a click), at normal speed and with the CPU slowed 4×; bench/START-TIME.md. The slowest, passwords (550 KB, 36 s), sounds about 0.7 s after opening when slowed 4×.
 
 ## 0.86.0 — 2026-12-18 (A smaller player)
