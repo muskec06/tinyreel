@@ -3,7 +3,7 @@
 //
 // Node-only helpers: WAV I/O and the voice backends (espeak-ng, Piper).
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename } from 'node:path';
 import { SR } from './codeaudio.js';
@@ -132,23 +132,45 @@ function hasPiper(env) {
   return piperOk;
 }
 
+/** The folder searched for Piper voices when TINYREEL_PIPER_MODEL is unset: TINYREEL_VOICES, else
+ * $XDG_DATA_HOME/tinyreel/voices, else ~/.local/share/tinyreel/voices; null without any of them. */
+export function voicesDir(env = process.env) {
+  if (env.TINYREEL_VOICES) return env.TINYREEL_VOICES;
+  if (env.XDG_DATA_HOME) return join(env.XDG_DATA_HOME, 'tinyreel', 'voices');
+  return env.HOME ? join(env.HOME, '.local', 'share', 'tinyreel', 'voices') : null;
+}
+
+/** A Piper model in the voices folder (an .onnx with its .onnx.json next to it), en_US first; null if none. */
+export function findVoice(env = process.env) {
+  const dir = voicesDir(env);
+  if (!dir || !existsSync(dir)) return null;
+  const files = readdirSync(dir), ok = files.filter((f) => f.endsWith('.onnx') && files.includes(`${f}.json`)).sort();
+  const m = ok.find((f) => f.startsWith('en_US')) || ok[0];
+  return m ? join(dir, m) : null;
+}
+
 /**
  * Pick a voice backend: "piper" | "espeak" | "none" | undefined (auto: Piper if
- * TINYREEL_PIPER_MODEL is set and the binary runs, else espeak-ng if installed, else none).
- * Returns { name, voice, defaultVoice } for compile(src, { voice, defaultVoice }).
+ * TINYREEL_PIPER_MODEL is set, or a voice is in the voices folder (voicesDir), and the binary runs, else espeak-ng
+ * if installed, else none). Returns { name, voice, defaultVoice, voiceFor, model, why } for compile(src, { voice, defaultVoice }).
  */
 export function selectVoice(want, { env = process.env, has = { piper: () => hasPiper(env), espeak: hasEspeak }, run } = {}) {
-  const piperReady = () => !!env.TINYREEL_PIPER_MODEL && has.piper();
+  const found = env.TINYREEL_PIPER_MODEL ? null : findVoice(env), model = env.TINYREEL_PIPER_MODEL || found;
+  if (found) env = { ...env, TINYREEL_PIPER_MODEL: found };
+  const piperReady = () => !!model && has.piper();
   const name = want || (piperReady() ? 'piper' : has.espeak() ? 'espeak' : 'none');
+  const vdir = voicesDir(env), nowhere = `no Piper voice (an .onnx with its .onnx.json) in ${vdir || 'a voices folder (set TINYREEL_VOICES)'}`;
   if (name === 'piper') {
-    if (!env.TINYREEL_PIPER_MODEL) throw new Error('--voice piper needs TINYREEL_PIPER_MODEL=/path/to/voice.onnx');
+    if (!env.TINYREEL_PIPER_MODEL) throw new Error(`--voice piper needs a voice: put one in ${vdir || 'TINYREEL_VOICES'} or set TINYREEL_PIPER_MODEL=/path/to/voice.onnx`);
     // piper:<model> voices go to Piper, plain espeak names (voice=tr, voice=en-gb) to espeak-ng
     const piper = piperVoice({ env, run }), dir = dirname(env.TINYREEL_PIPER_MODEL);
     const models = (() => { try { return readdirSync(dir).filter((f) => f.endsWith('.onnx')).sort(); } catch { return []; } })();
     const voiceFor = (lang) => { const m = models.find((f) => f.startsWith(`${lang}_`)); return m ? piperName(m) : lang; };
-    return { name, voice: (t, o = {}) => (String(o.voice ?? '').startsWith('piper:') ? piper(t, o) : espeakVoice(t, o)), defaultVoice: piperName(env.TINYREEL_PIPER_MODEL), voiceFor };
+    return { name, voice: (t, o = {}) => (String(o.voice ?? '').startsWith('piper:') ? piper(t, o) : espeakVoice(t, o)), defaultVoice: piperName(env.TINYREEL_PIPER_MODEL), voiceFor, model: env.TINYREEL_PIPER_MODEL,
+      why: found ? `the voices folder (${vdir})` : 'TINYREEL_PIPER_MODEL' };
   }
-  if (name === 'espeak') return { name, voice: espeakVoice, defaultVoice: 'en-us', voiceFor: (l) => l };
-  if (name === 'none') return { name, voice: null, defaultVoice: 'en-us', voiceFor: (l) => l };
+  const why = want ? `asked for (--voice ${want})` : model ? 'the piper binary does not run (TINYREEL_PIPER names it)' : nowhere;
+  if (name === 'espeak') return { name, voice: espeakVoice, defaultVoice: 'en-us', voiceFor: (l) => l, model: null, why };
+  if (name === 'none') return { name, voice: null, defaultVoice: 'en-us', voiceFor: (l) => l, model: null, why: want ? why : `${why}, and espeak-ng is not installed` };
   throw new Error(`unknown voice backend "${name}" (espeak, piper or none)`);
 }

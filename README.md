@@ -161,12 +161,13 @@ Without a voice engine the build still works: subtitles are timed by an estimate
 ```bash
 pipx install piper-tts                # or: pip install piper-tts
 base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium
-curl -LO $base/en_US-ljspeech-medium.onnx -LO $base/en_US-ljspeech-medium.onnx.json
-export TINYREEL_PIPER_MODEL=$PWD/en_US-ljspeech-medium.onnx
+mkdir -p ~/.local/share/tinyreel/voices && cd ~/.local/share/tinyreel/voices
+curl -LO $base/en_US-ljspeech-medium.onnx -LO $base/en_US-ljspeech-medium.onnx.json && cd -
+node bin/tinyreel.js voice                                         # voice: piper (…/en_US-ljspeech-medium.onnx)
 node bin/tinyreel.js build examples/hello.reel -o out/hello.svg   # picks Piper; --voice espeak|piper|none to choose
 ```
 
-Other Piper voices: `say 1s "Hi." voice=piper:en_GB-alan-low` loads `en_GB-alan-low.onnx` from the same folder (check each voice's model card license). Piper is not bit-exact between runs, so rebuild with `--reuse old.svg` to keep voices byte-identical.
+The CLI and the MCP server look in that folder (or `$TINYREEL_VOICES`, or `$XDG_DATA_HOME/tinyreel/voices`) when `TINYREEL_PIPER_MODEL` names no model, `en_US` first. Other Piper voices: `say 1s "Hi." voice=piper:en_GB-alan-low` loads `en_GB-alan-low.onnx` from the same folder (check each voice's model card license). Piper is not bit-exact between runs, so rebuild with `--reuse old.svg` to keep voices byte-identical.
 
 ## Use it with an AI
 

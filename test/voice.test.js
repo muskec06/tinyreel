@@ -89,3 +89,33 @@ test('a last voice written say +… may lengthen the reel by up to 5 s; an absol
   assert.match(r.warnings.find((w) => /after the reel/.test(w)), /^line 3: voice ends at 6\.75s, after the reel \(3s\)/);
   assert.equal(r.stats.duration, 3);
 });
+
+test('a Piper voice in the voices folder is used without TINYREEL_PIPER_MODEL, en_US first', async () => {
+  const { voicesDir, findVoice } = await import('../src/node.js');
+  const { mkdtempSync, writeFileSync: wf, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-voices-'));
+  try {
+    for (const f of ['de_DE-y.onnx', 'de_DE-y.onnx.json', 'en_US-x.onnx', 'en_US-x.onnx.json', 'aa_AA-nojson.onnx']) wf(join(dir, f), '');
+    const env = { TINYREEL_VOICES: dir }, has = { piper: () => true, espeak: () => true };
+    assert.equal(findVoice(env), join(dir, 'en_US-x.onnx'));
+    const v = selectVoice(undefined, { env, has });
+    assert.equal(v.name, 'piper');
+    assert.equal(v.defaultVoice, 'piper:en_US-x');
+    assert.equal(v.voiceFor('de'), 'piper:de_DE-y', 'other languages come from the same folder');
+    assert.match(v.why, /voices folder/);
+    // TINYREEL_PIPER_MODEL still wins; an .onnx without its .json is skipped; without the binary, espeak with the reason
+    assert.equal(selectVoice(undefined, { env: { ...env, TINYREEL_PIPER_MODEL: '/m/en_GB-z.onnx' }, has }).defaultVoice, 'piper:en_GB-z');
+    rmSync(join(dir, 'en_US-x.onnx.json')); rmSync(join(dir, 'de_DE-y.onnx'));
+    assert.equal(findVoice(env), null);
+    const e = selectVoice(undefined, { env, has });
+    assert.equal(e.name, 'espeak');
+    assert.match(e.why, /no Piper voice .* in .*tinyreel-voices-/);
+    assert.throws(() => selectVoice('piper', { env }), /put one in .*tinyreel-voices-/);
+    // the default folder follows XDG_DATA_HOME, then HOME
+    assert.equal(voicesDir({ XDG_DATA_HOME: '/x' }), join('/x', 'tinyreel', 'voices'));
+    assert.equal(voicesDir({ HOME: '/h' }), join('/h', '.local', 'share', 'tinyreel', 'voices'));
+    assert.equal(voicesDir({}), null);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

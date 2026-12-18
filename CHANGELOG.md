@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A neural voice without settings: with no `TINYREEL_PIPER_MODEL`, the CLI and the MCP server use a Piper voice (an .onnx with its .onnx.json) from `$TINYREEL_VOICES`, `$XDG_DATA_HOME/tinyreel/voices` or `~/.local/share/tinyreel/voices`, `en_US` first; other languages come from the same folder. `tinyreel voice` prints the voice a build would use and why. README shows the folder; nothing is downloaded by tinyreel.
 
 ## 0.94.0 — 2026-12-18 (Package check before release)
 - Package check before release: tools/pack-check.mjs packs the package, installs the tarball offline in an empty project and from there builds with the CLI, fixes a typo with `check --fix`, drives the MCP server (tools/list, `reel`, `edits`, `file`, `fix`) and checks that every relative import resolves inside the package. All 10 pass (47 files, 116.8 KB packed); it runs in scripts/check.sh (about 1 s); bench/PACK.md.

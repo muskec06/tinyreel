@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'n
 import { dirname, resolve, basename } from 'node:path';
 import { fixScene } from '../src/near.js';
 import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt, toChapters } from '../src/index.js';
-import { selectVoice, readWav, writeWav } from '../src/node.js';
+import { selectVoice, readWav, writeWav, voicesDir } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
 
@@ -18,7 +18,8 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
   tinyreel wav <in.svg> [-o out.wav]      decode the sound of a compiled SVG
   tinyreel vtt <in.svg> [-o out.vtt]      its subtitles as WebVTT (for an MP4 made from it); --chapters: its parts
   tinyreel tokens <file>...               token count (o200k_base if js-tiktoken is installed)
-  tinyreel share <scene.reel>             playground link that carries the scene (nothing is uploaded)`;
+  tinyreel share <scene.reel>             playground link that carries the scene (nothing is uploaded)
+  tinyreel voice                          which voice a build would use, and why`;
 
 const argv = process.argv.slice(2), cmd = argv.shift();
 const flag = (f) => { const i = argv.indexOf(f); if (i < 0) return false; argv.splice(i, 1); return true; };
@@ -87,6 +88,10 @@ async function main() {
     const chapters = flag('--chapters'), out = opt('-o'), svg = readFileSync(argv[0], 'utf8'), vtt = chapters ? toChapters(svg) : toVtt(svg);
     if (vtt === null) { console.error(`${argv[0]}: no parts, so no chapters`); process.exit(1); }
     if (out) { writeFileSync(out, vtt); console.error(`${out}: ${(vtt.match(/ --> /g) || []).length} cues`); } else process.stdout.write(vtt);
+  } else if (cmd === 'voice') {
+    const v = selectVoice(opt('--voice') || undefined);
+    console.log(`voice: ${v.name}${v.model ? ` (${v.model})` : ''}\nwhy: ${v.why}`);
+    if (v.name !== 'piper') console.log(`for a neural voice: put a Piper voice (.onnx and its .onnx.json) in ${voicesDir() || 'a folder named by TINYREEL_VOICES'}, with the piper binary on PATH`);
   } else if (cmd === 'wav') {
     const out = opt('-o') || argv[0].replace(/\.svg$/, '.wav'), m = xmlToModel(readFileSync(argv[0], 'utf8'));
     if (!m) throw new Error('no <audio-code> in this file');
