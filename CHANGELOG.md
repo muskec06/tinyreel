@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.130.0 — 2026-12-18 (Pulse at rest)
 - `pulse` rests at full opacity before and after its span (it sat at `min` until the pulse and after it); inside the span it dips from full to `min` and back, the period stretched to a whole number of dips. 243 of the 266 saved model answers with a pulse showed the pulsed shape outside its span.
 
 ## 0.129.0 — 2026-12-18 (A geometry proof)

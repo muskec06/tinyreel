@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-129/02-phase129-gate](steps/phase-129/02-phase129-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128
+**Next step:** [phase-130/01-compound-interest](steps/phase-130/01-compound-interest.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129
 
 ## Phases
 
@@ -138,21 +138,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 126 | A git explainer | 2 | done |
 | 127 | Draw without a dot | 2 | done |
 | 128 | A geometry proof | 2 | done |
-| 129 | Pulse at rest | 2 | active |
-
-## Phase 128 — A geometry proof
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-pythagoras](steps/phase-128/01-pythagoras.md) | done | 417096c |
-| [02-phase128-gate](steps/phase-128/02-phase128-gate.md) | done | 166d460 |
+| 129 | Pulse at rest | 2 | done |
+| 130 | Money over time | 2 | active |
 
 ## Phase 129 — Pulse at rest
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-pulse-at-rest](steps/phase-129/01-pulse-at-rest.md) | done | 18af181 |
-| [02-phase129-gate](steps/phase-129/02-phase129-gate.md) | pending | |
+| [02-phase129-gate](steps/phase-129/02-phase129-gate.md) | done | HASH |
+
+## Phase 130 — Money over time
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-compound-interest](steps/phase-130/01-compound-interest.md) | pending | |
+| [02-phase130-gate](steps/phase-130/02-phase130-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -164,6 +165,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-129/02-phase129-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-129.md, 0.130.0, phase-130 step files (a compound-interest explainer for the gallery; pythagoras pulse back; gate).
+- Next step will use: `chart`, `count`, `color` in docs/LANGUAGE.md; examples/data-story.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
+
 ### phase-129/01-pulse-at-rest — done (18af181)
 - What exists: `pulse` rests at full opacity before and after its span; whole dips (full → min → full) fill it, the period stretched to fit (D-115); compile test; LANGUAGE.md pulse line.
 - Found: 243 of 266 saved model answers with a pulse showed the pulsed shape outside its span (half-faded there).
@@ -173,9 +178,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-128/02-phase128-gate — done (166d460)
 - What exists: report docs/reports/2026-12-18-phase-128.md, 0.129.0, phase-129 step files (pulse rests at full opacity before and after its span; gate).
 - Next step will use: the pulse keyframes in src/compile.js, docs/LANGUAGE.md, tools/stills-check.mjs, evals/responses*. Left: none.
-
-### phase-128/01-pythagoras — done (417096c)
-- What exists: examples/pythagoras.reel (29 s, one voice, `sub=words`, 1,084 tokens vs 6,760 for its SVG + CSS, 493 KB): four triangles in a square leave c², slide (three `move`s, no `spin` needed) and leave a² and b²; README gallery row, bench row, stills (24 scenes), Piper voices.
-- Bench total fourteen scenes 10,564 vs 60,073 (5.7×); readme-numbers counts a scene over 15 s as long (D-114).
-- Found: `pulse` holds its low opacity before its span (the c² on the right sat at 0.5 from its fade to the pulse); dropped the pulse. A model would not expect that.
-- Next step will use: phase-128/02 gate (0.129.0); the pulse finding is a candidate for phase 129.
