@@ -99,7 +99,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-listen-phone](steps/phase-82/01-listen-phone.md) | done | 621238e |
-| [02-phase82-gate](steps/phase-82/02-phase82-gate.md) | done | HASH |
+| [02-phase82-gate](steps/phase-82/02-phase82-gate.md) | done | acaa7d6 |
 
 ## Phase 83 — The player on a touch screen
 
@@ -118,7 +118,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-82/02-phase82-gate — done (HASH)
+### phase-82/02-phase82-gate — done (acaa7d6)
 - What exists: report docs/reports/2026-12-18-phase-82.md, 0.83.0, phase-83 step files (player on a touch screen; gate).
 - Next step will use: `attachPlayer` in src/runtime.js, tools/player-cost.mjs (Chromium setup), docs/gallery/*.svg. Left: none.
 
