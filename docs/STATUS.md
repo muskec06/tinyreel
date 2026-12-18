@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-126/02-phase126-gate](steps/phase-126/02-phase126-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125
+**Next step:** [phase-127/01-draw-no-dot](steps/phase-127/01-draw-no-dot.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126
 
 ## Phases
 
@@ -135,21 +135,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 123 | A row in one line | 2 | done |
 | 124 | Today's guide, measured live | 2 | done |
 | 125 | Rows whose boxes move | 2 | done |
-| 126 | A git explainer | 2 | active |
-
-## Phase 125 — Rows whose boxes move
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-moving-rows](steps/phase-125/01-moving-rows.md) | done, not kept | 47ff9b3 |
-| [02-phase125-gate](steps/phase-125/02-phase125-gate.md) | done | 6f19575 |
+| 126 | A git explainer | 2 | done |
+| 127 | Draw without a dot | 2 | active |
 
 ## Phase 126 — A git explainer
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-git-branch](steps/phase-126/01-git-branch.md) | done | d060f90 |
-| [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | pending | |
+| [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | done | HASH |
+
+## Phase 127 — Draw without a dot
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-draw-no-dot](steps/phase-127/01-draw-no-dot.md) | pending | |
+| [02-phase127-gate](steps/phase-127/02-phase127-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -161,6 +162,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-126/02-phase126-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-126.md, 0.127.0, phase-127 step files (draw on a capped stroke shows no dot before its span; gate).
+- Next step will use: the draw keyframes in src/compile.js, examples/git-branch.reel, tools/stills-check.mjs, evals/responses*. Left: none.
+
 ### phase-126/01-git-branch — done (d060f90)
 - What exists: examples/git-branch.reel (21 s, one part, Piper voice, `sub=words`): main line, a feature branch drawn off it with two commits while main gets one, a merge commit; the five git commands typed in a code panel. Gallery, README gallery (beside passwords), bench, stills (23); other gallery files byte-identical.
 - Numbers: 853 tokens against 5,907 for its SVG + CSS (6.9×), 324 KB; bench total thirteen scenes 9,506 vs 53,393 (5.6×); readme-numbers counts up to sixteen in words.
@@ -170,9 +175,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-125/02-phase125-gate — done (6f19575)
 - What exists: report docs/reports/2026-12-18-phase-125.md, 0.126.0, phase-126 step files (a git branch/merge explainer for the gallery; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, examples/binary-search.reel as a model, Piper (TINYREEL_PIPER_MODEL), tools/build-gallery.mjs, stills-check. Left: none.
-
-### phase-125/01-moving-rows — done, not kept (47ff9b3)
-- What exists: v17 runs (20 short briefs and the 3 row briefs, four models) saved in evals/responses*/<model>@v17; evals/NOTES.md, bench/EVAL.md, README patterns, spend $16.69.
-- Tried: row line "boxes `id-1`… (label inside); `move id-3` swaps one" (paid by `pulse min=` and "One command per line."): short clean 70 of 80 (v16 75, bar 72); moving-box answers with `row` 0/7 → 2/8, linear 4/4 → 2/4. Guide back to v16 (D-112). Spend this step $0.50.
-- Decision: D-112 · Open: run-to-run spread is large (v13→v16 same-ish guide 74–75, v15/v17 68–70): changes under ~5 answers cannot be told apart with one run.
-- Next step will use: phase-125/02 gate (0.126.0). Left: none.

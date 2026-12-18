@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.127.0 — 2026-12-18 (A git explainer)
 - Gallery: `git-branch`, a 21 s narrated explainer for developers: a feature branch splits off main, gets two commits while main moves on, and merges back, with `git switch -c`, `git commit` and `git merge` typed beside it (853 tokens).
 
 ## 0.126.0 — 2026-12-18 (Rows whose boxes move)
