@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Faster first sound: a play's first part is 3 s instead of 15 s. A new worker decodes slowly until its code warms up (a 15 s part took 175 ms cold, 30 ms warm), so the click waits for less; the parts after it are 15 s as before.
 
 ## 0.117.0 — 2026-12-18 (Memory on long videos)
 - Less memory on long videos: the player asks for parts at most about a minute ahead of the play position, and drops them once the whole mix plays.

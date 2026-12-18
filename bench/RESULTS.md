@@ -5,7 +5,7 @@ Regenerate with `npm run bench`.
 
 | scene | .reel tokens | SVG + CSS tokens (picture and motion only) | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit.reel | 856 | 4030 | 4.7× | 174.3 KB |
+| agent-edit.reel | 856 | 4030 | 4.7× | 174.4 KB |
 | app-tap.reel | 764 | 2080 | 2.7× | 116.5 KB |
 | countdown.reel | 452 | 2418 | 5.3× | 82.0 KB |
 | data-story.reel | 431 | 2714 | 6.3× | 131.1 KB |

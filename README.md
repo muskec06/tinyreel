@@ -121,7 +121,7 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 856 | 4,030 | 4.7× | 174.3 KB |
+| agent-edit | 856 | 4,030 | 4.7× | 174.4 KB |
 | app-tap | 764 | 2,080 | 2.7× | 116.5 KB |
 | countdown | 452 | 2,418 | 5.3× | 82.0 KB |
 | data-story | 431 | 2,714 | 6.3× | 131.1 KB |

@@ -74,18 +74,19 @@ export function attachPlayer(root, decodeModel, domToModel) {
     } catch (e) { work = 2; }
     return w;
   };
-  // ask for the part from sample f (once the tracks it needs are in); none when the whole mix is as near
-  const askPart = (f) => {
+  // ask for the part of L s from sample f (once the tracks it needs are in); none when the whole mix is as near.
+  // A play's first part is 3 s: a new worker decodes slowly until its code warms up, so the click waits for less (phase 117)
+  const askPart = (f, L = 15) => {
     if (asked.has(f) || pcm !== null || work === 2) return;
     const t = f / sr, n = num(ac, 'samples'), hop = num(ac, 'hop');
-    if (!fin() && !all().some((x) => num(x, 'at') >= t + 15)) { if (!asked.has(-f - 1)) { asked.add(-f - 1); later(() => fin() || all().some((x) => num(x, 'at') >= t + 15), () => { asked.delete(-f - 1); askPart(f); }); } return; }
+    if (!fin() && !all().some((x) => num(x, 'at') >= t + L)) { if (!asked.has(-f - 1)) { asked.add(-f - 1); later(() => fin() || all().some((x) => num(x, 'at') >= t + L), () => { asked.delete(-f - 1); askPart(f, L); }); } return; }
     asked.add(f);
     // with the earlier tracks whose data they share (same="id"; those sound outside the part, so add nothing there)
-    const a = all(), on = a.filter((x) => num(x, 'at') < t + 15 && num(x, 'at') + (num(x, 'frames') * hop) / sr >= t), ids = on.map((x) => x.getAttribute('same'));
+    const a = all(), on = a.filter((x) => num(x, 'at') < t + L && num(x, 'at') + (num(x, 'frames') * hop) / sr >= t), ids = on.map((x) => x.getAttribute('same'));
     const use = a.filter((x) => on.includes(x) || ids.includes(x.getAttribute('id')));
     if (!worker() || (fin() && (use.length === a.length || n <= 15 * sr))) return;
     // the tag is written from localName so the player's source never holds the tag a reader looks for
-    w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f, u: Math.min(n, f + 15 * sr) });
+    w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f, u: Math.min(n, f + L * sr) });
   };
   // the sound for play position t: a part that covers t, else the whole mix (decoded here if the worker failed);
   // null when the file has no sound; a wait for a play that was stopped or moved since ends here, asking nothing more
@@ -97,7 +98,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
       if (work === 2) return later(fin, look);
       const s = Math.floor(t * sr), p = got.find((q) => q.f <= s && s + sr < q.u);
       if (p) return ok({ sr, pcm: p.y, f: p.f });
-      askPart(s);
+      askPart(s, 3);
       if (!work && fin()) worker();
       wait.push(look);
     };
@@ -203,7 +204,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
   root.addEventListener('click', (e) => { if (e.target !== hit) playing ? stop() : play(); });
   // warm before the click: when the pointer reaches the video or it gets focus, the worker starts and decodes the part
   // a click would play first (never on page load alone: a video nobody touches does no work)
-  const warm = () => { if (AC() && pcm === null && !work) askPart(Math.floor((t >= D - 0.05 || t === poster ? 0 : t) * sr)); };
+  const warm = () => { if (AC() && pcm === null && !work) askPart(Math.floor((t >= D - 0.05 || t === poster ? 0 : t) * sr), 3); };
   root.addEventListener('pointerenter', warm, { once: true });
   root.addEventListener('focus', warm, { once: true });
   // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
