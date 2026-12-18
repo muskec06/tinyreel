@@ -140,7 +140,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-row-shape](steps/phase-123/01-row-shape.md) | done | 24ce8f0 |
-| [02-phase123-gate](steps/phase-123/02-phase123-gate.md) | done | HASH |
+| [02-phase123-gate](steps/phase-123/02-phase123-gate.md) | done | a6b9c75 |
 
 ## Phase 124 — Today's guide, measured live
 
@@ -159,7 +159,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-123/02-phase123-gate — done (HASH)
+### phase-123/02-phase123-gate — done (a6b9c75)
 - What exists: report docs/reports/2026-12-18-phase-123.md, 0.124.0, phase-124 step files (today's guide measured live with the four v13 models; gate).
 - Next step will use: tools/eval.mjs --live (OpenRouter key is proxy-injected), evals/prompts.jsonl, bench/EVAL.md. Left: none.
 
