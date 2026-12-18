@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.113.0 — 2026-12-18 (Warm before the click)
 - Warm before the click: the player starts its worker and decodes the part a click would play first when the pointer enters the video or it gets keyboard focus, never on page load alone (tools/many-check.mjs checks that a page of untouched videos starts no worker). A click after a hover sounds in under 10 ms on the long scenes; without one, about 210 ms (bench/LONG.md "after a hover").
 
 ## 0.112.0 — 2026-12-18 (A faster first part)
