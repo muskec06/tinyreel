@@ -137,7 +137,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-idle-warm](steps/phase-120/01-idle-warm.md) | done | 7060f44 |
-| [02-phase120-gate](steps/phase-120/02-phase120-gate.md) | done | HASH |
+| [02-phase120-gate](steps/phase-120/02-phase120-gate.md) | done | 0bfc7a4 |
 
 ## Phase 121 — A click during the warm-up
 
@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-120/02-phase120-gate — done (HASH)
+### phase-120/02-phase120-gate — done (0bfc7a4)
 - What exists: report docs/reports/2026-12-18-phase-120.md, 0.121.0, phase-121 step files (a click during the warm-up; gate).
 - Next step will use: tools/long-check.mjs --slow (a cold click column), src/runtime.js warm-up. Left: none.
 
