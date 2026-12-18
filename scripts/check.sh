@@ -49,6 +49,9 @@ if [ -e /opt/pw-browsers/chromium ] || [ -e /usr/bin/chromium ] || [ -e /usr/bin
   # a 5-minute video: the click does not hold the page (decoding in a worker), samples identical (about 20 s)
   node tools/long-check.mjs 5 > /tmp/long.log 2>&1 || { tail -5 /tmp/long.log; exit 1; }
   tail -1 /tmp/long.log
+  # several videos inline on one page: no shared keyframes, titles or clocks; each plays alone (about 10 s)
+  node tools/many-check.mjs > /tmp/many.log 2>&1 || { tail -5 /tmp/many.log; exit 1; }
+  tail -1 /tmp/many.log
 fi
 # the package as npm ships it: installed from its tarball in an empty project, the CLI and the MCP server work
 node tools/pack-check.mjs > /tmp/pack.log 2>&1 || { grep -E "FAIL|pack:" /tmp/pack.log; exit 1; }

@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="7.4" data-poster="4.2" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
-<title id="tinyreel.title">Sensors</title><desc id="tinyreel.desc">Check every sensor in the plant. One tap, and the answer is on screen.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="7.4" data-poster="4.2" id="rl184w" role="img" aria-labelledby="rl184w_title rl184w_desc">
+<title id="rl184w_title">Sensors</title><desc id="rl184w_desc">Check every sensor in the plant. One tap, and the answer is on screen.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>.a{animation-duration:7.4s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
-@keyframes k0{0%{opacity:0}0.000%{opacity:0}8.108%{opacity:1}100%{opacity:1}}
-@keyframes k1{0%{transform:translate(0px,30px)}0.000%{transform:translate(0px,30px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.811%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
-@keyframes k2{0%{opacity:0}8.108%{opacity:0}13.514%{opacity:1}100%{opacity:1}}
-@keyframes k3{0%{transform:translate(0px,0px)}16.216%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}29.730%{transform:translate(-100px,-63px)}100%{transform:translate(-100px,-63px)}}
-@keyframes k4{0%{opacity:0}27.027%{opacity:0}32.432%{opacity:1}100%{opacity:1}}
-@keyframes k5{0%{opacity:0}0.000%{opacity:0}0.135%{opacity:0}31.081%{opacity:0}31.095%{opacity:1}33.784%{opacity:1}39.189%{opacity:0}100%{opacity:0}}
-@keyframes k7{0%{transform:scale(0.2)}31.081%{transform:scale(0.2);animation-timing-function:cubic-bezier(.2,.8,.2,1)}37.838%{transform:scale(2.2)}100%{transform:scale(2.2)}}
-@keyframes k9{0%{fill:#2b6cff}31.081%{fill:#2b6cff}33.784%{fill:#1f4fd1}100%{fill:#1f4fd1}}
-@keyframes k10{0%{opacity:0}40.541%{opacity:0}44.595%{opacity:1}100%{opacity:1}}
-@keyframes k11{0%{transform:translate(0px,24px)}40.541%{transform:translate(0px,24px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}45.946%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
-@keyframes k12{0%{opacity:0}45.946%{opacity:0}51.351%{opacity:1}100%{opacity:1}}
-@keyframes k13{0%{opacity:1}40.541%{opacity:1}45.946%{opacity:0}100%{opacity:0}}
-@keyframes k14{0%{fill:#1a9e5c}70.270%{fill:#1a9e5c}74.324%{fill:#2b6cff}100%{fill:#2b6cff}}
-@keyframes u0{0%{opacity:0}5.405%{opacity:0}7.027%{opacity:1}33.960%{opacity:1}35.987%{opacity:0}100%{opacity:0}}
-@keyframes u1{0%{opacity:0}52.703%{opacity:0}54.324%{opacity:1}87.846%{opacity:1}89.873%{opacity:0}100%{opacity:0}}</style>
+<style>#rl184w .a{animation-duration:7.4s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
+@keyframes rl184wk0{0%{opacity:0}0.000%{opacity:0}8.108%{opacity:1}100%{opacity:1}}
+@keyframes rl184wk1{0%{transform:translate(0px,30px)}0.000%{transform:translate(0px,30px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.811%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+@keyframes rl184wk2{0%{opacity:0}8.108%{opacity:0}13.514%{opacity:1}100%{opacity:1}}
+@keyframes rl184wk3{0%{transform:translate(0px,0px)}16.216%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}29.730%{transform:translate(-100px,-63px)}100%{transform:translate(-100px,-63px)}}
+@keyframes rl184wk4{0%{opacity:0}27.027%{opacity:0}32.432%{opacity:1}100%{opacity:1}}
+@keyframes rl184wk5{0%{opacity:0}0.000%{opacity:0}0.135%{opacity:0}31.081%{opacity:0}31.095%{opacity:1}33.784%{opacity:1}39.189%{opacity:0}100%{opacity:0}}
+@keyframes rl184wk7{0%{transform:scale(0.2)}31.081%{transform:scale(0.2);animation-timing-function:cubic-bezier(.2,.8,.2,1)}37.838%{transform:scale(2.2)}100%{transform:scale(2.2)}}
+@keyframes rl184wk9{0%{fill:#2b6cff}31.081%{fill:#2b6cff}33.784%{fill:#1f4fd1}100%{fill:#1f4fd1}}
+@keyframes rl184wk10{0%{opacity:0}40.541%{opacity:0}44.595%{opacity:1}100%{opacity:1}}
+@keyframes rl184wk11{0%{transform:translate(0px,24px)}40.541%{transform:translate(0px,24px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}45.946%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+@keyframes rl184wk12{0%{opacity:0}45.946%{opacity:0}51.351%{opacity:1}100%{opacity:1}}
+@keyframes rl184wk13{0%{opacity:1}40.541%{opacity:1}45.946%{opacity:0}100%{opacity:0}}
+@keyframes rl184wk14{0%{fill:#1a9e5c}70.270%{fill:#1a9e5c}74.324%{fill:#2b6cff}100%{fill:#2b6cff}}
+@keyframes rl184wu0{0%{opacity:0}5.405%{opacity:0}7.027%{opacity:1}33.960%{opacity:1}35.987%{opacity:0}100%{opacity:0}}
+@keyframes rl184wu1{0%{opacity:0}52.703%{opacity:0}54.324%{opacity:1}87.846%{opacity:1}89.873%{opacity:0}100%{opacity:0}}</style>
 <rect width="640" height="360" fill="#eef1f6"/>
-<g id="phone"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><rect x="250" y="20" width="140" height="300" rx="22" fill="#11151c"/></g></g></g>
+<g id="phone"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk1"><rect x="250" y="20" width="140" height="300" rx="22" fill="#11151c"/></g></g></g>
 <g id="screen"><rect x="258" y="34" width="124" height="272" rx="14" fill="#ffffff"/></g>
 <g id="app"><text x="320" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#11151c">Sensors</text></g>
 <g id="card1"><rect x="268" y="76" width="104" height="46" rx="8" fill="#f1f4f9"/></g>
@@ -26,18 +26,18 @@
 <g id="c1b"><text x="278" y="112" text-anchor="start" font-size="13" font-weight="700" fill="#11151c">21.4 °C</text></g>
 <g id="card2"><rect x="268" y="130" width="104" height="46" rx="8" fill="#f1f4f9"/></g>
 <g id="c2a"><text x="278" y="149" text-anchor="start" font-size="10" font-weight="400" fill="#5b6475">Pump A</text></g>
-<g id="c2b"><text x="278" y="166" text-anchor="start" font-size="13" font-weight="700" fill="#1a9e5c" class="a" style="animation-name:k14">running</text></g>
-<g id="btn"><rect x="268" y="250" width="104" height="34" rx="17" fill="#2b6cff" class="a" style="animation-name:k9"/></g>
+<g id="c2b"><text x="278" y="166" text-anchor="start" font-size="13" font-weight="700" fill="#1a9e5c" class="a" style="animation-name:rl184wk14">running</text></g>
+<g id="btn"><rect x="268" y="250" width="104" height="34" rx="17" fill="#2b6cff" class="a" style="animation-name:rl184wk9"/></g>
 <g id="btnl"><text x="320" y="271" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Run check</text></g>
-<g id="ripple"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k7"><circle cx="320" cy="267" r="22" fill="#2b6cff" opacity="0.35"/></g></g></g>
-<g id="finger"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k13"><circle cx="420" cy="330" r="14" fill="#11151c" opacity="0.25"/></g></g></g>
-<g id="toast"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k11"><rect x="264" y="190" width="112" height="40" rx="10" fill="#11151c"/></g></g></g>
+<g id="ripple"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk7"><circle cx="320" cy="267" r="22" fill="#2b6cff" opacity="0.35"/></g></g></g>
+<g id="finger"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk13"><circle cx="420" cy="330" r="14" fill="#11151c" opacity="0.25"/></g></g></g>
+<g id="toast"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk11"><rect x="264" y="190" width="112" height="40" rx="10" fill="#11151c"/></g></g></g>
 <g id="toastl"><text x="320" y="215" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">All 12 sensors OK</text></g>
-<g id="cap1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k2"><text x="120" y="120" text-anchor="middle" font-size="15" font-weight="600" fill="#11151c">1. Open the app</text></g></g>
-<g id="cap2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k4"><text x="520" y="180" text-anchor="middle" font-size="15" font-weight="600" fill="#11151c">2. One tap</text></g></g>
-<g id="cap3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k12"><text x="520" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#11151c">3. Instant answer</text></g></g>
-<g class="a sub" style="animation-name:u0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#11151c" stroke="#fff" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.40..2.51">Check every sensor in the plant.</text></g>
-<g class="a sub" style="animation-name:u1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#11151c" stroke="#fff" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="3.90..6.50">One tap, and the answer is on screen.</text></g>
+<g id="cap1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk2"><text x="120" y="120" text-anchor="middle" font-size="15" font-weight="600" fill="#11151c">1. Open the app</text></g></g>
+<g id="cap2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk4"><text x="520" y="180" text-anchor="middle" font-size="15" font-weight="600" fill="#11151c">2. One tap</text></g></g>
+<g id="cap3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rl184wk12"><text x="520" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#11151c">3. Instant answer</text></g></g>
+<g class="a sub" style="animation-name:rl184wu0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#11151c" stroke="#fff" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.40..2.51">Check every sensor in the plant.</text></g>
+<g class="a sub" style="animation-name:rl184wu1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#11151c" stroke="#fff" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="3.90..6.50">One tap, and the answer is on screen.</text></g>
 <audio-code sr="22050" hop="512" samples="163170">
 <track id="s0" kind="voice" at="0.400s" text="Check every sensor in the plant." voice="piper:en_US-ljspeech-medium" rate="150" vol="1.185" frames="91">
 <g at="0.000s" gainDb="39">

@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parse } from '../src/index.js';
+import { plainCompile } from './plain.js';
 
 test('scene, shapes, motions, sounds and comments', () => {
   const a = parse(`# comment
@@ -56,13 +57,13 @@ say 2 "Hello there."`);
   assert.match(w[0], /line 4: 4s is after the end of part "x" \(3s long\)/);
   assert.match(w[1], /parts end at 6s, after the reel \(5s\); use "reel 320x180 auto"/);
   assert.throws(() => parse('reel 320x180 auto\nrect r 0,0 1x1'), /"auto" needs part lines/);
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   const r = await compile('reel 320x180 auto\npart 2s a\nsay 0 "One two three four five six seven"\npart 2s b\nsay 0.5 "Eight"', { tts: null });
   assert.ok(r.warnings.some((x) => /\(in part "b", which starts at 2s\)/.test(x)), r.warnings.join('\n'));
 });
 
 test('lenient geometry: rect size with a comma, circle radius as r=', async () => {
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   const r = await compile('reel 100x100 1s\nrect a 0,0 40,20\ncircle c 50,50 r=8', { tts: null });
   assert.match(r.svg, /<rect x="0" y="0" width="40" height="20"/);
   assert.match(r.svg, /<circle cx="50" cy="50" r="8"/);
@@ -75,7 +76,7 @@ test('chart: bars and line become plain shapes with ids, bars grow from the base
   assert.ok(a.objects.slice(1).every((o) => o.kw.in === 'c'));
   const bar3 = a.objects.find((o) => o.id === 'c-3');
   assert.deepEqual(bar3.args, ['293.3,24', '80x150']); // tallest bar: from the top pad to the base (200 - 26)
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   const r = await compile('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2,4\nscale c-1 0s..1s 0..1', { tts: null });
   assert.match(r.svg, /transform-origin:66\.7px 200px/);
   assert.match(r.svg, /@keyframes k0\{[^}]*scale\(1,0\)/);
@@ -86,7 +87,7 @@ test('chart: bars and line become plain shapes with ids, bars grow from the base
 });
 
 test('sub=words lights each word in turn; long subtitles wrap; short default ones stay plain', async () => {
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   assert.equal(parse('reel 9x9 1s sub=dark,words').scene.sub, 'dark');
   assert.equal(parse('reel 9x9 1s sub=dark,words').scene.words, true);
   const r = await compile('reel 640x360 4s sub=words\nsub 1s..3s "Hello brave world."', { tts: null });
@@ -102,7 +103,7 @@ test('sub=words lights each word in turn; long subtitles wrap; short default one
 });
 
 test('a subtitle ends when the next one starts', async () => {
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   const r = await compile('reel 640x360 6s\nsub 1s..4s "one"\nsub 3s..5s "two"', { tts: null });
   assert.match(r.svg, /data-t="1\.00\.\.2\.85">one/);
   assert.match(r.svg, /data-t="3\.00\.\.5\.00">two/);
@@ -149,7 +150,7 @@ test('chart trend= adds id-trend over the bar tops; draw on a dashed path keeps 
   assert.equal(t.kw.dash, '6,6');
   assert.throws(() => parse('reel 1x1 1s\nchart c 0,0 9x9 line 1,2 trend=#fff'), /trend= is for bars/);
   const { repeatedAttribute } = await import('../tools/svg-check.mjs');
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   const r = await compile('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2 trend=#3cff9a\ndraw c-trend 0.5s..1s', { voice: null });
   assert.equal(repeatedAttribute(r.svg), null);
   assert.match(r.svg, /<mask id="dm_c-trend"[^>]*><path [^>]*pathLength="1" stroke-dasharray="1"/);
@@ -162,13 +163,13 @@ test('a motion span that ends before it starts is an error that shows the right 
   const { parse } = await import('../src/parse.js');
   assert.throws(() => parse('reel 320x180 8s\ncircle a 10,10 5\npulse a 4.4s..1.0s period=0.5'), /line 3: 4\.4s\.\.1\.0s ends before it starts; a span is start\.\.end \(4\.4s\.\.5\.4s lasts 1 s\)/);
   assert.doesNotThrow(() => parse('reel 320x180 8s\ncircle a 10,10 5\nfade a 1s..2s 1..0'));
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   await assert.rejects(compile('reel 320x180 8s\ncircle a 10,10 5\npulse a 2s..2s', { voice: null }), /line 3: pulse needs a span that lasts, e\.g\. 2s\.\.4s/);
 });
 
 test('every example an error shows is a line that parses and compiles', async () => {
   const { EXAMPLE } = await import('../src/parse.js');
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   const holder = { draw: 'path p "M20 90 L300 90"', type: 'code c 20,20 "let x = 1"', count: 'text t 160,40 "0"' };
   const needsFile = new Set(['image', 'shot', 'clip']);
   for (const [cmd, line] of Object.entries(EXAMPLE)) {
@@ -187,7 +188,7 @@ test('every example an error shows is a line that parses and compiles', async ()
 
 test('did you mean: typos name the nearest known word, nothing when none is close', async () => {
   const { nearest, distance } = await import('../src/near.js');
-  const { compile } = await import('../src/index.js');
+  const compile = plainCompile((await import('../src/index.js')).compile);
   assert.equal(distance('bxo', 'box'), 1);
   assert.equal(nearest('rcet', ['rect', 'circle']), 'rect');
   assert.equal(nearest('zzzz', ['rect', 'circle']), null);

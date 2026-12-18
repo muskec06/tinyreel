@@ -615,6 +615,35 @@ export const LATE_CHAIN = 5;
  * Compile a scene. When the last voice runs up to LATE_VOICE s (LATE_CHAIN s for `say +…`) past the end, the length on the reel line (or the last
  * part line of an `auto` reel) is raised to the voice end + 0.3 s and the scene is compiled again, reusing its voices.
  */
+/**
+ * The same SVG without its page-unique prefix (D-093): what a hand-written file would say. Used where names are
+ * compared or counted (tests, the token benchmark), never for output.
+ */
+export function unprefixed(svg) {
+  const P = (/^<svg [^>]* id="(r[0-9a-z]+)"/.exec(svg) || [])[1];
+  if (!P) return svg;
+  return svg.replace(` id="${P}"`, '').replaceAll(`${P}_title`, 'tinyreel.title').replaceAll(`${P}_desc`, 'tinyreel.desc').replaceAll(`#${P} .`, '.').replaceAll(P, '');
+}
+
+/** FNV-1a over a string's UTF-16 units (deterministic, no dependency). */
+function fnvHash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h; }
+
+/**
+ * Prefix the names one video defines for the whole page when pasted inline: @keyframes and the animation-name lists
+ * that use them, ids that url(#…) or href="#…" point to, and the .a/.w rules (scoped to the root's id). Shape ids
+ * that nothing refers to stay as written.
+ */
+function scopeNames(visual, P) {
+  const style = (t, f) => t.replace(/<style>([\s\S]*?)<\/style>/g, (m, css) => `<style>${f(css)}</style>`);
+  const kf = new Set([...visual.matchAll(/@keyframes ([\w-]+)\{/g)].map((m) => m[1]));
+  const ids = new Set([...visual.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  const refs = new Set([...visual.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)].map((m) => m[1] ?? m[2]).filter((x) => ids.has(x)));
+  let v = style(visual, (css) => css.replace(/@keyframes ([\w-]+)\{/g, (m, n) => `@keyframes ${P}${n}{`).replace(/(^|[{}]\s*)\.([aw])\{/g, (m, b, c) => `${b}#${P} .${c}{`));
+  v = v.replace(/animation-name:([^;"}]+)/g, (m, l) => `animation-name:${l.split(',').map((n) => (kf.has(n.trim()) ? P + n.trim() : n)).join(',')}`);
+  if (refs.size) v = v.replace(/ id="([^"]+)"/g, (m, n) => (refs.has(n) ? ` id="${P}${n}"` : m)).replace(/url\(#([^)]+)\)/g, (m, n) => (refs.has(n) ? `url(#${P}${n})` : m)).replace(/href="#([^"]+)"/g, (m, n) => (refs.has(n) ? `href="#${P}${n}"` : m));
+  return v;
+}
+
 export async function compile(src, opts = {}) {
   const r = await compileOnce(src, opts), x = r.late;
   delete r.late;
@@ -849,12 +878,16 @@ async function compileOnce(src, opts = {}) {
   const audio = !opts.preview && tracks.length
     ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${tracks.join('\n')}\n</audio-code>` : '';
   const script = opts.preview ? '' : `<script><![CDATA[\n${runtimeSource()}\n]]></script>`;
-  const visual = `<style>${base}\n${css.join('\n')}</style>\n<rect width="${S.w}" height="${S.h}" fill="${esc(S.bg)}"/>\n${body.join('\n')}`;
+  let visual = `<style>${base}\n${css.join('\n')}</style>\n<rect width="${S.w}" height="${S.h}" fill="${esc(S.bg)}"/>\n${body.join('\n')}`;
   // a name and the voice script for screen readers: reel title=, else the first text line; ids no scene id can take
   const name = S.title ?? ast.objects.find((o) => o.kind === 'text' && String(o.args[1] ?? '').trim())?.args[1] ?? 'tinyreel scene';
   const said = ast.sounds.filter((s) => s.kind === 'say' && s.at !== undefined).sort((x, y) => x.at - y.at || x.ln - y.ln).map((s) => String(s.args[0]).trim()).join(' ');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S.w} ${S.h}" width="${S.w}" height="${S.h}" font-family="${esc(S.font)}" data-duration="${D}"${S.poster !== null ? ` data-poster="${S.poster}"` : ''}${ast.parts.length ? ` data-parts="${esc(ast.parts.map((q) => `${+(+q.t0).toFixed(3)} ${String(q.name).replace(/[|\s]+/g, '-')}`).join('|'))}"` : ''} role="img" aria-labelledby="tinyreel.title${said ? ' tinyreel.desc' : ''}">
-<title id="tinyreel.title">${esc(String(name).replace(/\s+/g, ' ').trim())}</title>${said ? `<desc id="tinyreel.desc">${esc(said)}</desc>` : ''}
+  // Names that would collide when several videos are pasted into one HTML page (keyframes, referenced ids, the .a/.w
+  // rules) get a prefix from a hash of this video's picture: the same scene gives the same bytes (D-093).
+  const P = `r${(fnvHash(visual + name + said) >>> 0).toString(36).slice(0, 5)}`;
+  visual = scopeNames(visual, P);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S.w} ${S.h}" width="${S.w}" height="${S.h}" font-family="${esc(S.font)}" data-duration="${D}"${S.poster !== null ? ` data-poster="${S.poster}"` : ''}${ast.parts.length ? ` data-parts="${esc(ast.parts.map((q) => `${+(+q.t0).toFixed(3)} ${String(q.name).replace(/[|\s]+/g, '-')}`).join('|'))}"` : ''} id="${P}" role="img" aria-labelledby="${P}_title${said ? ` ${P}_desc` : ''}">
+<title id="${P}_title">${esc(String(name).replace(/\s+/g, ' ').trim())}</title>${said ? `<desc id="${P}_desc">${esc(said)}</desc>` : ''}
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 ${visual}
 ${audio}

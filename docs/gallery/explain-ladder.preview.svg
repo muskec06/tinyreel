@@ -1,87 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="9.6" data-poster="5.5" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
-<title id="tinyreel.title">3 · the q9 ladder</title><desc id="tinyreel.desc">Every amplitude is stored as one digit, on a square law. Small values get fine steps, large values coarse ones.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="9.6" data-poster="5.5" id="r13o8g" role="img" aria-labelledby="r13o8g_title r13o8g_desc">
+<title id="r13o8g_title">3 · the q9 ladder</title><desc id="r13o8g_desc">Every amplitude is stored as one digit, on a square law. Small values get fine steps, large values coarse ones.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>.a{animation-duration:9.6s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
-@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-5.5s}}
-@keyframes k0{0%{opacity:0}0.000%{opacity:0}4.167%{opacity:1}100%{opacity:1}}
-@keyframes k1{0%{opacity:0}4.167%{opacity:0}8.333%{opacity:1}100%{opacity:1}}
-@keyframes k2{0%{transform:scale(1,0)}14.583%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}18.750%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k3{0%{transform:scale(1,0)}15.625%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}19.792%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k4{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k5{0%{transform:scale(1,0)}16.667%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}20.833%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k6{0%{transform:scale(1,0)}17.708%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}21.875%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k7{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k8{0%{transform:scale(1,0)}17.708%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}21.875%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k9{0%{transform:scale(1,0)}18.750%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}22.917%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k10{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k11{0%{transform:scale(1,0)}19.792%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}23.958%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k12{0%{transform:scale(1,0)}20.833%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}25.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k13{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k14{0%{transform:scale(1,0)}21.875%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}26.042%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k15{0%{transform:scale(1,0)}22.917%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}27.083%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k16{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k17{0%{transform:scale(1,0)}23.958%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}28.125%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k18{0%{transform:scale(1,0)}25.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}29.167%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k19{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k20{0%{transform:scale(1,0)}26.042%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}30.208%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k21{0%{transform:scale(1,0)}27.083%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}31.250%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k22{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k23{0%{transform:scale(1,0)}27.083%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}31.250%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k24{0%{transform:scale(1,0)}28.125%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}32.292%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k25{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k26{0%{transform:scale(1,0)}29.167%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}33.333%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k27{0%{transform:scale(1,0)}30.208%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}34.375%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k28{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes k29{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
-@keyframes u0{0%{opacity:0}3.125%{opacity:0}4.375%{opacity:1}47.396%{opacity:1}48.958%{opacity:0}100%{opacity:0}}
-@keyframes u1{0%{opacity:0}48.958%{opacity:0}50.208%{opacity:1}85.833%{opacity:1}87.396%{opacity:0}100%{opacity:0}}</style>
+<style>#r13o8g .a{animation-duration:9.6s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#r13o8g .a{animation-play-state:paused;animation-delay:-5.5s}}
+@keyframes r13o8gk0{0%{opacity:0}0.000%{opacity:0}4.167%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk1{0%{opacity:0}4.167%{opacity:0}8.333%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk2{0%{transform:scale(1,0)}14.583%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}18.750%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk3{0%{transform:scale(1,0)}15.625%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}19.792%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk4{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk5{0%{transform:scale(1,0)}16.667%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}20.833%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk6{0%{transform:scale(1,0)}17.708%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}21.875%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk7{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk8{0%{transform:scale(1,0)}17.708%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}21.875%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk9{0%{transform:scale(1,0)}18.750%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}22.917%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk10{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk11{0%{transform:scale(1,0)}19.792%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}23.958%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk12{0%{transform:scale(1,0)}20.833%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}25.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk13{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk14{0%{transform:scale(1,0)}21.875%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}26.042%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk15{0%{transform:scale(1,0)}22.917%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}27.083%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk16{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk17{0%{transform:scale(1,0)}23.958%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}28.125%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk18{0%{transform:scale(1,0)}25.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}29.167%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk19{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk20{0%{transform:scale(1,0)}26.042%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}30.208%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk21{0%{transform:scale(1,0)}27.083%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}31.250%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk22{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk23{0%{transform:scale(1,0)}27.083%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}31.250%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk24{0%{transform:scale(1,0)}28.125%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}32.292%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk25{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk26{0%{transform:scale(1,0)}29.167%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}33.333%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk27{0%{transform:scale(1,0)}30.208%{transform:scale(1,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}34.375%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r13o8gk28{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gk29{0%{opacity:0}47.917%{opacity:0}52.083%{opacity:1}100%{opacity:1}}
+@keyframes r13o8gu0{0%{opacity:0}3.125%{opacity:0}4.375%{opacity:1}47.396%{opacity:1}48.958%{opacity:0}100%{opacity:0}}
+@keyframes r13o8gu1{0%{opacity:0}48.958%{opacity:0}50.208%{opacity:1}85.833%{opacity:1}87.396%{opacity:0}100%{opacity:0}}</style>
 <rect width="640" height="360" fill="#0e1726"/>
-<g id="t"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><text x="40" y="40" text-anchor="start" font-size="20" font-weight="600" fill="#e8eef7">3 · the q9 ladder</text></g></g>
-<g id="f"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><text x="600" y="40" text-anchor="end" font-size="14" font-weight="400" fill="#3cff9a" font-family="ui-monospace,Menlo,Consolas,monospace">amplitude = A · (q / 9)²</text></g></g>
+<g id="t"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk0"><text x="40" y="40" text-anchor="start" font-size="20" font-weight="600" fill="#e8eef7">3 · the q9 ladder</text></g></g>
+<g id="f"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk1"><text x="600" y="40" text-anchor="end" font-size="14" font-weight="400" fill="#3cff9a" font-family="ui-monospace,Menlo,Consolas,monospace">amplitude = A · (q / 9)²</text></g></g>
 <g id="ax"><line x1="80" y1="280" x2="540" y2="280" stroke="#2a3a55" stroke-width="1"/></g>
 <g id="k1"><rect x="90" y="64" width="10" height="10" rx="0" fill="#3cff9a"/></g>
 <g id="k1t"><text x="106" y="73" text-anchor="start" font-size="11" font-weight="400" fill="#8fa3bf">square law (used)</text></g>
 <g id="k2"><rect x="90" y="80" width="10" height="10" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g>
 <g id="k2t"><text x="106" y="89" text-anchor="start" font-size="11" font-weight="400" fill="#8fa3bf">linear</text></g>
-<g id="l1"><g class="a" style="transform-box:view-box;transform-origin:90px 280px;animation-name:k2"><rect x="90" y="258.9" width="18" height="21.1" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s1"><g class="a" style="transform-box:view-box;transform-origin:110px 280px;animation-name:k3"><rect x="110" y="277.7" width="18" height="2.3" rx="0" fill="#3cff9a"/></g></g>
+<g id="l1"><g class="a" style="transform-box:view-box;transform-origin:90px 280px;animation-name:r13o8gk2"><rect x="90" y="258.9" width="18" height="21.1" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s1"><g class="a" style="transform-box:view-box;transform-origin:110px 280px;animation-name:r13o8gk3"><rect x="110" y="277.7" width="18" height="2.3" rx="0" fill="#3cff9a"/></g></g>
 <g id="q1"><text x="109" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">1</text></g>
-<g id="u1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k4"><text x="119" y="271.7" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">18%</text></g></g>
-<g id="l2"><g class="a" style="transform-box:view-box;transform-origin:140px 280px;animation-name:k5"><rect x="140" y="237.8" width="18" height="42.2" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s2"><g class="a" style="transform-box:view-box;transform-origin:160px 280px;animation-name:k6"><rect x="160" y="270.6" width="18" height="9.4" rx="0" fill="#3cff9a"/></g></g>
+<g id="u1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk4"><text x="119" y="271.7" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">18%</text></g></g>
+<g id="l2"><g class="a" style="transform-box:view-box;transform-origin:140px 280px;animation-name:r13o8gk5"><rect x="140" y="237.8" width="18" height="42.2" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s2"><g class="a" style="transform-box:view-box;transform-origin:160px 280px;animation-name:r13o8gk6"><rect x="160" y="270.6" width="18" height="9.4" rx="0" fill="#3cff9a"/></g></g>
 <g id="q2"><text x="159" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">2</text></g>
-<g id="u2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k7"><text x="169" y="264.6" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">27%</text></g></g>
-<g id="l3"><g class="a" style="transform-box:view-box;transform-origin:190px 280px;animation-name:k8"><rect x="190" y="216.7" width="18" height="63.3" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s3"><g class="a" style="transform-box:view-box;transform-origin:210px 280px;animation-name:k9"><rect x="210" y="258.9" width="18" height="21.1" rx="0" fill="#3cff9a"/></g></g>
+<g id="u2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk7"><text x="169" y="264.6" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">27%</text></g></g>
+<g id="l3"><g class="a" style="transform-box:view-box;transform-origin:190px 280px;animation-name:r13o8gk8"><rect x="190" y="216.7" width="18" height="63.3" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s3"><g class="a" style="transform-box:view-box;transform-origin:210px 280px;animation-name:r13o8gk9"><rect x="210" y="258.9" width="18" height="21.1" rx="0" fill="#3cff9a"/></g></g>
 <g id="q3"><text x="209" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">3</text></g>
-<g id="u3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k10"><text x="219" y="252.9" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">13%</text></g></g>
-<g id="l4"><g class="a" style="transform-box:view-box;transform-origin:240px 280px;animation-name:k11"><rect x="240" y="195.6" width="18" height="84.4" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s4"><g class="a" style="transform-box:view-box;transform-origin:260px 280px;animation-name:k12"><rect x="260" y="242.5" width="18" height="37.5" rx="0" fill="#3cff9a"/></g></g>
+<g id="u3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk10"><text x="219" y="252.9" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">13%</text></g></g>
+<g id="l4"><g class="a" style="transform-box:view-box;transform-origin:240px 280px;animation-name:r13o8gk11"><rect x="240" y="195.6" width="18" height="84.4" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s4"><g class="a" style="transform-box:view-box;transform-origin:260px 280px;animation-name:r13o8gk12"><rect x="260" y="242.5" width="18" height="37.5" rx="0" fill="#3cff9a"/></g></g>
 <g id="q4"><text x="259" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">4</text></g>
-<g id="u4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k13"><text x="269" y="236.5" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">12%</text></g></g>
-<g id="l5"><g class="a" style="transform-box:view-box;transform-origin:290px 280px;animation-name:k14"><rect x="290" y="174.4" width="18" height="105.6" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s5"><g class="a" style="transform-box:view-box;transform-origin:310px 280px;animation-name:k15"><rect x="310" y="221.4" width="18" height="58.6" rx="0" fill="#3cff9a"/></g></g>
+<g id="u4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk13"><text x="269" y="236.5" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">12%</text></g></g>
+<g id="l5"><g class="a" style="transform-box:view-box;transform-origin:290px 280px;animation-name:r13o8gk14"><rect x="290" y="174.4" width="18" height="105.6" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s5"><g class="a" style="transform-box:view-box;transform-origin:310px 280px;animation-name:r13o8gk15"><rect x="310" y="221.4" width="18" height="58.6" rx="0" fill="#3cff9a"/></g></g>
 <g id="q5"><text x="309" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">5</text></g>
-<g id="u5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k16"><text x="319" y="215.4" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">13%</text></g></g>
-<g id="l6"><g class="a" style="transform-box:view-box;transform-origin:340px 280px;animation-name:k17"><rect x="340" y="153.3" width="18" height="126.7" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s6"><g class="a" style="transform-box:view-box;transform-origin:360px 280px;animation-name:k18"><rect x="360" y="195.6" width="18" height="84.4" rx="0" fill="#3cff9a"/></g></g>
+<g id="u5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk16"><text x="319" y="215.4" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">13%</text></g></g>
+<g id="l6"><g class="a" style="transform-box:view-box;transform-origin:340px 280px;animation-name:r13o8gk17"><rect x="340" y="153.3" width="18" height="126.7" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s6"><g class="a" style="transform-box:view-box;transform-origin:360px 280px;animation-name:r13o8gk18"><rect x="360" y="195.6" width="18" height="84.4" rx="0" fill="#3cff9a"/></g></g>
 <g id="q6"><text x="359" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">6</text></g>
-<g id="u6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k19"><text x="369" y="189.6" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">9%</text></g></g>
-<g id="l7"><g class="a" style="transform-box:view-box;transform-origin:390px 280px;animation-name:k20"><rect x="390" y="132.2" width="18" height="147.8" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s7"><g class="a" style="transform-box:view-box;transform-origin:410px 280px;animation-name:k21"><rect x="410" y="165.1" width="18" height="114.9" rx="0" fill="#3cff9a"/></g></g>
+<g id="u6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk19"><text x="369" y="189.6" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">9%</text></g></g>
+<g id="l7"><g class="a" style="transform-box:view-box;transform-origin:390px 280px;animation-name:r13o8gk20"><rect x="390" y="132.2" width="18" height="147.8" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s7"><g class="a" style="transform-box:view-box;transform-origin:410px 280px;animation-name:r13o8gk21"><rect x="410" y="165.1" width="18" height="114.9" rx="0" fill="#3cff9a"/></g></g>
 <g id="q7"><text x="409" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">7</text></g>
-<g id="u7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k22"><text x="419" y="159.1" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">5%</text></g></g>
-<g id="l8"><g class="a" style="transform-box:view-box;transform-origin:440px 280px;animation-name:k23"><rect x="440" y="111.1" width="18" height="168.9" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s8"><g class="a" style="transform-box:view-box;transform-origin:460px 280px;animation-name:k24"><rect x="460" y="129.9" width="18" height="150.1" rx="0" fill="#3cff9a"/></g></g>
+<g id="u7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk22"><text x="419" y="159.1" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">5%</text></g></g>
+<g id="l8"><g class="a" style="transform-box:view-box;transform-origin:440px 280px;animation-name:r13o8gk23"><rect x="440" y="111.1" width="18" height="168.9" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s8"><g class="a" style="transform-box:view-box;transform-origin:460px 280px;animation-name:r13o8gk24"><rect x="460" y="129.9" width="18" height="150.1" rx="0" fill="#3cff9a"/></g></g>
 <g id="q8"><text x="459" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">8</text></g>
-<g id="u8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k25"><text x="469" y="123.9" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">3%</text></g></g>
-<g id="l9"><g class="a" style="transform-box:view-box;transform-origin:490px 280px;animation-name:k26"><rect x="490" y="90" width="18" height="190" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
-<g id="s9"><g class="a" style="transform-box:view-box;transform-origin:510px 280px;animation-name:k27"><rect x="510" y="90" width="18" height="190" rx="0" fill="#3cff9a"/></g></g>
+<g id="u8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk25"><text x="469" y="123.9" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">3%</text></g></g>
+<g id="l9"><g class="a" style="transform-box:view-box;transform-origin:490px 280px;animation-name:r13o8gk26"><rect x="490" y="90" width="18" height="190" rx="0" fill="none" stroke="#6b7a90" stroke-width="1"/></g></g>
+<g id="s9"><g class="a" style="transform-box:view-box;transform-origin:510px 280px;animation-name:r13o8gk27"><rect x="510" y="90" width="18" height="190" rx="0" fill="#3cff9a"/></g></g>
 <g id="q9"><text x="509" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#e8eef7" font-family="ui-monospace,Menlo,Consolas,monospace">9</text></g>
-<g id="u9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k28"><text x="519" y="84" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">2%</text></g></g>
-<g id="uu"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k29"><text x="600" y="314" text-anchor="end" font-size="10" font-weight="400" fill="#6b7a90">% = how often each step is used in this voice (8962 values)</text></g></g>
-<g class="a sub" style="animation-name:u0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.30..4.55">Every amplitude is stored as one digit, on a square law.</text></g>
-<g class="a sub" style="animation-name:u1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.70..8.24">Small values get fine steps, large values coarse ones.</text></g>
+<g id="u9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk28"><text x="519" y="84" text-anchor="middle" font-size="9" font-weight="400" fill="#8fa3bf">2%</text></g></g>
+<g id="uu"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r13o8gk29"><text x="600" y="314" text-anchor="end" font-size="10" font-weight="400" fill="#6b7a90">% = how often each step is used in this voice (8962 values)</text></g></g>
+<g class="a sub" style="animation-name:r13o8gu0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.30..4.55">Every amplitude is stored as one digit, on a square law.</text></g>
+<g class="a sub" style="animation-name:r13o8gu1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.70..8.24">Small values get fine steps, large values coarse ones.</text></g>
 
 
 </svg>

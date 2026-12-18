@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-103/01-many-check](steps/phase-103/01-many-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-103/02-phase103-gate](steps/phase-103/02-phase103-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102
 
 ## Phases
@@ -125,7 +125,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-many-check](steps/phase-103/01-many-check.md) | pending | |
+| [01-many-check](steps/phase-103/01-many-check.md) | done | HASH |
 | [02-phase103-gate](steps/phase-103/02-phase103-gate.md) | pending | |
 
 ## Tried and rejected
@@ -138,6 +138,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-103/01-many-check — done (HASH)
+- What exists: tools/many-check.mjs (12 checks, about 10 s, in check.sh with Chromium), bench/MANY.md: 12 of 12 (before: 21 shared keyframe names, every inline video on a 36 s clock, two titles wrong).
+- Compiler: scopeNames() after the picture is built: keyframes and animation-name lists, ids that url(#)/href point to, `#P .a{`/`#P .w{`; root id P; title/desc ids P_title/P_desc. P = r + FNV(picture+name+said) base36 (D-093).
+- Tests read output through test/plain.js (strips the prefix); a new raw test checks the prefixing. MCP build and svg-check find the title by element. The token bench counts the SVG through `unprefixed()` (a hand-written SVG needs no prefix), so 7,747 / 38,114 is unchanged. Gallery rebuilt, stills and a11y unchanged.
+- Next step will use: the phase-103 gate. Open: plain shape ids still repeat across inline videos (valid enough: nothing refers to them). Left: nothing.
+
 ### phase-102/02-phase102-gate — done (9dd70bb)
 - What exists: report docs/reports/2026-12-18-phase-102.md, 0.103.0, phase-103 step files (several videos inline on one page: ids, keyframes, handles; gate).
 - Next step will use: src/compile.js (ids, @keyframes names, title/desc ids), src/runtime.js (root.tinyreel, window.tinyreel), tools/a11y-check.mjs (server + Playwright pattern). Left: none.
@@ -148,7 +154,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Exactness: test/player.test.js (part == whole slice at 0, 20.3, 50 s). Peak scaling would break it; no gallery or long scene needs it (D-092). No format change.
 - Player 11,703 B ("11 KB"); gallery rebuilt, stills unchanged. Fix found by damage-fuzz: the player's template held `<audio-code`, so `stats` read a soundless file as "0 tracks, NaN s"; now localName, and xmlToModel skips scripts (test).
 - Next step will use: the phase-102 gate. Open: 10 min is 439 ms, near the 500 ms line on slow machines (check.sh runs 5 min). Left: nothing.
-
-### phase-101/02-phase101-gate — done (66bb024)
-- What exists: report docs/reports/2026-12-18-phase-101.md, 0.102.0, phase-102 step files (sound within 0.5 s at any length; gate).
-- Next step will use: src/runtime.js decodeLater (worker), src/codeaudio.js decodeModel (per-track seed, peak scaling at the end), tools/long-check.mjs. Left: none.

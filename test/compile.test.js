@@ -3,7 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { compile, voiceCache, runtimeSource, noteHz, estimateSpeech } from '../src/index.js';
+import { compile as compileRaw, voiceCache, runtimeSource, noteHz, estimateSpeech } from '../src/index.js';
+import { plainCompile } from './plain.js';
+
+const compile = plainCompile(compileRaw);
 
 const SRC = `reel 320x180 4s
 rect box 10,10 50x20 fill=#f00
@@ -447,4 +450,18 @@ test('thousands of overlapping texts: the cover check stays fast and its warning
   assert.ok(Date.now() - t0 < 5000, `took ${Date.now() - t0} ms`);
   assert.equal(cover.length, 50);
   assert.ok(r.warnings.includes('more texts cover others after these 50; fix these first'));
+});
+
+test('names a page shares are prefixed per video: keyframes, referenced ids, the .a rule, title and desc (D-093)', async () => {
+  const a = (await compileRaw('reel 320x180 2s\nrect box 10,10 40x40 fill=#fff\nfade box 0s..1s\nsay 0.2s "Hi."', { voice: null })).svg;
+  const b = (await compileRaw('reel 320x180 3s\nrect box 10,10 40x40 fill=#fff\nfade box 0s..1s', { voice: null })).svg;
+  const P = /^<svg [^>]* id="(r[0-9a-z]+)"/.exec(a)[1], Q = /^<svg [^>]* id="(r[0-9a-z]+)"/.exec(b)[1];
+  assert.notEqual(P, Q);
+  assert.equal(a, (await compileRaw('reel 320x180 2s\nrect box 10,10 40x40 fill=#fff\nfade box 0s..1s\nsay 0.2s "Hi."', { voice: null })).svg);
+  assert.match(a, new RegExp(`aria-labelledby="${P}_title ${P}_desc"`));
+  assert.match(a, new RegExp(`<style>#${P} \\.a\\{animation-duration:2s`));
+  const kf = [...a.matchAll(/@keyframes ([\w-]+)\{/g)].map((m) => m[1]);
+  assert.ok(kf.length && kf.every((n) => n.startsWith(P)));
+  for (const m of a.matchAll(/animation-name:([^;"]+)/g)) for (const n of m[1].split(',')) assert.ok(kf.includes(n.trim()), n);
+  assert.match(a, /<g id="box"/);
 });

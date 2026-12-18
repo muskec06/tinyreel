@@ -2,7 +2,10 @@
 // Copyright (c) 2026 Mustafa Keceli
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compile } from '../src/index.js';
+import { compile as compileRaw } from '../src/index.js';
+import { plainCompile } from './plain.js';
+
+const compile = plainCompile(compileRaw);
 
 const SRC = String.raw`reel 400x200 4s
 code src 20,30 "rect box 10,10 50x20 fill=#3cff9a\nsay 0.5s \"Hi.\" # greet" size=10

@@ -1,43 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="10" data-poster="4.8" role="img" aria-labelledby="tinyreel.title tinyreel.desc">
-<title id="tinyreel.title">sound check</title><desc id="tinyreel.desc">Listen to the s and t sounds: they stay crisp and clear.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="10" data-poster="4.8" id="r1er01" role="img" aria-labelledby="r1er01_title r1er01_desc">
+<title id="r1er01_title">sound check</title><desc id="r1er01_desc">Listen to the s and t sounds: they stay crisp and clear.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>.a{animation-duration:10s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
-@keyframes k0{0%{opacity:0}0.000%{opacity:0}4.000%{opacity:1}100%{opacity:1}}
-@keyframes k1{0%{opacity:0}1.000%{opacity:0}5.000%{opacity:1}100%{opacity:1}}
-@keyframes k2{0%{opacity:0}1.800%{opacity:0}5.800%{opacity:1}100%{opacity:1}}
-@keyframes k3{0%{opacity:0}2.600%{opacity:0}6.600%{opacity:1}100%{opacity:1}}
-@keyframes k4{0%{opacity:0}3.400%{opacity:0}7.400%{opacity:1}100%{opacity:1}}
-@keyframes k5{0%{fill:#1c2436}2.000%{fill:#1c2436}4.000%{fill:#3a2a22}24.000%{fill:#3a2a22}26.000%{fill:#1c2436}100%{fill:#1c2436}}
-@keyframes k6{0%{opacity:0.6}3.000%{opacity:0.6}4.750%{opacity:1}8.000%{opacity:0.6}8.000%{opacity:0.6}9.750%{opacity:1}13.000%{opacity:0.6}13.000%{opacity:0.6}14.750%{opacity:1}18.000%{opacity:0.6}18.000%{opacity:0.6}19.750%{opacity:1}23.000%{opacity:0.6}23.000%{opacity:0.6}24.000%{opacity:1}24.000%{opacity:0.6}100%{opacity:0.6}}
-@keyframes k8{0%{fill:#1c2436}25.000%{fill:#1c2436}27.000%{fill:#3a3422}41.000%{fill:#3a3422}43.000%{fill:#1c2436}100%{fill:#1c2436}}
-@keyframes k9{0%{transform:scale(0.8)}26.000%{transform:scale(0.8);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}28.000%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes k10{0%{transform:scale(0.8)}31.000%{transform:scale(0.8);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}33.000%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes k12{0%{fill:#1c2436}43.000%{fill:#1c2436}45.000%{fill:#1f3a30}59.000%{fill:#1f3a30}61.000%{fill:#1c2436}100%{fill:#1c2436}}
-@keyframes k13{0%{opacity:0.6}44.000%{opacity:0.6}45.260%{opacity:1}47.600%{opacity:0.6}47.600%{opacity:0.6}48.860%{opacity:1}51.200%{opacity:0.6}51.200%{opacity:0.6}52.460%{opacity:1}54.800%{opacity:0.6}54.800%{opacity:0.6}56.060%{opacity:1}58.400%{opacity:0.6}58.400%{opacity:0.6}59.000%{opacity:1}59.000%{opacity:0.6}100%{opacity:0.6}}
-@keyframes k15{0%{fill:#1c2436}60.000%{fill:#1c2436}62.000%{fill:#232c48}100%{fill:#232c48}}
-@keyframes k16{0%{opacity:0.75}62.000%{opacity:0.75}64.800%{opacity:1}70.000%{opacity:0.75}70.000%{opacity:0.75}72.800%{opacity:1}78.000%{opacity:0.75}78.000%{opacity:0.75}80.800%{opacity:1}86.000%{opacity:0.75}86.000%{opacity:0.75}88.800%{opacity:1}94.000%{opacity:0.75}94.000%{opacity:0.75}96.000%{opacity:1}96.000%{opacity:0.75}100%{opacity:0.75}}
-@keyframes u0{0%{opacity:0}3.000%{opacity:0}4.200%{opacity:1}23.500%{opacity:1}25.000%{opacity:0}100%{opacity:0}}
-@keyframes u1{0%{opacity:0}25.000%{opacity:0}26.200%{opacity:1}41.500%{opacity:1}43.000%{opacity:0}100%{opacity:0}}
-@keyframes u2{0%{opacity:0}43.000%{opacity:0}44.200%{opacity:1}60.000%{opacity:1}61.500%{opacity:0}100%{opacity:0}}
-@keyframes u3{0%{opacity:0}62.000%{opacity:0}63.200%{opacity:1}100.000%{opacity:1}100%{opacity:1}}</style>
+<style>#r1er01 .a{animation-duration:10s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
+@keyframes r1er01k0{0%{opacity:0}0.000%{opacity:0}4.000%{opacity:1}100%{opacity:1}}
+@keyframes r1er01k1{0%{opacity:0}1.000%{opacity:0}5.000%{opacity:1}100%{opacity:1}}
+@keyframes r1er01k2{0%{opacity:0}1.800%{opacity:0}5.800%{opacity:1}100%{opacity:1}}
+@keyframes r1er01k3{0%{opacity:0}2.600%{opacity:0}6.600%{opacity:1}100%{opacity:1}}
+@keyframes r1er01k4{0%{opacity:0}3.400%{opacity:0}7.400%{opacity:1}100%{opacity:1}}
+@keyframes r1er01k5{0%{fill:#1c2436}2.000%{fill:#1c2436}4.000%{fill:#3a2a22}24.000%{fill:#3a2a22}26.000%{fill:#1c2436}100%{fill:#1c2436}}
+@keyframes r1er01k6{0%{opacity:0.6}3.000%{opacity:0.6}4.750%{opacity:1}8.000%{opacity:0.6}8.000%{opacity:0.6}9.750%{opacity:1}13.000%{opacity:0.6}13.000%{opacity:0.6}14.750%{opacity:1}18.000%{opacity:0.6}18.000%{opacity:0.6}19.750%{opacity:1}23.000%{opacity:0.6}23.000%{opacity:0.6}24.000%{opacity:1}24.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes r1er01k8{0%{fill:#1c2436}25.000%{fill:#1c2436}27.000%{fill:#3a3422}41.000%{fill:#3a3422}43.000%{fill:#1c2436}100%{fill:#1c2436}}
+@keyframes r1er01k9{0%{transform:scale(0.8)}26.000%{transform:scale(0.8);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}28.000%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1er01k10{0%{transform:scale(0.8)}31.000%{transform:scale(0.8);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}33.000%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1er01k12{0%{fill:#1c2436}43.000%{fill:#1c2436}45.000%{fill:#1f3a30}59.000%{fill:#1f3a30}61.000%{fill:#1c2436}100%{fill:#1c2436}}
+@keyframes r1er01k13{0%{opacity:0.6}44.000%{opacity:0.6}45.260%{opacity:1}47.600%{opacity:0.6}47.600%{opacity:0.6}48.860%{opacity:1}51.200%{opacity:0.6}51.200%{opacity:0.6}52.460%{opacity:1}54.800%{opacity:0.6}54.800%{opacity:0.6}56.060%{opacity:1}58.400%{opacity:0.6}58.400%{opacity:0.6}59.000%{opacity:1}59.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes r1er01k15{0%{fill:#1c2436}60.000%{fill:#1c2436}62.000%{fill:#232c48}100%{fill:#232c48}}
+@keyframes r1er01k16{0%{opacity:0.75}62.000%{opacity:0.75}64.800%{opacity:1}70.000%{opacity:0.75}70.000%{opacity:0.75}72.800%{opacity:1}78.000%{opacity:0.75}78.000%{opacity:0.75}80.800%{opacity:1}86.000%{opacity:0.75}86.000%{opacity:0.75}88.800%{opacity:1}94.000%{opacity:0.75}94.000%{opacity:0.75}96.000%{opacity:1}96.000%{opacity:0.75}100%{opacity:0.75}}
+@keyframes r1er01u0{0%{opacity:0}3.000%{opacity:0}4.200%{opacity:1}23.500%{opacity:1}25.000%{opacity:0}100%{opacity:0}}
+@keyframes r1er01u1{0%{opacity:0}25.000%{opacity:0}26.200%{opacity:1}41.500%{opacity:1}43.000%{opacity:0}100%{opacity:0}}
+@keyframes r1er01u2{0%{opacity:0}43.000%{opacity:0}44.200%{opacity:1}60.000%{opacity:1}61.500%{opacity:0}100%{opacity:0}}
+@keyframes r1er01u3{0%{opacity:0}62.000%{opacity:0}63.200%{opacity:1}100.000%{opacity:1}100%{opacity:1}}</style>
 <rect width="640" height="360" fill="#0f1420"/>
-<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><text x="320" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#eef2ff">sound check</text></g></g>
-<g id="t1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><rect x="40" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:k5"/></g></g>
-<g id="t2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k2"><rect x="186" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:k8"/></g></g>
-<g id="t3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k3"><rect x="332" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:k12"/></g></g>
-<g id="t4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k4"><rect x="478" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:k15"/></g></g>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k0"><text x="320" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#eef2ff">sound check</text></g></g>
+<g id="t1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k1"><rect x="40" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:r1er01k5"/></g></g>
+<g id="t2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k2"><rect x="186" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:r1er01k8"/></g></g>
+<g id="t3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k3"><rect x="332" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:r1er01k12"/></g></g>
+<g id="t4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k4"><rect x="478" y="96" width="130" height="150" rx="14" fill="#1c2436" class="a" style="animation-name:r1er01k15"/></g></g>
 <g id="l1"><text x="105" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#c9d3ff">drums</text></g>
 <g id="l2"><text x="251" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#c9d3ff">click · pop</text></g>
 <g id="l3"><text x="397" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#c9d3ff">notes</text></g>
 <g id="l4"><text x="543" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#c9d3ff">voice</text></g>
-<g id="i1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k6"><g transform="translate(81,136) scale(2)"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="#ff9a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g id="i2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k10"><g transform="translate(227,136) scale(2)"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.3-.9z" fill="none" stroke="#ffd25c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
-<g id="i3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k13"><g transform="translate(373,136) scale(2)"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="#5cf0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g id="i4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k16"><g transform="translate(519,136) scale(2)"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="#7c9bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g class="a sub" style="animation-name:u0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.30..2.35">Drums: each hit starts clean, with no hiss before it</text></g>
-<g class="a sub" style="animation-name:u1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="2.50..4.15">A click and a pop: a sharp edge, then silence</text></g>
-<g class="a sub" style="animation-name:u2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.30..6.00">Notes: each one starts on its beat, not before</text></g>
-<g class="a sub" style="animation-name:u3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="6.20..10.03">Listen to the s and t sounds: they stay crisp and clear.</text></g>
+<g id="i1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k6"><g transform="translate(81,136) scale(2)"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="#ff9a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="i2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k10"><g transform="translate(227,136) scale(2)"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.3-.9z" fill="none" stroke="#ffd25c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+<g id="i3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k13"><g transform="translate(373,136) scale(2)"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="#5cf0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="i4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1er01k16"><g transform="translate(519,136) scale(2)"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="#7c9bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g class="a sub" style="animation-name:r1er01u0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.30..2.35">Drums: each hit starts clean, with no hiss before it</text></g>
+<g class="a sub" style="animation-name:r1er01u1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="2.50..4.15">A click and a pop: a sharp edge, then silence</text></g>
+<g class="a sub" style="animation-name:r1er01u2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.30..6.00">Notes: each one starts on its beat, not before</text></g>
+<g class="a sub" style="animation-name:r1er01u3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="6.20..10.03">Listen to the s and t sounds: they stay crisp and clear.</text></g>
 <audio-code sr="22050" hop="512" samples="220500">
 <track id="s0" kind="drums" at="0.300s" vol="0.4" frames="154">
 <g at="0.000s" gainDb="44">

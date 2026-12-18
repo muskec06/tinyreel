@@ -19,8 +19,8 @@ const stubs = { voice: null, lint: true, clip: async () => new Float32Array(1), 
 export function a11yMissing(svg, preview = false) {
   const head = svg.slice(0, svg.indexOf('<style>') > 0 ? svg.indexOf('<style>') : 2000), miss = [];
   if (!/^<svg [^>]*role="img"/.test(svg)) miss.push('role="img"');
-  if (!/<title id="tinyreel\.title">[^<]+<\/title>/.test(head)) miss.push('a title');
-  if (/<track [^>]*kind="voice"/.test(svg) && !/<desc id="tinyreel\.desc">[^<]+<\/desc>/.test(head)) miss.push('a description (it has a voice)');
+  if (!/<title id="[^"]*">[^<]+<\/title>/.test(head)) miss.push('a title');
+  if (/<track [^>]*kind="voice"/.test(svg) && !/<desc id="[^"]*">[^<]+<\/desc>/.test(head)) miss.push('a description (it has a voice)');
   if (preview && !/prefers-reduced-motion:reduce/.test(svg)) miss.push('the reduced-motion rule');
   return miss;
 }

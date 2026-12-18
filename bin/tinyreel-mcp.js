@@ -227,7 +227,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
       return text(edited + [
         `wrote ${file}`,
         `${kb(s.bytes)}: picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}; ${s.duration} s; voice ${v.name}`,
-        `title (what a screen reader says first): "${((/<title id="tinyreel\.title">([^<]*)<\/title>/.exec(r.svg) || [])[1] || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&quot;/g, '"')}"; set it with reel title="…"`,
+        `title (what a screen reader says first): "${((/<title id="[^"]*">([^<]*)<\/title>/.exec(r.svg) || [])[1] || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&quot;/g, '"')}"; set it with reel title="…"`,
         'Open it in a browser and click to play.',
         ...(r.warnings.length ? ['warnings:', ...r.warnings] : []),
         ...(voiceTimes(r) ? [voiceTimes(r)] : []),

@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="5" data-poster="2.2" role="img" aria-labelledby="tinyreel.title">
-<title id="tinyreel.title">build passed</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="5" data-poster="2.2" id="ry8rj8" role="img" aria-labelledby="ry8rj8_title">
+<title id="ry8rj8_title">build passed</title>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>.a{animation-duration:5s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
-@keyframes k0{0%{opacity:0}0.000%{opacity:0}10.000%{opacity:1}100%{opacity:1}}
-@keyframes k1{0%{opacity:0}6.000%{opacity:0}16.000%{opacity:1}100%{opacity:1}}
-@keyframes k2{0%{transform:scale(1,0.05)}4.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes k3{0%{transform:scale(1,0.05)}8.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}14.000%{transform:scale(1,0.7)}100%{transform:scale(1,0.7)}}
-@keyframes k4{0%{transform:scale(1,0.05)}12.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.000%{transform:scale(1,0.85)}100%{transform:scale(1,0.85)}}
-@keyframes k5{0%{transform:scale(1,0.05)}16.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}22.000%{transform:scale(1,0.55)}100%{transform:scale(1,0.55)}}
-@keyframes k6{0%{transform:scale(1,0.05)}20.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}26.000%{transform:scale(1,0.9)}100%{transform:scale(1,0.9)}}
-@keyframes k7{0%{transform:scale(1,0.05)}24.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}30.000%{transform:scale(1,0.65)}100%{transform:scale(1,0.65)}}
-@keyframes k8{0%{opacity:0.6}32.000%{opacity:0.6}35.500%{opacity:1}42.000%{opacity:0.6}42.000%{opacity:0.6}45.500%{opacity:1}52.000%{opacity:0.6}52.000%{opacity:0.6}55.500%{opacity:1}62.000%{opacity:0.6}62.000%{opacity:0.6}65.500%{opacity:1}72.000%{opacity:0.6}72.000%{opacity:0.6}75.500%{opacity:1}82.000%{opacity:0.6}82.000%{opacity:0.6}85.500%{opacity:1}92.000%{opacity:0.6}92.000%{opacity:0.6}95.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
-@keyframes k9{0%{opacity:0.6}34.000%{opacity:0.6}37.500%{opacity:1}44.000%{opacity:0.6}44.000%{opacity:0.6}47.500%{opacity:1}54.000%{opacity:0.6}54.000%{opacity:0.6}57.500%{opacity:1}64.000%{opacity:0.6}64.000%{opacity:0.6}67.500%{opacity:1}74.000%{opacity:0.6}74.000%{opacity:0.6}77.500%{opacity:1}84.000%{opacity:0.6}84.000%{opacity:0.6}87.500%{opacity:1}94.000%{opacity:0.6}94.000%{opacity:0.6}97.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
-@keyframes k10{0%{opacity:0.6}36.000%{opacity:0.6}39.500%{opacity:1}46.000%{opacity:0.6}46.000%{opacity:0.6}49.500%{opacity:1}56.000%{opacity:0.6}56.000%{opacity:0.6}59.500%{opacity:1}66.000%{opacity:0.6}66.000%{opacity:0.6}69.500%{opacity:1}76.000%{opacity:0.6}76.000%{opacity:0.6}79.500%{opacity:1}86.000%{opacity:0.6}86.000%{opacity:0.6}89.500%{opacity:1}96.000%{opacity:0.6}96.000%{opacity:0.6}99.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
-@keyframes k11{0%{opacity:0}42.000%{opacity:0}48.000%{opacity:1}100%{opacity:1}}
-@keyframes k12{0%{transform:scale(0.3)}42.000%{transform:scale(0.3);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.000%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes k13{0%{stroke-dashoffset:1}48.000%{stroke-dashoffset:1}56.000%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}</style>
+<style>#ry8rj8 .a{animation-duration:5s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
+@keyframes ry8rj8k0{0%{opacity:0}0.000%{opacity:0}10.000%{opacity:1}100%{opacity:1}}
+@keyframes ry8rj8k1{0%{opacity:0}6.000%{opacity:0}16.000%{opacity:1}100%{opacity:1}}
+@keyframes ry8rj8k2{0%{transform:scale(1,0.05)}4.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes ry8rj8k3{0%{transform:scale(1,0.05)}8.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}14.000%{transform:scale(1,0.7)}100%{transform:scale(1,0.7)}}
+@keyframes ry8rj8k4{0%{transform:scale(1,0.05)}12.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.000%{transform:scale(1,0.85)}100%{transform:scale(1,0.85)}}
+@keyframes ry8rj8k5{0%{transform:scale(1,0.05)}16.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}22.000%{transform:scale(1,0.55)}100%{transform:scale(1,0.55)}}
+@keyframes ry8rj8k6{0%{transform:scale(1,0.05)}20.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}26.000%{transform:scale(1,0.9)}100%{transform:scale(1,0.9)}}
+@keyframes ry8rj8k7{0%{transform:scale(1,0.05)}24.000%{transform:scale(1,0.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}30.000%{transform:scale(1,0.65)}100%{transform:scale(1,0.65)}}
+@keyframes ry8rj8k8{0%{opacity:0.6}32.000%{opacity:0.6}35.500%{opacity:1}42.000%{opacity:0.6}42.000%{opacity:0.6}45.500%{opacity:1}52.000%{opacity:0.6}52.000%{opacity:0.6}55.500%{opacity:1}62.000%{opacity:0.6}62.000%{opacity:0.6}65.500%{opacity:1}72.000%{opacity:0.6}72.000%{opacity:0.6}75.500%{opacity:1}82.000%{opacity:0.6}82.000%{opacity:0.6}85.500%{opacity:1}92.000%{opacity:0.6}92.000%{opacity:0.6}95.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes ry8rj8k9{0%{opacity:0.6}34.000%{opacity:0.6}37.500%{opacity:1}44.000%{opacity:0.6}44.000%{opacity:0.6}47.500%{opacity:1}54.000%{opacity:0.6}54.000%{opacity:0.6}57.500%{opacity:1}64.000%{opacity:0.6}64.000%{opacity:0.6}67.500%{opacity:1}74.000%{opacity:0.6}74.000%{opacity:0.6}77.500%{opacity:1}84.000%{opacity:0.6}84.000%{opacity:0.6}87.500%{opacity:1}94.000%{opacity:0.6}94.000%{opacity:0.6}97.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes ry8rj8k10{0%{opacity:0.6}36.000%{opacity:0.6}39.500%{opacity:1}46.000%{opacity:0.6}46.000%{opacity:0.6}49.500%{opacity:1}56.000%{opacity:0.6}56.000%{opacity:0.6}59.500%{opacity:1}66.000%{opacity:0.6}66.000%{opacity:0.6}69.500%{opacity:1}76.000%{opacity:0.6}76.000%{opacity:0.6}79.500%{opacity:1}86.000%{opacity:0.6}86.000%{opacity:0.6}89.500%{opacity:1}96.000%{opacity:0.6}96.000%{opacity:0.6}99.500%{opacity:1}100.000%{opacity:0.6}100%{opacity:0.6}}
+@keyframes ry8rj8k11{0%{opacity:0}42.000%{opacity:0}48.000%{opacity:1}100%{opacity:1}}
+@keyframes ry8rj8k12{0%{transform:scale(0.3)}42.000%{transform:scale(0.3);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.000%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes ry8rj8k13{0%{stroke-dashoffset:1}48.000%{stroke-dashoffset:1}56.000%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}</style>
 <rect width="640" height="360" fill="#120d24"/>
-<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k0"><text x="300" y="72" text-anchor="middle" font-size="30" font-weight="700" fill="#f4f0ff">build passed</text></g></g>
-<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k1"><text x="300" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#a99ad6">written as notes, not samples</text></g></g>
-<g id="b1"><g class="a" style="transform-box:view-box;transform-origin:210px 290px;animation-name:k2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k8"><rect x="196" y="140" width="28" height="150" rx="6" fill="#7c5cff"/></g></g></g>
-<g id="b2"><g class="a" style="transform-box:view-box;transform-origin:254px 290px;animation-name:k3"><rect x="240" y="140" width="28" height="150" rx="6" fill="#9a7bff"/></g></g>
-<g id="b3"><g class="a" style="transform-box:view-box;transform-origin:298px 290px;animation-name:k4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k9"><rect x="284" y="140" width="28" height="150" rx="6" fill="#b49bff"/></g></g></g>
-<g id="b4"><g class="a" style="transform-box:view-box;transform-origin:342px 290px;animation-name:k5"><rect x="328" y="140" width="28" height="150" rx="6" fill="#ff7ad9"/></g></g>
-<g id="b5"><g class="a" style="transform-box:view-box;transform-origin:386px 290px;animation-name:k6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k10"><rect x="372" y="140" width="28" height="150" rx="6" fill="#ff9ae4"/></g></g></g>
-<g id="b6"><g class="a" style="transform-box:view-box;transform-origin:430px 290px;animation-name:k7"><rect x="416" y="140" width="28" height="150" rx="6" fill="#ffc2ef"/></g></g>
-<g id="done"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:k12"><circle cx="520" cy="82" r="22" fill="#3cff9a"/></g></g></g>
-<g id="tick"><path d="M510 83 l7 7 l14 -15" fill="none" stroke="#0b2a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a" style="animation-name:k13" pathLength="1" stroke-dasharray="1"/></g>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k0"><text x="300" y="72" text-anchor="middle" font-size="30" font-weight="700" fill="#f4f0ff">build passed</text></g></g>
+<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k1"><text x="300" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#a99ad6">written as notes, not samples</text></g></g>
+<g id="b1"><g class="a" style="transform-box:view-box;transform-origin:210px 290px;animation-name:ry8rj8k2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k8"><rect x="196" y="140" width="28" height="150" rx="6" fill="#7c5cff"/></g></g></g>
+<g id="b2"><g class="a" style="transform-box:view-box;transform-origin:254px 290px;animation-name:ry8rj8k3"><rect x="240" y="140" width="28" height="150" rx="6" fill="#9a7bff"/></g></g>
+<g id="b3"><g class="a" style="transform-box:view-box;transform-origin:298px 290px;animation-name:ry8rj8k4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k9"><rect x="284" y="140" width="28" height="150" rx="6" fill="#b49bff"/></g></g></g>
+<g id="b4"><g class="a" style="transform-box:view-box;transform-origin:342px 290px;animation-name:ry8rj8k5"><rect x="328" y="140" width="28" height="150" rx="6" fill="#ff7ad9"/></g></g>
+<g id="b5"><g class="a" style="transform-box:view-box;transform-origin:386px 290px;animation-name:ry8rj8k6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k10"><rect x="372" y="140" width="28" height="150" rx="6" fill="#ff9ae4"/></g></g></g>
+<g id="b6"><g class="a" style="transform-box:view-box;transform-origin:430px 290px;animation-name:ry8rj8k7"><rect x="416" y="140" width="28" height="150" rx="6" fill="#ffc2ef"/></g></g>
+<g id="done"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:ry8rj8k12"><circle cx="520" cy="82" r="22" fill="#3cff9a"/></g></g></g>
+<g id="tick"><path d="M510 83 l7 7 l14 -15" fill="none" stroke="#0b2a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a" style="animation-name:ry8rj8k13" pathLength="1" stroke-dasharray="1"/></g>
 <audio-code sr="22050" hop="512" samples="110250">
 <track id="s0" kind="notes" at="0.200s" enc="music" frames="75">
 <g at="0.000s" gainDb="39">

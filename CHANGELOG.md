@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Many videos on one page: tools/many-check.mjs pastes three gallery SVGs inline into one HTML page (plus `<img>`, `<object>`, `<iframe>`); bench/MANY.md, part of scripts/check.sh. Inline, they shared 21 keyframe names, one `.a` clock (every video ran 36 s) and the title id. The compiler now prefixes keyframes, referenced ids, the title and desc ids with a hash of the video (`r` + 5 characters; same scene, same bytes) and scopes the `.a`/`.w` rules to the root's id; shape ids stay as written. `tinyreel_build` and tools/svg-check read the title by its element, not its id.
 
 ## 0.103.0 — 2026-12-18 (Fast first sound)
 - Fast first sound: the player's worker first decodes only the tracks that sound in the 15 s after the play position, plays that part and switches to the whole mix (0.1 s ahead on the audio clock) when it is ready; the part has the same samples as the whole mix there (a test). Click to sound at 10 min: 2,128 → 439 ms; seeking while the rest decodes keeps sound. tools/long-check.mjs fails above 500 ms. Player 11,703 bytes ("11 KB").
