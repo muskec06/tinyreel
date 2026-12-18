@@ -141,7 +141,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01a-phone-measure](steps/phase-118/01a-phone-measure.md) | done | a3c914a |
-| [01b-phone-fix](steps/phase-118/01b-phone-fix.md) | done, goal not reached | HASH |
+| [01b-phone-fix](steps/phase-118/01b-phone-fix.md) | done, goal not reached | ec3f1c0 |
 | [02-phase118-gate](steps/phase-118/02-phase118-gate.md) | pending | |
 
 ## Tried and rejected
@@ -154,7 +154,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-118/01b-phone-fix — done, goal not reached (HASH)
+### phase-118/01b-phone-fix — done, goal not reached (ec3f1c0)
 - Found (tracing at a quarter core): every play frame cost 80–270 ms (root.getAnimations each frame and every animation's currentTime set; all keyframes span the whole video); the click waits ~1 s for the worker's cold first job; the first frame after the click lays out the whole SVG (Layout 0.5–0.7 s).
 - What exists: the player keeps its animation list with each one's changing span from its keyframes and sets only those that change since the last time shown (D-105); same computed styles at 40 times on all gallery files and the 3-min scene; stills match. Player 14 KB.
 - Numbers: player-cost seek median ~10× less (passwords 2.1 → 0.2 ms); quarter core: click 1.2–1.5 s, longest task 0.5–0.9 s (goals 1 s / 0.3 s not reached); 1× long-check 10 min click 89 ms.
