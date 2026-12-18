@@ -3,13 +3,13 @@
 // Copyright (c) 2026 Mustafa Keceli
 //
 // tinyreel as an MCP server (stdio, newline-delimited JSON-RPC 2.0, no SDK).
-//   tools:   tinyreel_build (scene text -> SVG file), tinyreel_still (a frame as PNG), tinyreel_render (MP4), tinyreel_check (fix: true applies did-you-mean), tinyreel_guide
+//   tools:   tinyreel_build (scene text or a .reel file -> SVG file), tinyreel_still (a frame as PNG), tinyreel_render (MP4), tinyreel_check (fix: true applies did-you-mean), tinyreel_guide
 //   prompts: tinyreel (the language guide as a system prompt)
 // Files are written under TINYREEL_OUT (default: ./tinyreel-out). Voice: Piper or espeak-ng when present.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execFile, spawnSync } from 'node:child_process';
-import { join, resolve, dirname, sep } from 'node:path';
+import { join, resolve, dirname, sep, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { compile, voiceCache, parse, voiceTimes, fixScene } from '../src/index.js';
@@ -36,12 +36,12 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        reel: { type: 'string', description: 'The scene, starting with a "reel WxH duration" line.' },
-        name: { type: 'string', description: 'File name without extension (default "scene"). Rebuilding the same name reuses voice lines that did not change.' },
+        reel: { type: 'string', description: 'The scene, starting with a "reel WxH duration" line. Or give file.' },
+        file: { type: 'string', description: 'In place of reel: a path to a .reel file (absolute, or from the server\'s working directory). Keep the scene in a file, edit it with your file tools and rebuild by path, so a one-line change does not send the whole scene again.' },
+        name: { type: 'string', description: 'File name without extension (default: the .reel file\'s name, else "scene"). Rebuilding the same name reuses voice lines that did not change.' },
         lang: { type: 'string', description: 'Build one translation from langs= (e.g. "tr").' },
         voice: { type: 'string', enum: ['auto', 'piper', 'espeak', 'none'], description: 'Voice engine (default auto).' },
       },
-      required: ['reel'],
     },
   },
   {
@@ -50,7 +50,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'The name given to tinyreel_build (default "scene").' },
+        name: { type: 'string', description: 'The name given to tinyreel_build (default "scene"; a scene built from a file: the file\'s name).' },
         t: { type: 'number', description: 'Time in seconds.' },
         lang: { type: 'string', description: 'The translation, if it was built with lang.' },
       },
@@ -63,7 +63,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'The name given to tinyreel_build (default "scene").' },
+        name: { type: 'string', description: 'The name given to tinyreel_build (default "scene"; a scene built from a file: the file\'s name).' },
         lang: { type: 'string', description: 'The translation, if it was built with lang.' },
         fps: { type: 'number', description: 'Frames per second (default 30).' },
         subs: { type: 'boolean', description: 'false: leave the drawn subtitles out of the MP4 (the .vtt is still written). Default true.' },
@@ -72,8 +72,8 @@ const TOOLS = [
   },
   {
     name: 'tinyreel_check',
-    description: 'Parse and validate a tinyreel scene without writing a file. Returns "ok" with counts, or the first error with its line number, plus warnings. With fix: true it first applies every "did you mean" (typos) and returns the changes and the mended scene.',
-    inputSchema: { type: 'object', properties: { reel: { type: 'string' }, fix: { type: 'boolean', description: 'apply each "did you mean" first; the reply starts with the changes and the mended scene' } }, required: ['reel'] },
+    description: 'Parse and validate a tinyreel scene without writing an SVG. Returns "ok" with counts, or the first error with its line number, plus warnings. With fix: true it first applies every "did you mean" (typos) and returns the changes and the mended scene; with file, it writes the mended scene back to that file.',
+    inputSchema: { type: 'object', properties: { reel: { type: 'string', description: 'The scene text. Or give file.' }, file: { type: 'string', description: 'In place of reel: a path to a .reel file.' }, fix: { type: 'boolean', description: 'apply each "did you mean" first; the reply starts with the changes and the mended scene' } } },
   },
   {
     name: 'tinyreel_guide',
@@ -145,14 +145,24 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
       return { content: [{ type: 'image', data: data.toString('base64'), mimeType: 'image/png' }, { type: 'text', text: `frame at ${t} s of ${file} (saved as ${png})` }] };
     } catch (e) { return text(String(e.message), true); } finally { rmSync(tmp, { recursive: true, force: true }); }
   }
-  if (typeof args.reel !== 'string' || !args.reel.trim()) return text('missing "reel": the scene text', true);
+  // a scene by path: the agent edits the .reel with its own file tools and rebuilds without sending it again
+  let path = null;
+  if (args.file != null && args.reel != null) return text('give "reel" (the scene text) or "file" (a path to a .reel), not both', true);
+  if (args.file != null) {
+    path = resolve(String(args.file));
+    if (!/\.reel$/i.test(path)) return text(`"file" must be a .reel file: ${path}`, true);
+    try { args = { ...args, reel: readFileSync(path, 'utf8'), name: args.name ?? basename(path).replace(/\.reel$/i, '') }; } catch (e) { return text(`cannot read "${args.file}" (${path}): ${e.code === 'ENOENT' ? 'no such file' : e.code || e.message}`, true); }
+  }
+  if (typeof args.reel !== 'string' || !args.reel.trim()) return text(path ? `${path} is empty` : 'missing "reel" (the scene text) or "file" (a path to a .reel)', true);
   if (name === 'tinyreel_check') {
     let head = '';
     if (args.fix) {
       const lint = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
       const f = await fixScene(args.reel, async (t) => { try { return (await compile(t, lint)).warnings; } catch (e) { return [String(e.message)]; } });
       if (f.changes.length) {
-        head = `fixed ${f.changes.length} line${f.changes.length > 1 ? 's' : ''}:\n${f.changes.map((c) => `line ${c.line}: ${c.from}  →  ${c.to}`).join('\n')}\nthe mended scene:\n\`\`\`reel\n${f.src.trimEnd()}\n\`\`\`\n`;
+        const list = `fixed ${f.changes.length} line${f.changes.length > 1 ? 's' : ''}:\n${f.changes.map((c) => `line ${c.line}: ${c.from}  →  ${c.to}`).join('\n')}\n`;
+        if (path) writeFileSync(path, f.src);
+        head = path ? `${list}wrote the mended scene to ${path}\n` : `${list}the mended scene:\n\`\`\`reel\n${f.src.trimEnd()}\n\`\`\`\n`;
         args = { ...args, reel: f.src };
       } else head = 'nothing to fix\n';
     }

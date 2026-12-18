@@ -163,3 +163,44 @@ test('mcp: tinyreel_check with fix mends typos and returns the scene and the cha
   const f = await fixScene('rcet a', () => ['line 1: unknown command "rcet"; did you mean "rect"?']);
   assert.deepEqual(f, { src: 'rect a', changes: [{ line: 1, from: 'rcet a', to: 'rect a' }] });
 });
+
+test('mcp: build and check a scene by its .reel file, and fix: true writes the mended scene back', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-file-'));
+  try {
+    const reel = join(dir, 'card.reel'), out = join(dir, 'out');
+    writeFileSync(reel, 'reel 200x100 2s\nrect a 10,10 20x20\nfade a 0s..1s\n');
+    const [build, check, still] = await session([
+      { id: 1, method: 'tools/call', params: { name: 'tinyreel_build', arguments: { file: reel, voice: 'none' } } },
+      { id: 2, method: 'tools/call', params: { name: 'tinyreel_check', arguments: { file: reel } } },
+      { id: 3, method: 'tools/list' },
+    ], { TINYREEL_OUT: out });
+    assert.match(build.result.content[0].text, /^wrote .*card\.svg/, 'the SVG takes the file\'s name');
+    assert.ok(existsSync(join(out, 'card.svg')));
+    assert.match(check.result.content[0].text, /^ok \(1 objects, 1 motions, 0 sounds\)/);
+    assert.ok(still.result.tools.find((t) => t.name === 'tinyreel_build').inputSchema.properties.file);
+    const { callTool } = await import('../bin/tinyreel-mcp.js');
+    const env = { TINYREEL_OUT: out };
+    // a typo fixed in the file itself: the reply lists the change and names the file, not the whole scene
+    writeFileSync(reel, 'reel 200x100 2s\nrcet a 10,10 20x20\nfade a 0s..1s\n');
+    const fix = (await callTool('tinyreel_check', { file: reel, fix: true }, env)).content[0].text;
+    assert.match(fix, /^fixed 1 line:\nline 2: rcet a 10,10 20x20  →  rect a 10,10 20x20\nwrote the mended scene to .*card\.reel\nok/);
+    assert.ok(!fix.includes('```'));
+    assert.equal(readFileSync(reel, 'utf8'), 'reel 200x100 2s\nrect a 10,10 20x20\nfade a 0s..1s\n');
+    // a name given wins over the file's name
+    assert.match((await callTool('tinyreel_build', { file: reel, name: 'other', voice: 'none' }, env)).content[0].text, /^wrote .*other\.svg/);
+    // both, neither, a missing file, not a .reel, an empty file
+    const err = async (a) => { const r = await callTool('tinyreel_build', a, env); assert.equal(r.isError, true); return r.content[0].text; };
+    assert.match(await err({ file: reel, reel: 'reel 1x1 1s' }), /not both/);
+    assert.match(await err({}), /missing "reel" \(the scene text\) or "file"/);
+    assert.match(await err({ file: join(dir, 'nope.reel') }), /cannot read ".*nope\.reel" .*no such file/);
+    assert.match(await err({ file: join(dir, 'x.txt') }), /must be a \.reel file/);
+    writeFileSync(join(dir, 'empty.reel'), '\n');
+    assert.match(await err({ file: join(dir, 'empty.reel') }), /empty\.reel is empty/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('mcp-file: the lines an edit takes out and puts in', async () => {
+  const { changed } = await import('../tools/mcp-file.mjs');
+  assert.deepEqual(changed('a\nb\nc', 'a\nB\nc\nd'), { out: ['b'], in: ['B', 'd'] });
+  assert.deepEqual(changed('a\nb', 'a\nb'), { out: [], in: [] });
+});

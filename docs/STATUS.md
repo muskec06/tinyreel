@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-87/01-mcp-file](steps/phase-87/01-mcp-file.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-87/02-phase87-gate](steps/phase-87/02-phase87-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86
 
 ## Phases
@@ -110,7 +110,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mcp-file](steps/phase-87/01-mcp-file.md) | pending | |
+| [01-mcp-file](steps/phase-87/01-mcp-file.md) | done | HASH |
 | [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | pending | |
 
 ## Tried and rejected
@@ -123,6 +123,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-87/01-mcp-file — done (HASH)
+- What exists: MCP `tinyreel_build`/`tinyreel_check` take `file` (a .reel path) in place of `reel`; the SVG takes the file's name; `fix: true` writes the mended scene back. Errors for both/neither, missing, non-.reel, empty. Tests over stdio.
+- tools/mcp-file.mjs → bench/MCP-FILE.md: in saved agent runs (evals/agent-v6*, 28 rebuilds) by-path rebuilds would send 22 % fewer tokens; 53–83 % for agents that change a line or two, 10 % for Gemini (rewrites most lines).
+- Docs: AGENTS.md step 4, README MCP line, tool descriptions. still/render unchanged (they take the build's name).
+- Next step will use: phase-87/02 gate. Left: none.
+
 ### phase-86/03-phase86-gate — done (1b3c042)
 - What exists: report docs/reports/2026-12-18-phase-86.md, 0.87.0, phase-87 step files (build from a file over MCP; gate).
 - Next step will use: bin/tinyreel-mcp.js, test/mcp.test.js, AGENTS.md, evals/ agent transcripts, bench/EDIT.md. Left: none.
@@ -131,8 +137,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: D-083 (no change): the slowest open-to-sound, CPU 4× slower, is 0.71 s (passwords), under the 1 s bar; player and SVGs unchanged.
 - Open: a scene several times longer than passwords would pass 1 s; re-run `node tools/start-time.mjs --write` when a gallery file grows past ~1 MB.
 - Next step will use: phase-86/03 gate. Left: none.
-
-### phase-86/01-start-time — done (3bcacf2)
-- What exists: tools/start-time.mjs (Chromium, median of 3, CPU normal and 4× slower; ready = player controls on screen, decode = first decode at the click) → bench/START-TIME.md. No SVG change.
-- Numbers (4× slower): every file is ready in ≤ 170 ms; decode 160–535 ms; slowest open-to-sound is passwords, ~0.7 s, under the 1 s bar.
-- Next step will use: bench/START-TIME.md for D-083 (below 1 s: likely change nothing). Run: `node tools/start-time.mjs [names] [--write]` (about 4 min for all).

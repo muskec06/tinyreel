@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Build from a file over MCP: `tinyreel_build` and `tinyreel_check` take `file`, a path to a .reel, in place of `reel` (the SVG takes the file's name; `fix: true` writes the mended scene back to the file). An agent edits the scene with its own file tools and rebuilds by path. In saved agent runs that would have sent 22 % fewer tokens over 28 rebuilds (53–83 % for agents that change a line or two); bench/MCP-FILE.md.
 
 ## 0.87.0 — 2026-12-18 (Time to first sound)
 - Time to first sound: tools/start-time.mjs opens each gallery SVG in Chromium and times the player's start and the first decode of its audio (at a click), at normal speed and with the CPU slowed 4×; bench/START-TIME.md. The slowest, passwords (550 KB, 36 s), sounds about 0.7 s after opening when slowed 4×.
