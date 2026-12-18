@@ -121,7 +121,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-a11y-check](steps/phase-99/01-a11y-check.md) | done | HASH |
+| [01-a11y-check](steps/phase-99/01-a11y-check.md) | done | ae44464 |
 | [02-phase99-gate](steps/phase-99/02-phase99-gate.md) | pending | |
 
 ## Tried and rejected
@@ -134,7 +134,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-99/01-a11y-check — done (HASH)
+### phase-99/01-a11y-check — done (ae44464)
 - What exists: tools/a11y-check.mjs (34 checks: hello, passwords, countdown + playground; about 20 s, in check.sh with Chromium), bench/A11Y.md: 34 of 34 (31 before).
 - Fix: play and pause were not announced. Player sets role=group, aria-labelledby title, aria-describedby desc, and a status line "playing"/"paused" (", sound damaged"). D-089.
 - Already fine: Tab + visible focus, Space/Enter, arrows, reduced motion (still until play), subtitle contrast 14–20 : 1.
