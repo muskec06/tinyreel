@@ -148,7 +148,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-stacked-bars](steps/phase-131/01-stacked-bars.md) | done | d79f9f8 |
-| [02-phase131-gate](steps/phase-131/02-phase131-gate.md) | done | HASH |
+| [02-phase131-gate](steps/phase-131/02-phase131-gate.md) | done | a1fec26 |
 
 ## Phase 132 — Moon phases
 
@@ -167,7 +167,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-131/02-phase131-gate — done (HASH)
+### phase-131/02-phase131-gate — done (a1fec26)
 - What exists: report docs/reports/2026-12-18-phase-131.md, 0.132.0, phase-132 step files (a moon-phases science explainer; gate).
 - Next step will use: `spin … origin=`, `path`, `fade`/`show`/`hide` in docs/LANGUAGE.md; examples/pythagoras.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
 
