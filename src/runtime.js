@@ -15,6 +15,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
   const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
   const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
+  const track = el('rect', { x: 0, y: H - 3, width: W, height: 3, fill: '#ffffff', 'fill-opacity': '0' }, ui);
   const bar = el('rect', { x: 0, y: H - 3, width: 0, height: 3, fill: '#ffffff', 'fill-opacity': '0.55' }, ui);
   // a scene in parts: a tick on the bar where each part starts; PageUp and PageDown jump between them
   const parts = (root.getAttribute('data-parts') || '').split('|').filter(Boolean).map((p) => parseFloat(p));
@@ -73,11 +74,19 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const size = () => { const w = root.getBoundingClientRect().width, h = Math.min(H * 0.2, (28 * W) / (w || W)); hit.setAttribute('y', H - h); hit.setAttribute('height', h); };
   size();
   if (window.ResizeObserver) new ResizeObserver(size).observe(root);
-  let drag = null;
+  let drag = null, over = false;
+  // over the strip or dragging: the bar grows to about 8 screen px over a faint track, so the strip can be found
+  const grow = () => {
+    const on = over || !!drag, h = on ? Math.min(H * 0.06, (8 * W) / (root.getBoundingClientRect().width || W)) : 3;
+    for (const b of [track, bar]) { b.setAttribute('y', H - h); b.setAttribute('height', h); }
+    track.setAttribute('fill-opacity', on ? '0.2' : '0');
+  };
+  hit.addEventListener('pointerenter', () => { over = true; grow(); });
+  hit.addEventListener('pointerleave', () => { over = false; grow(); });
   const at = (e) => { const r = root.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * D); };
-  hit.addEventListener('pointerdown', (e) => { drag = { was: playing }; if (playing) stop(); hit.setPointerCapture(e.pointerId); at(e); });
+  hit.addEventListener('pointerdown', (e) => { drag = { was: playing }; if (playing) stop(); hit.setPointerCapture(e.pointerId); at(e); grow(); });
   hit.addEventListener('pointermove', (e) => { if (drag) at(e); });
-  const end = () => { const d = drag; drag = null; if (d && d.was) play(); };
+  const end = (e) => { const d = drag; drag = null; if (e.pointerType !== 'mouse') over = false; grow(); if (d && d.was) play(); };
   hit.addEventListener('pointerup', end);
   hit.addEventListener('pointercancel', end);
   root.addEventListener('click', (e) => { if (e.target !== hit) playing ? stop() : play(); });

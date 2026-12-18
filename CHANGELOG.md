@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A seek bar you can see: while the pointer is over the seek strip, or dragging on it, the player's bar grows to about 8 screen px over a faint full-width track; stills and MP4 frames are unchanged. Gallery rebuilt; the player is 13 KB.
 
 ## 0.84.0 — 2026-12-18 (The player on a touch screen)
 - The player seeks with the pointer: press, or touch and drag, along an invisible strip at the bottom (about 28 screen px high at any shown size); a sideways touch drag no longer scrolls the page (`touch-action: pan-y pinch-zoom` on the root). A tap or click elsewhere still plays and pauses. tools/touch-check.mjs (in scripts/check.sh) checks it as an iPhone 13; a player test checks mouse drags. The player is now 12 KB (was 11); the gallery is rebuilt.

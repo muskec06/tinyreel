@@ -115,3 +115,23 @@ test('the player seeks by dragging along its bottom strip, and a click elsewhere
     assert.ok((await label()).includes('❚❚'), 'a click on the picture plays');
   } finally { await browser.close(); }
 });
+
+test('the seek bar grows over a faint track while the pointer is over its strip', { skip: !chrome && 'no Chrome' }, async () => {
+  const { chromium } = await import('playwright-core');
+  const { svg } = await compile('reel 320x180 10s poster=5\nrect r 0,0 40x40', { voice: null });
+  const f = join(mkdtempSync(join(tmpdir(), 'tinyreel-')), 'g.svg');
+  writeFileSync(f, svg);
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+  try {
+    const pg = await browser.newPage({ viewport: { width: 640, height: 360 } });
+    await pg.goto(pathToFileURL(f).href);
+    await pg.waitForFunction(() => window.tinyreel);
+    const bars = () => pg.evaluate(() => [...document.querySelectorAll('[data-ui] rect')].slice(0, 2).map((r) => [+r.getAttribute('height'), r.getAttribute('fill-opacity')]));
+    assert.deepEqual(await bars(), [[3, '0'], [3, '0.55']]);
+    await pg.mouse.move(160, 175);
+    const [track, bar] = await bars();
+    assert.ok(bar[0] >= 7 && track[1] === '0.2', JSON.stringify([track, bar]));
+    await pg.mouse.move(160, 60);
+    assert.deepEqual(await bars(), [[3, '0'], [3, '0.55']]);
+  } finally { await browser.close(); }
+});
