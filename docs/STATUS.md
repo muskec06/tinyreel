@@ -109,7 +109,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-demo](steps/phase-92/01-agent-demo.md) | done | a2f20fc |
-| [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | done | HASH |
+| [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | done | e909d06 |
 
 ## Phase 93 — Package check before release
 
@@ -128,7 +128,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-92/02-phase92-gate — done (HASH)
+### phase-92/02-phase92-gate — done (e909d06)
 - What exists: report docs/reports/2026-12-18-phase-92.md, 0.93.0, phase-93 step files (package check from a tarball; gate).
 - Next step will use: package.json "files" and "bin", bin/tinyreel.js, bin/tinyreel-mcp.js, docs/steps/phase-5/04-release.md. Left: none.
 
