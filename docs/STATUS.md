@@ -107,7 +107,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-build-edits](steps/phase-89/01-build-edits.md) | done | 55592de |
 | [02-edits-eval](steps/phase-89/02-edits-eval.md) | done | e1492ee |
-| [03-phase89-gate](steps/phase-89/03-phase89-gate.md) | done | HASH |
+| [03-phase89-gate](steps/phase-89/03-phase89-gate.md) | done | e5dd9fe |
 
 ## Phase 90 — Edits without tools
 
@@ -126,7 +126,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-89/03-phase89-gate — done (HASH)
+### phase-89/03-phase89-gate — done (e5dd9fe)
 - What exists: report docs/reports/2026-12-18-phase-89.md, 0.90.0, README agent paragraph names `edits`, phase-90 step files (edits without tools; gate).
 - Next step will use: tools/edit-eval.mjs (`--live`, scoring), evals/edits.jsonl, `applyEdits` in bin/tinyreel-mcp.js, bench/EDIT.md, cap $0.5. Left: none.
 
