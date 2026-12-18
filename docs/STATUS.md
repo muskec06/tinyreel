@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-86/01-start-time](steps/phase-86/01-start-time.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-86/02-start-sooner](steps/phase-86/02-start-sooner.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85
 
 ## Phases
@@ -108,7 +108,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-start-time](steps/phase-86/01-start-time.md) | pending | |
+| [01-start-time](steps/phase-86/01-start-time.md) | done | HASH |
 | [02-start-sooner](steps/phase-86/02-start-sooner.md) | pending | |
 | [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | pending | |
 
@@ -122,6 +122,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-86/01-start-time — done (HASH)
+- What exists: tools/start-time.mjs (Chromium, median of 3, CPU normal and 4× slower; ready = player controls on screen, decode = first decode at the click) → bench/START-TIME.md. No SVG change.
+- Numbers (4× slower): every file is ready in ≤ 170 ms; decode 160–535 ms; slowest open-to-sound is passwords, ~0.7 s, under the 1 s bar.
+- Next step will use: bench/START-TIME.md for D-083 (below 1 s: likely change nothing). Run: `node tools/start-time.mjs [names] [--write]` (about 4 min for all).
+
 ### phase-85/02-phase85-gate — done (6ba90a8)
 - What exists: report docs/reports/2026-12-18-phase-85.md, 0.86.0, phase-86 step files (time to first sound; start sooner if needed; gate).
 - Next step will use: src/runtime.js (when the player is ready), docs/gallery/*.svg, Playwright with a CDP session. Left: none.
@@ -133,7 +138,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Run: after any change to src/runtime.js or src/codeaudio.js decoder: `node tools/player-min.mjs --write-src --write`, then rebuild the gallery.
 - Gallery rebuilt; README and launch posts say "9 KB player".
 - Next step will use: phase-85/02 gate (0.86.0, plan phase 86).
-
-### phase-84/02-phase84-gate — done (a45f19a)
-- What exists: report docs/reports/2026-12-18-phase-84.md, 0.85.0, phase-85 step files (a smaller player; gate).
-- Next step will use: `runtimeSource` and `lean` in src/runtime.js, test/player.test.js, tools/touch-check.mjs, tools/player-cost.mjs. Left: none.

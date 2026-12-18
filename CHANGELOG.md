@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Time to first sound: tools/start-time.mjs opens each gallery SVG in Chromium and times the player's start and the first decode of its audio (at a click), at normal speed and with the CPU slowed 4×; bench/START-TIME.md. The slowest, passwords (550 KB, 36 s), sounds about 0.7 s after opening when slowed 4×.
 
 ## 0.86.0 — 2026-12-18 (A smaller player)
 - A smaller player: every SVG now embeds the player minified (src/player.min.js, made by `node tools/player-min.mjs --write-src` with terser, a pinned devDependency; src/runtime.js stays the source). 12,819 → 8,948 bytes, 30.2 % less (gzip 19 %); bench/PLAYER-SIZE.md. Gallery rebuilt; the player is 9 KB.
