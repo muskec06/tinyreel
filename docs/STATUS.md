@@ -115,7 +115,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-pack-check](steps/phase-93/01-pack-check.md) | done | HASH |
+| [01-pack-check](steps/phase-93/01-pack-check.md) | done | 009a9ec |
 | [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | pending | |
 
 ## Tried and rejected
@@ -128,7 +128,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-93/01-pack-check — done (HASH)
+### phase-93/01-pack-check — done (009a9ec)
 - What exists: tools/pack-check.mjs (npm pack → offline install in an empty project → CLI build, `check --fix`, MCP tools/list + reel/edits/file/fix, import scan); bench/PACK.md; in scripts/check.sh (~1 s).
 - Result: 10 of 10 pass; 47 files, 116.8 KB packed, 327.2 KB unpacked; nothing to fix in "files". Release step file numbers updated.
 - Next step will use: phase-93/02 gate. Left: none.
