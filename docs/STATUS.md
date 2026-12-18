@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-102/02-phase102-gate](steps/phase-102/02-phase102-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101
+**Next step:** [phase-103/01-many-check](steps/phase-103/01-many-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102
 
 ## Phases
 
@@ -111,21 +111,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 99 | The player for everyone | 2 | done |
 | 100 | The README runs as written | 2 | done |
 | 101 | Long videos | 2 | done |
-| 102 | Fast first sound | 2 | active |
-
-## Phase 101 — Long videos
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-long-check](steps/phase-101/01-long-check.md) | done | a56ac7a |
-| [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | done | 66bb024 |
+| 102 | Fast first sound | 2 | done |
+| 103 | Many videos on one page | 2 | active |
 
 ## Phase 102 — Fast first sound
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-first-sound](steps/phase-102/01-first-sound.md) | done | e4ab0f6 |
-| [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | pending | |
+| [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | done | HASH |
+
+## Phase 103 — Many videos on one page
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-many-check](steps/phase-103/01-many-check.md) | pending | |
+| [02-phase103-gate](steps/phase-103/02-phase103-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -137,6 +138,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-102/02-phase102-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-102.md, 0.103.0, phase-103 step files (several videos inline on one page: ids, keyframes, handles; gate).
+- Next step will use: src/compile.js (ids, @keyframes names, title/desc ids), src/runtime.js (root.tinyreel, window.tinyreel), tools/a11y-check.mjs (server + Playwright pattern). Left: none.
+
 ### phase-102/01-first-sound — done (e4ab0f6)
 - What exists: player startWork(): the page picks tracks sounding in [t, t+15 s] from their attributes and posts them first; the worker decodes that part, then the page sends the whole text; whole() swaps buffers 0.1 s ahead on the audio clock. Only for scenes over 15 s with tracks left out.
 - Numbers (bench/LONG.md): click to sound 235–439 ms for 1–10 min (was up to 2,128 ms); longest task ≤ 86 ms; seek during decode keeps sound; samples identical. long-check fails above 500 ms.
@@ -147,9 +152,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-101/02-phase101-gate — done (66bb024)
 - What exists: report docs/reports/2026-12-18-phase-101.md, 0.102.0, phase-102 step files (sound within 0.5 s at any length; gate).
 - Next step will use: src/runtime.js decodeLater (worker), src/codeaudio.js decodeModel (per-track seed, peak scaling at the end), tools/long-check.mjs. Left: none.
-
-### phase-101/01-long-check — done (a56ac7a)
-- What exists: tools/long-check.mjs (exports longScene), bench/LONG.md: 1/3/5/10 min = 1.2/3.7/6.2/12.4 MB, build 0.7–5.8 s, click to sound 0.4–2.1 s, longest task ≤ 78 ms (was 2.2 s at 10 min). 5 min runs in check.sh.
-- Player: decodeLater() sends ac.outerHTML to a Blob worker (tiny tag parser + domToModel + decodeModel); AudioContext made in the click; a stop/play token guards the await; fallback: decode on the page. decode() stays sync for tools. D-091.
-- Samples identical: test/player.test.js (worker reader vs DOM path on 3 gallery files) and the tool (worker vs fresh page). Player 10,642 B; README/launch say 10 KB; gallery rebuilt, stills unchanged.
-- Next step will use: the phase-101 gate. Open: click to sound is still ~2 s at 10 min (decode time; only the freeze is gone). Left: nothing.

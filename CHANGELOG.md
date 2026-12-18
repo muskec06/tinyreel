@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.103.0 — 2026-12-18 (Fast first sound)
 - Fast first sound: the player's worker first decodes only the tracks that sound in the 15 s after the play position, plays that part and switches to the whole mix (0.1 s ahead on the audio clock) when it is ready; the part has the same samples as the whole mix there (a test). Click to sound at 10 min: 2,128 → 439 ms; seeking while the rest decodes keeps sound. tools/long-check.mjs fails above 500 ms. Player 11,703 bytes ("11 KB").
 
 ## 0.102.0 — 2026-12-18 (Long videos)
