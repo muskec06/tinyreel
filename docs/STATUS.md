@@ -100,7 +100,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-touch](steps/phase-83/01-touch.md) | done | fe56eea |
-| [02-phase83-gate](steps/phase-83/02-phase83-gate.md) | done | HASH |
+| [02-phase83-gate](steps/phase-83/02-phase83-gate.md) | done | 445d090 |
 
 ## Phase 84 — A seek bar you can see
 
@@ -119,7 +119,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-83/02-phase83-gate — done (HASH)
+### phase-83/02-phase83-gate — done (445d090)
 - What exists: report docs/reports/2026-12-18-phase-83.md, 0.84.0, phase-84 step files (a seek bar you can see; gate).
 - Next step will use: `bar`, `hit`, `size` in `attachPlayer` (src/runtime.js), the drag test in test/player.test.js. Left: none.
 
