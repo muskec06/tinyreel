@@ -124,7 +124,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-seek-loading](steps/phase-107/01-seek-loading.md) | done | a81257b |
-| [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | done | HASH |
+| [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | done | 489625f |
 
 ## Phase 108 — Repeated sounds once
 
@@ -143,7 +143,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-107/02-phase107-gate — done (HASH)
+### phase-107/02-phase107-gate — done (489625f)
 - What exists: report docs/reports/2026-12-18-phase-107.md, 0.108.0, phase-108 step files (repeated tracks written once as `same=`; gate).
 - Next step will use: src/codeaudio.js (trackToXml, xmlToModel, domToModel, decodeModel), src/compile.js track loop, the player part picking, spec/CODEAUDIO.md. Left: none.
 
