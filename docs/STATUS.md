@@ -110,7 +110,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mcp-file](steps/phase-87/01-mcp-file.md) | done | HASH |
+| [01-mcp-file](steps/phase-87/01-mcp-file.md) | done | fc099d1 |
 | [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | pending | |
 
 ## Tried and rejected
@@ -123,7 +123,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-87/01-mcp-file — done (HASH)
+### phase-87/01-mcp-file — done (fc099d1)
 - What exists: MCP `tinyreel_build`/`tinyreel_check` take `file` (a .reel path) in place of `reel`; the SVG takes the file's name; `fix: true` writes the mended scene back. Errors for both/neither, missing, non-.reel, empty. Tests over stdio.
 - tools/mcp-file.mjs → bench/MCP-FILE.md: in saved agent runs (evals/agent-v6*, 28 rebuilds) by-path rebuilds would send 22 % fewer tokens; 53–83 % for agents that change a line or two, 10 % for Gemini (rewrites most lines).
 - Docs: AGENTS.md step 4, README MCP line, tool descriptions. still/render unchanged (they take the build's name).
