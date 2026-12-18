@@ -115,7 +115,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-damage-fuzz](steps/phase-98/01-damage-fuzz.md) | done | ed96b3e |
-| [02-phase98-gate](steps/phase-98/02-phase98-gate.md) | done | HASH |
+| [02-phase98-gate](steps/phase-98/02-phase98-gate.md) | done | 5115de5 |
 
 ## Phase 99 — The player for everyone
 
@@ -134,7 +134,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-98/02-phase98-gate — done (HASH)
+### phase-98/02-phase98-gate — done (5115de5)
 - What exists: report docs/reports/2026-12-18-phase-98.md, 0.99.0, phase-99 step files (keyboard, screen reader, reduced motion, caption contrast; gate).
 - Next step will use: src/runtime.js (player: tabindex, aria, keys), compile.js title/desc and subtitles, tools/playground-fuzz.mjs (server + Playwright pattern). Left: none.
 
