@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.119.0 — 2026-12-18 (Long videos at phone speed)
 - Cheaper frames: the player sets only the animations whose keyframes change between the last time shown and the new one, and no longer asks the page for its animations every frame; a seek's JavaScript is about 10× less (bench/PLAYER-COST.md), the picture the same (checked on every gallery file and a long scene, frame by frame).
 - `node tools/long-check.mjs --slow` runs the long-video checks with Chromium given a quarter of one CPU core (Linux cgroup; DevTools CPU throttling does not slow workers) and writes bench/PHONE.md: click to sound 1.2–1.6 s there, no wait while playing.
 
