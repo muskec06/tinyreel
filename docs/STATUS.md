@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-84/02-phase84-gate](steps/phase-84/02-phase84-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83
+**Next step:** [phase-85/01-player-min](steps/phase-85/01-player-min.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84
 
 ## Phases
 
@@ -93,21 +93,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 81 | The playground on a phone | 2 | done |
 | 82 | The listening page on a phone | 2 | done |
 | 83 | The player on a touch screen | 2 | done |
-| 84 | A seek bar you can see | 2 | active |
-
-## Phase 83 — The player on a touch screen
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-touch](steps/phase-83/01-touch.md) | done | fe56eea |
-| [02-phase83-gate](steps/phase-83/02-phase83-gate.md) | done | 445d090 |
+| 84 | A seek bar you can see | 2 | done |
+| 85 | A smaller player | 2 | active |
 
 ## Phase 84 — A seek bar you can see
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-seek-bar](steps/phase-84/01-seek-bar.md) | done | 23279d8 |
-| [02-phase84-gate](steps/phase-84/02-phase84-gate.md) | pending | |
+| [02-phase84-gate](steps/phase-84/02-phase84-gate.md) | done | HASH |
+
+## Phase 85 — A smaller player
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-player-min](steps/phase-85/01-player-min.md) | pending | |
+| [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -119,6 +120,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-84/02-phase84-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-84.md, 0.85.0, phase-85 step files (a smaller player; gate).
+- Next step will use: `runtimeSource` and `lean` in src/runtime.js, test/player.test.js, tools/touch-check.mjs, tools/player-cost.mjs. Left: none.
+
 ### phase-84/01-seek-bar — done (23279d8)
 - What exists: `track` and `grow()` in `attachPlayer` (src/runtime.js): over the strip or dragging, bar and track ~8 screen px, track at 0.2 opacity; back on leave (touch: on lift). Test in test/player.test.js.
 - Looked at a hover still of passwords: thick bar, faint track, part ticks above it. Gallery rebuilt (deterministic), stills unchanged. Left: none.
@@ -126,8 +131,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-83/02-phase83-gate — done (445d090)
 - What exists: report docs/reports/2026-12-18-phase-83.md, 0.84.0, phase-84 step files (a seek bar you can see; gate).
 - Next step will use: `bar`, `hit`, `size` in `attachPlayer` (src/runtime.js), the drag test in test/player.test.js. Left: none.
-
-### phase-83/01-touch — done (fe56eea)
-- What exists: a seek strip in `attachPlayer` (src/runtime.js: pointer capture, drag seeks, pointercancel ends; height 28 screen px via ResizeObserver; root `touch-action: pan-y pinch-zoom`); tools/touch-check.mjs (iPhone 13: tap plays/pauses, CDP touch drag to 60 %, strip ≥ 24 px) run by scripts/check.sh; a mouse-drag test in test/player.test.js.
-- Found: before this, the player had no pointer seek at all (only keys); a touch drag on an SVG child is cancelled unless the root sets `touch-action`.
-- Gallery rebuilt (deterministic); player 11 → 12 KB, README and launch posts updated. Left: none.

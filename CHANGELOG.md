@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.85.0 — 2026-12-18 (A seek bar you can see)
 - A seek bar you can see: while the pointer is over the seek strip, or dragging on it, the player's bar grows to about 8 screen px over a faint full-width track; stills and MP4 frames are unchanged. Gallery rebuilt; the player is 13 KB.
 
 ## 0.84.0 — 2026-12-18 (The player on a touch screen)
