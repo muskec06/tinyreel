@@ -439,3 +439,12 @@ test('the embedded player is the minified player, and src/player.min.js matches 
   assert.ok(!fresh.includes(']]>'), 'the player would end its CDATA section');
   assert.doesNotThrow(() => new Function(fresh));
 });
+
+test('thousands of overlapping texts: the cover check stays fast and its warnings stop at 50', async () => {
+  let s = 'reel 1280x720 4s\n';
+  for (let i = 0; i < 6000; i++) s += `text t${i} ${(i * 37) % 1200},${(i * 53) % 700} "line ${i}" size=14\n`;
+  const t0 = Date.now(), r = await compile(s, { voice: null }), cover = r.warnings.filter((x) => /covers text/.test(x));
+  assert.ok(Date.now() - t0 < 5000, `took ${Date.now() - t0} ms`);
+  assert.equal(cover.length, 50);
+  assert.ok(r.warnings.includes('more texts cover others after these 50; fix these first'));
+});

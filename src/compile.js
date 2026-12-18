@@ -141,6 +141,7 @@ function neverSeen(ast, S, warnings, shown, chains) {
  * when it covers at least a fifth of the smaller box. Checked on a 0.25 s grid and just after every motion edge;
  * one warning per covered text. Text drawn inside the other (`in=`) is meant to sit on it and is not a pair.
  */
+const COVER_MAX = 50; // cover warnings past this many are one line: a scene with thousands of texts stays readable
 function coverText(ast, S, warnings, shown, found = null) {
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o]));
   // moves add up and each holds its end, so a shape rests at its place plus the sum of its (and its parents') `to`
@@ -175,11 +176,18 @@ function coverText(ast, S, warnings, shown, found = null) {
     }
     return best;
   };
-  const pairs = [];
-  for (const b of list) if (b.text) for (const c of list) {
-    if (c === b || (c.text && c.i > b.i) || under(b.o, c.o.id) || under(c.o, b.o.id)) continue;
-    if (share(b, c) >= 0.2) pairs.push([c, b]);
+  // candidate pairs from a 64 px grid (a pair is taken in the one cell holding both top-left corners' max), so thousands of texts stay fast
+  const G = 64, cell = (v) => Math.floor(Math.max(-4096, Math.min(8192, v)) / G), grid = new Map(), pairs = [];
+  for (const b of list) b.x0 = Math.min(...b.rs.map((r) => r[0])), b.x1 = Math.max(...b.rs.map((r) => r[2])), b.y0 = Math.min(...b.rs.map((r) => r[1])), b.y1 = Math.max(...b.rs.map((r) => r[3]));
+  for (const b of list) for (let x = cell(b.x0); x <= cell(b.x1); x++) for (let y = cell(b.y0); y <= cell(b.y1); y++) { const k = x * 1e6 + y; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(b); }
+  const take = (b, c) => b.text && (!found || c.o.kind === 'icon') && !(c.text && c.i > b.i) && !under(b.o, c.o.id) && !under(c.o, b.o.id) && share(b, c) >= 0.2 && pairs.push([c, b]);
+  for (const [k, m] of grid) for (let u = 0; u < m.length; u++) for (let v = u + 1; v < m.length; v++) {
+    const a = m[u], b = m[v];
+    if (a.x0 >= b.x1 || b.x0 >= a.x1 || a.y0 >= b.y1 || b.y0 >= a.y1 || cell(Math.max(a.x0, b.x0)) * 1e6 + cell(Math.max(a.y0, b.y0)) !== k) continue;
+    take(a, b); take(b, a);
   }
+  pairs.sort(([c, b], [d, e]) => b.i - e.i || c.i - d.i);
+  for (const q of pairs) q.push(q[0].text ? [q[0].o.id, q[1].o.id].sort().join() : q[1].o.id);
   if (!pairs.length) return;
   const times = new Set();
   for (let i = 1; i * 0.25 < S.dur; i++) times.add(i * 0.25);
@@ -187,12 +195,12 @@ function coverText(ast, S, warnings, shown, found = null) {
   const sorted = [...times].sort((x, y) => x - y), done = new Set();
   for (const t of sorted) {
     const lv = shown(t);
-    for (const [c, b] of pairs) {
-      const key = c.text ? [c.o.id, b.o.id].sort().join() : b.o.id;
+    for (const [c, b, key] of pairs) {
       if (done.has(key) || t < c.at || t < b.at || lv[c.i] <= 0.5 || lv[b.i] <= 0.5) continue;
       done.add(key);
       const hint = c.text ? 'both show at once; hide one first or move it' : b.o.kind === 'text' && (b.o.kw.anchor ?? 'middle') === 'middle' ? 'text is centred on x: anchor=start after the icon, or move one' : 'move one of them';
       if (found) found.push({ c: c.o, b: b.o, t });
+      else if (done.size > COVER_MAX) { warnings.push(`more texts cover others after these ${COVER_MAX}; fix these first`); return; }
       else warnings.push(`line ${c.o.ln}: ${c.o.kind} "${c.o.id}" covers ${b.o.kind} "${b.o.id}" (line ${b.o.ln}) at ${+t.toFixed(2)}s; ${hint}`);
     }
   }

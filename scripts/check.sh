@@ -30,9 +30,14 @@ if [ $chrome = 1 ]; then
   # the player by touch: tap plays and pauses, a drag along the bottom strip seeks
   node tools/touch-check.mjs > /tmp/touch.log 2>&1 || { tail -3 /tmp/touch.log; exit 1; }
 fi
-# the CLI and the MCP server under bad input: every run fails with a message, nothing is overwritten (about 5 s)
+# the CLI under bad input (tools/mcp-fuzz.mjs does the MCP server): every run fails with a message, nothing is overwritten (about 5 s)
 node tools/cli-fuzz.mjs > /tmp/cli-fuzz.log 2>&1 || { tail -5 /tmp/cli-fuzz.log; exit 1; }
 tail -1 /tmp/cli-fuzz.log
+# the playground under bad input: no uncaught error, no freeze over 2 s, a message for each (about 30 s; needs Chromium)
+if [ -e /opt/pw-browsers/chromium ] || [ -e /usr/bin/chromium ] || [ -e /usr/bin/google-chrome ] || [ -n "$CHROME_PATH" ]; then
+  node tools/playground-fuzz.mjs > /tmp/pg-fuzz.log 2>&1 || { tail -5 /tmp/pg-fuzz.log; exit 1; }
+  tail -1 /tmp/pg-fuzz.log
+fi
 # the package as npm ships it: installed from its tarball in an empty project, the CLI and the MCP server work
 node tools/pack-check.mjs > /tmp/pack.log 2>&1 || { grep -E "FAIL|pack:" /tmp/pack.log; exit 1; }
 tail -1 /tmp/pack.log
