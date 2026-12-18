@@ -107,7 +107,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-player-min](steps/phase-85/01-player-min.md) | done | HASH |
+| [01-player-min](steps/phase-85/01-player-min.md) | done | 37a792c |
 | [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | pending | |
 
 ## Tried and rejected
@@ -120,7 +120,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-85/01-player-min — done (HASH)
+### phase-85/01-player-min — done (37a792c)
 - What exists: tools/player-min.mjs (terser 5.51.4, BSD-2-Clause, pinned dev only) → bench/PLAYER-SIZE.md and src/player.min.js; runtimeSource() embeds the minified player, leanSource() keeps the lean one.
 - Result: 12,819 → 8,948 bytes (30.2 %), gzip 4,750 → 3,837 (19 %). Player tests, touch-check, stills, svg-check pass; builds deterministic.
 - Decision: D-082 adopt (just over the 30 % bar). A test fails if src/player.min.js differs from a fresh minify.
