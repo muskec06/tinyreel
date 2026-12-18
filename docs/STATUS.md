@@ -123,7 +123,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-play-early](steps/phase-106/01-play-early.md) | done | 8f88487 |
-| [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | done | HASH |
+| [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | done | c43b8eb |
 
 ## Phase 107 — Seeking while it loads
 
@@ -142,7 +142,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-106/02-phase106-gate — done (HASH)
+### phase-106/02-phase106-gate — done (c43b8eb)
 - What exists: report docs/reports/2026-12-18-phase-106.md, 0.107.0, phase-107 step files (seek while loading, hand-over to the whole mix; gate).
 - Next step will use: tools/slow-check.mjs, src/runtime.js (askPart, next, whole swap). Left: none.
 
