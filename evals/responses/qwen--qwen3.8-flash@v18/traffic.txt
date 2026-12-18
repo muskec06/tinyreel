@@ -1,0 +1,26 @@
+reel 640x360 6s bg=#0e1726 poster=3
+
+rect housing 270,40 100x240 r=18 fill=#16213a stroke=#2a3d63 width=4
+circle red 320,90 24 fill=#5a1f24 stroke=#7a2a30 width=2
+circle yellow 320,160 24 fill=#5a4b1f stroke=#7a682a width=2
+circle green 320,230 24 fill=#1f5a34 stroke=#2a7a4b width=2
+
+move housing 0s..0.5s from=0,30 ease=out
+move red 0s..0.5s from=0,30 ease=out
+move yellow 0s..0.5s from=0,30 ease=out
+move green 0s..0.5s from=0,30 ease=out
+fade housing 0s..0.3s
+fade red 0s..0.3s
+fade yellow 0s..0.3s
+fade green 0s..0.3s
+
+color red 0s #5a1f24>#ff4545
+sfx 0s click
+
+color red 2s #ff4545>#5a1f24
+color yellow 2s #5a4b1f>#ffd24a
+sfx 2s click
+
+color yellow 4s #ffd24a>#5a4b1f
+color green 4s #1f5a34>#3be07a
+sfx 4s click

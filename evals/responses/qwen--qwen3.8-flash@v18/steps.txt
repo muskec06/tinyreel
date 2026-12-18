@@ -1,0 +1,35 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,44 "Onboarding" size=26 anchor=middle fill=#e8f0ff
+fade title 0s..0.6s
+
+rect c1 70,110 150x130 r=14 fill=#1d2b4a stroke=#3b5998 width=2
+circle n1 95,135 16 fill=#4da3ff in=c1
+text n1t 95,135 "1" size=18 anchor=middle fill=#0e1726 weight=bold in=c1
+text s1 95,185 "Create account" size=14 anchor=start fill=#cfe0ff in=c1
+move c1 0.2s..0.8s from=0,40 ease=out
+fade c1,n1,n1t,s1 0.2s..0.7s
+sfx 0.2s pop vol=0.5
+say 0.6s "Create your account."
+
+rect c2 245,110 150x130 r=14 fill=#1d2b4a stroke=#3b5998 width=2
+circle n2 270,135 16 fill=#4da3ff in=c2
+text n2t 270,135 "2" size=18 anchor=middle fill=#0e1726 weight=bold in=c2
+text s2 270,185 "Set preferences" size=14 anchor=start fill=#cfe0ff in=c2
+move c2 2.2s..2.8s from=0,40 ease=out
+fade c2,n2,n2t,s2 2.2s..2.7s
+sfx 2.2s pop vol=0.5
+say 2.6s "Set your preferences."
+
+rect c3 420,110 150x130 r=14 fill=#1d2b4a stroke=#3b5998 width=2
+circle n3 445,135 16 fill=#4da3ff in=c3
+text n3t 445,135 "3" size=18 anchor=middle fill=#0e1726 weight=bold in=c3
+text s3 445,185 "Start exploring" size=14 anchor=start fill=#cfe0ff in=c3
+move c3 4.2s..4.8s from=0,40 ease=out
+fade c3,n3,n3t,s3 4.2s..4.7s
+sfx 4.2s pop vol=0.5
+say 4.6s "Start exploring."
+
+text done 320,290 "You're ready!" size=20 anchor=middle fill=#8bd450
+fade done 6.8s..7.3s
+sfx 6.8s success
+say 6.9s "You're ready."

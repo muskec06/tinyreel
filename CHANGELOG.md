@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Tried and measured, not kept: the guide with `words` and stacked bars (v18: 72 of 80 short answers clean against 75 for v16). With those lines, 3 of 4 models stacked bars and 2 of 4 used `words` in two new briefs (evals/prompts-turns.jsonl, `--set turns`). bench/EVAL.md, evals/NOTES.md.
 
 ## 0.134.0 — 2026-12-18 (Words that take turns)
 - `words id 8s..24s "new moon,crescent,full moon"`: one text shows each word in turn, rolling up at its turn (0.2 s), the last at the span's end, like `count` with words. moon-phases uses it for its label (1,347 → 1,129 tokens; bench 1,318 → 1,100).

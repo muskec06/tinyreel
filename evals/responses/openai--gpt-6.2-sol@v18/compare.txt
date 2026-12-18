@@ -1,0 +1,17 @@
+reel 640x360 9s bg=#0e1726 poster=3
+text title 320,62 "How should we launch?" size=30 weight=700 anchor=middle fill=#f1f5ff
+rect cardA 36,103 270x163 r=16 fill=#1c2940 stroke=#475873 width=2
+rect cardB 334,103 270x163 r=16 fill=#123631
+rect highlight 334,103 270x163 r=16 fill=none stroke=#60f2c1 width=3
+text labelA 171,155 "Plan A" size=27 weight=700 anchor=middle fill=#f1f5ff in=cardA
+text detailA 171,207 "Full launch" size=21 anchor=middle fill=#b9c7db in=cardA
+text labelB 469,155 "Plan B" size=27 weight=700 anchor=middle fill=#f1f5ff in=cardB
+text detailB 469,207 "Small pilot" size=21 anchor=middle fill=#b4f6df in=cardB
+text takeaway 320,302 "Test before committing" size=20 weight=700 anchor=middle fill=#60f2c1
+fade title 0s..0.4s
+fade cardA,cardB 0.1s..0.6s
+fade highlight 3.5s..3.8s
+pulse highlight 3.8s..8.8s period=1.25 min=0.35
+fade takeaway 3.5s..4s
+say 0.6s "Plan A launches everywhere. Plan B starts with a pilot."
+say 4.1s "Choose B if you want feedback before committing to a full rollout."

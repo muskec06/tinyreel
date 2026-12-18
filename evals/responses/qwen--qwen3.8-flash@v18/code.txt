@@ -1,0 +1,15 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+rect card 40,50 560x170 r=14 fill=#16233f stroke=#2b3f6b width=2
+text title 70,30 "Python" size=18 fill=#94a3b8 anchor=start
+code l1 70,80 "name = 'Ada'" size=20 fill=#e2e8f0
+code l2 70,110 "age = 36" size=20 fill=#e2e8f0
+code l3 70,140 "print(name, age)" size=20 fill=#e2e8f0
+text out 70,175 "Ada 36" size=20 fill=#86efac anchor=start
+move card 0s..0.6s from=0,20
+fade card 0s..0.5s
+fade title 0.2s..0.7s
+type l1 0.5s..1.2s cursor
+type l2 1.2s..1.9s cursor
+type l3 1.9s..2.9s cursor
+say 3.2s "It prints Ada 36."
+fade out 4.0s..4.5s

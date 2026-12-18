@@ -1,0 +1,31 @@
+```reel
+reel 640x360 9s bg=#0b0f19 poster=6 sub=words
+
+rect win 90,35 460x260 r=10 fill=#181825 stroke=#313244 width=1
+circle dot1 112,54 4 fill=#f38ba8
+circle dot2 126,54 4 fill=#f9e2af
+circle dot3 140,54 4 fill=#a6e3a1
+text wintitle 320,55 "main.py" size=12 fill=#6c7086 anchor=middle font=mono
+
+code pycode 120,95 "items = [1, 2, 3]\nsquares = [x**2 for x in items]\nprint(squares)" size=14 fill=#cdd6f4
+
+rect outbox 110,185 420x85 r=8 fill=#11111b stroke=#313244 width=1
+text outcmd 128,212 "$ python main.py" size=12 fill=#6c7086 font=mono
+text outval 128,242 "[1, 4, 9]" size=18 fill=#a6e3a1 weight=bold font=mono
+
+scale win 0s..0.5s 0..1 ease=back
+fade win,dot1,dot2,dot3,wintitle 0s..0.4s
+
+type pycode 0.8s..4.2s cursor
+
+fade outbox,outcmd 4.5s..4.8s
+move outbox,outcmd 4.5s..4.8s from=0,15
+sfx 4.6s pop
+
+scale outval 4.8s..5.2s 0..1 ease=back
+fade outval 4.8s..5.1s
+sfx 4.9s chime
+
+say 0.5s "Here are three lines of Python using a list comprehension."
+say +0.4s "When executed, the print statement outputs: one, four, and nine."
+```

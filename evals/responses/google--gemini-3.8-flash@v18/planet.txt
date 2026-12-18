@@ -1,0 +1,35 @@
+```reel
+reel 640x360 8s bg=#060814 poster=4 audio=music
+
+circle s1 80,70 1.5 fill=#ffffff op=0.6
+circle s2 540,90 1.2 fill=#94a3b8 op=0.5
+circle s3 120,280 1.2 fill=#cbd5e1 op=0.5
+circle s4 510,270 1.8 fill=#ffffff op=0.7
+circle s5 220,50 1 fill=#64748b op=0.4
+circle s6 420,310 1.4 fill=#94a3b8 op=0.5
+pulse s1 1s..7s period=3 min=0.2
+pulse s4 0.5s..7.5s period=2.2 min=0.3
+
+circle orbit 320,180 135 fill=none stroke=#1e293b width=1.5 dash=4,6
+
+circle sun-outer 320,180 62 fill=#f59e0b op=0.12
+circle sun-mid 320,180 44 fill=#f59e0b op=0.25
+circle sun-base 320,180 28 fill=#fbbf24
+circle sun-core 320,180 18 fill=#fffbeb
+pulse sun-outer 0s..8s period=2.5 min=0.08
+pulse sun-mid 0s..8s period=2 min=0.16
+
+circle arm 320,180 135 fill=none op=0
+spin arm 0s..8s 360 ease=linear
+
+circle planet-glow 455,180 14 fill=#38bdf8 op=0.25 in=arm
+circle planet 455,180 8 fill=#38bdf8 in=arm
+circle planet-lit 453,178 2.5 fill=#e0f2fe in=arm
+
+text title 320,40 "ONE ORBIT" size=12 weight=bold anchor=middle fill=#64748b font=mono
+fade title 0.5s..1.5s
+
+tone 0.1s C3 7.8 wave=sine vol=0.12
+notes 0.4s C4,G4,E4,B4 0.9 wave=bell vol=0.35
+notes 4.0s C5,G4,A4,C4 0.9 wave=bell vol=0.35
+```

@@ -1,0 +1,8 @@
+reel 640x360 6s bg=#0e1726 poster=3
+text status 320,130 "Uploading 0%" size=26 anchor=middle fill=#e6f1ff
+rect track 120,180 400x22 r=11 fill=#1d2b4a stroke=#2b3d66 width=2
+rect bar 120,180 400x22 r=11 fill=#4da3ff
+scale bar 0s..5s 0..1 axis=x origin=120,191
+count status 0s..5s 0..100
+fade status 0s..0.5s
+fade track 0s..0.5s

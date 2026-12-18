@@ -1,0 +1,26 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+rect box 260,110 120x90 r=6 fill=#c98b4a
+rect tape 312,110 16x90 fill=#8a5a2b in=box
+fade box 0s..0.6s
+move box 0s..0.6s from=0,20
+text ordered 320,255 "Ordered" size=28 anchor=middle fill=#e6edf7
+text packed 320,255 "Packed" size=28 anchor=middle fill=#e6edf7
+text shipped 320,255 "Shipped" size=28 anchor=middle fill=#e6edf7
+text delivered 320,255 "Delivered" size=28 anchor=middle fill=#e6edf7
+fade ordered 0s..0.4s
+hide ordered 2.2s
+fade packed 2.2s..2.4s
+hide packed 4s
+move box 4s..5s from=-80,0 to=0,0
+fade shipped 4s..4.2s
+hide shipped 6s
+fade delivered 6s..6.2s
+icon check 320,200 check size=48 stroke=#6ee7a8
+fade check 6s..6.4s
+color box 6s..6.6s #c98b4a>#3fbf7f
+say 0.6s "Your order is placed."
+say 2.2s "Packed and ready to ship."
+say 4s "It's on its way."
+say 6s "Delivered. Enjoy!"
+```

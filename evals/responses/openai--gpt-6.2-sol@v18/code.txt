@@ -1,0 +1,10 @@
+reel 640x360 10s bg=#0e1726 poster=5 sub=words
+text title 58,60 "A little Python" size=28 weight=700 fill=#f4f7ff
+rect editor 56,84 528x144 r=14 fill=#1b2941
+code snippet 80,122 "name = \"Ada\"\nmessage = f\"Hello, {name}!\"\nprint(message)" size=23 fill=#d7e6ff
+type snippet 0.4s..3.8s cursor
+rect output 56,242 528x67 r=12 fill=#102d32
+text label 76,282 "OUTPUT" size=14 weight=700 fill=#8ce4cd
+text result 170,284 "Hello, Ada!" size=24 font=mono fill=#e6fff7
+fade output,label,result 4s..4.35s
+say 4.4s "This prints 'Hello, Ada!' The f-string puts Ada's name into the greeting." rate=150

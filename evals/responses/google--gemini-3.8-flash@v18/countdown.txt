@@ -1,0 +1,30 @@
+```reel
+reel 640x360 4.5s bg=#0b0f19 poster=3
+
+circle ring 320,180 84 fill=#111827 stroke=#1f2937 width=4
+color ring 3s #1f2937>#22c55e prop=stroke
+
+circle burst 320,180 70 fill=none stroke=#4ade80 width=6 op=0
+fade burst 3s..3.5s 1..0
+scale burst 3s..3.6s 1..1.6 ease=out origin=320,180
+
+text n3 320,205 "3" size=80 weight=bold anchor=middle fill=#38bdf8
+scale n3 0s..0.25s 0..1 ease=back origin=320,180
+fade n3 0.85s..1s 1..0
+
+text n2 320,205 "2" size=80 weight=bold anchor=middle fill=#38bdf8
+scale n2 1s..1.25s 0..1 ease=back origin=320,180
+fade n2 1.85s..2s 1..0
+
+text n1 320,205 "1" size=80 weight=bold anchor=middle fill=#38bdf8
+scale n1 2s..2.25s 0..1 ease=back origin=320,180
+fade n1 2.85s..3s 1..0
+
+text ngo 320,210 "GO!" size=92 weight=bold anchor=middle fill=#4ade80
+scale ngo 3s..3.35s 0..1 ease=back origin=320,180
+
+sfx 0.05s beep
+sfx 1.05s beep
+sfx 2.05s beep
+sfx 3s chime
+```

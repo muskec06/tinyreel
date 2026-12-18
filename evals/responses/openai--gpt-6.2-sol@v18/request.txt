@@ -1,0 +1,29 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=words
+text title 320,58 "How a request travels" size=28 weight=700 anchor=middle fill=#f1f5f9
+line route1 125,168 291,168 stroke=#334766 width=3
+line route2 349,168 515,168 stroke=#334766 width=3
+icon user 96,168 user size=48 stroke=#93c5fd
+icon server 320,168 server size=48 stroke=#93c5fd
+icon db 544,168 database size=48 stroke=#93c5fd
+text userlabel 96,224 "User" size=18 anchor=middle fill=#cbd5e1
+text serverlabel 320,224 "Server" size=18 anchor=middle fill=#cbd5e1
+text dblabel 544,224 "Database" size=18 anchor=middle fill=#cbd5e1
+circle packet 125,168 7 fill=#38bdf8
+move packet 0.7s..2.2s from=0,0 to=166,0 ease=inout
+hide packet 2.2s
+circle query 349,168 7 fill=#38bdf8
+show query 2.6s
+move query 2.6s..3.8s from=0,0 to=166,0 ease=inout
+hide query 3.8s
+circle result 515,168 7 fill=#34d399
+show result 4s
+move result 4s..5.2s from=0,0 to=-166,0 ease=inout
+hide result 5.2s
+circle reply 291,168 7 fill=#34d399
+show reply 5.6s
+move reply 5.6s..7.3s from=0,0 to=-166,0 ease=inout
+fade reply 7.3s..7.7s 1..0
+say 0.3s "Your request reaches the server."
+say 2.5s "It asks the database."
+say 4s "The database sends back data."
+say 5.9s "The server replies to you."

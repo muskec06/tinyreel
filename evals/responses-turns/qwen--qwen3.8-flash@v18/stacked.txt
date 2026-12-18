@@ -1,0 +1,16 @@
+reel 640x360 10s bg=#0e1726 poster=3 sub=words
+text title 320,34 "Energy use" size=22 weight=bold anchor=middle fill=#e2e8f0
+line axis 70,282 570,282 stroke=#334155 width=2
+chart energy 70,70 500x210 bars 6/3/1,5/3/2,4/3/3,3/3/4 labels=2021,2022,2023,2024 fill=#64748b,#fb923c,#facc15
+text coal 430,44 "Coal" size=13 fill=#64748b
+text gas 430,64 "Gas" size=13 fill=#fb923c
+text solar 430,84 "Solar" size=13 fill=#facc15
+fade title 0s..0.5s
+fade axis,coal,gas,solar 0.2s..0.7s
+scale energy-1,energy-2,energy-3,energy-4 0.3s..0.9s 0..1 ease=out axis=y stagger=0.1
+scale energy-1b,energy-2b,energy-3b,energy-4b 1.0s..1.6s 0..1 ease=out axis=y stagger=0.1
+scale energy-1c,energy-2c,energy-3c,energy-4c 1.7s..2.3s 0..1 ease=out axis=y stagger=0.1
+say 0.3s "Energy use, 2021 to 2024."
+say +0.3s "Coal falls."
+say +0.3s "Gas stays steady."
+say +0.3s "Solar grows year by year."

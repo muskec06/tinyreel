@@ -1,0 +1,22 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,60 "Compare two plans" size=26 weight=bold anchor=middle fill=#e6edf7
+rect a 90,90 220x180 r=12 fill=#1d2b4a
+rect b 330,90 220x180 r=12 fill=#1d2b4a stroke=#f5b942 width=3
+text a1 200,130 "Plan A" size=24 weight=bold anchor=middle in=a
+text a2 200,180 "Lower cost" size=16 anchor=middle in=a
+text a3 200,215 "Slower setup" size=16 anchor=middle in=a
+text a4 200,250 "Manual checks" size=16 anchor=middle in=a
+text b1 440,130 "Plan B" size=24 weight=bold anchor=middle in=b fill=#f5b942
+text b2 440,180 "Automated" size=16 anchor=middle in=b
+text b3 440,215 "Fast rollout" size=16 anchor=middle in=b
+text b4 440,250 "Fewer errors" size=16 anchor=middle in=b
+move a 0s..0.8s from=0,30
+fade a 0s..0.5s
+move b 0.3s..1.1s from=0,30
+fade b 0.3s..0.8s
+pulse b 3s..8s period=1 min=0.6
+say 0.6s "Here are two plans."
+say +0.3s "Plan A costs less up front."
+say +0.3s "Plan B is the better pick, because it automates the work, rolls out fast, and cuts errors."
+```

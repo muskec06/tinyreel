@@ -1,0 +1,31 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+
+text head 320,56 "Get started in three steps" size=22 weight=bold anchor=middle
+fade head 0s..0.6s
+
+rect c1 40,90 170x150 r=12 fill=#1d2b4a
+text n1 125,140 "1" size=36 weight=bold anchor=middle fill=#5eead4 in=c1
+text h1 125,200 "Create account" size=16 weight=bold anchor=middle in=c1
+text s1 125,226 "Sign up with your email" size=12 anchor=middle fill=#9fb3d1 in=c1
+fade c1 1s..1.5s
+move c1 1s..1.5s from=0,20
+
+rect c2 235,90 170x150 r=12 fill=#1d2b4a
+text n2 320,140 "2" size=36 weight=bold anchor=middle fill=#5eead4 in=c2
+text h2 320,200 "Verify email" size=16 weight=bold anchor=middle in=c2
+text s2 320,226 "Confirm the link we sent" size=12 anchor=middle fill=#9fb3d1 in=c2
+fade c2 2.5s..3s
+move c2 2.5s..3s from=0,20
+
+rect c3 430,90 170x150 r=12 fill=#1d2b4a
+text n3 515,140 "3" size=36 weight=bold anchor=middle fill=#5eead4 in=c3
+text h3 515,200 "Invite team" size=16 weight=bold anchor=middle in=c3
+text s3 515,226 "Add colleagues in one step" size=12 anchor=middle fill=#9fb3d1 in=c3
+fade c3 4.5s..5s
+move c3 4.5s..5s from=0,20
+
+say 1.2s "First, create your account." nosub
+say 2.6s "Second, verify your email." nosub
+say 4.6s "Finally, invite your team." nosub
+```

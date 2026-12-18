@@ -1,0 +1,19 @@
+```
+reel 640x360 12s bg=#0e1726 poster=11 sub=words
+text title 320,40 "Energy mix, 2019 to 2022" size=22 anchor=middle
+fade title 0s..0.6s
+chart energy 120,70 400x240 bars 50/40/10,47/40/13,44/39/17,40/38/22 labels=2019,2020,2021,2022 trend=#3fd0a0
+scale energy 0.5s..2.5s 0..1 axis=y origin=320,310 ease=out
+rect sw1 560,120 14x14 r=3 fill=#5b6770
+rect sw2 560,148 14x14 r=3 fill=#d9a441
+rect sw3 560,176 14x14 r=3 fill=#3fd0a0
+text l1 582,132 "Coal" size=14 anchor=start
+text l2 582,160 "Gas" size=14 anchor=start
+text l3 582,188 "Solar" size=14 anchor=start
+fade sw1,sw2,sw3,l1,l2,l3 2.5s..3.1s stagger=0.2
+text callout 560,250 "Solar: 10% to 22%" size=14 anchor=start fill=#3fd0a0
+fade callout 6s..7s
+say 0.6s "Coal and gas still supply most of our energy."
+say +0.3s "But solar grew from ten percent to twenty-two."
+say +0.3s "Every year, the solar share rose."
+```

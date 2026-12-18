@@ -1,0 +1,62 @@
+reel 640x360 7s bg=#0b1120 poster=1
+
+# Pole and ground
+line ground 120,330 520,330 stroke=#1e293b width=3 cap=round
+rect pole 234,250 12x80 fill=#1e293b r=4
+
+# Traffic light housing
+rect housing 196,36 88x218 r=22 fill=#111827 stroke=#1f2937 width=4
+rect inner 204,44 72x202 r=14 fill=#070b14
+
+# Glows (behind active lamps)
+circle red_glow 240,78 30 fill=#ef4444 op=0
+circle yel_glow 240,145 30 fill=#eab308 op=0
+circle grn_glow 240,212 30 fill=#22c55e op=0
+
+# Lamp bases
+circle red 240,78 20 fill=#2a1215 stroke=#3f1d22 width=2
+circle yel 240,145 20 fill=#2a2412 stroke=#3f341d width=2
+circle grn 240,212 20 fill=#112419 stroke=#1a3826 width=2
+
+# State text on the right
+text red_title 320,85 "RED" size=22 weight=bold fill=#ef4444 anchor=start
+text red_desc 375,85 "Stop" size=18 fill=#94a3b8 anchor=start
+
+text yel_title 320,152 "YELLOW" size=22 weight=bold fill=#eab308 anchor=start
+text yel_desc 420,152 "Wait" size=18 fill=#94a3b8 anchor=start
+
+text grn_title 320,219 "GREEN" size=22 weight=bold fill=#22c55e anchor=start
+text grn_desc 405,219 "Go" size=18 fill=#94a3b8 anchor=start
+
+# Red phase: 0.5s to 2.5s (2 seconds)
+sfx 0.5s click
+color red 0.5s #ef4444
+fade red_glow 0.48s..0.52s 0..0.35
+fade red_title,red_desc 0.48s..0.52s 0..1
+say 0.5s "Red light: stop."
+
+color red 2.5s #2a1215
+fade red_glow 2.48s..2.5s 0.35..0
+fade red_title,red_desc 2.48s..2.5s 1..0
+
+# Yellow phase: 2.5s to 4.5s (2 seconds)
+sfx 2.5s click
+color yel 2.5s #eab308
+fade yel_glow 2.48s..2.52s 0..0.35
+fade yel_title,yel_desc 2.48s..2.52s 0..1
+say 2.5s "Yellow light: get ready."
+
+color yel 4.5s #2a2412
+fade yel_glow 4.48s..4.5s 0.35..0
+fade yel_title,yel_desc 4.48s..4.5s 1..0
+
+# Green phase: 4.5s to 6.5s (2 seconds)
+sfx 4.5s click
+color grn 4.5s #22c55e
+fade grn_glow 4.48s..4.52s 0..0.35
+fade grn_title,grn_desc 4.48s..4.52s 0..1
+say 4.5s "Green light: go."
+
+color grn 6.5s #112419
+fade grn_glow 6.48s..6.5s 0.35..0
+fade grn_title,grn_desc 6.48s..6.5s 1..0

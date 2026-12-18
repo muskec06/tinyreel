@@ -1,0 +1,26 @@
+```reel
+reel 640x360 7s bg=#0b1524 poster=4 sub=words
+
+text title 320,65 "GLOBAL FRESHWATER USE" size=16 weight=bold anchor=middle fill=#64748b
+text pct 320,130 "0%" size=52 weight=bold anchor=middle fill=#38bdf8
+
+rect track 70,170 500x28 r=14 fill=#172338 stroke=#334155 width=2
+rect bar 70,170 350x28 r=14 fill=#38bdf8
+
+text label_farm 245,230 "Agriculture & Farming (70%)" size=15 weight=bold anchor=middle fill=#38bdf8
+text label_other 495,230 "Industry & Cities (30%)" size=13 anchor=middle fill=#64748b
+
+fade title 0s..0.6s
+fade track 0.2s..0.8s
+fade pct 0.4s..0.8s
+
+scale bar 1s..3.8s 0..1 axis=x origin=70,184 ease=out
+count pct 1s..3.8s 0..70
+
+fade label_farm 3.2s..3.8s
+fade label_other 3.8s..4.4s
+
+sfx 3.8s chime
+
+say 0.6s "Around seventy percent of all freshwater used globally goes directly to farming."
+```

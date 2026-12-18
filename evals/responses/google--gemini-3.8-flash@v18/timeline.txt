@@ -1,0 +1,70 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3
+
+# Header
+text title 320,65 "Timeline" anchor=middle size=22 weight=bold fill=#f1f5f9
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,-12
+
+# Background track
+line track 140,170 500,170 stroke=#1e293b width=4 cap=round
+fade track 0.3s..0.8s
+
+# Connecting active segments
+line seg1 140,170 320,170 stroke=#38bdf8 width=4 cap=round
+draw seg1 1.8s..2.5s
+
+line seg2 320,170 500,170 stroke=#38bdf8 width=4 cap=round
+draw seg2 3.6s..4.3s
+
+# 2020 Node
+circle glow1 140,170 18 fill=#38bdf8 op=0.25
+circle dot1 140,170 8 fill=#38bdf8 stroke=#ffffff width=2
+text year1 140,135 "2020" anchor=middle size=18 weight=bold fill=#f8fafc
+text desc1 140,215 "Launch" anchor=middle size=14 fill=#94a3b8
+
+scale glow1 0.8s..1.2s 0..1 ease=back
+fade glow1 0.8s..1.0s
+scale dot1 0.8s..1.2s 0..1 ease=back
+fade dot1 0.8s..1.0s
+fade year1 0.9s..1.3s
+move year1 0.9s..1.3s from=0,10
+fade desc1 1.0s..1.4s
+move desc1 1.0s..1.4s from=0,-10
+sfx 0.8s pop
+say 0.8s "In 2020, we launched."
+
+# 2022 Node
+circle glow2 320,170 18 fill=#38bdf8 op=0.25
+circle dot2 320,170 8 fill=#38bdf8 stroke=#ffffff width=2
+text year2 320,135 "2022" anchor=middle size=18 weight=bold fill=#f8fafc
+text desc2 320,215 "Scale" anchor=middle size=14 fill=#94a3b8
+
+scale glow2 2.5s..2.9s 0..1 ease=back
+fade glow2 2.5s..2.7s
+scale dot2 2.5s..2.9s 0..1 ease=back
+fade dot2 2.5s..2.7s
+fade year2 2.6s..3.0s
+move year2 2.6s..3.0s from=0,10
+fade desc2 2.7s..3.1s
+move desc2 2.7s..3.1s from=0,-10
+sfx 2.5s pop
+say +0.4s "By 2022, we scaled up."
+
+# 2024 Node
+circle glow3 500,170 18 fill=#38bdf8 op=0.25
+circle dot3 500,170 8 fill=#38bdf8 stroke=#ffffff width=2
+text year3 500,135 "2024" anchor=middle size=18 weight=bold fill=#f8fafc
+text desc3 500,215 "Global" anchor=middle size=14 fill=#94a3b8
+
+scale glow3 4.3s..4.7s 0..1 ease=back
+fade glow3 4.3s..4.5s
+scale dot3 4.3s..4.7s 0..1 ease=back
+fade dot3 4.3s..4.5s
+fade year3 4.4s..4.8s
+move year3 4.4s..4.8s from=0,10
+fade desc3 4.5s..4.9s
+move desc3 4.5s..4.9s from=0,-10
+sfx 4.3s pop
+say +0.4s "And in 2024, we went global."
+```

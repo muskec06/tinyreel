@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-134/01-guide-room](steps/phase-134/01-guide-room.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-134/02-phase134-gate](steps/phase-134/02-phase134-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133
 
 ## Phases
@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-guide-room](steps/phase-134/01-guide-room.md) | pending | |
+| [01-guide-room](steps/phase-134/01-guide-room.md) | partial | HASH |
 | [02-phase134-gate](steps/phase-134/02-phase134-gate.md) | pending | |
 
 ## Tried and rejected
@@ -169,6 +169,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-134/01-guide-room — partial (HASH)
+- What exists: v18 measured live ($0.50; recorded total $17.19): guide with `words` + stacked bars at 1,299 tokens gave 72 of 80 clean short answers (v16 75), so the guide is back to v16 (D-118); two new briefs `--set turns`: stacked bars 3 of 4 models, `words` 2 of 4, 8 compile, 6 clean.
+- The misses do not touch trimmed lines (overlapping voices, never-visible shapes, one Qwen answer at the token cap): likely noise around 72–75, as v13–v17 ranged 68–75.
+- Left: the two features are still not in the guide. Decision for the gate: a different trim, or a repeat of v16 to measure the noise first.
+- Next step will use: phase-134/02 gate (0.135.0).
+
 ### phase-133/02-phase133-gate — done (5639e8e)
 - What exists: report docs/reports/2026-12-18-phase-133.md, 0.134.0, phase-134 step files (fit words and stacked bars into the guide, measured live; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, tools/eval.mjs --live (tag v18), evals/prompts-*.jsonl, evals/NOTES.md, bench/EVAL.md. Left: none.
@@ -178,7 +184,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - moon-phases rewritten: 9 label texts and 16 fades → 1 text and 1 line; 1,347 → 1,129 tokens (bench 1,318 → 1,100); stills 26 match.
 - Not in the guide (1,298 tokens): models see it in LANGUAGE.md only. Bench total 12,461 vs 74,077 (5.9×).
 - Next step will use: phase-133/02 gate (0.134.0).
-
-### phase-132/02-phase132-gate — done (96f94ce)
-- What exists: report docs/reports/2026-12-18-phase-132.md, 0.133.0, phase-133 step files (one line for words that take turns in a text; gate).
-- Next step will use: motionCss and the `count` case in src/compile.js (texts it makes), src/parse.js motion list, `### count` in docs/LANGUAGE.md, examples/moon-phases.reel. Left: none.

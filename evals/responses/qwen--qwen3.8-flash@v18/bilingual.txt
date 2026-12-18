@@ -1,0 +1,12 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words langs=tr,de
+rect card 120,100 400x150 r=18 fill=#1d2b4a stroke=#4f7cff width=2
+text hello 320,155 "Hello!" size=36 anchor=middle fill=#ffffff tr="Merhaba!" de="Hallo!"
+text turkish 320,205 "Merhaba!" size=24 anchor=middle fill=#9ec5ff
+text german 320,240 "Hallo!" size=24 anchor=middle fill=#8ce99a
+move card 0s..0.8s from=0,60 ease=out
+fade card 0s..0.5s
+fade hello 0.5s..0.9s
+say 0.7s "Hello!" tr="Merhaba!" de="Hallo!"
+fade turkish 1.4s..1.8s
+fade german 1.9s..2.3s
+sfx 2.5s chime

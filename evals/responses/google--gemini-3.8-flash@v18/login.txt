@@ -1,0 +1,64 @@
+```reel
+reel 640x360 6s bg=#0b0f19 poster=3 sub=words audio=music
+
+# Login card
+rect card 210,60 220x210 r=16 fill=#111827 stroke=#1f2937 width=1.5
+text title 320,92 "Sign In" size=16 weight=bold fill=#f9fafb anchor=middle in=card
+
+# Inputs
+rect email_box 230,110 180x30 r=6 fill=#1f2937 stroke=#374151
+text email_txt 240,129 "alex@acme.com" size=11 fill=#9ca3af
+
+rect pass_box 230,148 180x30 r=6 fill=#1f2937 stroke=#374151
+text pass_txt 240,168 "••••••••••••" size=12 fill=#9ca3af
+
+# Button
+rect btn 230,192 180x36 r=8 fill=#2563eb
+text btn_txt 320,215 "Log In" size=13 weight=bold fill=#ffffff anchor=middle
+
+# Button ripple
+circle ripple 320,210 2 fill=#ffffff op=0
+
+# Pointer cursor
+path cursor "M0,0 L0,16 L4,12 L7,19 L10,18 L6,11 L12,11 Z" fill=#ffffff stroke=#111827 width=1.5
+
+# Toast notification
+rect toast 200,20 240x44 r=10 fill=#064e3b stroke=#059669 width=1.5 op=0
+icon toast_ico 224,42 check size=20 stroke=#34d399 width=2.5 op=0
+text toast_title 242,39 "Welcome back!" size=12 weight=bold fill=#ffffff op=0
+text toast_sub 242,53 "Signed in as Alex" size=10 fill=#a7f3d0 op=0
+
+# Entrance
+fade card,email_box,pass_box,btn,title,email_txt,pass_txt,btn_txt 0s..0.5s
+move card,email_box,pass_box,btn,title,email_txt,pass_txt,btn_txt 0s..0.5s from=0,20
+
+# Cursor movement & click
+fade cursor 0.6s..0.8s
+move cursor 0.6s..1.3s from=420,280 to=315,205 ease=inout
+scale cursor 1.4s..1.55s 0.82 origin=315,205 ease=out
+scale cursor 1.55s..1.7s 1 origin=315,205 ease=out
+
+# Tap action & ripple
+sfx 1.45s click
+color btn 1.45s..1.6s #2563eb>#1d4ed8
+color btn 2.0s..2.3s #1d4ed8>#059669
+
+fade ripple 1.45s..1.5s 0..0.45
+scale ripple 1.45s..1.9s 0..30 ease=out
+fade ripple 1.65s..1.95s 0.45..0
+
+# Success state
+sfx 2.0s success
+notes 2.0s E5,B5 0.12 wave=bell vol=0.6
+
+# Toast slide-in
+move toast,toast_ico,toast_title,toast_sub 2.0s..2.4s from=0,-50 ease=back
+fade toast,toast_ico,toast_title,toast_sub 2.0s..2.3s
+
+# Fade cursor out
+fade cursor 2.4s..2.7s 1..0
+
+# Narration
+say 0.5s "A single tap triggers instant authentication."
+say +0.4s "Responsive feedback welcomes the user back."
+```

@@ -1,0 +1,20 @@
+reel 640x360 8s bg=#0e1726 poster=3
+rect panel 80,55 480x215 r=14 fill=#152238 stroke=#243b5e width=2
+text title 320,38 "Monthly Totals" size=26 anchor=middle fill=#e8f0ff
+chart bars 110,80 420x170 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#4f8cff
+text best 320,300 "Best: April (24)" size=22 anchor=middle fill=#ffd166
+fade panel 0s..0.5s
+move panel 0s..0.6s from=0,20 ease=out
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-12 ease=out
+fade bars 0s..0.4s
+scale bars-1 0.6s..1.2s 0..1 axis=y ease=out
+scale bars-2 1.2s..1.8s 0..1 axis=y ease=out
+scale bars-3 1.8s..2.4s 0..1 axis=y ease=out
+scale bars-4 2.4s..3.2s 0..1 axis=y ease=out
+sfx 3.2s chime
+color bars-4 3.3s..3.8s #4f8cff>#ffd166
+pulse bars-4 4s..6.5s period=0.9 min=0.75
+fade best 3.3s..3.8s
+move best 3.3s..3.8s from=0,10 ease=out
+say 3.3s "April is the best month."

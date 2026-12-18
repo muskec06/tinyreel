@@ -1,0 +1,64 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+
+text title 320,38 "Request -> Server -> Database -> Back" size=18 anchor=middle fill=#9fb3d1
+fade title 0.1s..0.7s
+
+icon user 90,175 user size=58 stroke=#4da3ff
+icon server 320,175 server size=58 stroke=#7bd389
+icon database 540,175 database size=58 stroke=#f2c94c
+
+text lu 90,238 "User" size=14 anchor=middle fill=#9fb3d1
+text ls 320,238 "Server" size=14 anchor=middle fill=#9fb3d1
+text ld 540,238 "Database" size=14 anchor=middle fill=#9fb3d1
+
+line l1 130,160 285,160 stroke=#2b3b5c width=4 cap=round
+line l2 355,160 505,160 stroke=#2b3b5c width=4 cap=round
+line r2 505,190 355,190 stroke=#2b3b5c width=4 cap=round
+line r1 285,190 130,190 stroke=#2b3b5c width=4 cap=round
+
+move user 0s..0.7s from=0,20 to=0,0 ease=back
+move server 0.15s..0.85s from=0,20 to=0,0 ease=back
+move database 0.3s..1s from=0,20 to=0,0 ease=back
+fade user,server,database 0s..0.7s stagger=0.15
+fade lu,ls,ld 0.7s..1.2s stagger=0.15
+
+draw l1 0.9s..1.3s
+draw l2 1.2s..1.6s
+
+circle d1 130,160 r=7 fill=#ffffff op=0
+circle d2 355,160 r=7 fill=#ffffff op=0
+circle d3 505,190 r=7 fill=#ffffff op=0
+circle d4 285,190 r=7 fill=#ffffff op=0
+
+fade d1 1.3s..1.5s
+move d1 1.5s..2.6s from=0,0 to=155,0 ease=inout
+fade d1 2.5s..2.7s 0
+
+fade d2 2.6s..2.8s
+move d2 2.8s..3.9s from=0,0 to=150,0 ease=inout
+fade d2 3.8s..4s 0
+
+draw r2 3.9s..4.3s
+fade d3 4s..4.2s
+move d3 4.2s..5.3s from=0,0 to=-150,0 ease=inout
+fade d3 5.2s..5.4s 0
+
+draw r1 5.3s..5.7s
+fade d4 5.4s..5.6s
+move d4 5.6s..6.7s from=0,0 to=-155,0 ease=inout
+fade d4 6.6s..6.8s 0
+
+pulse server 2.4s..3s period=0.3 min=0.2
+pulse database 3.8s..4.4s period=0.3 min=0.2
+pulse server 5.2s..5.8s period=0.3 min=0.2
+pulse user 6.6s..7.2s period=0.3 min=0.2
+
+sfx 2.6s pop vol=0.25
+sfx 3.9s pop vol=0.25
+sfx 5.3s pop vol=0.25
+sfx 6.7s pop vol=0.35
+
+say 0.6s "A user's request goes to a server,"
+say +2.9s "then to a database,"
+say +2.1s "and back."
+sfx 6.8s success vol=0.45

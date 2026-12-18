@@ -176,3 +176,12 @@ command per line." (1,297 tokens). Same four models and settings, $0.37 (short) 
   4 (v16 4 of 4). Three briefs a model is too few to call this a change.
 - Short briefs: 70 of 80 clean (Haiku 17, Gemini 16, GPT 19, Qwen 18), under the 72 it had to reach: back to v16's
   guide (D-112).
+
+## v18 (phase-134/01): `words` and stacked bars in the guide
+The guide gained a `words id 1s..4s "a,b,c"` row and "`3/1,2/2` stacks (`id-1b`…)" on the chart row, paid for by
+shorter wording (`audio=`, languages, waves, `lh=`, "timed to it", "Units", one icon name; 1,299 tokens). Same four
+models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
+- New briefs (evals/prompts-turns.jsonl): a stacked chart from 3 of 4 models (GPT drew rects), a changing status label
+  with `words` from 2 of 4 (Gemini, Qwen); all 8 compile, 6 clean.
+- Short briefs: 72 of 80 clean (Haiku 19, Gemini 16, GPT 19, Qwen 18; one Qwen answer hit the token cap), under the
+  75 it had to reach (v16): back to v16's guide (D-118). None of the eight problems touch a trimmed line.

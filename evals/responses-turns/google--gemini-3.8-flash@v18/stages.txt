@@ -1,0 +1,77 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=2
+
+# Card container
+rect card 110,65 420x210 r=16 fill=#0f172a stroke=#1e293b width=2
+fade card 0s..0.4s
+scale card 0s..0.5s 0.9..1 ease=out
+
+# Header
+rect badge 140,85 86x20 r=10 fill=#0c4a6e
+text badgetxt 183,99 "TRACKING" size=10 weight=bold fill=#38bdf8 anchor=middle
+text ordnum 475,99 "#ORD-9241" size=12 fill=#64748b anchor=end font=mono
+
+# Package illustration
+rect pbox 145,124 64x54 r=8 fill=#1e293b stroke=#38bdf8 width=2.5
+line pseam 145,146 209,146 stroke=#38bdf8 width=2
+path ptape "M170 124 L170 146 M184 124 L184 146" stroke=#38bdf8 width=2
+rect plabel 153,154 16x14 r=2 fill=#38bdf8 op=0.25 stroke=#38bdf8 width=1
+
+scale pbox 0s..0.5s 0..1 ease=back
+fade pbox,pseam,ptape,plabel 0s..0.3s
+move pbox,pseam,ptape,plabel 1.8s..2.0s from=0,-6 to=0,0 ease=back
+move pbox,pseam,ptape,plabel 3.2s..3.4s from=0,-6 to=0,0 ease=back
+move pbox,pseam,ptape,plabel 4.6s..4.9s from=0,-10 to=0,0 ease=back
+color pbox 4.6s #1e293b>#064e3b
+color pbox 4.6s #38bdf8>#34d399 prop=stroke
+color pseam,ptape,plabel 4.6s #38bdf8>#34d399 prop=stroke
+
+# Status labels
+text stitle 235,136 "CURRENT STATUS" size=10 weight=bold fill=#64748b
+text status 235,164 "Ordered" size=24 weight=bold fill=#f8fafc
+text submsg 235,185 "Order confirmed" size=12 fill=#94a3b8
+
+words status 0.4s..6.0s "Ordered,Packed,Shipped,Delivered"
+words submsg 0.4s..6.0s "Order confirmed,Packed at warehouse,In transit with courier,Delivered to your door"
+color status 4.6s #f8fafc>#34d399
+
+# Delivered checkmark
+icon chk 420,154 check size=24 stroke=#34d399 width=3
+fade chk 0s 0
+show chk 4.6s
+scale chk 4.6s..4.9s 0..1 ease=back
+
+# Progress track & dots
+line track 145,222 475,222 stroke=#1e293b width=4 cap=round
+line track_fill 145,222 475,222 stroke=#38bdf8 width=4 cap=round
+draw track_fill 0.4s..4.8s
+color track_fill 4.6s #38bdf8>#34d399 prop=stroke
+
+circle dot1 145,222 7 fill=#38bdf8
+circle dot2 255,222 7 fill=#0f172a stroke=#38bdf8 width=2
+circle dot3 365,222 7 fill=#0f172a stroke=#38bdf8 width=2
+circle dot4 475,222 7 fill=#0f172a stroke=#38bdf8 width=2
+
+color dot2 1.8s #0f172a>#38bdf8
+color dot3 3.2s #0f172a>#38bdf8
+color dot4 4.6s #0f172a>#34d399
+color dot4 4.6s #38bdf8>#34d399 prop=stroke
+
+# Step text below track
+text l1 145,242 "Ordered" size=10 fill=#94a3b8 anchor=middle
+text l2 255,242 "Packed" size=10 fill=#94a3b8 anchor=middle
+text l3 365,242 "Shipped" size=10 fill=#94a3b8 anchor=middle
+text l4 475,242 "Delivered" size=10 fill=#94a3b8 anchor=middle
+
+# SFX cues
+sfx 0.4s pop
+sfx 1.8s click
+sfx 3.2s whoosh
+sfx 4.6s success
+
+# Voiceover
+say 0.4s "Order confirmed."
+say +0.3s "Packed and ready."
+say +0.3s "Shipped out."
+say +0.3s "Delivered right to your door!"
+```

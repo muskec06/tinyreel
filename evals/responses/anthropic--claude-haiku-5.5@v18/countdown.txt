@@ -1,0 +1,27 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3
+text n3 320,220 "3" size=140 weight=700 anchor=middle fill=#ffd166
+text n2 320,220 "2" size=140 weight=700 anchor=middle fill=#ffd166
+text n1 320,220 "1" size=140 weight=700 anchor=middle fill=#ffd166
+text go 320,220 "Go!" size=120 weight=700 anchor=middle fill=#06d6a0
+
+fade n3 0s..0.05s 0..1
+fade n3 0.85s..0.95s 0
+scale n3 0s..0.3s 0.5..1 ease=back
+
+fade n2 1s..1.05s 0..1
+fade n2 1.85s..1.95s 0
+scale n2 1s..1.3s 0.5..1 ease=back
+
+fade n1 2s..2.05s 0..1
+fade n1 2.85s..2.95s 0
+scale n1 2s..2.3s 0.5..1 ease=back
+
+fade go 3s..3.05s 0..1
+scale go 3s..3.4s 0..1 ease=back
+
+sfx 0s beep
+sfx 1s beep
+sfx 2s beep
+sfx 3s success
+```

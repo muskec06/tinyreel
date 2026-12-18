@@ -1,0 +1,32 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3 sub=words
+
+# Login button
+rect btn 240,150 160x50 r=25 fill=#3b82f6
+text btnlabel 270,182 "Log in" size=20 fill=#fff
+fade btn 0s..0.4s 0..1
+
+# Tap indicator moves onto the button
+circle dot 400,80 6 fill=#fff
+move dot 0.8s..1.3s from=0,0 to=-80,95 ease=inout
+fade dot 0.8s..1s 0..1
+hide dot 1.3s
+
+# Press
+color btn 1.3s #3b82f6>#1d4ed8
+
+# Ripple spreading from the tap point
+circle ripple 320,175 110 fill=none stroke=#60a5fa width=3
+show ripple 1.4s
+scale ripple 1.4s..2.2s 0.15..1 ease=out origin=320,175
+fade ripple 1.4s..2.4s 0
+
+# Welcome toast
+rect toast 170,270 300x44 r=22 fill=#16a34a
+text toastlabel 215,298 "Welcome back" size=18 fill=#fff in=toast
+fade toast 2.4s..2.9s 0..1
+move toast 2.4s..2.9s from=0,20
+
+say 0.5s "Tap Log in."
+say 2.4s "Welcome back."
+```

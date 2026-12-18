@@ -1,0 +1,31 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=3
+
+# Background glow
+circle glow 320,231 100 fill=#e11d48 op=0.15
+scale glow 2.2s..2.7s 1..1.35 ease=out
+fade glow 2.7s..3.4s 0.15>0.05
+
+# Header text
+text thanks 320,130 "Thanks for watching" size=34 weight=bold anchor=middle fill=#ffffff
+text sub 320,165 "Don't forget to like & subscribe" size=14 anchor=middle fill=#94a3b8
+
+# Subscribe button
+rect btn 220,207 200x48 r=24 fill=#e11d48
+icon bell 260,231 bell size=20 stroke=#ffffff width=2
+text btext 280,237 "SUBSCRIBE" size=15 weight=bold fill=#ffffff anchor=start
+
+# Entrance
+fade thanks,sub 0.3s..0.9s
+move thanks,sub 0.3s..0.9s from=0,20 ease=out
+fade btn,bell,btext 0.7s..1.2s
+move btn,bell,btext 0.7s..1.2s from=0,20 ease=out
+
+# Bounce with whoosh
+sfx 2.1s whoosh
+scale btn,bell,btext 2.1s..2.4s 1..1.2 ease=out
+scale btn,bell,btext 2.4s..2.8s 1.2..1 ease=back
+color btn 2.1s..2.4s #e11d48>#f43f5e
+color btn 2.4s..2.8s #f43f5e>#e11d48
+sfx 2.8s click
+```

@@ -1,0 +1,35 @@
+```reel
+reel 640x360 7s bg=#0b1329 poster=3.5 sub=words
+
+rect card 140,80 360x180 r=16 fill=#131f37 stroke=#1e2d4a width=1.5
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20
+
+icon cloud_ico 320,122 cloud size=32 stroke=#38bdf8 width=2 in=card
+fade cloud_ico 0.2s..0.6s
+pulse cloud_ico 0.8s..5.8s period=1 min=0.5
+
+text title 320,154 "Uploading..." size=16 weight=600 anchor=middle fill=#f1f5f9 in=card
+fade title 0.3s..0.6s
+hide title 5.8s
+
+text done_txt 320,154 "Upload complete!" size=16 weight=600 anchor=middle fill=#34d399 in=card
+fade done_txt 5.8s..6.1s
+
+rect track 180,178 280x12 r=6 fill=#1e2d4a in=card
+fade track 0.3s..0.6s
+
+rect fill 180,178 280x12 r=6 fill=#38bdf8 in=card
+fade fill 0.3s..0.6s
+scale fill 0.8s..5.8s 0..1 axis=x origin=180,184 ease=linear
+color fill 5.8s..6.1s #38bdf8>#34d399
+
+text pct 320,218 "0%" size=14 weight=500 font=mono anchor=middle fill=#94a3b8 in=card
+fade pct 0.4s..0.7s
+count pct 0.8s..5.8s 0..100
+color pct 5.8s..6.1s #94a3b8>#34d399
+
+say 0.5s "Uploading your file."
+sfx 5.8s success
+say +0.2s "Upload complete."
+```

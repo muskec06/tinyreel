@@ -1,0 +1,86 @@
+```reel
+reel 640x360 8.5s bg=#0f172a poster=3 sub=words
+
+text title 320,45 "Client-Server Request Lifecycle" size=18 weight=bold fill=#f8fafc anchor=middle
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+# Architecture cards
+rect card_u 60,95 100x110 r=16 fill=#1e293b stroke=#334155 width=1.5
+icon user_ico 110,135 user size=36 stroke=#38bdf8
+text user_txt 110,180 "Client" size=13 fill=#e2e8f0 anchor=middle weight=bold
+
+rect card_s 270,95 100x110 r=16 fill=#1e293b stroke=#334155 width=1.5
+icon srv_ico 320,135 server size=36 stroke=#818cf8
+text srv_txt 320,180 "Server" size=13 fill=#e2e8f0 anchor=middle weight=bold
+
+rect card_d 480,95 100x110 r=16 fill=#1e293b stroke=#334155 width=1.5
+icon db_ico 530,135 database size=36 stroke=#34d399
+text db_txt 530,180 "Database" size=13 fill=#e2e8f0 anchor=middle weight=bold
+
+# Request / Response pathways
+line req_path1 160,130 270,130 stroke=#334155 width=2 dash=4,4
+line res_path1 160,170 270,170 stroke=#334155 width=2 dash=4,4
+line req_path2 370,130 480,130 stroke=#334155 width=2 dash=4,4
+line res_path2 370,170 480,170 stroke=#334155 width=2 dash=4,4
+
+text lbl_req 215,120 "Request" size=11 fill=#64748b anchor=middle
+text lbl_qry 425,120 "Query" size=11 fill=#64748b anchor=middle
+text lbl_data 425,190 "Data" size=11 fill=#64748b anchor=middle
+text lbl_res 215,190 "Response" size=11 fill=#64748b anchor=middle
+
+fade card_u,card_s,card_d,user_ico,srv_ico,db_ico,user_txt,srv_txt,db_txt 0s..0.5s
+fade req_path1,res_path1,req_path2,res_path2,lbl_req,lbl_qry,lbl_data,lbl_res 0.3s..0.8s
+
+# Packets
+circle dot1 165,130 7 fill=#38bdf8
+fade dot1 0.8s..1.0s 0..1
+move dot1 1.0s..2.0s from=0,0 to=100,0 ease=inout
+hide dot1 2.0s
+
+circle dot2 375,130 7 fill=#818cf8
+fade dot2 2.5s..2.7s 0..1
+move dot2 2.7s..3.7s from=0,0 to=100,0 ease=inout
+hide dot2 3.7s
+
+circle dot3 475,170 7 fill=#34d399
+fade dot3 4.3s..4.5s 0..1
+move dot3 4.5s..5.5s from=0,0 to=-100,0 ease=inout
+hide dot3 5.5s
+
+circle dot4 265,170 7 fill=#38bdf8
+fade dot4 5.9s..6.1s 0..1
+move dot4 6.1s..7.1s from=0,0 to=-100,0 ease=inout
+hide dot4 7.1s
+
+# Card Reactions
+scale card_s 2.0s..2.2s 1..1.06 ease=out
+scale card_s 2.2s..2.4s 1.06..1 ease=in
+color card_s 2.0s..2.4s #1e293b>#312e81
+
+scale card_d 3.7s..3.9s 1..1.06 ease=out
+scale card_d 3.9s..4.1s 1.06..1 ease=in
+color card_d 3.7s..4.1s #1e293b>#064e3b
+
+scale card_s 5.5s..5.7s 1..1.06 ease=out
+scale card_s 5.7s..5.9s 1.06..1 ease=in
+
+scale card_u 7.1s..7.3s 1..1.06 ease=out
+scale card_u 7.3s..7.5s 1.06..1 ease=in
+color card_u 7.1s..7.5s #1e293b>#064e3b
+
+# Sound effects
+sfx 1.0s whoosh
+sfx 2.0s pop
+sfx 2.7s whoosh
+sfx 3.7s pop
+sfx 4.5s chime
+sfx 5.5s pop
+sfx 6.1s whoosh
+sfx 7.1s success
+
+# Narration
+say 0.6s "The client initiates a request to the server."
+say +0.4s "The server processes it and queries the database."
+say +0.4s "The database returns records, completing the round trip."
+```

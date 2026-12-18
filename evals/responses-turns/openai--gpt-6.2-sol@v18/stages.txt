@@ -1,0 +1,29 @@
+reel 640x360 8s bg=#0e1726 poster=7
+rect card 120,64 400x230 r=24 fill=#18263b
+text title 320,100 "ORDER TRACKER" size=15 weight=700 anchor=middle fill=#a9bad1
+path package "M320 118 L364 139 L364 185 L320 207 L276 185 L276 139 Z M276 139 L320 161 L364 139 M320 161 L320 207 M298 129 L342 150 L342 167" fill=#233f55 stroke=#7dd3fc width=3 cap=round join=round
+rect track 196,270 248x4 r=2 fill=#344861
+rect progress 196,270 248x4 r=2 fill=#7dd3fc
+text ordered 320,247 "Ordered" size=32 weight=700 anchor=middle fill=#f4f8ff
+text packed 320,247 "Packed" size=32 weight=700 anchor=middle fill=#f4f8ff
+text shipped 320,247 "Shipped" size=32 weight=700 anchor=middle fill=#f4f8ff
+text delivered 320,247 "Delivered" size=32 weight=700 anchor=middle fill=#86efac
+fade package 0s..0.35s
+fade ordered 0s..0.25s
+hide ordered 2s
+fade packed 2s..2.25s
+hide packed 4s
+fade shipped 4s..4.25s
+hide shipped 6s
+fade delivered 6s..6.25s
+scale progress 0s..0.35s 0..0.25 axis=x origin=196,272
+scale progress 2s..2.3s 0.25..0.5 axis=x origin=196,272
+scale progress 4s..4.3s 0.5..0.75 axis=x origin=196,272
+scale progress 6s..6.3s 0.75..1 axis=x origin=196,272
+color progress 6s..6.3s #7dd3fc>#86efac
+color package 6s..6.3s #7dd3fc>#86efac prop=stroke
+say 0.3s "Order placed."
+say 2.25s "Packed and ready."
+say 4.25s "On its way."
+say 6.25s "Delivered!"
+sfx 6s chime vol=0.25

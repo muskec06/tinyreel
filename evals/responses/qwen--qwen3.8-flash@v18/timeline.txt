@@ -1,0 +1,21 @@
+reel 640x360 8s bg=#0e1726 poster=6
+line timeline 100,200 540,200 stroke=#4d6180 width=4 cap=round
+circle dot1 140,200 r=10 fill=#61a5ff stroke=#0e1726 width=3
+circle dot2 320,200 r=10 fill=#61a5ff stroke=#0e1726 width=3
+circle dot3 500,200 r=10 fill=#61a5ff stroke=#0e1726 width=3
+text lbl1 140,165 "2020 Start" size=18 anchor=middle fill=#dbe6ff
+text lbl2 320,165 "2022 Grow" size=18 anchor=middle fill=#dbe6ff
+text lbl3 500,165 "2024 Now" size=18 anchor=middle fill=#dbe6ff
+draw timeline 0.2s..1.2s ease=linear
+scale dot1 1.2s..1.7s 0..1.2 ease=back
+fade lbl1 1.6s..2.0s 1
+move lbl1 1.6s..2.0s from=0,10 to=0,0 ease=out
+sfx 1.2s pop vol=0.5
+scale dot2 2.8s..3.3s 0..1.2 ease=back
+fade lbl2 3.2s..3.6s 1
+move lbl2 3.2s..3.6s from=0,10 to=0,0 ease=out
+sfx 2.8s pop vol=0.5
+scale dot3 4.4s..4.9s 0..1.2 ease=back
+fade lbl3 4.8s..5.2s 1
+move lbl3 4.8s..5.2s from=0,10 to=0,0 ease=out
+sfx 4.4s pop vol=0.5

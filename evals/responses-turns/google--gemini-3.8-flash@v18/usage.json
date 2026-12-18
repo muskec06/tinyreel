@@ -1,0 +1,18 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "prompt": "cfbee84f2379",
+ "answers": {
+  "stages": {
+   "prompt": 1432,
+   "completion": 5605,
+   "cost": 0.022093,
+   "finish": "stop"
+  },
+  "stacked": {
+   "prompt": 1433,
+   "completion": 8615,
+   "cost": 0.033381,
+   "finish": "stop"
+  }
+ }
+}

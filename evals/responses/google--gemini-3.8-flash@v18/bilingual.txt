@@ -1,0 +1,29 @@
+```reel
+reel 640x360 6s bg=#0f172a langs=tr,de poster=2
+
+rect card 110,75 420x210 r=18 fill=#1e293b stroke=#334155 width=1
+icon user_icon 320,112 user size=32 stroke=#38bdf8
+text heading 320,162 "Welcome!" size=32 weight=700 fill=#f8fafc anchor=middle tr="Hoş Geldiniz!" de="Willkommen!"
+text body 320,198 "Great to have you here." size=16 fill=#94a3b8 anchor=middle tr="Burada olmanız harika." de="Schön, dass Sie hier sind."
+
+rect chip1 135,226 110x32 r=16 fill=#0f172a stroke=#334155 width=1
+text chip1_t 190,247 "EN • Hello" size=12 weight=600 fill=#cbd5e1 anchor=middle
+
+rect chip2 265,226 110x32 r=16 fill=#0f172a stroke=#334155 width=1
+text chip2_t 320,247 "TR • Merhaba" size=12 weight=600 fill=#cbd5e1 anchor=middle
+
+rect chip3 395,226 110x32 r=16 fill=#0f172a stroke=#334155 width=1
+text chip3_t 450,247 "DE • Hallo" size=12 weight=600 fill=#cbd5e1 anchor=middle
+
+fade card 0s..0.6s
+move card 0s..0.6s from=0,25 ease=out
+fade user_icon,heading,body 0.2s..0.7s
+scale user_icon 0.2s..0.7s 0..1 ease=back
+
+fade chip1,chip1_t 0.7s..1.1s
+fade chip2,chip2_t 0.9s..1.3s
+fade chip3,chip3_t 1.1s..1.5s
+
+sfx 0.2s chime
+say 0.6s "Welcome! Great to have you here." tr="Hoş geldiniz! Burada olmanız harika." de="Willkommen! Schön, dass Sie hier sind."
+```

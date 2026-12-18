@@ -1,0 +1,39 @@
+```reel
+reel 640x360 4.5s bg=#0b1120 poster=2
+
+# Login card container
+rect card 160,75 320x210 r=16 fill=#111827 stroke=#1f2937 width=1.5
+text header 190,108 "Account Login" size=15 weight=600 fill=#f8fafc
+
+# Password input field
+rect field 190,122 260x42 r=8 fill=#1f2937 stroke=#374151 width=1.5
+text dots 208,148 "••••••••••••" size=18 fill=#9ca3af
+icon lock 424,143 lock size=16 stroke=#6b7280
+
+# Error message banner
+rect banner 190,180 260x42 r=8 fill=#1e293b stroke=#475569 width=1.5
+icon badge 212,201 x size=16 stroke=#94a3b8
+text label 230,206 "Incorrect password" size=14 weight=600 fill=#cbd5e1
+
+# Entrance
+fade card,header,field,dots,lock,banner,badge,label 0s..0.4s
+move card,header,field,dots,lock,banner,badge,label 0s..0.5s from=0,16 ease=out
+
+# Error trigger: sound & color shift to red
+sfx 0.8s error
+color field 0.8s..1s #374151>#dc2626 prop=stroke
+color banner 0.8s..1s #1e293b>#451a1a
+color banner 0.8s..1s #475569>#ef4444 prop=stroke
+color badge 0.8s..1s #94a3b8>#ef4444 prop=stroke
+color label 0.8s..1s #cbd5e1>#fca5a5
+
+# Error message shakes
+move banner,badge,label 0.8s..0.88s from=0,0 to=-10,0
+move banner,badge,label 0.88s..0.96s from=-10,0 to=10,0
+move banner,badge,label 0.96s..1.04s from=10,0 to=-8,0
+move banner,badge,label 1.04s..1.12s from=-8,0 to=8,0
+move banner,badge,label 1.12s..1.2s from=8,0 to=0,0
+
+# Spoken voice
+say 1.2s "Check your password."
+```

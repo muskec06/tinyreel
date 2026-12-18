@@ -1,0 +1,78 @@
+reel 640x360 13s bg=#0e1726 poster=5 sub=dark,words
+text title 320,41 "Ohm’s law" size=28 weight=700 anchor=middle fill=#f1f5ff
+path wire "M128 146 V108 H279 M361 108 H512 V218 H128 V166" fill=none stroke=#8395b3 width=4 cap=round join=round
+line positive 109,146 147,146 stroke=#ffd278 width=5 cap=round
+line negative 117,166 139,166 stroke=#ffd278 width=5 cap=round
+text plus 101,150 "+" size=17 anchor=end fill=#ffd278
+text minus 101,172 "−" size=17 anchor=end fill=#ffd278
+text battery 100,157 "Battery" size=16 anchor=end fill=#ffd278
+move battery 0s..0.6s from=-8,0 to=-24,0
+fade battery 0s..0.6s
+path resistor "M279 108 L286 108 L293 96 L302 120 L311 96 L320 120 L329 96 L338 120 L347 96 L354 108 L361 108" fill=none stroke=#ff9e7e width=4 cap=round join=round
+text resistorLabel 320,84 "Resistor" size=16 anchor=middle fill=#ffb59c
+text direction 320,174 "Conventional current ↻" size=17 anchor=middle fill=#71eed8
+fade direction 2.5s..3s
+circle topA 140,108 5 fill=#71eed8
+circle topB 140,108 5 fill=#71eed8
+circle topC 140,108 5 fill=#71eed8
+circle topD 140,108 5 fill=#71eed8
+circle topE 140,108 5 fill=#71eed8
+circle topF 140,108 5 fill=#71eed8
+move topA 2.5s..4s from=0,0 to=132,0 ease=linear
+move topB 4s..5.5s from=0,0 to=132,0 ease=linear
+move topC 5.5s..7s from=0,0 to=132,0 ease=linear
+move topD 7s..8.5s from=0,0 to=132,0 ease=linear
+move topE 8.5s..10s from=0,0 to=132,0 ease=linear
+move topF 10s..11.5s from=0,0 to=132,0 ease=linear
+show topA 2.5s
+hide topA 4s
+show topB 4s
+hide topB 5.5s
+show topC 5.5s
+hide topC 7s
+show topD 7s
+hide topD 8.5s
+show topE 8.5s
+hide topE 10s
+show topF 10s
+hide topF 11.5s
+circle rightA 512,108 5 fill=#71eed8
+circle rightB 512,108 5 fill=#71eed8
+circle rightC 512,108 5 fill=#71eed8
+circle rightD 512,108 5 fill=#71eed8
+move rightA 3s..4.2s from=0,0 to=0,110 ease=linear
+move rightB 5s..6.2s from=0,0 to=0,110 ease=linear
+move rightC 7s..8.2s from=0,0 to=0,110 ease=linear
+move rightD 9s..10.2s from=0,0 to=0,110 ease=linear
+show rightA 3s
+hide rightA 4.2s
+show rightB 5s
+hide rightB 6.2s
+show rightC 7s
+hide rightC 8.2s
+show rightD 9s
+hide rightD 10.2s
+circle baseA 512,218 5 fill=#71eed8
+circle baseB 512,218 5 fill=#71eed8
+circle baseC 512,218 5 fill=#71eed8
+circle baseD 512,218 5 fill=#71eed8
+move baseA 4.2s..8.4s from=0,0 to=-384,0 ease=linear
+move baseB 6.2s..10.4s from=0,0 to=-384,0 ease=linear
+move baseC 8.2s..12.4s from=0,0 to=-384,0 ease=linear
+move baseD 10.2s..12.9s from=0,0 to=-247,0 ease=linear
+show baseA 4.2s
+hide baseA 8.4s
+show baseB 6.2s
+hide baseB 10.4s
+show baseC 8.2s
+hide baseC 12.4s
+show baseD 10.2s
+text equation 320,272 "V = I × R" size=36 weight=700 anchor=middle fill=#f1f5ff
+text units 320,302 "V: volts    I: amps    R: ohms" size=16 anchor=middle fill=#b7c6de
+fade equation 6.5s..7s
+move equation 6.5s..7s from=0,10
+fade units 7s..7.5s
+say 0.4s "The battery provides voltage."
+say 2.5s "Current flows around the closed loop. The resistor opposes that flow."
+say 6.6s "Voltage equals current times resistance."
+say 9s "With the same battery, more resistance means less current."

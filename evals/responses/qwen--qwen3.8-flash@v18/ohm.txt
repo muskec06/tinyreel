@@ -1,0 +1,121 @@
+reel 640x360 12s bg=#0e1726 poster=3 sub=words
+
+# wires
+line w1 120,100 520,100 stroke=#66b3ff width=4
+line w2 520,100 520,220 stroke=#66b3ff width=4
+line w3 120,220 520,220 stroke=#66b3ff width=4
+line w4 120,100 120,220 stroke=#66b3ff width=4
+draw w1 0s..0.7s ease=out
+draw w2 0.2s..0.9s ease=out
+draw w3 0.4s..1.1s ease=out
+draw w4 0.6s..1.3s ease=out
+
+# resistor
+rect resistor 260,85 120x30 r=6 fill=#1d2b4a stroke=#8ab4ff width=2
+text r_label 320,100 "R" size=20 anchor=middle fill=#fff
+move resistor 0.7s..1.3s from=0,20 to=0,0 ease=back
+move r_label 0.7s..1.3s from=0,20 to=0,0 ease=back
+
+# battery
+rect battery 260,205 120x30 r=6 fill=#1d2b4a stroke=#8ab4ff width=2
+text v_label 320,220 "V" size=20 anchor=middle fill=#fff
+move battery 1.0s..1.6s from=0,-20 to=0,0 ease=back
+move v_label 1.0s..1.6s from=0,-20 to=0,0 ease=back
+
+# labels
+text resistor_name 320,65 "Resistor" size=16 anchor=middle fill=#9fb3d1
+text battery_name 320,250 "Battery" size=16 anchor=middle fill=#9fb3d1
+hide resistor_name 0s
+fade resistor_name 1.3s..1.8s 1
+move resistor_name 1.3s..1.8s from=0,10 to=0,0 ease=out
+hide battery_name 0s
+fade battery_name 1.6s..2.1s 1
+move battery_name 1.6s..2.1s from=0,-10 to=0,0 ease=out
+
+# current label
+text i_label 170,80 "I" size=20 anchor=middle fill=#ffd166
+hide i_label 0s
+fade i_label 1.5s..1.8s 1
+move i_label 1.5s..4.5s from=0,0 to=320,0 ease=linear
+fade i_label 4.2s..4.5s 0
+
+# top current dots
+circle d1 130,100 r=5 fill=#ffd166
+circle d2 130,100 r=5 fill=#ffd166
+circle d3 130,100 r=5 fill=#ffd166
+circle d4 130,100 r=5 fill=#ffd166
+circle d5 130,100 r=5 fill=#ffd166
+
+hide d1 0s
+fade d1 1.5s..1.8s 1
+move d1 1.5s..4.5s from=0,0 to=390,0 ease=linear
+fade d1 4.2s..4.5s 0
+
+hide d2 0s
+fade d2 2.0s..2.3s 1
+move d2 2.0s..5.0s from=0,0 to=390,0 ease=linear
+fade d2 4.7s..5.0s 0
+
+hide d3 0s
+fade d3 2.5s..2.8s 1
+move d3 2.5s..5.5s from=0,0 to=390,0 ease=linear
+fade d3 5.2s..5.5s 0
+
+hide d4 0s
+fade d4 3.0s..3.3s 1
+move d4 3.0s..6.0s from=0,0 to=390,0 ease=linear
+fade d4 5.7s..6.0s 0
+
+hide d5 0s
+fade d5 3.5s..3.8s 1
+move d5 3.5s..6.5s from=0,0 to=390,0 ease=linear
+fade d5 6.2s..6.5s 0
+
+# bottom current dots
+circle b1 520,220 r=5 fill=#ffd166
+circle b2 520,220 r=5 fill=#ffd166
+circle b3 520,220 r=5 fill=#ffd166
+circle b4 520,220 r=5 fill=#ffd166
+circle b5 520,220 r=5 fill=#ffd166
+
+hide b1 0s
+fade b1 2.0s..2.3s 1
+move b1 2.0s..5.0s from=0,0 to=-390,0 ease=linear
+fade b1 4.7s..5.0s 0
+
+hide b2 0s
+fade b2 2.5s..2.8s 1
+move b2 2.5s..5.5s from=0,0 to=-390,0 ease=linear
+fade b2 5.2s..5.5s 0
+
+hide b3 0s
+fade b3 3.0s..3.3s 1
+move b3 3.0s..6.0s from=0,0 to=-390,0 ease=linear
+fade b3 5.7s..6.0s 0
+
+hide b4 0s
+fade b4 3.5s..3.8s 1
+move b4 3.5s..6.5s from=0,0 to=-390,0 ease=linear
+fade b4 6.2s..6.5s 0
+
+hide b5 0s
+fade b5 4.0s..4.3s 1
+move b5 4.0s..7.0s from=0,0 to=-390,0 ease=linear
+fade b5 6.7s..7.0s 0
+
+# formula
+text formula 320,295 "V = I × R" size=30 anchor=middle fill=#fff font=mono
+hide formula 0s
+fade formula 7.0s..7.7s 1
+move formula 7.0s..7.7s from=0,20 to=0,0 ease=out
+pulse formula 8.0s..11.0s period=1 min=0.5
+
+# sound
+say 0.6s "Ohm's law relates voltage, current, and resistance." voice=en-us rate=165
+say +0.3s "The battery pushes current through the wire." voice=en-us rate=165
+say +0.3s "The resistor limits current." voice=en-us rate=165
+say +0.3s "Voltage equals current times resistance." voice=en-us rate=165
+sfx 0.7s pop vol=0.25
+sfx 1.0s pop vol=0.25
+sfx 1.5s whoosh vol=0.2
+sfx 7.0s chime vol=0.3

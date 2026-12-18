@@ -1,0 +1,28 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3
+line axis 80,180 560,180 stroke=#5b6b8c width=3 cap=round
+circle d1 160,180 10 fill=#7dd3fc
+circle d2 320,180 10 fill=#7dd3fc
+circle d3 480,180 10 fill=#7dd3fc
+text y1 160,140 "2020" size=22 weight=bold anchor=middle fill=#ffffff
+text y2 320,140 "2022" size=22 weight=bold anchor=middle fill=#ffffff
+text y3 480,140 "2024" size=22 weight=bold anchor=middle fill=#ffffff
+text l1 160,222 "Founded" size=16 anchor=middle fill=#cbd5e1
+text l2 320,222 "Grew team" size=16 anchor=middle fill=#cbd5e1
+text l3 480,222 "Went global" size=16 anchor=middle fill=#cbd5e1
+scale d1 0.5s..0.9s 0..1 ease=back
+scale d2 1.5s..1.9s 0..1 ease=back
+scale d3 2.5s..2.9s 0..1 ease=back
+fade y1 0.5s..0.9s
+fade y2 1.5s..1.9s
+fade y3 2.5s..2.9s
+move l1 0.6s..1.0s from=0,10
+move l2 1.6s..2.0s from=0,10
+move l3 2.6s..3.0s from=0,10
+fade l1 0.6s..1.0s
+fade l2 1.6s..2.0s
+fade l3 2.6s..3.0s
+sfx 0.5s pop
+sfx 1.5s pop
+sfx 2.5s pop
+```

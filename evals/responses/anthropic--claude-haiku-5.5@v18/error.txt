@@ -1,0 +1,12 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3 sub=words
+rect card 200,130 240x100 r=12 fill=#1d2b4a
+text t 320,190 "Check your password" size=22 anchor=middle fill=#ffffff in=card
+fade card 0s..0.5s
+say 0.5s "Check your password."
+move card 1.5s..1.6s from=-10,0 to=0,0
+move card 1.6s..1.7s from=10,0 to=0,0
+move card 1.7s..1.8s from=-6,0 to=0,0
+move card 1.8s..1.9s from=6,0 to=0,0
+color card 1.5s..2s #1d2b4a>#b3261e
+```

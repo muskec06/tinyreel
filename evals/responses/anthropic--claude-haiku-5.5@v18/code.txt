@@ -1,0 +1,15 @@
+```
+reel 640x360 12s bg=#0e1726 poster=6 sub=words
+rect panel 60,60 520x170 r=10 fill=#1d2b4a
+text l1 90,120 "name = 'tiny'" size=18 font=mono anchor=start fill=#e6edf7
+text l2 90,160 "for i in range(3):" size=18 font=mono anchor=start fill=#e6edf7
+text l3 90,200 "    print(name, i)" size=18 font=mono anchor=start fill=#e6edf7
+type l1 0.5s..1.5s cursor
+type l2 1.6s..2.8s cursor
+type l3 2.9s..4.5s cursor
+code out 90,256 "tiny 0\ntiny 1\ntiny 2" size=16 fill=#7ee787
+fade out 5s..5.6s
+say 5.8s "This code prints three lines."
+say +0.3s "The loop runs three times, counting zero, one, and two."
+say +0.3s "Each time, it prints the name followed by the counter."
+```

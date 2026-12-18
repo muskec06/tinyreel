@@ -1,0 +1,18 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "prompt": "cfbee84f2379",
+ "answers": {
+  "stages": {
+   "prompt": 1336,
+   "completion": 561,
+   "cost": 0.008948,
+   "finish": "stop"
+  },
+  "stacked": {
+   "prompt": 1337,
+   "completion": 1251,
+   "cost": 0.012726,
+   "finish": "stop"
+  }
+ }
+}

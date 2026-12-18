@@ -1,0 +1,36 @@
+```reel
+reel 640x360 8s bg=#0b1120 sub=words
+
+# Header
+text title 120,38 "Annual Energy Mix" size=18 weight=bold fill=#f8fafc anchor=start
+text sub 120,54 "Electricity generation share by source (%)" size=11 fill=#94a3b8 anchor=start
+fade title,sub 0.2s..0.6s
+move title,sub 0.2s..0.6s from=0,-10
+
+# Legend
+rect leg1 120,70 10x10 r=2 fill=#64748b
+text leg1-t 136,78 "Coal" size=11 fill=#cbd5e1 anchor=start
+rect leg2 184,70 10x10 r=2 fill=#38bdf8
+text leg2-t 200,78 "Gas" size=11 fill=#cbd5e1 anchor=start
+rect leg3 242,70 10x10 r=2 fill=#facc15
+text leg3-t 258,78 "Solar" size=11 weight=bold fill=#facc15 anchor=start
+fade leg1,leg1-t,leg2,leg2-t,leg3,leg3-t 0.4s..0.8s
+move leg1,leg1-t,leg2,leg2-t,leg3,leg3-t 0.4s..0.8s from=0,-5
+
+# Stacked bar chart (Coal / Gas / Solar)
+chart energy 120,95 400x175 bars 55/30/15,45/32/23,32/33/35,18/28/54 labels=2021,2022,2023,2024
+fade energy 0.3s..0.9s
+move energy 0.3s..0.9s from=0,24 ease=out
+
+# Highlight badge on 2024 solar surge
+rect pill 405,62 115x24 r=12 fill=#fef08a stroke=#facc15 width=1.5
+text pill-t 462,74 "Solar leads: 54%" size=10 weight=bold fill=#854d0e anchor=middle in=pill
+fade pill,pill-t 4.1s..4.5s
+scale pill,pill-t 4.1s..4.5s 0..1 ease=back
+
+# Audio & narration
+sfx 0.3s chime
+say 0.5s "Over the past four years, our energy mix has shifted dramatically."
+sfx 4.1s pop
+say +0.3s "As coal phases down, solar has surged to become the leading power source."
+```
