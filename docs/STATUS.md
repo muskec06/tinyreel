@@ -148,7 +148,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-git-branch](steps/phase-126/01-git-branch.md) | done | HASH |
+| [01-git-branch](steps/phase-126/01-git-branch.md) | done | d060f90 |
 | [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | pending | |
 
 ## Tried and rejected
@@ -161,7 +161,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-126/01-git-branch — done (HASH)
+### phase-126/01-git-branch — done (d060f90)
 - What exists: examples/git-branch.reel (21 s, one part, Piper voice, `sub=words`): main line, a feature branch drawn off it with two commits while main gets one, a merge commit; the five git commands typed in a code panel. Gallery, README gallery (beside passwords), bench, stills (23); other gallery files byte-identical.
 - Numbers: 853 tokens against 5,907 for its SVG + CSS (6.9×), 324 KB; bench total thirteen scenes 9,506 vs 53,393 (5.6×); readme-numbers counts up to sixteen in words.
 - Found: a `draw` path with round caps shows a dot before its span; a short `fade` at the start of the draw hides it (used twice here).
