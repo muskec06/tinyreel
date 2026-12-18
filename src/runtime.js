@@ -12,7 +12,12 @@ import { PLAYER_MIN } from './player.min.js';
 export function attachPlayer(root, decodeModel, domToModel) {
   const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
   const poster = parseFloat(root.getAttribute('data-poster') || String(D * 0.5));
-  const ac = root.querySelector('audio-code');
+  // The player comes before the sound data in the file (D-096), so while the file loads <audio-code> may be missing
+  // or still growing: AC() finds it, fin() says it is complete (the parser has passed its end) or the page has loaded.
+  let ac = null, sr = 0;
+  const AC = () => { if (!ac && (ac = root.querySelector('audio-code'))) sr = +ac.getAttribute('sr'); return ac; };
+  const fin = () => document.readyState !== 'loading' || !!(AC() && ac.nextSibling);
+  const later = (c, f) => (c() ? f() : setTimeout(() => later(c, f), 100));
   const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
   const W = root.viewBox.baseVal.width, H = root.viewBox.baseVal.height;
   const ui = el('g', { 'data-ui': '', style: 'cursor:pointer;font:12px system-ui,sans-serif' }, root);
@@ -27,23 +32,26 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
   const live = el('text', { x: -999, y: -999, 'fill-opacity': 0, role: 'status', 'aria-live': 'polite' }, ui);
   const say = (w) => { live.textContent = w + (hurt ? ', sound damaged' : ''); };
-  let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, hurt = 0, raf = 0, timers = [];
+  let t = poster, playing = false, hover = false, ctx = null, srcs = [], t0 = 0, pcm = null, hurt = 0, raf = 0, timers = [], held = 0;
   const showKnob = () => { const on = !playing || hover; knob.style.transition = on ? 'opacity .2s' : 'opacity .4s .8s'; knob.style.opacity = on ? '1' : '0'; };
   let still = 0;
   root.addEventListener('pointermove', () => { hover = true; showKnob(); clearTimeout(still); still = setTimeout(() => { hover = false; showKnob(); }, 1500); });
   root.addEventListener('pointerleave', () => { hover = false; showKnob(); });
   const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
   const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
-  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s${hurt ? '  · sound damaged' : ''}`; };
+  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${held ? '…' : playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s${hurt ? '  · sound damaged' : ''}`; };
   // damaged sound data: the picture and motion still play, silent, and the bar says so
-  const decode = () => { if (pcm === null && ac) try { pcm = decodeModel(domToModel(ac)); } catch (e) { pcm = 0; hurt = 1; } return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+  const decode = () => { if (pcm === null && AC() && fin()) try { pcm = decodeModel(domToModel(ac)); } catch (e) { pcm = 0; hurt = 1; } return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
   // a long scene takes seconds to decode: a worker does it (the decoder's own source), so the page keeps answering.
-  // It first decodes only the tracks that sound in the 15 s after the play position and sends that part (the same
-  // samples as the whole mix there: tracks are decoded on their own and summed in order), then the whole mix.
-  // Where a worker cannot be made, it is decoded here as before.
-  let work = null, part = null, wait = [], plays = 0;
-  const sr = ac ? +ac.getAttribute('sr') : 0;
-  const startWork = (from) => {
+  // It decodes 15 s parts first (the tracks that sound there: the same samples as the whole mix there, as tracks are
+  // decoded on their own and summed in order), one after another while playing, then the whole mix once the file is
+  // in. Tracks are written in start order, so while the file loads a part is asked for only when a track starting
+  // after it has arrived. Where a worker cannot be made, it is decoded here as before.
+  let w = null, work = 0, got = [], wait = [], plays = 0;
+  const asked = new Set(), wake = () => wait.splice(0).forEach((f) => f());
+  const num = (x, q) => parseFloat(x.getAttribute(q)) || 0, all = () => [...AC().querySelectorAll('track')];
+  const worker = () => {
+    if (w || work) return w;
     try {
       // the worker gets the <audio-code> as text (one string is cheap to send) and reads it through a small stand-in
       // for the DOM calls domToModel makes (getAttribute, querySelectorAll by tag)
@@ -51,31 +59,52 @@ export function attachPlayer(root, decodeModel, domToModel) {
       const ES = 'n=>({getAttribute:x=>n.a[x]??null,querySelectorAll:q=>{const o=[],w=m=>{for(const c of m.k){if(c.t===q)o.push(E(c));w(c)}};w(n);return o}})';
       // the job, run in the worker: $d (read and decode a text) and postMessage are the worker's own
       const job = ({ p, f, u, h }) => { const y = p ? $d(p).slice(f, u) : $d(h); postMessage(p ? { y, f, u } : { y }, [y.buffer]); };
-      const w = new Worker(URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h)=>(${decodeModel})((${domToModel})(E(P(h))));onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' })));
-      w.onmessage = (e) => { const d = e.data; if (d.f !== undefined) { part = d; w.postMessage({ h: ac.outerHTML }); } else { w.terminate(); if (d.y) pcm = d.y; work = 2; } wait.splice(0).forEach((f) => f()); };
-      w.onerror = (e) => { e.preventDefault(); w.terminate(); work = 2; wait.splice(0).forEach((f) => f()); };
-      // first the tracks that sound from `from` to 15 s later (picked here from their attributes), then everything;
-      // the tag is written from localName so the player's source never holds the tag a reader looks for
-      const num = (x, q) => parseFloat(x.getAttribute(q)) || 0, all = [...ac.querySelectorAll('track')], hop = num(ac, 'hop'), n = num(ac, 'samples');
-      const use = all.filter((x) => num(x, 'at') < from + 15 && num(x, 'at') + (num(x, 'frames') * hop) / sr >= from);
-      if (use.length < all.length && n > 15 * sr) w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f: Math.max(0, Math.floor(from * sr)), u: Math.min(n, Math.ceil((from + 15) * sr)) });
-      else w.postMessage({ h: ac.outerHTML });
+      w = new Worker(URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h)=>(${decodeModel})((${domToModel})(E(P(h))));onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' })));
+      w.onmessage = (e) => { const d = e.data; if (d.f !== undefined) got.push(d); else { w.terminate(); w = null; if (d.y) pcm = d.y; work = 2; } wake(); };
+      w.onerror = (e) => { e.preventDefault(); w.terminate(); w = null; work = 2; wake(); };
       work = 1;
+      // the whole mix is asked for after the part this click asks for (a timer: the part is posted first)
+      setTimeout(() => later(fin, () => w && w.postMessage({ h: ac.outerHTML })));
     } catch (e) { work = 2; }
+    return w;
   };
-  // the sound for play position t: the part when it covers t, else the whole mix (decoded here if the worker failed)
+  // ask for the part from sample f (once the tracks it needs are in); none when the whole mix is as near
+  const askPart = (f) => {
+    if (asked.has(f) || pcm !== null || work === 2) return;
+    const t = f / sr, n = num(ac, 'samples'), hop = num(ac, 'hop');
+    if (!fin() && !all().some((x) => num(x, 'at') >= t + 15)) { if (!asked.has(-f - 1)) { asked.add(-f - 1); later(() => fin() || all().some((x) => num(x, 'at') >= t + 15), () => { asked.delete(-f - 1); askPart(f); }); } return; }
+    asked.add(f);
+    const a = all(), use = a.filter((x) => num(x, 'at') < t + 15 && num(x, 'at') + (num(x, 'frames') * hop) / sr >= t);
+    if (!worker() || (fin() && (use.length === a.length || n <= 15 * sr))) return;
+    // the tag is written from localName so the player's source never holds the tag a reader looks for
+    w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f, u: Math.min(n, f + 15 * sr) });
+  };
+  // the sound for play position t: a part that covers t, else the whole mix (decoded here if the worker failed);
+  // null when the file has no sound
   const soundAt = (t) => new Promise((ok) => {
-    if (!ac) return ok(null);
-    if (pcm === null && !work) startWork(t);
     const look = () => {
-      if (pcm !== null || work === 2) return ok(decode());
-      if (part && part.f <= t * sr && t * sr + sr < part.u) return ok({ sr, pcm: part.y, from: part.f / sr });
+      if (!AC()) return fin() ? ok(null) : later(() => AC() || fin(), look);
+      if (pcm !== null || (work === 2 && fin())) return ok(decode());
+      if (work === 2) return later(fin, look);
+      const s = Math.floor(t * sr), p = got.find((q) => q.f <= s && s + sr < q.u);
+      if (p) return ok({ sr, pcm: p.y, f: p.f });
+      askPart(s);
+      if (!work && fin()) worker();
       wait.push(look);
     };
     look();
   });
-  const whole = () => new Promise((ok) => { const look = () => (pcm !== null || work === 2 ? ok(decode()) : wait.push(look)); look(); });
-  const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
+  const whole = () => new Promise((ok) => { const look = () => (pcm !== null || (work === 2 && fin()) ? ok(decode()) : wait.push(look)); look(); });
+  const pending = () => (AC() ? all().filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
+  // lines with no sound of their own are spoken by the browser; while the file loads, more arrive with each part
+  const told = new Set();
+  const speak = (run) => {
+    const now = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
+    for (const p of pending()) {
+      const at = num(p, 'at') - now;
+      if (run === plays && at >= 0 && !told.has(p) && window.speechSynthesis) { told.add(p); timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000)); }
+    }
+  };
   function tick() {
     t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
     if (t >= D) { stop(); seek(D); return; }
@@ -85,8 +114,9 @@ export function attachPlayer(root, decodeModel, domToModel) {
   }
   function stop() {
     plays++; playing = false; cancelAnimationFrame(raf);
-    if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
-    timers.forEach(clearTimeout); timers = [];
+    for (const x of srcs) try { x.stop(); } catch (e) { /* already ended */ }
+    srcs = []; held = 0;
+    timers.forEach(clearTimeout); timers = []; told.clear();
     if (window.speechSynthesis) speechSynthesis.cancel();
     showKnob(); draw(); say('paused');
   }
@@ -97,30 +127,46 @@ export function attachPlayer(root, decodeModel, domToModel) {
     for (const a of anims()) a.pause();
     // the AudioContext is made inside the click (browsers allow sound only then), the samples come from a worker
     const run = ++plays;
-    if (ac && window.AudioContext) ctx = ctx || new AudioContext();
+    if ((AC() || !fin()) && window.AudioContext) ctx = ctx || new AudioContext();
+    held = 1; draw();
     const audio = await soundAt(t);
     if (run !== plays) return;
+    held = 0;
     let buf = null;
     if (audio && ctx) {
       await ctx.resume();
       if (run !== plays) return;
       try { buf = ctx.createBuffer(1, audio.pcm.length, audio.sr); buf.copyToChannel(audio.pcm, 0); } catch (e) { buf = null; hurt = 1; }
     }
+    const put = (y, when, off) => { const b = ctx.createBuffer(1, y.length, sr), x = ctx.createBufferSource(); b.copyToChannel(y, 0); x.buffer = b; x.connect(ctx.destination); x.start(when, off); srcs.push(x); return x; };
     if (buf) {
-      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); t0 = ctx.currentTime - t; src.start(0, t - (audio.from || 0));
-      // playing a part: when the whole mix is ready, it takes over at the same sample, 0.1 s ahead on the clock
-      if (audio.from !== undefined) whole().then((all) => {
+      const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.destination); t0 = ctx.currentTime - t; x.start(0, t - (audio.f || 0) / audio.sr); srcs.push(x);
+      // playing parts: the next one is asked for at once and starts on the sample where this one ends; if it is late,
+      // the player waits for it from there ("…")
+      const next = (f) => {
+        if (f >= num(ac, 'samples')) return;
+        askPart(f);
+        const look = () => {
+          if (run !== plays || pcm !== null || work === 2) return;
+          const q = got.find((p) => p.f === f);
+          if (!q) return wait.push(look);
+          const when = t0 + f / sr;
+          if (when < ctx.currentTime + 0.02) { stop(); seek(f / sr); return play(); }
+          put(q.y, when, 0); speak(run); next(q.u);
+        };
+        look();
+      };
+      if (audio.f !== undefined) { next(audio.f + audio.pcm.length); whole().then((all) => {
+        // when the whole mix is ready, it takes over at the same sample, 0.1 s ahead on the clock
         if (run !== plays || !all) return;
-        const b = ctx.createBuffer(1, all.pcm.length, all.sr), s2 = ctx.createBufferSource(), when = ctx.currentTime + 0.1;
-        b.copyToChannel(all.pcm, 0); s2.buffer = b; s2.connect(ctx.destination); s2.start(when, when - t0); src.stop(when); src = s2;
-      });
+        const when = ctx.currentTime + 0.1, old = srcs.splice(0);
+        for (const o of old) o.stop(when);
+        put(all.pcm, when, when - t0);
+      }); }
     }
     else { ctx = null; t0 = performance.now() / 1000 - t; }
-    for (const p of pending()) {
-      const at = parseFloat(p.getAttribute('at')) - t;
-      if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
-    }
-    say('playing'); raf = requestAnimationFrame(tick);
+    speak(run);
+    draw(); say('playing'); raf = requestAnimationFrame(tick);
   }
   // the bar's strip seeks: press or touch and drag along it (about 28 screen px high, whatever the shown size)
   const hit = el('rect', { x: 0, y: H, width: W, height: 0, fill: 'transparent' }, ui);

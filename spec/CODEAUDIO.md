@@ -25,6 +25,8 @@ Sound stored as readable XML inside an SVG. One `<audio-code>` element holds eve
 
 Times are `frame × hop / sr` seconds with three decimals; frame index = round(t × sr / hop).
 
+Order (since 0.107): writers put the tracks in start order (`at`, ties in scene order), and in an SVG the `<audio-code>` after the player script, so a player reading a file that is still loading knows every track that starts before a time once a track starting after it has arrived, and can play the part it has. Decoders do not depend on the order: older files (tracks in scene order, `<audio-code>` before the script) decode as before; the mix sums tracks in file order, so reordering can change the last bits of a sample.
+
 ## Decoding
 
 1. Frame reference amplitude `A = 10^((gainDb + gainOffsetDb) / 20)`; in a short frame each block j has its own, from the j-th offset.

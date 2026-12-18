@@ -878,7 +878,9 @@ async function compileOnce(src, opts = {}) {
     // the player takes the delay off and seeks itself
     : `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused;animation-delay:-${+(S.poster ?? D / 2).toFixed(3)}s}`;
   const audio = !opts.preview && tracks.length
-    ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${tracks.join('\n')}\n</audio-code>` : '';
+    // tracks in start order (ties keep the scene's order): a player reading a file that is still loading knows every
+    // track up to a time once one starting after it has arrived (D-096)
+    ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${tracks.map((x, i) => [parseFloat(/ at="([^"]*)"/.exec(x)[1]), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]).join('\n')}\n</audio-code>` : '';
   const script = opts.preview ? '' : `<script><![CDATA[\n${runtimeSource()}\n]]></script>`;
   let visual = `<style>${base}\n${css.join('\n')}</style>\n<rect width="${S.w}" height="${S.h}" fill="${esc(S.bg)}"/>\n${body.join('\n')}`;
   // a name and the voice script for screen readers: reel title=, else the first text line; ids no scene id can take
@@ -892,8 +894,8 @@ async function compileOnce(src, opts = {}) {
 <title id="${P}_title">${esc(String(name).replace(/\s+/g, ' ').trim())}</title>${said ? `<desc id="${P}_desc">${esc(said)}</desc>` : ''}
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
 ${visual}
-${audio}
 ${script}
+${audio}
 </svg>
 `;
   // Compiler warnings give absolute times: name the part so a model can map them back to its local times.

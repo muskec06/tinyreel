@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A video plays before its file has finished loading: the compiler writes the player before `<audio-code>` and the tracks in start order (spec/CODEAUDIO.md "Order"; older files decode as before). Clicked while loading, the player plays 15 s parts from the tracks already in, one after another on exact samples, then the whole mix once the file is in; if a part is late it waits from there and the label shows "…". At 1.6 Mbit/s the first sound of a 10-minute scene comes 3.9 s after opening instead of 64 s, with no wait in 25 s of play (bench/SLOW.md). Player 12 KB.
 
 ## 0.106.0 — 2026-12-18 (The picture before the sound)
 - On a slow connection the picture comes first: tools/slow-check.mjs serves gallery files and 5- and 10-minute scenes behind 1.6 Mbit/s, 150 ms latency in Chromium, opened directly and inline; the poster shows within 0.3 s (0.7 s at 10 min) because the shapes are written before the sound data; the player is ready only when the whole file is in (64 s for the 12 MB 10-minute scene). bench/SLOW.md, a line in docs/EMBED.md, and a test that keeps the order (shapes, sound data, player).

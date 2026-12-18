@@ -466,8 +466,11 @@ test('names a page shares are prefixed per video: keyframes, referenced ids, the
   assert.match(a, /<g id="box"/);
 });
 
-test('the picture comes first in the file: shapes, then the sound data, then the player (a slow connection shows the picture early)', async () => {
-  const { svg } = await compileRaw('reel 320x180 2s audio=music\nrect a 10,10 50x50 fill=#fff\nnotes 0s C5,E5 0.3s\nsay 0.2s "Hi."\n', { voice: null });
+test('the file order: shapes, then the player, then the sound data in start order (a slow connection shows the picture at once and can play while the rest loads)', async () => {
+  const { svg } = await compileRaw('reel 320x180 2s audio=music\nrect a 10,10 50x50 fill=#fff\nnotes 1s C5,E5 0.3s\ntone 0.2s 440 0.2s\n', { voice: null });
   const shape = svg.indexOf('<rect'), sound = svg.indexOf('<audio-code'), player = svg.indexOf('<script');
-  assert.ok(shape > 0 && sound > shape && player > sound, `order: shape ${shape}, sound ${sound}, player ${player}`);
+  assert.ok(shape > 0 && player > shape && sound > player, `order: shape ${shape}, player ${player}, sound ${sound}`);
+  const at = [...svg.matchAll(/<track\b[^>]* at="([^"]*)s"/g)].map((m) => +m[1]);
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  assert.equal(at.length, 2);
 });
