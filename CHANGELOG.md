@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.117.0 — 2026-12-18 (Memory on long videos)
 - Less memory on long videos: the player asks for parts at most about a minute ahead of the play position, and drops them once the whole mix plays.
 
 ## 0.116.0 — 2026-12-18 (Seeks while the whole mix decodes)
