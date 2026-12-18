@@ -106,7 +106,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-seek-bar](steps/phase-84/01-seek-bar.md) | done | HASH |
+| [01-seek-bar](steps/phase-84/01-seek-bar.md) | done | 23279d8 |
 | [02-phase84-gate](steps/phase-84/02-phase84-gate.md) | pending | |
 
 ## Tried and rejected
@@ -119,7 +119,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-84/01-seek-bar — done (HASH)
+### phase-84/01-seek-bar — done (23279d8)
 - What exists: `track` and `grow()` in `attachPlayer` (src/runtime.js): over the strip or dragging, bar and track ~8 screen px, track at 0.2 opacity; back on leave (touch: on lift). Test in test/player.test.js.
 - Looked at a hover still of passwords: thick bar, faint track, part ticks above it. Gallery rebuilt (deterministic), stills unchanged. Left: none.
 
