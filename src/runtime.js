@@ -80,9 +80,10 @@ export function attachPlayer(root, decodeModel, domToModel) {
     w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f, u: Math.min(n, f + 15 * sr) });
   };
   // the sound for play position t: a part that covers t, else the whole mix (decoded here if the worker failed);
-  // null when the file has no sound
-  const soundAt = (t) => new Promise((ok) => {
+  // null when the file has no sound; a wait for a play that was stopped or moved since ends here, asking nothing more
+  const soundAt = (t, run) => new Promise((ok) => {
     const look = () => {
+      if (run !== plays) return;
       if (!AC()) return fin() ? ok(null) : later(() => AC() || fin(), look);
       if (pcm !== null || (work === 2 && fin())) return ok(decode());
       if (work === 2) return later(fin, look);
@@ -129,7 +130,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
     const run = ++plays;
     if ((AC() || !fin()) && window.AudioContext) ctx = ctx || new AudioContext();
     held = 1; draw();
-    const audio = await soundAt(t);
+    const audio = await soundAt(t, run);
     if (run !== plays) return;
     held = 0;
     let buf = null;

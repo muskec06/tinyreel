@@ -123,14 +123,14 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 856 | 4,030 | 4.7× | 173.4 KB |
 | app-tap | 764 | 2,080 | 2.7× | 115.6 KB |
-| countdown | 452 | 2,418 | 5.3× | 89.0 KB |
+| countdown | 452 | 2,418 | 5.3× | 89.1 KB |
 | data-story | 431 | 2,714 | 6.3× | 130.1 KB |
 | greeting | 371 | 1,254 | 3.4× | 96.0 KB |
 | hello | 579 | 2,058 | 3.6× | 158.1 KB |
 | jingle | 679 | 2,256 | 3.3× | 106.9 KB |
-| ohms-law | 746 | 2,660 | 3.6× | 145.6 KB |
+| ohms-law | 746 | 2,660 | 3.6× | 145.7 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 555.4 KB |
-| request-flow | 514 | 2,381 | 4.6× | 154.0 KB |
+| request-flow | 514 | 2,381 | 4.6× | 154.1 KB |
 | sound-check | 819 | 2,785 | 3.4× | 152.9 KB |
 | **total** | **7,747** | **38,196** | **4.9×** | |
 

@@ -166,3 +166,38 @@ test('the part decoded first (tracks that sound in 15 s from the play position) 
     assert.equal(Buffer.compare(Buffer.from(part.buffer), Buffer.from(whole.slice(f, u).buffer)), 0, `from ${from} s`);
   }
 });
+
+test('a file still loading plays: parts from the tracks already in, one after another, then the whole mix at the same place', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
+  const { createServer } = await import('node:http');
+  const { longScene } = await import('../tools/long-check.mjs');
+  const svg = Buffer.from((await compile(longScene(3), { voice: null })).svg);
+  // a local server that sends the file in 64 KB pieces every 60 ms (about 4 s for the 3-minute scene)
+  const server = createServer(async (req, res) => {
+    if (req.url !== '/x.svg') { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': 'image/svg+xml' });
+    for (let i = 0; i < svg.length; i += 65536) { res.write(svg.subarray(i, i + 65536)); await new Promise((ok) => setTimeout(ok, 60)); }
+    res.end();
+  }).listen(0);
+  const { chromium } = await import('playwright-core');
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+    await page.addInitScript(() => {
+      window.__s = [];
+      const go = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (when = 0, off = 0) { window.__s.push({ at: performance.now(), when, off, loading: document.readyState === 'loading' }); return go.call(this, when, off); };
+      addEventListener('load', () => { window.__load = performance.now(); });
+    });
+    const go = page.goto(`http://127.0.0.1:${server.address().port}/x.svg`);
+    await page.waitForFunction(() => window.tinyreel, null, { timeout: 30000 });
+    await page.mouse.click(320, 150);
+    await page.waitForFunction(() => window.__s.length, null, { timeout: 30000 });
+    await go;
+    await page.waitForFunction(() => window.__load && window.__s.some((x) => x.off > 1), null, { timeout: 30000 });
+    const s = await page.evaluate(() => window.__s);
+    assert.ok(s[0].loading, 'the first sound starts while the file loads');
+    assert.ok(s.filter((x) => x.loading).length >= 2, 'the next part is lined up while it loads');
+    const label = await page.evaluate(() => document.querySelector('[data-ui] text').textContent);
+    assert.match(label, /❚❚/);
+  } finally { await browser.close(); server.close(); }
+});

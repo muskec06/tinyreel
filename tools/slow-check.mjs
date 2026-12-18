@@ -56,9 +56,66 @@ const { chromium } = await import('playwright-core');
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
 const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
-const rows = [];
+const rows = [], seeks = [], onlySeek = args.includes('--only-seek');
+const longest = files[files.length - 1];
+// Seeking while it loads (phase 107): play the 10-minute scene, then on the bar's strip jump to 8 min (not loaded
+// yet), back to 1 min, and PageDown; each time the time from the press to sound and where the label says it plays.
+// Then play on past the load and check the hand-over to the whole mix: the source started then begins at the
+// position the player shows (within 50 ms), and the label keeps counting.
+async function seekPass() {
+  const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: LATENCY, downloadThroughput: (KBIT * 1000) / 8, uploadThroughput: (KBIT * 1000) / 8 });
+  await page.addInitScript(() => {
+    window.__s = [];
+    const go = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when = 0, off = 0) {
+      const c = this.context, l = document.querySelector('[data-ui] text');
+      window.__s.push({ at: performance.now(), now: c.currentTime, when, off, shown: l ? parseFloat(l.textContent.replace(/^\S+\s+/, '')) : NaN });
+      return go.call(this, when, off);
+    };
+    addEventListener('load', () => { window.__load = performance.now(); });
+  });
+  const go = page.goto(base + longest.path, { timeout: 180000 });
+  await page.waitForFunction(() => window.tinyreel, null, { timeout: 60000 });
+  const shown = () => page.evaluate(() => document.querySelector('[data-ui] text').textContent);
+  const pos = async () => parseFloat((await shown()).replace(/^\S+\s+/, ''));
+  const startsAfter = async (n) => { await page.waitForFunction((k) => window.__s.length > k, n, { timeout: 180000 }); return page.evaluate(() => window.__s.length); };
+  await page.mouse.click(320, 150);
+  let n = await startsAfter(0);
+  await page.waitForTimeout(3000);
+  const D = 600, strip = (sec) => page.mouse.click((640 * sec) / D, 357);
+  for (const [name, act, want] of [['bar to 8:00 (not loaded)', () => strip(480), 480], ['bar to 1:00', () => strip(60), 60], ['PageDown', () => page.keyboard.press('PageDown'), null]]) {
+    const before = await pos(), t0 = await page.evaluate(() => performance.now());
+    await act();
+    await page.waitForTimeout(150);
+    const waiting = (await shown()).startsWith('…');
+    n = await startsAfter(await page.evaluate(() => window.__s.length - 0));
+    const t1 = await page.evaluate(() => window.__s[window.__s.length - 1].at);
+    await page.waitForTimeout(1200);
+    const at = await pos(), playing = /❚❚/.test(await shown());
+    const target = want ?? Math.ceil((before + 0.05) / 30) * 30;
+    seeks.push({ name, ms: t1 - t0, waiting, at, target, ok: playing && at >= target && at < target + 3 });
+    console.log(`seek ${name}: sound after ${Math.round(t1 - t0)} ms${waiting ? ' (… shown)' : ''}, playing at ${at.toFixed(1)} s${seeks.at(-1).ok ? '' : ' — WRONG'}`);
+  }
+  await go;
+  await page.waitForFunction(() => window.__load, null, { timeout: 180000 });
+  const k = await page.evaluate(() => window.__s.length);
+  // the hand-over: the next start with an offset (the whole mix, 0.1 s ahead)
+  await page.waitForFunction((m) => window.__s.slice(m).some((x) => x.off > 1), k - 3, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(2000);
+  const h = await page.evaluate(() => window.__s.filter((x) => x.off > 1).pop());
+  const p1 = await pos(); await page.waitForTimeout(1000); const p2 = await pos();
+  // where the player is at `when`: the label read at the start call plus the time until `when`
+  const drift = h ? Math.abs(h.off - (h.shown + (h.when - h.now))) : Infinity;
+  seeks.push({ name: 'hand-over to the whole mix at load', ms: NaN, waiting: false, at: p2, target: NaN, drift, ok: h && drift < 0.05 + 1 / 60 + 0.05 && p2 - p1 > 0.8 && p2 - p1 < 1.2 });
+  console.log(`hand-over: offset ${h ? h.off.toFixed(3) : '?'} s against ${h ? (h.shown + h.when - h.now).toFixed(3) : '?'} s shown (drift ${Math.round(drift * 1000)} ms), label ${p1.toFixed(1)} → ${p2.toFixed(1)} s in 1 s${seeks.at(-1).ok ? '' : ' — WRONG'}`);
+  await page.close();
+}
 try {
-  for (const f of files) for (const how of ['direct', 'inline']) {
+  await seekPass();
+  for (const f of onlySeek ? [] : files) for (const how of ['direct', 'inline']) {
     const m = { pic: [], bytes: [], sound: [], load: [], waits: [], playing: [] };
     for (let r = 0; r < (f.long ? 1 : runs); r++) {
       const page = await browser.newPage({ viewport: { width: 640, height: 400 } });
@@ -93,9 +150,9 @@ try {
   }
 } finally { await browser.close(); server.close(); }
 // The picture shows within 1.5 s, sound starts within 5 s of navigation, and a long scene plays on without waiting.
-const bad = rows.filter((r) => r.pic > 1500 || r.sound > 5000 || r.waits > 0 || !r.playing);
-console.log(`slow connection: ${rows.length} cases, ${bad.length} fail (picture over 1.5 s, sound over 5 s, or a wait while playing)`);
-if (write) {
+const bad = [...rows.filter((r) => r.pic > 1500 || r.sound > 5000 || r.waits > 0 || !r.playing), ...seeks.filter((x) => !x.ok)];
+console.log(`slow connection: ${rows.length} cases and ${seeks.length} seeks, ${bad.length} fail (picture over 1.5 s, sound over 5 s, a wait while playing, a seek that plays elsewhere, a hand-over that moves)`);
+if (write && !onlySeek) {
   const n = (x) => Math.round(x).toLocaleString('en');
   writeFileSync('bench/SLOW.md', `# The picture before the sound
 
@@ -105,7 +162,17 @@ Generated by \`node tools/slow-check.mjs --write\` (Chromium through Playwright,
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 ${rows.map((r) => `| ${r.name} | ${r.how} | ${n(r.kb)} KB | ${n(r.gz)} KB | ${r.before.toFixed(1)} KB | ${n(r.pic)} ms | ${n(r.bytes)} KB | ${n(r.sound)} ms | ${n(r.load)} ms | ${r.long ? r.waits : '–'} |`).join('\n')}
 
-*Picture after* is the bytes of the file before the player: the compiler writes the title, the style and the shapes first, then the player, then \`<audio-code>\` with its tracks in start order (D-096). Before phase 106 the player came last: at 10 minutes the picture showed in 0.7 s but the first sound needed the whole file, 64 s. ${bad.length ? `${bad.length} of ${rows.length} fail.` : 'All cases pass.'}
+*Picture after* is the bytes of the file before the player: the compiler writes the title, the style and the shapes first, then the player, then \`<audio-code>\` with its tracks in start order (D-096). Before phase 106 the player came last: at 10 minutes the picture showed in 0.7 s but the first sound needed the whole file, 64 s.
+
+## Seeking while it loads
+
+The 10-minute scene again, playing while it loads: a press on the bar's strip at 8:00 (data not in yet), then at 1:00, then PageDown (the next part, every 30 s). *Sound after* is from the press to the next \`AudioBufferSourceNode.start\`; *waiting shown* is whether the label showed "…" 0.15 s after the press; *plays at* is the label 1.2 s after the sound starts. Then it plays on past the load: the whole mix takes over 0.1 s ahead, and its start offset is compared with the position the player shows at that moment (the label has 0.1 s steps, so up to 50 ms of the difference is rounding; passing: under 116 ms, and the label then counts 1 s per second).
+
+| action | sound after | waiting shown | plays at | check |
+|---|---:|---|---:|---|
+${seeks.map((x) => `| ${x.name} | ${Number.isNaN(x.ms) ? '–' : `${n(x.ms)} ms`} | ${Number.isNaN(x.ms) ? '–' : x.waiting ? 'yes' : 'no'} | ${x.at.toFixed(1)} s | ${x.drift !== undefined ? `offset off by ${Math.round(x.drift * 1000)} ms` : `want ${x.target} s`}${x.ok ? '' : ' **fail**'} |`).join('\n')}
+
+The jump to 8:00 waits for its data, which arrives about 50 s after opening at this speed. ${bad.length ? `${bad.length} of ${rows.length + seeks.length} fail.` : 'All cases pass.'}
 `);
 }
 process.exit(bad.length ? 1 : 0);
