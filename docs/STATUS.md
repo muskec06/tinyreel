@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-127/02-phase127-gate](steps/phase-127/02-phase127-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126
+**Next step:** [phase-128/01-pythagoras](steps/phase-128/01-pythagoras.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127
 
 ## Phases
 
@@ -136,21 +136,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 124 | Today's guide, measured live | 2 | done |
 | 125 | Rows whose boxes move | 2 | done |
 | 126 | A git explainer | 2 | done |
-| 127 | Draw without a dot | 2 | active |
-
-## Phase 126 — A git explainer
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-git-branch](steps/phase-126/01-git-branch.md) | done | d060f90 |
-| [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | done | e1967b6 |
+| 127 | Draw without a dot | 2 | done |
+| 128 | A geometry proof | 2 | active |
 
 ## Phase 127 — Draw without a dot
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-draw-no-dot](steps/phase-127/01-draw-no-dot.md) | done | e32b070 |
-| [02-phase127-gate](steps/phase-127/02-phase127-gate.md) | pending | |
+| [02-phase127-gate](steps/phase-127/02-phase127-gate.md) | done | HASH |
+
+## Phase 128 — A geometry proof
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-pythagoras](steps/phase-128/01-pythagoras.md) | pending | |
+| [02-phase128-gate](steps/phase-128/02-phase128-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -162,6 +163,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-127/02-phase127-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-127.md, 0.128.0, phase-128 step files (a narrated Pythagoras proof for the gallery; gate).
+- Next step will use: `poly`, `move`, `spin`, `color` in docs/LANGUAGE.md; examples/git-branch.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
+
 ### phase-127/01-draw-no-dot — done (e32b070)
 - What exists: `draw` keyframes start at stroke-dashoffset 1.5 with `stroke-dasharray="1 2"`: no cap dot before the span (D-113); parse test, player test renders a capped path at scale 2 (old code: ~200 lit pixels, now 0).
 - Found: 209 of 1,524 saved model answers draw a round- or square-capped stroke after 0 s (they had the dot).
@@ -172,9 +177,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-126/02-phase126-gate — done (e1967b6)
 - What exists: report docs/reports/2026-12-18-phase-126.md, 0.127.0, phase-127 step files (draw on a capped stroke shows no dot before its span; gate).
 - Next step will use: the draw keyframes in src/compile.js, examples/git-branch.reel, tools/stills-check.mjs, evals/responses*. Left: none.
-
-### phase-126/01-git-branch — done (d060f90)
-- What exists: examples/git-branch.reel (21 s, one part, Piper voice, `sub=words`): main line, a feature branch drawn off it with two commits while main gets one, a merge commit; the five git commands typed in a code panel. Gallery, README gallery (beside passwords), bench, stills (23); other gallery files byte-identical.
-- Numbers: 853 tokens against 5,907 for its SVG + CSS (6.9×), 324 KB; bench total thirteen scenes 9,506 vs 53,393 (5.6×); readme-numbers counts up to sixteen in words.
-- Found: a `draw` path with round caps shows a dot before its span; a short `fade` at the start of the draw hides it (used twice here).
-- Next step will use: phase-126/02 gate (0.127.0). Left: MP4/JPG for the README cell come from the next Pages deploy.

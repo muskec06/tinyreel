@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.128.0 — 2026-12-18 (Draw without a dot)
 - `draw` on a round- or square-capped stroke no longer shows a dot before its span: the dash array is `1 2` and the stroke waits at offset 1.5, wholly before the path (209 of 1,524 saved model answers drew such a stroke after 0 s). git-branch drops its two hiding fades (827 tokens).
 
 ## 0.127.0 — 2026-12-18 (A git explainer)
