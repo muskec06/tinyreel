@@ -141,7 +141,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-guide-live](steps/phase-124/01-guide-live.md) | done | 304720c |
-| [02-phase124-gate](steps/phase-124/02-phase124-gate.md) | done | HASH |
+| [02-phase124-gate](steps/phase-124/02-phase124-gate.md) | done | a602cb5 |
 
 ## Phase 125 — Rows whose boxes move
 
@@ -160,7 +160,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-124/02-phase124-gate — done (HASH)
+### phase-124/02-phase124-gate — done (a602cb5)
 - What exists: report docs/reports/2026-12-18-phase-124.md, 0.125.0, phase-125 step files (the guide's row line shows a moving box, measured on row and short briefs; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md row line, tools/eval.mjs --live (--set row), evals/NOTES.md. Left: none.
 
