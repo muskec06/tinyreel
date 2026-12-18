@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A repeated sound is written once: a track whose coded data and attributes equal an earlier track's becomes `<track … same="id"></track>` (codeaudio v0.3, spec/CODEAUDIO.md; older files decode as before, a v0.2 reader hears such a track as silence). The 10-minute long scene, whose drum bar and notes repeat every part, goes from 12.4 MB to 0.64 MB (gzip 3.4 MB to 158 KB); countdown 89 → 81 KB. The player sends a referenced track along with a part; a reference to no earlier full track is damaged data (silent). tools/long-check.mjs `longScene(min, { vary })` makes a scene without repeated drums, used by the slow-connection seek pass and the loading test. Player 13 KB.
 
 ## 0.108.0 — 2026-12-18 (Seeking while it loads)
 - Seeking while it loads is checked: tools/slow-check.mjs plays the 10-minute scene at 1.6 Mbit/s and jumps on the bar to 8:00 (not loaded: "…" until its data arrives, then sound there), back to 1:00 and PageDown (sound in under 0.5 s), then checks the hand-over to the whole mix at load keeps the position (bench/SLOW.md). A wait for a play that was stopped or moved now ends instead of asking the worker for parts nobody will play. A player test streams a 3-minute scene from a local server in pieces: the first sound and the next part start while it loads, the whole mix takes over after.

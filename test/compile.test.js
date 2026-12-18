@@ -474,3 +474,15 @@ test('the file order: shapes, then the player, then the sound data in start orde
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
   assert.equal(at.length, 2);
 });
+
+test('a repeated sound is written once: later copies are same="id" references, and voice reuse reads only full tracks', async () => {
+  const { voiceCache } = await import('../src/index.js');
+  const { svg } = await compileRaw('reel 320x180 6s audio=music\nrect a 10,10 50x50 fill=#fff\ndrums 0s..1s "kh" bpm=120\ndrums 2s..3s "kh" bpm=120\ndrums 4s..5s "kh" bpm=100\nnotes 1s C5,E5 0.3s\n', { voice: null });
+  const heads = [...svg.matchAll(/<track\b[^>]*>/g)].map((m) => m[0]);
+  const refs = heads.filter((h) => / same="/.test(h));
+  assert.equal(refs.length, 1, heads.join('\n'));
+  assert.match(refs[0], /at="2\.000s"[^>]* same="s0"/);
+  assert.match(svg, /same="s0"><\/track>/);
+  const voiced = '<audio-code sr="22050" hop="512" samples="1"><track id="s0" kind="voice" at="0.000s" text="Hi" voice="en-us" rate="150" frames="2"><g at="0.000s" gainDb="1"></g></track><track id="s1" kind="voice" at="1.000s" text="Hi" voice="en-us" rate="150" frames="2" same="s0"></track></audio-code>';
+  assert.match(voiceCache(voiced).get('Hi|en-us|150'), /^<track id="s0"/);
+});

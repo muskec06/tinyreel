@@ -159,7 +159,10 @@ test('the part decoded first (tracks that sound in 15 s from the play position) 
   const whole = decodeModel(xmlToModel(svg)), tracks = ac.match(/<track\b[\s\S]*?<\/track>/g);
   for (const from of [0, 20.3, 50]) {
     // the same choice the player makes from the track attributes
-    const use = tracks.filter((x) => { const tag = x.slice(0, x.indexOf('>')); return num(tag, 'at') < from + 15 && num(tag, 'at') + (num(tag, 'frames') * hop) / sr >= from; });
+    const on = tracks.filter((x) => { const tag = x.slice(0, x.indexOf('>')); return num(tag, 'at') < from + 15 && num(tag, 'at') + (num(tag, 'frames') * hop) / sr >= from; });
+    const ids = on.map((x) => (/ same="([^"]*)"/.exec(x) || [])[1]).filter(Boolean);
+    const use = tracks.filter((x) => on.includes(x) || ids.includes(/ id="([^"]*)"/.exec(x)[1]));
+    assert.ok(on.some((x) => / same="/.test(x)), 'the part has tracks that share data');
     assert.ok(use.length < tracks.length);
     const f = Math.floor(from * sr), u = Math.min(n, Math.ceil((from + 15) * sr));
     const part = decodeModel(xmlToModel(`<audio-code sr="${sr}" hop="${hop}" samples="${n}">${use.join('')}</audio-code>`)).slice(f, u);
@@ -170,12 +173,13 @@ test('the part decoded first (tracks that sound in 15 s from the play position) 
 test('a file still loading plays: parts from the tracks already in, one after another, then the whole mix at the same place', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
   const { createServer } = await import('node:http');
   const { longScene } = await import('../tools/long-check.mjs');
-  const svg = Buffer.from((await compile(longScene(3), { voice: null })).svg);
-  // a local server that sends the file in 64 KB pieces every 60 ms (about 4 s for the 3-minute scene)
+  const svg = Buffer.from((await compile(longScene(3, { vary: true }), { voice: null })).svg); // no repeats: 2.6 MB
+  // a local server that sends the file in 140 pieces, one every 70 ms (about 10 s)
   const server = createServer(async (req, res) => {
     if (req.url !== '/x.svg') { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': 'image/svg+xml' });
-    for (let i = 0; i < svg.length; i += 65536) { res.write(svg.subarray(i, i + 65536)); await new Promise((ok) => setTimeout(ok, 60)); }
+    const k = Math.ceil(svg.length / 140);
+    for (let i = 0; i < svg.length; i += k) { res.write(svg.subarray(i, i + k)); await new Promise((ok) => setTimeout(ok, 70)); }
     res.end();
   }).listen(0);
   const { chromium } = await import('playwright-core');
@@ -200,4 +204,28 @@ test('a file still loading plays: parts from the tracks already in, one after an
     const label = await page.evaluate(() => document.querySelector('[data-ui] text').textContent);
     assert.match(label, /❚❚/);
   } finally { await browser.close(); server.close(); }
+});
+
+test('repeated tracks are written once (same="id") and decode as if written out, in Node and through the player\'s reader', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { xmlToModel, decodeModel, domToModel } = await import('../src/codeaudio.js');
+  const { longScene } = await import('../tools/long-check.mjs');
+  const src = readFileSync('src/runtime.js', 'utf8');
+  const P = (0, eval)(eval(/const PS = ('.*?');\n/.exec(src)[1]));
+  const E = (0, eval)(`(() => { const E = ${eval(/const ES = ('.*?');\n/.exec(src)[1])}; return E; })()`);
+  const svg = (await compile(longScene(1), { voice: null })).svg, ac = /<audio-code\b[\s\S]*?<\/audio-code>/.exec(svg)[0];
+  const refs = ac.match(/<track\b[^>]* same="[^"]*"><\/track>/g);
+  assert.ok(refs.length >= 10, `${refs.length} references`);
+  // written out: each reference gets the data of the track it names
+  const body = (id) => new RegExp(`<track\\b[^>]* id="${id}"[^>]*>([\\s\\S]*?)</track>`).exec(ac)[1];
+  const out = ac.replace(/(<track\b[^>]*?) same="([^"]*)"><\/track>/g, (m, head, id) => `${head}>${body(id)}</track>`);
+  const a = decodeModel(xmlToModel(ac)), b = decodeModel(xmlToModel(out)), c = decodeModel(domToModel(E(P(ac))));
+  assert.ok(out.length > ac.length * 1.5);
+  assert.equal(Buffer.compare(Buffer.from(a.buffer), Buffer.from(b.buffer)), 0, 'xmlToModel');
+  assert.equal(Buffer.compare(Buffer.from(c.buffer), Buffer.from(b.buffer)), 0, 'domToModel');
+  // a reference to no earlier track is damaged data: that track is silent, the rest plays
+  const bad = ac.replace(refs[0], refs[0].replace(/ same="[^"]*"/, ' same="nope"')), gone = ac.replace(refs[0], '');
+  const d = decodeModel(xmlToModel(bad)), e = decodeModel(xmlToModel(gone)), f = decodeModel(domToModel(E(P(bad))));
+  assert.equal(Buffer.compare(Buffer.from(d.buffer), Buffer.from(e.buffer)), 0);
+  assert.equal(Buffer.compare(Buffer.from(f.buffer), Buffer.from(e.buffer)), 0);
 });

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-108/01-same-tracks](steps/phase-108/01-same-tracks.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-108/02-phase108-gate](steps/phase-108/02-phase108-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107
 
 ## Phases
@@ -130,7 +130,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-same-tracks](steps/phase-108/01-same-tracks.md) | pending | |
+| [01-same-tracks](steps/phase-108/01-same-tracks.md) | done | HASH |
 | [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | pending | |
 
 ## Tried and rejected
@@ -143,6 +143,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-108/01-same-tracks — done (HASH)
+- What exists: `sameOnce()` in src/compile.js writes a repeated track as `<track … same="sK"></track>` (after the start-order sort, K the first full copy); xmlToModel and domToModel copy K's data; a bad reference is silent; the player sends referenced tracks with a part; voiceCache skips references; spec v0.3 (D-097).
+- Result: long 10 min 12.4 MB → 0.64 MB (gzip 158 KB), countdown 89 → 81 KB; slow-check: first sound 3.6 s, file in 3.5 s; LONG.md updated (all lengths pass).
+- `longScene(min, { vary: true })` (a drum tempo per part, 8.9 MB) keeps the streaming and seek checks honest. Tests 144 (decode equality written-out vs references, damaged reference, sameOnce, voiceCache).
+- Next step will use: the gate. Left: none. Open: a sound that differs slightly (a voice line said twice with different timing) is not matched.
+
 ### phase-107/02-phase107-gate — done (489625f)
 - What exists: report docs/reports/2026-12-18-phase-107.md, 0.108.0, phase-108 step files (repeated tracks written once as `same=`; gate).
 - Next step will use: src/codeaudio.js (trackToXml, xmlToModel, domToModel, decodeModel), src/compile.js track loop, the player part picking, spec/CODEAUDIO.md. Left: none.
@@ -152,7 +158,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Result: 8:00 waits with "…" until its data (47 s, the transfer), then plays there; 1:00 and PageDown 0.4–0.5 s; hand-over offset within 30 ms of the shown position (label has 0.1 s steps), no restart.
 - Fix: a sound wait for a stopped or moved play now ends (it kept asking the worker for parts nobody would play). Player 12.8 KB; gallery rebuilt, stills 21, tests 142.
 - Next step will use: the gate. Left: none.
-
-### phase-106/02-phase106-gate — done (c43b8eb)
-- What exists: report docs/reports/2026-12-18-phase-106.md, 0.107.0, phase-107 step files (seek while loading, hand-over to the whole mix; gate).
-- Next step will use: tools/slow-check.mjs, src/runtime.js (askPart, next, whole swap). Left: none.

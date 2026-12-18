@@ -1,4 +1,4 @@
-# codeaudio format (v0.2)
+# codeaudio format (v0.3)
 
 Sound stored as readable XML inside an SVG. One `<audio-code>` element holds every track of a scene.
 
@@ -18,12 +18,14 @@ Sound stored as readable XML inside an SVG. One `<audio-code>` element holds eve
 | element | attributes |
 |---|---|
 | `audio-code` | `sr` sample rate (22050 by default since 0.56; 16000 in older files and `audio=small`; times in `at` and `knots` are seconds, decoders and the player follow `sr`), `hop` M = coefficients per frame (512), `samples` length of the mix |
-| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, drums, clip; a label: decoders mix every kind the same way), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang` (`voice` names the engine's voice: `en-us` for espeak-ng, `piper:<model>` for Piper; it is a label, decoders ignore it). `enc` names a non-default encoder preset (`small`, `music`); also a label for tools, ignored by decoders. `frames="0"` with `text` = voice not encoded; players may speak it |
+| `track` | `at` start of the track in the mix, `frames`, `kind` (voice, sfx, tone, notes, drums, clip; a label: decoders mix every kind the same way), `vol` gain (default 1); voice tracks keep `text`, `voice`, `rate`, `lang` (`voice` names the engine's voice: `en-us` for espeak-ng, `piper:<model>` for Piper; it is a label, decoders ignore it). `enc` names a non-default encoder preset (`small`, `music`); also a label for tools, ignored by decoders. `frames="0"` with `text` = voice not encoded; players may speak it. `same` (v0.3) = the `id` of an earlier track whose coded data this track shares: the track has no children and every attribute but `id`, `at` and `same` equal to that track's; decoders use that track's `frames`, `g` and `band` at this track's `at` |
 | `g` | group of up to 16 frames: `at` (first frame), `gainDb` (integer) |
 | `cosine` | one frame: `at`, `gainOffsetDb` (integer), `bins` = runs `start:q,q,…` separated by spaces. Since v0.2 a frame may be `short="S"` (S = 8): S short blocks of m = M / S coefficients, bin `m·j + k` is coefficient k of block j, and `gainOffsetDb` lists S integers, one per block |
 | `band` | noise envelope for bins `lo..hi`: `knots` = `time:dB` pairs, linear in dB between knots, −90 = silence |
 
 Times are `frame × hop / sr` seconds with three decimals; frame index = round(t × sr / hop).
+
+Repeats (v0.3, since 0.109): a writer writes a track whose coded data and attributes (all but `id` and `at`) equal an earlier track's as `<track id="s9" kind="drums" at="30.000s" vol="0.5" frames="1294" same="s2"></track>`: a drum bar or a jingle that comes back costs one line. The reference always names a track written in full, earlier in the file; a v0.2 decoder reads such a track as silence.
 
 Order (since 0.107): writers put the tracks in start order (`at`, ties in scene order), and in an SVG the `<audio-code>` after the player script, so a player reading a file that is still loading knows every track that starts before a time once a track starting after it has arrived, and can play the part it has. Decoders do not depend on the order: older files (tracks in scene order, `<audio-code>` before the script) decode as before; the mix sums tracks in file order, so reordering can change the last bits of a sample.
 
@@ -50,6 +52,7 @@ Order (since 0.107): writers put the tracks in start order (`at`, ties in scene 
 A file can arrive cut short or edited. The reference decoder then does this, and decodes valid files exactly as before:
 - A header out of range is an error with a message: `sr` outside 3000–192000, `hop` not a power of two in 16–8192, `samples` not a whole number in 0 … one hour.
 - A track whose `frames` is not a whole number above 0, or whose frames reach more than four hops past `samples`, is skipped.
+- A `same` that names no earlier track (missing, later, or itself a `same` track) makes that track silent.
 - A value that does not read as a number (a run without `:`, a bin like `x9`, a missing `bins`, `knots` or `gainOffsetDb`) is silence; a sample that is not finite (a huge `gainDb`) is 0 before the peak scaling.
 - The embedded player catches a decoding error: the picture and motion play without sound and the bar says "sound damaged".
 

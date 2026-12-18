@@ -74,7 +74,9 @@ export function attachPlayer(root, decodeModel, domToModel) {
     const t = f / sr, n = num(ac, 'samples'), hop = num(ac, 'hop');
     if (!fin() && !all().some((x) => num(x, 'at') >= t + 15)) { if (!asked.has(-f - 1)) { asked.add(-f - 1); later(() => fin() || all().some((x) => num(x, 'at') >= t + 15), () => { asked.delete(-f - 1); askPart(f); }); } return; }
     asked.add(f);
-    const a = all(), use = a.filter((x) => num(x, 'at') < t + 15 && num(x, 'at') + (num(x, 'frames') * hop) / sr >= t);
+    // with the earlier tracks whose data they share (same="id"; those sound outside the part, so add nothing there)
+    const a = all(), on = a.filter((x) => num(x, 'at') < t + 15 && num(x, 'at') + (num(x, 'frames') * hop) / sr >= t), ids = on.map((x) => x.getAttribute('same'));
+    const use = a.filter((x) => on.includes(x) || ids.includes(x.getAttribute('id')));
     if (!worker() || (fin() && (use.length === a.length || n <= 15 * sr))) return;
     // the tag is written from localName so the player's source never holds the tag a reader looks for
     w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f, u: Math.min(n, f + 15 * sr) });

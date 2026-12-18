@@ -880,7 +880,7 @@ async function compileOnce(src, opts = {}) {
   const audio = !opts.preview && tracks.length
     // tracks in start order (ties keep the scene's order): a player reading a file that is still loading knows every
     // track up to a time once one starting after it has arrived (D-096)
-    ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${tracks.map((x, i) => [parseFloat(/ at="([^"]*)"/.exec(x)[1]), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]).join('\n')}\n</audio-code>` : '';
+    ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${sameOnce(tracks.map((x, i) => [parseFloat(/ at="([^"]*)"/.exec(x)[1]), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2])).join('\n')}\n</audio-code>` : '';
   const script = opts.preview ? '' : `<script><![CDATA[\n${runtimeSource()}\n]]></script>`;
   let visual = `<style>${base}\n${css.join('\n')}</style>\n<rect width="${S.w}" height="${S.h}" fill="${esc(S.bg)}"/>\n${body.join('\n')}`;
   // a name and the voice script for screen readers: reel title=, else the first text line; ids no scene id can take
@@ -921,12 +921,27 @@ export function voiceTimes(r) {
 /** Voice name of the first voiced track in an earlier build, e.g. "piper:en_US-ljspeech-medium". */
 export const builtVoice = (svg) => (/<track\b[^>]*kind="voice"[^>]*voice="([^"]+)"[^>]*frames="[1-9]/.exec(svg) || [])[1] || null;
 
+/**
+ * A track whose coded data and attributes (all but id and at) equal an earlier track's is written as a reference,
+ * <track … same="id"></track>, with no data (codeaudio v0.3; a loop's repeats are written once, D-097).
+ */
+export function sameOnce(xmls) {
+  const first = new Map();
+  return xmls.map((x) => {
+    const head = /^<track\b[^>]*>/.exec(x)[0], key = head.replace(/ (id|at)="[^"]*"/g, '') + x.slice(head.length);
+    if (!/ frames="[1-9]/.test(head)) return x;
+    const id = / id="([^"]*)"/.exec(head)[1], k = first.get(key);
+    if (!k) { first.set(key, id); return x; }
+    return `${head.slice(0, -1)} same="${k}"></track>`;
+  });
+}
+
 /** Collect "text|voice|rate" -> track XML from an earlier build, for reuse. */
 export function voiceCache(svg) {
   const m = new Map(), sr = +(/<audio-code sr="(\d+)"/.exec(svg) || [0, SR])[1]; // a track at another rate is reused only at that rate
   for (const [xml] of svg.matchAll(/<track\b[^>]*kind="voice"[^>]*>[\s\S]*?<\/track>/g)) {
     const a = (k) => (new RegExp(` ${k}="([^"]*)"`).exec(xml) || [])[1];
-    if (+a('frames') > 0) m.set(`${a('text').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')}|${a('voice')}|${a('rate')}${a('enc') ? `|${a('enc')}` : ''}${sr !== SR ? `|${sr}` : ''}`, xml);
+    if (+a('frames') > 0 && !a('same')) m.set(`${a('text').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')}|${a('voice')}|${a('rate')}${a('enc') ? `|${a('enc')}` : ''}${sr !== SR ? `|${sr}` : ''}`, xml);
   }
   return m;
 }

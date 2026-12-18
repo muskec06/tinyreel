@@ -237,7 +237,7 @@ export function trackToXml(tr, attrs = {}, sr = SR) {
 export function domToModel(el) {
   const ga = (e, n) => e.getAttribute(n) ?? e.getAttribute(n.toLowerCase());
   const sr = +ga(el, 'sr'), hop = +ga(el, 'hop'), fr = (s) => Math.round(parseFloat(s) * sr / hop);
-  const tracks = [...el.querySelectorAll('track')].map((t) => ({
+  const els = [...el.querySelectorAll('track')], tracks = els.map((t) => ({
     at: parseFloat(ga(t, 'at') || '0'), frames: +ga(t, 'frames'), kind: ga(t, 'kind'), text: ga(t, 'text'),
     lang: ga(t, 'lang'), vol: parseFloat(ga(t, 'vol') || '1'),
     groups: [...t.querySelectorAll('g')].map((g) => ({
@@ -253,6 +253,9 @@ export function domToModel(el) {
       knots: String(ga(b, 'knots') || '').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
     })),
   }));
+  // same="id": the coded data of an earlier track (v0.3); a reference to no earlier track is damaged: silent
+  const by = {};
+  els.forEach((t, i) => { const r = ga(t, 'same'), o = r && by[r]; if (r) Object.assign(tracks[i], o ? { frames: o.frames, groups: o.groups, bands: o.bands } : { frames: 0 }); else if (ga(t, 'id')) by[ga(t, 'id')] = tracks[i]; });
   return { sr, hop, samples: +ga(el, 'samples'), tracks };
 }
 
@@ -264,9 +267,12 @@ export function xmlToModel(xml) {
   const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   const head = attrs(ac[0].match(/<audio-code\b[^>]*>/)[0]);
   const sr = +head.sr, hop = +head.hop, fr = (s) => Math.round(parseFloat(s) * sr / hop);
+  const by = {};
   const tracks = [...ac[0].matchAll(/<track\b([^>]*)>([\s\S]*?)<\/track>/g)].map(([, ta, body]) => {
     const t = attrs(ta);
-    return {
+    // same="id": the coded data of an earlier track (v0.3); a reference to no earlier track is damaged: silent
+    if (t.same) { const o = by[t.same]; return { at: parseFloat(t.at || '0'), frames: o ? o.frames : 0, kind: t.kind, text: t.text, lang: t.lang, vol: parseFloat(t.vol || '1'), groups: o ? o.groups : [], bands: o ? o.bands : [] }; }
+    return by[t.id] = {
       at: parseFloat(t.at || '0'), frames: +t.frames, kind: t.kind, text: t.text, lang: t.lang, vol: parseFloat(t.vol || '1'),
       groups: [...body.matchAll(/<g\b([^>]*)>([\s\S]*?)<\/g>/g)].map(([, ga, gb]) => ({
         gainDb: +attrs(ga).gainDb,

@@ -59,7 +59,7 @@ node tools/render.mjs scene.svg -o scene.mp4
 
 ## On a slow connection
 
-The compiler writes the title, the style and the shapes first, then the player, then the sound data with its tracks in start order. At 1.6 Mbit/s with 150 ms latency the poster frame shows within 0.3 s for gallery files (under 30 KB in) and 0.7 s for a 10-minute scene. A click plays as soon as the first 15 s of sound are in: about 1 s for a gallery file and 3.8 s for the 12 MB 10-minute scene, which then plays on while the rest loads (64 s); before phase 106 it could not play until then ([bench/SLOW.md](../bench/SLOW.md), `node tools/slow-check.mjs`).
+The compiler writes the title, the style and the shapes first, then the player, then the sound data with its tracks in start order, and a sound that repeats (a drum bar, a jingle) once. At 1.6 Mbit/s with 150 ms latency the poster frame shows within 0.3 s for gallery files (under 30 KB in) and 0.7 s for a 10-minute scene. A click plays as soon as the tracks for the next 15 s are in: about 1 s for a gallery file and 3.6 s for a 10-minute scene, which then plays on while the rest loads; a 10-minute scene whose music repeats is 0.64 MB, one whose sound does not repeat 8.9 MB ([bench/SLOW.md](../bench/SLOW.md), `node tools/slow-check.mjs`).
 
 ## Why inline needed work
 
