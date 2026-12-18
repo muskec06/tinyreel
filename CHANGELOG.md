@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.111.0 — 2026-12-18 (Checks that do not flake)
 - Checks that do not flake: tools/check-spread.mjs runs each timed check of scripts/check.sh N times and reports min / median / max against its limit (bench/SPREAD.md). long-check now judges click to sound on the median of three fresh pages (one click once measured 506 ms against 500); a player made 1.5 s slower still fails. damage-fuzz prints its longest page answer.
 
 ## 0.110.0 — 2026-12-18 (Compressed on the wire)
