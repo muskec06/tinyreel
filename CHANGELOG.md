@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.84.0 — 2026-12-18 (The player on a touch screen)
 - The player seeks with the pointer: press, or touch and drag, along an invisible strip at the bottom (about 28 screen px high at any shown size); a sideways touch drag no longer scrolls the page (`touch-action: pan-y pinch-zoom` on the root). A tap or click elsewhere still plays and pauses. tools/touch-check.mjs (in scripts/check.sh) checks it as an iPhone 13; a player test checks mouse drags. The player is now 12 KB (was 11); the gallery is rebuilt.
 
 ## 0.83.0 — 2026-12-18 (The listening page on a phone)
