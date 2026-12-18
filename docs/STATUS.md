@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-122/02-phase122-gate](steps/phase-122/02-phase122-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121
+**Next step:** [phase-123/01-row-shape](steps/phase-123/01-row-shape.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122
 
 ## Phases
 
@@ -131,21 +131,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 119 | First play on a slow CPU | 3 | done |
 | 120 | Warm when idle | 2 | done |
 | 121 | A click during the warm-up | 2 | done |
-| 122 | An algorithm explainer | 2 | active |
-
-## Phase 121 — A click during the warm-up
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-cold-click](steps/phase-121/01-cold-click.md) | done | 33fdea1 |
-| [02-phase121-gate](steps/phase-121/02-phase121-gate.md) | done | 1705ce8 |
+| 122 | An algorithm explainer | 2 | done |
+| 123 | A row in one line | 2 | active |
 
 ## Phase 122 — An algorithm explainer
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-binary-search](steps/phase-122/01-binary-search.md) | done | cdbc3b3 |
-| [02-phase122-gate](steps/phase-122/02-phase122-gate.md) | pending | |
+| [02-phase122-gate](steps/phase-122/02-phase122-gate.md) | done | HASH |
+
+## Phase 123 — A row in one line
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-row-shape](steps/phase-123/01-row-shape.md) | pending | |
+| [02-phase123-gate](steps/phase-123/02-phase123-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -157,6 +158,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-122/02-phase122-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-122.md, 0.123.0, phase-123 step files (a `row` shape, measured on binary-search; gate).
+- Next step will use: src/compile.js chart shape (ids like `id-1`), ai/SYSTEM_PROMPT.md, examples/binary-search.reel. Left: none.
+
 ### phase-122/01-binary-search — done (cdbc3b3)
 - What exists: examples/binary-search.reel (30 s, two parts, Piper voice, `sub=words`), in the gallery, README gallery (beside atom-3d), bench and stills (22). Other gallery files byte-identical.
 - Numbers: 1,262 tokens (bench, comments not counted) against 10,806 for its SVG + CSS (8.6×); 430 KB. Bench total now twelve scenes, 5.4× (README and launch texts updated by readme-numbers).
@@ -166,9 +171,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-121/02-phase121-gate — done (1705ce8)
 - What exists: report docs/reports/2026-12-18-phase-121.md, 0.122.0, phase-122 step files (binary search explainer for the gallery; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md (the language), examples/*.reel, tools/build-gallery.mjs, tools/stills-check.mjs. Left: none.
-
-### phase-121/01-cold-click — done (33fdea1)
-- What exists: `long-check --slow` has a *cold* column (a click as soon as the player is ready, median of 3): 0.4–0.7 s at a quarter core; warmed clicks 10–50 ms (bench/PHONE.md).
-- Tried: warm-up at once instead of on idle: cold 0.46–0.76 s, no gain; reverted (D-109). The wait is the worker's cold start and first decode.
-- Run: `node tools/long-check.mjs --slow --write` · Decision: D-109 · Open: none for the player now.
-- Next step will use: phase-121/02 gate (0.122.0; phase 122 a new gallery example). Left: none.

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.123.0 — 2026-12-18 (An algorithm explainer)
 - Gallery: `binary-search`, a narrated algorithm explainer in two parts (30 s): low, mid and high close in on 37 among fifteen sorted numbers in three looks, then a chart of looks needed up to a million items. Voiced by the same Piper voice as the rest of the gallery.
 - The short-scene numbers in README and the launch texts (mean tokens, file sizes) leave out every scene in parts, not only passwords by name.
 
