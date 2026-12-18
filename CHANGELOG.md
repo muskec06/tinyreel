@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.99.0 — 2026-12-18 (Damaged files)
 - Damaged files: tools/damage-fuzz.mjs damages built SVGs 12 ways (cut short, changed sound data, a track removed or doubled, bad header numbers, no player) and checks `stats`, `wav`, `vtt`, `decodeModel` and the page; bench/DAMAGE-FUZZ.md, part of scripts/check.sh. Before, 6 of 28 copies threw in the player and edited bins gave the CLI "Cannot read properties of undefined". Now the decoder rejects a bad header with "damaged sound data: …", skips a track that cannot fit and reads unreadable values as silence; the player plays the picture without sound and says "sound damaged". Valid files decode exactly as before (all 21 gallery tracks byte-identical); the player is 9,334 bytes (+386). spec/CODEAUDIO.md: Damaged data.
 
 ## 0.98.0 — 2026-12-18 (The playground under bad input)
