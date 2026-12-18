@@ -10,3 +10,7 @@
 - Result: 18/18 clean; 21 rebuilds, all by edits (median 61 tokens); cost per run down 3 % (Haiku), 7 % (GPT), 33 % (Gemini, turns 10.2 → 6.5).
 - Decision: D-085, AGENTS.md and the build tool's description lead with `edits`. README spend $15.02.
 - Next step will use: phase-89/03 gate. Left: none.
+
+### phase-89/03-phase89-gate — done (e5dd9fe)
+- What exists: report docs/reports/2026-12-18-phase-89.md, 0.90.0, README agent paragraph names `edits`, phase-90 step files (edits without tools; gate).
+- Next step will use: tools/edit-eval.mjs (`--live`, scoring), evals/edits.jsonl, `applyEdits` in bin/tinyreel-mcp.js, bench/EDIT.md, cap $0.5. Left: none.

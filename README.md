@@ -34,7 +34,7 @@ The sound aims to stay close to its source, not to be small: voices are kept at 
 
 <a href="https://muskec06.github.io/tinyreel/media/agent-edit.mp4"><img src="https://muskec06.github.io/tinyreel/media/agent-edit.webp" width="100%" alt="A request: make the button orange and call it Ready. Two lines of the scene change, and the result follows."></a>
 
-Because the video is source code, an agent edits it like code: "make the button orange and call it Ready" is two changed lines, then `tinyreel build`. Voices whose text did not change are reused byte for byte. [▶ MP4](https://muskec06.github.io/tinyreel/media/agent-edit.mp4) · [`agent-edit.reel`](examples/agent-edit.reel)
+Because the video is source code, an agent edits it like code: "make the button orange and call it Ready" is two changed lines; over MCP the agent sends just those as one `tinyreel_build` call with two `{old, new}` edits, and the same call rebuilds. Voices whose text did not change are reused byte for byte. [▶ MP4](https://muskec06.github.io/tinyreel/media/agent-edit.mp4) · [`agent-edit.reel`](examples/agent-edit.reel)
 
 Measured: four models got 14 change requests on six example scenes, one pass each ("add a fifth quarter", "add French", "make the electrons twice as slow"). 56 of 56 changes landed; the median edit took out 2 lines and put in 2. Every edit, before and after: [docs/EDITS.md](docs/EDITS.md) · scores: [`bench/EDIT.md`](bench/EDIT.md).
 
@@ -119,7 +119,7 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 773 | 3,474 | 4.5× | 147.6 KB |
+| agent-edit | 856 | 4,022 | 4.7× | 169.3 KB |
 | app-tap | 764 | 2,072 | 2.7× | 111.6 KB |
 | countdown | 452 | 2,410 | 5.3× | 85.0 KB |
 | data-story | 431 | 2,708 | 6.3× | 126.1 KB |
@@ -130,7 +130,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 549.6 KB |
 | request-flow | 514 | 2,373 | 4.6× | 150.1 KB |
 | sound-check | 819 | 2,777 | 3.4× | 149.0 KB |
-| **total** | **7,664** | **37,566** | **4.9×** | |
+| **total** | **7,747** | **38,114** | **4.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

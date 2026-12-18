@@ -1,4 +1,4 @@
-# Agent edit: one request, two changed lines, and the video follows.
+# Agent edit: one request, two changed lines sent as one build call with edits, and the video follows.
 reel 640x360 11.5s bg=#0e1726 poster=8.6
 
 # the request
@@ -14,7 +14,9 @@ rect add 24,116.5 364x33 r=4 fill=#1d4d34 op=0.8
 code old 32,128.5 "rect btn 48,92 120x44 r=22 fill=#2b6cff\ntext lbl 108,120 \"Start\" in=btn" size=11
 code new 32,128.5 "rect btn 48,92 120x44 r=22 fill=#ff8a3d\ntext lbl 108,120 \"Ready\" in=btn" size=11
 code rest 32,112 "reel 216x228 3s bg=#f4f6fb\n\n\nscale btn 0s..0.5s 0..1 ease=back\nsfx 0.4s pop" size=11
-text diff 32,284 "2 lines changed · build · same file" anchor=start size=11 fill=#3cff9a in=src
+# the agent's call (MCP): only the two changes go out, and the same call rebuilds
+code call 32,214 "tinyreel_build {name: \"scene\", edits: [\n  {old: \"fill=#2b6cff\", new: \"fill=#ff8a3d\"},\n  {old: \"Start\", new: \"Ready\"}]}" size=10
+text diff 32,284 "applied 2 edits · wrote scene.svg" anchor=start size=11 fill=#3cff9a in=src
 
 # right: the result
 rect view 408,68 216x232 r=10 fill=#f4f6fb
@@ -32,15 +34,16 @@ fade old 4.4s..4.7s 1..0
 fade del 4.4s..4.7s 1..0
 fade add 4.6s..4.8s 0..1
 type new 4.7s..6.4s cursor
-color btn 7.1s #2b6cff>#ff8a3d
-hide start 7.1s
-show ready 7.1s
-scale btn 7.1s..7.5s 0.85..1 ease=back
-fade diff 6.7s..7.1s 0..1
+type call 6.5s..7.5s
+color btn 7.9s #2b6cff>#ff8a3d
+hide start 7.9s
+show ready 7.9s
+scale btn 7.9s..8.3s 0.85..1 ease=back
+fade diff 7.6s..7.9s 0..1
 fade add 8.8s..9.3s 1..0
 
 sfx 0.8s pop
-sfx 7.1s success
+sfx 7.9s success
 say 0.3s "Ask the agent for a change."
 say 3.6s "It edits two lines of the scene."
-say 7.1s "Build again, and the video follows."
+say 6.6s "One call sends both edits, and the video follows."

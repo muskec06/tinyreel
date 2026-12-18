@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The agent-edit scene shows edits: after the two changed lines, the gallery video types the agent's one `tinyreel_build` call with two `{old, new}` edits and the reply `applied 2 edits · wrote scene.svg`; the new voice line is Piper like the rest. Same length (11.5 s); README says how an agent sends the change.
 
 ## 0.91.0 — 2026-12-18 (Edits without tools)
 - Edits without tools: tools/edit-eval.mjs `--edits` asks for a change as {old, new} pairs instead of the whole scene (evals/edits-pairs, $0.20). Haiku wrote 54 % fewer tokens, Qwen 33 %, Gemini 24 %, all 14 changes landed; GPT-6.2 Sol kept to the system prompt's "output only .reel code" and gave a usable list in 2 of 14. Chat edits keep the whole scene (D-086); bench/EDIT.md.

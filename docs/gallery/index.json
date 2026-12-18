@@ -1,14 +1,14 @@
 [
  {
   "name": "agent-edit",
-  "title": "Agent edit: one request, two changed lines, and the video follows.",
-  "bytes": 151124,
-  "visualBytes": 8840,
-  "audioBytes": 132841,
+  "title": "Agent edit: one request, two changed lines sent as one build call with edits, and the video follows.",
+  "bytes": 173368,
+  "visualBytes": 10195,
+  "audioBytes": 153716,
   "runtimeBytes": 8979,
   "tracks": 5,
   "duration": 11.5,
-  "sourceBytes": 1790
+  "sourceBytes": 2097
  },
  {
   "name": "app-tap",

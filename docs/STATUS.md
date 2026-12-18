@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-91/01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-91/02-phase91-gate](steps/phase-91/02-phase91-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90
 
 ## Phases
@@ -113,7 +113,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | pending | |
+| [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | done | HASH |
 | [02-phase91-gate](steps/phase-91/02-phase91-gate.md) | pending | |
 
 ## Tried and rejected
@@ -126,6 +126,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-91/01-agent-edit-scene — done (HASH)
+- What exists: examples/agent-edit.reel types the MCP call (`tinyreel_build {name, edits: [2 pairs]}`) at 6.5–7.5 s and the reply line; the button changes at 7.9 s; new voice "One call sends both edits, and the video follows." (Piper, ljspeech-medium); 11.5 s as before.
+- Gallery rebuilt (only agent-edit changed; deterministic), stills updated, bench rows, README total and launch posts (7,747 / 38,114 tokens; files 80–170 KB).
+- Run: a changed voice line needs `TINYREEL_VOICE=piper TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx npm run build` once; then `TINYREEL_VOICE=none` rebuilds reuse it.
+- Next step will use: phase-91/02 gate. Left: none.
+
 ### phase-90/02-phase90-gate — done (b156323)
 - What exists: report docs/reports/2026-12-18-phase-90.md, 0.91.0, phase-91 step files (agent-edit scene shows the edits call; gate).
 - Next step will use: examples/agent-edit.reel, tools/render.mjs stills, the gallery build, tools/stills-check.mjs --update. Left: none.
@@ -135,7 +141,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Result: tokens Haiku −54 %, Qwen −33 %, Gemini −24 %, all 14 landed; GPT 2 of 14 applied (follows "Output only .reel code").
 - Decision: D-086, chat edits keep the whole scene; no docs change; SYSTEM_PROMPT unchanged.
 - Next step will use: phase-90/02 gate. Left: none.
-
-### phase-89/03-phase89-gate — done (e5dd9fe)
-- What exists: report docs/reports/2026-12-18-phase-89.md, 0.90.0, README agent paragraph names `edits`, phase-90 step files (edits without tools; gate).
-- Next step will use: tools/edit-eval.mjs (`--live`, scoring), evals/edits.jsonl, `applyEdits` in bin/tinyreel-mcp.js, bench/EDIT.md, cap $0.5. Left: none.
