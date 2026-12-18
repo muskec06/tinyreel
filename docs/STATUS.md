@@ -104,7 +104,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-listen-phone](steps/phase-82/01-listen-phone.md) | done | HASH |
+| [01-listen-phone](steps/phase-82/01-listen-phone.md) | done | 621238e |
 | [02-phase82-gate](steps/phase-82/02-phase82-gate.md) | pending | |
 
 ## Tried and rejected
@@ -117,7 +117,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-82/01-listen-phone — done (HASH)
+### phase-82/01-listen-phone — done (621238e)
 - What exists: a `max-width:600px` rule in playground/listen.html (wrapping cells, stacked buttons); `tools/playground-still.mjs --phone listen` (waits for all 17 sounds; saves out/listen-phone.png).
 - Found: phone checks must use `screen.width` (the layout viewport grows to fit wide content); the playground phone check still passes with it. `.mjs` served as JavaScript.
 - Left: none.
