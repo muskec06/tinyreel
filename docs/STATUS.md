@@ -104,7 +104,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-file](steps/phase-87/01-mcp-file.md) | done | fc099d1 |
-| [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | done | HASH |
+| [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | done | 9f87690 |
 
 ## Phase 88 — Do agents rebuild by path
 
@@ -123,7 +123,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-87/02-phase87-gate — done (HASH)
+### phase-87/02-phase87-gate — done (9f87690)
 - What exists: report docs/reports/2026-12-18-phase-87.md, 0.88.0, phase-88 step files (a live agent run with file tools; gate).
 - Next step will use: tools/agent-eval.mjs, evals/agent-v6, bench/AGENT.md, OpenRouter (proxy-injected key), cap $1. Left: none.
 
