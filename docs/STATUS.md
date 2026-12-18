@@ -137,7 +137,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-cold-worker](steps/phase-119/01-cold-worker.md) | done | 11bbe69 |
 | [02-first-layout](steps/phase-119/02-first-layout.md) | done | 206dada |
-| [03-phase119-gate](steps/phase-119/03-phase119-gate.md) | done | HASH |
+| [03-phase119-gate](steps/phase-119/03-phase119-gate.md) | done | d167652 |
 
 ## Phase 120 — Warm when idle
 
@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-119/03-phase119-gate — done (HASH)
+### phase-119/03-phase119-gate — done (d167652)
 - What exists: report docs/reports/2026-12-18-phase-119.md, 0.120.0, phase-120 step files (warm the worker when idle; gate).
 - Next step will use: src/runtime.js warm-up (pointerenter/focus), tools/long-check.mjs --slow. Left: none.
 
