@@ -118,7 +118,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-long-check](steps/phase-101/01-long-check.md) | done | a56ac7a |
-| [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | done | HASH |
+| [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | done | 66bb024 |
 
 ## Phase 102 — Fast first sound
 
@@ -137,7 +137,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-101/02-phase101-gate — done (HASH)
+### phase-101/02-phase101-gate — done (66bb024)
 - What exists: report docs/reports/2026-12-18-phase-101.md, 0.102.0, phase-102 step files (sound within 0.5 s at any length; gate).
 - Next step will use: src/runtime.js decodeLater (worker), src/codeaudio.js decodeModel (per-track seed, peak scaling at the end), tools/long-check.mjs. Left: none.
 
