@@ -109,7 +109,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-start-time](steps/phase-86/01-start-time.md) | done | 3bcacf2 |
-| [02-start-sooner](steps/phase-86/02-start-sooner.md) | done | HASH |
+| [02-start-sooner](steps/phase-86/02-start-sooner.md) | done | 3891d62 |
 | [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | pending | |
 
 ## Tried and rejected
@@ -122,7 +122,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-86/02-start-sooner — done (HASH)
+### phase-86/02-start-sooner — done (3891d62)
 - What exists: D-083 (no change): the slowest open-to-sound, CPU 4× slower, is 0.71 s (passwords), under the 1 s bar; player and SVGs unchanged.
 - Open: a scene several times longer than passwords would pass 1 s; re-run `node tools/start-time.mjs --write` when a gallery file grows past ~1 MB.
 - Next step will use: phase-86/03 gate. Left: none.
