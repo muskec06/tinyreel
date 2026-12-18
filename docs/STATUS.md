@@ -147,7 +147,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-compound-interest](steps/phase-130/01-compound-interest.md) | done | 52dc8f7 |
-| [02-phase130-gate](steps/phase-130/02-phase130-gate.md) | done | HASH |
+| [02-phase130-gate](steps/phase-130/02-phase130-gate.md) | done | 92d1950 |
 
 ## Phase 131 — Stacked bars
 
@@ -166,7 +166,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-130/02-phase130-gate — done (HASH)
+### phase-130/02-phase130-gate — done (92d1950)
 - What exists: report docs/reports/2026-12-18-phase-130.md, 0.131.0, phase-131 step files (stacked bars in one chart line; gate).
 - Next step will use: chartParts in src/parse.js, `### chart` in docs/LANGUAGE.md, examples/compound-interest.reel, tools/language-stills.mjs. Left: none.
 
