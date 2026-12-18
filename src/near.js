@@ -23,6 +23,8 @@ export function nearest(word, names) {
   let best = null, bestD = Infinity, ties = 0;
   for (const n of new Set(names)) {
     if (n === word) return null;
+    // a name whose length differs by more than max is more than max edits away (and a 1 MB word is not compared)
+    if (Math.abs(n.length - w.length) > max) continue;
     const d = distance(w, n.toLowerCase());
     if (d < bestD) { best = n; bestD = d; ties = 0; } else if (d === bestD) ties++;
   }

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The MCP server under bad input: tools/mcp-fuzz.mjs sends 267 bad requests (wrong types, 1 MB strings, path tricks, malformed edits, lines that are not JSON); bench/MCP-FUZZ.md. Fixed what it found: a line holding JSON `null` crashed the server (now an invalid-request answer); a 1 MB unknown word took 7.4 s in did-you-mean (names far off in length are skipped: 16 ms); an error line over 500 characters is cut. Now every request is answered, none over 5 s, no exit, no file written outside TINYREEL_OUT and the named .reel files.
 
 ## 0.95.0 — 2026-12-18 (A neural voice without settings)
 - A neural voice without settings: with no `TINYREEL_PIPER_MODEL`, the CLI and the MCP server use a Piper voice (an .onnx with its .onnx.json) from `$TINYREEL_VOICES`, `$XDG_DATA_HOME/tinyreel/voices` or `~/.local/share/tinyreel/voices`, `en_US` first; other languages come from the same folder. `tinyreel voice` prints the voice a build would use and why. README shows the folder; nothing is downloaded by tinyreel.

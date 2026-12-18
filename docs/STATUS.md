@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-95/01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-95/02-phase95-gate](steps/phase-95/02-phase95-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94
 
 ## Phases
@@ -117,7 +117,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) | pending | |
+| [01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) | done | HASH |
 | [02-phase95-gate](steps/phase-95/02-phase95-gate.md) | pending | |
 
 ## Tried and rejected
@@ -130,6 +130,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-95/01-mcp-fuzz — done (HASH)
+- What exists: tools/mcp-fuzz.mjs (267 bad requests over stdio, temp TINYREEL_OUT and cwd, file snapshots) → bench/MCP-FUZZ.md: 263/263 answered, 0 over 5 s, 0 exits, 0 stray writes.
+- Fixed: JSON `null`/non-object lines crashed the server (now -32600); `nearest` skips names far off in length (1 MB word: 7.4 s → 16 ms); error lines over 500 chars cut; null params treated as {}. Test in test/mcp.test.js.
+- Run: `node tools/mcp-fuzz.mjs [--write]` (not in check.sh; it opens Chrome for still calls).
+- Next step will use: phase-95/02 gate. Left: none.
+
 ### phase-94/02-phase94-gate — done (d6b9638)
 - What exists: report docs/reports/2026-12-18-phase-94.md, 0.95.0, phase-95 step files (MCP fuzz; gate).
 - Next step will use: bin/tinyreel-mcp.js (`callTool`, `handle`, the stdio loop), tools/fuzz.mjs (seeded random), test/mcp.test.js. Left: none.
@@ -139,7 +145,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Checked with the real ljspeech model in a temp TINYREEL_VOICES: `voice: piper`, a build used it. Tests in test/voice.test.js (fake files, no model).
 - Docs: README Piper block (download into ~/.local/share/tinyreel/voices), AGENTS.md set-up line. Nothing downloads.
 - Next step will use: phase-94/02 gate. Left: none.
-
-### phase-93/02-phase93-gate — done (d528ec6)
-- What exists: report docs/reports/2026-12-18-phase-93.md, 0.94.0, phase-94 step files (Piper voice from a default folder, `tinyreel voice`; gate).
-- Next step will use: src/node.js `selectVoice`/`piperVoice`, bin/tinyreel.js commands, the selectVoice tests. Left: none.

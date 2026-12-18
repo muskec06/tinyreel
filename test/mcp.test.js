@@ -251,3 +251,21 @@ test('mcp-demo: the page follows reel and edits to the scene before and after th
   assert.match(md, /\| change \| 1 \| 5 \| \$0\.0005 \|/);
   assert.match(md, /went out as `edits`/);
 });
+
+test('mcp fuzz finds: a JSON line that is not an object, a 1 MB word, a long error line', async () => {
+  // `null` on a line once crashed the server (phase 95); now it is an invalid request and the next call is answered
+  const answers = await new Promise((done, fail) => {
+    const p = spawn(process.execPath, [SERVER], { stdio: ['pipe', 'pipe', 'inherit'] });
+    let buf = '';
+    const got = [];
+    p.stdout.on('data', (d) => { buf += d; for (let i; (i = buf.indexOf('\n')) >= 0; buf = buf.slice(i + 1)) got.push(JSON.parse(buf.slice(0, i))); if (got.length === 3) { p.kill(); done(got); } });
+    p.on('error', fail);
+    p.stdin.write('null\n[1,2]\n{"jsonrpc":"2.0","id":7,"method":"ping"}\n');
+  });
+  assert.deepEqual(answers.map((a) => a.error?.code ?? a.id), [-32600, -32600, 7]);
+  const { callTool } = await import('../bin/tinyreel-mcp.js');
+  const t = Date.now(), r = await callTool('tinyreel_check', { reel: 'x'.repeat(1 << 20) });
+  assert.ok(Date.now() - t < 2000, 'did-you-mean skips names whose length is far off');
+  assert.match(r.content[0].text, /^line 1: unknown command "x{100,}… \(1,048,\d{3} characters\)$/);
+  assert.ok(r.content[0].text.length < 700);
+});

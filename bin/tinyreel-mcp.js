@@ -119,7 +119,9 @@ function renderMp4(svgFile, mp4File, fps, env, subs = true) {
     (e, out, err) => (e ? no(new Error(/playwright-core/.test(`${out}${err}`) ? 'MP4 needs the playwright-core package: npm i -g playwright-core (or add it to this project), and Chrome' : `render failed: ${String(err || e.message).trim().split('\n').slice(-3).join(' ')}`)) : ok(out.trim()))));
 }
 
-const text = (t, isError = false) => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError: true } : {}) });
+// an error quotes the scene's words; a line of it past 500 characters (a pasted blob) is cut so the reply stays small
+const cut = (t) => t.split('\n').map((l) => (l.length > 500 ? `${l.slice(0, 500)}… (${l.length.toLocaleString('en')} characters)` : l)).join('\n');
+const text = (t, isError = false) => ({ content: [{ type: 'text', text: isError ? cut(t) : t }], ...(isError ? { isError: true } : {}) });
 const safeName = (s) => (String(s || 'scene').replace(/[^\w.-]+/g, '-').replace(/^[.-]+/, '') || 'scene').slice(0, 80);
 
 export async function callTool(name, args = {}, env = process.env, io = { still: chromeStill, render: renderMp4 }) {
@@ -238,7 +240,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
 }
 
 export async function handle(msg, env = process.env) {
-  const { id, method, params = {} } = msg;
+  const { id, method } = msg, params = msg.params && typeof msg.params === 'object' ? msg.params : {};
   const ok = (result) => ({ jsonrpc: '2.0', id, result });
   switch (method) {
     case 'initialize':
@@ -269,6 +271,8 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
     queue = queue.then(async () => {
       let msg;
       try { msg = JSON.parse(line); } catch { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'parse error' } }) + '\n'); return; }
+      // a line that is JSON but not a request object (null, a number, a batch) gets an answer, not a crash
+      if (!msg || typeof msg !== 'object' || Array.isArray(msg)) { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'invalid request: send one JSON-RPC object per line' } }) + '\n'); return; }
       const out = await handle(msg).catch((e) => ({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: String(e.message) } }));
       if (out) process.stdout.write(JSON.stringify(out) + '\n');
     });
