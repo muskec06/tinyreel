@@ -144,7 +144,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-draw-no-dot](steps/phase-127/01-draw-no-dot.md) | done | e32b070 |
-| [02-phase127-gate](steps/phase-127/02-phase127-gate.md) | done | HASH |
+| [02-phase127-gate](steps/phase-127/02-phase127-gate.md) | done | 931576d |
 
 ## Phase 128 — A geometry proof
 
@@ -163,7 +163,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-127/02-phase127-gate — done (HASH)
+### phase-127/02-phase127-gate — done (931576d)
 - What exists: report docs/reports/2026-12-18-phase-127.md, 0.128.0, phase-128 step files (a narrated Pythagoras proof for the gallery; gate).
 - Next step will use: `poly`, `move`, `spin`, `color` in docs/LANGUAGE.md; examples/git-branch.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
 
