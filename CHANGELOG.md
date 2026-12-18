@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.116.0 — 2026-12-18 (Seeks while the whole mix decodes)
 - A seek while the whole mix decodes plays at once: parts and the whole mix have a worker each, so a seek's part no longer waits behind the whole decode (it waited 1.5–2.1 s on a 10-minute scene). tools/slow-check.mjs now times the source a seek starts, not a later hand-over.
 
 ## 0.115.0 — 2026-12-18 (Long sounds in parts)
