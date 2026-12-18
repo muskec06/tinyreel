@@ -465,3 +465,9 @@ test('names a page shares are prefixed per video: keyframes, referenced ids, the
   for (const m of a.matchAll(/animation-name:([^;"]+)/g)) for (const n of m[1].split(',')) assert.ok(kf.includes(n.trim()), n);
   assert.match(a, /<g id="box"/);
 });
+
+test('the picture comes first in the file: shapes, then the sound data, then the player (a slow connection shows the picture early)', async () => {
+  const { svg } = await compileRaw('reel 320x180 2s audio=music\nrect a 10,10 50x50 fill=#fff\nnotes 0s C5,E5 0.3s\nsay 0.2s "Hi."\n', { voice: null });
+  const shape = svg.indexOf('<rect'), sound = svg.indexOf('<audio-code'), player = svg.indexOf('<script');
+  assert.ok(shape > 0 && sound > shape && player > sound, `order: shape ${shape}, sound ${sound}, player ${player}`);
+});

@@ -57,6 +57,10 @@ node tools/render.mjs scene.svg -o scene.mp4
 [![What the video shows](scene.preview.svg)](scene.mp4)
 ```
 
+## On a slow connection
+
+The compiler writes the title, the style and the shapes first, then the sound data, then the player, so the picture does not wait for the sound. At 1.6 Mbit/s with 150 ms latency the poster frame shows within 0.3 s for gallery files (under 30 KB in) and 0.7 s for a 10-minute scene; the player can play once the whole file is in: 1 s for a gallery file, 64 s for the 12 MB 10-minute scene ([bench/SLOW.md](../bench/SLOW.md), `node tools/slow-check.mjs`). Long videos are better linked as MP4 for now.
+
 ## Why inline needed work
 
 Pasted inline, every SVG shares the page's CSS and ids. Since 0.104 each file prefixes the names it defines (keyframes, the ids its clips and title use, its timing rules) with a hash of the video, so two videos on one page no longer drive each other ([bench/MANY.md](../bench/MANY.md)).
