@@ -1,0 +1,56 @@
+# Git: a branch splits off main, gets two commits while main moves on, and merges back; the commands typed beside it.
+reel 640x360 auto bg=#0e1726 poster=16.5 sub=words
+
+part 21s merge
+text title 320,48 "Branch and merge" size=24 weight=700 fill=#e8eef7
+line main 40,150 390,150 stroke=#82aaff width=4 cap=round
+text lmain 40,130 "main" size=14 anchor=start fill=#82aaff
+path out "M130 150 C165 150 165 230 200 230 L290 230" stroke=#c792ea width=4 fill=none cap=round
+path back "M290 230 C325 230 325 150 360 150" stroke=#c792ea width=4 fill=none cap=round
+text lfeat 200,258 "feature" size=14 anchor=start fill=#c792ea
+circle c1 70,150 9 fill=#82aaff
+circle c2 130,150 9 fill=#82aaff
+circle f1 210,230 9 fill=#c792ea
+circle f2 270,230 9 fill=#c792ea
+circle c3 240,150 9 fill=#82aaff
+circle m 360,150 12 fill=#3cff9a
+rect panel 410,88 214x170 r=10 fill=#111a2e
+code k1 424,118 "$ git switch -c feature" size=12
+code k2 424,146 "$ git commit -m \"login\"" size=12
+code k3 424,174 "$ git commit -m \"tests\"" size=12
+code k4 424,202 "$ git switch main" size=12
+code k5 424,230 "$ git merge feature" size=12
+
+fade title 0s..0.5s
+fade panel 0.3s..0.7s
+draw main 0.4s..1.4s
+scale c1 0.9s..1.2s 0..1 ease=back
+scale c2 1.4s..1.7s 0..1 ease=back
+fade lmain 1.2s..1.6s
+fade out 3.6s..3.7s
+draw out 3.6s..4.6s
+fade lfeat 4.4s..4.8s
+type k1 3.6s..4.6s
+scale f1 8s..8.3s 0..1 ease=back
+type k2 7.6s..8.4s
+scale f2 9.4s..9.7s 0..1 ease=back
+type k3 9s..9.8s
+scale c3 10.8s..11.1s 0..1 ease=back
+type k4 13s..13.6s
+type k5 14s..14.6s
+fade back 14.6s..14.7s
+draw back 14.6s..15.4s
+scale m 15.4s..15.8s 0..1 ease=back
+pulse m 15.8s..18s period=0.6 min=0.5
+
+say 0.6s "Main holds the work everyone shares."
+say 3.4s "A branch starts a new line of work from here."
+say 7.4s "Commits on the branch leave main alone."
+say 10.6s "Meanwhile, main moves on."
+say 13s "A merge brings the branch back, in one new commit."
+say 17.6s "Two lines of work, one history."
+sfx 4s whoosh vol=0.4
+sfx 8s pop
+sfx 9.4s pop
+sfx 10.8s pop
+sfx 15.4s success

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-126/01-git-branch](steps/phase-126/01-git-branch.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-126/02-phase126-gate](steps/phase-126/02-phase126-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125
 
 ## Phases
@@ -148,7 +148,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-git-branch](steps/phase-126/01-git-branch.md) | pending | |
+| [01-git-branch](steps/phase-126/01-git-branch.md) | done | HASH |
 | [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | pending | |
 
 ## Tried and rejected
@@ -161,6 +161,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-126/01-git-branch — done (HASH)
+- What exists: examples/git-branch.reel (21 s, one part, Piper voice, `sub=words`): main line, a feature branch drawn off it with two commits while main gets one, a merge commit; the five git commands typed in a code panel. Gallery, README gallery (beside passwords), bench, stills (23); other gallery files byte-identical.
+- Numbers: 853 tokens against 5,907 for its SVG + CSS (6.9×), 324 KB; bench total thirteen scenes 9,506 vs 53,393 (5.6×); readme-numbers counts up to sixteen in words.
+- Found: a `draw` path with round caps shows a dot before its span; a short `fade` at the start of the draw hides it (used twice here).
+- Next step will use: phase-126/02 gate (0.127.0). Left: MP4/JPG for the README cell come from the next Pages deploy.
+
 ### phase-125/02-phase125-gate — done (6f19575)
 - What exists: report docs/reports/2026-12-18-phase-125.md, 0.126.0, phase-126 step files (a git branch/merge explainer for the gallery; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, examples/binary-search.reel as a model, Piper (TINYREEL_PIPER_MODEL), tools/build-gallery.mjs, stills-check. Left: none.
@@ -170,7 +176,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Tried: row line "boxes `id-1`… (label inside); `move id-3` swaps one" (paid by `pulse min=` and "One command per line."): short clean 70 of 80 (v16 75, bar 72); moving-box answers with `row` 0/7 → 2/8, linear 4/4 → 2/4. Guide back to v16 (D-112). Spend this step $0.50.
 - Decision: D-112 · Open: run-to-run spread is large (v13→v16 same-ish guide 74–75, v15/v17 68–70): changes under ~5 answers cannot be told apart with one run.
 - Next step will use: phase-125/02 gate (0.126.0). Left: none.
-
-### phase-124/02-phase124-gate — done (a602cb5)
-- What exists: report docs/reports/2026-12-18-phase-124.md, 0.125.0, phase-125 step files (the guide's row line shows a moving box, measured on row and short briefs; gate).
-- Next step will use: ai/SYSTEM_PROMPT.md row line, tools/eval.mjs --live (--set row), evals/NOTES.md. Left: none.
