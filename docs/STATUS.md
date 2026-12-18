@@ -114,7 +114,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-demo](steps/phase-92/01-agent-demo.md) | done | HASH |
+| [01-agent-demo](steps/phase-92/01-agent-demo.md) | done | a2f20fc |
 | [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | pending | |
 
 ## Tried and rejected
@@ -127,7 +127,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-92/01-agent-demo — done (HASH)
+### phase-92/01-agent-demo — done (a2f20fc)
 - What exists: tools/mcp-demo.mjs `--edit`, `--save`, `--from … --write` (exports `scenes`, `shortArgs`, `page`); evals/demo/cache.json (paths saved as tinyreel-out/); docs/AGENT-DEMO.md; README MCP paragraph links it; readme-numbers counts evals/demo (spend $15.23).
 - Run: Claude Haiku 5.5 made a CPU-cache video (4 turns, $0.0031), then the change (orange title, "Thanks for watching") in one `edits` call (2 turns, $0.0020).
 - Next step will use: phase-92/02 gate. Left: none.
