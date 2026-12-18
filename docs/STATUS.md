@@ -128,7 +128,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-range-decode](steps/phase-111/01-range-decode.md) | done | 7bfc349 |
-| [02-phase111-gate](steps/phase-111/02-phase111-gate.md) | done | HASH |
+| [02-phase111-gate](steps/phase-111/02-phase111-gate.md) | done | da97c14 |
 
 ## Phase 112 — Warm before the click
 
@@ -147,7 +147,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-111/02-phase111-gate — done (HASH)
+### phase-111/02-phase111-gate — done (da97c14)
 - What exists: report docs/reports/2026-12-18-phase-111.md, 0.112.0, phase-112 step files (start the worker on hover or focus; gate).
 - Next step will use: src/runtime.js (worker(), askPart), tools/long-check.mjs, tools/many-check.mjs. Left: none.
 
