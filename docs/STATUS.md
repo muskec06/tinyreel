@@ -146,7 +146,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-pulse-at-rest](steps/phase-129/01-pulse-at-rest.md) | done | 18af181 |
-| [02-phase129-gate](steps/phase-129/02-phase129-gate.md) | done | HASH |
+| [02-phase129-gate](steps/phase-129/02-phase129-gate.md) | done | 2736aee |
 
 ## Phase 130 — Money over time
 
@@ -165,7 +165,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-129/02-phase129-gate — done (HASH)
+### phase-129/02-phase129-gate — done (2736aee)
 - What exists: report docs/reports/2026-12-18-phase-129.md, 0.130.0, phase-130 step files (a compound-interest explainer for the gallery; pythagoras pulse back; gate).
 - Next step will use: `chart`, `count`, `color` in docs/LANGUAGE.md; examples/data-story.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
 
