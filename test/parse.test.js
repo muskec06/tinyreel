@@ -238,3 +238,22 @@ test('tinyreel check --fix mends typos in place and prints each change', async (
   assert.equal(out.split('\n').filter((l) => l.includes('→')).length, 4);
   assert.match(out, /a\.reel: ok/);
 });
+
+test('row: equal boxes id-1..n with their labels inside them, one group; n= for empty boxes (phase 123)', async () => {
+  const a = parse('reel 400x200 2s\nrow r 20,40 36x46 gap=4 labels=2,5,8 text=#ff0');
+  const o = Object.fromEntries(a.objects.map((x) => [x.id, x]));
+  assert.deepEqual(a.objects.map((x) => x.id), ['r', 'r-1', 'r-l1', 'r-2', 'r-l2', 'r-3', 'r-l3']);
+  assert.deepEqual(o['r-3'].args, ['100,40', '36x46']);
+  assert.equal(o['r-3'].kw.in, 'r');
+  assert.deepEqual(o['r-l3'].args, ['118,68.6', '8']);
+  assert.equal(o['r-l3'].kw.in, 'r-3');
+  assert.equal(o['r-l3'].kw.fill, '#ff0');
+  const compile = plainCompile((await import('../src/index.js')).compile);
+  const r = await compile('reel 400x200 2s\nrow r 20,40 36x46 labels=2,5,8\ncolor r-2 1s #1d2b4a>#1f7a4d\nmove r-3 0s..1s to=0,40', { voice: null });
+  assert.deepEqual(r.warnings, []);
+  assert.equal((r.svg.match(/<text[^>]*>[258]<\/text>/g) || []).length, 3);
+  assert.equal(parse('reel 9x9 1s\nrow e 0,0 9x9 n=4').objects.length, 5);
+  assert.throws(() => parse('reel 9x9 1s\nrow e 0,0 9x9'), /labels=a,b,c or n=5/);
+  assert.throws(() => parse('reel 9x9 1s\nrow e 0,0 9x9 n=2 labels=1,2,3'), /n=2 but 3 labels/);
+  assert.throws(() => parse('reel 9x9 1s\nrect e-1 0,0 1x1\nrow e 0,0 9x9 n=1'), /duplicate id "e-1" \(row parts are e-1, e-l1\)/);
+});

@@ -131,6 +131,23 @@ draw q-trend 1.4s..1.8s
 ![chart](https://muskec06.github.io/tinyreel/media/lang/chart.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=HcxBjsIwDAXQfU_xpW4dy04ClEUO0SOkbVqQImYSV4LjI_EO8HopFcHLRyeBNyxHGqXozV_x_2dn6Un5PqyP3E80RKEg8FE-6gVL7oZAF_J0Rc1LqZZmpdnTHGiO2J-1pjFMy7ZPOHt5bWkM677f82BrrgXNKTXnqblAzUWIMQtfDMKssDMfR-lJOAxbz28090ugHI1ZebLhCw)
 
+### row
+`row id x,y WxH labels=2,5,8` draws equal boxes of WxH from x,y to the right, 4 px apart (`gap=`), each with its
+label centered inside (`size=`, `text=` for its color, `font=mono`; `fill=`, `r=` (default 6), `stroke=` for the
+boxes). The boxes are `id-1`…, their labels `id-l1`… inside them, so a box moves, fades or changes color with its
+label; the row as a whole is `id`. `n=5` without `labels=` gives empty boxes. One line for an array, a queue or a
+strip of memory cells.
+
+```reel
+reel 320x180 2s bg=#0e1726 poster=1.9
+row a 40,70 36x40 labels=3,8,13,21,34,55
+fade a 0s..0.4s
+color a-4 0.8s #1d2b4a>#1f7a4d
+move a-6 1s..1.4s to=0,40
+```
+![row](https://muskec06.github.io/tinyreel/media/lang/row.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcExDoMwDAXQPaf4Emuw7MQFOqR3MSV0oUoVo5bj971e64Gc-JKFkRzrqwxcZU4TPs3P2ovQPfT2g0E5zow8Xco4bK2HlxyXKDkmiVnj7RZ22yoM7ERM6uHZjtZho4JpcQyypVXtMcg-m27h3b4VNk4QJxJSx9kKR-XwBw)
+
 ### in= (groups)
 `in=parent` nests a shape in an earlier one: it moves, fades and scales with it.
 

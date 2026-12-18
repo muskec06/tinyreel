@@ -3,23 +3,7 @@ reel 640x360 auto bg=#0e1726 poster=16 sub=words
 
 part 20s search
 text title 320,52 "Binary search" size=26 weight=700 fill=#e8eef7
-path row "M22 140h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z m40 0h36v46h-36z" fill=#1d2b4a
-rect hit 382,140 36x46 fill=#1f7a4d
-text n0 40,169 "2"
-text n1 80,169 "5"
-text n2 120,169 "8"
-text n3 160,169 "12"
-text n4 200,169 "16"
-text n5 240,169 "21"
-text n6 280,169 "24"
-text n7 320,169 "29"
-text n8 360,169 "33"
-text n9 400,169 "37"
-text n10 440,169 "41"
-text n11 480,169 "46"
-text n12 520,169 "52"
-text n13 560,169 "58"
-text n14 600,169 "63"
+row row 22,140 36x46 labels=2,5,8,12,16,21,24,29,33,37,41,46,52,58,63
 rect left 18,134 324x58 r=8 fill=#0e1726
 rect right 458,134 164x58 r=8 fill=#0e1726
 rect mid 300,136 40x54 r=8 fill=none stroke=#ffd166 width=3
@@ -33,7 +17,6 @@ text k3 600,52 "look 3" size=14 anchor=end fill=#3cff9a
 fade title 0s..0.5s
 fade row 0.3s..0.9s
 move row 0.3s..0.9s from=0,20
-fade n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14 1.2s..1.5s stagger=0.05
 fade goal 2.4s..2.8s
 fade lo,hi 3.4s..3.8s
 fade mid 4s..4.3s
@@ -48,7 +31,7 @@ move hi 12.8s..13.4s to=-160,0
 move mid 14.2s..14.8s to=-80,0 ease=inout
 hide k2 14.2s
 show k3 14.2s
-fade hit 15.2s..15.5s
+color row-10 15.2s #1d2b4a>#1f7a4d
 color mid 15.2s #ffd166>#3cff9a prop=stroke
 
 say 0.6s "Fifteen numbers, in order. Where is thirty-seven?"

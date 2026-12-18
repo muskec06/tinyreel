@@ -5,7 +5,7 @@
 
 import { didYouMean } from './near.js';
 
-export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart'];
+export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart', 'row'];
 export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type', 'count'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
 export const COMMANDS = ['reel', 'part', ...SHAPES, ...MOTIONS, ...SOUNDS, 'sub'];
@@ -18,7 +18,7 @@ export const EXAMPLE = {
   rect: 'rect box 20,20 120x60 fill=#38bdf8', circle: 'circle dot 160,90 20 fill=#f43f5e', ellipse: 'ellipse e 160,90 60,30',
   line: 'line l 20,90 300,90 stroke=#ffffff', path: 'path p "M20 90 L300 90" stroke=#ffffff', poly: 'poly tri 20,150 80,40 140,150',
   text: 'text t 160,40 "Hello"', code: 'code c 20,20 "let x = 1"', icon: 'icon i 160,90 star size=48', image: 'image img 20,20 120x80 logo.png',
-  shot: 'shot s 20,20 320x180 atom.shot.svg', chart: 'chart q 20,20 280x140 bars 1,2,3',
+  shot: 'shot s 20,20 320x180 atom.shot.svg', chart: 'chart q 20,20 280x140 bars 1,2,3', row: 'row a 20,140 36x46 labels=2,5,8',
   move: 'move box 0s..1s to=100,0', fade: 'fade box 0s..0.5s', scale: 'scale box 0s..0.5s 0..1', spin: 'spin box 0s..2s 360',
   color: 'color box 1s..2s #38bdf8>#f43f5e', pulse: 'pulse box 0s..3s period=0.8s', draw: 'draw p 0s..1s', show: 'show box 1s', hide: 'hide box 2s',
   type: 'type c 0s..2s', count: 'count t 0s..2s 0..100',
@@ -101,6 +101,25 @@ function chartParts(id, pos, kw, ln) {
   return out;
 }
 
+/**
+ * `row id x,y WxH labels=2,5,8 [gap=4 r= fill= stroke= size= text=]`: equal boxes of WxH left to right inside the row's
+ * group, `id-1..n`, each with its label centered inside it (so a box's motion moves its label); `n=5` for empty boxes.
+ */
+function rowParts(id, pos, kw, ln) {
+  const [x, y] = pair(pos[0], ln), [w, h] = pair(pos[1], ln, 'x');
+  const labels = kw.labels !== undefined ? String(kw.labels).split(',') : [], n = kw.n !== undefined ? num(kw.n, ln, 'n') : labels.length;
+  if (!(n >= 1) || n !== Math.floor(n)) throw new Error(`line ${ln}: row needs labels=a,b,c or n=5 (the number of boxes), e.g. row ${id} 20,140 36x46 labels=2,5,8`);
+  if (kw.n !== undefined && labels.length && labels.length !== n) throw new Error(`line ${ln}: row has n=${n} but ${labels.length} labels; give one of them`);
+  const gap = kw.gap !== undefined ? num(kw.gap, ln, 'gap') : 4, size = kw.size ?? 16, out = [];
+  for (let i = 0; i < n; i++) {
+    const bx = r1(x + i * (w + gap)), k = { in: id, fill: kw.fill ?? '#1d2b4a', r: kw.r ?? 6 };
+    if (kw.stroke !== undefined) { k.stroke = kw.stroke; k.width = kw.width ?? 2; }
+    out.push({ kind: 'rect', id: `${id}-${i + 1}`, args: [`${bx},${y}`, `${w}x${h}`], kw: k, ln });
+    if (labels[i] !== undefined && labels[i] !== '') out.push({ kind: 'text', id: `${id}-l${i + 1}`, args: [`${r1(bx + w / 2)},${r1(y + h / 2 + size * 0.35)}`, labels[i]], kw: { in: `${id}-${i + 1}`, size, fill: kw.text ?? '#ffffff', ...(kw.font ? { font: kw.font } : {}) }, ln });
+  }
+  return out;
+}
+
 /** Parse .reel source into { scene, objects, motions, sounds, subs, parts, warnings }. */
 export function parse(src) {
   let scene = null, part = null;
@@ -166,8 +185,8 @@ export function parse(src) {
       if (kw.in && !ids.has(kw.in)) throw new Error(`line ${ln}: in=${kw.in} must name an earlier object${didYouMean(kw.in, [...ids].filter((i) => !i.startsWith('_')))}`);
       if (part) { part.ids.push(id); if (!kw.in) part.tops.push(id); if (kw.at !== undefined) kw.at = shift(kw.at, ln); }
       objects.push({ kind: cmd, id, args: pos.slice(1), kw, ln });
-      if (cmd === 'chart') for (const c of chartParts(id, pos.slice(1), kw, ln)) {
-        if (ids.has(c.id)) throw new Error(`line ${ln}: duplicate id "${c.id}" (chart parts are ${u}-1, ${u}-l1, ${u}-v1, ${u}-axis)`);
+      if (cmd === 'chart' || cmd === 'row') for (const c of (cmd === 'chart' ? chartParts : rowParts)(id, pos.slice(1), kw, ln)) {
+        if (ids.has(c.id)) throw new Error(`line ${ln}: duplicate id "${c.id}" (${cmd} parts are ${u}-1, ${u}-l1${cmd === 'chart' ? `, ${u}-v1, ${u}-axis` : ''})`);
         alias.set(u + c.id.slice(id.length), c.id); owner.set(c.id, part); ids.add(c.id); objects.push(c);
       }
     } else if (MOTIONS.includes(cmd)) {

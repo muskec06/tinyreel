@@ -264,7 +264,7 @@ function shape(o, extra) {
     case 'circle': { const [X, Y] = pair(a[0], ln); return `<circle cx="${X}" cy="${Y}" r="${num(a[1] ?? kw.r, ln, 'radius')}" ${p}${x}/>`; }
     case 'ellipse': { const [X, Y] = pair(a[0], ln), [rx, ry] = pair(a[1], ln); return `<ellipse cx="${X}" cy="${Y}" rx="${rx}" ry="${ry}" ${p}${x}/>`; }
     case 'line': { const [x1, y1] = pair(a[0], ln), [x2, y2] = pair(a[1], ln); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${p || 'stroke="#fff"'}${x}/>`; }
-    case 'chart': return '';
+    case 'chart': case 'row': return '';
     case 'path': return `<path d="${esc(a[0])}" ${p || 'fill="none" stroke="#fff"'}${x}/>`;
     case 'poly': return `<polygon points="${esc(a[0])}" ${p}${x}/>`;
     case 'text': {

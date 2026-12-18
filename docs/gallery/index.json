@@ -46,13 +46,13 @@
  {
   "name": "binary-search",
   "title": "Binary search: find 37 among 15 sorted numbers in three looks, then why it scales.",
-  "bytes": 439911,
-  "visualBytes": 29707,
+  "bytes": 435197,
+  "visualBytes": 24993,
   "audioBytes": 394852,
   "runtimeBytes": 14636,
   "tracks": 11,
   "duration": 30,
-  "sourceBytes": 2672
+  "sourceBytes": 2044
  },
  {
   "name": "code-to-video",

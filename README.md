@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.4× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.5× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -122,7 +122,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 856 | 4,030 | 4.7× | 175.2 KB |
-| binary-search (30 s, parts, `sub=words`) | 1,262 | 10,806 | 8.6× | 429.6 KB |
+| binary-search (30 s, parts, `sub=words`) | 906 | 9,290 | 10.3× | 425.0 KB |
 | app-tap | 764 | 2,080 | 2.7× | 117.4 KB |
 | countdown | 452 | 2,418 | 5.3× | 82.8 KB |
 | data-story | 431 | 2,714 | 6.3× | 131.9 KB |
@@ -133,7 +133,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 557.2 KB |
 | request-flow | 514 | 2,381 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,785 | 3.4× | 151.5 KB |
-| **total** | **9,009** | **49,002** | **5.4×** | |
+| **total** | **8,653** | **47,486** | **5.5×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
