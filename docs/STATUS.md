@@ -133,7 +133,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-range-decode](steps/phase-111/01-range-decode.md) | done | HASH |
+| [01-range-decode](steps/phase-111/01-range-decode.md) | done | 7bfc349 |
 | [02-phase111-gate](steps/phase-111/02-phase111-gate.md) | pending | |
 
 ## Tried and rejected
@@ -146,7 +146,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-111/01-range-decode — done (HASH)
+### phase-111/01-range-decode — done (7bfc349)
 - What exists: `decodeModel(model, [from, to])`: frames that do not reach the range skip the IMDCT; their noise draws are jumped with `seed += n * 0x6d2b79f5` (mulberry32's state is additive); the worker passes the part's range. `level()` helper for band dB.
 - Result: 15 s part of the long scene 140 → 63 ms in Node; click to sound 5/10 min ~250 ms (was ~300); spread worst median 351 → 290 ms (margin 1.7×). Whole decode not slower.
 - Test: range decode equals the whole decode on 4 gallery files (short frames included) and a long scene at edges. Gallery rebuilt, stills 21, tests 145, many/a11y/embed ok.
