@@ -1,0 +1,67 @@
+# Moon phases: the Moon is always half lit by the Sun; going round the Earth, it shows us more or less of that half.
+reel 640x360 30s bg=#0b1020 poster=13 sub=words
+
+text title 320,36 "Why the Moon has phases" size=22 weight=700 fill=#e8eef7
+line r110 8,110 58,110 stroke=#ffd166 width=3 cap=round
+line r145 8,145 58,145 stroke=#ffd166 width=3 cap=round
+line r180 8,180 58,180 stroke=#ffd166 width=3 cap=round
+line r215 8,215 58,215 stroke=#ffd166 width=3 cap=round
+line r250 8,250 58,250 stroke=#ffd166 width=3 cap=round
+text sun 33,92 "sunlight" size=13 fill=#ffd166
+circle orbit 200,180 90 fill=none stroke=#3a4150 width=1.5 dash=4,6
+circle earth 200,180 20 fill=#3b82f6
+text le 200,226 "Earth" size=13 fill=#8b949e
+circle moon 110,180 14 fill=#262b38
+path lit "M110 166 A14 14 0 0 0 110 194 Z" fill=#f5f0d0 in=moon
+text view 500,92 "seen from Earth" size=14 fill=#8b949e
+circle dark 500,165 58 fill=#262b38 stroke=#3a4150 width=2
+path p1 "M500 107 A58 58 0 0 1 500 223 A34 58 0 0 0 500 107 Z" fill=#f5f0d0
+path p2 "M500 107 A58 58 0 0 1 500 223 Z" fill=#f5f0d0
+path p3 "M500 107 A58 58 0 0 1 500 223 A34 58 0 0 1 500 107 Z" fill=#f5f0d0
+circle p4 500,165 58 fill=#f5f0d0
+path p5 "M500 107 A58 58 0 0 0 500 223 A34 58 0 0 0 500 107 Z" fill=#f5f0d0
+path p6 "M500 107 A58 58 0 0 0 500 223 Z" fill=#f5f0d0
+path p7 "M500 107 A58 58 0 0 0 500 223 A34 58 0 0 1 500 107 Z" fill=#f5f0d0
+text n0 500,258 "new moon" size=18 weight=600 fill=#e8eef7
+text n1 500,258 "crescent" size=18 weight=600 fill=#e8eef7
+text n2 500,258 "first quarter" size=18 weight=600 fill=#e8eef7
+text n3 500,258 "gibbous" size=18 weight=600 fill=#e8eef7
+text n4 500,258 "full moon" size=18 weight=600 fill=#e8eef7
+text n5 500,258 "gibbous" size=18 weight=600 fill=#e8eef7
+text n6 500,258 "last quarter" size=18 weight=600 fill=#e8eef7
+text n7 500,258 "crescent" size=18 weight=600 fill=#e8eef7
+text n8 500,258 "new moon" size=18 weight=600 fill=#e8eef7
+
+fade title 0s..0.5s
+fade r110,r145,r180,r215,r250,sun 0.3s..0.6s stagger=0.1
+fade earth,le 1s..1.4s
+fade orbit,moon 1.6s..2s
+fade view,dark 4s..4.4s
+fade n0 4.4s..4.8s
+spin moon 9s..25s -360 origin=200,180
+spin lit 9s..25s 360 origin=110,180
+fade n0 9.8s..10s 1..0
+fade p1,n1 10s..10.2s
+fade p1,n1 11.8s..12s 1..0
+fade p2,n2 12s..12.2s
+fade p2,n2 13.8s..14s 1..0
+fade p3,n3 14s..14.2s
+fade p3,n3 15.8s..16s 1..0
+fade p4,n4 16s..16.2s
+fade p4,n4 17.8s..18s 1..0
+fade p5,n5 18s..18.2s
+fade p5,n5 19.8s..20s 1..0
+fade p6,n6 20s..20.2s
+fade p6,n6 21.8s..22s 1..0
+fade p7,n7 22s..22.2s
+fade p7,n7 23.8s..24s 1..0
+fade n8 24s..24.2s
+
+say 0.5s "Sunlight always lights one half of the Moon."
+say +0.4s "As the Moon goes round the Earth, we see more or less of that lit half."
+say 10.7s "Crescent."
+say 12.7s "First quarter."
+say 14.7s "Gibbous."
+say 16.7s "Full moon."
+say 18.7s "Then it shrinks again, back to new."
+say 25.4s "One round takes about twenty-nine and a half days."

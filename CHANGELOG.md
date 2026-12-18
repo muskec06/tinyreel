@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Gallery: `moon-phases`, a 30 s narrated science explainer: the Moon goes round the Earth always half lit (a `spin` around the Earth and an opposite `spin` of its lit half keep that half facing the Sun), and beside it the phase seen from Earth, named as it shows (1,318 tokens).
 
 ## 0.132.0 — 2026-12-18 (Stacked bars)
 - `chart … bars 3/1,2/2 fill=#a,#b`: stacked bars in one line. Each value in parts, bottom to top, on one scale; parts `id-1`, `id-1b`, `id-1c`…, each growing from the top of the one below; the value shown is the total. Old charts compile byte-identical. compound-interest uses it (1,018 → 810 tokens; bench 935 → 778).
