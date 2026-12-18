@@ -114,7 +114,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-playground-fuzz](steps/phase-97/01-playground-fuzz.md) | done | 74c73fb |
-| [02-phase97-gate](steps/phase-97/02-phase97-gate.md) | done | HASH |
+| [02-phase97-gate](steps/phase-97/02-phase97-gate.md) | done | eea0d9e |
 
 ## Phase 98 — Damaged files
 
@@ -133,7 +133,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-97/02-phase97-gate — done (HASH)
+### phase-97/02-phase97-gate — done (eea0d9e)
 - What exists: report docs/reports/2026-12-18-phase-97.md, 0.98.0, phase-98 step files (damaged built SVGs: CLI, decodeModel, page; gate).
 - Next step will use: docs/gallery/*.svg (copies only), src/codeaudio.js decodeModel, bin/tinyreel.js stats/wav/vtt, tools/playground-fuzz.mjs (server + Playwright pattern). Left: none.
 
