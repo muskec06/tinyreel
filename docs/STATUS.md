@@ -112,7 +112,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) | done | 88b31c8 |
-| [02-phase95-gate](steps/phase-95/02-phase95-gate.md) | done | HASH |
+| [02-phase95-gate](steps/phase-95/02-phase95-gate.md) | done | d628770 |
 
 ## Phase 96 — The CLI under bad input
 
@@ -131,7 +131,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-95/02-phase95-gate — done (HASH)
+### phase-95/02-phase95-gate — done (d628770)
 - What exists: report docs/reports/2026-12-18-phase-95.md, 0.96.0, phase-96 step files (CLI fuzz; gate).
 - Next step will use: bin/tinyreel.js (commands, `opt`, `main().catch`), tools/mcp-fuzz.mjs as a model, the CLI tests. Left: none.
 
