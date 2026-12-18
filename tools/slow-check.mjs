@@ -92,16 +92,17 @@ async function seekPass() {
   await page.waitForTimeout(3000);
   const D = 600, strip = (sec) => page.mouse.click((640 * sec) / D, 357);
   for (const [name, act, want] of [['bar to 8:00 (not loaded)', () => strip(480), 480], ['bar to 1:00', () => strip(60), 60], ['PageDown', () => page.keyboard.press('PageDown'), null]]) {
-    const before = await pos(), t0 = await page.evaluate(() => performance.now());
+    const before = await pos(), target = want ?? Math.ceil((before + 0.05) / 30) * 30, k0 = await page.evaluate(() => window.__s.length), t0 = await page.evaluate(() => performance.now());
     await act();
     await page.waitForTimeout(150);
     const waiting = (await shown()).startsWith('…');
-    n = await startsAfter(await page.evaluate(() => window.__s.length - 0));
-    const t1 = await page.evaluate(() => window.__s[window.__s.length - 1].at);
+    // the first source started at the target is the seek's own (phase 115: a later hand-over to the whole mix is not)
+    const mine = await page.waitForFunction(([k, x]) => window.__s.slice(k).find((s) => s.shown >= x - 0.05 && s.shown < x + 1), [k0, target], { timeout: 180000 }).then((h) => h.jsonValue());
     await page.waitForTimeout(1200);
-    const at = await pos(), playing = /❚❚/.test(await shown());
-    const target = want ?? Math.ceil((before + 0.05) / 30) * 30;
-    seeks.push({ name, ms: t1 - t0, waiting, at, target, ok: playing && at >= target && at < target + 3 });
+    const at = mine.shown, playing = /❚❚/.test(await shown());
+    n = await page.evaluate(() => window.__s.length);
+    const t1 = mine.at;
+    seeks.push({ name, ms: t1 - t0, waiting, at, target, ok: playing && at >= target - 0.05 && at < target + 0.5 });
     console.log(`seek ${name}: sound after ${Math.round(t1 - t0)} ms${waiting ? ' (… shown)' : ''}, playing at ${at.toFixed(1)} s${seeks.at(-1).ok ? '' : ' — WRONG'}`);
   }
   await go;
@@ -171,13 +172,13 @@ ${rows.map((r) => `| ${r.name} | ${r.how} | ${n(r.kb)} KB | ${n(r.gz)} KB | ${r.
 
 ## Seeking while it loads
 
-The 10-minute scene with no repeats (8.9 MB), playing while it loads: a press on the bar's strip at 8:00 (data not in yet), then at 1:00, then PageDown (the next part, every 30 s). *Sound after* is from the press to the next \`AudioBufferSourceNode.start\`; *waiting shown* is whether the label showed "…" 0.15 s after the press; *plays at* is the label 1.2 s after the sound starts. Then it plays on past the load: the whole mix takes over 0.1 s ahead, and its start offset is compared with the position the player shows at that moment (the label has 0.1 s steps, so up to 50 ms of the difference is rounding; passing: under 116 ms, and the label then counts 1 s per second).
+The 10-minute scene with no repeats (8.9 MB), playing while it loads: a press on the bar's strip at 8:00 (data not in yet), then at 1:00, then PageDown (the next part, every 30 s). *Sound after* is from the press to the first \`AudioBufferSourceNode.start\` at the target (since phase 115; a later hand-over to the whole mix does not count); *waiting shown* is whether the label showed "…" 0.15 s after the press; *plays at* is the label at that start (passing: within 0.5 s of the target, and still playing 1.2 s later). Then it plays on past the load: the whole mix takes over 0.1 s ahead, and its start offset is compared with the position the player shows at that moment (the label has 0.1 s steps, so up to 50 ms of the difference is rounding; passing: under 116 ms, and the label then counts 1 s per second).
 
 | action | sound after | waiting shown | plays at | check |
 |---|---:|---|---:|---|
 ${seeks.map((x) => `| ${x.name} | ${Number.isNaN(x.ms) ? '–' : `${n(x.ms)} ms`} | ${Number.isNaN(x.ms) ? '–' : x.waiting ? 'yes' : 'no'} | ${x.at.toFixed(1)} s | ${x.drift !== undefined ? `offset off by ${Math.round(x.drift * 1000)} ms` : `want ${x.target} s`}${x.ok ? '' : ' **fail**'} |`).join('\n')}
 
-The jump to 8:00 waits for its data, which at this speed arrives long after the click (the transfer, not the player). ${bad.length ? `${bad.length} of ${rows.length + seeks.length} fail.` : 'All cases pass.'}
+The jump to 8:00 waits for its data, which at this speed arrives long after the click (the transfer, not the player). The player asks for the parts after the play position one after another as their tracks arrive, and since phase 115 the whole mix decodes in a worker of its own, so those parts are ready early: the seeks to 1:00 and PageDown find theirs decoded and sound at once (before, they waited 0.25–2.1 s). ${bad.length ? `${bad.length} of ${rows.length + seeks.length} fail.` : 'All cases pass.'}
 `);
 }
 process.exit(bad.length ? 1 : 0);

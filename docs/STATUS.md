@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-115/01-seek-during-decode](steps/phase-115/01-seek-during-decode.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-115/02-phase115-gate](steps/phase-115/02-phase115-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114
 
 ## Phases
@@ -137,7 +137,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-seek-during-decode](steps/phase-115/01-seek-during-decode.md) | pending | |
+| [01-seek-during-decode](steps/phase-115/01-seek-during-decode.md) | done | HASH |
 | [02-phase115-gate](steps/phase-115/02-phase115-gate.md) | pending | |
 
 ## Tried and rejected
@@ -150,6 +150,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-115/01-seek-during-decode — done (HASH)
+- What exists: the player decodes the whole mix in a second worker, parts in the first (D-101); test "a seek while the whole mix decodes" (fails on the old player: the seek played from the whole mix); slow-check times the source a seek starts and judges its label.
+- Cause: one worker ran jobs in order, and the part chain (every next part asked as the last arrives) queued behind the whole decode.
+- Numbers: slow link seeks to 1:00 and PageDown 0.25–2.1 s → 11–18 ms (parts decoded ahead); long-check all pass, 10-min click 285 ms, heap 53 → 78 MB (both workers' parts in flight). Player 13.3 KB.
+- Next step will use: phase-115/02 gate. Left: none.
+
 ### phase-114/02-phase114-gate — done (7149e0d)
 - What exists: report docs/reports/2026-12-18-phase-114.md, 0.115.0, phase-115 step files (seeks while the whole mix decodes; gate).
 - Next step will use: src/runtime.js worker jobs and askPart, tools/slow-check.mjs seek pass, test/player.test.js. Left: none.
@@ -158,7 +164,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `inParts()` in src/compile.js writes a drums line over 8 s as parts of round(4 s/bar) whole bars, at to the µs (D-100; the step said 15 s parts over 30 s, but the 30 s lines would not split); `wholeLines` compile option for tools; tools/parts-check.mjs → bench/PARTS.md; spec "Parts" note.
 - Numbers: 10-min long scene 0.64 → 0.33 MB; 5-min bytes before first sound 562 → 196 KB; slow link first sound 3.6 → 1.7 s. Band error vs synthesized drums within +0.11 dB of the whole line (grid luck moves it ±0.15 dB); no click at seams.
 - Open: slow-check --gzip "PageDown" times the next source start, which can be the whole-mix hand-over (1.5–2.1 s); one of two runs read 93.3 s and failed. Left: none.
-
-### phase-113/02-phase113-gate — done (f94ee06)
-- What exists: report docs/reports/2026-12-18-phase-113.md, 0.114.0, phase-114 step files (long sound lines in 15 s parts; gate).
-- Next step will use: src/compile.js sound tracks and sameOnce, src/codeaudio.js encodeTrack, tools/long-check.mjs. Left: none.

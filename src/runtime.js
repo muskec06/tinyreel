@@ -59,12 +59,17 @@ export function attachPlayer(root, decodeModel, domToModel) {
       const ES = 'n=>({getAttribute:x=>n.a[x]??null,querySelectorAll:q=>{const o=[],w=m=>{for(const c of m.k){if(c.t===q)o.push(E(c));w(c)}};w(n);return o}})';
       // the job, run in the worker: $d (read and decode a text) and postMessage are the worker's own
       const job = ({ p, f, u, h }) => { const y = p ? $d(p, [f, u]).slice(f, u) : $d(h); postMessage(p ? { y, f, u } : { y }, [y.buffer]); };
-      w = new Worker(URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h,r)=>(${decodeModel})((${domToModel})(E(P(h))),r);onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' })));
-      w.onmessage = (e) => { const d = e.data; if (d.f !== undefined) got.push(d); else { w.terminate(); w = null; if (d.y) pcm = d.y; work = 2; } wake(); };
-      w.onerror = (e) => { e.preventDefault(); w.terminate(); w = null; work = 2; wake(); };
+      const u = URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h,r)=>(${decodeModel})((${domToModel})(E(P(h))),r);onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' }));
+      // parts and the whole mix have a worker each, so a seek's part never waits behind the whole decode (phase 115)
+      let wh = null;
+      const end = (d) => { for (const x of [w, wh]) if (x) x.terminate(); w = wh = null; if (d && d.y) pcm = d.y; work = 2; wake(); };
+      const fail = (e) => { e.preventDefault(); end(); };
+      w = new Worker(u);
+      w.onmessage = (e) => { if (e.data.f !== undefined) { got.push(e.data); wake(); } else end(); };
+      w.onerror = fail;
       work = 1;
       // the whole mix is asked for after the part this click asks for (a timer: the part is posted first)
-      setTimeout(() => later(fin, () => w && w.postMessage({ h: ac.outerHTML })));
+      setTimeout(() => later(fin, () => { if (w) { wh = new Worker(u); wh.onmessage = (e) => end(e.data); wh.onerror = fail; wh.postMessage({ h: ac.outerHTML }); } }));
     } catch (e) { work = 2; }
     return w;
   };

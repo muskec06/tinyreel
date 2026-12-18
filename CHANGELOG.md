@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A seek while the whole mix decodes plays at once: parts and the whole mix have a worker each, so a seek's part no longer waits behind the whole decode (it waited 1.5–2.1 s on a 10-minute scene). tools/slow-check.mjs now times the source a seek starts, not a later hand-over.
 
 ## 0.115.0 — 2026-12-18 (Long sounds in parts)
 - A `drums` line longer than 8 s is written as parts of whole bars, about 4 s each: equal parts are written once (`same=`), and a player reading a long file that is still loading has its first part early. The 10-minute long scene went from 0.64 MB to 0.33 MB, and the bytes before its first sound from 562 KB to 196 KB (5-min scene); the sound stays as close to the synthesized drums (bench/PARTS.md, `node tools/parts-check.mjs`).
