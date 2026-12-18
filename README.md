@@ -113,24 +113,26 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
+Putting a video in your own page, blog or README: [docs/EMBED.md](docs/EMBED.md) shows each way (inline, `<object>`, `<iframe>`, `<img>`, Markdown) and what it keeps (player, sound, subtitles, a screen-reader name), checked in a browser.
+
 ## Benchmark
 
 What a model has to write for the same scene. The right column is the compiler's own SVG + CSS for **picture and motion only** (already compact, so this is a lower bound); the sound is not counted, because nobody writes it by hand. Generated scenes (split, explainers, banner) are left out.
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 856 | 4,022 | 4.7× | 172.3 KB |
-| app-tap | 764 | 2,072 | 2.7× | 114.5 KB |
-| countdown | 452 | 2,410 | 5.3× | 88.0 KB |
-| data-story | 431 | 2,708 | 6.3× | 129.1 KB |
-| greeting | 371 | 1,248 | 3.4× | 94.9 KB |
-| hello | 579 | 2,050 | 3.5× | 157.0 KB |
-| jingle | 679 | 2,248 | 3.3× | 105.8 KB |
-| ohms-law | 746 | 2,652 | 3.6× | 144.6 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,554 | 8.8× | 554.4 KB |
-| request-flow | 514 | 2,373 | 4.6× | 153.0 KB |
-| sound-check | 819 | 2,777 | 3.4× | 151.9 KB |
-| **total** | **7,747** | **38,114** | **4.9×** | |
+| agent-edit | 856 | 4,030 | 4.7× | 172.4 KB |
+| app-tap | 764 | 2,080 | 2.7× | 114.6 KB |
+| countdown | 452 | 2,418 | 5.3× | 88.1 KB |
+| data-story | 431 | 2,714 | 6.3× | 129.1 KB |
+| greeting | 371 | 1,254 | 3.4× | 95.0 KB |
+| hello | 579 | 2,058 | 3.6× | 157.1 KB |
+| jingle | 679 | 2,256 | 3.3× | 105.9 KB |
+| ohms-law | 746 | 2,660 | 3.6× | 144.7 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 554.4 KB |
+| request-flow | 514 | 2,381 | 4.6× | 153.1 KB |
+| sound-check | 819 | 2,785 | 3.4× | 151.9 KB |
+| **total** | **7,747** | **38,196** | **4.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

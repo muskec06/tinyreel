@@ -42,7 +42,9 @@ const tmp = mkdtempSync(join(tmpdir(), 'tinyreel-readme-')), repo = join(tmp, 't
 for (const f of execSync('git ls-files -z', { encoding: 'utf8' }).split('\0').filter((f) => f && existsSync(f))) { mkdirSync(dirname(join(repo, f)), { recursive: true }); copyFileSync(f, join(repo, f)); }
 symlinkSync(join(ROOT, 'node_modules'), join(repo, 'node_modules'));
 copyFileSync(join(repo, 'examples/hello.reel'), join(repo, 'my-scene.reel'));
+copyFileSync(join(repo, 'examples/hello.reel'), join(repo, 'scene.reel'));
 const env = { ...process.env, TINYREEL_VOICE: process.env.TINYREEL_VOICE || 'none' };
+spawnSync(process.execPath, ['bin/tinyreel.js', 'build', 'scene.reel', '-o', 'scene.svg'], { cwd: repo, env }); // docs/EMBED.md starts from a built scene.svg
 const rows = [];
 for (const { doc, cmd } of commands) {
   const skip = SKIP.find(([re]) => re.test(cmd));
@@ -81,6 +83,6 @@ const ran = rows.filter((r) => r.res !== 'skipped').length;
 console.log(`readme run: ${ran} commands run, ${badRuns.length} fail, ${rows.length - ran} skipped; ${links.length} relative links, ${badLinks.length} broken`);
 if (process.argv.includes('--write')) {
   const esc = (s) => String(s).replace(/\|/g, '\\|');
-  writeFileSync('bench/README-RUN.md', `# The README runs as written\n\nMade by \`node tools/readme-run.mjs --write\`. Every command in the \`bash\`/\`sh\` blocks of README.md and AGENTS.md, run in a fresh copy of the tracked files (uncommitted edits included; \`my-scene.reel\` is a copy of examples/hello.reel and \`voice.wav\` is made from out/hello.svg; voice: none). Pass: exit 0 and every file named after \`-o\` or \`>\` exists and is not empty.\n\n| Doc | Command | Result | Detail |\n|---|---|---|---|\n${rows.map((r) => `| ${r.doc} | \`${esc(r.cmd)}\` | ${r.res === 'fail' ? '**fail**' : r.res} | ${esc(r.why)} |`).join('\n')}\n\n${ran} commands run, ${badRuns.length} fail, ${rows.length - ran} skipped.\n\nLinks: ${links.length} relative links in ${files.length} files (README.md, AGENTS.md, docs/*.md), ${badLinks.length} broken${badLinks.length ? ':\n\n' + badLinks.map((l) => `- ${l.f}: \`${l.href}\` (${l.why})`).join('\n') : '.'}\n`);
+  writeFileSync('bench/README-RUN.md', `# The README runs as written\n\nMade by \`node tools/readme-run.mjs --write\`. Every command in the \`bash\`/\`sh\` blocks of README.md, AGENTS.md and docs/*.md, run in a fresh copy of the tracked files (uncommitted edits included; \`my-scene.reel\` and \`scene.reel\` are copies of examples/hello.reel (scene.reel is built once to \`scene.svg\`), \`voice.wav\` is made from out/hello.svg; voice: none). Pass: exit 0 and every file named after \`-o\` or \`>\` exists and is not empty.\n\n| Doc | Command | Result | Detail |\n|---|---|---|---|\n${rows.map((r) => `| ${r.doc} | \`${esc(r.cmd)}\` | ${r.res === 'fail' ? '**fail**' : r.res} | ${esc(r.why)} |`).join('\n')}\n\n${ran} commands run, ${badRuns.length} fail, ${rows.length - ran} skipped.\n\nLinks: ${links.length} relative links in ${files.length} files (README.md, AGENTS.md, docs/*.md), ${badLinks.length} broken${badLinks.length ? ':\n\n' + badLinks.map((l) => `- ${l.f}: \`${l.href}\` (${l.why})`).join('\n') : '.'}\n`);
 }
 process.exit(badRuns.length || badLinks.length ? 1 : 0);

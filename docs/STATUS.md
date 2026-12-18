@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-104/01-embed-guide](steps/phase-104/01-embed-guide.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-104/02-phase104-gate](steps/phase-104/02-phase104-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103
 
 ## Phases
@@ -126,7 +126,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-embed-guide](steps/phase-104/01-embed-guide.md) | pending | |
+| [01-embed-guide](steps/phase-104/01-embed-guide.md) | done | HASH |
 | [02-phase104-gate](steps/phase-104/02-phase104-gate.md) | pending | |
 
 ## Tried and rejected
@@ -139,6 +139,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-104/01-embed-guide — done (HASH)
+- What exists: docs/EMBED.md (snippets for inline, object, iframe, img, Markdown + MP4 link) with a table between markers written by tools/embed-check.mjs (5 ways in Chromium; check.sh fails if the page drifts). README links it near the gallery.
+- Fix: `<img src="x.svg">` showed the 0 s frame (countdown: empty). The `.a` rule now has animation-delay:-poster; the player calls updateTiming({delay:0}) before seeking (D-094). Stills, a11y, many-check unchanged.
+- readme-run builds scene.svg from a copy of hello so EMBED's commands run (16 run, 0 fail). Bench SVG tokens 38,114 → 38,196 (the delay), ratio 4.9× unchanged.
+- Next step will use: the phase-104 gate. Open: the Markdown/GitHub row is stated, not tested. Left: nothing.
+
 ### phase-103/02-phase103-gate — done (6f83c53)
 - What exists: report docs/reports/2026-12-18-phase-103.md, 0.104.0, phase-104 step files (docs/EMBED.md with tested snippets; gate).
 - Next step will use: tools/many-check.mjs (inline/object/iframe/img page in Chromium), tools/render.mjs (poster + MP4), README gallery section. Left: none.
@@ -148,7 +154,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Compiler: scopeNames() after the picture is built: keyframes and animation-name lists, ids that url(#)/href point to, `#P .a{`/`#P .w{`; root id P; title/desc ids P_title/P_desc. P = r + FNV(picture+name+said) base36 (D-093).
 - Tests read output through test/plain.js (strips the prefix); a new raw test checks the prefixing. MCP build and svg-check find the title by element. The token bench counts the SVG through `unprefixed()` (a hand-written SVG needs no prefix), so 7,747 / 38,114 is unchanged. Gallery rebuilt, stills and a11y unchanged.
 - Next step will use: the phase-103 gate. Open: plain shape ids still repeat across inline videos (valid enough: nothing refers to them). Left: nothing.
-
-### phase-102/02-phase102-gate — done (9dd70bb)
-- What exists: report docs/reports/2026-12-18-phase-102.md, 0.103.0, phase-103 step files (several videos inline on one page: ids, keyframes, handles; gate).
-- Next step will use: src/compile.js (ids, @keyframes names, title/desc ids), src/runtime.js (root.tinyreel, window.tinyreel), tools/a11y-check.mjs (server + Playwright pattern). Left: none.

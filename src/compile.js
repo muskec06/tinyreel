@@ -874,7 +874,9 @@ async function compileOnce(src, opts = {}) {
 
   const base = opts.preview
     ? `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}\n@media (prefers-reduced-motion:reduce){.a{animation-play-state:paused;animation-delay:-${+(S.poster ?? D / 2).toFixed(3)}s}}`
-    : `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}`;
+    // paused at the poster frame, so an <img> of the player build (no script) shows the poster, not an empty 0 s;
+    // the player takes the delay off and seeks itself
+    : `.a{animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused;animation-delay:-${+(S.poster ?? D / 2).toFixed(3)}s}`;
   const audio = !opts.preview && tracks.length
     ? `<audio-code sr="${sr}" hop="${HOP}" samples="${Math.round(D * sr)}">\n${tracks.join('\n')}\n</audio-code>` : '';
   const script = opts.preview ? '' : `<script><![CDATA[\n${runtimeSource()}\n]]></script>`;

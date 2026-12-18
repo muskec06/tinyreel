@@ -52,6 +52,9 @@ if [ -e /opt/pw-browsers/chromium ] || [ -e /usr/bin/chromium ] || [ -e /usr/bin
   # several videos inline on one page: no shared keyframes, titles or clocks; each plays alone (about 10 s)
   node tools/many-check.mjs > /tmp/many.log 2>&1 || { tail -5 /tmp/many.log; exit 1; }
   tail -1 /tmp/many.log
+  # docs/EMBED.md: its table is what embedding each way keeps, as checked in the browser (about 15 s)
+  node tools/embed-check.mjs > /tmp/embed.log 2>&1 || { tail -3 /tmp/embed.log; exit 1; }
+  tail -1 /tmp/embed.log
 fi
 # the package as npm ships it: installed from its tarball in an empty project, the CLI and the MCP server work
 node tools/pack-check.mjs > /tmp/pack.log 2>&1 || { grep -E "FAIL|pack:" /tmp/pack.log; exit 1; }

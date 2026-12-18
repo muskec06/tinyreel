@@ -165,6 +165,8 @@ export function attachPlayer(root, decodeModel, domToModel) {
   });
   const api = { duration: D, seek, play, pause: stop, decode, hideUi: () => ui.setAttribute('display', 'none') };
   root.tinyreel = api; window.tinyreel = api;
+  // the file's CSS holds the poster with a negative delay (for viewers without script); the clock here starts at 0
+  for (const a of anims()) a.effect.updateTiming({ delay: 0 });
   requestAnimationFrame(() => seek(poster));
   return api;
 }
