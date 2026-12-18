@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-106/02-phase106-gate](steps/phase-106/02-phase106-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105
+**Next step:** [phase-107/01-seek-loading](steps/phase-107/01-seek-loading.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106
 
 ## Phases
 
@@ -115,21 +115,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 103 | Many videos on one page | 2 | done |
 | 104 | Putting a video in a page | 2 | done |
 | 105 | The picture before the sound | 2 | done |
-| 106 | Play before the whole file arrives | 2 | active |
-
-## Phase 105 — The picture before the sound
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-slow-check](steps/phase-105/01-slow-check.md) | done | d52a796 |
-| [02-phase105-gate](steps/phase-105/02-phase105-gate.md) | done | 7c7ac7d |
+| 106 | Play before the whole file arrives | 2 | done |
+| 107 | Seeking while it loads | 2 | active |
 
 ## Phase 106 — Play before the whole file arrives
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-play-early](steps/phase-106/01-play-early.md) | done | 8f88487 |
-| [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | pending | |
+| [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | done | HASH |
+
+## Phase 107 — Seeking while it loads
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-seek-loading](steps/phase-107/01-seek-loading.md) | pending | |
+| [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -141,6 +142,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-106/02-phase106-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-106.md, 0.107.0, phase-107 step files (seek while loading, hand-over to the whole mix; gate).
+- Next step will use: tools/slow-check.mjs, src/runtime.js (askPart, next, whole swap). Left: none.
+
 ### phase-106/01-play-early — done (8f88487)
 - What exists: SVG order shapes → player → `<audio-code>` (tracks in start order; spec "Order"); the player finds `<audio-code>` lazily, asks the worker for 15 s parts from tracks already loaded, chains them on exact samples, swaps to the whole mix after load; "…" on the label while it waits (D-096).
 - Result (bench/SLOW.md, 1.6 Mbit/s): 10 min scene first sound 64 s → 3.8 s, 0 waits in 25 s of play; gallery ~1 s; picture unchanged. long-check 5/10 ok (10 min ~470 ms, the old player measures the same today).
@@ -150,9 +155,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-105/02-phase105-gate — done (7c7ac7d)
 - What exists: report docs/reports/2026-12-18-phase-105.md, 0.106.0, phase-106 step files (play while the file loads; gate).
 - Next step will use: src/runtime.js (startWork, soundAt: the phase-102 part path), tools/slow-check.mjs, the compile order test. Left: none.
-
-### phase-105/01-slow-check — done (d52a796)
-- What exists: tools/slow-check.mjs (gallery files + long 5/10 min, 1.6 Mbit/s 150 ms, direct and inline, median of 3) and bench/SLOW.md; a compile test keeps shapes before `<audio-code>` before `<script>`; a slow-connection section in docs/EMBED.md.
-- Result: the poster shows in 0.22–0.29 s (gallery, 14–30 KB in) and 0.7 s at 10 min; nothing to move (D-095). Looked at the still at picture time (hello: full poster, no player bar yet).
-- Finding: the player is ready only after the whole file: 64 s for the 12 MB 10-minute scene. That is the next phase.
-- Run: `node tools/slow-check.mjs --write` (about 8 min, not in check.sh). Next step will use: the gate. Left: none.

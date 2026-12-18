@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.107.0 — 2026-12-18 (Play before the whole file arrives)
 - A video plays before its file has finished loading: the compiler writes the player before `<audio-code>` and the tracks in start order (spec/CODEAUDIO.md "Order"; older files decode as before). Clicked while loading, the player plays 15 s parts from the tracks already in, one after another on exact samples, then the whole mix once the file is in; if a part is late it waits from there and the label shows "…". At 1.6 Mbit/s the first sound of a 10-minute scene comes 3.9 s after opening instead of 64 s, with no wait in 25 s of play (bench/SLOW.md). Player 12 KB.
 
 ## 0.106.0 — 2026-12-18 (The picture before the sound)
