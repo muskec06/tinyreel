@@ -152,7 +152,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-compound-interest](steps/phase-130/01-compound-interest.md) | done | HASH |
+| [01-compound-interest](steps/phase-130/01-compound-interest.md) | done | 52dc8f7 |
 | [02-phase130-gate](steps/phase-130/02-phase130-gate.md) | pending | |
 
 ## Tried and rejected
@@ -165,7 +165,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-130/01-compound-interest — done (HASH)
+### phase-130/01-compound-interest — done (52dc8f7)
 - What exists: examples/compound-interest.reel (24 s, 935 tokens vs 9,321 for its SVG + CSS, 391 KB): bars for years 0, 5 … 30 of 1,000 at 7 %: 1,000 1,403 1,967 2,759 3,870 5,427 7,612 (1000 × 1.07^n), simple 1,000 … 3,100 (1000 × (1 + 0.07 n)); gallery cell beside pythagoras, bench, stills (25).
 - Hard with today's language: no stacked bars (three `chart`s with computed heights 240, 101.38, 48.96 on one base: each scales to its own max); `count` once per text (a running total that follows the bars needs one count per segment), so values sit on the bars instead.
 - pythagoras: `pulse ec` back (26 s..28 s). Bench total fifteen scenes 11,518 vs 68,527 (5.9×).
