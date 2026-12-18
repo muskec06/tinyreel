@@ -1,0 +1,44 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "login",
+ "still": false,
+ "turns": 5,
+ "cost": 0.00323,
+ "out": 2432,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0e1726 poster=2.2\nrect btn 220,152 200x56 r=28 fill=#3b82f6\ntext label 320,186 \"Log in\" size=20 weight=700 anchor=middle fill=#ffffff\ncircle ripple 320,180 70 fill=none stroke=#93c5fd width=3\nrect toast 190,262 260x44 r=22 fill=#1e293b stroke=#22c55e width=2\ntext toast_text 320,290 \"Welcome back\" size=18 weight=600 anchor=middle fill=#e2e8f0\nfade btn 0s..0.5s\nfade label 0s..0.5s\nscale ripple 1s..1.8s 0.1..1\nfade ripple 1s..1.8s 0\ncolor btn 1s..1.2s #3b82f6>#22c55e\nsfx 1s click\nsfx 1.3s success\nfade toast 1.5s..2s\nfade toast_text 1.5s..2s\nmove toast 1.5s..2s from=0,20\nmove toast_text 1.5s..2s from=0,20\nsay 1.6s \"Welcome back.\"\n",
+  "reel 640x360 6s bg=#0e1726 poster=2.2 title=\"Login demo\"\nrect btn 220,152 200x56 r=28 fill=#3b82f6\ntext label 320,186 \"Log in\" size=20 weight=700 anchor=middle fill=#ffffff\ncircle ripple 320,180 70 fill=none stroke=#93c5fd width=3\nrect toast 190,262 260x44 r=22 fill=#1e293b stroke=#22c55e width=2\ntext toast_text 320,290 \"Welcome back\" size=18 weight=600 anchor=middle fill=#e2e8f0\nfade btn 0s..0.5s\nfade label 0s..0.5s\nscale ripple 1s..1.8s 0.1..1\nfade ripple 1s..1.8s 0\ncolor btn 1s..1.2s #3b82f6>#22c55e\nsfx 1s click\nsfx 1.3s success\nfade toast 1.5s..2s\nfade toast_text 1.5s..2s\nmove toast 1.5s..2s from=0,20\nmove toast_text 1.5s..2s from=0,20\nsay 1.6s \"Welcome back.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 5,
+   "voices": 1,
+   "chars": 18
+  },
+  {
+   "shapes": 5,
+   "voices": 1,
+   "chars": 18
+  }
+ ],
+ "byPath": 2,
+ "byReel": 0,
+ "edits": [
+  45
+ ],
+ "sent": 345,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=2.2 title=\"Login demo\"\nrect btn 220,152 200x56 r=28 fill=#3b82f6\ntext label 320,186 \"Log in\" size=20 weight=700 anchor=middle fill=#ffffff\ncircle ripple 320,180 70 fill=none stroke=#93c5fd width=3\nrect toast 190,262 260x44 r=22 fill=#1e293b stroke=#22c55e width=2\ntext toast_text 320,290 \"Welcome back\" size=18 weight=600 anchor=middle fill=#e2e8f0\nfade btn 0s..0.5s\nfade label 0s..0.5s\nscale ripple 1s..1.8s 0.1..1\nfade ripple 1s..1.8s 0\ncolor btn 1s..1.2s #3b82f6>#22c55e\nsfx 1s click\nsfx 1.3s success\nfade toast 1.5s..2s\nfade toast_text 1.5s..2s\nmove toast 1.5s..2s from=0,20\nmove toast_text 1.5s..2s from=0,20\nsay 1.6s \"Welcome back.\"\n"
+}

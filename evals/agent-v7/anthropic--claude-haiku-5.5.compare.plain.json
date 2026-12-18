@@ -1,0 +1,34 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "compare",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00273,
+ "out": 2490,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 640x360 10s bg=#0e1726 audio=speech\ntext title 320,58 \"Plan A or Plan B?\" size=26 weight=700 anchor=middle fill=#e8eef7\nrect cardA 60,100 220x200 r=14 fill=#1d2b4a\nrect cardB 360,100 220x200 r=14 fill=#1d2b4a\nrect halo 350,90 240x220 r=18 fill=none stroke=#f5b841 width=3\ntext ta 170,142 \"Plan A\" size=24 weight=700 anchor=middle fill=#e8eef7 in=cardA\ntext a1 170,186 \"Lower price\" size=16 anchor=middle fill=#9fb3d1 in=cardA\ntext a2 170,216 \"Basic support\" size=16 anchor=middle fill=#9fb3d1 in=cardA\ntext a3 170,246 \"Slower setup\" size=16 anchor=middle fill=#9fb3d1 in=cardA\ntext tb 470,142 \"Plan B\" size=24 weight=700 anchor=middle fill=#f5b841 in=cardB\ntext b1 470,186 \"Fast setup\" size=16 anchor=middle fill=#e8eef7 in=cardB\ntext b2 470,216 \"Full support\" size=16 anchor=middle fill=#e8eef7 in=cardB\ntext b3 470,246 \"Saves time weekly\" size=16 anchor=middle fill=#e8eef7 in=cardB\nfade cardA 0s..0.6s\nmove cardA 0s..0.6s from=0,20\nfade cardB 0.4s..1s\nmove cardB 0.4s..1s from=0,20\nfade halo 1.2s..1.6s\npulse halo 1.6s..9s period=1 min=0.3\nfade a1,a2,a3 0.6s..1.2s stagger=0.2\nfade b1,b2,b3 1.4s..2s stagger=0.2\nsay 2.2s \"Plan A costs less up front, but takes longer to set up.\"\nsay +0.3s \"Plan B is highlighted because it saves time every week and gets your team running faster.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 12,
+   "voices": 2,
+   "chars": 104
+  }
+ ],
+ "byPath": 1,
+ "byReel": 0,
+ "edits": [],
+ "sent": 533,
+ "reel": "reel 640x360 10s bg=#0e1726 audio=speech\ntext title 320,58 \"Plan A or Plan B?\" size=26 weight=700 anchor=middle fill=#e8eef7\nrect cardA 60,100 220x200 r=14 fill=#1d2b4a\nrect cardB 360,100 220x200 r=14 fill=#1d2b4a\nrect halo 350,90 240x220 r=18 fill=none stroke=#f5b841 width=3\ntext ta 170,142 \"Plan A\" size=24 weight=700 anchor=middle fill=#e8eef7 in=cardA\ntext a1 170,186 \"Lower price\" size=16 anchor=middle fill=#9fb3d1 in=cardA\ntext a2 170,216 \"Basic support\" size=16 anchor=middle fill=#9fb3d1 in=cardA\ntext a3 170,246 \"Slower setup\" size=16 anchor=middle fill=#9fb3d1 in=cardA\ntext tb 470,142 \"Plan B\" size=24 weight=700 anchor=middle fill=#f5b841 in=cardB\ntext b1 470,186 \"Fast setup\" size=16 anchor=middle fill=#e8eef7 in=cardB\ntext b2 470,216 \"Full support\" size=16 anchor=middle fill=#e8eef7 in=cardB\ntext b3 470,246 \"Saves time weekly\" size=16 anchor=middle fill=#e8eef7 in=cardB\nfade cardA 0s..0.6s\nmove cardA 0s..0.6s from=0,20\nfade cardB 0.4s..1s\nmove cardB 0.4s..1s from=0,20\nfade halo 1.2s..1.6s\npulse halo 1.6s..9s period=1 min=0.3\nfade a1,a2,a3 0.6s..1.2s stagger=0.2\nfade b1,b2,b3 1.4s..2s stagger=0.2\nsay 2.2s \"Plan A costs less up front, but takes longer to set up.\"\nsay +0.3s \"Plan B is highlighted because it saves time every week and gets your team running faster.\"\n"
+}

@@ -1,0 +1,36 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "progress",
+ "still": false,
+ "turns": 5,
+ "cost": 0.01155,
+ "out": 381,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 720x400 5s bg=#0b1220 poster=5\nrect shadow 96,131 528x152 r=23 fill=#070d17\nrect card 96,124 528x152 r=23 fill=#141f31 stroke=#2a3951 width=1\ncircle badge 150,175 20 fill=#213653\nicon upload 150,175 arrow-up size=20 stroke=#80cfff width=2\ntext label 183,183 \"Uploading\" size=26 weight=700 anchor=start fill=#f1f6ff\ntext percent 584,182 \"0%\" size=23 weight=700 font=mono anchor=end fill=#80cfff\nrect track 136,221 448x12 r=6 fill=#2b3a52\nrect bar 136,221 448x12 r=6 fill=#63c7ff\nscale bar 0s..5s 0..1 axis=x origin=136,227 ease=linear\ncount percent 0s..5s 0..100 ease=linear\n"
+ ],
+ "holds": [
+  {
+   "shapes": 8,
+   "voices": 0,
+   "chars": 11
+  }
+ ],
+ "byPath": 1,
+ "byReel": 0,
+ "edits": [
+  6
+ ],
+ "sent": 236,
+ "reel": "reel 720x400 5s bg=#0b1220 poster=5\nrect shadow 96,131 528x152 r=23 fill=#070d17\nrect card 96,124 528x152 r=23 fill=#141f31 stroke=#2a3951 width=1\ncircle badge 150,175 20 fill=#213653\nicon upload 150,175 arrow-up size=20 stroke=#80cfff width=2\ntext label 183,183 \"Uploading\" size=26 weight=700 anchor=start fill=#f1f6ff\ntext percent 584,182 \"0%\" size=23 weight=700 font=mono anchor=end fill=#80cfff\nrect track 136,221 448x12 r=6 fill=#2b3a52\nrect bar 136,221 448x12 r=6 fill=#63c7ff\nscale bar 0s..5s 0..1 axis=x origin=136,227 ease=linear\ncount percent 0s..5s 0..100 ease=linear\n"
+}

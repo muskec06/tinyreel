@@ -1,0 +1,50 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "error",
+ "still": false,
+ "turns": 12,
+ "cost": 0.06662,
+ "out": 10724,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 2s bg=#0e1726\nrect box 220,130 200x80 r=10 fill=#1e293b\ntext t 250,175 \"Test\" size=16 fill=#fff in=box\nmove box 0.5s..1s from=0,0 to=50,0\n",
+  "reel 640x360 3s bg=#0e1726 title=\"Error\"\nrect card 220,120 200x110 r=12 fill=#1d2b4a\nsay 0.5s \"Check your password.\"\n",
+  "reel 640x360 4s bg=#0b0f19 title=\"Error\"\nrect msg 140,125 360x110 r=12 fill=#1e293b stroke=#475569 width=2\ncircle ic_bg 180,180 22 fill=#334155 in=msg\nicon ic_x 180,180 x size=20 stroke=#cbd5e1 in=msg\ntext title 220,168 \"Incorrect password\" size=18 weight=700 fill=#f1f5f9 in=msg\ntext sub 220,194 \"Check your password\" size=14 fill=#94a3b8 in=msg\nfade msg 0s..0.4s\nmove msg 0s..0.4s from=0,20 ease=out\nsfx 1.0s error\ncolor msg 1.0s..1.2s #1e293b>#450a0a\ncolor msg 1.0s..1.2s #475569>#ef4444 prop=stroke\ncolor ic_bg 1.0s..1.2s #334155>#7f1d1d\ncolor ic_x 1.0s..1.2s #cbd5e1>#fca5a5 prop=stroke\ncolor title 1.0s..1.2s #f1f5f9>#fecaca\ncolor sub 1.0s..1.2s #94a3b8>#fca5a5\nmove msg 1.00s..1.06s from=0,0 to=-14,0\nmove msg 1.06s..1.12s from=-14,0 to=14,0\nmove msg 1.12s..1.18s from=14,0 to=-11,0\nmove msg 1.18s..1.24s from=-11,0 to=11,0\nmove msg 1.24s..1.30s from=11,0 to=-7,0\nmove msg 1.30s..1.36s from=-7,0 to=7,0\nmove msg 1.36s..1.42s from=7,0 to=-4,0\nmove msg 1.42s..1.48s from=-4,0 to=4,0\nmove msg 1.48s..1.54s from=4,0 to=-1,0\nmove msg 1.54s..1.60s from=-1,0 to=0,0\nsay 1.2s \"Check your password.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 2,
+   "voices": 0,
+   "chars": 4
+  },
+  {
+   "shapes": 1,
+   "voices": 1,
+   "chars": 0
+  },
+  {
+   "shapes": 5,
+   "voices": 1,
+   "chars": 37
+  }
+ ],
+ "byPath": 3,
+ "byReel": 0,
+ "edits": [],
+ "sent": 2546,
+ "reel": "reel 640x360 4s bg=#0b0f19 title=\"Error\"\nrect msg 140,125 360x110 r=12 fill=#1e293b stroke=#475569 width=2\ncircle ic_bg 180,180 22 fill=#334155 in=msg\nicon ic_x 180,180 x size=20 stroke=#cbd5e1 in=msg\ntext title 220,168 \"Incorrect password\" size=18 weight=700 fill=#f1f5f9 in=msg\ntext sub 220,194 \"Check your password\" size=14 fill=#94a3b8 in=msg\nfade msg 0s..0.4s\nmove msg 0s..0.4s from=0,20 ease=out\nsfx 1.0s error\ncolor msg 1.0s..1.2s #1e293b>#450a0a\ncolor msg 1.0s..1.2s #475569>#ef4444 prop=stroke\ncolor ic_bg 1.0s..1.2s #334155>#7f1d1d\ncolor ic_x 1.0s..1.2s #cbd5e1>#fca5a5 prop=stroke\ncolor title 1.0s..1.2s #f1f5f9>#fecaca\ncolor sub 1.0s..1.2s #94a3b8>#fca5a5\nmove msg 1.00s..1.06s from=0,0 to=-14,0\nmove msg 1.06s..1.12s from=-14,0 to=14,0\nmove msg 1.12s..1.18s from=14,0 to=-11,0\nmove msg 1.18s..1.24s from=-11,0 to=11,0\nmove msg 1.24s..1.30s from=11,0 to=-7,0\nmove msg 1.30s..1.36s from=-7,0 to=7,0\nmove msg 1.36s..1.42s from=7,0 to=-4,0\nmove msg 1.42s..1.48s from=-4,0 to=4,0\nmove msg 1.48s..1.54s from=4,0 to=-1,0\nmove msg 1.54s..1.60s from=-1,0 to=0,0\nsay 1.2s \"Check your password.\"\n"
+}

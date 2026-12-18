@@ -1,0 +1,52 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "compare",
+ "still": false,
+ "turns": 11,
+ "cost": 0.05356,
+ "out": 7625,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0b1329 poster=3 sub=words\n\n# Header\ntext title 320,42 \"Compare Options\" size=22 weight=700 anchor=middle fill=#ffffff\nfade title 0s..0.5s\n\n# Plan A Card\nrect card_a 60,70 240x220 r=12 fill=#111c38 stroke=#22325c width=2\ntext a_tag 80,102 \"PLAN A\" size=13 weight=700 fill=#64748b\ntext a_price 80,132 \"$29\" size=28 weight=700 fill=#ffffff\ntext a_mo 135,132 \"/ month\" size=13 weight=500 fill=#94a3b8\nline a_sep 80,152 280,152 stroke=#1e2e54 width=1\n\nicon a_ic1 90,178 x stroke=#ef4444 size=16\ntext a_tx1 110,183 \"10 GB Storage\" size=13 fill=#94a3b8\n\nicon a_ic2 90,212 x stroke=#ef4444 size=16\ntext a_tx2 110,217 \"Standard Speed\" size=13 fill=#94a3b8\n\nicon a_ic3 90,246 check stroke=#10b981 size=16\ntext a_tx3 110,251 \"Email Support\" size=13 fill=#94a3b8\n\nfade card_a 0.2s..0.8s\nmove card_a 0.2s..0.8s from=0,20\n\n# Plan B Highlight Glow (Pulsing)\nrect b_glow 335,65 250x230 r=16 fill=#2563eb op=0.2 stroke=#38bdf8 width=2\npulse b_glow 1.8s..7.5s period=1.2 min=0.15\n\n# Plan B Card\nrect card_b 340,70 240x220 r=12 fill=#172554 stroke=#3b82f6 width=2\nrect b_badge 480,82 85x22 r=11 fill=#2563eb\ntext b_badgetxt 522,97 \"RECOMMENDED\" size=9 weight=700 anchor=middle fill=#ffffff\n\ntext b_tag 360,102 \"PLAN B\" size=13 weight=700 fill=#60a5fa\ntext b_price 360,132 \"$49\" size=28 weight=700 fill=#ffffff\ntext b_mo 415,132 \"/ month\" size=13 weight=500 fill=#94a3b8\nline b_sep 360,152 560,152 stroke=#1e3a8a width=1\n\nicon b_ic1 370,178 check stroke=#10b981 size=16\ntext b_tx1 390,183 \"Unlimited Storage\" size=13 weight=600 fill=#ffffff\n\nicon b_ic2 370,212 check stroke=#10b981 size=16\ntext b_tx2 390,217 \"10x Faster Speed\" size=13 weight=600 fill=#ffffff\n\nicon b_ic3 370,246 check stroke=#10b981 size=16\ntext b_tx3 390,251 \"24/7 Priority Support\" size=13 weight=600 fill=#ffffff\n\nfade card_b 0.4s..1.0s\nmove card_b 0.4s..1.0s from=0,20\n\n# Voice narration\nsay 0.4s \"Comparing Plan A and Plan B.\"\nsay +0.4s \"Plan B is the better choice, giving you unlimited storage, ten times faster speed, and round-the-clock support.\"\n",
+  "reel 640x360 11s bg=#0b1329 poster=3 sub=words title=\"Compare Plan A and Plan B\"\n\n# Header\ntext title 320,40 \"Plan A vs Plan B\" size=22 weight=700 anchor=middle fill=#ffffff\nfade title 0s..0.5s\n\n# Plan A Card\nrect card_a 60,70 240x220 r=12 fill=#111c38 stroke=#22325c width=2\ntext a_tag 80,102 \"PLAN A\" size=13 weight=700 anchor=start fill=#64748b in=card_a\ntext a_price 80,132 \"$29\" size=28 weight=700 anchor=start fill=#ffffff in=card_a\ntext a_mo 145,132 \"/ month\" size=13 weight=500 anchor=start fill=#94a3b8 in=card_a\nline a_sep 80,152 280,152 stroke=#1e2e54 width=1 in=card_a\n\nicon a_ic1 90,178 x stroke=#ef4444 size=16 in=card_a\ntext a_tx1 110,183 \"10 GB Storage\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nicon a_ic2 90,212 x stroke=#ef4444 size=16 in=card_a\ntext a_tx2 110,217 \"Standard Speed\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nicon a_ic3 90,246 check stroke=#10b981 size=16 in=card_a\ntext a_tx3 110,251 \"Email Support\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nfade card_a 0.2s..0.8s\nmove card_a 0.2s..0.8s from=0,20\n\n# Plan B Highlight Glow\nrect b_glow 335,65 250x230 r=16 fill=#2563eb op=0.2 stroke=#38bdf8 width=2\nfade b_glow 0.4s..1.0s\nmove b_glow 0.4s..1.0s from=0,20\npulse b_glow 2s..10.5s period=1.2 min=0.15\n\n# Plan B Card\nrect card_b 340,70 240x220 r=12 fill=#172554 stroke=#3b82f6 width=2\nrect b_badge 480,82 85x22 r=11 fill=#2563eb in=card_b\ntext b_badgetxt 522,96 \"RECOMMENDED\" size=9 weight=700 anchor=middle fill=#ffffff in=card_b\n\ntext b_tag 360,102 \"PLAN B\" size=13 weight=700 anchor=start fill=#60a5fa in=card_b\ntext b_price 360,132 \"$49\" size=28 weight=700 anchor=start fill=#ffffff in=card_b\ntext b_mo 425,132 \"/ month\" size=13 weight=500 anchor=start fill=#94a3b8 in=card_b\nline b_sep 360,152 560,152 stroke=#1e3a8a width=1 in=card_b\n\nicon b_ic1 370,178 check stroke=#10b981 size=16 in=card_b\ntext b_tx1 390,183 \"Unlimited Storage\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nicon b_ic2 370,212 check stroke=#10b981 size=16 in=card_b\ntext b_tx2 390,217 \"10x Faster Speed\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nicon b_ic3 370,246 check stroke=#10b981 size=16 in=card_b\ntext b_tx3 390,251 \"24/7 Priority Support\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nfade card_b 0.4s..1.0s\nmove card_b 0.4s..1.0s from=0,20\n\n# Voice narration\nsay 0.4s \"Comparing Plan A and Plan B.\"\nsay +0.4s \"Plan B is the better choice, giving you unlimited storage, ten times faster speed, and round-the-clock support.\"\n",
+  "reel 640x360 11s bg=#0b1329 poster=3 sub=words title=\"Compare Plan A and Plan B\"\n\n# Header\ntext title 320,40 \"Plan A vs Plan B\" size=22 weight=700 anchor=middle fill=#ffffff\nfade title 0s..0.5s\n\n# Plan A Card\nrect card_a 60,70 240x220 r=12 fill=#111c38 stroke=#22325c width=2\ntext a_tag 80,102 \"PLAN A\" size=13 weight=700 anchor=start fill=#64748b in=card_a\ntext a_price 80,132 \"$29\" size=28 weight=700 anchor=start fill=#ffffff in=card_a\ntext a_mo 145,132 \"/ month\" size=13 weight=500 anchor=start fill=#94a3b8 in=card_a\nline a_sep 80,152 280,152 stroke=#1e2e54 width=1 in=card_a\n\nicon a_ic1 90,178 x stroke=#ef4444 size=16 in=card_a\ntext a_tx1 110,183 \"10 GB Storage\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nicon a_ic2 90,212 x stroke=#ef4444 size=16 in=card_a\ntext a_tx2 110,217 \"Standard Speed\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nicon a_ic3 90,246 check stroke=#10b981 size=16 in=card_a\ntext a_tx3 110,251 \"Email Support\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nfade card_a 0.2s..0.8s\nmove card_a 0.2s..0.8s from=0,20\n\n# Plan B Highlight Glow\nrect b_glow 335,65 250x230 r=16 fill=#2563eb op=0.2 stroke=#38bdf8 width=2\nfade b_glow 0.4s..1.0s\nmove b_glow 0.4s..1.0s from=0,20\npulse b_glow 2s..10.5s period=1.2 min=0.15\n\n# Plan B Card\nrect card_b 340,70 240x220 r=12 fill=#172554 stroke=#3b82f6 width=2\nrect b_badge 480,82 85x22 r=11 fill=#2563eb in=card_b\ntext b_badgetxt 522,96 \"RECOMMENDED\" size=9 weight=700 anchor=middle fill=#ffffff in=card_b\n\ntext b_tag 360,102 \"PLAN B\" size=13 weight=700 anchor=start fill=#60a5fa in=card_b\ntext b_price 360,132 \"$49\" size=28 weight=700 anchor=start fill=#ffffff in=card_b\ntext b_mo 425,132 \"/ month\" size=13 weight=500 anchor=start fill=#94a3b8 in=card_b\nline b_sep 360,152 560,152 stroke=#1e3a8a width=1 in=card_b\n\nicon b_ic1 370,178 check stroke=#10b981 size=16 in=card_b\ntext b_tx1 390,183 \"Unlimited Storage\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nicon b_ic2 370,212 check stroke=#10b981 size=16 in=card_b\ntext b_tx2 390,217 \"10x Faster Speed\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nicon b_ic3 370,246 check stroke=#10b981 size=16 in=card_b\ntext b_tx3 390,251 \"24/7 Priority Support\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nfade card_b 0.4s..1.0s\nmove card_b 0.4s..1.0s from=0,20\n\n# Sound effects\nsfx 0.2s whoosh\nsfx 2s chime\n\n# Voice narration\nsay 0.4s \"Comparing Plan A and Plan B.\"\nsay +0.4s \"Plan B is the better choice, giving you unlimited storage, ten times faster speed, and round-the-clock support.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 26,
+   "voices": 2,
+   "chars": 152
+  },
+  {
+   "shapes": 26,
+   "voices": 2,
+   "chars": 153
+  },
+  {
+   "shapes": 26,
+   "voices": 2,
+   "chars": 153
+  }
+ ],
+ "byPath": 3,
+ "byReel": 0,
+ "edits": [
+  94
+ ],
+ "sent": 1826,
+ "reel": "reel 640x360 11s bg=#0b1329 poster=3 sub=words title=\"Compare Plan A and Plan B\"\n\n# Header\ntext title 320,40 \"Plan A vs Plan B\" size=22 weight=700 anchor=middle fill=#ffffff\nfade title 0s..0.5s\n\n# Plan A Card\nrect card_a 60,70 240x220 r=12 fill=#111c38 stroke=#22325c width=2\ntext a_tag 80,102 \"PLAN A\" size=13 weight=700 anchor=start fill=#64748b in=card_a\ntext a_price 80,132 \"$29\" size=28 weight=700 anchor=start fill=#ffffff in=card_a\ntext a_mo 145,132 \"/ month\" size=13 weight=500 anchor=start fill=#94a3b8 in=card_a\nline a_sep 80,152 280,152 stroke=#1e2e54 width=1 in=card_a\n\nicon a_ic1 90,178 x stroke=#ef4444 size=16 in=card_a\ntext a_tx1 110,183 \"10 GB Storage\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nicon a_ic2 90,212 x stroke=#ef4444 size=16 in=card_a\ntext a_tx2 110,217 \"Standard Speed\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nicon a_ic3 90,246 check stroke=#10b981 size=16 in=card_a\ntext a_tx3 110,251 \"Email Support\" size=13 anchor=start fill=#94a3b8 in=card_a\n\nfade card_a 0.2s..0.8s\nmove card_a 0.2s..0.8s from=0,20\n\n# Plan B Highlight Glow\nrect b_glow 335,65 250x230 r=16 fill=#2563eb op=0.2 stroke=#38bdf8 width=2\nfade b_glow 0.4s..1.0s\nmove b_glow 0.4s..1.0s from=0,20\npulse b_glow 2s..10.5s period=1.2 min=0.15\n\n# Plan B Card\nrect card_b 340,70 240x220 r=12 fill=#172554 stroke=#3b82f6 width=2\nrect b_badge 480,82 85x22 r=11 fill=#2563eb in=card_b\ntext b_badgetxt 522,96 \"RECOMMENDED\" size=9 weight=700 anchor=middle fill=#ffffff in=card_b\n\ntext b_tag 360,102 \"PLAN B\" size=13 weight=700 anchor=start fill=#60a5fa in=card_b\ntext b_price 360,132 \"$49\" size=28 weight=700 anchor=start fill=#ffffff in=card_b\ntext b_mo 425,132 \"/ month\" size=13 weight=500 anchor=start fill=#94a3b8 in=card_b\nline b_sep 360,152 560,152 stroke=#1e3a8a width=1 in=card_b\n\nicon b_ic1 370,178 check stroke=#10b981 size=16 in=card_b\ntext b_tx1 390,183 \"Unlimited Storage\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nicon b_ic2 370,212 check stroke=#10b981 size=16 in=card_b\ntext b_tx2 390,217 \"10x Faster Speed\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nicon b_ic3 370,246 check stroke=#10b981 size=16 in=card_b\ntext b_tx3 390,251 \"24/7 Priority Support\" size=13 weight=600 anchor=start fill=#ffffff in=card_b\n\nfade card_b 0.4s..1.0s\nmove card_b 0.4s..1.0s from=0,20\n\n# Sound effects\nsfx 0.2s whoosh\nsfx 2s chime\n\n# Voice narration\nsay 0.4s \"Comparing Plan A and Plan B.\"\nsay +0.4s \"Plan B is the better choice, giving you unlimited storage, ten times faster speed, and round-the-clock support.\"\n"
+}

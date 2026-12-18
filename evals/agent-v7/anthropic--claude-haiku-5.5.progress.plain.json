@@ -1,0 +1,44 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "progress",
+ "still": false,
+ "turns": 5,
+ "cost": 0.00239,
+ "out": 1403,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0e1726 poster=5 audio=small\ntext label 320,120 \"Uploading\" size=26 weight=600 anchor=middle fill=#cfd8e6\nrect track 120,170 400x24 r=12 fill=#1d2b4a\nrect bar 120,170 400x24 r=12 fill=#3b82f6\nscale bar 0s..5s 0..1 axis=x origin=120,182\ntext pct 320,240 \"0%\" size=34 weight=700 anchor=middle fill=#ffffff\ncount pct 0s..5s 0..100\nfade label 0s..0.5s\nfade track 0s..0.5s\nfade bar 0s..0.5s\nfade pct 0s..0.5s\n",
+  "reel 640x360 6s bg=#0e1726 poster=5 title=\"Uploading progress bar\"\ntext label 320,120 \"Uploading\" size=26 weight=600 anchor=middle fill=#cfd8e6\nrect track 120,170 400x24 r=12 fill=#1d2b4a\nrect bar 120,170 400x24 r=12 fill=#3b82f6\nscale bar 0s..5s 0..1 axis=x origin=120,182\ntext pct 320,240 \"0%\" size=34 weight=700 anchor=middle fill=#ffffff\ncount pct 0s..5s 0..100\nfade label 0s..0.5s\nfade track 0s..0.5s\nfade bar 0s..0.5s\nfade pct 0s..0.5s\n"
+ ],
+ "holds": [
+  {
+   "shapes": 4,
+   "voices": 0,
+   "chars": 11
+  },
+  {
+   "shapes": 4,
+   "voices": 0,
+   "chars": 11
+  }
+ ],
+ "byPath": 2,
+ "byReel": 0,
+ "edits": [
+  45
+ ],
+ "sent": 235,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=5 title=\"Uploading progress bar\"\ntext label 320,120 \"Uploading\" size=26 weight=600 anchor=middle fill=#cfd8e6\nrect track 120,170 400x24 r=12 fill=#1d2b4a\nrect bar 120,170 400x24 r=12 fill=#3b82f6\nscale bar 0s..5s 0..1 axis=x origin=120,182\ntext pct 320,240 \"0%\" size=34 weight=700 anchor=middle fill=#ffffff\ncount pct 0s..5s 0..100\nfade label 0s..0.5s\nfade track 0s..0.5s\nfade bar 0s..0.5s\nfade pct 0s..0.5s\n"
+}

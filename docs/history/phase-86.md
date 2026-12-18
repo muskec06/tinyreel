@@ -9,3 +9,7 @@
 - What exists: D-083 (no change): the slowest open-to-sound, CPU 4× slower, is 0.71 s (passwords), under the 1 s bar; player and SVGs unchanged.
 - Open: a scene several times longer than passwords would pass 1 s; re-run `node tools/start-time.mjs --write` when a gallery file grows past ~1 MB.
 - Next step will use: phase-86/03 gate. Left: none.
+
+### phase-86/03-phase86-gate — done (1b3c042)
+- What exists: report docs/reports/2026-12-18-phase-86.md, 0.87.0, phase-87 step files (build from a file over MCP; gate).
+- Next step will use: bin/tinyreel-mcp.js, test/mcp.test.js, AGENTS.md, evals/ agent transcripts, bench/EDIT.md. Left: none.

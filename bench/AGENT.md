@@ -131,3 +131,16 @@ v6b (phase-21/02, $0.08): the MCP build result now names a rebuild that drops mo
 Replay (phase-22/01, `node tools/note-replay.mjs`, no spend): the 19 runs that keep every build, put through `dropped()`. The note fires in 2: v6 login at build 3 (11 → 1 shapes; the run ended small) and v6b login at build 2 (4 → 2; given the note, the run grew to 23). It never fires in the other 17, including the two that start with a small test and grow (progress 2 → 4 → 7, steps 3 → 26), and no run ends small without it. Nothing to tune.
 
 v6b complete (phase-23/01, $0.16 for the two re-runs and $0.008 for the judge): Gemini 3.8 Flash on login, progress and steps, with the drop note. All three end on their whole scene without warnings (23, 11 and 31 shapes). The note fired in login (4 → 2) and steps (6 → 0 shapes: two voice-only tests), and both grew afterwards; progress never shrank. Judge: login 3.67 (v6: 2), steps 4, progress 2.67. The judge's complaint on progress was a compiler fault, not the agent's: `show pct100 5s` in a 5 s reel put two keyframes at 100 %, so the browser faded "100%" in over the whole reel, under every other number. Fixed in the same step: keyframes stop at the reel's end, and a show at the end is a warning.
+
+## Phase 88 runs with file tools, building by path (evals/agent-v7/)
+
+The phase-21 briefs and models, build only, plus `write_file` and `edit_file` on a fresh folder; the brief adds: keep the scene in a .reel, change it with edit_file, build with `tinyreel_build {file}`. "Scene tokens written" counts (o200k_base) the scene text the model put in tool arguments: whole scenes in `reel`, or the file it wrote and the old and new text of its edits; for v6 only the builds that succeeded were kept, so its count is a floor. Rebuilds are the builds after a run's first.
+
+| model | runs | built clean (no warnings left) | turns (mean) | builds (mean) | scene tokens written per run (mean) | rebuilds by path / by text | model output tokens per run (mean) | cost (mean) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5, whole scene (v6) | 6 | 6 | 3.8 | 1.2 | 538 | 0 / 1 | – | $0.0030 |
+| anthropic/claude-haiku-5.5, by path (v7) | 6 | 6 | 5.2 | 2.0 | 513 | 6 / 0 | 2580 | $0.0034 |
+| google/gemini-3.8-flash, whole scene (v6) | 6 | 6 | 10.2 | 2.7 | 1163 | 0 / 10 | – | $0.0647 |
+| google/gemini-3.8-flash, by path (v7) | 6 | 6 | 11.5 | 2.7 | 1637 | 10 / 0 | 10042 | $0.0677 |
+| openai/gpt-6.2-sol, whole scene (v6) | 6 | 6 | 3.8 | 1.8 | 1247 | 0 / 5 | – | $0.0229 |
+| openai/gpt-6.2-sol, by path (v7) | 6 | 6 | 7.7 | 1.8 | 998 | 5 / 0 | 1280 | $0.0241 |

@@ -1,0 +1,46 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "compare",
+ "still": false,
+ "turns": 8,
+ "cost": 0.02816,
+ "out": 1581,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 800x450 12s bg=#0B1424 poster=5 sub=dark,words\ntext eyebrow 44,40 \"DECISION BRIEF  /  LAUNCH\" size=13 weight=700 fill=#8DA8C9\ntext title 44,85 \"Which plan should we choose?\" size=36 weight=700 fill=#F5F8FF\ntext context 45,115 \"Example priority: a faster launch\" size=17 fill=#B1C2D9\nline rule 44,137 756,137 stroke=#253950 width=1\nrect a 44,159 344x216 r=16 fill=#142238 stroke=#31465F width=1\nrect b 412,159 344x216 r=16 fill=#102C35 stroke=#396961 width=1\nrect halo 412,159 344x216 r=16 fill=none stroke=#73F2C5 width=3\ntext at 65,203 \"Plan A\" size=28 weight=700 fill=#F5F8FF in=a\ntext bt 433,203 \"Plan B\" size=28 weight=700 fill=#F5F8FF in=b\nline ar 65,221 367,221 stroke=#31465F width=1 in=a\nline br 433,221 735,221 stroke=#396961 width=1 in=b\ntext ah 65,259 \"More customization\" size=22 weight=700 fill=#E3EDFB in=a\ntext bh 433,259 \"Faster launch\" size=22 weight=700 fill=#AFF7E1 in=b\ntext ad 65,291 \"More setup before launch\" size=16 fill=#B1C2D9 in=a\ntext bd 433,291 \"Fewer setup steps\" size=16 fill=#B9DBD9 in=b\nrect tag 433,317 177x34 r=17 fill=#73F2C5 in=b\ntext tagtext 521,339 \"RECOMMENDED\" size=13 weight=700 anchor=middle fill=#0B2927 in=tag\nfade a,b 0s..0.5s\nmove a,b 0s..0.5s from=0,12 ease=out\nhide halo 0s\nshow halo 3.5s\npulse halo 3.5s..8.7s period=1.2 min=0.33\nfade tag 3.5s..3.9s\nsay 0.65s \"Plan A offers more customization.\"\nsay 3.5s \"Choose Plan B if speed matters most. It has fewer setup steps, so you can launch sooner.\"\n",
+  "reel 800x450 12s bg=#0B1424 poster=5 sub=dark,words title=\"Plan A vs. Plan B\"\ntext eyebrow 44,40 \"DECISION BRIEF  /  LAUNCH\" size=13 weight=700 fill=#8DA8C9 anchor=start\ntext title 44,85 \"Which plan should we choose?\" size=36 weight=700 fill=#F5F8FF anchor=start\ntext context 45,115 \"Example priority: a faster launch\" size=17 fill=#B1C2D9 anchor=start\nline rule 44,137 756,137 stroke=#253950 width=1\nrect a 44,159 344x216 r=16 fill=#142238 stroke=#31465F width=1\nrect b 412,159 344x216 r=16 fill=#102C35 stroke=#396961 width=1\nrect halo 412,159 344x216 r=16 fill=none stroke=#73F2C5 width=3\ntext at 65,203 \"Plan A\" size=28 weight=700 fill=#F5F8FF anchor=start in=a\ntext bt 433,203 \"Plan B\" size=28 weight=700 fill=#F5F8FF anchor=start in=b\nline ar 65,221 367,221 stroke=#31465F width=1 in=a\nline br 433,221 735,221 stroke=#396961 width=1 in=b\ntext ah 65,259 \"More customization\" size=22 weight=700 fill=#E3EDFB anchor=start in=a\ntext bh 433,259 \"Faster launch\" size=22 weight=700 fill=#AFF7E1 anchor=start in=b\ntext ad 65,291 \"More setup before launch\" size=16 fill=#B1C2D9 anchor=start in=a\ntext bd 433,291 \"Fewer setup steps\" size=16 fill=#B9DBD9 anchor=start in=b\nrect tag 433,317 177x34 r=17 fill=#73F2C5 in=b\ntext tagtext 521,339 \"RECOMMENDED\" size=13 weight=700 anchor=middle fill=#0B2927 in=tag\nfade a,b 0s..0.5s\nmove a,b 0s..0.5s from=0,12 ease=out\nhide halo 0s\nshow halo 3.5s\npulse halo 3.5s..8.7s period=1.2 min=0.33\nfade tag 3.5s..3.9s\nsay 0.65s \"Plan A offers more customization.\"\nsay 3.5s \"Choose Plan B if speed matters most. It has fewer setup steps, so you can launch sooner.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 17,
+   "voices": 2,
+   "chars": 181
+  },
+  {
+   "shapes": 17,
+   "voices": 2,
+   "chars": 181
+  }
+ ],
+ "byPath": 2,
+ "byReel": 0,
+ "edits": [
+  46,
+  228,
+  400
+ ],
+ "sent": 1250,
+ "reel": "reel 800x450 12s bg=#0B1424 poster=5 sub=dark,words title=\"Plan A vs. Plan B\"\ntext eyebrow 44,40 \"DECISION BRIEF  /  LAUNCH\" size=13 weight=700 fill=#8DA8C9 anchor=start\ntext title 44,85 \"Which plan should we choose?\" size=36 weight=700 fill=#F5F8FF anchor=start\ntext context 45,115 \"Example priority: a faster launch\" size=17 fill=#B1C2D9 anchor=start\nline rule 44,137 756,137 stroke=#253950 width=1\nrect a 44,159 344x216 r=16 fill=#142238 stroke=#31465F width=1\nrect b 412,159 344x216 r=16 fill=#102C35 stroke=#396961 width=1\nrect halo 412,159 344x216 r=16 fill=none stroke=#73F2C5 width=3\ntext at 65,203 \"Plan A\" size=28 weight=700 fill=#F5F8FF anchor=start in=a\ntext bt 433,203 \"Plan B\" size=28 weight=700 fill=#F5F8FF anchor=start in=b\nline ar 65,221 367,221 stroke=#31465F width=1 in=a\nline br 433,221 735,221 stroke=#396961 width=1 in=b\ntext ah 65,259 \"More customization\" size=22 weight=700 fill=#E3EDFB anchor=start in=a\ntext bh 433,259 \"Faster launch\" size=22 weight=700 fill=#AFF7E1 anchor=start in=b\ntext ad 65,291 \"More setup before launch\" size=16 fill=#B1C2D9 anchor=start in=a\ntext bd 433,291 \"Fewer setup steps\" size=16 fill=#B9DBD9 anchor=start in=b\nrect tag 433,317 177x34 r=17 fill=#73F2C5 in=b\ntext tagtext 521,339 \"RECOMMENDED\" size=13 weight=700 anchor=middle fill=#0B2927 in=tag\nfade a,b 0s..0.5s\nmove a,b 0s..0.5s from=0,12 ease=out\nhide halo 0s\nshow halo 3.5s\npulse halo 3.5s..8.7s period=1.2 min=0.33\nfade tag 3.5s..3.9s\nsay 0.65s \"Plan A offers more customization.\"\nsay 3.5s \"Choose Plan B if speed matters most. It has fewer setup steps, so you can launch sooner.\"\n"
+}

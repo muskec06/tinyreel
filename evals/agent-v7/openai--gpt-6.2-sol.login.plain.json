@@ -1,0 +1,45 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "login",
+ "still": false,
+ "turns": 7,
+ "cost": 0.02559,
+ "out": 1408,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 800x480 4.6s bg=#101222 poster=3.2 audio=small\ncircle halo 400,238 221 fill=none stroke=#1B203A width=1\ncircle haloOuter 400,238 270 fill=none stroke=#191D33 width=1\nrect brandTile 36,32 30x30 r=9 fill=#BFB4FF\npath brandMark \"M44 51 L50 42 L56 51 M47 48 L53 48\" fill=none stroke=#251D51 width=1.8 cap=round join=round\ntext brand 76,53 \"Aperture\" size=17 weight=700 fill=#F6F3FF\nrect badge 650,34 114x26 r=13 fill=#1C2036 stroke=#303653 width=1\ncircle badgeDot 665,47 3 fill=#A69AFF\ntext badgeLabel 675,51 \"PRODUCT DEMO\" size=10 weight=700 fill=#CBC5E8\nrect cardShadow 218,76 364x308 r=24 fill=#0B0D19\nrect card 218,68 364x308 r=24 fill=#191C30 stroke=#373B59 width=1\ntext intro 248,103 \"YOUR WORKSPACE\" size=11 weight=700 fill=#BCADFF\ntext title 248,139 \"Sign in\" size=32 weight=700 fill=#FBF9FF\ntext emailLabel 248,174 \"Email address\" size=12 weight=700 fill=#DDD9EE\nrect emailField 248,183 304x37 r=8 fill=#131528 stroke=#343954 width=1\ntext email 260,207 \"alex@example.com\" size=14 fill=#C9C5DD\ntext passwordLabel 248,244 \"Password\" size=12 weight=700 fill=#DDD9EE\nrect passwordField 248,253 304x37 r=8 fill=#131528 stroke=#343954 width=1\ntext password 260,277 \"••••••••••\" size=14 fill=#C9C5DD\nrect button 248,309 304x43 r=10 fill=#C5B9FF\ncolor button 1.5s..1.62s #C5B9FF>#A99AF3\ncolor button 1.62s..1.92s #A99AF3>#C5B9FF\ncircle ripple 429,333 11 fill=none stroke=#EEE9FF width=1.5\nscale ripple 1.51s..2.19s 0.6..4.5 origin=429,333 ease=out\nfade ripple 1.50s..1.51s 0..0.9\nfade ripple 1.51s..2.19s 0.9..0 ease=out\ntext buttonLabel 400,336 \"Log in\" size=15 weight=700 anchor=middle fill=#241B4D\npath cursor \"M429 333 L429 353 L434 348 L439 356 L443 354 L438 346 L446 346 Z\" fill=#FFFFFF stroke=#24203B width=1.7 join=round\nmove cursor 0.78s..1.49s from=130,66 to=0,0 ease=out\nfade cursor 0.78s..0.98s 0..1\nfade cursor 1.72s..2.02s 1..0\nscale cursor 1.49s..1.56s 1..0.82 origin=429,333 ease=out\nscale cursor 1.56s..1.72s 0.82..1 origin=429,333 ease=out\nrect toast 267,395 266x46 r=12 fill=#252B41 stroke=#475571 width=1\ncircle toastDot 292,418 12 fill=#ACF3D6\nicon toastCheck 292,418 check size=14 stroke=#193B38 width=2\ntext toastText 313,423 \"Welcome back\" size=16 weight=700 fill=#F5F5FC\nfade toast,toastDot,toastCheck,toastText 2.06s..2.32s 0..1 ease=out\nmove toast,toastDot,toastCheck,toastText 2.06s..2.4s from=0,12 to=0,0 ease=out\nsfx 1.51s click vol=0.24\nsfx 2.11s chime vol=0.18\n",
+  "reel 800x480 4.6s bg=#101222 poster=3.2 audio=small\ncircle halo 400,238 221 fill=none stroke=#1B203A width=1\ncircle haloOuter 400,238 270 fill=none stroke=#191D33 width=1\nrect brandTile 36,32 30x30 r=9 fill=#BFB4FF\npath brandMark \"M44 51 L50 42 L56 51 M47 48 L53 48\" fill=none stroke=#251D51 width=1.8 cap=round join=round\ntext brand 76,53 \"Aperture\" size=17 weight=700 fill=#F6F3FF\nrect badge 650,34 114x26 r=13 fill=#1C2036 stroke=#303653 width=1\ncircle badgeDot 665,47 3 fill=#A69AFF\ntext badgeLabel 675,51 \"PRODUCT DEMO\" size=10 weight=700 fill=#CBC5E8\nrect cardShadow 218,76 364x308 r=24 fill=#0B0D19\nrect card 218,68 364x308 r=24 fill=#191C30 stroke=#373B59 width=1\ntext intro 248,103 \"YOUR WORKSPACE\" size=11 weight=700 fill=#BCADFF\ntext title 248,139 \"Sign in\" size=32 weight=700 fill=#FBF9FF\ntext emailLabel 248,174 \"Email address\" size=12 weight=700 fill=#DDD9EE\nrect emailField 248,183 304x37 r=8 fill=#131528 stroke=#343954 width=1\ntext email 260,207 \"alex@example.com\" size=14 fill=#C9C5DD\ntext passwordLabel 248,244 \"Password\" size=12 weight=700 fill=#DDD9EE\nrect passwordField 248,253 304x37 r=8 fill=#131528 stroke=#343954 width=1\ntext password 260,277 \"••••••••••\" size=14 fill=#C9C5DD\nrect button 248,309 304x43 r=10 fill=#C5B9FF\ncolor button 1.5s..1.62s #C5B9FF>#A99AF3\ncolor button 1.62s..1.92s #A99AF3>#C5B9FF\ncircle ripple 429,333 11 fill=none stroke=#EEE9FF width=1.5\nscale ripple 1.51s..2.19s 0.6..4.5 origin=429,333 ease=out\nfade ripple 1.50s..1.51s 0..0.9\nfade ripple 1.51s..2.19s 0.9..0 ease=out\ntext buttonLabel 400,336 \"Log in\" size=15 weight=700 anchor=middle fill=#241B4D\npath cursor \"M429 333 L429 353 L434 348 L439 356 L443 354 L438 346 L446 346 Z\" fill=#FFFFFF stroke=#24203B width=1.7 join=round\nmove cursor 0.78s..1.49s from=130,66 to=0,0 ease=out\nfade cursor 0.78s..0.98s 0..1\nfade cursor 1.72s..2.02s 1..0\nscale cursor 1.49s..1.56s 1..0.82 origin=429,333 ease=out\nscale cursor 1.56s..1.72s 0.82..1 origin=429,333 ease=out\nrect toast 267,395 266x46 r=12 fill=#252B41 stroke=#475571 width=1\ncircle toastDot 292,418 12 fill=#ACF3D6\nicon toastCheck 292,418 check size=14 stroke=#193B38 width=2\ntext toastText 313,423 \"Welcome back\" size=16 weight=700 anchor=start fill=#F5F5FC\nfade toast,toastDot,toastCheck,toastText 2.06s..2.32s 0..1 ease=out\nmove toast,toastDot,toastCheck,toastText 2.06s..2.4s from=0,12 to=0,0 ease=out\nsfx 1.51s click vol=0.24\nsfx 2.11s chime vol=0.18\n"
+ ],
+ "holds": [
+  {
+   "shapes": 26,
+   "voices": 0,
+   "chars": 106
+  },
+  {
+   "shapes": 26,
+   "voices": 0,
+   "chars": 106
+  }
+ ],
+ "byPath": 2,
+ "byReel": 0,
+ "edits": [
+  43,
+  50
+ ],
+ "sent": 1073,
+ "reel": "reel 800x480 4.6s bg=#101222 poster=3.2 audio=small\ncircle halo 400,238 221 fill=none stroke=#1B203A width=1\ncircle haloOuter 400,238 270 fill=none stroke=#191D33 width=1\nrect brandTile 36,32 30x30 r=9 fill=#BFB4FF\npath brandMark \"M44 51 L50 42 L56 51 M47 48 L53 48\" fill=none stroke=#251D51 width=1.8 cap=round join=round\ntext brand 76,53 \"Aperture\" size=17 weight=700 fill=#F6F3FF\nrect badge 650,34 114x26 r=13 fill=#1C2036 stroke=#303653 width=1\ncircle badgeDot 665,47 3 fill=#A69AFF\ntext badgeLabel 675,51 \"PRODUCT DEMO\" size=10 weight=700 fill=#CBC5E8\nrect cardShadow 218,76 364x308 r=24 fill=#0B0D19\nrect card 218,68 364x308 r=24 fill=#191C30 stroke=#373B59 width=1\ntext intro 248,103 \"YOUR WORKSPACE\" size=11 weight=700 fill=#BCADFF\ntext title 248,139 \"Sign in\" size=32 weight=700 fill=#FBF9FF\ntext emailLabel 248,174 \"Email address\" size=12 weight=700 fill=#DDD9EE\nrect emailField 248,183 304x37 r=8 fill=#131528 stroke=#343954 width=1\ntext email 260,207 \"alex@example.com\" size=14 fill=#C9C5DD\ntext passwordLabel 248,244 \"Password\" size=12 weight=700 fill=#DDD9EE\nrect passwordField 248,253 304x37 r=8 fill=#131528 stroke=#343954 width=1\ntext password 260,277 \"••••••••••\" size=14 fill=#C9C5DD\nrect button 248,309 304x43 r=10 fill=#C5B9FF\ncolor button 1.5s..1.62s #C5B9FF>#A99AF3\ncolor button 1.62s..1.92s #A99AF3>#C5B9FF\ncircle ripple 429,333 11 fill=none stroke=#EEE9FF width=1.5\nscale ripple 1.51s..2.19s 0.6..4.5 origin=429,333 ease=out\nfade ripple 1.50s..1.51s 0..0.9\nfade ripple 1.51s..2.19s 0.9..0 ease=out\ntext buttonLabel 400,336 \"Log in\" size=15 weight=700 anchor=middle fill=#241B4D\npath cursor \"M429 333 L429 353 L434 348 L439 356 L443 354 L438 346 L446 346 Z\" fill=#FFFFFF stroke=#24203B width=1.7 join=round\nmove cursor 0.78s..1.49s from=130,66 to=0,0 ease=out\nfade cursor 0.78s..0.98s 0..1\nfade cursor 1.72s..2.02s 1..0\nscale cursor 1.49s..1.56s 1..0.82 origin=429,333 ease=out\nscale cursor 1.56s..1.72s 0.82..1 origin=429,333 ease=out\nrect toast 267,395 266x46 r=12 fill=#252B41 stroke=#475571 width=1\ncircle toastDot 292,418 12 fill=#ACF3D6\nicon toastCheck 292,418 check size=14 stroke=#193B38 width=2\ntext toastText 313,423 \"Welcome back\" size=16 weight=700 anchor=start fill=#F5F5FC\nfade toast,toastDot,toastCheck,toastText 2.06s..2.32s 0..1 ease=out\nmove toast,toastDot,toastCheck,toastText 2.06s..2.4s from=0,12 to=0,0 ease=out\nsfx 1.51s click vol=0.24\nsfx 2.11s chime vol=0.18\n"
+}

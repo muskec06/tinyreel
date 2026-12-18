@@ -1,0 +1,52 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "progress",
+ "still": false,
+ "turns": 11,
+ "cost": 0.07574,
+ "out": 11305,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0e1726 poster=3\nrect track 170,190 300x16 r=8 fill=#1e293b\nrect bar 170,190 300x16 r=8 fill=#3b82f6\nscale bar 0s..5s 0..1 axis=x origin=170,198\ntext title 320,150 \"Uploading 0%\" size=22 weight=600 anchor=middle fill=#f8fafc\ncount title 0s..5s 0..100\n",
+  "reel 640x360 6s bg=#0e1726 title=\"Uploading\" poster=3\nrect card 140,85 360x190 r=16 fill=#1e293b stroke=#334155 width=1\nicon cloud_icon 320,130 cloud size=36 stroke=#38bdf8\ntext pct 320,180 \"Uploading 0%\" size=20 weight=600 anchor=middle fill=#f8fafc\nrect track 180,214 280x12 r=6 fill=#0f172a\nrect bar 180,214 280x12 r=6 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=180,220 ease=linear\ncount pct 0s..5s 0..100 ease=linear\n",
+  "reel 640x360 6s bg=#0e1726 title=\"Uploading\" poster=2.5\nrect card 140,85 360x190 r=16 fill=#1e293b stroke=#334155 width=1\nicon cloud_icon 320,130 cloud size=40 stroke=#38bdf8\ntext pct 320,180 \"Uploading 0%\" size=22 weight=600 anchor=middle fill=#f8fafc\nrect track 180,214 280x12 r=6 fill=#0f172a\nrect bar 180,214 280x12 r=6 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=180,220 ease=linear\ncount pct 0s..5s 0..100 ease=linear\n"
+ ],
+ "holds": [
+  {
+   "shapes": 3,
+   "voices": 0,
+   "chars": 12
+  },
+  {
+   "shapes": 5,
+   "voices": 0,
+   "chars": 12
+  },
+  {
+   "shapes": 5,
+   "voices": 0,
+   "chars": 12
+  }
+ ],
+ "byPath": 3,
+ "byReel": 0,
+ "edits": [
+  348
+ ],
+ "sent": 642,
+ "reel": "reel 640x360 6s bg=#0e1726 title=\"Uploading\" poster=2.5\nrect card 140,85 360x190 r=16 fill=#1e293b stroke=#334155 width=1\nicon cloud_icon 320,130 cloud size=40 stroke=#38bdf8\ntext pct 320,180 \"Uploading 0%\" size=22 weight=600 anchor=middle fill=#f8fafc\nrect track 180,214 280x12 r=6 fill=#0f172a\nrect bar 180,214 280x12 r=6 fill=#38bdf8\nscale bar 0s..5s 0..1 axis=x origin=180,220 ease=linear\ncount pct 0s..5s 0..100 ease=linear\n"
+}

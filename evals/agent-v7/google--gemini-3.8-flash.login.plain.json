@@ -1,0 +1,42 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "login",
+ "still": false,
+ "turns": 12,
+ "cost": 0.06606,
+ "out": 9222,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 3s bg=#0e1726 poster=1\nrect btn 220,160 200x48 r=12 fill=#2563eb\ncircle rip 320,184 20 fill=#ffffff op=0.3 in=btn\n",
+  "reel 640x360 5s bg=#0e1726 poster=2 title=\"Login button with ripple and toast demo\"\nrect btn 220,160 200x48 r=12 fill=#2563eb\ncircle rip 320,184 20 fill=#ffffff op=0.3 in=btn\n"
+ ],
+ "holds": [
+  {
+   "shapes": 2,
+   "voices": 0,
+   "chars": 0
+  },
+  {
+   "shapes": 2,
+   "voices": 0,
+   "chars": 0
+  }
+ ],
+ "byPath": 2,
+ "byReel": 0,
+ "edits": [],
+ "sent": 641,
+ "reel": "reel 640x360 5s bg=#0e1726 poster=2 title=\"Login button with ripple and toast demo\"\nrect btn 220,160 200x48 r=12 fill=#2563eb\ncircle rip 320,184 20 fill=#ffffff op=0.3 in=btn\n"
+}

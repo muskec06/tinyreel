@@ -1,0 +1,50 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "steps",
+ "still": false,
+ "turns": 12,
+ "cost": 0.03286,
+ "out": 1834,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 720x405 9s bg=#101524 poster=4.5\ncircle aura 655,34 182 fill=#171f35\ncircle orbit 655,34 150 fill=none stroke=#242e49 width=1\ntext eyebrow 60,61 \"QUICK START\" size=13 weight=700 fill=#a7b4d3\ntext heading 60,104 \"Get started\" size=36 weight=700 fill=#f7f8ff\nrect rail1 60,126 192x4 r=2 fill=#28334e\nrect rail2 264,126 192x4 r=2 fill=#28334e\nrect rail3 468,126 192x4 r=2 fill=#28334e\nrect progress1 60,126 192x4 r=2 fill=#a6b6ff\nrect progress2 264,126 192x4 r=2 fill=#8ee7d4\nrect progress3 468,126 192x4 r=2 fill=#ffd094\nscale progress1 0.15s..0.6s 0..1 axis=x origin=60,128 ease=out\nscale progress2 3s..3.45s 0..1 axis=x origin=264,128 ease=out\nscale progress3 6s..6.45s 0..1 axis=x origin=468,128 ease=out\nrect first 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab1 86,180 48x36 r=10 fill=#a6b6ff in=first\ntext num1 110,204 \"01\" size=17 weight=700 anchor=middle fill=#101524 in=first\nicon profile 602,200 user size=30 stroke=#a6b6ff in=first\ntext title1 86,259 \"Create your account\" size=30 weight=700 fill=#f7f8ff in=first\ntext caption1 86,292 \"Sign up with your email address.\" size=18 fill=#b9c5df in=first\nrect second 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab2 86,180 48x36 r=10 fill=#8ee7d4 in=second\ntext num2 110,204 \"02\" size=17 weight=700 anchor=middle fill=#101524 in=second\nicon settings 602,200 gear size=30 stroke=#8ee7d4 in=second\ntext title2 86,259 \"Set your preferences\" size=30 weight=700 fill=#f7f8ff in=second\ntext caption2 86,292 \"Choose what you’d like to see.\" size=18 fill=#b9c5df in=second\nrect third 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab3 86,180 48x36 r=10 fill=#ffd094 in=third\ntext num3 110,204 \"03\" size=17 weight=700 anchor=middle fill=#101524 in=third\nicon go 602,200 arrow-right size=30 stroke=#ffd094 in=third\ntext title3 86,259 \"Explore your workspace\" size=30 weight=700 fill=#f7f8ff in=third\ntext caption3 86,292 \"Take a quick look around.\" size=18 fill=#b9c5df in=third\nfade first 0.15s..0.6s 0..1\nmove first 0.15s..0.6s from=0,16 ease=out\nfade first 2.75s..3s 1..0\nfade second 3s..3.45s 0..1\nmove second 3s..3.45s from=0,16 ease=out\nfade second 5.75s..6s 1..0\nfade third 6s..6.45s 0..1\nmove third 6s..6.45s from=0,16 ease=out\nsfx 0.23s pop vol=0.2\nsfx 3.08s pop vol=0.2\nsfx 6.08s chime vol=0.2\n",
+  "reel 720x405 9s bg=#101524 poster=4.5 title=\"Getting started in three steps\"\ncircle aura 655,34 182 fill=#171f35\ncircle orbit 655,34 150 fill=none stroke=#242e49 width=1\ntext eyebrow 60,61 \"QUICK START\" size=13 weight=700 anchor=start fill=#a7b4d3\ntext heading 60,104 \"Get started\" size=36 weight=700 anchor=start fill=#f7f8ff\nrect rail1 60,126 192x4 r=2 fill=#28334e\nrect rail2 264,126 192x4 r=2 fill=#28334e\nrect rail3 468,126 192x4 r=2 fill=#28334e\nrect progress1 60,126 192x4 r=2 fill=#a6b6ff\nrect progress2 264,126 192x4 r=2 fill=#8ee7d4\nrect progress3 468,126 192x4 r=2 fill=#ffd094\nscale progress1 0.15s..0.6s 0..1 axis=x origin=60,128 ease=out\nscale progress2 3s..3.45s 0..1 axis=x origin=264,128 ease=out\nscale progress3 6s..6.45s 0..1 axis=x origin=468,128 ease=out\nrect first 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab1 86,180 48x36 r=10 fill=#a6b6ff in=first\ntext num1 110,204 \"01\" size=17 weight=700 anchor=middle fill=#101524 in=first\nicon profile 602,200 user size=30 stroke=#a6b6ff in=first\ntext title1 86,259 \"Create your account\" size=30 weight=700 anchor=start fill=#f7f8ff in=first\ntext caption1 86,292 \"Sign up with your email address.\" size=18 anchor=start fill=#b9c5df in=first\nrect second 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab2 86,180 48x36 r=10 fill=#8ee7d4 in=second\ntext num2 110,204 \"02\" size=17 weight=700 anchor=middle fill=#101524 in=second\nicon settings 602,200 gear size=30 stroke=#8ee7d4 in=second\ntext title2 86,259 \"Set your preferences\" size=30 weight=700 anchor=start fill=#f7f8ff in=second\ntext caption2 86,292 \"Choose what you’d like to see.\" size=18 anchor=start fill=#b9c5df in=second\nrect third 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab3 86,180 48x36 r=10 fill=#ffd094 in=third\ntext num3 110,204 \"03\" size=17 weight=700 anchor=middle fill=#101524 in=third\nicon go 602,200 arrow-right size=30 stroke=#ffd094 in=third\ntext title3 86,259 \"Explore your workspace\" size=30 weight=700 anchor=start fill=#f7f8ff in=third\ntext caption3 86,292 \"Take a quick look around.\" size=18 anchor=start fill=#b9c5df in=third\nfade first 0.15s..0.6s 0..1\nmove first 0.15s..0.6s from=0,16 ease=out\nfade first 2.75s..3s 1..0\nfade second 3s..3.45s 0..1\nmove second 3s..3.45s from=0,16 ease=out\nfade second 5.75s..6s 1..0\nfade third 6s..6.45s 0..1\nmove third 6s..6.45s from=0,16 ease=out\nsfx 0.23s pop vol=0.2\nsfx 3.08s pop vol=0.2\nsfx 6.08s chime vol=0.2\n"
+ ],
+ "holds": [
+  {
+   "shapes": 28,
+   "voices": 0,
+   "chars": 176
+  },
+  {
+   "shapes": 28,
+   "voices": 0,
+   "chars": 176
+  }
+ ],
+ "byPath": 2,
+ "byReel": 0,
+ "edits": [
+  14,
+  48,
+  44,
+  52,
+  118,
+  120,
+  116
+ ],
+ "sent": 1468,
+ "reel": "reel 720x405 9s bg=#101524 poster=4.5 title=\"Getting started in three steps\"\ncircle aura 655,34 182 fill=#171f35\ncircle orbit 655,34 150 fill=none stroke=#242e49 width=1\ntext eyebrow 60,61 \"QUICK START\" size=13 weight=700 anchor=start fill=#a7b4d3\ntext heading 60,104 \"Get started\" size=36 weight=700 anchor=start fill=#f7f8ff\nrect rail1 60,126 192x4 r=2 fill=#28334e\nrect rail2 264,126 192x4 r=2 fill=#28334e\nrect rail3 468,126 192x4 r=2 fill=#28334e\nrect progress1 60,126 192x4 r=2 fill=#a6b6ff\nrect progress2 264,126 192x4 r=2 fill=#8ee7d4\nrect progress3 468,126 192x4 r=2 fill=#ffd094\nscale progress1 0.15s..0.6s 0..1 axis=x origin=60,128 ease=out\nscale progress2 3s..3.45s 0..1 axis=x origin=264,128 ease=out\nscale progress3 6s..6.45s 0..1 axis=x origin=468,128 ease=out\nrect first 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab1 86,180 48x36 r=10 fill=#a6b6ff in=first\ntext num1 110,204 \"01\" size=17 weight=700 anchor=middle fill=#101524 in=first\nicon profile 602,200 user size=30 stroke=#a6b6ff in=first\ntext title1 86,259 \"Create your account\" size=30 weight=700 anchor=start fill=#f7f8ff in=first\ntext caption1 86,292 \"Sign up with your email address.\" size=18 anchor=start fill=#b9c5df in=first\nrect second 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab2 86,180 48x36 r=10 fill=#8ee7d4 in=second\ntext num2 110,204 \"02\" size=17 weight=700 anchor=middle fill=#101524 in=second\nicon settings 602,200 gear size=30 stroke=#8ee7d4 in=second\ntext title2 86,259 \"Set your preferences\" size=30 weight=700 anchor=start fill=#f7f8ff in=second\ntext caption2 86,292 \"Choose what you’d like to see.\" size=18 anchor=start fill=#b9c5df in=second\nrect third 60,156 600x172 r=22 fill=#1a2339 stroke=#303e5c width=1\nrect tab3 86,180 48x36 r=10 fill=#ffd094 in=third\ntext num3 110,204 \"03\" size=17 weight=700 anchor=middle fill=#101524 in=third\nicon go 602,200 arrow-right size=30 stroke=#ffd094 in=third\ntext title3 86,259 \"Explore your workspace\" size=30 weight=700 anchor=start fill=#f7f8ff in=third\ntext caption3 86,292 \"Take a quick look around.\" size=18 anchor=start fill=#b9c5df in=third\nfade first 0.15s..0.6s 0..1\nmove first 0.15s..0.6s from=0,16 ease=out\nfade first 2.75s..3s 1..0\nfade second 3s..3.45s 0..1\nmove second 3s..3.45s from=0,16 ease=out\nfade second 5.75s..6s 1..0\nfade third 6s..6.45s 0..1\nmove third 6s..6.45s from=0,16 ease=out\nsfx 0.23s pop vol=0.2\nsfx 3.08s pop vol=0.2\nsfx 6.08s chime vol=0.2\n"
+}

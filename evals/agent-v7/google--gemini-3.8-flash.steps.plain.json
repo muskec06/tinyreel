@@ -1,0 +1,54 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "steps",
+ "still": false,
+ "turns": 11,
+ "cost": 0.06665,
+ "out": 9277,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  1,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0f172a poster=3 sub=dark,words\n\n# Header\ntext title 320,38 \"Onboarding Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext desc 320,58 \"Get up and running in three simple steps\" size=12 anchor=middle fill=#94a3b8\n\n# Card 1\nrect card1 32,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge1 120,118 18 fill=#3b82f6 in=card1\ntext num1 120,124 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext t1 120,162 \"Create Account\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,182 \"Sign up with email\" size=11 anchor=middle fill=#94a3b8 in=card1\nicon ic1 120,228 user size=28 stroke=#60a5fa in=card1\n\n# Card 2\nrect card2 232,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge2 320,118 18 fill=#8b5cf6 in=card2\ntext num2 320,124 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext t2 320,162 \"Customize\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,182 \"Set your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\nicon ic2 320,228 gear size=28 stroke=#a78bfa in=card2\n\n# Card 3\nrect card3 432,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge3 520,118 18 fill=#10b981 in=card3\ntext num3 520,124 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext t3 520,162 \"Get Started\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,182 \"Explore your dashboard\" size=11 anchor=middle fill=#94a3b8 in=card3\nicon ic3 520,228 check size=28 stroke=#34d399 in=card3\n\n# Animations\nmove card1 0.4s..1.0s from=0,40 ease=out\nfade card1 0.4s..0.8s\nsfx 0.4s pop\nsay 0.5s \"Step one: Create your account.\"\n\nmove card2 2.6s..3.2s from=0,40 ease=out\nfade card2 2.6s..3.0s\nsfx 2.6s pop\nsay 2.7s \"Step two: Customize your preferences.\"\n\nmove card3 4.8s..5.4s from=0,40 ease=out\nfade card3 4.8s..5.2s\nsfx 4.8s pop\nsay 4.9s \"Step three: Explore your dashboard.\"\n\nsfx 7.0s success\n",
+  "reel 640x360 9.5s bg=#0f172a poster=3 sub=words title=\"Onboarding Steps\"\n\n# Header\ntext title 320,38 \"Onboarding Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext desc 320,58 \"Get up and running in three simple steps\" size=12 anchor=middle fill=#94a3b8\n\n# Card 1\nrect card1 32,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge1 120,118 18 fill=#3b82f6 in=card1\ntext num1 120,124 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext t1 120,162 \"Create Account\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,182 \"Sign up with email\" size=11 anchor=middle fill=#94a3b8 in=card1\nicon ic1 120,228 user size=28 stroke=#60a5fa in=card1\n\n# Card 2\nrect card2 232,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge2 320,118 18 fill=#8b5cf6 in=card2\ntext num2 320,124 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext t2 320,162 \"Customize\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,182 \"Set your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\nicon ic2 320,228 gear size=28 stroke=#a78bfa in=card2\n\n# Card 3\nrect card3 432,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge3 520,118 18 fill=#10b981 in=card3\ntext num3 520,124 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext t3 520,162 \"Get Started\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,182 \"Explore your dashboard\" size=11 anchor=middle fill=#94a3b8 in=card3\nicon ic3 520,228 check size=28 stroke=#34d399 in=card3\n\n# Animations\nmove card1 0.4s..1.0s from=0,40 ease=out\nfade card1 0.4s..0.8s\nsfx 0.4s pop\nsay 0.5s \"Step one: Create your account.\"\n\nmove card2 3.0s..3.6s from=0,40 ease=out\nfade card2 3.0s..3.4s\nsfx 3.0s pop\nsay 3.1s \"Step two: Set your preferences.\"\n\nmove card3 5.6s..6.2s from=0,40 ease=out\nfade card3 5.6s..6.0s\nsfx 5.6s pop\nsay 5.7s \"Step three: Ready to launch.\"\n\nsfx 8.0s success\n",
+  "reel 640x360 9.5s bg=#0f172a poster=3 sub=words title=\"Onboarding Steps\"\n\n# Header\ntext title 320,38 \"Onboarding Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext desc 320,58 \"Get up and running in three simple steps\" size=12 anchor=middle fill=#94a3b8\n\n# Card 1\nrect card1 32,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge1 120,118 18 fill=#3b82f6 in=card1\ntext num1 120,124 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext t1 120,162 \"Create Account\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,182 \"Sign up with email\" size=11 anchor=middle fill=#94a3b8 in=card1\nicon ic1 120,228 user size=28 stroke=#60a5fa in=card1\n\n# Card 2\nrect card2 232,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge2 320,118 18 fill=#8b5cf6 in=card2\ntext num2 320,124 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext t2 320,162 \"Customize\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,182 \"Set your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\nicon ic2 320,228 gear size=28 stroke=#a78bfa in=card2\n\n# Card 3\nrect card3 432,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge3 520,118 18 fill=#10b981 in=card3\ntext num3 520,124 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext t3 520,162 \"Launch\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,182 \"Ready to explore\" size=11 anchor=middle fill=#94a3b8 in=card3\nicon ic3 520,228 check size=28 stroke=#34d399 in=card3\n\n# Animations\nmove card1 0.4s..1.0s from=0,40 ease=out\nfade card1 0.4s..0.8s\nsfx 0.4s pop\nsay 0.5s \"Step one: Create your account.\"\n\nmove card2 3.0s..3.6s from=0,40 ease=out\nfade card2 3.0s..3.4s\nsfx 3.0s pop\nsay 3.1s \"Step two: Set your preferences.\"\n\nmove card3 5.6s..6.2s from=0,40 ease=out\nfade card3 5.6s..6.0s\nsfx 5.6s pop\nsay 5.7s \"Step three: Ready to launch.\"\n\nsfx 8.0s success\n"
+ ],
+ "holds": [
+  {
+   "shapes": 20,
+   "voices": 3,
+   "chars": 153
+  },
+  {
+   "shapes": 20,
+   "voices": 3,
+   "chars": 153
+  },
+  {
+   "shapes": 20,
+   "voices": 3,
+   "chars": 142
+  }
+ ],
+ "byPath": 3,
+ "byReel": 0,
+ "edits": [
+  52,
+  378,
+  323
+ ],
+ "sent": 1522,
+ "reel": "reel 640x360 9.5s bg=#0f172a poster=3 sub=words title=\"Onboarding Steps\"\n\n# Header\ntext title 320,38 \"Onboarding Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext desc 320,58 \"Get up and running in three simple steps\" size=12 anchor=middle fill=#94a3b8\n\n# Card 1\nrect card1 32,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge1 120,118 18 fill=#3b82f6 in=card1\ntext num1 120,124 \"1\" size=16 weight=700 anchor=middle fill=#ffffff in=card1\ntext t1 120,162 \"Create Account\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext s1 120,182 \"Sign up with email\" size=11 anchor=middle fill=#94a3b8 in=card1\nicon ic1 120,228 user size=28 stroke=#60a5fa in=card1\n\n# Card 2\nrect card2 232,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge2 320,118 18 fill=#8b5cf6 in=card2\ntext num2 320,124 \"2\" size=16 weight=700 anchor=middle fill=#ffffff in=card2\ntext t2 320,162 \"Customize\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext s2 320,182 \"Set your preferences\" size=11 anchor=middle fill=#94a3b8 in=card2\nicon ic2 320,228 gear size=28 stroke=#a78bfa in=card2\n\n# Card 3\nrect card3 432,82 176x195 r=14 fill=#1e293b stroke=#334155 width=1.5\ncircle badge3 520,118 18 fill=#10b981 in=card3\ntext num3 520,124 \"3\" size=16 weight=700 anchor=middle fill=#ffffff in=card3\ntext t3 520,162 \"Launch\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext s3 520,182 \"Ready to explore\" size=11 anchor=middle fill=#94a3b8 in=card3\nicon ic3 520,228 check size=28 stroke=#34d399 in=card3\n\n# Animations\nmove card1 0.4s..1.0s from=0,40 ease=out\nfade card1 0.4s..0.8s\nsfx 0.4s pop\nsay 0.5s \"Step one: Create your account.\"\n\nmove card2 3.0s..3.6s from=0,40 ease=out\nfade card2 3.0s..3.4s\nsfx 3.0s pop\nsay 3.1s \"Step two: Set your preferences.\"\n\nmove card3 5.6s..6.2s from=0,40 ease=out\nfade card3 5.6s..6.0s\nsfx 5.6s pop\nsay 5.7s \"Step three: Ready to launch.\"\n\nsfx 8.0s success\n"
+}

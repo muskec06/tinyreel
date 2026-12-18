@@ -1,0 +1,53 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": false,
+ "turns": 6,
+ "cost": 0.00513,
+ "out": 3982,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0e1726 poster=4\n\n# icons\nicon user 100,130 user size=60 stroke=#8ab4ff\nicon server 320,130 server size=60 stroke=#8ab4ff\nicon db 540,130 database size=60 stroke=#8ab4ff\n\ntext l1 100,240 \"Client\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l2 320,240 \"Server\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l3 540,240 \"Database\" size=18 weight=600 anchor=middle fill=#dbe6ff\n\n# request lane (top) and reply lane (bottom)\nline up1 140,140 270,140 stroke=#4a5c80 width=2\nline up2 370,140 500,140 stroke=#4a5c80 width=2\nline dn1 500,172 370,172 stroke=#4a5c80 width=2 dash=4,6\nline dn2 270,172 140,172 stroke=#4a5c80 width=2 dash=4,6\n\n# packets\ncircle req1 140,140 7 fill=#ffb84d\ncircle req2 370,140 7 fill=#ffb84d\ncircle resp1 500,172 7 fill=#7fe3a1\ncircle resp2 270,172 7 fill=#7fe3a1\n\nfade req1 0.8s..0.9s\nmove req1 0.9s..2.1s from=0,0 to=130,0 ease=inout\nfade req2 3.2s..3.3s\nmove req2 3.3s..4.4s from=0,0 to=130,0 ease=inout\nfade resp1 5s..5.1s\nmove resp1 5.1s..6.2s from=0,0 to=-130,0 ease=inout\nfade resp2 6.4s..6.5s\nmove resp2 6.5s..7.6s from=0,0 to=-130,0 ease=inout\n\nsay 0.5s \"A user sends a request to the server.\"\nsay +0.3s \"The server asks the database for the data.\"\nsay +0.3s \"The database answers, and the reply travels back.\"\n",
+  "reel 640x360 8s bg=#0e1726 poster=4\n\n# icons\nicon user 100,130 user size=60 stroke=#8ab4ff\nicon server 320,130 server size=60 stroke=#8ab4ff\nicon db 540,130 database size=60 stroke=#8ab4ff\n\ntext l1 100,240 \"Client\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l2 320,240 \"Server\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l3 540,240 \"Database\" size=18 weight=600 anchor=middle fill=#dbe6ff\n\n# request lane (top) and reply lane (bottom)\nline up1 140,140 270,140 stroke=#4a5c80 width=2\nline up2 370,140 500,140 stroke=#4a5c80 width=2\nline dn1 500,172 370,172 stroke=#4a5c80 width=2 dash=4,6\nline dn2 270,172 140,172 stroke=#4a5c80 width=2 dash=4,6\n\n# packets\ncircle req1 140,140 7 fill=#ffb84d\ncircle req2 370,140 7 fill=#ffb84d\ncircle resp1 500,172 7 fill=#7fe3a1\ncircle resp2 270,172 7 fill=#7fe3a1\n\nfade req1 0.8s..0.9s\nmove req1 0.9s..2.1s from=0,0 to=130,0 ease=inout\nfade req2 3.2s..3.3s\nmove req2 3.3s..4.4s from=0,0 to=130,0 ease=inout\nfade resp1 5s..5.1s\nmove resp1 5.1s..6.2s from=0,0 to=-130,0 ease=inout\nfade resp2 6.4s..6.5s\nmove resp2 6.5s..7.6s from=0,0 to=-130,0 ease=inout\n\nsay 0.4s \"A user sends a request to the server.\"\nsay +0.2s \"The server asks the database.\"\nsay +0.2s \"The reply travels back.\"\n",
+  "reel 640x360 8s bg=#0e1726 poster=4 title=\"A request travels from client to server to database and back\"\n\n# icons\nicon user 100,130 user size=60 stroke=#8ab4ff\nicon server 320,130 server size=60 stroke=#8ab4ff\nicon db 540,130 database size=60 stroke=#8ab4ff\n\ntext l1 100,240 \"Client\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l2 320,240 \"Server\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l3 540,240 \"Database\" size=18 weight=600 anchor=middle fill=#dbe6ff\n\n# request lane (top) and reply lane (bottom)\nline up1 140,140 270,140 stroke=#4a5c80 width=2\nline up2 370,140 500,140 stroke=#4a5c80 width=2\nline dn1 500,172 370,172 stroke=#4a5c80 width=2 dash=4,6\nline dn2 270,172 140,172 stroke=#4a5c80 width=2 dash=4,6\n\n# packets\ncircle req1 140,140 7 fill=#ffb84d\ncircle req2 370,140 7 fill=#ffb84d\ncircle resp1 500,172 7 fill=#7fe3a1\ncircle resp2 270,172 7 fill=#7fe3a1\n\nfade req1 0.8s..0.9s\nmove req1 0.9s..2.1s from=0,0 to=130,0 ease=inout\nfade req2 3.2s..3.3s\nmove req2 3.3s..4.4s from=0,0 to=130,0 ease=inout\nfade resp1 5s..5.1s\nmove resp1 5.1s..6.2s from=0,0 to=-130,0 ease=inout\nfade resp2 6.4s..6.5s\nmove resp2 6.5s..7.6s from=0,0 to=-130,0 ease=inout\n\nsay 0.4s \"A user sends a request to the server.\"\nsay +0.2s \"The server asks the database.\"\nsay +0.2s \"The reply travels back.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 14,
+   "voices": 3,
+   "chars": 20
+  },
+  {
+   "shapes": 14,
+   "voices": 3,
+   "chars": 20
+  },
+  {
+   "shapes": 14,
+   "voices": 3,
+   "chars": 20
+  }
+ ],
+ "byPath": 3,
+ "byReel": 0,
+ "edits": [
+  90,
+  50
+ ],
+ "sent": 681,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=4 title=\"A request travels from client to server to database and back\"\n\n# icons\nicon user 100,130 user size=60 stroke=#8ab4ff\nicon server 320,130 server size=60 stroke=#8ab4ff\nicon db 540,130 database size=60 stroke=#8ab4ff\n\ntext l1 100,240 \"Client\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l2 320,240 \"Server\" size=18 weight=600 anchor=middle fill=#dbe6ff\ntext l3 540,240 \"Database\" size=18 weight=600 anchor=middle fill=#dbe6ff\n\n# request lane (top) and reply lane (bottom)\nline up1 140,140 270,140 stroke=#4a5c80 width=2\nline up2 370,140 500,140 stroke=#4a5c80 width=2\nline dn1 500,172 370,172 stroke=#4a5c80 width=2 dash=4,6\nline dn2 270,172 140,172 stroke=#4a5c80 width=2 dash=4,6\n\n# packets\ncircle req1 140,140 7 fill=#ffb84d\ncircle req2 370,140 7 fill=#ffb84d\ncircle resp1 500,172 7 fill=#7fe3a1\ncircle resp2 270,172 7 fill=#7fe3a1\n\nfade req1 0.8s..0.9s\nmove req1 0.9s..2.1s from=0,0 to=130,0 ease=inout\nfade req2 3.2s..3.3s\nmove req2 3.3s..4.4s from=0,0 to=130,0 ease=inout\nfade resp1 5s..5.1s\nmove resp1 5.1s..6.2s from=0,0 to=-130,0 ease=inout\nfade resp2 6.4s..6.5s\nmove resp2 6.5s..7.6s from=0,0 to=-130,0 ease=inout\n\nsay 0.4s \"A user sends a request to the server.\"\nsay +0.2s \"The server asks the database.\"\nsay +0.2s \"The reply travels back.\"\n"
+}

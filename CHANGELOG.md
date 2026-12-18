@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Do agents rebuild by path: tools/agent-eval.mjs `--files` gives the agent `write_file` and `edit_file` and asks it to build by path. In 18 live runs (evals/agent-v7, $0.57) every build went by path and every run built clean, but turns and cost per run went up (an edit and a build are two calls), so `reel` stays first (D-084); bench/AGENT.md, evals/AGENT-V7-NOTES.md.
 
 ## 0.88.0 — 2026-12-18 (Build from a file over MCP)
 - Build from a file over MCP: `tinyreel_build` and `tinyreel_check` take `file`, a path to a .reel, in place of `reel` (the SVG takes the file's name; `fix: true` writes the mended scene back to the file). An agent edits the scene with its own file tools and rebuilds by path. In saved agent runs that would have sent 22 % fewer tokens over 28 rebuilds (53–83 % for agents that change a line or two); bench/MCP-FILE.md.
