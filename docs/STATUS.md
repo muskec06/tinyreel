@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-105/02-phase105-gate](steps/phase-105/02-phase105-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104
+**Next step:** [phase-106/01-play-early](steps/phase-106/01-play-early.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105
 
 ## Phases
 
@@ -114,21 +114,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 102 | Fast first sound | 2 | done |
 | 103 | Many videos on one page | 2 | done |
 | 104 | Putting a video in a page | 2 | done |
-| 105 | The picture before the sound | 2 | active |
-
-## Phase 104 — Putting a video in a page
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-embed-guide](steps/phase-104/01-embed-guide.md) | done | f2a38a7 |
-| [02-phase104-gate](steps/phase-104/02-phase104-gate.md) | done | 0acccb2 |
+| 105 | The picture before the sound | 2 | done |
+| 106 | Play before the whole file arrives | 2 | active |
 
 ## Phase 105 — The picture before the sound
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-slow-check](steps/phase-105/01-slow-check.md) | done | d52a796 |
-| [02-phase105-gate](steps/phase-105/02-phase105-gate.md) | pending | |
+| [02-phase105-gate](steps/phase-105/02-phase105-gate.md) | done | HASH |
+
+## Phase 106 — Play before the whole file arrives
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-play-early](steps/phase-106/01-play-early.md) | pending | |
+| [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -140,6 +141,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-105/02-phase105-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-105.md, 0.106.0, phase-106 step files (play while the file loads; gate).
+- Next step will use: src/runtime.js (startWork, soundAt: the phase-102 part path), tools/slow-check.mjs, the compile order test. Left: none.
+
 ### phase-105/01-slow-check — done (d52a796)
 - What exists: tools/slow-check.mjs (gallery files + long 5/10 min, 1.6 Mbit/s 150 ms, direct and inline, median of 3) and bench/SLOW.md; a compile test keeps shapes before `<audio-code>` before `<script>`; a slow-connection section in docs/EMBED.md.
 - Result: the poster shows in 0.22–0.29 s (gallery, 14–30 KB in) and 0.7 s at 10 min; nothing to move (D-095). Looked at the still at picture time (hello: full poster, no player bar yet).
@@ -149,9 +154,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-104/02-phase104-gate — done (0acccb2)
 - What exists: report docs/reports/2026-12-18-phase-104.md, 0.105.0, phase-105 step files (slow-connection check; gate).
 - Next step will use: tools/long-check.mjs (`longScene`), tools/many-check.mjs (page setup), CDP network throttling. Left: none.
-
-### phase-104/01-embed-guide — done (f2a38a7)
-- What exists: docs/EMBED.md (snippets for inline, object, iframe, img, Markdown + MP4 link) with a table between markers written by tools/embed-check.mjs (5 ways in Chromium; check.sh fails if the page drifts). README links it near the gallery.
-- Fix: `<img src="x.svg">` showed the 0 s frame (countdown: empty). The `.a` rule now has animation-delay:-poster; the player calls updateTiming({delay:0}) before seeking (D-094). Stills, a11y, many-check unchanged.
-- readme-run builds scene.svg from a copy of hello so EMBED's commands run (16 run, 0 fail). Bench SVG tokens 38,114 → 38,196 (the delay), ratio 4.9× unchanged.
-- Next step will use: the phase-104 gate. Open: the Markdown/GitHub row is stated, not tested. Left: nothing.

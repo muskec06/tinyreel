@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.106.0 — 2026-12-18 (The picture before the sound)
 - On a slow connection the picture comes first: tools/slow-check.mjs serves gallery files and 5- and 10-minute scenes behind 1.6 Mbit/s, 150 ms latency in Chromium, opened directly and inline; the poster shows within 0.3 s (0.7 s at 10 min) because the shapes are written before the sound data; the player is ready only when the whole file is in (64 s for the 12 MB 10-minute scene). bench/SLOW.md, a line in docs/EMBED.md, and a test that keeps the order (shapes, sound data, player).
 
 ## 0.105.0 — 2026-12-18 (Putting a video in a page)
