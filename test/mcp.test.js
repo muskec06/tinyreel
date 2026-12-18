@@ -204,3 +204,36 @@ test('mcp-file: the lines an edit takes out and puts in', async () => {
   assert.deepEqual(changed('a\nb\nc', 'a\nB\nc\nd'), { out: ['b'], in: ['B', 'd'] });
   assert.deepEqual(changed('a\nb', 'a\nb'), { out: [], in: [] });
 });
+
+test('mcp: tinyreel_build applies edits to the last build of a name or to a file, in one call', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-edits-'));
+  try {
+    const reel = 'reel 200x100 2s\nrect a 10,10 20x20 fill=#f00\nfade a 0s..1s\n', out = join(dir, 'out');
+    const call = (args) => ({ id: Math.random(), method: 'tools/call', params: { name: 'tinyreel_build', arguments: { voice: 'none', ...args } } });
+    const [none, first, ok, twice, miss, both] = await session([
+      { ...call({ name: 'x', edits: [{ old: 'a', new: 'b' }] }), id: 1 },
+      { ...call({ name: 'card', reel }), id: 2 },
+      { ...call({ name: 'card', edits: [{ old: 'fill=#f00', new: 'fill=#0af' }, { old: '0s..1s', new: '0s..1.5s' }] }), id: 3 },
+      { ...call({ name: 'card', edits: [{ old: '10', new: '12' }] }), id: 4 },
+      { ...call({ name: 'card', edits: [{ old: 'rect a 10,10 20x20 fill=#00f', new: 'x' }] }), id: 5 },
+      { ...call({ name: 'card', reel, edits: [{ old: 'a', new: 'b' }] }), id: 6 },
+    ], { TINYREEL_OUT: out });
+    assert.equal(none.result.isError, true);
+    assert.match(none.result.content[0].text, /no build of "x" in this session/);
+    assert.match(first.result.content[0].text, /^wrote /);
+    assert.match(ok.result.content[0].text, /^applied 2 edits\nwrote .*card\.svg/);
+    assert.match(readFileSync(join(out, 'card.svg'), 'utf8'), /#0af/);
+    assert.match(twice.result.content[0].text, /^edit 1: its old text occurs 3 times; add a nearby part/);
+    assert.match(miss.result.content[0].text, /^edit 1: its old text is not in the scene; the closest line is line 2: rect a 10,10 20x20 fill=#0af\./, 'edits build on the last good build');
+    assert.match(both.result.content[0].text, /not both/);
+    // with a file: the file is changed, then built
+    const f = join(dir, 'card.reel');
+    writeFileSync(f, reel);
+    const { callTool, applyEdits } = await import('../bin/tinyreel-mcp.js');
+    const r = (await callTool('tinyreel_build', { file: f, edits: [{ old: '2s', new: '3s' }], voice: 'none' }, { TINYREEL_OUT: out })).content[0].text;
+    assert.match(r, /^applied 1 edit to .*card\.reel\nwrote /);
+    assert.match(readFileSync(f, 'utf8'), /^reel 200x100 3s\n/);
+    assert.deepEqual(applyEdits('a b', []), { error: '"edits" must be a list of {old, new}, e.g. [{"old": "fill=#f00", "new": "fill=#0af"}]' });
+    assert.deepEqual(applyEdits('a b', [{ old: 'a', new: '$&x' }]), { src: '$&x b' }, 'new text is taken as it is');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

@@ -13,6 +13,7 @@ import { join, resolve, dirname, sep, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { compile, voiceCache, parse, voiceTimes, fixScene } from '../src/index.js';
+import { distance } from '../src/near.js';
 import { selectVoice, readWav } from '../src/node.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +21,22 @@ const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).ver
 const GUIDE = () => readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
 // what the last build of each file held in this session, so a rebuild that drops most of the scene is named (D-055)
 const lastBuild = new Map();
+// the scene of each name's last successful build in this session, so a rebuild can send edits instead of the scene
+const lastScene = new Map();
+/** Apply edits ({old, new}, in order, each old exactly once) to a scene: { src } or { error } naming the edit. */
+export function applyEdits(src, edits) {
+  if (!Array.isArray(edits) || !edits.length) return { error: '"edits" must be a list of {old, new}, e.g. [{"old": "fill=#f00", "new": "fill=#0af"}]' };
+  for (const [i, e] of edits.entries()) {
+    const old = String(e?.old ?? ''), n = old ? src.split(old).length - 1 : 0;
+    if (n === 1) { src = src.replace(old, () => String(e?.new ?? '')); continue; }
+    if (!old) return { error: `edit ${i + 1}: "old" is empty; give the exact text to replace` };
+    if (n > 1) return { error: `edit ${i + 1}: its old text occurs ${n} times; add a nearby part of its line so it occurs once. Nothing was changed or built.` };
+    const want = old.split('\n').find((l) => l.trim()) || old, lines = src.split('\n');
+    const best = lines.reduce((b, l, k) => { const d = distance(want.trim(), l.trim()); return d < b.d ? { d, k } : b; }, { d: Infinity, k: -1 });
+    return { error: `edit ${i + 1}: its old text is not in the scene${best.k >= 0 ? `; the closest line is line ${best.k + 1}: ${lines[best.k]}` : ''}. Nothing was changed or built.` };
+  }
+  return { src };
+}
 /** A line for the build result when a rebuild keeps under two thirds of the shapes or loses every voice, else ''. */
 export function dropped(prev, now, name) {
   if (!prev) return '';
@@ -38,6 +55,7 @@ const TOOLS = [
       properties: {
         reel: { type: 'string', description: 'The scene, starting with a "reel WxH duration" line. Or give file.' },
         file: { type: 'string', description: 'In place of reel: a path to a .reel file (absolute, or from the server\'s working directory). Keep the scene in a file, edit it with your file tools and rebuild by path, so a one-line change does not send the whole scene again.' },
+        edits: { type: 'array', items: { type: 'object', properties: { old: { type: 'string' }, new: { type: 'string' } }, required: ['old', 'new'] }, description: 'To change a scene already built: a list of {old, new} replacements (each old exactly once in the scene, applied in order), sent instead of the whole scene. Applied to the last build of this name, or to file (which is then written). One call changes and rebuilds.' },
         name: { type: 'string', description: 'File name without extension (default: the .reel file\'s name, else "scene"). Rebuilding the same name reuses voice lines that did not change.' },
         lang: { type: 'string', description: 'Build one translation from langs= (e.g. "tr").' },
         voice: { type: 'string', enum: ['auto', 'piper', 'espeak', 'none'], description: 'Voice engine (default auto).' },
@@ -153,6 +171,19 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
     if (!/\.reel$/i.test(path)) return text(`"file" must be a .reel file: ${path}`, true);
     try { args = { ...args, reel: readFileSync(path, 'utf8'), name: args.name ?? basename(path).replace(/\.reel$/i, '') }; } catch (e) { return text(`cannot read "${args.file}" (${path}): ${e.code === 'ENOENT' ? 'no such file' : e.code || e.message}`, true); }
   }
+  // edits: a change sent as {old, new} pairs, applied to the file or to this name's last build, then built
+  let edited = '';
+  if (args.edits != null && name === 'tinyreel_build') {
+    if (args.reel != null && !path) return text('send the scene ("reel") or "edits" to the last build, not both', true);
+    const key = join(outDir, `${safeName(args.name)}${args.lang ? `.${safeName(args.lang)}` : ''}.svg`);
+    const base = path ? args.reel : lastScene.get(key);
+    if (base == null) return text(`no build of "${safeName(args.name)}" in this session to apply edits to: build it with "reel" or "file" first`, true);
+    const r = applyEdits(base, args.edits);
+    if (r.error) return text(r.error, true);
+    if (path) writeFileSync(path, r.src);
+    args = { ...args, reel: r.src };
+    edited = `applied ${args.edits.length} edit${args.edits.length > 1 ? 's' : ''}${path ? ` to ${path}` : ''}\n`;
+  }
   if (typeof args.reel !== 'string' || !args.reel.trim()) return text(path ? `${path} is empty` : 'missing "reel" (the scene text) or "file" (a path to a .reel)', true);
   if (name === 'tinyreel_check') {
     let head = '';
@@ -189,8 +220,9 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
       const ast = parse(args.reel), now = { shapes: ast.objects.length, voices: ast.sounds.filter((x) => x.kind === 'say').length };
       const drop = dropped(lastBuild.get(file), now, safeName(args.name));
       lastBuild.set(file, now);
+      lastScene.set(file, args.reel);
       const s = r.stats, kb = (n) => `${(n / 1024).toFixed(1)} KB`;
-      return text([
+      return text(edited + [
         `wrote ${file}`,
         `${kb(s.bytes)}: picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}; ${s.duration} s; voice ${v.name}`,
         `title (what a screen reader says first): "${((/<title id="tinyreel\.title">([^<]*)<\/title>/.exec(r.svg) || [])[1] || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&quot;/g, '"')}"; set it with reel title="…"`,
@@ -200,7 +232,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
         ...(r.notes?.length ? ['notes (fixed for you):', ...r.notes] : []),
         ...(drop ? [drop] : []),
       ].join('\n'));
-    } catch (e) { return text(String(e.message), true); }
+    } catch (e) { return text(edited + String(e.message), true); }
   }
   return text(`unknown tool "${name}"`, true);
 }

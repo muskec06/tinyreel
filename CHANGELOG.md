@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit and build in one call: MCP `tinyreel_build` takes `edits`, a list of `{old, new}` applied in order (each old exactly once) to the last build of that name in the session, or to `file` (which is written), then builds. A failed edit changes and builds nothing, and says which edit, how often its text occurs, or the closest line.
 
 ## 0.89.0 — 2026-12-18 (Do agents rebuild by path)
 - Do agents rebuild by path: tools/agent-eval.mjs `--files` gives the agent `write_file` and `edit_file` and asks it to build by path. In 18 live runs (evals/agent-v7, $0.57) every build went by path and every run built clean, but turns and cost per run went up (an edit and a build are two calls), so `reel` stays first (D-084); bench/AGENT.md, evals/AGENT-V7-NOTES.md.
