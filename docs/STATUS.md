@@ -149,7 +149,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-draw-no-dot](steps/phase-127/01-draw-no-dot.md) | done | HASH |
+| [01-draw-no-dot](steps/phase-127/01-draw-no-dot.md) | done | e32b070 |
 | [02-phase127-gate](steps/phase-127/02-phase127-gate.md) | pending | |
 
 ## Tried and rejected
@@ -162,7 +162,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-127/01-draw-no-dot — done (HASH)
+### phase-127/01-draw-no-dot — done (e32b070)
 - What exists: `draw` keyframes start at stroke-dashoffset 1.5 with `stroke-dasharray="1 2"`: no cap dot before the span (D-113); parse test, player test renders a capped path at scale 2 (old code: ~200 lit pixels, now 0).
 - Found: 209 of 1,524 saved model answers draw a round- or square-capped stroke after 0 s (they had the dot).
 - git-branch drops its two hiding fades: 827 tokens; bench total 9,480 vs 53,313 (5.6×); stills unchanged (23 match).
