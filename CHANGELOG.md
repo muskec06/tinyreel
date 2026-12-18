@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.83.0 — 2026-12-18 (The listening page on a phone)
 - The listening page on a phone: table cells wrap and the listen buttons stack, so nothing runs off a 390 px screen. `node tools/playground-still.mjs --phone listen` checks it; the phone checks now measure against the screen width (a mobile browser widens its layout to fit wide content, which hid the overflow) and the local server serves `.mjs` as JavaScript.
 
 ## 0.82.0 — 2026-12-17 (The playground on a phone)

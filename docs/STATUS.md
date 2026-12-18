@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-82/02-phase82-gate](steps/phase-82/02-phase82-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81
+**Next step:** [phase-83/01-touch](steps/phase-83/01-touch.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82
 
 ## Phases
 
@@ -91,21 +91,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 79 | Every word documented | 2 | done |
 | 80 | Playground fixes you can undo | 2 | done |
 | 81 | The playground on a phone | 2 | done |
-| 82 | The listening page on a phone | 2 | active |
-
-## Phase 81 — The playground on a phone
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-phone](steps/phase-81/01-phone.md) | done | 6cb8c21 |
-| [02-phase81-gate](steps/phase-81/02-phase81-gate.md) | done | 517a772 |
+| 82 | The listening page on a phone | 2 | done |
+| 83 | The player on a touch screen | 2 | active |
 
 ## Phase 82 — The listening page on a phone
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-listen-phone](steps/phase-82/01-listen-phone.md) | done | 621238e |
-| [02-phase82-gate](steps/phase-82/02-phase82-gate.md) | pending | |
+| [02-phase82-gate](steps/phase-82/02-phase82-gate.md) | done | HASH |
+
+## Phase 83 — The player on a touch screen
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-touch](steps/phase-83/01-touch.md) | pending | |
+| [02-phase83-gate](steps/phase-83/02-phase83-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -117,6 +118,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-82/02-phase82-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-82.md, 0.83.0, phase-83 step files (player on a touch screen; gate).
+- Next step will use: `attachPlayer` in src/runtime.js, tools/player-cost.mjs (Chromium setup), docs/gallery/*.svg. Left: none.
+
 ### phase-82/01-listen-phone — done (621238e)
 - What exists: a `max-width:600px` rule in playground/listen.html (wrapping cells, stacked buttons); `tools/playground-still.mjs --phone listen` (waits for all 17 sounds; saves out/listen-phone.png).
 - Found: phone checks must use `screen.width` (the layout viewport grows to fit wide content); the playground phone check still passes with it. `.mjs` served as JavaScript.
@@ -125,7 +130,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-81/02-phase81-gate — done (517a772)
 - What exists: report docs/reports/2026-12-17-phase-81.md, 0.82.0, phase-82 step files (listening page on a phone; gate).
 - Next step will use: playground/listen.html, tools/listen.mjs, the `--phone` check in tools/playground-still.mjs. Left: none.
-
-### phase-81/01-phone — done (6cb8c21)
-- What exists: a `max-width:600px` rule in playground/index.html (wrapping header/footer, picture first, page scrolls, drop note hidden); `white-space:nowrap` on buttons and footer items; `tools/playground-still.mjs --phone` (iPhone 13: controls on screen, no sideways scroll, picture first; saves out/playground-phone.png).
-- Looked at the phone still: all controls reachable. Desktop layout unchanged (check green). Left: none.
