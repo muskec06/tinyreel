@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.134.0 — 2026-12-18 (Words that take turns)
 - `words id 8s..24s "new moon,crescent,full moon"`: one text shows each word in turn, rolling up at its turn (0.2 s), the last at the span's end, like `count` with words. moon-phases uses it for its label (1,347 → 1,129 tokens; bench 1,318 → 1,100).
 
 ## 0.133.0 — 2026-12-18 (Moon phases)

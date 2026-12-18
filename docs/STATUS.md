@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-133/02-phase133-gate](steps/phase-133/02-phase133-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132
+**Next step:** [phase-134/01-guide-room](steps/phase-134/01-guide-room.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133
 
 ## Phases
 
@@ -142,21 +142,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 130 | Money over time | 2 | done |
 | 131 | Stacked bars | 2 | done |
 | 132 | Moon phases | 2 | done |
-| 133 | Words that take turns | 2 | active |
-
-## Phase 132 — Moon phases
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-moon-phases](steps/phase-132/01-moon-phases.md) | done | 8a24d35 |
-| [02-phase132-gate](steps/phase-132/02-phase132-gate.md) | done | 96f94ce |
+| 133 | Words that take turns | 2 | done |
+| 134 | Room in the guide | 2 | active |
 
 ## Phase 133 — Words that take turns
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-words-take-turns](steps/phase-133/01-words-take-turns.md) | done | ab15361 |
-| [02-phase133-gate](steps/phase-133/02-phase133-gate.md) | pending | |
+| [02-phase133-gate](steps/phase-133/02-phase133-gate.md) | done | HASH |
+
+## Phase 134 — Room in the guide
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-guide-room](steps/phase-134/01-guide-room.md) | pending | |
+| [02-phase134-gate](steps/phase-134/02-phase134-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -168,6 +169,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-133/02-phase133-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-133.md, 0.134.0, phase-134 step files (fit words and stacked bars into the guide, measured live; gate).
+- Next step will use: ai/SYSTEM_PROMPT.md, tools/eval.mjs --live (tag v18), evals/prompts-*.jsonl, evals/NOTES.md, bench/EVAL.md. Left: none.
+
 ### phase-133/01-words-take-turns — done (ab15361)
 - What exists: `words id 8s..24s "a,b,c"` (D-117): one text shows each word in turn, a 0.2 s roll at each turn, the last at the span end; shares count's clipped stack (one count or words per text); compile test; LANGUAGE.md `### words` with still.
 - moon-phases rewritten: 9 label texts and 16 fades → 1 text and 1 line; 1,347 → 1,129 tokens (bench 1,318 → 1,100); stills 26 match.
@@ -177,9 +182,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-132/02-phase132-gate — done (96f94ce)
 - What exists: report docs/reports/2026-12-18-phase-132.md, 0.133.0, phase-133 step files (one line for words that take turns in a text; gate).
 - Next step will use: motionCss and the `count` case in src/compile.js (texts it makes), src/parse.js motion list, `### count` in docs/LANGUAGE.md, examples/moon-phases.reel. Left: none.
-
-### phase-132/01-moon-phases — done (8a24d35)
-- What exists: examples/moon-phases.reel (30 s, 1,318 tokens vs 7,051 for its SVG + CSS, 304 KB): sunlight from the left, the Moon orbits the Earth (`spin moon … -360 origin=200,180`) with its lit half in it (`in=moon`) spun back `360` about the Moon's centre, so the lit half always faces the Sun; on the right eight phases as paths and texts taking turns; gallery row, bench, stills (26).
-- Hard with today's language: each phase is its own path and its own label with two fades (14 shapes, 32 fade lines); a shape whose path changes over time (or a lit fraction of a circle) would make it a few lines. The counter-spin trick worked first time.
-- Bench total sixteen scenes 12,679 vs 74,552 (5.9×); readme-numbers words up to twenty.
-- Next step will use: phase-132/02 gate (0.133.0).
