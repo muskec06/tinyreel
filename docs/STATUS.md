@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-121/02-phase121-gate](steps/phase-121/02-phase121-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120
+**Next step:** [phase-122/01-binary-search](steps/phase-122/01-binary-search.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121
 
 ## Phases
 
@@ -130,21 +130,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 118 | Long videos at phone speed | 3 | done |
 | 119 | First play on a slow CPU | 3 | done |
 | 120 | Warm when idle | 2 | done |
-| 121 | A click during the warm-up | 2 | active |
-
-## Phase 120 — Warm when idle
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-idle-warm](steps/phase-120/01-idle-warm.md) | done | 7060f44 |
-| [02-phase120-gate](steps/phase-120/02-phase120-gate.md) | done | 0bfc7a4 |
+| 121 | A click during the warm-up | 2 | done |
+| 122 | An algorithm explainer | 2 | active |
 
 ## Phase 121 — A click during the warm-up
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cold-click](steps/phase-121/01-cold-click.md) | done | 33fdea1 |
-| [02-phase121-gate](steps/phase-121/02-phase121-gate.md) | pending | |
+| [02-phase121-gate](steps/phase-121/02-phase121-gate.md) | done | HASH |
+
+## Phase 122 — An algorithm explainer
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-binary-search](steps/phase-122/01-binary-search.md) | pending | |
+| [02-phase122-gate](steps/phase-122/02-phase122-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -156,6 +157,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-121/02-phase121-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-121.md, 0.122.0, phase-122 step files (binary search explainer for the gallery; gate).
+- Next step will use: ai/SYSTEM_PROMPT.md (the language), examples/*.reel, tools/build-gallery.mjs, tools/stills-check.mjs. Left: none.
+
 ### phase-121/01-cold-click — done (33fdea1)
 - What exists: `long-check --slow` has a *cold* column (a click as soon as the player is ready, median of 3): 0.4–0.7 s at a quarter core; warmed clicks 10–50 ms (bench/PHONE.md).
 - Tried: warm-up at once instead of on idle: cold 0.46–0.76 s, no gain; reverted (D-109). The wait is the worker's cold start and first decode.
@@ -165,10 +170,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-120/02-phase120-gate — done (0bfc7a4)
 - What exists: report docs/reports/2026-12-18-phase-120.md, 0.121.0, phase-121 step files (a click during the warm-up; gate).
 - Next step will use: tools/long-check.mjs --slow (a cold click column), src/runtime.js warm-up. Left: none.
-
-### phase-120/01-idle-warm — done (7060f44)
-- What exists: the player warms its worker (first 1 s part) once the file is in, the video is on screen and the page is idle; the whole mix is asked for only on play (D-108). Test "an idle page on screen warms its worker before any input".
-- Numbers: quarter core click to sound 0.8–1.0 s → 12–60 ms, all 4 lengths pass (bench/PHONE.md); 1× click 3 ms; never-played page: worker ~50 ms CPU, heap 1.7 → 2.2 MB at 10 min (whole mix on warm-up was 1.6 s, 53 MB, so it waits for a play); slow-check 0 fail.
-- Also: a short sound (the whole mix as near as a part) starts no worker on warm-up (askPart checked that after making one); many-check now checks that only a video with a long sound works before it is touched.
-- Run: `node tools/long-check.mjs --slow --write` · Decision: D-108 · Open: a click before the warm-up ends still waits as in phase 119.
-- Next step will use: phase-120/02 gate (0.121.0). Left: none.

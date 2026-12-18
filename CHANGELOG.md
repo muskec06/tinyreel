@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.122.0 — 2026-12-18 (A click during the warm-up)
 - `node tools/long-check.mjs --slow` also times a click as soon as the player is ready (*cold* in bench/PHONE.md): 0.4–0.7 s at a quarter core, against 10–50 ms once the player has warmed up.
 
 ## 0.121.0 — 2026-12-18 (Warm when idle)
