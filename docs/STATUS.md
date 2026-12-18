@@ -130,7 +130,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-load-stats](steps/phase-113/01-load-stats.md) | done | f16a9d1 |
-| [02-phase113-gate](steps/phase-113/02-phase113-gate.md) | done | HASH |
+| [02-phase113-gate](steps/phase-113/02-phase113-gate.md) | done | f94ee06 |
 
 ## Phase 114 — Long sounds in parts
 
@@ -149,7 +149,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-113/02-phase113-gate — done (HASH)
+### phase-113/02-phase113-gate — done (f94ee06)
 - What exists: report docs/reports/2026-12-18-phase-113.md, 0.114.0, phase-114 step files (long sound lines in 15 s parts; gate).
 - Next step will use: src/compile.js sound tracks and sameOnce, src/codeaudio.js encodeTrack, tools/long-check.mjs. Left: none.
 
