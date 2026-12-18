@@ -230,7 +230,7 @@ color b 0.5s..1s #38bdf8>#facc15 prop=stroke
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcyxDsIgFEbhvU_xJ6yGXKgFHPBdCr1VIikEmujjO2gHE-fz5TTmjFHTSzmC7gg3L4iV1Qa19J2bJ2mnIaYWM2OGUnS6EEaDNeXsxejCsrqjB-jfvpWN0fdWHnxYPNOy370ZYsmlYQbJqUupOr7gKtaz1eEA4R-YY1QTaivVf-7DGw)
 
 ### pulse
-`pulse id 1s..5s period=1 min=0.2`: blinks between full and `min` opacity.
+`pulse id 1s..5s period=1 min=0.2`: dips from full to `min` opacity and back, once a period (stretched to fit the span); full before and after it.
 
 ```reel
 reel 320x180 3s bg=#0e1726 poster=0.5

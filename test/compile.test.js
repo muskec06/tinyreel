@@ -504,3 +504,9 @@ test('a long drums line is written in equal parts that add up to the whole line 
   assert.equal((short.svg.match(/<track\b/g) || []).length, 1, 'a line of 8 s or less stays one track');
   assert.equal(short.svg, (await compile('reel 320x180 6s\ndrums 0s..6s "khsh" bpm=110', { voice: null, wholeLines: true })).svg);
 });
+
+test('pulse rests at full opacity before and after its span; whole dips to min fill it (phase 129)', async () => {
+  const { svg } = await compileRaw('reel 320x180 4s\nrect r 0,0 10x10\npulse r 1s..2.5s period=1 min=0.3', { voice: null });
+  const k = /@keyframes \w+\{([^\n]*opacity[^\n]*)\}/.exec(svg)[1];
+  assert.equal(k, '0%{opacity:1}25.000%{opacity:1}34.375%{opacity:0.3}43.750%{opacity:1}53.125%{opacity:0.3}62.500%{opacity:1}100%{opacity:1}');
+});

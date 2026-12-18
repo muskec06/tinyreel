@@ -348,7 +348,9 @@ function motionCss(m, name, D, obj = {}) {
     case 'pulse': {
       const [t0, t1] = span(a[0], ln), p = num(kw.period ?? 1, ln), lo = kw.min ?? 0.2, pts = [];
       if (!(p >= 0.05)) throw new Error(`line ${ln}: pulse period must be at least 0.05s, e.g. period=0.8s`);
-      for (let t = t0; t < t1 - 1e-6; t += p) pts.push([t, lo], [Math.min(t + p * 0.35, t1), 1], [Math.min(t + p, t1), lo]);
+      // at rest (full) before and after the span; whole dips to min and back, the period stretched to fit the span
+      const n = Math.max(1, Math.round((t1 - t0) / p)), q = (t1 - t0) / n;
+      if (t1 > t0) for (let k = 0; k < n; k++) pts.push(...(k ? [] : [[t0, 1]]), [t0 + q * (k + 0.5), lo], [t0 + q * (k + 1), 1]);
       if (!pts.length) throw new Error(`line ${ln}: pulse needs a span that lasts, e.g. ${t0}s..${+(t0 + 2).toFixed(3)}s`);
       return { wrap: true, css: kf(name, 'opacity', pts, D) };
     }

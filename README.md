@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.7× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.6× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -125,18 +125,18 @@ What a model has to write for the same scene. The right column is the compiler's
 | agent-edit | 856 | 4,030 | 4.7× | 175.2 KB |
 | app-tap | 764 | 2,080 | 2.7× | 117.4 KB |
 | binary-search (30 s, parts, `sub=words`) | 906 | 9,290 | 10.3× | 425.0 KB |
-| countdown | 452 | 2,422 | 5.4× | 82.8 KB |
+| countdown | 452 | 2,394 | 5.3× | 82.8 KB |
 | data-story | 431 | 2,722 | 6.3× | 131.9 KB |
-| git-branch (21 s, parts, `sub=words`) | 827 | 5,795 | 7.0× | 323.5 KB |
-| greeting | 371 | 1,254 | 3.4× | 97.8 KB |
-| hello | 579 | 2,058 | 3.6× | 159.9 KB |
-| jingle | 679 | 2,260 | 3.3× | 108.7 KB |
-| ohms-law | 746 | 2,668 | 3.6× | 147.5 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,564 | 8.8× | 557.2 KB |
+| git-branch (21 s, parts, `sub=words`) | 827 | 5,756 | 7.0× | 323.4 KB |
+| greeting | 371 | 1,175 | 3.2× | 97.6 KB |
+| hello | 579 | 1,848 | 3.2× | 159.5 KB |
+| jingle | 679 | 2,024 | 3.0× | 108.3 KB |
+| ohms-law | 746 | 2,518 | 3.4× | 147.2 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,536 | 8.8× | 557.2 KB |
 | pythagoras (29 s, `sub=words`) | 1,084 | 6,760 | 6.2× | 493.3 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
-| sound-check | 819 | 2,785 | 3.4× | 151.5 KB |
-| **total** | **10,564** | **60,073** | **5.7×** | |
+| sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
+| **total** | **10,564** | **59,093** | **5.6×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

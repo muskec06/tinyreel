@@ -8,17 +8,17 @@ Regenerate with `npm run bench`.
 | agent-edit.reel | 856 | 4030 | 4.7× | 175.2 KB |
 | app-tap.reel | 764 | 2080 | 2.7× | 117.4 KB |
 | binary-search.reel | 906 | 9290 | 10.3× | 425.0 KB |
-| countdown.reel | 452 | 2422 | 5.4× | 82.8 KB |
+| countdown.reel | 452 | 2394 | 5.3× | 82.8 KB |
 | data-story.reel | 431 | 2722 | 6.3× | 131.9 KB |
-| git-branch.reel | 827 | 5795 | 7.0× | 323.5 KB |
-| greeting.reel | 371 | 1254 | 3.4× | 97.8 KB |
-| hello.reel | 579 | 2058 | 3.6× | 159.9 KB |
-| jingle.reel | 679 | 2260 | 3.3× | 108.7 KB |
-| ohms-law.reel | 746 | 2668 | 3.6× | 147.5 KB |
-| passwords.reel | 1536 | 13564 | 8.8× | 557.2 KB |
+| git-branch.reel | 827 | 5756 | 7.0× | 323.4 KB |
+| greeting.reel | 371 | 1175 | 3.2× | 97.6 KB |
+| hello.reel | 579 | 1848 | 3.2× | 159.5 KB |
+| jingle.reel | 679 | 2024 | 3.0× | 108.3 KB |
+| ohms-law.reel | 746 | 2518 | 3.4× | 147.2 KB |
+| passwords.reel | 1536 | 13536 | 8.8× | 557.2 KB |
 | pythagoras.reel | 1084 | 6760 | 6.2× | 493.3 KB |
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
-| sound-check.reel | 819 | 2785 | 3.4× | 151.5 KB |
-| **total** | **10564** | **60073** | **5.7×** | |
+| sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
+| **total** | **10564** | **59093** | **5.6×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

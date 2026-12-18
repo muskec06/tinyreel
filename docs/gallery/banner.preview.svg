@@ -1,130 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="system-ui, sans-serif" data-duration="7" data-poster="3.6" id="reuqoc" role="img" aria-labelledby="reuqoc_title">
-<title id="reuqoc_title">tinyreel</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="system-ui, sans-serif" data-duration="7" data-poster="3.6" id="r14ngd" role="img" aria-labelledby="r14ngd_title">
+<title id="r14ngd_title">tinyreel</title>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>#reuqoc .a{animation-duration:7s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
-@media (prefers-reduced-motion:reduce){#reuqoc .a{animation-play-state:paused;animation-delay:-3.6s}}
-@keyframes reuqock0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
-@keyframes reuqock1{0%{transform:translate(0px,20px)}0.000%{transform:translate(0px,20px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.000%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
-@keyframes reuqock2{0%{opacity:0}5.714%{opacity:0}14.286%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
-@keyframes reuqock3{0%{opacity:0}11.429%{opacity:0}20.000%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
-@keyframes reuqock4{0%{transform:scale(0)}4.286%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes reuqock5{0%{transform:scale(0)}7.143%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}12.857%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes reuqock6{0%{transform:scale(0)}10.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}15.714%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes reuqock7{0%{transform:scale(0)}12.857%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.571%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes reuqock8{0%{transform:rotate(0deg)}17.143%{transform:rotate(0deg)}34.286%{transform:rotate(90deg)}100%{transform:rotate(90deg)}}
-@keyframes reuqock9{0%{transform:translate(0px,0px)}17.143%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}34.286%{transform:translate(0px,-30px)}100%{transform:translate(0px,-30px)}}
-@keyframes reuqock10{0%{fill:#c792ea}20.000%{fill:#c792ea}22.857%{fill:#82aaff}100%{fill:#82aaff}}
-@keyframes reuqock11{0%{transform:scale(1)}34.286%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}40.000%{transform:scale(0)}100%{transform:scale(0)}}
-@keyframes reuqock12{0%{transform:scale(1)}35.714%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}41.429%{transform:scale(0)}100%{transform:scale(0)}}
-@keyframes reuqock13{0%{transform:scale(1)}37.143%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}42.857%{transform:scale(0)}100%{transform:scale(0)}}
-@keyframes reuqock14{0%{transform:scale(1)}38.571%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}44.286%{transform:scale(0)}100%{transform:scale(0)}}
-@keyframes reuqock15{0%{transform:scale(1,0)}37.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}42.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock16{0%{transform:scale(1,0)}37.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}42.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock17{0%{transform:scale(1,0)}38.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock18{0%{transform:scale(1,0)}38.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock19{0%{transform:scale(1,0)}38.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock20{0%{transform:scale(1,0)}39.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}44.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock21{0%{transform:scale(1,0)}39.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}44.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock22{0%{transform:scale(1,0)}40.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}45.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock23{0%{transform:scale(1,0)}40.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}45.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock24{0%{transform:scale(1,0)}41.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock25{0%{transform:scale(1,0)}41.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock26{0%{transform:scale(1,0)}41.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock27{0%{transform:scale(1,0)}42.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}47.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock28{0%{transform:scale(1,0)}42.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}47.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock29{0%{transform:scale(1,0)}43.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}48.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock30{0%{transform:scale(1,0)}43.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}48.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock31{0%{transform:scale(1,0)}44.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock32{0%{transform:scale(1,0)}44.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock33{0%{transform:scale(1,0)}44.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock34{0%{transform:scale(1,0)}45.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock35{0%{transform:scale(1,0)}45.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock36{0%{transform:scale(1,0)}46.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}51.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock37{0%{transform:scale(1,0)}46.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}51.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock38{0%{transform:scale(1,0)}47.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock39{0%{transform:scale(1,0)}47.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock40{0%{transform:scale(1,0)}47.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock41{0%{transform:scale(1,0)}48.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}53.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock42{0%{transform:scale(1,0)}48.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}53.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock43{0%{transform:scale(1,0)}49.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}54.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock44{0%{transform:scale(1,0)}49.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}54.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock45{0%{transform:scale(1,0)}50.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}55.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock46{0%{transform:scale(1,0)}50.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}55.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
-@keyframes reuqock47{0%{opacity:0.5}45.714%{opacity:0.5}48.714%{opacity:1}54.286%{opacity:0.5}54.286%{opacity:0.5}57.286%{opacity:1}62.857%{opacity:0.5}62.857%{opacity:0.5}65.857%{opacity:1}71.429%{opacity:0.5}71.429%{opacity:0.5}74.429%{opacity:1}80.000%{opacity:0.5}80.000%{opacity:0.5}83.000%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
-@keyframes reuqock48{0%{opacity:0.5}45.714%{opacity:0.5}48.714%{opacity:1}54.286%{opacity:0.5}54.286%{opacity:0.5}57.286%{opacity:1}62.857%{opacity:0.5}62.857%{opacity:0.5}65.857%{opacity:1}71.429%{opacity:0.5}71.429%{opacity:0.5}74.429%{opacity:1}80.000%{opacity:0.5}80.000%{opacity:0.5}83.000%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
-@keyframes reuqock49{0%{opacity:0.5}48.571%{opacity:0.5}51.571%{opacity:1}57.143%{opacity:0.5}57.143%{opacity:0.5}60.143%{opacity:1}65.714%{opacity:0.5}65.714%{opacity:0.5}68.714%{opacity:1}74.286%{opacity:0.5}74.286%{opacity:0.5}77.286%{opacity:1}82.857%{opacity:0.5}82.857%{opacity:0.5}85.857%{opacity:1}88.571%{opacity:0.5}100%{opacity:0.5}}
-@keyframes reuqock53{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock54{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock55{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock56{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock57{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock58{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock59{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock60{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock61{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock62{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock63{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock64{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock65{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock66{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock67{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock68{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock69{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock70{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock71{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock72{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock73{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock74{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock75{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock76{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock77{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock78{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock79{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock80{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock81{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock82{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock83{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
-@keyframes reuqock84{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}</style>
+<style>#r14ngd .a{animation-duration:7s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#r14ngd .a{animation-play-state:paused;animation-delay:-3.6s}}
+@keyframes r14ngdk0{0%{opacity:0}0.000%{opacity:0}8.571%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk1{0%{transform:translate(0px,20px)}0.000%{transform:translate(0px,20px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10.000%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+@keyframes r14ngdk2{0%{opacity:0}5.714%{opacity:0}14.286%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk3{0%{opacity:0}11.429%{opacity:0}20.000%{opacity:1}91.429%{opacity:1}100.000%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk4{0%{transform:scale(0)}4.286%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}10.000%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r14ngdk5{0%{transform:scale(0)}7.143%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}12.857%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r14ngdk6{0%{transform:scale(0)}10.000%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}15.714%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r14ngdk7{0%{transform:scale(0)}12.857%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}18.571%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r14ngdk8{0%{transform:rotate(0deg)}17.143%{transform:rotate(0deg)}34.286%{transform:rotate(90deg)}100%{transform:rotate(90deg)}}
+@keyframes r14ngdk9{0%{transform:translate(0px,0px)}17.143%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}34.286%{transform:translate(0px,-30px)}100%{transform:translate(0px,-30px)}}
+@keyframes r14ngdk10{0%{fill:#c792ea}20.000%{fill:#c792ea}22.857%{fill:#82aaff}100%{fill:#82aaff}}
+@keyframes r14ngdk11{0%{transform:scale(1)}34.286%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}40.000%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes r14ngdk12{0%{transform:scale(1)}35.714%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}41.429%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes r14ngdk13{0%{transform:scale(1)}37.143%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}42.857%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes r14ngdk14{0%{transform:scale(1)}38.571%{transform:scale(1);animation-timing-function:cubic-bezier(.55,0,.9,.3)}44.286%{transform:scale(0)}100%{transform:scale(0)}}
+@keyframes r14ngdk15{0%{transform:scale(1,0)}37.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}42.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk16{0%{transform:scale(1,0)}37.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}42.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk17{0%{transform:scale(1,0)}38.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk18{0%{transform:scale(1,0)}38.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk19{0%{transform:scale(1,0)}38.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}43.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk20{0%{transform:scale(1,0)}39.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}44.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk21{0%{transform:scale(1,0)}39.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}44.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk22{0%{transform:scale(1,0)}40.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}45.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk23{0%{transform:scale(1,0)}40.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}45.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk24{0%{transform:scale(1,0)}41.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk25{0%{transform:scale(1,0)}41.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk26{0%{transform:scale(1,0)}41.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk27{0%{transform:scale(1,0)}42.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}47.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk28{0%{transform:scale(1,0)}42.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}47.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk29{0%{transform:scale(1,0)}43.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}48.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk30{0%{transform:scale(1,0)}43.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}48.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk31{0%{transform:scale(1,0)}44.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk32{0%{transform:scale(1,0)}44.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk33{0%{transform:scale(1,0)}44.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}49.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk34{0%{transform:scale(1,0)}45.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk35{0%{transform:scale(1,0)}45.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk36{0%{transform:scale(1,0)}46.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}51.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk37{0%{transform:scale(1,0)}46.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}51.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk38{0%{transform:scale(1,0)}47.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk39{0%{transform:scale(1,0)}47.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk40{0%{transform:scale(1,0)}47.857%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.857%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk41{0%{transform:scale(1,0)}48.286%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}53.286%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk42{0%{transform:scale(1,0)}48.714%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}53.714%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk43{0%{transform:scale(1,0)}49.143%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}54.143%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk44{0%{transform:scale(1,0)}49.571%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}54.571%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk45{0%{transform:scale(1,0)}50.000%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}55.000%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk46{0%{transform:scale(1,0)}50.429%{transform:scale(1,0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}55.429%{transform:scale(1,1)}100%{transform:scale(1,1)}}
+@keyframes r14ngdk47{0%{opacity:1}45.714%{opacity:1}50.000%{opacity:0.5}54.286%{opacity:1}58.571%{opacity:0.5}62.857%{opacity:1}67.143%{opacity:0.5}71.429%{opacity:1}75.714%{opacity:0.5}80.000%{opacity:1}84.286%{opacity:0.5}88.571%{opacity:1}100%{opacity:1}}
+@keyframes r14ngdk48{0%{opacity:1}45.714%{opacity:1}50.000%{opacity:0.5}54.286%{opacity:1}58.571%{opacity:0.5}62.857%{opacity:1}67.143%{opacity:0.5}71.429%{opacity:1}75.714%{opacity:0.5}80.000%{opacity:1}84.286%{opacity:0.5}88.571%{opacity:1}100%{opacity:1}}
+@keyframes r14ngdk49{0%{opacity:1}48.571%{opacity:1}52.571%{opacity:0.5}56.571%{opacity:1}60.571%{opacity:0.5}64.571%{opacity:1}68.571%{opacity:0.5}72.571%{opacity:1}76.571%{opacity:0.5}80.571%{opacity:1}84.571%{opacity:0.5}88.571%{opacity:1}100%{opacity:1}}
+@keyframes r14ngdk53{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk54{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk55{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk56{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk57{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk58{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk59{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk60{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk61{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk62{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk63{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk64{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk65{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk66{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk67{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk68{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk69{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk70{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk71{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk72{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk73{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk74{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk75{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk76{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk77{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk78{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk79{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk80{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk81{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk82{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk83{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+@keyframes r14ngdk84{0%{opacity:1}88.571%{opacity:1}97.143%{opacity:0}100%{opacity:0}}</style>
 <rect width="1280" height="400" fill="#0b111d"/>
-<g id="logo"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock1"><text x="96" y="190" text-anchor="start" font-size="86" font-weight="700" fill="#e8eef7">tinyreel</text></g></g></g>
-<g id="tag"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock2"><text x="100" y="240" text-anchor="start" font-size="24" font-weight="400" fill="#8fa3bf">picture · motion · words · sound — one SVG</text></g></g>
-<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock3"><text x="100" y="282" text-anchor="start" font-size="18" font-weight="400" fill="#3cff9a">written by AI in a few hundred tokens</text></g></g>
-<g id="sq"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock11"><rect x="700" y="150" width="90" height="90" rx="14" fill="#2b6cff"/></g></g></g></g>
-<g id="ci"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock12"><circle cx="870" cy="195" r="46" fill="#ff8a3d"/></g></g></g></g>
-<g id="tr"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock13"><polygon points="966,240 1014,150 1062,240" fill="#c792ea" class="a" style="animation-name:reuqock10"/></g></g></g>
-<g id="aa"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock14"><text x="1150" y="222" text-anchor="middle" font-size="56" font-weight="700" fill="#3cff9a">Aa</text></g></g></g>
-<g id="b0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock53"><rect x="680" y="191" width="10" height="18" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock54"><rect x="697" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock55"><rect x="714" y="172" width="10" height="56" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock18"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock56"><rect x="731" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock19"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock57"><rect x="748" y="170" width="10" height="60" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock20"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock58"><rect x="765" y="175" width="10" height="50" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock21"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock59"><rect x="782" y="186" width="10" height="28" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock22"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock60"><rect x="799" y="165" width="10" height="70" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock23"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock61"><rect x="816" y="147" width="10" height="106" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock24"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock62"><rect x="833" y="148" width="10" height="105" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock25"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock63"><rect x="850" y="154" width="10" height="93" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock26"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock64"><rect x="867" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b12"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock27"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock65"><rect x="884" y="174" width="10" height="53" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b13"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock28"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock66"><rect x="901" y="144" width="10" height="112" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b14"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock29"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock49"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock67"><rect x="918" y="126" width="10" height="148" rx="5" fill="#3cff9a"/></g></g></g></g>
-<g id="b15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock30"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock47"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock68"><rect x="935" y="136" width="10" height="129" rx="5" fill="#3cff9a"/></g></g></g></g>
-<g id="b16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock31"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock48"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock69"><rect x="952" y="153" width="10" height="94" rx="5" fill="#3cff9a"/></g></g></g></g>
-<g id="b17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock32"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock70"><rect x="969" y="181" width="10" height="39" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b18"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock33"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock71"><rect x="986" y="166" width="10" height="69" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b19"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock34"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock72"><rect x="1003" y="143" width="10" height="114" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b20"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock35"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock73"><rect x="1020" y="136" width="10" height="128" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b21"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock36"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock74"><rect x="1037" y="153" width="10" height="94" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b22"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock37"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock75"><rect x="1054" y="170" width="10" height="60" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b23"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock38"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock76"><rect x="1071" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b24"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock39"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock77"><rect x="1088" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b25"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock40"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock78"><rect x="1105" y="164" width="10" height="73" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b26"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock41"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock79"><rect x="1122" y="163" width="10" height="74" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b27"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock42"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock80"><rect x="1139" y="177" width="10" height="46" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b28"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock43"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock81"><rect x="1156" y="184" width="10" height="33" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b29"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock44"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock82"><rect x="1173" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b30"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock45"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock83"><rect x="1190" y="185" width="10" height="31" rx="5" fill="#3cff9a"/></g></g></g>
-<g id="b31"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock46"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:reuqock84"><rect x="1207" y="181" width="10" height="38" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="logo"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk1"><text x="96" y="190" text-anchor="start" font-size="86" font-weight="700" fill="#e8eef7">tinyreel</text></g></g></g>
+<g id="tag"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk2"><text x="100" y="240" text-anchor="start" font-size="24" font-weight="400" fill="#8fa3bf">picture · motion · words · sound — one SVG</text></g></g>
+<g id="sub"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk3"><text x="100" y="282" text-anchor="start" font-size="18" font-weight="400" fill="#3cff9a">written by AI in a few hundred tokens</text></g></g>
+<g id="sq"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk11"><rect x="700" y="150" width="90" height="90" rx="14" fill="#2b6cff"/></g></g></g></g>
+<g id="ci"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk12"><circle cx="870" cy="195" r="46" fill="#ff8a3d"/></g></g></g></g>
+<g id="tr"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk13"><polygon points="966,240 1014,150 1062,240" fill="#c792ea" class="a" style="animation-name:r14ngdk10"/></g></g></g>
+<g id="aa"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk14"><text x="1150" y="222" text-anchor="middle" font-size="56" font-weight="700" fill="#3cff9a">Aa</text></g></g></g>
+<g id="b0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk53"><rect x="680" y="191" width="10" height="18" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk54"><rect x="697" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk55"><rect x="714" y="172" width="10" height="56" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk18"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk56"><rect x="731" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk19"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk57"><rect x="748" y="170" width="10" height="60" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk20"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk58"><rect x="765" y="175" width="10" height="50" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk21"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk59"><rect x="782" y="186" width="10" height="28" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk22"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk60"><rect x="799" y="165" width="10" height="70" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk23"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk61"><rect x="816" y="147" width="10" height="106" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk24"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk62"><rect x="833" y="148" width="10" height="105" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk25"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk63"><rect x="850" y="154" width="10" height="93" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk26"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk64"><rect x="867" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b12"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk27"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk65"><rect x="884" y="174" width="10" height="53" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b13"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk28"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk66"><rect x="901" y="144" width="10" height="112" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b14"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk29"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk49"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk67"><rect x="918" y="126" width="10" height="148" rx="5" fill="#3cff9a"/></g></g></g></g>
+<g id="b15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk30"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk47"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk68"><rect x="935" y="136" width="10" height="129" rx="5" fill="#3cff9a"/></g></g></g></g>
+<g id="b16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk31"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk48"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk69"><rect x="952" y="153" width="10" height="94" rx="5" fill="#3cff9a"/></g></g></g></g>
+<g id="b17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk32"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk70"><rect x="969" y="181" width="10" height="39" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b18"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk33"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk71"><rect x="986" y="166" width="10" height="69" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b19"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk34"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk72"><rect x="1003" y="143" width="10" height="114" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b20"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk35"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk73"><rect x="1020" y="136" width="10" height="128" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b21"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk36"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk74"><rect x="1037" y="153" width="10" height="94" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b22"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk37"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk75"><rect x="1054" y="170" width="10" height="60" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b23"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk38"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk76"><rect x="1071" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b24"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk39"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk77"><rect x="1088" y="173" width="10" height="54" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b25"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk40"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk78"><rect x="1105" y="164" width="10" height="73" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b26"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk41"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk79"><rect x="1122" y="163" width="10" height="74" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b27"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk42"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk80"><rect x="1139" y="177" width="10" height="46" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b28"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk43"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk81"><rect x="1156" y="184" width="10" height="33" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b29"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk44"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk82"><rect x="1173" y="182" width="10" height="36" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b30"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk45"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk83"><rect x="1190" y="185" width="10" height="31" rx="5" fill="#3cff9a"/></g></g></g>
+<g id="b31"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk46"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r14ngdk84"><rect x="1207" y="181" width="10" height="38" rx="5" fill="#3cff9a"/></g></g></g>
 
 
 </svg>
