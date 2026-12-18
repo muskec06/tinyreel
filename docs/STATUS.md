@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-131/02-phase131-gate](steps/phase-131/02-phase131-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130
+**Next step:** [phase-132/01-moon-phases](steps/phase-132/01-moon-phases.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131
 
 ## Phases
 
@@ -140,21 +140,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 128 | A geometry proof | 2 | done |
 | 129 | Pulse at rest | 2 | done |
 | 130 | Money over time | 2 | done |
-| 131 | Stacked bars | 2 | active |
-
-## Phase 130 — Money over time
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-compound-interest](steps/phase-130/01-compound-interest.md) | done | 52dc8f7 |
-| [02-phase130-gate](steps/phase-130/02-phase130-gate.md) | done | 92d1950 |
+| 131 | Stacked bars | 2 | done |
+| 132 | Moon phases | 2 | active |
 
 ## Phase 131 — Stacked bars
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-stacked-bars](steps/phase-131/01-stacked-bars.md) | done | d79f9f8 |
-| [02-phase131-gate](steps/phase-131/02-phase131-gate.md) | pending | |
+| [02-phase131-gate](steps/phase-131/02-phase131-gate.md) | done | HASH |
+
+## Phase 132 — Moon phases
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-moon-phases](steps/phase-132/01-moon-phases.md) | pending | |
+| [02-phase132-gate](steps/phase-132/02-phase132-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -166,6 +167,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-131/02-phase131-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-131.md, 0.132.0, phase-132 step files (a moon-phases science explainer; gate).
+- Next step will use: `spin … origin=`, `path`, `fade`/`show`/`hide` in docs/LANGUAGE.md; examples/pythagoras.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
+
 ### phase-131/01-stacked-bars — done (d79f9f8)
 - What exists: `chart … bars 3/1,2/2 fill=#a,#b` stacks parts on one scale (ids `id-1`, `id-1b`…, each part's foot on the one below; total shown) (D-116); parse test; LANGUAGE.md paragraph and still `chart-stack`.
 - compound-interest rewritten with one chart line: 1,018 → 810 tokens (bench 935 → 778), parts now grow layer by layer as the voice names them; old charts byte-identical, stills 25 match.
@@ -175,9 +180,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-130/02-phase130-gate — done (92d1950)
 - What exists: report docs/reports/2026-12-18-phase-130.md, 0.131.0, phase-131 step files (stacked bars in one chart line; gate).
 - Next step will use: chartParts in src/parse.js, `### chart` in docs/LANGUAGE.md, examples/compound-interest.reel, tools/language-stills.mjs. Left: none.
-
-### phase-130/01-compound-interest — done (52dc8f7)
-- What exists: examples/compound-interest.reel (24 s, 935 tokens vs 9,321 for its SVG + CSS, 391 KB): bars for years 0, 5 … 30 of 1,000 at 7 %: 1,000 1,403 1,967 2,759 3,870 5,427 7,612 (1000 × 1.07^n), simple 1,000 … 3,100 (1000 × (1 + 0.07 n)); gallery cell beside pythagoras, bench, stills (25).
-- Hard with today's language: no stacked bars (three `chart`s with computed heights 240, 101.38, 48.96 on one base: each scales to its own max); `count` once per text (a running total that follows the bars needs one count per segment), so values sit on the bars instead.
-- pythagoras: `pulse ec` back (26 s..28 s). Bench total fifteen scenes 11,518 vs 68,527 (5.9×).
-- Next step will use: phase-130/02 gate (0.131.0); stacked bars or `max=` for charts is a candidate for phase 131.
