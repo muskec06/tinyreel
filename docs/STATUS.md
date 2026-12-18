@@ -104,7 +104,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-start-time](steps/phase-86/01-start-time.md) | done | 3bcacf2 |
 | [02-start-sooner](steps/phase-86/02-start-sooner.md) | done | 3891d62 |
-| [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | done | HASH |
+| [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | done | 1b3c042 |
 
 ## Phase 87 — Build from a file over MCP
 
@@ -123,7 +123,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-86/03-phase86-gate — done (HASH)
+### phase-86/03-phase86-gate — done (1b3c042)
 - What exists: report docs/reports/2026-12-18-phase-86.md, 0.87.0, phase-87 step files (build from a file over MCP; gate).
 - Next step will use: bin/tinyreel-mcp.js, test/mcp.test.js, AGENTS.md, evals/ agent transcripts, bench/EDIT.md. Left: none.
 
