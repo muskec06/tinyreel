@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.95.0 — 2026-12-18 (A neural voice without settings)
 - A neural voice without settings: with no `TINYREEL_PIPER_MODEL`, the CLI and the MCP server use a Piper voice (an .onnx with its .onnx.json) from `$TINYREEL_VOICES`, `$XDG_DATA_HOME/tinyreel/voices` or `~/.local/share/tinyreel/voices`, `en_US` first; other languages come from the same folder. `tinyreel voice` prints the voice a build would use and why. README shows the folder; nothing is downloaded by tinyreel.
 
 ## 0.94.0 — 2026-12-18 (Package check before release)

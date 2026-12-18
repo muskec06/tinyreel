@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-94/02-phase94-gate](steps/phase-94/02-phase94-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93
+**Next step:** [phase-95/01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94
 
 ## Phases
 
@@ -103,21 +103,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 91 | The agent-edit scene shows edits | 2 | done |
 | 92 | An agent demo you can repeat | 2 | done |
 | 93 | Package check before release | 2 | done |
-| 94 | A neural voice without settings | 2 | active |
-
-## Phase 93 — Package check before release
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-pack-check](steps/phase-93/01-pack-check.md) | done | 009a9ec |
-| [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | done | d528ec6 |
+| 94 | A neural voice without settings | 2 | done |
+| 95 | The MCP server under bad input | 2 | active |
 
 ## Phase 94 — A neural voice without settings
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-folder](steps/phase-94/01-voice-folder.md) | done | bb42044 |
-| [02-phase94-gate](steps/phase-94/02-phase94-gate.md) | pending | |
+| [02-phase94-gate](steps/phase-94/02-phase94-gate.md) | done | HASH |
+
+## Phase 95 — The MCP server under bad input
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) | pending | |
+| [02-phase95-gate](steps/phase-95/02-phase95-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -129,6 +130,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-94/02-phase94-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-94.md, 0.95.0, phase-95 step files (MCP fuzz; gate).
+- Next step will use: bin/tinyreel-mcp.js (`callTool`, `handle`, the stdio loop), tools/fuzz.mjs (seeded random), test/mcp.test.js. Left: none.
+
 ### phase-94/01-voice-folder — done (bb42044)
 - What exists: src/node.js `voicesDir`, `findVoice`; `selectVoice` uses a voices-folder model when TINYREEL_PIPER_MODEL is unset (en_US first, .onnx needs its .json) and returns `model` and `why`; `tinyreel voice` prints them.
 - Checked with the real ljspeech model in a temp TINYREEL_VOICES: `voice: piper`, a build used it. Tests in test/voice.test.js (fake files, no model).
@@ -138,8 +143,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-93/02-phase93-gate — done (d528ec6)
 - What exists: report docs/reports/2026-12-18-phase-93.md, 0.94.0, phase-94 step files (Piper voice from a default folder, `tinyreel voice`; gate).
 - Next step will use: src/node.js `selectVoice`/`piperVoice`, bin/tinyreel.js commands, the selectVoice tests. Left: none.
-
-### phase-93/01-pack-check — done (009a9ec)
-- What exists: tools/pack-check.mjs (npm pack → offline install in an empty project → CLI build, `check --fix`, MCP tools/list + reel/edits/file/fix, import scan); bench/PACK.md; in scripts/check.sh (~1 s).
-- Result: 10 of 10 pass; 47 files, 116.8 KB packed, 327.2 KB unpacked; nothing to fix in "files". Release step file numbers updated.
-- Next step will use: phase-93/02 gate. Left: none.
