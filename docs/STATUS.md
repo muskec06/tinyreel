@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-119/02-first-layout](steps/phase-119/02-first-layout.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-119/03-phase119-gate](steps/phase-119/03-phase119-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118
 
 ## Phases
@@ -143,18 +143,24 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cold-worker](steps/phase-119/01-cold-worker.md) | done | 11bbe69 |
-| [02-first-layout](steps/phase-119/02-first-layout.md) | pending | |
+| [02-first-layout](steps/phase-119/02-first-layout.md) | done | HASH |
 | [03-phase119-gate](steps/phase-119/03-phase119-gate.md) | pending | |
 
 ## Tried and rejected
 
-- Wildcard ids `fade q-*`: 0.24 % of answer tokens beyond stagger, below the 1 % bar (D-036).
+- `display:none` on parts outside their time to cut the first frame's layout: the layout is 2 ms of CPU, and it would cancel the CSS animations the player holds (D-107).
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
 - Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
 - The prompt's tables as lists (64 tokens shorter): v14 71 of 80 clean against 72–74, answers longer (D-067).
 - A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
 
 ## Handoff notes (last 3)
+
+### phase-119/02-first-layout — done (HASH)
+- What exists: traced at a quarter core, the first frame's 0.5–0.9 s "Layout" is ~2 ms of CPU; the main thread waits for the one quarter core while the worker decodes. `long-check --slow` now reports the longest task's own CPU (Chromium trace): 9–67 ms (bench/PHONE.md). No player change for layout (D-107).
+- Fix: phase 119/01 had put `srcs.push(x)` inside a comment, so a pause or seek left the first source playing; the "just below a part's first sample" test now pauses and counts sources still on (fails on the old player).
+- Run: `node tools/long-check.mjs --slow --write` (root, Linux) · Decision: D-107 · Open: click to sound still 0.8–1.0 s at a quarter core (goal 0.5 s), mostly the worker's cold start and first decode on that core.
+- Next step will use: phase-119/03 gate (0.120.0). Left: none.
 
 ### phase-119/01-cold-worker — done (11bbe69)
 - Found (probe at a quarter core): worker start 60–170 ms; first decode the rest (3 s part 489 ms cold, 361 warm; 1 s part 250 ms); a warm-up job did not help (138 + 352 ms).
@@ -165,9 +171,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-118/02-phase118-gate — done (e8c1938)
 - What exists: report docs/reports/2026-12-18-phase-118.md, 0.119.0, phase-119 step files (worker cold start; first frame's layout; gate).
 - Next step will use: tools/long-check.mjs --slow, src/runtime.js worker(), Chromium tracing as in phase 118. Left: none.
-
-### phase-118/01b-phone-fix — done, goal not reached (ec3f1c0)
-- Found (tracing at a quarter core): every play frame cost 80–270 ms (root.getAnimations each frame and every animation's currentTime set; all keyframes span the whole video); the click waits ~1 s for the worker's cold first job; the first frame after the click lays out the whole SVG (Layout 0.5–0.7 s).
-- What exists: the player keeps its animation list with each one's changing span from its keyframes and sets only those that change since the last time shown (D-105); same computed styles at 40 times on all gallery files and the 3-min scene; stills match. Player 14 KB.
-- Numbers: player-cost seek median ~10× less (passwords 2.1 → 0.2 ms); quarter core: click 1.2–1.5 s, longest task 0.5–0.9 s (goals 1 s / 0.3 s not reached); 1× long-check 10 min click 89 ms.
-- Left: worker cold start and first-frame layout at a slow CPU → phase 119 (gate).

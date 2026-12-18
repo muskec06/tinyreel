@@ -124,14 +124,14 @@ What a model has to write for the same scene. The right column is the compiler's
 | agent-edit | 856 | 4,030 | 4.7× | 174.9 KB |
 | app-tap | 764 | 2,080 | 2.7× | 117.1 KB |
 | countdown | 452 | 2,418 | 5.3× | 82.6 KB |
-| data-story | 431 | 2,714 | 6.3× | 131.6 KB |
+| data-story | 431 | 2,714 | 6.3× | 131.7 KB |
 | greeting | 371 | 1,254 | 3.4× | 97.5 KB |
 | hello | 579 | 2,058 | 3.6× | 159.6 KB |
 | jingle | 679 | 2,256 | 3.3× | 108.4 KB |
 | ohms-law | 746 | 2,660 | 3.6× | 147.2 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 557.0 KB |
 | request-flow | 514 | 2,381 | 4.6× | 155.6 KB |
-| sound-check | 819 | 2,785 | 3.4× | 151.2 KB |
+| sound-check | 819 | 2,785 | 3.4× | 151.3 KB |
 | **total** | **7,747** | **38,196** | **4.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).

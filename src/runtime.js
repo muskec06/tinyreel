@@ -169,7 +169,8 @@ export function attachPlayer(root, decodeModel, domToModel) {
     }
     const put = (y, when, off) => { const b = ctx.createBuffer(1, y.length, sr), x = ctx.createBufferSource(); b.copyToChannel(y, 0); x.buffer = b; x.connect(ctx.destination); x.start(when, off); srcs.push(x); return x; };
     if (buf) {
-      const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.destination); t0 = ctx.currentTime - t; x.start(0, Math.max(0, t - (audio.f || 0) / audio.sr)); // t from a part's first sample can be 1e-15 below it srcs.push(x);
+      const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.destination); t0 = ctx.currentTime - t; srcs.push(x);
+      x.start(0, Math.max(0, t - (audio.f || 0) / audio.sr)); // t from a part's first sample can be 1e-15 below it
       // playing parts: the next one is asked for once it is due within a minute and starts on the sample where this one
       // ends; if it is late, the player waits for it from there ("…")
       const next = (f, L) => {

@@ -11,7 +11,7 @@
 //   --slow: Chromium gets a quarter of one CPU core (a Linux cgroup CPU quota, Linux and root only), counts the frames
 //   the player waits ("…") in 20 s of play, and --write writes bench/PHONE.md. DevTools CPU throttling is not used: it
 //   slows only the page's main thread, not the worker that decodes (phase 118).
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -52,7 +52,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const t0 = Date.now(), r = await compile(longScene(min), { voice: null }), build = Date.now() - t0, file = join(dir, `long-${min}.svg`);
       writeFileSync(file, r.svg);
       const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
-      const open = async (pg, hover) => {
+      const open = async (pg, hover, before) => {
         await pg.addInitScript(() => {
           window.__long = []; window.__start = 0;
           new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push([e.startTime, e.duration]); }).observe({ type: 'longtask', buffered: true });
@@ -69,18 +69,28 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
         await pg.waitForTimeout(500);
         // hover: the pointer rests on the video for 0.8 s first (the player warms up on pointerenter, phase 112)
         if (hover) { await pg.mouse.move(480, 200); await pg.waitForTimeout(800); }
+        if (before) await before();
         await pg.mouse.click(480, 200);
         await pg.waitForFunction(() => window.__start, null, { timeout: 120000 });
       };
-      await open(page);
-      if (slow) { await page.waitForTimeout(20000); await page.evaluate(() => { window.__stop = 1; }); }
+      // --slow: a Chromium trace from the click on gives the main thread's own CPU time in its longest task (phase 119:
+      // the longest task's wall time is mostly the main thread waiting for the quarter core while the worker decodes)
+      const trace = join(dir, 'trace.json');
+      await open(page, false, slow ? () => browser.startTracing(page, { path: trace, categories: ['devtools.timeline', 'disabled-by-default-devtools.timeline'] }) : null);
+      let cpu = 0;
+      if (slow) {
+        await page.waitForTimeout(20000); await page.evaluate(() => { window.__stop = 1; });
+        await browser.stopTracing();
+        const ev = JSON.parse(readFileSync(trace, 'utf8')).traceEvents, main = new Set(ev.filter((e) => e.name === 'thread_name' && e.args.name === 'CrRendererMain').map((e) => `${e.pid}.${e.tid}`));
+        for (const e of ev) if (e.name === 'RunTask' && e.ph === 'X' && main.has(`${e.pid}.${e.tid}`)) cpu = Math.max(cpu, (e.tdur || 0) / 1000);
+      }
       // seeking while the rest decodes: three steps ahead at once, sound starts again from the new place
       await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
       await page.waitForTimeout(400);
       const seekOk = await page.evaluate(() => window.__starts >= 2 && /❚❚/.test(document.querySelector('[data-ui] text').textContent));
       // after sound starts: keep watching the main thread while the rest decodes (if it is done in slices)
       await page.waitForTimeout(Math.min(20000, 1500 + min * 1500));
-      const m = { seekOk, ...(await page.evaluate(() => ({ toSound: window.__start - window.__click, longest: Math.max(0, ...window.__long.filter(([s, d]) => s + d >= window.__click).map(([, d]) => d)), heap: performance.memory ? performance.memory.usedJSHeapSize : 0, waits: window.__waits, playing: /❚❚/.test(document.querySelector('[data-ui] text').textContent) }))) };
+      const m = { seekOk, cpu, ...(await page.evaluate(() => ({ toSound: window.__start - window.__click, longest: Math.max(0, ...window.__long.filter(([s, d]) => s + d >= window.__click).map(([, d]) => d)), heap: performance.memory ? performance.memory.usedJSHeapSize : 0, waits: window.__waits, playing: /❚❚/.test(document.querySelector('[data-ui] text').textContent) }))) };
       // the worker's samples are the ones the page would decode itself (a fresh page decodes without the worker)
       const sum = () => { const p = window.tinyreel.decode().pcm, u = new Uint32Array(p.buffer, p.byteOffset, p.length); let h = 2166136261; for (const v of u) h = Math.imul(h ^ v, 16777619); return h >>> 0; };
       const viaWorker = await page.evaluate(sum);
@@ -97,7 +107,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const hv = await browser.newPage({ viewport: { width: 960, height: 540 } }); await open(hv, true); m.hovered = await hv.evaluate(() => window.__start - window.__click); await hv.close();
       rows.push({ min, build, kb: r.svg.length / 1024, gz: gzipSync(r.svg).length / 1024, ...m });
       const x = rows[rows.length - 1];
-      console.log(`${min} min: build ${build} ms, ${x.kb.toFixed(0)} KB (gzip ${x.gz.toFixed(0)} KB), click to sound ${Math.round(x.toSound)} ms (median of ${x.clicks.map(Math.round).join(', ')}; after a hover ${Math.round(x.hovered)} ms), longest task ${Math.round(x.longest)} ms, heap ${(x.heap / 1048576).toFixed(0)} MB${slow ? `, waits in 20 s ${x.waits}` : ''}${x.playing ? '' : ', NOT PLAYING'}${x.same ? ', samples identical' : ', SAMPLES DIFFER'}${x.seekOk ? '' : ', SEEK LOST SOUND'}`);
+      console.log(`${min} min: build ${build} ms, ${x.kb.toFixed(0)} KB (gzip ${x.gz.toFixed(0)} KB), click to sound ${Math.round(x.toSound)} ms (median of ${x.clicks.map(Math.round).join(', ')}; after a hover ${Math.round(x.hovered)} ms), longest task ${Math.round(x.longest)} ms${slow ? ` (main thread CPU ${Math.round(x.cpu)} ms)` : ''}, heap ${(x.heap / 1048576).toFixed(0)} MB${slow ? `, waits in 20 s ${x.waits}` : ''}${x.playing ? '' : ', NOT PLAYING'}${x.same ? ', samples identical' : ', SAMPLES DIFFER'}${x.seekOk ? '' : ', SEEK LOST SOUND'}`);
     }
   } finally { await browser.close(); rmSync(dir, { recursive: true, force: true }); }
   const bad = rows.filter((r) => r.longest > 1000 || r.toSound > 500 || !r.playing || !r.same || !r.seekOk || (slow && r.waits));
@@ -108,11 +118,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 
 Generated by \`node tools/long-check.mjs --slow --write\` (Linux, root). The scenes and checks of [LONG.md](LONG.md), with Chromium and every process it starts given a quarter of one CPU core (a cgroup CPU quota of 2.5 ms every 10 ms): one core 4× slower than this machine's, shared by the page, the worker and the browser. That is stricter than a phone, which has several slower cores; DevTools CPU throttling is not used because it slows only the page's main thread, not the worker that decodes. *Waits* counts the frames in which the player showed "…" in the 20 s after its first sound. Passing: as in LONG.md, and no wait while playing.
 
-| length | click to sound | clicks | after a hover | longest task | waits in 20 s | samples |
-|---|---:|---|---:|---:|---:|---|
-${rows.map((r) => `| ${r.min} min | ${n(r.toSound)} ms | ${r.clicks.map(n).join(', ')} | ${n(r.hovered)} ms | ${n(r.longest)} ms | ${r.waits} | ${r.same ? 'identical' : '**differ**'} |`).join('\n')}
+| length | click to sound | clicks | after a hover | longest task | its CPU | waits in 20 s | samples |
+|---|---:|---|---:|---:|---:|---:|---|
+${rows.map((r) => `| ${r.min} min | ${n(r.toSound)} ms | ${r.clicks.map(n).join(', ')} | ${n(r.hovered)} ms | ${n(r.longest)} ms | ${n(r.cpu)} ms | ${r.waits} | ${r.same ? 'identical' : '**differ**'} |`).join('\n')}
 
-Found in phase 118 (Chromium tracing at a quarter core): the click waits for the worker's first job, about 1 s here as the worker starts cold on the same quarter core as the page and the browser; the longest task is the first frame after the click, which lays out the whole SVG (Layout 0.5–0.7 s on the 10-min scene). Each later frame cost 80–270 ms until phase 118 made the player set only the animations that change (D-105); the click and the first layout are left for phase 119. Phase 119: the worker's start was 60–170 ms and its first decode most of the rest (a 3 s part 489 ms, a 1 s part 250 ms); the first part is now 1 s and each next one twice as long (D-106): click to sound 1.2–1.5 s → 0.8–1.1 s, after a hover 0.3–0.5 s → 0.06–0.12 s, still no wait while playing.
+Found in phase 118 (Chromium tracing at a quarter core): the click waits for the worker's first job, about 1 s here as the worker starts cold on the same quarter core as the page and the browser; the longest task is the first frame after the click, which lays out the whole SVG (Layout 0.5–0.7 s on the 10-min scene). Each later frame cost 80–270 ms until phase 118 made the player set only the animations that change (D-105); the click and the first layout are left for phase 119. Phase 119: the worker's start was 60–170 ms and its first decode most of the rest (a 3 s part 489 ms, a 1 s part 250 ms); the first part is now 1 s and each next one twice as long (D-106): click to sound 1.2–1.5 s → 0.8–1.1 s, after a hover 0.3–0.5 s → 0.06–0.12 s, still no wait while playing. The longest task is not layout work: in the trace the first frame's Layout is about 2 ms of CPU, and the rest of its wall time the main thread waits for the quarter core while the worker decodes (on a phone the worker has a core of its own). *Its CPU* is the main thread's own CPU time in its longest task from the click on, from a Chromium trace: this machine's time, so about 4× that on a 4× slower core.
 
 ${bad.length ? `${bad.length} of ${rows.length} fail.` : 'All lengths pass.'}
 `);

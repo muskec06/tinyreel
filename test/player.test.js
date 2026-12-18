@@ -280,11 +280,19 @@ test('a play from a time just below a part\'s first sample starts (no negative o
   const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   try {
     const page = await browser.newPage();
+    await page.addInitScript(() => {
+      window.__on = new Set();
+      const go = AudioBufferSourceNode.prototype.start, end = AudioBufferSourceNode.prototype.stop;
+      AudioBufferSourceNode.prototype.start = function (...a) { window.__on.add(this); return go.apply(this, a); };
+      AudioBufferSourceNode.prototype.stop = function (...a) { window.__on.delete(this); return end.apply(this, a); };
+    });
     await page.goto(pathToFileURL(f).href);
     await page.waitForFunction(() => window.tinyreel);
     await page.evaluate((x) => { window.tinyreel.seek(x); return window.tinyreel.play(); }, at);
     await page.waitForTimeout(500);
     assert.match(await page.evaluate(() => document.querySelector('[data-ui] text').textContent), /❚❚/);
+    // and a pause stops every source it started (the first one too)
+    assert.equal(await page.evaluate(() => { window.tinyreel.pause(); return window.__on.size; }), 0);
   } finally { await browser.close(); }
 });
 
