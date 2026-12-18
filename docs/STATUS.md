@@ -119,7 +119,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-first-sound](steps/phase-102/01-first-sound.md) | done | e4ab0f6 |
-| [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | done | HASH |
+| [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | done | 9dd70bb |
 
 ## Phase 103 — Many videos on one page
 
@@ -138,7 +138,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-102/02-phase102-gate — done (HASH)
+### phase-102/02-phase102-gate — done (9dd70bb)
 - What exists: report docs/reports/2026-12-18-phase-102.md, 0.103.0, phase-103 step files (several videos inline on one page: ids, keyframes, handles; gate).
 - Next step will use: src/compile.js (ids, @keyframes names, title/desc ids), src/runtime.js (root.tinyreel, window.tinyreel), tools/a11y-check.mjs (server + Playwright pattern). Left: none.
 
