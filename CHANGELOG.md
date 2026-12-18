@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Checks that do not flake: tools/check-spread.mjs runs each timed check of scripts/check.sh N times and reports min / median / max against its limit (bench/SPREAD.md). long-check now judges click to sound on the median of three fresh pages (one click once measured 506 ms against 500); a player made 1.5 s slower still fails. damage-fuzz prints its longest page answer.
 
 ## 0.110.0 — 2026-12-18 (Compressed on the wire)
 - Sent compressed: tools/slow-check.mjs `--gzip` serves the same files with `Content-Encoding: gzip` (bench/SLOW-GZIP.md). The browser still hands the player the tracks as they arrive: at 1.6 Mbit/s the 10-minute scene without repeats (8.9 MB file) plays after 1.3 s and is in after 14 s instead of 46 s; gallery files play within 0.7 s. docs/EMBED.md "Serving": MIME type, compression, caching and how to check a host (GitHub Pages and raw.githubusercontent.com send the gallery SVGs gzipped, checked with curl).

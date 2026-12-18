@@ -86,6 +86,7 @@ const server = createServer((req, res) => {
 const { chromium } = await import('playwright-core');
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
 const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+let answer = 0; // the longest wait for the page to answer after a click (tools/check-spread.mjs reads it)
 for (const c of cases) {
   const page = await browser.newPage({ viewport: { width: 800, height: 450 } }), errors = [];
   page.setDefaultTimeout(5000);
@@ -99,6 +100,7 @@ for (const c of cases) {
     await page.keyboard.press('Space').catch(() => {});
     await page.waitForTimeout(800);
     const t = Date.now(); await page.evaluate(() => new Promise((r) => setTimeout(r, 0)));
+    answer = Math.max(answer, Date.now() - t);
     if (Date.now() - t > 2000) why = `page: froze ${((Date.now() - t) / 1000).toFixed(1)} s`;
     if (!why && (await page.evaluate(() => [...document.querySelectorAll('text')].some((x) => /^(▶|❚❚).*sound damaged/.test(x.textContent))))) c.checks.push({ ok: true, why: 'page: plays silent, "sound damaged"' });
   } catch (e) { why = `page: no answer (${e.message.split('\n')[0].slice(0, 60)})`; }
@@ -112,6 +114,6 @@ rmSync(dir, { recursive: true, force: true });
 const bad = cases.filter((c) => c.checks.some((k) => !k.ok));
 const rows = cases.map((c) => `| ${c.name} | ${c.d} | ${c.checks.every((k) => k.ok) ? 'pass' : '**fail**'} | ${c.checks.filter((k) => k.why).map((k) => (k.ok ? '' : '✗ ') + k.why.replace(/\|/g, '\\|').slice(0, 70)).join('; ') || '—'} |`);
 for (const c of bad) console.error(`  ${c.name} / ${c.d}: ${c.checks.filter((k) => !k.ok).map((k) => k.why).join('; ')}`);
-console.log(`damage fuzz: ${cases.length} damaged files × 5 checks (stats, wav, vtt, decode, page), ${bad.length} fail`);
+console.log(`damage fuzz: ${cases.length} damaged files × 5 checks (stats, wav, vtt, decode, page), ${bad.length} fail; longest page answer ${answer} ms`);
 if (process.argv.includes('--write')) writeFileSync('bench/DAMAGE-FUZZ.md', `# Damaged files\n\nMade by \`node tools/damage-fuzz.mjs --write\`. Built SVGs (hello: voice, jingle: music, quiet: no sound) are damaged on purpose and each copy is checked five ways: \`tinyreel stats\`, \`wav\` and \`vtt\` (an error with a message, or a valid result; never a stack trace, a hang over 5 s, or exit 0 with NaN or empty output), \`decodeModel\` in Node (a clear error or finite samples) and the page in Chromium, clicked to play (the picture is drawn, no uncaught error, it answers within 2 s). A file cut at 10 % may show no picture: the cut falls inside the shapes.\n\n| File | Damage | Result | Messages (✗ = failed) |\n|---|---|---|---|\n${rows.join('\n')}\n\n${cases.length} damaged files, ${bad.length} fail.\n`);
 process.exit(bad.length ? 1 : 0);

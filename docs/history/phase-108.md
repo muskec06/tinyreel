@@ -5,3 +5,7 @@
 - Result: long 10 min 12.4 MB → 0.64 MB (gzip 158 KB), countdown 89 → 81 KB; slow-check: first sound 3.6 s, file in 3.5 s; LONG.md updated (all lengths pass).
 - `longScene(min, { vary: true })` (a drum tempo per part, 8.9 MB) keeps the streaming and seek checks honest. Tests 144 (decode equality written-out vs references, damaged reference, sameOnce, voiceCache).
 - Next step will use: the gate. Left: none. Open: a sound that differs slightly (a voice line said twice with different timing) is not matched.
+
+### phase-108/02-phase108-gate — done (e7610db)
+- What exists: report docs/reports/2026-12-18-phase-108.md, 0.109.0, phase-109 step files (gzip on the wire, a "Serving" note; gate).
+- Next step will use: tools/slow-check.mjs (server, seek pass), docs/EMBED.md. Left: none.
