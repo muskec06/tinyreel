@@ -129,7 +129,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-warm-start](steps/phase-112/01-warm-start.md) | done | 9440d3a |
-| [02-phase112-gate](steps/phase-112/02-phase112-gate.md) | done | HASH |
+| [02-phase112-gate](steps/phase-112/02-phase112-gate.md) | done | f258e5f |
 
 ## Phase 113 — What a file costs to load
 
@@ -148,7 +148,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-112/02-phase112-gate — done (HASH)
+### phase-112/02-phase112-gate — done (f258e5f)
 - What exists: report docs/reports/2026-12-18-phase-112.md, 0.113.0, phase-113 step files (stats: repeats saved, bytes before first sound; gate).
 - Next step will use: bin/tinyreel.js stats, bin/tinyreel-mcp.js build reply, AGENTS.md. Left: none.
 
