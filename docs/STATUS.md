@@ -127,7 +127,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-steady-checks](steps/phase-110/01-steady-checks.md) | done | 6bf3446 |
-| [02-phase110-gate](steps/phase-110/02-phase110-gate.md) | done | HASH |
+| [02-phase110-gate](steps/phase-110/02-phase110-gate.md) | done | 7948e65 |
 
 ## Phase 111 — A faster first part
 
@@ -146,7 +146,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-110/02-phase110-gate — done (HASH)
+### phase-110/02-phase110-gate — done (7948e65)
 - What exists: report docs/reports/2026-12-18-phase-110.md, 0.111.0, phase-111 step files (decode only a part's frames; gate).
 - Next step will use: src/codeaudio.js decodeModel, the player worker job, tools/long-check.mjs, tools/check-spread.mjs. Left: none.
 
