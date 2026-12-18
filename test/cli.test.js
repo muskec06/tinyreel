@@ -37,3 +37,24 @@ test('cli fuzz finds (phase 96): bad arguments fail with a message and never ove
     assert.equal(run('wav', 'hello.svg').status, 0, 'a compiled SVG still decodes');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('stats says what repeats saved and how many bytes come before the first sound (phase 113)', async () => {
+  const { compile, loadStats } = await import('../src/index.js');
+  const { longScene } = await import('../tools/long-check.mjs');
+  const svg = (await compile(longScene(1), { voice: null })).svg, l = loadStats(svg);
+  assert.ok(l.repeats > 0 && l.saved > svg.length, `repeats ${l.repeats}, saved ${l.saved}`);
+  const at15 = [...svg.matchAll(/<track\b[^>]* at="([\d.]+)s"[^>]*>/g)].find((m) => +m[1] >= 15);
+  assert.equal(l.firstSound, at15.index + at15[0].length, 'up to the first track the player waits for');
+  assert.ok(svg.lastIndexOf('</script>', l.firstSound) > 0, 'the player comes before it');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-stats-'));
+  try {
+    writeFileSync(join(dir, 'long.svg'), svg);
+    const run = (...a) => spawnSync(process.execPath, [CLI, ...a], { cwd: dir, encoding: 'utf8' });
+    const j = JSON.parse(run('stats', '--json', 'long.svg').stdout);
+    assert.deepEqual([j.repeats, j.repeatSavedBytes, j.firstSoundBytes, j.bytes], [l.repeats, l.saved, l.firstSound, svg.length]);
+    assert.match(run('stats', 'long.svg').stdout, /repeats +\d+ tracks written once \(same=\), saving [\d.]+ KB\n  first sound after [\d.]+ KB of the file/);
+    const g = JSON.parse(run('stats', '--json', join(ROOT, 'docs/gallery/agent-edit.svg')).stdout);
+    assert.deepEqual([g.repeats, g.repeatSavedBytes, g.firstSoundBytes], [0, 0, g.bytes], 'a short file: no repeats, all of it before the sound');
+    assert.match(run('stats', join(ROOT, 'docs/gallery/agent-edit.preview.svg')).stdout, /no sound/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

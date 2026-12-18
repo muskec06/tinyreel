@@ -12,7 +12,7 @@ import { execFile, spawnSync } from 'node:child_process';
 import { join, resolve, dirname, sep, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
-import { compile, voiceCache, parse, voiceTimes, fixScene } from '../src/index.js';
+import { compile, voiceCache, loadStats, parse, voiceTimes, fixScene } from '../src/index.js';
 import { distance } from '../src/near.js';
 import { selectVoice, readWav } from '../src/node.js';
 
@@ -229,6 +229,7 @@ export async function callTool(name, args = {}, env = process.env, io = { still:
         `${kb(s.bytes)}: picture ${kb(s.visualBytes)}, sound ${kb(s.audioBytes)} in ${s.tracks} tracks, player ${kb(s.runtimeBytes)}; ${s.duration} s; voice ${v.name}`,
         `title (what a screen reader says first): "${((/<title id="[^"]*">([^<]*)<\/title>/.exec(r.svg) || [])[1] || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&quot;/g, '"')}"; set it with reel title="…"`,
         'Open it in a browser and click to play.',
+        ...(s.duration > 30 ? [((l) => `loading: first sound after ${kb(l.firstSound)}; ${l.repeats} repeated tracks written once, saving ${kb(l.saved)}`)(loadStats(r.svg))] : []),
         ...(r.warnings.length ? ['warnings:', ...r.warnings] : []),
         ...(voiceTimes(r) ? [voiceTimes(r)] : []),
         ...(r.notes?.length ? ['notes (fixed for you):', ...r.notes] : []),

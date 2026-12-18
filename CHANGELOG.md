@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tinyreel stats` (and `--json`) says how many tracks repeats wrote once and the bytes that saved, and how many bytes load before the first sound can play; the MCP build reply says the same in one line for scenes longer than 30 s. AGENTS.md: repeat a sound exactly to keep a long video small.
 
 ## 0.113.0 — 2026-12-18 (Warm before the click)
 - Warm before the click: the player starts its worker and decodes the part a click would play first when the pointer enters the video or it gets keyboard focus, never on page load alone (tools/many-check.mjs checks that a page of untouched videos starts no worker). A click after a hover sounds in under 10 ms on the long scenes; without one, about 210 ms (bench/LONG.md "after a hover").

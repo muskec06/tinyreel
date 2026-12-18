@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync as fsWrite, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
 import { fixScene } from '../src/near.js';
-import { compile, voiceCache, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt, toChapters } from '../src/index.js';
+import { compile, voiceCache, loadStats, builtVoice, voiceTimes, parse, encodeTrack, trackToXml, xmlToModel, decodeModel, SR, HOP, toVtt, toChapters } from '../src/index.js';
 import { selectVoice, readWav, writeWav, voicesDir } from '../src/node.js';
 
 const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
@@ -13,7 +13,7 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
                                           voice default: piper if TINYREEL_PIPER_MODEL is set, else espeak-ng, else none
   tinyreel check <scene.reel>...          parse and validate, print errors as "file:line: ..."
   tinyreel check --fix <scene.reel>...    first apply each "did you mean" fix in place (printed as file:line: old  →  new)
-  tinyreel stats <out.svg>                size of picture, sound and player parts
+  tinyreel stats <out.svg> [--json]       size of picture, sound and player parts, repeats, bytes before first sound
   tinyreel audio <in.wav> [-o track.xml]  encode a WAV file as a codeaudio track
   tinyreel wav <in.svg> [-o out.wav]      decode the sound of a compiled SVG
   tinyreel vtt <in.svg> [-o out.vtt]      its subtitles as WebVTT (for an MP4 made from it); --chapters: its parts
@@ -89,13 +89,22 @@ async function main() {
     }
     process.exitCode = bad ? 1 : 0;
   } else if (cmd === 'stats') {
+    const json = flag('--json');
     rest();
     const svg = svgFile(argv[0]), m = xmlToModel(svg);
     const part = (re) => (svg.match(re) || [''])[0].length;
+    if (json) {
+      const l = loadStats(svg);
+      console.log(JSON.stringify({ file: argv[0], bytes: svg.length, pictureBytes: part(/<style>[\s\S]*?(?=<audio-code|<script|<\/svg>)/), soundBytes: part(/<audio-code[\s\S]*?<\/audio-code>/), playerBytes: part(/<script>[\s\S]*?<\/script>/), tracks: m ? m.tracks.length : 0, seconds: m ? +(m.samples / SR).toFixed(1) : 0, repeats: l.repeats, repeatSavedBytes: l.saved, firstSoundBytes: l.firstSound }));
+      return;
+    }
     console.log(`${argv[0]}: ${kb(svg.length)} total`);
     console.log(`  picture+motion ${kb(part(/<style>[\s\S]*?(?=<audio-code|<script|<\/svg>)/))}`);
     console.log(`  sound          ${kb(part(/<audio-code[\s\S]*?<\/audio-code>/))}${m ? `  ${m.tracks.length} tracks, ${(m.samples / SR).toFixed(1)} s` : ''}`);
     console.log(`  player         ${kb(part(/<script>[\s\S]*?<\/script>/))}`);
+    const l = loadStats(svg);
+    console.log(`  repeats        ${l.repeats} tracks written once (same=), saving ${kb(l.saved)}`);
+    console.log(l.firstSound === null ? '  no sound' : `  first sound after ${kb(l.firstSound)} of the file`);
   } else if (cmd === 'audio') {
     const out = opt('-o');
     rest();

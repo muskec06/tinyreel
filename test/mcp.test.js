@@ -269,3 +269,15 @@ test('mcp fuzz finds: a JSON line that is not an object, a 1 MB word, a long err
   assert.match(r.content[0].text, /^line 1: unknown command "x{100,}… \(1,048,\d{3} characters\)$/);
   assert.ok(r.content[0].text.length < 700);
 });
+
+test('mcp: a build longer than 30 s says what loads before the first sound (phase 113)', async () => {
+  const { callTool } = await import('../bin/tinyreel-mcp.js');
+  const { longScene } = await import('../tools/long-check.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-mcp-load-'));
+  try {
+    const long = await callTool('tinyreel_build', { reel: longScene(1), name: 'long', voice: 'none' }, { TINYREEL_OUT: dir });
+    assert.match(long.content[0].text, /\nloading: first sound after [\d.]+ KB; [1-9]\d* repeated tracks written once, saving [\d.]+ KB\n/);
+    const short = await callTool('tinyreel_build', { reel: 'reel 100x100 2s\nrect a 0,0 10x10', name: 'short', voice: 'none' }, { TINYREEL_OUT: dir });
+    assert.doesNotMatch(short.content[0].text, /loading:/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

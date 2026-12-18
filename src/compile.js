@@ -936,6 +936,20 @@ export function sameOnce(xmls) {
   });
 }
 
+/**
+ * What a compiled file costs to load: tracks written once by same= and the bytes that saved, and the bytes a viewer
+ * waits for before the first sound can play (the player starts once a track at 15 s or later has arrived, D-096).
+ */
+export function loadStats(svg) {
+  const whole = new Map(); let repeats = 0, saved = 0, firstSound = svg.length;
+  for (const m of svg.matchAll(/<track\b[^>]*>[\s\S]*?<\/track>/g)) {
+    const x = m[0], a = (k) => (new RegExp(` ${k}="([^"]*)"`).exec(x) || [])[1];
+    if (a('same') && whole.has(a('same'))) { repeats++; saved += whole.get(a('same')) - x.length; } else whole.set(a('id'), x.length);
+    if (firstSound === svg.length && parseFloat(a('at')) >= 15) firstSound = m.index + x.indexOf('>') + 1;
+  }
+  return { repeats, saved: Math.max(0, saved), firstSound: whole.size ? firstSound : null };
+}
+
 /** Collect "text|voice|rate" -> track XML from an earlier build, for reuse. */
 export function voiceCache(svg) {
   const m = new Map(), sr = +(/<audio-code sr="(\d+)"/.exec(svg) || [0, SR])[1]; // a track at another rate is reused only at that rate
