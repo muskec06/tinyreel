@@ -130,7 +130,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-same-tracks](steps/phase-108/01-same-tracks.md) | done | HASH |
+| [01-same-tracks](steps/phase-108/01-same-tracks.md) | done | 3478225 |
 | [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | pending | |
 
 ## Tried and rejected
@@ -143,7 +143,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-108/01-same-tracks — done (HASH)
+### phase-108/01-same-tracks — done (3478225)
 - What exists: `sameOnce()` in src/compile.js writes a repeated track as `<track … same="sK"></track>` (after the start-order sort, K the first full copy); xmlToModel and domToModel copy K's data; a bad reference is silent; the player sends referenced tracks with a part; voiceCache skips references; spec v0.3 (D-097).
 - Result: long 10 min 12.4 MB → 0.64 MB (gzip 158 KB), countdown 89 → 81 KB; slow-check: first sound 3.6 s, file in 3.5 s; LONG.md updated (all lengths pass).
 - `longScene(min, { vary: true })` (a drum tempo per part, 8.9 MB) keeps the streaming and seek checks honest. Tests 144 (decode equality written-out vs references, damaged reference, sameOnce, voiceCache).
