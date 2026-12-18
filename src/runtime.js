@@ -66,7 +66,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
   // decoded on their own and summed in order), one after another while playing, then the whole mix once the file is
   // in. Tracks are written in start order, so while the file loads a part is asked for only when a track starting
   // after it has arrived. Where a worker cannot be made, it is decoded here as before.
-  let w = null, work = 0, got = [], wait = [], plays = 0;
+  let w = null, work = 0, got = [], wait = [], plays = 0, big = () => {};
   const asked = new Set(), wake = () => wait.splice(0).forEach((f) => f());
   const num = (x, q) => parseFloat(x.getAttribute(q)) || 0, all = () => [...AC().querySelectorAll('track')];
   const worker = () => {
@@ -88,8 +88,10 @@ export function attachPlayer(root, decodeModel, domToModel) {
       w.onmessage = (e) => { if (e.data.f !== undefined) { got.push(e.data); wake(); } else end(); };
       w.onerror = fail;
       work = 1;
-      // the whole mix is asked for after the part this click asks for (a timer: the part is posted first)
-      setTimeout(() => later(fin, () => { if (w) { wh = new Worker(u); wh.onmessage = (e) => end(e.data); wh.onerror = fail; wh.postMessage({ h: ac.outerHTML }); } }));
+      // the whole mix is asked for after the part this click asks for (a timer: the part is posted first), and only once
+      // the video plays: a warm-up before any play decodes just the first part (phase 120)
+      big = () => { big = () => {}; setTimeout(() => later(fin, () => { if (w) { wh = new Worker(u); wh.onmessage = (e) => end(e.data); wh.onerror = fail; wh.postMessage({ h: ac.outerHTML }); } })); };
+      if (playing) big();
     } catch (e) { work = 2; }
     return w;
   };
@@ -104,7 +106,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
     // with the earlier tracks whose data they share (same="id"; those sound outside the part, so add nothing there)
     const a = all(), on = a.filter((x) => num(x, 'at') < t + L && num(x, 'at') + (num(x, 'frames') * hop) / sr >= t), ids = on.map((x) => x.getAttribute('same'));
     const use = a.filter((x) => on.includes(x) || ids.includes(x.getAttribute('id')));
-    if (!worker() || (fin() && (use.length === a.length || n <= 15 * sr))) return;
+    if ((fin() && (use.length === a.length || n <= 15 * sr)) || !worker()) return;
     // the tag is written from localName so the player's source never holds the tag a reader looks for
     w.postMessage({ p: `<${ac.localName} sr="${sr}" hop="${hop}" samples="${n}">${use.map((x) => x.outerHTML).join('')}</${ac.localName}>`, f, u: Math.min(n, f + L * sr) });
   };
@@ -154,6 +156,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
     if (playing) return;
     if (t >= D - 0.05 || t === poster) t = 0;
     playing = true; hover = false; showKnob();
+    big();
     // the AudioContext is made inside the click (browsers allow sound only then), the samples come from a worker
     const run = ++plays;
     if ((AC() || !fin()) && window.AudioContext) ctx = ctx || new AudioContext();
@@ -223,10 +226,12 @@ export function attachPlayer(root, decodeModel, domToModel) {
   hit.addEventListener('pointercancel', end);
   root.addEventListener('click', (e) => { if (e.target !== hit) playing ? stop() : play(); });
   // warm before the click: when the pointer reaches the video or it gets focus, the worker starts and decodes the part
-  // a click would play first (never on page load alone: a video nobody touches does no work)
+  // a click would play first; and once the file is in, the video is on screen and the page is idle (a tap on a phone
+  // has no hover; phase 120). Only a long sound is decoded in a worker, so a short one does no work here
   const warm = () => { if (AC() && pcm === null && !work) askPart(Math.floor((t >= D - 0.05 || t === poster ? 0 : t) * sr), 1); };
   root.addEventListener('pointerenter', warm, { once: true });
   root.addEventListener('focus', warm, { once: true });
+  if (window.IntersectionObserver) later(fin, () => { const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2000 }); else setTimeout(warm, 1000); } }); o.observe(root); });
   // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
   root.setAttribute('tabindex', '0');
   root.setAttribute('aria-roledescription', 'video');

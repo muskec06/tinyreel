@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-120/01-idle-warm](steps/phase-120/01-idle-warm.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-120/02-phase120-gate](steps/phase-120/02-phase120-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119
 
 ## Phases
@@ -143,7 +143,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-idle-warm](steps/phase-120/01-idle-warm.md) | pending | |
+| [01-idle-warm](steps/phase-120/01-idle-warm.md) | done | HASH |
 | [02-phase120-gate](steps/phase-120/02-phase120-gate.md) | pending | |
 
 ## Tried and rejected
@@ -156,6 +156,13 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-120/01-idle-warm — done (HASH)
+- What exists: the player warms its worker (first 1 s part) once the file is in, the video is on screen and the page is idle; the whole mix is asked for only on play (D-108). Test "an idle page on screen warms its worker before any input".
+- Numbers: quarter core click to sound 0.8–1.0 s → 12–60 ms, all 4 lengths pass (bench/PHONE.md); 1× click 3 ms; never-played page: worker ~50 ms CPU, heap 1.7 → 2.2 MB at 10 min (whole mix on warm-up was 1.6 s, 53 MB, so it waits for a play); slow-check 0 fail.
+- Also: a short sound (the whole mix as near as a part) starts no worker on warm-up (askPart checked that after making one); many-check now checks that only a video with a long sound works before it is touched.
+- Run: `node tools/long-check.mjs --slow --write` · Decision: D-108 · Open: a click before the warm-up ends still waits as in phase 119.
+- Next step will use: phase-120/02 gate (0.121.0). Left: none.
+
 ### phase-119/03-phase119-gate — done (d167652)
 - What exists: report docs/reports/2026-12-18-phase-119.md, 0.120.0, phase-120 step files (warm the worker when idle; gate).
 - Next step will use: src/runtime.js warm-up (pointerenter/focus), tools/long-check.mjs --slow. Left: none.
@@ -165,9 +172,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Fix: phase 119/01 had put `srcs.push(x)` inside a comment, so a pause or seek left the first source playing; the "just below a part's first sample" test now pauses and counts sources still on (fails on the old player).
 - Run: `node tools/long-check.mjs --slow --write` (root, Linux) · Decision: D-107 · Open: click to sound still 0.8–1.0 s at a quarter core (goal 0.5 s), mostly the worker's cold start and first decode on that core.
 - Next step will use: phase-119/03 gate (0.120.0). Left: none.
-
-### phase-119/01-cold-worker — done (11bbe69)
-- Found (probe at a quarter core): worker start 60–170 ms; first decode the rest (3 s part 489 ms cold, 361 warm; 1 s part 250 ms); a warm-up job did not help (138 + 352 ms).
-- What exists: first part 1 s, each next part twice as long up to 15 s (D-106, replaces D-103); fix: a play from 1e-15 s before a part's first sample threw on a negative offset and hung on "…" (1 in 5 runs of three quick seeks; test added, fails on the old player).
-- Numbers: quarter core click 1.2–1.5 → 0.78–1.06 s, after a hover 0.3–0.5 → 0.06–0.12 s, waits 0; 1× long-check 10 min ~60 ms; slow-check both pass.
-- Next step will use: phase-119/02 (first frame's layout). Left: none.

@@ -269,6 +269,27 @@ test('parts are asked for at most about a minute ahead, and after the hand-over 
   } finally { await browser.close(); }
 });
 
+test('an idle page on screen warms its worker before any input: the first 1 s part at 0 (phase 120)', { skip: !chrome && 'no Chrome', timeout: 60000 }, async () => {
+  const { longScene } = await import('../tools/long-check.mjs');
+  const { chromium } = await import('playwright-core');
+  const { svg } = await compile(longScene(1), { voice: null });
+  const f = join(mkdtempSync(join(tmpdir(), 'tinyreel-')), 'idle.svg');
+  writeFileSync(f, svg);
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage();
+    await page.addInitScript(() => {
+      window.__parts = [];
+      const post = Worker.prototype.postMessage;
+      Worker.prototype.postMessage = function (m, ...r) { if (m && m.p) window.__parts.push([m.f, m.u]); return post.call(this, m, ...r); };
+    });
+    await page.goto(pathToFileURL(f).href);
+    await page.waitForFunction(() => window.__parts.length, null, { timeout: 10000 });
+    const sr = +/<audio-code sr="(\d+)"/.exec(svg)[1];
+    assert.deepEqual(await page.evaluate(() => window.__parts), [[0, sr]]);
+  } finally { await browser.close(); }
+});
+
 test('a play from a time just below a part\'s first sample starts (no negative offset; phase 119)', { skip: !chrome && 'no Chrome', timeout: 60000 }, async () => {
   const { longScene } = await import('../tools/long-check.mjs');
   const { chromium } = await import('playwright-core');

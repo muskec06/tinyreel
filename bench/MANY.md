@@ -4,6 +4,7 @@ Made by `node tools/many-check.mjs --write` in Chromium: one HTML page with hell
 
 | Check | Result | Detail |
 |---|---|---|
+| only a video with a long sound starts work before it is touched | pass | 1 workers after load, 1 long sound(s) |
 | no keyframe name defined by two videos | pass | each video has its own |
 | no referenced id (clip, mask, title) defined twice | pass | 8 plain shape ids repeat across videos (not referenced) |
 | each video is named by its own title | pass | "tinyreel", "Release goes live in", "How passwords are stored" |
@@ -17,6 +18,6 @@ Made by `node tools/many-check.mjs --write` in Chromium: one HTML page with hell
 | <img> shows the picture (no script: no player, no sound) | pass | drawn; motion follows the file's CSS alone |
 | no uncaught error | pass |  |
 
-12 checks, 0 fail.
+13 checks, 0 fail.
 
 History. Before phase 103 every file used the same names: the three inline videos shared 21 keyframe names (`k0`, `k1`, … and `u0`, …), so the last file's motion drove shapes in the others; the last `.a{animation-duration:36s}` rule set every video's clock to 36 s; and all three titles had the id `tinyreel.title`, so two videos were announced with the first one's name. Since D-093 the compiler prefixes those names with a hash of the video (`r` + 5 characters), and the `.a`/`.w` rules are scoped to the root's id. Shape ids nothing refers to are left as written (they repeat across videos but drive nothing).

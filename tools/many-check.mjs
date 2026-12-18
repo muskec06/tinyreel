@@ -42,9 +42,11 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/out/many.html`);
   await page.waitForFunction(() => [...document.querySelectorAll('.v svg')].every((s) => s.tinyreel), null, { timeout: 30000 });
   await page.waitForTimeout(300);
-  // videos nobody has touched do no work: no worker starts on load (the player warms up on pointerenter or focus)
-  const idle = await page.evaluate(() => window.__workers);
-  check('no video starts work before it is touched', idle === 0, `${idle} workers after load`);
+  // before anyone touches them, only videos with a long sound do work: on screen and idle, the player warms up by
+  // decoding a long sound's first second in a worker (D-108); a short sound is decoded on play, in one go
+  await page.waitForTimeout(1500);
+  const [idle, long] = await page.evaluate(() => [window.__workers, [...document.querySelectorAll('.v svg audio-code')].filter((a) => +a.getAttribute('samples') > 15 * +a.getAttribute('sr')).length]);
+  check('only a video with a long sound starts work before it is touched', idle <= long, `${idle} workers after load, ${long} long sound(s)`);
 
   // names defined twice across the page
   const dup = await page.evaluate(() => {
