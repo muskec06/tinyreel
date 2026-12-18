@@ -120,7 +120,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-many-check](steps/phase-103/01-many-check.md) | done | ecc08bd |
-| [02-phase103-gate](steps/phase-103/02-phase103-gate.md) | done | HASH |
+| [02-phase103-gate](steps/phase-103/02-phase103-gate.md) | done | 6f83c53 |
 
 ## Phase 104 — Putting a video in a page
 
@@ -139,7 +139,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-103/02-phase103-gate — done (HASH)
+### phase-103/02-phase103-gate — done (6f83c53)
 - What exists: report docs/reports/2026-12-18-phase-103.md, 0.104.0, phase-104 step files (docs/EMBED.md with tested snippets; gate).
 - Next step will use: tools/many-check.mjs (inline/object/iframe/img page in Chromium), tools/render.mjs (poster + MP4), README gallery section. Left: none.
 
