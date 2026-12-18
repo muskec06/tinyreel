@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.126.0 — 2026-12-18 (Rows whose boxes move)
 - Tried and measured, not kept: a guide line saying a row's boxes move on their own (v17: 70 of 80 short answers clean against 75 for v16; bench/EVAL.md, evals/NOTES.md).
 
 ## 0.125.0 — 2026-12-18 (Today's guide, measured live)
