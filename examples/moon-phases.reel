@@ -22,40 +22,31 @@ circle p4 500,165 58 fill=#f5f0d0
 path p5 "M500 107 A58 58 0 0 0 500 223 A34 58 0 0 0 500 107 Z" fill=#f5f0d0
 path p6 "M500 107 A58 58 0 0 0 500 223 Z" fill=#f5f0d0
 path p7 "M500 107 A58 58 0 0 0 500 223 A34 58 0 0 1 500 107 Z" fill=#f5f0d0
-text n0 500,258 "new moon" size=18 weight=600 fill=#e8eef7
-text n1 500,258 "crescent" size=18 weight=600 fill=#e8eef7
-text n2 500,258 "first quarter" size=18 weight=600 fill=#e8eef7
-text n3 500,258 "gibbous" size=18 weight=600 fill=#e8eef7
-text n4 500,258 "full moon" size=18 weight=600 fill=#e8eef7
-text n5 500,258 "gibbous" size=18 weight=600 fill=#e8eef7
-text n6 500,258 "last quarter" size=18 weight=600 fill=#e8eef7
-text n7 500,258 "crescent" size=18 weight=600 fill=#e8eef7
-text n8 500,258 "new moon" size=18 weight=600 fill=#e8eef7
+text phase 500,258 "new moon" size=18 weight=600 fill=#e8eef7
 
 fade title 0s..0.5s
 fade r110,r145,r180,r215,r250,sun 0.3s..0.6s stagger=0.1
 fade earth,le 1s..1.4s
 fade orbit,moon 1.6s..2s
 fade view,dark 4s..4.4s
-fade n0 4.4s..4.8s
+fade phase 4.4s..4.8s
 spin moon 9s..25s -360 origin=200,180
 spin lit 9s..25s 360 origin=110,180
-fade n0 9.8s..10s 1..0
-fade p1,n1 10s..10.2s
-fade p1,n1 11.8s..12s 1..0
-fade p2,n2 12s..12.2s
-fade p2,n2 13.8s..14s 1..0
-fade p3,n3 14s..14.2s
-fade p3,n3 15.8s..16s 1..0
-fade p4,n4 16s..16.2s
-fade p4,n4 17.8s..18s 1..0
-fade p5,n5 18s..18.2s
-fade p5,n5 19.8s..20s 1..0
-fade p6,n6 20s..20.2s
-fade p6,n6 21.8s..22s 1..0
-fade p7,n7 22s..22.2s
-fade p7,n7 23.8s..24s 1..0
-fade n8 24s..24.2s
+fade p1 10s..10.2s
+fade p1 11.8s..12s 1..0
+fade p2 12s..12.2s
+fade p2 13.8s..14s 1..0
+fade p3 14s..14.2s
+fade p3 15.8s..16s 1..0
+fade p4 16s..16.2s
+fade p4 17.8s..18s 1..0
+fade p5 18s..18.2s
+fade p5 19.8s..20s 1..0
+fade p6 20s..20.2s
+fade p6 21.8s..22s 1..0
+fade p7 22s..22.2s
+fade p7 23.8s..24s 1..0
+words phase 8s..24s "new moon,crescent,first quarter,gibbous,full moon,gibbous,last quarter,crescent,new moon"
 
 say 0.5s "Sunlight always lights one half of the Moon."
 say +0.4s "As the Moon goes round the Earth, we see more or less of that lit half."

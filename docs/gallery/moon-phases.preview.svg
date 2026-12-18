@@ -1,132 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="30" data-poster="13" id="rtw7oz" role="img" aria-labelledby="rtw7oz_title rtw7oz_desc">
-<title id="rtw7oz_title">Why the Moon has phases</title><desc id="rtw7oz_desc">Sunlight always lights one half of the Moon. As the Moon goes round the Earth, we see more or less of that lit half. Crescent. First quarter. Gibbous. Full moon. Then it shrinks again, back to new. One round takes about twenty-nine and a half days.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="30" data-poster="13" id="rxg3t1" role="img" aria-labelledby="rxg3t1_title rxg3t1_desc">
+<title id="rxg3t1_title">Why the Moon has phases</title><desc id="rxg3t1_desc">Sunlight always lights one half of the Moon. As the Moon goes round the Earth, we see more or less of that lit half. Crescent. First quarter. Gibbous. Full moon. Then it shrinks again, back to new. One round takes about twenty-nine and a half days.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>#rtw7oz .a{animation-duration:30s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
-@media (prefers-reduced-motion:reduce){#rtw7oz .a{animation-play-state:paused;animation-delay:-13s}}
-@keyframes rtw7ozk0{0%{opacity:0}0.000%{opacity:0}1.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk1{0%{opacity:0}1.000%{opacity:0}2.000%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk2{0%{opacity:0}1.333%{opacity:0}2.333%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk3{0%{opacity:0}1.667%{opacity:0}2.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk4{0%{opacity:0}2.000%{opacity:0}3.000%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk5{0%{opacity:0}2.333%{opacity:0}3.333%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk6{0%{opacity:0}2.667%{opacity:0}3.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk7{0%{opacity:0}3.333%{opacity:0}4.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk8{0%{opacity:0}3.333%{opacity:0}4.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk9{0%{opacity:0}5.333%{opacity:0}6.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk10{0%{opacity:0}5.333%{opacity:0}6.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk11{0%{opacity:0}13.333%{opacity:0}14.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk12{0%{opacity:0}13.333%{opacity:0}14.667%{opacity:1}100%{opacity:1}}
-@keyframes rtw7ozk13{0%{opacity:0}14.667%{opacity:0}16.000%{opacity:1}32.667%{opacity:1}33.333%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk14{0%{transform:rotate(0deg)}30.000%{transform:rotate(0deg)}83.333%{transform:rotate(-360deg)}100%{transform:rotate(-360deg)}}
-@keyframes rtw7ozk15{0%{transform:rotate(0deg)}30.000%{transform:rotate(0deg)}83.333%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
-@keyframes rtw7ozk17{0%{opacity:0}33.333%{opacity:0}34.000%{opacity:1}39.333%{opacity:1}40.000%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk18{0%{opacity:0}33.333%{opacity:0}34.000%{opacity:1}39.333%{opacity:1}40.000%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk21{0%{opacity:0}40.000%{opacity:0}40.667%{opacity:1}46.000%{opacity:1}46.667%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk22{0%{opacity:0}40.000%{opacity:0}40.667%{opacity:1}46.000%{opacity:1}46.667%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk25{0%{opacity:0}46.667%{opacity:0}47.333%{opacity:1}52.667%{opacity:1}53.333%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk26{0%{opacity:0}46.667%{opacity:0}47.333%{opacity:1}52.667%{opacity:1}53.333%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk29{0%{opacity:0}53.333%{opacity:0}54.000%{opacity:1}59.333%{opacity:1}60.000%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk30{0%{opacity:0}53.333%{opacity:0}54.000%{opacity:1}59.333%{opacity:1}60.000%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk33{0%{opacity:0}60.000%{opacity:0}60.667%{opacity:1}66.000%{opacity:1}66.667%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk34{0%{opacity:0}60.000%{opacity:0}60.667%{opacity:1}66.000%{opacity:1}66.667%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk37{0%{opacity:0}66.667%{opacity:0}67.333%{opacity:1}72.667%{opacity:1}73.333%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk38{0%{opacity:0}66.667%{opacity:0}67.333%{opacity:1}72.667%{opacity:1}73.333%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk41{0%{opacity:0}73.333%{opacity:0}74.000%{opacity:1}79.333%{opacity:1}80.000%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk42{0%{opacity:0}73.333%{opacity:0}74.000%{opacity:1}79.333%{opacity:1}80.000%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozk45{0%{opacity:0}80.000%{opacity:0}80.667%{opacity:1}100%{opacity:1}}
-#rtw7oz .w{animation-timing-function:step-end}
-@keyframes rtw7ozu0{0%{opacity:0}1.667%{opacity:0}2.067%{opacity:1}12.267%{opacity:1}12.767%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu0w0{0%,3.39%{fill:#fff}1.67%{fill:#ffd166}}
-@keyframes rtw7ozu0w1{0%,5.1%{fill:#fff}3.39%{fill:#ffd166}}
-@keyframes rtw7ozu0w2{0%,6.11%{fill:#fff}5.1%{fill:#ffd166}}
-@keyframes rtw7ozu0w3{0%,7.83%{fill:#fff}6.11%{fill:#ffd166}}
-@keyframes rtw7ozu0w4{0%,8.83%{fill:#fff}7.83%{fill:#ffd166}}
-@keyframes rtw7ozu0w5{0%,9.83%{fill:#fff}8.83%{fill:#ffd166}}
-@keyframes rtw7ozu0w6{0%,10.83%{fill:#fff}9.83%{fill:#ffd166}}
-@keyframes rtw7ozu0w7{0%,12.27%{fill:#fff}10.83%{fill:#ffd166}}
-@keyframes rtw7ozu1{0%{opacity:0}13.600%{opacity:0}14.000%{opacity:1}33.800%{opacity:1}34.300%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu1w0{0%,14.75%{fill:#fff}13.6%{fill:#ffd166}}
-@keyframes rtw7ozu1w1{0%,15.9%{fill:#fff}14.75%{fill:#ffd166}}
-@keyframes rtw7ozu1w2{0%,17.05%{fill:#fff}15.9%{fill:#ffd166}}
-@keyframes rtw7ozu1w3{0%,18.2%{fill:#fff}17.05%{fill:#ffd166}}
-@keyframes rtw7ozu1w4{0%,19.35%{fill:#fff}18.2%{fill:#ffd166}}
-@keyframes rtw7ozu1w5{0%,20.5%{fill:#fff}19.35%{fill:#ffd166}}
-@keyframes rtw7ozu1w6{0%,22.14%{fill:#fff}20.5%{fill:#ffd166}}
-@keyframes rtw7ozu1w7{0%,23.29%{fill:#fff}22.14%{fill:#ffd166}}
-@keyframes rtw7ozu1w8{0%,24.44%{fill:#fff}23.29%{fill:#ffd166}}
-@keyframes rtw7ozu1w9{0%,26.41%{fill:#fff}24.44%{fill:#ffd166}}
-@keyframes rtw7ozu1w10{0%,27.56%{fill:#fff}26.41%{fill:#ffd166}}
-@keyframes rtw7ozu1w11{0%,28.71%{fill:#fff}27.56%{fill:#ffd166}}
-@keyframes rtw7ozu1w12{0%,29.86%{fill:#fff}28.71%{fill:#ffd166}}
-@keyframes rtw7ozu1w13{0%,31.01%{fill:#fff}29.86%{fill:#ffd166}}
-@keyframes rtw7ozu1w14{0%,32.16%{fill:#fff}31.01%{fill:#ffd166}}
-@keyframes rtw7ozu1w15{0%,33.8%{fill:#fff}32.16%{fill:#ffd166}}
-@keyframes rtw7ozu2{0%{opacity:0}35.667%{opacity:0}36.067%{opacity:1}37.867%{opacity:1}38.367%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu2w0{0%,37.87%{fill:#fff}35.67%{fill:#ffd166}}
-@keyframes rtw7ozu3{0%{opacity:0}42.333%{opacity:0}42.733%{opacity:1}45.733%{opacity:1}46.233%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu3w0{0%,43.42%{fill:#fff}42.33%{fill:#ffd166}}
-@keyframes rtw7ozu3w1{0%,45.73%{fill:#fff}43.42%{fill:#ffd166}}
-@keyframes rtw7ozu4{0%{opacity:0}49.000%{opacity:0}49.400%{opacity:1}51.200%{opacity:1}51.700%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu4w0{0%,51.2%{fill:#fff}49%{fill:#ffd166}}
-@keyframes rtw7ozu5{0%{opacity:0}55.667%{opacity:0}56.067%{opacity:1}59.067%{opacity:1}59.567%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu5w0{0%,57.07%{fill:#fff}55.67%{fill:#ffd166}}
-@keyframes rtw7ozu5w1{0%,59.07%{fill:#fff}57.07%{fill:#ffd166}}
-@keyframes rtw7ozu6{0%{opacity:0}62.333%{opacity:0}62.733%{opacity:1}71.733%{opacity:1}72.233%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu6w0{0%,63.43%{fill:#fff}62.33%{fill:#ffd166}}
-@keyframes rtw7ozu6w1{0%,64.53%{fill:#fff}63.43%{fill:#ffd166}}
-@keyframes rtw7ozu6w2{0%,65.62%{fill:#fff}64.53%{fill:#ffd166}}
-@keyframes rtw7ozu6w3{0%,67.97%{fill:#fff}65.62%{fill:#ffd166}}
-@keyframes rtw7ozu6w4{0%,69.07%{fill:#fff}67.97%{fill:#ffd166}}
-@keyframes rtw7ozu6w5{0%,70.17%{fill:#fff}69.07%{fill:#ffd166}}
-@keyframes rtw7ozu6w6{0%,71.73%{fill:#fff}70.17%{fill:#ffd166}}
-@keyframes rtw7ozu7{0%{opacity:0}84.667%{opacity:0}85.067%{opacity:1}96.467%{opacity:1}96.967%{opacity:0}100%{opacity:0}}
-@keyframes rtw7ozu7w0{0%,86.14%{fill:#fff}84.67%{fill:#ffd166}}
-@keyframes rtw7ozu7w1{0%,87%{fill:#fff}86.14%{fill:#ffd166}}
-@keyframes rtw7ozu7w2{0%,88.48%{fill:#fff}87%{fill:#ffd166}}
-@keyframes rtw7ozu7w3{0%,89.95%{fill:#fff}88.48%{fill:#ffd166}}
-@keyframes rtw7ozu7w4{0%,92.66%{fill:#fff}89.95%{fill:#ffd166}}
-@keyframes rtw7ozu7w5{0%,93.52%{fill:#fff}92.66%{fill:#ffd166}}
-@keyframes rtw7ozu7w6{0%,94.38%{fill:#fff}93.52%{fill:#ffd166}}
-@keyframes rtw7ozu7w7{0%,95.24%{fill:#fff}94.38%{fill:#ffd166}}
-@keyframes rtw7ozu7w8{0%,96.47%{fill:#fff}95.24%{fill:#ffd166}}</style>
+<style>#rxg3t1 .a{animation-duration:30s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#rxg3t1 .a{animation-play-state:paused;animation-delay:-13s}}
+@keyframes rxg3t1k0{0%{opacity:0}0.000%{opacity:0}1.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k1{0%{opacity:0}1.000%{opacity:0}2.000%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k2{0%{opacity:0}1.333%{opacity:0}2.333%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k3{0%{opacity:0}1.667%{opacity:0}2.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k4{0%{opacity:0}2.000%{opacity:0}3.000%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k5{0%{opacity:0}2.333%{opacity:0}3.333%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k6{0%{opacity:0}2.667%{opacity:0}3.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k7{0%{opacity:0}3.333%{opacity:0}4.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k8{0%{opacity:0}3.333%{opacity:0}4.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k9{0%{opacity:0}5.333%{opacity:0}6.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k10{0%{opacity:0}5.333%{opacity:0}6.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k11{0%{opacity:0}13.333%{opacity:0}14.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k12{0%{opacity:0}13.333%{opacity:0}14.667%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k13{0%{opacity:0}14.667%{opacity:0}16.000%{opacity:1}100%{opacity:1}}
+@keyframes rxg3t1k14{0%{transform:rotate(0deg)}30.000%{transform:rotate(0deg)}83.333%{transform:rotate(-360deg)}100%{transform:rotate(-360deg)}}
+@keyframes rxg3t1k15{0%{transform:rotate(0deg)}30.000%{transform:rotate(0deg)}83.333%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes rxg3t1k16{0%{opacity:0}33.333%{opacity:0}34.000%{opacity:1}39.333%{opacity:1}40.000%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k18{0%{opacity:0}40.000%{opacity:0}40.667%{opacity:1}46.000%{opacity:1}46.667%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k20{0%{opacity:0}46.667%{opacity:0}47.333%{opacity:1}52.667%{opacity:1}53.333%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k22{0%{opacity:0}53.333%{opacity:0}54.000%{opacity:1}59.333%{opacity:1}60.000%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k24{0%{opacity:0}60.000%{opacity:0}60.667%{opacity:1}66.000%{opacity:1}66.667%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k26{0%{opacity:0}66.667%{opacity:0}67.333%{opacity:1}72.667%{opacity:1}73.333%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k28{0%{opacity:0}73.333%{opacity:0}74.000%{opacity:1}79.333%{opacity:1}80.000%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1k30{0%{transform:translate(0px,0px)}26.667%{transform:translate(0px,0px)}32.667%{transform:translate(0px,0px)}33.333%{transform:translate(0px,-28.8px)}39.333%{transform:translate(0px,-28.8px)}40.000%{transform:translate(0px,-57.6px)}46.000%{transform:translate(0px,-57.6px)}46.667%{transform:translate(0px,-86.4px)}52.667%{transform:translate(0px,-86.4px)}53.333%{transform:translate(0px,-115.2px)}59.333%{transform:translate(0px,-115.2px)}60.000%{transform:translate(0px,-144px)}66.000%{transform:translate(0px,-144px)}66.667%{transform:translate(0px,-172.8px)}72.667%{transform:translate(0px,-172.8px)}73.333%{transform:translate(0px,-201.6px)}79.333%{transform:translate(0px,-201.6px)}80.000%{transform:translate(0px,-230.4px)}100%{transform:translate(0px,-230.4px)}}
+#rxg3t1 .w{animation-timing-function:step-end}
+@keyframes rxg3t1u0{0%{opacity:0}1.667%{opacity:0}2.067%{opacity:1}12.267%{opacity:1}12.767%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u0w0{0%,3.39%{fill:#fff}1.67%{fill:#ffd166}}
+@keyframes rxg3t1u0w1{0%,5.1%{fill:#fff}3.39%{fill:#ffd166}}
+@keyframes rxg3t1u0w2{0%,6.11%{fill:#fff}5.1%{fill:#ffd166}}
+@keyframes rxg3t1u0w3{0%,7.83%{fill:#fff}6.11%{fill:#ffd166}}
+@keyframes rxg3t1u0w4{0%,8.83%{fill:#fff}7.83%{fill:#ffd166}}
+@keyframes rxg3t1u0w5{0%,9.83%{fill:#fff}8.83%{fill:#ffd166}}
+@keyframes rxg3t1u0w6{0%,10.83%{fill:#fff}9.83%{fill:#ffd166}}
+@keyframes rxg3t1u0w7{0%,12.27%{fill:#fff}10.83%{fill:#ffd166}}
+@keyframes rxg3t1u1{0%{opacity:0}13.600%{opacity:0}14.000%{opacity:1}33.800%{opacity:1}34.300%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u1w0{0%,14.75%{fill:#fff}13.6%{fill:#ffd166}}
+@keyframes rxg3t1u1w1{0%,15.9%{fill:#fff}14.75%{fill:#ffd166}}
+@keyframes rxg3t1u1w2{0%,17.05%{fill:#fff}15.9%{fill:#ffd166}}
+@keyframes rxg3t1u1w3{0%,18.2%{fill:#fff}17.05%{fill:#ffd166}}
+@keyframes rxg3t1u1w4{0%,19.35%{fill:#fff}18.2%{fill:#ffd166}}
+@keyframes rxg3t1u1w5{0%,20.5%{fill:#fff}19.35%{fill:#ffd166}}
+@keyframes rxg3t1u1w6{0%,22.14%{fill:#fff}20.5%{fill:#ffd166}}
+@keyframes rxg3t1u1w7{0%,23.29%{fill:#fff}22.14%{fill:#ffd166}}
+@keyframes rxg3t1u1w8{0%,24.44%{fill:#fff}23.29%{fill:#ffd166}}
+@keyframes rxg3t1u1w9{0%,26.41%{fill:#fff}24.44%{fill:#ffd166}}
+@keyframes rxg3t1u1w10{0%,27.56%{fill:#fff}26.41%{fill:#ffd166}}
+@keyframes rxg3t1u1w11{0%,28.71%{fill:#fff}27.56%{fill:#ffd166}}
+@keyframes rxg3t1u1w12{0%,29.86%{fill:#fff}28.71%{fill:#ffd166}}
+@keyframes rxg3t1u1w13{0%,31.01%{fill:#fff}29.86%{fill:#ffd166}}
+@keyframes rxg3t1u1w14{0%,32.16%{fill:#fff}31.01%{fill:#ffd166}}
+@keyframes rxg3t1u1w15{0%,33.8%{fill:#fff}32.16%{fill:#ffd166}}
+@keyframes rxg3t1u2{0%{opacity:0}35.667%{opacity:0}36.067%{opacity:1}37.867%{opacity:1}38.367%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u2w0{0%,37.87%{fill:#fff}35.67%{fill:#ffd166}}
+@keyframes rxg3t1u3{0%{opacity:0}42.333%{opacity:0}42.733%{opacity:1}45.733%{opacity:1}46.233%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u3w0{0%,43.42%{fill:#fff}42.33%{fill:#ffd166}}
+@keyframes rxg3t1u3w1{0%,45.73%{fill:#fff}43.42%{fill:#ffd166}}
+@keyframes rxg3t1u4{0%{opacity:0}49.000%{opacity:0}49.400%{opacity:1}51.200%{opacity:1}51.700%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u4w0{0%,51.2%{fill:#fff}49%{fill:#ffd166}}
+@keyframes rxg3t1u5{0%{opacity:0}55.667%{opacity:0}56.067%{opacity:1}59.067%{opacity:1}59.567%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u5w0{0%,57.07%{fill:#fff}55.67%{fill:#ffd166}}
+@keyframes rxg3t1u5w1{0%,59.07%{fill:#fff}57.07%{fill:#ffd166}}
+@keyframes rxg3t1u6{0%{opacity:0}62.333%{opacity:0}62.733%{opacity:1}71.733%{opacity:1}72.233%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u6w0{0%,63.43%{fill:#fff}62.33%{fill:#ffd166}}
+@keyframes rxg3t1u6w1{0%,64.53%{fill:#fff}63.43%{fill:#ffd166}}
+@keyframes rxg3t1u6w2{0%,65.62%{fill:#fff}64.53%{fill:#ffd166}}
+@keyframes rxg3t1u6w3{0%,67.97%{fill:#fff}65.62%{fill:#ffd166}}
+@keyframes rxg3t1u6w4{0%,69.07%{fill:#fff}67.97%{fill:#ffd166}}
+@keyframes rxg3t1u6w5{0%,70.17%{fill:#fff}69.07%{fill:#ffd166}}
+@keyframes rxg3t1u6w6{0%,71.73%{fill:#fff}70.17%{fill:#ffd166}}
+@keyframes rxg3t1u7{0%{opacity:0}84.667%{opacity:0}85.067%{opacity:1}96.467%{opacity:1}96.967%{opacity:0}100%{opacity:0}}
+@keyframes rxg3t1u7w0{0%,86.14%{fill:#fff}84.67%{fill:#ffd166}}
+@keyframes rxg3t1u7w1{0%,87%{fill:#fff}86.14%{fill:#ffd166}}
+@keyframes rxg3t1u7w2{0%,88.48%{fill:#fff}87%{fill:#ffd166}}
+@keyframes rxg3t1u7w3{0%,89.95%{fill:#fff}88.48%{fill:#ffd166}}
+@keyframes rxg3t1u7w4{0%,92.66%{fill:#fff}89.95%{fill:#ffd166}}
+@keyframes rxg3t1u7w5{0%,93.52%{fill:#fff}92.66%{fill:#ffd166}}
+@keyframes rxg3t1u7w6{0%,94.38%{fill:#fff}93.52%{fill:#ffd166}}
+@keyframes rxg3t1u7w7{0%,95.24%{fill:#fff}94.38%{fill:#ffd166}}
+@keyframes rxg3t1u7w8{0%,96.47%{fill:#fff}95.24%{fill:#ffd166}}</style>
 <rect width="640" height="360" fill="#0b1020"/>
-<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk0"><text x="320" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eef7">Why the Moon has phases</text></g></g>
-<g id="r110"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk1"><line x1="8" y1="110" x2="58" y2="110" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
-<g id="r145"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk2"><line x1="8" y1="145" x2="58" y2="145" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
-<g id="r180"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk3"><line x1="8" y1="180" x2="58" y2="180" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
-<g id="r215"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk4"><line x1="8" y1="215" x2="58" y2="215" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
-<g id="r250"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk5"><line x1="8" y1="250" x2="58" y2="250" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
-<g id="sun"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk6"><text x="33" y="92" text-anchor="middle" font-size="13" font-weight="400" fill="#ffd166">sunlight</text></g></g>
-<g id="orbit"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk9"><circle cx="200" cy="180" r="90" fill="none" stroke="#3a4150" stroke-width="1.5" stroke-dasharray="4 6"/></g></g>
-<g id="earth"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk7"><circle cx="200" cy="180" r="20" fill="#3b82f6"/></g></g>
-<g id="le"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk8"><text x="200" y="226" text-anchor="middle" font-size="13" font-weight="400" fill="#8b949e">Earth</text></g></g>
-<g id="moon"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk10"><g class="a" style="transform-box:view-box;transform-origin:200px 180px;animation-name:rtw7ozk14"><circle cx="110" cy="180" r="14" fill="#262b38"/><g id="lit"><g class="a" style="transform-box:view-box;transform-origin:110px 180px;animation-name:rtw7ozk15"><path d="M110 166 A14 14 0 0 0 110 194 Z" fill="#f5f0d0"/></g></g></g></g></g>
-<g id="view"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk11"><text x="500" y="92" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">seen from Earth</text></g></g>
-<g id="dark"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk12"><circle cx="500" cy="165" r="58" fill="#262b38" stroke="#3a4150" stroke-width="2"/></g></g>
-<g id="p1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk17"><path d="M500 107 A58 58 0 0 1 500 223 A34 58 0 0 0 500 107 Z" fill="#f5f0d0"/></g></g>
-<g id="p2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk21"><path d="M500 107 A58 58 0 0 1 500 223 Z" fill="#f5f0d0"/></g></g>
-<g id="p3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk25"><path d="M500 107 A58 58 0 0 1 500 223 A34 58 0 0 1 500 107 Z" fill="#f5f0d0"/></g></g>
-<g id="p4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk29"><circle cx="500" cy="165" r="58" fill="#f5f0d0"/></g></g>
-<g id="p5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk33"><path d="M500 107 A58 58 0 0 0 500 223 A34 58 0 0 0 500 107 Z" fill="#f5f0d0"/></g></g>
-<g id="p6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk37"><path d="M500 107 A58 58 0 0 0 500 223 Z" fill="#f5f0d0"/></g></g>
-<g id="p7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk41"><path d="M500 107 A58 58 0 0 0 500 223 A34 58 0 0 1 500 107 Z" fill="#f5f0d0"/></g></g>
-<g id="n0"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk13"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">new moon</text></g></g>
-<g id="n1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk18"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">crescent</text></g></g>
-<g id="n2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk22"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">first quarter</text></g></g>
-<g id="n3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk26"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">gibbous</text></g></g>
-<g id="n4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk30"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">full moon</text></g></g>
-<g id="n5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk34"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">gibbous</text></g></g>
-<g id="n6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk38"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">last quarter</text></g></g>
-<g id="n7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk42"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">crescent</text></g></g>
-<g id="n8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rtw7ozk45"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7">new moon</text></g></g>
-<g class="a sub" style="animation-name:rtw7ozu0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.50..3.68"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu0w0">Sunlight</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w1">always</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w2">lights</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w3">one</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w4">half</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w5">of</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w6">the</tspan> <tspan class="a w" style="animation-name:rtw7ozu0w7">Moon.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.08..10.14"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu1w0">As</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w1">the</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w2">Moon</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w3">goes</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w4">round</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w5">the</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w6">Earth,</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w7">we</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w8">see</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w9">more</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w10">or</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w11">less</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w12">of</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w13">that</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w14">lit</tspan> <tspan class="a w" style="animation-name:rtw7ozu1w15">half.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="10.70..11.36"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu2w0">Crescent.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="12.70..13.72"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu3w0">First</tspan> <tspan class="a w" style="animation-name:rtw7ozu3w1">quarter.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="14.70..15.36"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu4w0">Gibbous.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu5"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="16.70..17.72"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu5w0">Full</tspan> <tspan class="a w" style="animation-name:rtw7ozu5w1">moon.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu6"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="18.70..21.52"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu6w0">Then</tspan> <tspan class="a w" style="animation-name:rtw7ozu6w1">it</tspan> <tspan class="a w" style="animation-name:rtw7ozu6w2">shrinks</tspan> <tspan class="a w" style="animation-name:rtw7ozu6w3">again,</tspan> <tspan class="a w" style="animation-name:rtw7ozu6w4">back</tspan> <tspan class="a w" style="animation-name:rtw7ozu6w5">to</tspan> <tspan class="a w" style="animation-name:rtw7ozu6w6">new.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rtw7ozu7"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="25.40..28.94"><tspan x="320"><tspan class="a w" style="animation-name:rtw7ozu7w0">One</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w1">round</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w2">takes</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w3">about</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w4">twenty-nine</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w5">and</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w6">a</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w7">half</tspan> <tspan class="a w" style="animation-name:rtw7ozu7w8">days.</tspan></tspan></text></g>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k0"><text x="320" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eef7">Why the Moon has phases</text></g></g>
+<g id="r110"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k1"><line x1="8" y1="110" x2="58" y2="110" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
+<g id="r145"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k2"><line x1="8" y1="145" x2="58" y2="145" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
+<g id="r180"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k3"><line x1="8" y1="180" x2="58" y2="180" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
+<g id="r215"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k4"><line x1="8" y1="215" x2="58" y2="215" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
+<g id="r250"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k5"><line x1="8" y1="250" x2="58" y2="250" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></g></g>
+<g id="sun"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k6"><text x="33" y="92" text-anchor="middle" font-size="13" font-weight="400" fill="#ffd166">sunlight</text></g></g>
+<g id="orbit"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k9"><circle cx="200" cy="180" r="90" fill="none" stroke="#3a4150" stroke-width="1.5" stroke-dasharray="4 6"/></g></g>
+<g id="earth"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k7"><circle cx="200" cy="180" r="20" fill="#3b82f6"/></g></g>
+<g id="le"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k8"><text x="200" y="226" text-anchor="middle" font-size="13" font-weight="400" fill="#8b949e">Earth</text></g></g>
+<g id="moon"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k10"><g class="a" style="transform-box:view-box;transform-origin:200px 180px;animation-name:rxg3t1k14"><circle cx="110" cy="180" r="14" fill="#262b38"/><g id="lit"><g class="a" style="transform-box:view-box;transform-origin:110px 180px;animation-name:rxg3t1k15"><path d="M110 166 A14 14 0 0 0 110 194 Z" fill="#f5f0d0"/></g></g></g></g></g>
+<g id="view"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k11"><text x="500" y="92" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">seen from Earth</text></g></g>
+<g id="dark"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k12"><circle cx="500" cy="165" r="58" fill="#262b38" stroke="#3a4150" stroke-width="2"/></g></g>
+<g id="p1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k16"><path d="M500 107 A58 58 0 0 1 500 223 A34 58 0 0 0 500 107 Z" fill="#f5f0d0"/></g></g>
+<g id="p2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k18"><path d="M500 107 A58 58 0 0 1 500 223 Z" fill="#f5f0d0"/></g></g>
+<g id="p3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k20"><path d="M500 107 A58 58 0 0 1 500 223 A34 58 0 0 1 500 107 Z" fill="#f5f0d0"/></g></g>
+<g id="p4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k22"><circle cx="500" cy="165" r="58" fill="#f5f0d0"/></g></g>
+<g id="p5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k24"><path d="M500 107 A58 58 0 0 0 500 223 A34 58 0 0 0 500 107 Z" fill="#f5f0d0"/></g></g>
+<g id="p6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k26"><path d="M500 107 A58 58 0 0 0 500 223 Z" fill="#f5f0d0"/></g></g>
+<g id="p7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k28"><path d="M500 107 A58 58 0 0 0 500 223 A34 58 0 0 1 500 107 Z" fill="#f5f0d0"/></g></g>
+<g id="phase"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxg3t1k13"><clipPath id="rxg3t1k30"><rect x="-10000" y="238.2" width="20000" height="27"/></clipPath><g clip-path="url(#rxg3t1k30)"><g class="a" style="animation-name:rxg3t1k30"><text x="500" y="258" text-anchor="middle" font-size="18" font-weight="600" fill="#e8eef7"><tspan x="500">new moon</tspan><tspan x="500" dy="28.8">crescent</tspan><tspan x="500" dy="28.8">first quarter</tspan><tspan x="500" dy="28.8">gibbous</tspan><tspan x="500" dy="28.8">full moon</tspan><tspan x="500" dy="28.8">gibbous</tspan><tspan x="500" dy="28.8">last quarter</tspan><tspan x="500" dy="28.8">crescent</tspan><tspan x="500" dy="28.8">new moon</tspan></text></g></g></g></g>
+<g class="a sub" style="animation-name:rxg3t1u0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.50..3.68"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u0w0">Sunlight</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w1">always</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w2">lights</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w3">one</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w4">half</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w5">of</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w6">the</tspan> <tspan class="a w" style="animation-name:rxg3t1u0w7">Moon.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.08..10.14"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u1w0">As</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w1">the</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w2">Moon</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w3">goes</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w4">round</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w5">the</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w6">Earth,</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w7">we</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w8">see</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w9">more</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w10">or</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w11">less</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w12">of</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w13">that</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w14">lit</tspan> <tspan class="a w" style="animation-name:rxg3t1u1w15">half.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="10.70..11.36"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u2w0">Crescent.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="12.70..13.72"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u3w0">First</tspan> <tspan class="a w" style="animation-name:rxg3t1u3w1">quarter.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="14.70..15.36"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u4w0">Gibbous.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u5"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="16.70..17.72"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u5w0">Full</tspan> <tspan class="a w" style="animation-name:rxg3t1u5w1">moon.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u6"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="18.70..21.52"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u6w0">Then</tspan> <tspan class="a w" style="animation-name:rxg3t1u6w1">it</tspan> <tspan class="a w" style="animation-name:rxg3t1u6w2">shrinks</tspan> <tspan class="a w" style="animation-name:rxg3t1u6w3">again,</tspan> <tspan class="a w" style="animation-name:rxg3t1u6w4">back</tspan> <tspan class="a w" style="animation-name:rxg3t1u6w5">to</tspan> <tspan class="a w" style="animation-name:rxg3t1u6w6">new.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxg3t1u7"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="25.40..28.94"><tspan x="320"><tspan class="a w" style="animation-name:rxg3t1u7w0">One</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w1">round</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w2">takes</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w3">about</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w4">twenty-nine</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w5">and</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w6">a</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w7">half</tspan> <tspan class="a w" style="animation-name:rxg3t1u7w8">days.</tspan></tspan></text></g>
 
 
 </svg>

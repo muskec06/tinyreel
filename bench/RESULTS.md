@@ -15,12 +15,12 @@ Regenerate with `npm run bench`.
 | greeting.reel | 371 | 1175 | 3.2× | 97.6 KB |
 | hello.reel | 579 | 1848 | 3.2× | 159.5 KB |
 | jingle.reel | 679 | 2024 | 3.0× | 108.3 KB |
-| moon-phases.reel | 1318 | 7051 | 5.3× | 303.5 KB |
+| moon-phases.reel | 1100 | 6576 | 6.0× | 302.1 KB |
 | ohms-law.reel | 746 | 2518 | 3.4× | 147.2 KB |
 | passwords.reel | 1536 | 13536 | 8.8× | 557.2 KB |
 | pythagoras.reel | 1103 | 6873 | 6.2× | 493.6 KB |
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
-| **total** | **12679** | **74552** | **5.9×** | |
+| **total** | **12461** | **74077** | **5.9×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

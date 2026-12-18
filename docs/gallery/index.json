@@ -222,13 +222,13 @@
  {
   "name": "moon-phases",
   "title": "Moon phases: the Moon is always half lit by the Sun; going round the Earth, it shows us more or less of that half.",
-  "bytes": 310815,
-  "visualBytes": 18718,
+  "bytes": 309396,
+  "visualBytes": 17299,
   "audioBytes": 276824,
   "runtimeBytes": 14636,
   "tracks": 8,
   "duration": 30,
-  "sourceBytes": 2894
+  "sourceBytes": 2447
  },
  {
   "name": "ohms-law",

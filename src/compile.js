@@ -533,6 +533,27 @@ function countMotion(m, o, name, D, notes) {
   return { ln, name, css, clip, words, gap, x: X, pop };
 }
 
+/**
+ * `words id 8s..24s "new moon,crescent,full"`: the text shows each word in turn, as `count` shows numbers: the first
+ * from before the span, each next one rolling up in (0.2 s) at its turn, the last at the span's end (D-117).
+ */
+function wordsMotion(m, o, name, D) {
+  const { args: a, ln } = m;
+  if (o.kind !== 'text') throw new Error(`line ${ln}: words needs a text object, "${o.id}" is a ${o.kind}`);
+  if (a[0] === undefined || !String(a[0]).includes('..')) throw new Error(`line ${ln}: words needs a time span and a list, e.g. words ${o.id} 1s..4s "one,two,three"`);
+  const [t0, t1] = span(a[0], ln), words = String(a[1] ?? '').split(',').map((w) => w.trim());
+  if (words.length < 2 || words.some((w) => !w)) throw new Error(`line ${ln}: words needs two or more words with commas, e.g. words ${o.id} ${t0}s..${t1}s "one,two,three"`);
+  const size = +(o.kw.size ?? 16), gap = +(size * 1.6).toFixed(1), k = words.length - 1, step = (t1 - t0) / k, d = Math.min(0.2, step / 2);
+  const pts = [[t0, 'translate(0px,0px)']];
+  for (let j = 1; j <= k; j++) {
+    const at = t0 + j * step;
+    pts.push([Math.max(at - d, t0), `translate(0px,${-(j - 1) * gap}px)`], [at, `translate(0px,${-j * gap}px)`]);
+  }
+  const [X, Y] = pair(o.args[0], o.ln);
+  const clip = `<clipPath id="${name}"><rect x="-10000" y="${+(Y - size * 1.1).toFixed(1)}" width="20000" height="${+(size * 1.5).toFixed(1)}"/></clipPath>`;
+  return { ln, name, css: [kf(name, 'transform', pts, D)], clip, words, gap, x: X, pop: null };
+}
+
 /** Every voice is brought to this level in the mix (RMS of its frames above −50 dBFS; bench/LOUDNESS.md, D-077). */
 export const VOICE_DB = -19;
 /** Gain of sfx, tone, notes and drums tracks in a scene with a voice: they were 3–4 dB louder than the voice (D-077). */
@@ -712,10 +733,10 @@ async function compileOnce(src, opts = {}) {
   coverText(ast, S, warnings, shown);
   ast.motions.forEach((m, i) => {
     const name = `k${i}`;
-    if (m.kind === 'count') {
+    if (m.kind === 'count' || m.kind === 'words') {
       if (counted[m.id]) throw new Error(`line ${m.ln}: "${m.id}" is already counted by line ${counted[m.id].ln}`);
       if (!byId[m.id]) throw new Error(`line ${m.ln}: unknown id "${m.id}"`);
-      counted[m.id] = countMotion(m, byId[m.id], name, D, notes);
+      counted[m.id] = (m.kind === 'count' ? countMotion : wordsMotion)(m, byId[m.id], name, D, notes);
       css.push(...counted[m.id].css);
       return;
     }

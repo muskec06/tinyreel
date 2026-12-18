@@ -305,6 +305,19 @@ count p 0s..2.5s 0..100 step=5
 ![count](https://muskec06.github.io/tinyreel/media/lang/count.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=FctBCoMwEAXQfU4xKN2V4SdpNJu5jO1oA6GKE6n09MW3f7tqpRhw-gyKRtMiPdSPYaBttaa7eE6u6dloIz_g7gHqcOvIyk_lAfpqWd5NRoDmUqv0MU-vObvnenyuBGMOnIzAfGVruklyfw)
 
+### words
+`words id 8s..24s "new moon,crescent,full moon"`: the text shows each word in turn, like `count` with words: the first
+from before the span, each next one rolling up in at its turn (evenly spaced), the last from the span's end. One text
+and one line for a label that changes: no stack of texts with fades.
+
+```reel
+reel 320x180 4s bg=#0e1726 poster=3.5
+text s 160,100 "draft" size=32 weight=700 fill=#38bdf8
+words s 0.5s..3s "draft,review,done"
+```
+![words](https://muskec06.github.io/tinyreel/media/lang/words.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=LctBCsMgEAXQfU7xMVuRUZvEjYdpcEwFaYojMfT03fTtX2Ou8I5uGwgPwX7EmdhubsXnlM4terNMne8OgV1JWyKo1J65K0j5cvQOg8vx6nEjQi61xtmHPeUwjbMlgYDMIsZ4-Ufd-Co8dDrfrKYf)
+
 ### Many shapes, one line: stagger
 Give several ids with commas; `stagger=` starts each next one that much later.
 

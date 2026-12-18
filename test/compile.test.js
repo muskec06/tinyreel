@@ -510,3 +510,11 @@ test('pulse rests at full opacity before and after its span; whole dips to min f
   const k = /@keyframes \w+\{([^\n]*opacity[^\n]*)\}/.exec(svg)[1];
   assert.equal(k, '0%{opacity:1}25.000%{opacity:1}34.375%{opacity:0.3}43.750%{opacity:1}53.125%{opacity:0.3}62.500%{opacity:1}100%{opacity:1}');
 });
+
+test('words: a text shows each word in turn, rolling up at its turn, the last at the span end (phase 133)', async () => {
+  const { svg } = await compileRaw('reel 320x180 4s\ntext t 160,90 "new" size=20\nwords t 1s..3s "new,half,full"', { voice: null });
+  assert.match(svg, /<tspan x="160">new<\/tspan><tspan x="160" dy="32">half<\/tspan><tspan x="160" dy="32">full<\/tspan>/);
+  assert.match(svg, /\{0%\{transform:translate\(0px,0px\)\}25\.000%\{transform:translate\(0px,0px\)\}45\.000%\{transform:translate\(0px,0px\)\}50\.000%\{transform:translate\(0px,-32px\)\}70\.000%\{transform:translate\(0px,-32px\)\}75\.000%\{transform:translate\(0px,-64px\)\}100%/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ntext t 160,90 "x"\nwords t 1s..3s "one"', { voice: null }), /^Error: line 3: words needs two or more words with commas/);
+  await assert.rejects(compileRaw('reel 320x180 4s\nrect t 0,0 9x9\nwords t 1s..3s "a,b"', { voice: null }), /^Error: line 3: words needs a text object/);
+});

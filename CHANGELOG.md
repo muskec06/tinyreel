@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `words id 8s..24s "new moon,crescent,full moon"`: one text shows each word in turn, rolling up at its turn (0.2 s), the last at the span's end, like `count` with words. moon-phases uses it for its label (1,347 → 1,129 tokens; bench 1,318 → 1,100).
 
 ## 0.133.0 — 2026-12-18 (Moon phases)
 - Gallery: `moon-phases`, a 30 s narrated science explainer: the Moon goes round the Earth always half lit (a `spin` around the Earth and an opposite `spin` of its lit half keep that half facing the Sun), and beside it the phase seen from Earth, named as it shows (1,318 tokens).

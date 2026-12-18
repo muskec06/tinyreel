@@ -133,13 +133,13 @@ What a model has to write for the same scene. The right column is the compiler's
 | greeting | 371 | 1,175 | 3.2× | 97.6 KB |
 | hello | 579 | 1,848 | 3.2× | 159.5 KB |
 | jingle | 679 | 2,024 | 3.0× | 108.3 KB |
-| moon-phases (30 s, `sub=words`) | 1,318 | 7,051 | 5.3× | 303.5 KB |
+| moon-phases (30 s, `sub=words`) | 1,100 | 6,576 | 6.0× | 302.1 KB |
 | ohms-law | 746 | 2,518 | 3.4× | 147.2 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,536 | 8.8× | 557.2 KB |
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
-| **total** | **12,679** | **74,552** | **5.9×** | |
+| **total** | **12,461** | **74,077** | **5.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
