@@ -18,7 +18,7 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 
 Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a project file. Change one word of the narration and everything is rendered again.
 
-tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 13 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
+tinyreel keeps the whole thing as **text in one file**. A model writes a few lines of `.reel`; the compiler produces an SVG where every shape is a named `<g>`, every motion is a CSS keyframe on one timeline, every subtitle is `<text>`, and the sound, voice included, is an `<audio-code>` block of numbers you can read, diff and edit. A 14 KB player inside the file keeps picture and sound in sync. Open it in any browser, or render a frame-exact MP4.
 
 The file is also readable without eyes: screen readers get its title and voice script, and the player works from the keyboard. Every MP4 gets its subtitles beside it as a `.vtt` (the playground saves one too), and `--no-subs` leaves them out of the picture for sites that show captions themselves.
 
@@ -121,17 +121,17 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 856 | 4,030 | 4.7× | 174.4 KB |
-| app-tap | 764 | 2,080 | 2.7× | 116.5 KB |
-| countdown | 452 | 2,418 | 5.3× | 82.0 KB |
-| data-story | 431 | 2,714 | 6.3× | 131.1 KB |
-| greeting | 371 | 1,254 | 3.4× | 96.9 KB |
-| hello | 579 | 2,058 | 3.6× | 159.0 KB |
-| jingle | 679 | 2,256 | 3.3× | 107.9 KB |
-| ohms-law | 746 | 2,660 | 3.6× | 146.6 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 556.4 KB |
-| request-flow | 514 | 2,381 | 4.6× | 155.0 KB |
-| sound-check | 819 | 2,785 | 3.4× | 150.7 KB |
+| agent-edit | 856 | 4,030 | 4.7× | 174.9 KB |
+| app-tap | 764 | 2,080 | 2.7× | 117.1 KB |
+| countdown | 452 | 2,418 | 5.3× | 82.5 KB |
+| data-story | 431 | 2,714 | 6.3× | 131.6 KB |
+| greeting | 371 | 1,254 | 3.4× | 97.5 KB |
+| hello | 579 | 2,058 | 3.6× | 159.6 KB |
+| jingle | 679 | 2,256 | 3.3× | 108.4 KB |
+| ohms-law | 746 | 2,660 | 3.6× | 147.1 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 556.9 KB |
+| request-flow | 514 | 2,381 | 4.6× | 155.5 KB |
+| sound-check | 819 | 2,785 | 3.4× | 151.2 KB |
 | **total** | **7,747** | **38,196** | **4.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).

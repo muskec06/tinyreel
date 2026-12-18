@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-118/01b-phone-fix](steps/phase-118/01b-phone-fix.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-118/02-phase118-gate](steps/phase-118/02-phase118-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117
 
 ## Phases
@@ -141,7 +141,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01a-phone-measure](steps/phase-118/01a-phone-measure.md) | done | a3c914a |
-| [01b-phone-fix](steps/phase-118/01b-phone-fix.md) | pending | |
+| [01b-phone-fix](steps/phase-118/01b-phone-fix.md) | done, goal not reached | HASH |
 | [02-phase118-gate](steps/phase-118/02-phase118-gate.md) | pending | |
 
 ## Tried and rejected
@@ -154,6 +154,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-118/01b-phone-fix — done, goal not reached (HASH)
+- Found (tracing at a quarter core): every play frame cost 80–270 ms (root.getAnimations each frame and every animation's currentTime set; all keyframes span the whole video); the click waits ~1 s for the worker's cold first job; the first frame after the click lays out the whole SVG (Layout 0.5–0.7 s).
+- What exists: the player keeps its animation list with each one's changing span from its keyframes and sets only those that change since the last time shown (D-105); same computed styles at 40 times on all gallery files and the 3-min scene; stills match. Player 14 KB.
+- Numbers: player-cost seek median ~10× less (passwords 2.1 → 0.2 ms); quarter core: click 1.2–1.5 s, longest task 0.5–0.9 s (goals 1 s / 0.3 s not reached); 1× long-check 10 min click 89 ms.
+- Left: worker cold start and first-frame layout at a slow CPU → phase 119 (gate).
+
 ### phase-118/01a-phone-measure — done (a3c914a)
 - Split: 01a measure, 01b fix. What exists: `node tools/long-check.mjs --slow [--write]` (Chromium in a cgroup allowed 2.5 ms CPU per 10 ms; counts "…" frames in 20 s of play) → bench/PHONE.md (D-104).
 - Found: DevTools CPU throttling does not reach workers ("only supported for pages, not workers"), so a `--cpu 4` would have measured the decode at full speed.
@@ -163,9 +169,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-117/02-phase117-gate — done (997f42a)
 - What exists: report docs/reports/2026-12-18-phase-117.md, 0.118.0, phase-118 step files (long videos at a slow CPU → bench/PHONE.md, fix what fails; gate).
 - Next step will use: tools/long-check.mjs, tools/player-cost.mjs (CPU throttling), src/runtime.js askPart/next. Left: none.
-
-### phase-117/01-click-stages — done (aadaae0)
-- Found (probe with a patched Worker/AudioContext, not kept): Worker, post and AudioContext under 5 ms; the worker's first job 190–290 ms, almost all decodeModel running cold (15 s part: 175 ms cold, 30 ms warm).
-- What exists: a play's or hover's first part is 3 s, the chain's parts stay 15 s (D-103); samples unchanged (range decode, long-check identical).
-- Numbers: long-check click median 10 min 285–312 → 95 ms; check-spread worst median 115 ms (4.3×); slow link first sound gallery 1.1 → 0.7 s, 10 min 1.7 → 1.3 s; slow-check both pass. Player 13.4 KB.
-- Next step will use: phase-117/02 gate. Left: none.

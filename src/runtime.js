@@ -38,7 +38,26 @@ export function attachPlayer(root, decodeModel, domToModel) {
   root.addEventListener('pointermove', () => { hover = true; showKnob(); clearTimeout(still); still = setTimeout(() => { hover = false; showKnob(); }, 1500); });
   root.addEventListener('pointerleave', () => { hover = false; showKnob(); });
   const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
-  const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
+  // the shapes' animations, each with the span (ms) in which it changes: its keyframes cover the whole video, and before
+  // the first change and after the last it shows the same thing, so moving from time `shown` to t sets only those whose
+  // span meets the stretch between (phase 118: a long scene has hundreds of them, and setting all cost every frame)
+  let list = null, shown = null;
+  const span = (a) => {
+    const c = a.effect.getComputedTiming(), k = a.effect.getKeyframes(), n = k.length - 1;
+    if (c.iterations !== 1 || n < 1) return [a, c.delay, c.delay + c.activeDuration];
+    const v = (x) => JSON.stringify(Object.entries(x).filter(([q]) => !/^(offset|computedOffset|easing|composite)$/.test(q)));
+    let i = 0, j = n;
+    while (i < n && v(k[i + 1]) === v(k[0])) i++;
+    while (j > 0 && v(k[j - 1]) === v(k[n])) j--;
+    return [a, c.delay + k[i].computedOffset * c.duration, c.delay + k[j].computedOffset * c.duration];
+  };
+  const show = (to) => {
+    list = list || anims().map((a) => (a.pause(), span(a)));
+    const lo = Math.min(shown ?? -Infinity, to) * 1000, hi = Math.max(shown ?? Infinity, to) * 1000;
+    for (const [a, s, e] of list) if (s <= hi && e >= lo) a.currentTime = to * 1000;
+    shown = to;
+  };
+  const seek = (s) => { t = Math.max(0, Math.min(D, s)); show(t); draw(); };
   const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${held ? '…' : playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s${hurt ? '  · sound damaged' : ''}`; };
   // damaged sound data: the picture and motion still play, silent, and the bar says so
   const decode = () => { if (pcm === null && AC() && fin()) try { pcm = decodeModel(domToModel(ac)); } catch (e) { pcm = 0; hurt = 1; } return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
@@ -118,7 +137,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
   function tick() {
     t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
     if (t >= D) { stop(); seek(D); return; }
-    for (const a of anims()) a.currentTime = t * 1000;
+    show(t);
     draw();
     raf = requestAnimationFrame(tick);
   }
@@ -134,7 +153,6 @@ export function attachPlayer(root, decodeModel, domToModel) {
     if (playing) return;
     if (t >= D - 0.05 || t === poster) t = 0;
     playing = true; hover = false; showKnob();
-    for (const a of anims()) a.pause();
     // the AudioContext is made inside the click (browsers allow sound only then), the samples come from a worker
     const run = ++plays;
     if ((AC() || !fin()) && window.AudioContext) ctx = ctx || new AudioContext();
