@@ -116,7 +116,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-a11y-check](steps/phase-99/01-a11y-check.md) | done | ae44464 |
-| [02-phase99-gate](steps/phase-99/02-phase99-gate.md) | done | HASH |
+| [02-phase99-gate](steps/phase-99/02-phase99-gate.md) | done | 7aaf35e |
 
 ## Phase 100 — The README runs as written
 
@@ -135,7 +135,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-99/02-phase99-gate — done (HASH)
+### phase-99/02-phase99-gate — done (7aaf35e)
 - What exists: report docs/reports/2026-12-18-phase-99.md, 0.100.0, phase-100 step files (README commands run against the packed package; links resolve; gate).
 - Next step will use: tools/pack-check.mjs (npm pack in a temp folder), README.md and AGENTS.md code blocks, docs/*.md links. Left: none.
 
