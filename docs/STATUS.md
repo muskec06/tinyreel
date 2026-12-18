@@ -139,7 +139,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-binary-search](steps/phase-122/01-binary-search.md) | done | cdbc3b3 |
-| [02-phase122-gate](steps/phase-122/02-phase122-gate.md) | done | HASH |
+| [02-phase122-gate](steps/phase-122/02-phase122-gate.md) | done | 3496f1e |
 
 ## Phase 123 — A row in one line
 
@@ -158,7 +158,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-122/02-phase122-gate — done (HASH)
+### phase-122/02-phase122-gate — done (3496f1e)
 - What exists: report docs/reports/2026-12-18-phase-122.md, 0.123.0, phase-123 step files (a `row` shape, measured on binary-search; gate).
 - Next step will use: src/compile.js chart shape (ids like `id-1`), ai/SYSTEM_PROMPT.md, examples/binary-search.reel. Left: none.
 
