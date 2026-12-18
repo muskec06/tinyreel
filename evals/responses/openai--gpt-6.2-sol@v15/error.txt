@@ -1,0 +1,10 @@
+reel 640x360 4s bg=#0e1726 poster=2 audio=speech
+rect card 120,112 400x104 r=14 fill=#24334b
+text error 320,176 "Sign-in failed" size=32 weight=700 anchor=middle fill=#e2e8f0 in=card
+move error 0.70s..0.77s from=0,0 to=-12,0 ease=linear
+move error 0.77s..0.88s from=-12,0 to=12,0 ease=linear
+move error 0.88s..0.98s from=12,0 to=-7,0 ease=linear
+move error 0.98s..1.07s from=-7,0 to=5,0 ease=linear
+move error 1.07s..1.17s from=5,0 to=0,0 ease=out
+color error 0.70s..1.17s #e2e8f0>#ff626e
+say 1.25s "Check your password."

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The guide measured live with four models (v16): 75 of 80 short answers clean, against 74 for v13; the trimmed `say +0.3s` explanation is back (without it, v15: 68 of 80, more overlapping voices). bench/EVAL.md, evals/NOTES.md; three row briefs in evals/prompts-row.jsonl (`--set row`).
+- The recorded spend counts every `evals/responses-*` folder.
 
 ## 0.124.0 — 2026-12-18 (A row in one line)
 - New shape `row id x,y WxH labels=2,5,8`: a row of equal boxes, each with its label inside, as `id-1`… (one line for an array, a queue or memory cells). binary-search uses it: 1,283 → 927 tokens. The guide names it in one row and stays under 1,300 tokens (a few phrases shortened).

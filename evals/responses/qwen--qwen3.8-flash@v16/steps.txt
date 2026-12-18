@@ -1,0 +1,34 @@
+reel 640x360 6s bg=#0e1726 poster=3 audio=speech sub=dark,words
+
+rect card1 140,40 360x84 r=16 fill=#1d2b4a
+circle badge1 172,82 24 fill=#4f8cff in=card1
+text num1 172,82 "1" size=24 weight=700 anchor=middle fill=#ffffff in=card1
+text title1 210,62 "Create account" size=22 weight=600 anchor=start fill=#e6edf7 in=card1
+text sub1 210,90 "Start with your email" size=15 anchor=start fill=#9fb0c8 in=card1
+
+rect card2 140,138 360x84 r=16 fill=#1d2b4a
+circle badge2 172,180 24 fill=#36c98e in=card2
+text num2 172,180 "2" size=24 weight=700 anchor=middle fill=#ffffff in=card2
+text title2 210,160 "Connect tools" size=22 weight=600 anchor=start fill=#e6edf7 in=card2
+text sub2 210,188 "Add your favorite apps" size=15 anchor=start fill=#9fb0c8 in=card2
+
+rect card3 140,236 360x84 r=16 fill=#1d2b4a
+circle badge3 172,278 24 fill=#f6a821 in=card3
+text num3 172,278 "3" size=24 weight=700 anchor=middle fill=#ffffff in=card3
+text title3 210,258 "Invite team" size=22 weight=600 anchor=start fill=#e6edf7 in=card3
+text sub3 210,286 "Collaborate from day one" size=15 anchor=start fill=#9fb0c8 in=card3
+
+fade card1 0s..0.5s
+move card1 0s..0.7s from=0,24 to=0,0 ease=out
+sfx 0.1s pop
+say 0.3s "Create your account."
+
+fade card2 1.8s..2.3s
+move card2 1.8s..2.5s from=0,24 to=0,0 ease=out
+sfx 1.9s pop
+say 2.1s "Connect your tools."
+
+fade card3 3.6s..4.1s
+move card3 3.6s..4.3s from=0,24 to=0,0 ease=out
+sfx 3.7s pop
+say 3.9s "Invite your team."

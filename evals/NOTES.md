@@ -151,3 +151,20 @@ Same text as v11's prompt with its three tables written as `- ` lists: 1,298 →
 71 of 80 clean (Haiku 19, Gemini 16, GPT 18, Qwen 18), against 74 (v13) and 72 (v11): under the 72 it had to reach, so it was not kept (D-067).
 The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 texts covering texts; Haiku: one `icon` used as an id; Qwen: one empty answer), and answers were longer (Gemini 716 tokens a scene against 629), which spends more than the 64 saved.
 
+
+## v15 and v16 (phase-124/01): today's guide with `row`
+Phase 123 added a `row` line and shortened seven phrases to stay under 1,300 tokens (D-110). Same four models, 20 short
+briefs, temperature 0, 16,000 tokens.
+- v15 (that guide, 1,297 tokens), $0.40: 68 of 80 clean (Haiku 19, Gemini 14, GPT 19, Qwen 16), under the 72 it had
+  to reach. 7 of the 12 misses are voices that start before the one before ends (v13: 3), 5 of them Gemini and Qwen.
+- The trimmed phrase that bears on it, `say +0.3s` "(after the one before)", went back; `spin`'s `[origin=x,y]` went
+  instead (scale still shows `origin=`): 1,298 tokens.
+- v16 (that guide), $0.41: 75 of 80 clean (Haiku 18, Gemini 18, GPT 19, Qwen 20), against v13 74 and v14 71; one
+  voice overlap left. Mean .reel tokens as before (Haiku 272, Gemini 632, GPT 330, Qwen 415; Qwen's thinking cut one
+  answer short the first time, asked again). Kept (D-111).
+
+## Rows (phase-124/01, `--set row`)
+Three briefs that ask for numbers in a row (evals/prompts-row.jsonl), the same four models, v16 guide, $0.15.
+- Linear search (a fixed row and a marker): all four wrote `row`. Bubble sort and a queue (boxes that swap or leave):
+  none did; they wrote each box as a `rect` and a `text` (7–12 rects), which moving `id-3` of a row would have saved.
+- 8 of the 11 answers are clean, 10 compile (Qwen's queue came back empty).

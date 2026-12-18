@@ -1,0 +1,83 @@
+reel 640x360 14s bg=#0e1726 poster=3 sub=words audio=speech
+
+text title 320,55 "Bubble sort: one pass" size=22 anchor=middle fill=#e8f1ff op=0
+
+rect c1 30,150 80x60 r=10 fill=#1d2b4a op=0
+rect c2 110,150 80x60 r=10 fill=#1d2b4a op=0
+rect c3 190,150 80x60 r=10 fill=#1d2b4a op=0
+rect c4 270,150 80x60 r=10 fill=#1d2b4a op=0
+rect c5 350,150 80x60 r=10 fill=#1d2b4a op=0
+rect c6 430,150 80x60 r=10 fill=#1d2b4a op=0
+
+rect pair 30,150 160x60 r=12 fill=#274a78 op=0
+
+text v5 70,185 "5" size=28 anchor=middle fill=#e8f1ff op=0
+text v3 150,185 "3" size=28 anchor=middle fill=#e8f1ff op=0
+text v8 230,185 "8" size=28 anchor=middle fill=#e8f1ff op=0
+text v1 310,185 "1" size=28 anchor=middle fill=#e8f1ff op=0
+text v6 390,185 "6" size=28 anchor=middle fill=#e8f1ff op=0
+text v2 470,185 "2" size=28 anchor=middle fill=#e8f1ff op=0
+
+text t1 110,115 "5 > 3 swap" size=18 anchor=middle fill=#ffd166 op=0
+text t2 190,115 "5 < 8 no swap" size=18 anchor=middle fill=#ffd166 op=0
+text t3 270,115 "8 > 1 swap" size=18 anchor=middle fill=#ffd166 op=0
+text t4 350,115 "8 > 6 swap" size=18 anchor=middle fill=#ffd166 op=0
+text t5 430,115 "8 > 2 swap" size=18 anchor=middle fill=#ffd166 op=0
+
+text final 320,260 "Largest value is sorted" size=18 anchor=middle fill=#7ee0a1 op=0
+
+fade title 0.2s..0.8s 1
+fade c1,c2,c3,c4,c5,c6 0.3s..0.8s stagger=0.12
+fade v5,v3,v8,v1,v6,v2 0.5s..1.0s stagger=0.12
+fade pair 1.0s..1.3s 0.35
+
+fade t1 1.2s..1.5s 1
+fade t1 2.9s..3.2s 0
+
+fade t2 3.2s..3.5s 1
+fade t2 4.7s..5.0s 0
+
+fade t3 5.0s..5.3s 1
+fade t3 6.5s..6.8s 0
+
+fade t4 6.8s..7.1s 1
+fade t4 8.3s..8.6s 0
+
+fade t5 8.6s..8.9s 1
+fade t5 10.1s..10.4s 0
+
+move pair 3.2s..3.6s from=0,0 to=80,0 ease=inout
+move pair 5.0s..5.4s from=80,0 to=160,0 ease=inout
+move pair 6.8s..7.2s from=160,0 to=240,0 ease=inout
+move pair 8.6s..9.0s from=240,0 to=320,0 ease=inout
+fade pair 10.4s..10.9s 0
+
+move v5 1.8s..2.3s from=0,0 to=80,0 ease=inout
+move v3 1.8s..2.3s from=0,0 to=-80,0 ease=inout
+
+move v8 5.6s..6.1s from=0,0 to=80,0 ease=inout
+move v1 5.6s..6.1s from=0,0 to=-80,0 ease=inout
+
+move v8 7.4s..7.9s from=80,0 to=160,0 ease=inout
+move v6 7.4s..7.9s from=0,0 to=-80,0 ease=inout
+
+move v8 9.2s..9.7s from=160,0 to=240,0 ease=inout
+move v2 9.2s..9.7s from=0,0 to=-80,0 ease=inout
+
+fade final 10.5s..11.0s 1
+pulse v8 10.6s..12.8s period=0.7 min=0.5
+
+say 0.5s "One pass."
+say 1.4s "Five and three swap."
+say 3.2s "Five and eight stay."
+say 5.0s "Eight and one swap."
+say 6.8s "Eight and six swap."
+say 8.6s "Eight and two swap."
+say 10.5s "Eight is sorted."
+
+sfx 1.8s pop vol=0.4
+sfx 3.2s click vol=0.3
+sfx 5.6s pop vol=0.4
+sfx 7.4s pop vol=0.4
+sfx 9.2s pop vol=0.4
+sfx 10.5s chime vol=0.4

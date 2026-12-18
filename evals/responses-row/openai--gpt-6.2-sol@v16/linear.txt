@@ -1,0 +1,29 @@
+reel 640x360 9s bg=#0e1726 poster=7 sub=dark,words audio=speech
+text title 320,62 "Linear search" size=36 weight=700 anchor=middle fill=#f8fafc
+text target 320,105 "Target: 42" size=22 anchor=middle fill=#7dd3fc
+row numbers 48,146 544x62 labels=17,8,31,56,24,42,63,12 fill=#20324d stroke=#607899 width=2
+poly m1 "72,226 92,226 82,214" fill=#fbbf24
+poly m2 "140,226 160,226 150,214" fill=#fbbf24
+poly m3 "208,226 228,226 218,214" fill=#fbbf24
+poly m4 "276,226 296,226 286,214" fill=#fbbf24
+poly m5 "344,226 364,226 354,214" fill=#fbbf24
+poly m6 "412,226 432,226 422,214" fill=#4ade80
+rect match 388,146 68x62 r=5 fill=none stroke=#4ade80 width=3
+text found 320,280 "Found 42 after 6 checks" size=24 weight=700 anchor=middle fill=#4ade80
+show m1 1.8s
+hide m1 2.6s
+show m2 2.6s
+hide m2 3.4s
+show m3 3.4s
+hide m3 4.2s
+show m4 4.2s
+hide m4 5s
+show m5 5s
+hide m5 5.8s
+show m6 5.8s
+show match 5.8s
+fade found 5.8s..6.2s 0..1
+say 0.3s "Let's find forty-two."
+say 1.8s "Check each number from left to right."
+sfx 5.8s chime vol=0.25
+say 6.2s "A match! No need to check the rest."

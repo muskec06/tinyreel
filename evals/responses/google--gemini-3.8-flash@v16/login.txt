@@ -1,0 +1,46 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=3 sub=words
+
+# Card container & inputs
+rect card 190,65 260x215 r=16 fill=#111827 stroke=#1f2937 width=1.5
+text title 320,96 "Account Login" size=15 weight=bold fill=#f8fafc anchor=middle
+text sub 320,116 "Enter your credentials to continue" size=11 fill=#64748b anchor=middle
+rect inp 212,136 216x34 r=8 fill=#1e293b stroke=#334155 width=1
+text inp-txt 226,157 "alex@example.com" size=12 fill=#94a3b8
+
+# Login button
+rect btn 212,188 216x40 r=8 fill=#3b82f6
+text btn-txt 320,213 "Sign In" size=13 weight=bold fill=#ffffff anchor=middle
+
+# Interaction effects
+circle touch 320,208 14 fill=#ffffff op=0
+circle ripple 320,208 4 fill=#bfdbfe op=0
+
+# Toast notification
+rect toast 200,16 240x38 r=19 fill=#0f172a stroke=#22c55e width=1.5 op=0
+icon toast-ic 224,35 check size=16 stroke=#22c55e op=0
+text toast-txt 244,40 "Welcome back!" size=13 weight=bold fill=#f8fafc op=0
+
+# Intro card animation
+fade card,title,sub,inp,inp-txt,btn,btn-txt 0s..0.5s 0..1
+move card,title,sub,inp,inp-txt,btn,btn-txt 0s..0.6s from=0,25 ease=out
+say 0.3s "Tap sign in."
+
+# Tap & Ripple
+fade touch 1.1s..1.3s 0..0.4
+scale touch 1.1s..1.3s 1.5..1.0
+sfx 1.3s click
+scale btn,btn-txt 1.3s..1.42s 0.95
+scale btn,btn-txt 1.42s..1.55s 1.0 ease=back
+color btn 1.3s..1.7s #3b82f6>#1d4ed8>#3b82f6
+fade touch 1.3s..1.5s 0.4..0
+
+scale ripple 1.3s..2.0s 1..20 ease=out
+fade ripple 1.3s..2.0s 0.6..0
+
+# Toast appears
+sfx 1.8s chime
+move toast,toast-ic,toast-txt 1.8s..2.3s from=0,-40 ease=back
+fade toast,toast-ic,toast-txt 1.8s..2.1s 0..1
+say 1.9s "Welcome back!"
+```

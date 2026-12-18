@@ -1,0 +1,79 @@
+```reel
+reel 640x360 11s bg=#0b1329 poster=3 sub=words
+
+# --- Equation Card ---
+rect eq_card 200,24 240x48 r=8 fill=#111e38 stroke=#1e293b width=1
+text eq_v 235,54 "V" size=26 weight=bold fill=#38bdf8 anchor=middle in=eq_card
+text eq_eq 265,54 "=" size=22 weight=bold fill=#94a3b8 anchor=middle in=eq_card
+text eq_i 295,54 "I" size=26 weight=bold fill=#facc15 anchor=middle in=eq_card
+text eq_mul 325,54 "×" size=22 weight=bold fill=#94a3b8 anchor=middle in=eq_card
+text eq_r 355,54 "R" size=26 weight=bold fill=#f43f5e anchor=middle in=eq_card
+
+# --- Circuit Wires ---
+path wire "M140 160 L140 110 L500 110 L500 155 M500 225 L500 270 L140 270 L140 225" fill=none stroke=#334155 width=4 cap=round join=round
+
+# --- Battery (Voltage Source V) ---
+rect bat_body 120,165 40x60 r=4 fill=#0f172a stroke=#38bdf8 width=2
+rect bat_cap 134,159 12x6 r=2 fill=#38bdf8
+text bat_lbl 140,202 "V" size=22 weight=bold fill=#38bdf8 anchor=middle
+text bat_plus 140,148 "+" size=16 weight=bold fill=#38bdf8 anchor=middle
+text bat_minus 140,242 "−" size=16 weight=bold fill=#64748b anchor=middle
+text bat_name 75,198 "Battery" size=14 fill=#94a3b8 anchor=end
+
+# --- Resistor (Resistance R) ---
+path res_zig "M500 155 L486 165 L514 175 L486 185 L514 195 L486 205 L514 215 L500 225" fill=none stroke=#f43f5e width=3.5 cap=round join=round
+text res_lbl 535,198 "R" size=22 weight=bold fill=#f43f5e anchor=start
+text res_name 560,198 "Resistor" size=14 fill=#94a3b8 anchor=start
+
+# --- Current (I) Indicator & Flowing Dots ---
+text cur_lbl 320,92 "Current (I)  →" size=13 weight=bold fill=#facc15 anchor=middle
+
+circle dt1 200,110 4 fill=#facc15
+circle dt2 320,110 4 fill=#facc15
+circle dt3 440,110 4 fill=#facc15
+circle dr1 500,135 4 fill=#facc15
+circle dr2 500,245 4 fill=#facc15
+circle db1 440,270 4 fill=#facc15
+circle db2 320,270 4 fill=#facc15
+circle db3 200,270 4 fill=#facc15
+circle dl1 140,245 4 fill=#facc15
+circle dl2 140,135 4 fill=#facc15
+
+# --- Initial Entrances ---
+scale eq_card 0s..0.6s 0..1 ease=back
+fade wire,bat_body,bat_cap,bat_lbl,bat_plus,bat_minus,bat_name 0.3s..0.8s
+fade res_zig,res_lbl,res_name 0.3s..0.8s
+fade cur_lbl,dt1,dt2,dt3,dr1,dr2,db1,db2,db3,dl1,dl2 0s 0
+
+# --- Narration & Highlights ---
+sfx 0.5s chime
+say 0.5s "Ohm's law states that Voltage equals Current times Resistance."
+
+say +0.3s "Voltage from the battery pushes electric charge through the circuit."
+scale bat_body 3.4s..3.8s 1..1.1 ease=back
+scale bat_body 3.8s..4.1s 1.1..1
+pulse bat_lbl 3.4s..5.2s period=0.6 min=0.3
+scale eq_v 3.4s..3.8s 1..1.25 ease=back
+scale eq_v 3.8s..4.1s 1.25..1
+
+say +0.3s "This push creates a current of flowing electrons..."
+sfx 5.8s whoosh
+fade cur_lbl 5.8s..6.2s 0..1
+fade dt1,dt2,dt3,dr1,dr2,db1,db2,db3,dl1,dl2 5.8s..6.2s 0..1
+scale eq_i 5.8s..6.2s 1..1.25 ease=back
+scale eq_i 6.2s..6.5s 1.25..1
+
+# Current flow motion
+move dt1,dt2,dt3 5.8s..10.5s from=-50,0 to=60,0
+move dr1,dr2 5.8s..10.5s from=0,-30 to=0,30
+move db1,db2,db3 5.8s..10.5s from=50,0 to=-60,0
+move dl1,dl2 5.8s..10.5s from=0,30 to=0,-30
+
+say +0.3s "...while resistance pushes back, restricting the flow."
+sfx 8.4s pop
+scale res_zig 8.4s..8.8s 1..1.2 ease=back
+scale res_zig 8.8s..9.1s 1.2..1
+pulse res_lbl 8.4s..10.5s period=0.5 min=0.3
+scale eq_r 8.4s..8.8s 1..1.25 ease=back
+scale eq_r 8.8s..9.1s 1.25..1
+```

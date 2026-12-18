@@ -1,0 +1,12 @@
+reel 640x360 6s bg=#0e1726 poster=3
+rect housing 258,20 124x276 r=25 fill=#151b25 stroke=#526176 width=3
+circle red 320,70 33 fill=#ff414d
+circle yellow 320,158 33 fill=#51431e
+circle green 320,246 33 fill=#163f32
+color red 2s #ff414d>#501f29
+color yellow 2s #51431e>#ffd43b
+color yellow 4s #ffd43b>#51431e
+color green 4s #163f32>#39eb88
+sfx 0s click
+sfx 2s click
+sfx 4s click

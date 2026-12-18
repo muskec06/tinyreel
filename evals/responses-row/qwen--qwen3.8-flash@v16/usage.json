@@ -1,0 +1,18 @@
+{
+ "model": "qwen/qwen3.8-flash",
+ "prompt": "0fddb5852e36",
+ "answers": {
+  "linear": {
+   "prompt": 1475,
+   "completion": 13775,
+   "cost": 0.006696,
+   "finish": "stop"
+  },
+  "bubble": {
+   "prompt": 1472,
+   "completion": 15672,
+   "cost": 0.007587,
+   "finish": "stop"
+  }
+ }
+}

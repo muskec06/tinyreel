@@ -1,0 +1,22 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech sub=words
+text title 320,80 "Now serving" size=26 weight=600 anchor=middle fill=#ffffff
+rect t1 60,150 80x80 r=10 fill=#f5b942
+rect t2 170,150 80x80 r=10 fill=#1d2b4a stroke=#f5b942 width=2
+rect t3 280,150 80x80 r=10 fill=#1d2b4a stroke=#f5b942 width=2
+rect t4 390,150 80x80 r=10 fill=#1d2b4a stroke=#f5b942 width=2
+rect t5 500,150 80x80 r=10 fill=#1d2b4a stroke=#f5b942 width=2
+text n1 100,205 "1" size=32 weight=700 anchor=middle fill=#0e1726
+text n2 210,205 "2" size=32 weight=700 anchor=middle fill=#ffffff
+text n3 320,205 "3" size=32 weight=700 anchor=middle fill=#ffffff
+text n4 430,205 "4" size=32 weight=700 anchor=middle fill=#ffffff
+text n5 540,205 "5" size=32 weight=700 anchor=middle fill=#ffffff
+fade t1,t2,t3,t4,t5,n1,n2,n3,n4,n5 0.2s..0.8s stagger=0.15
+say 0.5s "Here is the bakery queue."
+color t1 2.2s #f5b942>#7bd389
+fade t1,n1 2.6s..3.3s 0
+move t1,n1 2.6s..3.3s from=0,0 to=0,-60
+move t2,t3,t4,t5,n2,n3,n4,n5 3.4s..4.4s from=0,0 to=-110,0 ease=inout
+say 2.4s "Ticket one is served."
+say +0.3s "Everyone moves up one spot."
+```

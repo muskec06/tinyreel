@@ -1,0 +1,25 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,46 "Plan A vs Plan B" size=26 anchor=middle fill=#e6edf7
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-12
+
+rect a 70,100 220x180 r=16 fill=#1d2b4a stroke=#2c3e63 width=2
+text aLabel 180,132 "Plan A" size=22 anchor=middle fill=#cdd8ea in=a
+text aDesc 180,175 "Safe and simple" size=14 anchor=middle fill=#8fa3c4 in=a
+text aDesc2 180,200 "Good for now" size=14 anchor=middle fill=#8fa3c4 in=a
+fade a 0.3s..0.8s
+move a 0.3s..0.8s from=0,20
+
+rect bglow 344,94 232x192 r=20 fill=none stroke=#ffd166 width=4
+rect b 350,100 220x180 r=16 fill=#223455 stroke=#ffd166 width=3
+text bLabel 460,132 "Plan B" size=22 anchor=middle fill=#fff in=b
+text bDesc 460,175 "Scales faster" size=14 anchor=middle fill=#ffe6a8 in=b
+text bDesc2 460,200 "Lower long-term cost" size=14 anchor=middle fill=#ffe6a8 in=b
+
+fade b 0.6s..1.0s
+scale b 0.6s..1.2s 0.8..1 ease=back origin=460,190
+fade bglow 1.2s..1.6s
+pulse bglow 1.6s..6.4s period=0.8 min=0.2
+
+say 0.8s "Plan A is safe."
+say +0.3s "Plan B is highlighted because it scales faster."

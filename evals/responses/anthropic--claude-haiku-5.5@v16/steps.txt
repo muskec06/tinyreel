@@ -1,0 +1,28 @@
+```
+reel 640x360 9s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+rect c1 40,100 170x150 r=12 fill=#1d2b4a
+text n1 125,150 "1" size=40 anchor=middle fill=#7dd3fc in=c1
+text h1 125,195 "Create account" size=16 anchor=middle in=c1
+text s1 125,225 "Takes under a minute" size=12 anchor=middle fill=#9fb3c8 in=c1
+move c1 0.5s..1.3s from=0,40
+fade c1 0.5s..1s
+
+rect c2 235,100 170x150 r=12 fill=#1d2b4a
+text n2 320,150 "2" size=40 anchor=middle fill=#7dd3fc in=c2
+text h2 320,195 "Verify email" size=16 anchor=middle in=c2
+text s2 320,225 "Click the link we sent" size=12 anchor=middle fill=#9fb3c8 in=c2
+move c2 2.5s..3.3s from=0,40
+fade c2 2.5s..3s
+
+rect c3 430,100 170x150 r=12 fill=#1d2b4a
+text n3 515,150 "3" size=40 anchor=middle fill=#7dd3fc in=c3
+text h3 515,195 "Start a project" size=16 anchor=middle in=c3
+text s3 515,225 "Pick a template to begin" size=12 anchor=middle fill=#9fb3c8 in=c3
+move c3 5s..5.8s from=0,40
+fade c3 5s..5.5s
+
+say 0.5s "First, create an account."
+say 2.5s "Second, verify your email."
+say 5s "Third, start your first project."
+```

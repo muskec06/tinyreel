@@ -1,0 +1,56 @@
+```
+reel 640x360 14s bg=#0e1726 poster=5 sub=words audio=speech
+text title 320,44 "One pass of bubble sort" size=22 anchor=middle fill=#cfd8e8
+rect hl 35,130 170x80 r=10 fill=none stroke=#ffd166 width=3
+
+rect A 35,130 70x70 r=8 fill=#2d4a7a
+text nA 70,172 "5" size=28 anchor=middle fill=#ffffff in=A
+rect B 135,130 70x70 r=8 fill=#2d4a7a
+text nB 170,172 "3" size=28 anchor=middle fill=#ffffff in=B
+rect C 235,130 70x70 r=8 fill=#2d4a7a
+text nC 270,172 "8" size=28 anchor=middle fill=#ffffff in=C
+rect D 335,130 70x70 r=8 fill=#2d4a7a
+text nD 370,172 "1" size=28 anchor=middle fill=#ffffff in=D
+rect E 435,130 70x70 r=8 fill=#2d4a7a
+text nE 470,172 "4" size=28 anchor=middle fill=#ffffff in=E
+rect F 535,130 70x70 r=8 fill=#2d4a7a
+text nF 570,172 "2" size=28 anchor=middle fill=#ffffff in=F
+
+text result 320,300 "8 is in place at the end" size=18 anchor=middle fill=#ffd166
+
+fade title 0s..0.5s
+fade A,B,C,D,E,F 0s..0.5s stagger=0.1
+
+# highlight travels along each neighbour pair
+move hl 1.2s..1.5s from=0,0 to=100,0
+move hl 1.6s..1.9s from=100,0 to=200,0
+move hl 2.7s..3.0s from=200,0 to=300,0
+move hl 3.7s..4.0s from=300,0 to=400,0
+hide hl 4.8s
+
+# swap 1: 5 and 3
+move A 0.5s..1.1s from=0,0 to=100,0
+move B 0.5s..1.1s from=0,0 to=-100,0
+
+# swap 2: 8 and 1
+move C 2.0s..2.6s from=0,0 to=100,0
+move D 2.0s..2.6s from=0,0 to=-100,0
+
+# swap 3: 8 and 4
+move C 3.1s..3.7s from=100,0 to=200,0
+move E 3.1s..3.7s from=0,0 to=-100,0
+
+# swap 4: 8 and 2
+move C 4.1s..4.7s from=200,0 to=300,0
+move F 4.1s..4.7s from=0,0 to=-100,0
+
+fade result 4.8s..5.3s
+
+say 0.2s "Compare neighbours."
+say +0.3s "Five beats three. Swap."
+say +0.3s "Five is under eight. Keep."
+say +0.3s "Eight beats one. Swap."
+say +0.3s "Eight beats four. Swap."
+say +0.3s "Eight beats two. Swap."
+say +0.3s "Eight is at the end."
+```

@@ -1,0 +1,33 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=words audio=speech
+
+rect cardA 60,90 220x190 r=12 fill=#1d2b4a
+rect cardB 360,90 220x190 r=12 fill=#1d2b4a stroke=#4ade80 width=3
+text titleA 170,130 "Plan A" size=24 weight=bold anchor=middle fill=#ffffff
+text titleB 470,130 "Plan B" size=24 weight=bold anchor=middle fill=#ffffff
+text a1 170,178 "Lower upfront cost" size=16 anchor=middle fill=#cbd5e1
+text a2 170,212 "Slower rollout" size=16 anchor=middle fill=#cbd5e1
+text a3 170,246 "Manual checks" size=16 anchor=middle fill=#cbd5e1
+text b1 470,178 "Higher upfront cost" size=16 anchor=middle fill=#cbd5e1
+text b2 470,212 "Faster rollout" size=16 anchor=middle fill=#cbd5e1
+text b3 470,246 "Saves money monthly" size=16 anchor=middle fill=#cbd5e1
+rect badge 400,66 140x24 r=12 fill=#4ade80
+text badgeT 470,83 "Recommended" size=12 weight=bold anchor=middle fill=#0e1726
+
+move cardA 0s..0.6s from=0,20
+fade cardA 0s..0.6s
+move cardB 0.2s..0.8s from=0,20
+fade cardB 0.2s..0.8s
+fade titleA 0.4s..0.8s
+fade titleB 0.5s..0.9s
+fade a1,a2,a3 0.6s..1s stagger=0.3
+fade b1,b2,b3 1.4s..1.8s stagger=0.3
+fade badge 4.5s..5s
+fade badgeT 4.5s..5s
+pulse cardB 5s..10s period=1 min=0.6
+
+say 0.8s "Plan A costs less up front."
+say +0.3s "Plan B costs more at first,"
+say +0.3s "but it saves money every month."
+say +0.3s "That is why I recommend it."
+```

@@ -1,0 +1,119 @@
+reel 640x360 14s bg=#0e1726 poster=11 sub=words audio=speech
+text title 320,60 "Bubble sort: one pass" size=32 weight=700 anchor=middle fill=#f1f5ff
+text direction 320,99 "SCAN LEFT TO RIGHT →" size=15 weight=700 anchor=middle fill=#92a9c8
+rect a 62,151 76x72 r=12 fill=#1b2b42
+rect b 150,151 76x72 r=12 fill=#1b2b42
+rect c 238,151 76x72 r=12 fill=#1b2b42
+rect d 326,151 76x72 r=12 fill=#1b2b42
+rect e 414,151 76x72 r=12 fill=#1b2b42
+rect f 502,151 76x72 r=12 fill=#1b2b42
+rect pair1 62,151 164x72 r=12 fill=none stroke=#ffc96b width=3
+hide pair1 0s
+show pair1 1s
+hide pair1 2.8s
+rect pair2 150,151 164x72 r=12 fill=none stroke=#ffc96b width=3
+hide pair2 0s
+show pair2 2.8s
+hide pair2 4.5s
+rect pair3 238,151 164x72 r=12 fill=none stroke=#ffc96b width=3
+hide pair3 0s
+show pair3 4.5s
+hide pair3 6.2s
+rect pair4 326,151 164x72 r=12 fill=none stroke=#ffc96b width=3
+hide pair4 0s
+show pair4 6.2s
+hide pair4 7.9s
+rect pair5 414,151 164x72 r=12 fill=none stroke=#ffc96b width=3
+hide pair5 0s
+show pair5 7.9s
+hide pair5 9.6s
+rect done 502,151 76x72 r=12 fill=#18453f stroke=#78e6b9 width=3
+fade done 9.6s..10s 0..1
+text fourUp 144,144 "4" size=34 weight=700 anchor=middle fill=#f1f5ff
+move fourUp 1.8s..2.1s from=-44,55 to=0,0 ease=inout
+hide fourUp 2.1s
+text fourDown 188,199 "4" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide fourDown 0s
+show fourDown 2.1s
+move fourDown 2.1s..2.4s from=-44,-55 to=0,0 ease=inout
+text twoDown 144,244 "2" size=34 weight=700 anchor=middle fill=#f1f5ff
+move twoDown 1.8s..2.1s from=44,-45 to=0,0 ease=inout
+hide twoDown 2.1s
+text twoUp 100,199 "2" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide twoUp 0s
+show twoUp 2.1s
+move twoUp 2.1s..2.4s from=44,45 to=0,0 ease=inout
+text sixUp3 320,144 "6" size=34 weight=700 anchor=middle fill=#f1f5ff
+move sixUp3 5.2s..5.5s from=-44,55 to=0,0 ease=inout
+hide sixUp3 5.5s
+text sixDown3 364,199 "6" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide sixDown3 0s
+show sixDown3 5.5s
+move sixDown3 5.5s..5.8s from=-44,-55 to=0,0 ease=inout
+hide sixDown3 6.9s
+text oneDown 320,244 "1" size=34 weight=700 anchor=middle fill=#f1f5ff
+move oneDown 5.2s..5.5s from=44,-45 to=0,0 ease=inout
+hide oneDown 5.5s
+text oneUp 276,199 "1" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide oneUp 0s
+show oneUp 5.5s
+move oneUp 5.5s..5.8s from=44,45 to=0,0 ease=inout
+text sixUp4 408,144 "6" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide sixUp4 0s
+show sixUp4 6.9s
+move sixUp4 6.9s..7.2s from=-44,55 to=0,0 ease=inout
+hide sixUp4 7.2s
+text sixDown4 452,199 "6" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide sixDown4 0s
+show sixDown4 7.2s
+move sixDown4 7.2s..7.5s from=-44,-55 to=0,0 ease=inout
+hide sixDown4 8.6s
+text fiveDown 408,244 "5" size=34 weight=700 anchor=middle fill=#f1f5ff
+move fiveDown 6.9s..7.2s from=44,-45 to=0,0 ease=inout
+hide fiveDown 7.2s
+text fiveUp 364,199 "5" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide fiveUp 0s
+show fiveUp 7.2s
+move fiveUp 7.2s..7.5s from=44,45 to=0,0 ease=inout
+text sixUp5 496,144 "6" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide sixUp5 0s
+show sixUp5 8.6s
+move sixUp5 8.6s..8.9s from=-44,55 to=0,0 ease=inout
+hide sixUp5 8.9s
+text sixDown5 540,199 "6" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide sixDown5 0s
+show sixDown5 8.9s
+move sixDown5 8.9s..9.2s from=-44,-55 to=0,0 ease=inout
+color sixDown5 9.6s..10s #f1f5ff>#78e6b9
+text threeDown 496,244 "3" size=34 weight=700 anchor=middle fill=#f1f5ff
+move threeDown 8.6s..8.9s from=44,-45 to=0,0 ease=inout
+hide threeDown 8.9s
+text threeUp 452,199 "3" size=34 weight=700 anchor=middle fill=#f1f5ff
+hide threeUp 0s
+show threeUp 8.9s
+move threeUp 8.9s..9.2s from=44,45 to=0,0 ease=inout
+text step1 320,285 "1 / 5     4 > 2  ·  Swap" size=21 anchor=middle fill=#ffc96b
+hide step1 0s
+show step1 1s
+hide step1 2.8s
+text step2 320,285 "2 / 5     4 < 6  ·  Keep" size=21 anchor=middle fill=#ffc96b
+hide step2 0s
+show step2 2.8s
+hide step2 4.5s
+text step3 320,285 "3 / 5     6 > 1  ·  Swap" size=21 anchor=middle fill=#ffc96b
+hide step3 0s
+show step3 4.5s
+hide step3 6.2s
+text step4 320,285 "4 / 5     6 > 5  ·  Swap" size=21 anchor=middle fill=#ffc96b
+hide step4 0s
+show step4 6.2s
+hide step4 7.9s
+text step5 320,285 "5 / 5     6 > 3  ·  Swap" size=21 anchor=middle fill=#ffc96b
+hide step5 0s
+show step5 7.9s
+hide step5 9.6s
+text finish 320,285 "Pass complete: 6 is in its final spot" size=22 weight=700 anchor=middle fill=#78e6b9
+fade finish 9.6s..10s 0..1
+say 0.5s "Compare neighbors from left to right."
+say 3.1s "Swap them only if the left number is bigger."
+say 9.8s "After one pass, the biggest number is at the end."

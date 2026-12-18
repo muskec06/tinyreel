@@ -1,0 +1,84 @@
+reel 640x360 14s bg=#0e1726 poster=10 sub=dark,words audio=speech
+text title 320,42 "Ohm’s law" size=32 weight=700 anchor=middle fill=#f4f8ff
+path wire "M124 159 V108 H268 M372 108 H516 V222 H124 V181" fill=none stroke=#8498b4 width=4 cap=round join=round
+path resistor "M268 108 L277 96 L290 120 L303 96 L316 120 L329 96 L342 120 L355 96 L364 108 H372" fill=none stroke=#ffbf70 width=4 cap=round join=round
+line positive 106,159 142,159 stroke=#f4f8ff width=4 cap=round
+line negative 114,181 134,181 stroke=#f4f8ff width=4 cap=round
+text plus 87,164 "+" size=18 fill=#f4f8ff
+text minus 87,187 "−" size=18 fill=#f4f8ff
+text resistorLabel 320,83 "Resistor" size=17 anchor=middle fill=#ffbf70
+text batteryLabel 153,177 "Battery" size=17 fill=#f4f8ff
+text currentLabel 388,177 "Current (I)" size=17 anchor=middle fill=#58e9db
+path currentArrow "M373 198 H334 M341 192 L334 198 L341 204" fill=none stroke=#58e9db width=2 cap=round join=round
+fade currentLabel,currentArrow 1.4s..1.8s 0..1
+circle a 141,108 5 fill=#58e9db
+circle b 384,108 5 fill=#58e9db
+circle c 516,111 5 fill=#58e9db
+circle d 513,222 5 fill=#58e9db
+circle e 141,108 5 fill=#58e9db
+circle f 384,108 5 fill=#58e9db
+circle g 516,111 5 fill=#58e9db
+circle h 513,222 5 fill=#58e9db
+circle i 141,108 5 fill=#58e9db
+circle j 384,108 5 fill=#58e9db
+circle k 516,111 5 fill=#58e9db
+circle l 513,222 5 fill=#58e9db
+circle m 141,108 5 fill=#58e9db
+circle n 384,108 5 fill=#58e9db
+circle o 516,111 5 fill=#58e9db
+circle p 513,222 5 fill=#58e9db
+move a 1.3s..2.55s from=0,0 to=120,0 ease=linear
+move b 2.85s..4.2s from=0,0 to=132,0 ease=linear
+move c 4.2s..5.35s from=0,0 to=0,111 ease=linear
+move d 5.35s..9.2s from=0,0 to=-386,0 ease=linear
+move e 3.1s..4.35s from=0,0 to=120,0 ease=linear
+move f 4.65s..6s from=0,0 to=132,0 ease=linear
+move g 6s..7.15s from=0,0 to=0,111 ease=linear
+move h 7.15s..11s from=0,0 to=-386,0 ease=linear
+move i 4.9s..6.15s from=0,0 to=120,0 ease=linear
+move j 6.45s..7.8s from=0,0 to=132,0 ease=linear
+move k 7.8s..8.95s from=0,0 to=0,111 ease=linear
+move l 8.95s..12.8s from=0,0 to=-386,0 ease=linear
+move m 6.7s..7.95s from=0,0 to=120,0 ease=linear
+move n 8.25s..9.6s from=0,0 to=132,0 ease=linear
+move o 9.6s..10.75s from=0,0 to=0,111 ease=linear
+move p 10.75s..14s from=0,0 to=-326,0 ease=linear
+show a 1.3s
+hide a 2.55s
+show b 2.85s
+hide b 4.2s
+show c 4.2s
+hide c 5.35s
+show d 5.35s
+hide d 9.2s
+show e 3.1s
+hide e 4.35s
+show f 4.65s
+hide f 6s
+show g 6s
+hide g 7.15s
+show h 7.15s
+hide h 11s
+show i 4.9s
+hide i 6.15s
+show j 6.45s
+hide j 7.8s
+show k 7.8s
+hide k 8.95s
+show l 8.95s
+hide l 12.8s
+show m 6.7s
+hide m 7.95s
+show n 8.25s
+hide n 9.6s
+show o 9.6s
+hide o 10.75s
+show p 10.75s
+text formula 320,269 "V = I × R" size=34 weight=700 anchor=middle fill=#f4f8ff
+text example 320,304 "6 volts = 2 amps × 3 ohms" size=21 anchor=middle fill=#ffbf70
+fade formula 4.5s..5s 0..1
+move formula 4.5s..5s from=0,12 ease=out
+fade example 9s..9.5s 0..1
+say 0.4s "The battery’s voltage drives current around the closed loop."
+say 4.5s "Voltage across the resistor equals current times resistance."
+say 9s "Six volts across three ohms gives two amps of current."

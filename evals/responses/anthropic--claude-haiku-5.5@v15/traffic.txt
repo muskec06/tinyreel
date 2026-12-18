@@ -1,0 +1,16 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 audio=small
+rect box 260,60 120x240 r=20 fill=#1d2433
+circle red 320,110 32 fill=#3a1212
+circle amber 320,170 32 fill=#3a2f12
+circle green 320,230 32 fill=#123a1e
+fade box 0s..0.5s
+color red 0s..0.2s #3a1212>#ff3b3b
+color red 2s..2.2s #ff3b3b>#3a1212
+color amber 2s..2.2s #3a2f12>#ffc233
+color amber 4s..4.2s #ffc233>#3a2f12
+color green 4s..4.2s #123a1e>#3ddc6b
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

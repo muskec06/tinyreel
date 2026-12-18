@@ -1,0 +1,21 @@
+```
+reel 640x360 12s bg=#0e1726 poster=6 sub=words audio=speech
+text title 320,50 "Linear search" size=24 weight=bold anchor=middle
+text goal 320,260 "Find 42" size=20 anchor=middle fill=#9fb3c8
+row nums 60,150 520x60 labels=13,8,27,4,42,19,33,9
+fade nums 0s..0.5s
+rect mark 67,222 50x6 r=3 fill=#f5b400
+fade mark 1.5s..1.8s
+move mark 2s..2.5s from=0,0 to=65,0
+move mark 3s..3.5s from=65,0 to=130,0
+move mark 4s..4.5s from=130,0 to=195,0
+move mark 5s..5.5s from=195,0 to=260,0
+color nums-5 6s..6.5s #1d2b4a>#22c55e
+say 0.5s "Linear search checks each number in order, from the left."
+say 2s "Is it 13? Not 13."
+say 3s "Not 8."
+say 4s "Not 27."
+say 5s "Not 4."
+say 6s "Found 42!"
+say +0.3s "That is position five."
+```

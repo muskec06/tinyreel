@@ -1,0 +1,9 @@
+reel 640x360 5s bg=#0e1726 poster=2 langs=tr,de audio=speech
+text greeting 320,168 "Hello!" tr="Merhaba!" de="Hallo!" size=64 weight=700 anchor=middle fill=#fff
+text welcome 320,224 "Nice to meet you." tr="Tanıştığımıza memnun oldum." de="Schön, dich kennenzulernen." size=26 anchor=middle fill=#b8d6ec
+fade greeting 0s..0.4s
+move greeting 0s..0.4s from=0,20 ease=out
+fade welcome 1.3s..1.7s
+move welcome 1.3s..1.7s from=0,12 ease=out
+say 0.4s "Hello!" tr="Merhaba!" de="Hallo!"
+say 1.7s "Nice to meet you." tr="Tanıştığımıza memnun oldum." de="Schön, dich kennenzulernen."

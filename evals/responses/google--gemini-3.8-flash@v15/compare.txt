@@ -1,0 +1,60 @@
+```reel
+reel 640x360 8s bg=#0b1220 poster=4 sub=words
+
+# Header
+text title 320,48 "Choose Your Strategy" size=22 weight=bold fill=#f1f5f9 anchor=middle
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-15
+
+# Plan A (Standard)
+rect cardA 70,80 230x200 r=14 fill=#131d31 stroke=#1e293b width=2
+text planA_tag 90,112 "PLAN A" size=12 weight=bold fill=#64748b anchor=start
+text planA_price 90,142 "$29" size=28 weight=bold fill=#94a3b8 anchor=start
+text planA_term 148,140 "/mo" size=14 fill=#64748b anchor=start
+
+icon a_chk1 98,178 check size=14 stroke=#10b981 width=2
+text a_feat1 116,183 "Core analytics" size=13 fill=#cbd5e1 anchor=start
+
+icon a_chk2 98,210 check size=14 stroke=#10b981 width=2
+text a_feat2 116,215 "Up to 5 seats" size=13 fill=#cbd5e1 anchor=start
+
+icon a_chk3 98,242 x size=14 stroke=#ef4444 width=2
+text a_feat3 116,247 "No priority support" size=13 fill=#64748b anchor=start
+
+fade cardA,planA_tag,planA_price,planA_term,a_chk1,a_feat1,a_chk2,a_feat2,a_chk3,a_feat3 0.2s..0.6s
+move cardA,planA_tag,planA_price,planA_term,a_chk1,a_feat1,a_chk2,a_feat2,a_chk3,a_feat3 0.2s..0.6s from=0,20
+
+# Plan B (Recommended / Winner)
+rect glowB 338,78 234x204 r=16 fill=#3b82f6 op=0
+rect cardB 340,80 230x200 r=14 fill=#172544 stroke=#334155 width=2
+
+rect badgeB 472,68 88x22 r=11 fill=#2563eb
+text badgeB_lbl 516,83 "BEST VALUE" size=10 weight=bold fill=#ffffff anchor=middle
+
+text planB_tag 360,112 "PLAN B" size=12 weight=bold fill=#60a5fa anchor=start
+text planB_price 360,142 "$49" size=28 weight=bold fill=#f8fafc anchor=start
+text planB_term 418,140 "/mo" size=14 fill=#94a3b8 anchor=start
+
+icon b_chk1 368,178 check size=14 stroke=#38bdf8 width=2
+text b_feat1 386,183 "Advanced analytics" size=13 fill=#f1f5f9 anchor=start
+
+icon b_chk2 368,210 check size=14 stroke=#38bdf8 width=2
+text b_feat2 386,215 "Unlimited seats" size=13 fill=#f1f5f9 anchor=start
+
+icon b_chk3 368,242 check size=14 stroke=#38bdf8 width=2
+text b_feat3 386,247 "24/7 dedicated support" size=13 fill=#f1f5f9 anchor=start
+
+fade cardB,badgeB,badgeB_lbl,planB_tag,planB_price,planB_term,b_chk1,b_feat1,b_chk2,b_feat2,b_chk3,b_feat3 0.3s..0.7s
+move cardB,badgeB,badgeB_lbl,planB_tag,planB_price,planB_term,b_chk1,b_feat1,b_chk2,b_feat2,b_chk3,b_feat3 0.3s..0.7s from=0,20
+
+# Highlight Action on Plan B
+sfx 3.2s chime
+color cardB 3.2s..3.6s #334155>#3b82f6 prop=stroke
+fade glowB 3.2s..3.5s 0.25
+pulse glowB 3.5s..7.5s period=1.2 min=0.08
+scale cardB 3.2s..3.5s 1.03 ease=back
+
+# Voiceover
+say 0.4s "Plan A covers everyday essentials at a lower upfront cost."
+say +0.4s "But Plan B includes unlimited seats and dedicated support, giving your team far better long-term value."
+```

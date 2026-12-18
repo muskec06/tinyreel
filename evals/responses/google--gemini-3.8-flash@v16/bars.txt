@@ -1,0 +1,33 @@
+```reel
+reel 640x360 7s bg=#0f172a sub=words
+
+rect card 120,45 400x235 r=16 fill=#1e293b
+text title 320,78 "Quarterly Performance" size=16 weight=bold anchor=middle fill=#f8fafc
+
+chart c 160,105 320x145 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+rect badge 420,86 56x22 r=6 fill=#34d399
+text badge_t 448,101 "BEST" size=11 weight=bold fill=#0f172a anchor=middle
+
+scale c-1 0.5s..1.0s 0..1 axis=y ease=out
+sfx 0.5s pop
+
+scale c-2 1.0s..1.5s 0..1 axis=y ease=out
+sfx 1.0s pop
+
+scale c-3 1.5s..2.0s 0..1 axis=y ease=out
+sfx 1.5s pop
+
+scale c-4 2.0s..2.6s 0..1 axis=y ease=out
+sfx 2.0s chime
+
+color c-4 2.8s..3.2s #38bdf8>#34d399
+
+fade badge 2.8s..3.1s
+move badge 2.8s..3.1s from=0,8
+fade badge_t 2.8s..3.1s
+move badge_t 2.8s..3.1s from=0,8
+
+say 0.5s "Here is our four-month breakdown."
+say +0.3s "With twenty-four units, April was by far our best month!"
+```

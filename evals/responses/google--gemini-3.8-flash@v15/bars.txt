@@ -1,0 +1,55 @@
+```reel
+reel 640x360 7.5s bg=#0f172a poster=3.5 sub=words audio=speech
+
+text title 320,40 "Monthly Revenue" size=20 weight=bold anchor=middle fill=#f8fafc
+text subtitle 320,62 "Values in thousands" size=12 anchor=middle fill=#64748b
+
+line g2 120,120 520,120 stroke=#1e293b width=1 dash=4,4
+line g1 120,190 520,190 stroke=#1e293b width=1 dash=4,4
+line base 110,260 530,260 stroke=#334155 width=2
+
+rect b1 150,176 50x84 r=6 fill=#38bdf8
+rect b2 250,134 50x126 r=6 fill=#38bdf8
+rect b3 350,197 50x63 r=6 fill=#38bdf8
+rect b4 450,92 50x168 r=6 fill=#38bdf8
+
+text l1 175,282 "Jan" size=13 anchor=middle fill=#94a3b8
+text l2 275,282 "Feb" size=13 anchor=middle fill=#94a3b8
+text l3 375,282 "Mar" size=13 anchor=middle fill=#94a3b8
+text l4 475,282 "Apr" size=13 anchor=middle fill=#94a3b8
+
+text v1 175,162 "12k" size=12 weight=bold anchor=middle fill=#38bdf8
+text v2 275,120 "18k" size=12 weight=bold anchor=middle fill=#38bdf8
+text v3 375,183 "9k" size=12 weight=bold anchor=middle fill=#38bdf8
+text v4 475,78 "24k" size=14 weight=bold anchor=middle fill=#22c55e
+
+rect badge 425,44 100x22 r=11 fill=#22c55e
+text badge-t 475,59 "BEST MONTH" size=10 weight=bold anchor=middle fill=#052e16
+
+say 0.4s "Tracking our performance across the first four months..."
+
+sfx 0.8s pop
+scale b1 0.8s..1.2s 0..1 axis=y origin=175,260 ease=back
+fade v1 1.0s..1.3s 0..1
+
+sfx 1.3s pop
+scale b2 1.3s..1.7s 0..1 axis=y origin=275,260 ease=back
+fade v2 1.5s..1.8s 0..1
+
+sfx 1.8s pop
+scale b3 1.8s..2.2s 0..1 axis=y origin=375,260 ease=back
+fade v3 2.0s..2.3s 0..1
+
+sfx 2.4s whoosh
+scale b4 2.4s..2.9s 0..1 axis=y origin=475,260 ease=back
+fade v4 2.7s..3.0s 0..1
+
+say 3.2s "April was our best month yet, soaring to twenty-four!"
+color b4 3.3s..3.7s #38bdf8>#22c55e
+color l4 3.3s..3.7s #94a3b8>#22c55e
+sfx 3.4s chime
+scale badge 3.4s..3.8s 0..1 ease=back
+fade badge 3.4s..3.6s 0..1
+scale badge-t 3.4s..3.8s 0..1 ease=back
+fade badge-t 3.4s..3.6s 0..1
+```

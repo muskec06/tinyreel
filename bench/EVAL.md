@@ -11,6 +11,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v12 | 20/20 | 20 | 18 | 287 | 0.2 | $0.021 |
 | anthropic--claude-haiku-5.5@v13 | 20/20 | 20 | 18 | 267 | 0.2 | $0.018 |
 | anthropic--claude-haiku-5.5@v14 | 20/20 | 19 | 19 | 297 | 0 | $0.019 |
+| anthropic--claude-haiku-5.5@v15 | 20/20 | 20 | 19 | 281 | 0.05 | $0.018 |
+| anthropic--claude-haiku-5.5@v16 | 20/20 | 20 | 18 | 272 | 0.15 | $0.016 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
@@ -30,6 +32,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v12 | 20/20 | 20 | 15 | 612 | 0.4 | $0.239 |
 | google--gemini-3.8-flash@v13 | 20/20 | 20 | 19 | 629 | 0.05 | $0.255 |
 | google--gemini-3.8-flash@v14 | 20/20 | 20 | 16 | 716 | 0.25 | $0.265 |
+| google--gemini-3.8-flash@v15 | 20/20 | 20 | 14 | 627 | 0.5 | $0.248 |
+| google--gemini-3.8-flash@v16 | 20/20 | 19 | 18 | 632 | 0.05 | $0.261 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
 | google--gemini-3.8-flash@v3 | 20/20 | 20 | 18 | 678 | 0.1 | $0.319 |
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.25 | $0.285 |
@@ -37,15 +41,17 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v7 | 20/20 | 19 | 15 | 691 | 0.4 | $0.275 |
 | google--gemini-3.8-flash@v8 | 20/20 | 20 | 16 | 673 | 0.35 | $0.270 |
 | google--gemini-3.8-flash@v9 | 20/20 | 20 | 19 | 680 | 0.1 | $0.281 |
-| meta-llama--llama-4-maverick | 20/20 | 18 | 14 | 220 | 0.35 | $0.010 |
-| meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 11 | 209 | 0.85 | $0.009 |
-| meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 10 | 260 | 0.75 | $0.011 |
+| meta-llama--llama-4-maverick | 20/20 | 18 | 12 | 220 | 0.5 | $0.010 |
+| meta-llama--llama-4-maverick@v2 | 20/20 | 17 | 10 | 209 | 0.9 | $0.009 |
+| meta-llama--llama-4-maverick@v3 | 20/20 | 16 | 8 | 260 | 0.85 | $0.011 |
 | openai--gpt-6.2-sol | 20/20 | 20 | 16 | 387 | 0.2 | $0.086 |
 | openai--gpt-6.2-sol@v10 | 20/20 | 20 | 18 | 340 | 0.2 | $0.078 |
 | openai--gpt-6.2-sol@v11 | 20/20 | 20 | 19 | 339 | 0.05 | $0.077 |
 | openai--gpt-6.2-sol@v12 | 20/20 | 20 | 17 | 362 | 0.25 | $0.083 |
 | openai--gpt-6.2-sol@v13 | 20/20 | 20 | 19 | 319 | 0.05 | $0.073 |
 | openai--gpt-6.2-sol@v14 | 20/20 | 20 | 18 | 314 | 0.15 | $0.072 |
+| openai--gpt-6.2-sol@v15 | 20/20 | 20 | 19 | 338 | 0.05 | $0.080 |
+| openai--gpt-6.2-sol@v16 | 20/20 | 20 | 19 | 330 | 0.05 | $0.073 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 17 | 416 | 0.15 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 18 | 370 | 0.2 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
@@ -59,6 +65,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v13 | 20/20 | 18 | 18 | 300 | 0 | $0.063 |
 | qwen--qwen3.8-flash@v13b | 20/20 | 18 | 14 | 461 | 0.35 | $0.020 |
 | qwen--qwen3.8-flash@v14 | 20/20 | 19 | 18 | 323 | 0.05 | $0.049 |
+| qwen--qwen3.8-flash@v15 | 20/20 | 19 | 16 | 292 | 0.15 | $0.059 |
+| qwen--qwen3.8-flash@v16 | 20/20 | 20 | 20 | 415 | 0 | $0.060 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
@@ -239,6 +247,23 @@ Same text as v11's prompt with its three tables written as `- ` lists: 1,298 →
 The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 texts covering texts; Haiku: one `icon` used as an id; Qwen: one empty answer), and answers were longer (Gemini 716 tokens a scene against 629), which spends more than the 64 saved.
 
 
+## v15 and v16 (phase-124/01): today's guide with `row`
+Phase 123 added a `row` line and shortened seven phrases to stay under 1,300 tokens (D-110). Same four models, 20 short
+briefs, temperature 0, 16,000 tokens.
+- v15 (that guide, 1,297 tokens), $0.40: 68 of 80 clean (Haiku 19, Gemini 14, GPT 19, Qwen 16), under the 72 it had
+  to reach. 7 of the 12 misses are voices that start before the one before ends (v13: 3), 5 of them Gemini and Qwen.
+- The trimmed phrase that bears on it, `say +0.3s` "(after the one before)", went back; `spin`'s `[origin=x,y]` went
+  instead (scale still shows `origin=`): 1,298 tokens.
+- v16 (that guide), $0.41: 75 of 80 clean (Haiku 18, Gemini 18, GPT 19, Qwen 20), against v13 74 and v14 71; one
+  voice overlap left. Mean .reel tokens as before (Haiku 272, Gemini 632, GPT 330, Qwen 415; Qwen's thinking cut one
+  answer short the first time, asked again). Kept (D-111).
+
+## Rows (phase-124/01, `--set row`)
+Three briefs that ask for numbers in a row (evals/prompts-row.jsonl), the same four models, v16 guide, $0.15.
+- Linear search (a fixed row and a marker): all four wrote `row`. Bubble sort and a queue (boxes that swap or leave):
+  none did; they wrote each box as a `rect` and a `text` (7–12 rects), which moving `id-3` of a row would have saved.
+- 8 of the 11 answers are clean, 10 compile (Qwen's queue came back empty).
+
 ## First problem per answer
 
 - anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
@@ -252,9 +277,12 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - anthropic--claude-haiku-5.5@v12/timeline: line 19: text "l2" covers text "l3" (line 20) at 5.75s; both show at once; hide one first or move it
 - anthropic--claude-haiku-5.5@v13/ohm: line 42: voice ends at 13.04s, after the reel (12s)
 - anthropic--claude-haiku-5.5@v13/request: line 37: voice starts at 5.40s while line 36 speaks until 6.18s; move it to 6.4s or later (or write say +0.2s)
-- anthropic--claude-haiku-5.5@v14/weather: line 7: no object "icon"
+- anthropic--claude-haiku-5.5@v14/weather: line 7: no object "icon": write the shape first, e.g. rect icon 20,20 120x60 (ids so far: card, cloud, temp)
+- anthropic--claude-haiku-5.5@v15/bars: line 13: voice starts at 3.60s while line 12 speaks until 4.56s; move it to 4.8s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v16/request: line 41: voice starts at 5.60s while line 40 speaks until 6.54s; move it to 6.7s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v16/planet: line 6: "pivot" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - anthropic--claude-haiku-5.5@v7/steps: line 30: voice starts at 5.70s while line 21 speaks until 6.75s; move it to 7.0s or later (or write say +0.2s)
-- anthropic--claude-haiku-5.5@v8/request: line 18: no object "u"
+- anthropic--claude-haiku-5.5@v8/request: line 18: no object "u": write the shape first, e.g. rect u 20,20 120x60 (ids so far: user, server, database, tu, ts, td, l1, l2)
 - anthropic--claude-haiku-5.5@v8/steps: line 31: voice starts at 5.50s while line 30 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v8/error: line 3: icon "warn" covers text "msg" (line 4) at 0.93s; text is centred on x: anchor=start after the icon, or move one
 - anthropic--claude-opus-5.5/ohm: line 119: voice starts at 10.40s while line 118 speaks until 11.22s; move it to 11.4s or later (or write say +0.2s)
@@ -300,6 +328,14 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - google--gemini-3.8-flash@v14/login: line 60: voice starts at 2.20s while line 59 speaks until 2.86s; move it to 3.1s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v14/steps: line 42: voice starts at 4.30s while line 37 speaks until 5.31s; move it to 5.5s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v14/timeline: line 61: voice starts at 2.50s while line 58 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v15/countdown: line 3: "glow" is never visible: op=0.06 multiplies its fades (up to 0.25), so it shows at most 1.5 %; drop op= or fade to 1
+- google--gemini-3.8-flash@v15/ohm: line 91: voice ends at 13.98s, after the reel (12s)
+- google--gemini-3.8-flash@v15/request: line 50: voice starts at 2.80s while line 41 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v15/code: line 10: text "num1" covers text "l1" (line 14) at 0.81s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v15/steps: line 34: voice starts at 2.60s while line 17 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v15/timeline: line 38: voice starts at 2.80s while line 26 speaks until 3.62s; move it to 3.8s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v16/login: line 34: color needs "#from>#to"
+- google--gemini-3.8-flash@v16/request: line 77: voice starts at 2.40s while line 76 speaks until 3.78s; move it to 4.0s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
@@ -309,10 +345,10 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - google--gemini-3.8-flash@v5/hello: line 2: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v5/ohm: line 86: voice starts at 10.50s while line 85 speaks until 11.30s; move it to 11.5s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v5/request: line 74: voice starts at 2.80s while line 73 speaks until 3.78s; move it to 4.0s or later (or write say +0.2s)
-- google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, got "24"
+- google--gemini-3.8-flash@v5/jingle: line 4: expected a WxH size, e.g. 120x60, got "24"
 - google--gemini-3.8-flash@v5/compare: line 64: voice starts at 4.80s while line 62 speaks until 6.14s; move it to 6.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v5/timeline: line 60: voice starts at 2.50s while line 57 speaks until 3.52s; move it to 3.7s or later (or write say +0.2s)
-- google--gemini-3.8-flash@v6/ohm: line 63: expected an x,y pair, got "0=-30"
+- google--gemini-3.8-flash@v6/ohm: line 63: expected an x,y pair, e.g. 120,80, got "0=-30"
 - google--gemini-3.8-flash@v6/request: line 69: voice starts at 2.80s while line 65 speaks until 3.98s; move it to 4.2s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v6/steps: line 45: voice starts at 4.00s while line 32 speaks until 4.95s; move it to 5.1s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v6/timeline: line 52: voice starts at 2.80s while line 35 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
@@ -320,38 +356,43 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - google--gemini-3.8-flash@v7/ohm: line 93: voice starts at 3.30s while line 91 speaks until 4.66s; move it to 4.9s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v7/request: line 77: voice starts at 4.60s while line 73 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v7/bilingual: line 11: text "t1_code" covers text "t1_text" (line 12) at 1.71s; both show at once; hide one first or move it
-- google--gemini-3.8-flash@v7/compare: line 20: fade needs an id and a time
+- google--gemini-3.8-flash@v7/compare: line 20: fade needs an id and a time, e.g. fade box 0s..0.5s
 - google--gemini-3.8-flash@v7/timeline: line 65: voice starts at 2.80s while line 64 speaks until 4.14s; move it to 4.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v8/ohm: line 89: voice starts at 6.60s while line 86 speaks until 7.60s; move it to 7.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v8/request: line 53: voice starts at 2.80s while line 49 speaks until 4.14s; move it to 4.3s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v8/code: line 21: text "prompt" covers text "out" (line 22) at 5.21s; both show at once; hide one first or move it
 - google--gemini-3.8-flash@v8/error: line 14: icon "err_ico" covers text "err_txt" (line 15) at 1.43s; text is centred on x: anchor=start after the icon, or move one
 - google--gemini-3.8-flash@v9/request: line 83: voice starts at 2.50s while line 82 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
-- meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num"
+- meta-llama--llama-4-maverick/countdown: line 6: duplicate id "num": line 2 already has it; give each shape its own id, e.g. num2
 - meta-llama--llama-4-maverick/bars: line 26: voice starts at 2.60s while line 25 speaks until 4.76s; move it to 5.0s or later (or write say +0.2s)
-- meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+"
+- meta-llama--llama-4-maverick/ohm: line 5: bad id "bat+": an id is a word written before the position, e.g. text t 160,40 "Hello"
+- meta-llama--llama-4-maverick/login: line 5: unknown key y= (ignored)
 - meta-llama--llama-4-maverick/request: line 23: voice starts at 2.20s while line 16 speaks until 2.80s; move it to 3.0s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick/code: line 4: voice ends at 7.62s, after the reel (6s)
 - meta-llama--llama-4-maverick/steps: line 15: text "num3" covers text "t3" (line 16) at 4s; both show at once; hide one first or move it
-- meta-llama--llama-4-maverick@v2/countdown: line 4: duplicate id "count"
+- meta-llama--llama-4-maverick/outro: line 8: unknown key by= (ignored)
+- meta-llama--llama-4-maverick@v2/countdown: line 4: duplicate id "count": line 2 already has it; give each shape its own id, e.g. count2
 - meta-llama--llama-4-maverick@v2/bars: line 20: voice starts at 1.60s while line 19 speaks until 3.68s; move it to 3.9s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/ohm: line 51: voice starts at 2.50s while line 50 speaks until 4.02s; move it to 4.2s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/request: line 21: voice starts at 2.00s while line 17 speaks until 3.10s; move it to 3.3s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/code: line 4: "c" is already typed by line 3
+- meta-llama--llama-4-maverick@v2/planet: line 4: unknown key spin= (ignored)
 - meta-llama--llama-4-maverick@v2/steps: line 25: voice starts at 1.30s while line 24 speaks until 3.32s; move it to 3.5s or later (or write say +0.2s)
-- meta-llama--llama-4-maverick@v2/compare: line 3: duplicate id "a"
+- meta-llama--llama-4-maverick@v2/compare: line 3: duplicate id "a": line 2 already has it; give each shape its own id, e.g. a2
 - meta-llama--llama-4-maverick@v2/timeline: line 17: voice starts at 1.80s while line 12 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v2/outro: line 5: icon "arrow" covers text "subscribe" (line 4) at 0.5s; text is centred on x: anchor=start after the icon, or move one
-- meta-llama--llama-4-maverick@v3/countdown: line 5: duplicate id "count"
+- meta-llama--llama-4-maverick@v3/logo: line 3: unknown key x= (ignored)
+- meta-llama--llama-4-maverick@v3/countdown: line 5: duplicate id "count": line 2 already has it; give each shape its own id, e.g. count2
 - meta-llama--llama-4-maverick@v3/bars: line 17: voice starts at 2.00s while line 15 speaks until 2.74s; move it to 2.9s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/ohm: line 87: voice starts at 2.00s while line 86 speaks until 4.50s; move it to 4.7s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/request: line 41: voice starts at 2.10s while line 40 speaks until 2.70s; move it to 2.9s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/code: line 4: "c" is already typed by line 3
+- meta-llama--llama-4-maverick@v3/planet: line 4: unknown key spin= (ignored)
 - meta-llama--llama-4-maverick@v3/steps: line 29: voice starts at 3.80s while line 28 speaks until 4.99s; move it to 5.2s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/bilingual: line 4: unknown command "Merhaba"
 - meta-llama--llama-4-maverick@v3/compare: line 12: voice starts at 2.50s while line 11 speaks until 3.10s; move it to 3.3s or later (or write say +0.2s)
 - meta-llama--llama-4-maverick@v3/timeline: line 13: voice starts at 1.60s while line 10 speaks until 2.14s; move it to 2.3s or later (or write say +0.2s)
-- meta-llama--llama-4-maverick@v3/outro: line 2: bad number ""
+- meta-llama--llama-4-maverick@v3/outro: line 2: bad number "", e.g. 12
 - openai--gpt-6.2-sol/ohm: line 42: voice starts at 6.80s while line 41 speaks until 7.89s; move it to 8.1s or later (or write say +0.2s)
 - openai--gpt-6.2-sol/request: line 44: voice starts at 4.20s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
 - openai--gpt-6.2-sol/progress: line 36: "p100" is never visible: it shows at 5s, the end of the 5s reel; show it earlier or make the reel longer
@@ -365,6 +406,8 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - openai--gpt-6.2-sol@v13/request: line 35: voice starts at 6.00s while line 34 speaks until 6.54s; move it to 6.7s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v14/pie-less: line 6: text "percent" covers text "caption" (line 7) at 1s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v14/ohm: line 8: text "plus" covers text "batteryLabel" (line 10) at 0.01s; both show at once; hide one first or move it
+- openai--gpt-6.2-sol@v15/login: line 13: this color starts at 1.56s while line 12 is still changing "login" until 1.65s; start it later
+- openai--gpt-6.2-sol@v16/request: line 23: voice starts at 3.95s while line 22 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/error: line 4: text "mark" covers text "message" (line 5) at 0.97s; both show at once; hide one first or move it
@@ -393,7 +436,11 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - qwen--qwen3.8-flash@v13b/steps: line 33: voice starts at 4.80s while line 32 speaks until 5.51s; move it to 5.7s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v14/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v14/request: line 62: voice starts at 4.00s while line 59 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
-- qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position
+- qwen--qwen3.8-flash@v15/bars: line 30: voice starts at 2.10s while line 29 speaks until 2.69s; move it to 2.9s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v15/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v15/request: line 44: voice starts at 5.00s while line 43 speaks until 5.66s; move it to 5.9s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v15/compare: line 21: voice starts at 5.80s while line 20 speaks until 6.48s; move it to 6.7s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position, e.g. line l 20,90 300,90 stroke=#ffffff
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer
 - qwen--qwen3.8-flash@v2/steps: line 9: text "num1" covers text "title1" (line 10) at 0.81s; both show at once; hide one first or move it
@@ -409,22 +456,22 @@ The misses are the usual kinds (Gemini: 3 voices at fixed times that overlap; 3 
 - qwen--qwen3.8-flash@v6/steps: line 4: text "num1" covers text "s1" (line 6) at 0.91s; both show at once; hide one first or move it
 - qwen--qwen3.8-flash@v7/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v7/steps: line 34: voice starts at 2.10s while line 33 speaks until 2.70s; move it to 2.9s or later (or write say +0.2s)
-- qwen--qwen3.8-flash@v8/ohm: line 26: fade needs an id and a time
+- qwen--qwen3.8-flash@v8/ohm: line 26: fade needs an id and a time, e.g. fade box 0s..0.5s
 - qwen--qwen3.8-flash@v8/steps: no reel line in the answer
 - qwen--qwen3.8-flash@v9/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v9/steps: line 31: voice starts at 1.50s while line 30 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v9/error: line 3: icon "err" covers text "msg" (line 4) at 1.31s; text is centred on x: anchor=start after the icon, or move one
-- long: anthropic--claude-haiku-5.5@v13/lyric: line 33: duplicate id "sun"
+- long: anthropic--claude-haiku-5.5@v13/lyric: line 33: duplicate id "sun": line 2 already has it; give each shape its own id, e.g. sun2
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - long: google--gemini-3.8-flash/photosynthesis: line 110: text "wt1" covers text "wt2" (line 111) at 17.81s; both show at once; hide one first or move it (in part "roots", which starts at 10s)
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)
 - long: google--gemini-3.8-flash@v13/coffee: line 30: unknown icon "zap" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
-- long: google--gemini-3.8-flash@v13/photosynthesis: line 9: expected an x,y pair, got "320"
+- long: google--gemini-3.8-flash@v13/photosynthesis: line 9: expected an x,y pair, e.g. 120,80, got "320"
 - long: google--gemini-3.8-flash@v13/launch: line 66: voice starts at 6.30s while line 34 speaks until 7.16s; move it to 7.4s or later (or write say +0.2s) (in part "showcase", which starts at 6s)
 - long: google--gemini-3.8-flash@v13/sales: line 40: trend= is for bars charts (a line chart is its own trend)
 - long: google--gemini-3.8-flash@v13/tutorial: line 61: text "l1_h" covers text "l1_t" (line 62) at 33s; both show at once; hide one first or move it (in part "step4", which starts at 30s)
 - long: openai--gpt-6.2-sol@v13/launch: line 44: unknown icon "tag" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
-- long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, got "34x17"
+- long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, e.g. 120,80, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer
 - long: qwen--qwen3.8-flash/sales: no reel line in the answer
 - long: qwen--qwen3.8-flash/lyric: no reel line in the answer

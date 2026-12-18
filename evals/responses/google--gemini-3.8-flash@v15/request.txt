@@ -1,0 +1,74 @@
+```reel
+reel 640x360 8.5s bg=#0b1329 poster=3 sub=words
+
+# Title badge
+rect badge 220,38 200x32 r=16 fill=#1e293b stroke=#334155 width=1
+text title 320,59 "CLIENT - SERVER ARCHITECTURE" size=10 weight=700 fill=#94a3b8 anchor=middle in=badge
+
+# Connection tracks
+line track1 160,150 270,150 stroke=#334155 width=2 dash=4,4
+line track2 370,150 480,150 stroke=#334155 width=2 dash=4,4
+
+# Node cards
+rect c_box 60,95 100x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon u_ico 110,135 user size=40 stroke=#38bdf8 width=2
+text u_lbl 110,182 "Client" size=14 weight=600 fill=#cbd5e1 anchor=middle
+
+rect s_box 270,95 100x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon s_ico 320,135 server size=40 stroke=#c084fc width=2
+text s_lbl 320,182 "Server" size=14 weight=600 fill=#cbd5e1 anchor=middle
+
+rect d_box 480,95 100x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon d_ico 530,135 database size=40 stroke=#4ade80 width=2
+text d_lbl 530,182 "Database" size=14 weight=600 fill=#cbd5e1 anchor=middle
+
+# Initial node entrance
+fade c_box,u_ico,u_lbl 0s..0.4s
+scale c_box 0s..0.4s 0..1 ease=back
+fade s_box,s_ico,s_lbl 0.15s..0.55s
+scale s_box 0.15s..0.55s 0..1 ease=back
+fade d_box,d_ico,d_lbl 0.3s..0.7s
+scale d_box 0.3s..0.7s 0..1 ease=back
+
+# Request packets
+circle pkt1 110,150 7 fill=#38bdf8 op=0
+circle pkt2 320,150 7 fill=#c084fc op=0
+
+# Response packets
+circle pkt3 530,150 7 fill=#4ade80 op=0
+circle pkt4 320,150 7 fill=#38bdf8 op=0
+
+# Step 1: Client -> Server
+say 0.4s "A user sends a request to the server."
+fade pkt1 0.8s..1.0s 0..1
+move pkt1 1.0s..2.0s from=0,0 to=210,0 ease=inout
+fade pkt1 2.0s..2.1s 1..0
+sfx 1.0s whoosh
+sfx 2.0s click
+color s_box 2.0s..2.5s #c084fc>#334155 prop=stroke
+
+# Step 2: Server -> Database
+say 2.8s "The server queries the database."
+fade pkt2 3.1s..3.3s 0..1
+move pkt2 3.3s..4.3s from=0,0 to=210,0 ease=inout
+fade pkt2 4.3s..4.4s 1..0
+sfx 3.3s whoosh
+sfx 4.3s pop
+color d_box 4.3s..4.8s #4ade80>#334155 prop=stroke
+
+# Step 3: Database -> Server -> Client
+say 5.0s "Data is returned and delivered back to the user."
+fade pkt3 5.2s..5.4s 0..1
+move pkt3 5.4s..6.3s from=0,0 to=-210,0 ease=inout
+fade pkt3 6.3s..6.4s 1..0
+sfx 5.4s whoosh
+sfx 6.3s click
+color s_box 6.3s..6.7s #c084fc>#334155 prop=stroke
+
+fade pkt4 6.4s..6.6s 0..1
+move pkt4 6.6s..7.5s from=0,0 to=-210,0 ease=inout
+fade pkt4 7.5s..7.6s 1..0
+sfx 6.6s whoosh
+sfx 7.5s success
+color c_box 7.5s..8.0s #38bdf8>#334155 prop=stroke
+```

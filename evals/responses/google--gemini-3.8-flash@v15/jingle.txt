@@ -1,0 +1,42 @@
+```reel
+reel 640x360 4s bg=#0b1120 audio=music poster=2.5
+
+# Ascending melody bars
+rect bar1 220,180 14x50 r=7 fill=#38bdf8
+rect bar2 260,165 14x65 r=7 fill=#60a5fa
+rect bar3 300,150 14x80 r=7 fill=#818cf8
+rect bar4 340,135 14x95 r=7 fill=#a78bfa
+rect bar5 380,120 14x110 r=7 fill=#c084fc
+
+scale bar1 0.3s..0.5s 0..1 axis=y origin=227,230 ease=back
+scale bar2 0.52s..0.72s 0..1 axis=y origin=267,230 ease=back
+scale bar3 0.74s..0.94s 0..1 axis=y origin=307,230 ease=back
+scale bar4 0.96s..1.16s 0..1 axis=y origin=347,230 ease=back
+scale bar5 1.18s..1.38s 0..1 axis=y origin=387,230 ease=back
+
+fade bar1,bar2,bar3,bar4,bar5 1.4s..1.6s 0
+move bar1,bar2,bar3,bar4,bar5 1.4s..1.6s to=0,-15
+
+# Resolving checkmark badge
+circle ripple 320,165 60 fill=none stroke=#34d399 width=3 op=0
+circle badge 320,165 46 fill=#059669 stroke=#34d399 width=3
+path check "M300 167 L314 181 L342 151" fill=none stroke=#ffffff width=6 cap=round join=round
+text done 320,242 "ALL SET" size=18 weight=700 fill=#f8fafc anchor=middle font=mono
+
+scale badge 1.5s..1.8s 0..1 ease=back
+fade badge 1.5s..1.7s
+
+scale ripple 1.5s..2.2s 0.8..1.5 ease=out
+fade ripple 1.5s..1.7s 0..0.8
+fade ripple 1.7s..2.2s 0
+
+draw check 1.7s..2.3s ease=out
+
+fade done 1.8s..2.1s
+move done 1.8s..2.1s from=0,12 ease=out
+
+# Audio
+notes 0.3s C4,E4,G4,B4,D5 0.22 wave=bell
+notes 1.5s C5+E5+G5+C6 1.2 wave=bell
+sfx 1.5s success
+```

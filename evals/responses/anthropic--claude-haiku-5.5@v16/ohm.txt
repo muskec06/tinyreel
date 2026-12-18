@@ -1,0 +1,26 @@
+```
+reel 640x360 14s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text title 320,50 "Ohm's law" size=30 weight=bold anchor=middle
+fade title 0s..0.6s
+path loop "M140 120 L500 120 L500 260 L140 260 Z" stroke=#8aa0c0 width=4 fill=none cap=round join=round
+rect bat 128,170 24x40 r=3 fill=#f5c542
+text batl 108,198 "9 V" size=16 anchor=end fill=#f5c542
+rect res 280,106 100x28 r=4 fill=#1d2b4a stroke=#ff7a59 width=3
+text resl 330,125 "R = 10 Ω" size=14 anchor=middle fill=#ffffff in=res
+text eq 320,310 "V = I × R" size=26 weight=bold anchor=middle
+fade eq 0.5s..1.2s
+circle dA 140,120 5 fill=#ffd23f
+circle dB 140,120 5 fill=#ffd23f
+move dA 1s..3s from=0,0 to=360,0 ease=linear
+move dA 3s..4.5s from=360,0 to=360,140 ease=linear
+move dA 4.5s..6.5s from=360,140 to=0,140 ease=linear
+move dA 6.5s..8s from=0,140 to=0,0 ease=linear
+move dB 5s..7s from=0,0 to=360,0 ease=linear
+move dB 7s..8.5s from=360,0 to=360,140 ease=linear
+move dB 8.5s..10.5s from=360,140 to=0,140 ease=linear
+move dB 10.5s..12s from=0,140 to=0,0 ease=linear
+say 0.4s "Ohm's law connects voltage, current and resistance."
+say +0.3s "The battery pushes current around the wire."
+say +0.3s "The resistor slows it down."
+say +0.3s "Voltage equals current times resistance."
+```

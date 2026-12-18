@@ -1,0 +1,29 @@
+```reel
+reel 640x360 4.5s bg=#0b0f19 poster=1.5 sub=words
+
+# Error card container
+rect card 150,130 340x68 r=12 fill=#1e293b stroke=#334155 width=2
+icon warn 185,164 lock size=22 stroke=#94a3b8 in=card
+text msg 218,170 "Invalid password" size=16 weight=600 fill=#cbd5e1 in=card
+
+# Card entrance
+fade card 0.1s..0.5s
+move card 0.1s..0.5s from=0,16 ease=out
+
+# Audio cues
+sfx 0.8s error
+say 0.8s "Check your password."
+
+# Shake motion
+move card 0.8s..0.88s to=-12,0 ease=linear
+move card 0.88s..0.96s from=-12,0 to=12,0 ease=linear
+move card 0.96s..1.04s from=12,0 to=-8,0 ease=linear
+move card 1.04s..1.12s from=-8,0 to=8,0 ease=linear
+move card 1.12s..1.2s from=8,0 to=0,0 ease=out
+
+# Turn red
+color card 0.8s..1.0s #1e293b>#2b1216
+color card 0.8s..1.0s #334155>#ef4444 prop=stroke
+color warn 0.8s..1.0s #94a3b8>#ef4444 prop=stroke
+color msg 0.8s..1.0s #cbd5e1>#fca5a5
+```

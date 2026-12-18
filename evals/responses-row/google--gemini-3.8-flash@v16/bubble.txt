@@ -1,0 +1,96 @@
+```reel
+reel 640x360 13s bg=#0b1120 poster=2 sub=words audio=speech
+
+text title 320,60 "Bubble Sort: Single Pass" size=22 weight=bold anchor=middle fill=#f8fafc
+text desc 320,88 "Compare adjacent pairs and swap if out of order" size=13 anchor=middle fill=#94a3b8
+
+# Six array elements (5, 1, 4, 2, 8, 3)
+rect b0 100,135 60x60 r=12 fill=#334155 stroke=#475569 width=2
+text t0 30,37 "5" size=22 weight=bold anchor=middle fill=#ffffff in=b0
+
+rect b1 176,135 60x60 r=12 fill=#334155 stroke=#475569 width=2
+text t1 30,37 "1" size=22 weight=bold anchor=middle fill=#ffffff in=b1
+
+rect b2 252,135 60x60 r=12 fill=#334155 stroke=#475569 width=2
+text t2 30,37 "4" size=22 weight=bold anchor=middle fill=#ffffff in=b2
+
+rect b3 328,135 60x60 r=12 fill=#334155 stroke=#475569 width=2
+text t3 30,37 "2" size=22 weight=bold anchor=middle fill=#ffffff in=b3
+
+rect b4 404,135 60x60 r=12 fill=#334155 stroke=#475569 width=2
+text t4 30,37 "8" size=22 weight=bold anchor=middle fill=#ffffff in=b4
+
+rect b5 480,135 60x60 r=12 fill=#334155 stroke=#475569 width=2
+text t5 30,37 "3" size=22 weight=bold anchor=middle fill=#ffffff in=b5
+
+# Comparison badge
+rect tag 138,220 136x28 r=14 fill=#1e293b stroke=#38bdf8 width=1
+text tagt 68,18 "5 > 1  Swap" size=12 weight=bold anchor=middle fill=#38bdf8 in=tag
+fade tag 0s 0
+
+# Intro animation
+fade b0,b1,b2,b3,b4,b5 0s..0.4s
+scale b0,b1,b2,b3,b4,b5 0s..0.4s 0.8..1 ease=back
+say 0.4s "We compare adjacent neighbors from left to right."
+
+# Step 1: Compare 5 & 1 -> Swap
+fade tag 1.8s..2s 1
+color b0,b1 1.8s #2563eb
+color tag 1.8s prop=stroke #38bdf8
+say 2.0s "Five is greater than one, so they swap."
+sfx 2.4s whoosh
+move b0 2.3s..2.8s from=0,0 to=76,0 ease=inout
+move b1 2.3s..2.8s from=0,0 to=-76,0 ease=inout
+color b1 2.8s #334155
+
+# Step 2: Compare 5 & 4 -> Swap
+move tag 3.2s..3.5s from=0,0 to=76,0 ease=inout
+text tagt 3.4s "5 > 4  Swap"
+color b2 3.4s #2563eb
+sfx 3.8s whoosh
+move b0 3.7s..4.2s from=76,0 to=152,0 ease=inout
+move b2 3.7s..4.2s from=0,0 to=-76,0 ease=inout
+say 3.8s "Five bubbles forward past four..."
+color b2 4.2s #334155
+
+# Step 3: Compare 5 & 2 -> Swap
+move tag 4.6s..4.9s from=76,0 to=152,0 ease=inout
+text tagt 4.8s "5 > 2  Swap"
+color b3 4.8s #2563eb
+sfx 5.2s whoosh
+move b0 5.1s..5.6s from=152,0 to=228,0 ease=inout
+move b3 5.1s..5.6s from=0,0 to=-76,0 ease=inout
+say 5.2s "and past two."
+color b3 5.6s #334155
+
+# Step 4: Compare 5 & 8 -> Keep
+move tag 6.0s..6.3s from=152,0 to=228,0 ease=inout
+text tagt 6.2s "5 < 8  Keep"
+color b4 6.2s #2563eb
+color tag 6.2s prop=stroke #f59e0b
+sfx 6.4s click
+say 6.4s "Next, five meets eight. Eight is larger, so no swap."
+color b0 6.9s #334155
+
+# Step 5: Compare 8 & 3 -> Swap
+move tag 7.8s..8.1s from=228,0 to=304,0 ease=inout
+text tagt 8.0s "8 > 3  Swap"
+color b5 8.0s #2563eb
+color tag 8.0s prop=stroke #38bdf8
+sfx 8.4s whoosh
+move b4 8.3s..8.8s from=0,0 to=76,0 ease=inout
+move b5 8.3s..8.8s from=0,0 to=-76,0 ease=inout
+say 8.3s "Finally, eight swaps with three."
+color b5 8.8s #334155
+
+# Lock final element
+fade tag 9.2s..9.5s 0
+color b4 9.4s #10b981
+color b4 9.4s prop=stroke #34d399
+sfx 9.5s chime
+say 9.6s "The largest number is now locked at the end of the array."
+
+rect lock 510,210 110x24 r=6 fill=#064e3b stroke=#10b981 width=1
+text lockt 55,15 "Sorted" size=11 weight=bold anchor=middle fill=#34d399 in=lock
+fade lock 9.5s..9.8s
+```

@@ -1,0 +1,97 @@
+```reel
+reel 640x360 7s bg=#181311 poster=2 sub=words
+
+text title 320,46 "ARTISAN BAKERY" size=11 weight=bold anchor=middle fill=#d97706 font=mono
+text subtitle 320,74 "Now Serving" size=22 weight=bold anchor=middle fill=#fef3c7
+
+line counter 60,250 580,250 stroke=#382c26 width=2
+rect base 60,252 520x4 fill=#120e0d
+
+rect badge 90,108 76x18 r=4 fill=#ea580c
+text badge_txt 128,120 "CURRENT" size=8 weight=bold anchor=middle fill=#ffffff font=mono
+
+rect t1 90,132 76x104 r=8 fill=#f59e0b
+text n1 128,194 "41" size=32 weight=bold anchor=middle fill=#181412 font=mono
+
+rect t2 186,132 76x104 r=8 fill=#2a211c stroke=#453730 width=1.5
+text n2 224,194 "42" size=32 weight=bold anchor=middle fill=#f3ede4 font=mono
+
+rect t3 282,132 76x104 r=8 fill=#2a211c stroke=#453730 width=1.5
+text n3 320,194 "43" size=32 weight=bold anchor=middle fill=#f3ede4 font=mono
+
+rect t4 378,132 76x104 r=8 fill=#2a211c stroke=#453730 width=1.5
+text n4 416,194 "44" size=32 weight=bold anchor=middle fill=#f3ede4 font=mono
+
+rect t5 474,132 76x104 r=8 fill=#2a211c stroke=#453730 width=1.5
+text n5 512,194 "45" size=32 weight=bold anchor=middle fill=#f3ede4 font=mono
+
+rect t6 474,132 76x104 r=8 fill=#2a211c stroke=#453730 width=1.5
+text n6 512,194 "46" size=32 weight=bold anchor=middle fill=#f3ede4 font=mono
+
+rect badge2 90,108 76x18 r=4 fill=#ea580c
+text badge2_txt 128,120 "CURRENT" size=8 weight=bold anchor=middle fill=#ffffff font=mono
+
+fade t1 0s..0.4s
+move t1 0s..0.4s from=0,25 ease=out
+fade n1 0s..0.4s
+move n1 0s..0.4s from=0,25 ease=out
+fade badge 0s..0.4s
+fade badge_txt 0s..0.4s
+
+fade t2 0.1s..0.5s
+move t2 0.1s..0.5s from=0,25 ease=out
+fade n2 0.1s..0.5s
+move n2 0.1s..0.5s from=0,25 ease=out
+
+fade t3 0.2s..0.6s
+move t3 0.2s..0.6s from=0,25 ease=out
+fade n3 0.2s..0.6s
+move n3 0.2s..0.6s from=0,25 ease=out
+
+fade t4 0.3s..0.7s
+move t4 0.3s..0.7s from=0,25 ease=out
+fade n4 0.3s..0.7s
+move n4 0.3s..0.7s from=0,25 ease=out
+
+fade t5 0.4s..0.8s
+move t5 0.4s..0.8s from=0,25 ease=out
+fade n5 0.4s..0.8s
+move n5 0.4s..0.8s from=0,25 ease=out
+
+sfx 0.6s chime
+say 0.8s "Now serving number forty-one!"
+
+sfx 2.7s success
+move t1 2.8s..3.5s to=0,-60 ease=in
+move n1 2.8s..3.5s to=0,-60 ease=in
+move badge 2.8s..3.5s to=0,-60 ease=in
+move badge_txt 2.8s..3.5s to=0,-60 ease=in
+fade t1 3.0s..3.5s 0
+fade n1 3.0s..3.5s 0
+fade badge 3.0s..3.5s 0
+fade badge_txt 3.0s..3.5s 0
+
+sfx 3.6s whoosh
+move t2 3.6s..4.3s to=-96,0 ease=inout
+move n2 3.6s..4.3s to=-96,0 ease=inout
+move t3 3.6s..4.3s to=-96,0 ease=inout
+move n3 3.6s..4.3s to=-96,0 ease=inout
+move t4 3.6s..4.3s to=-96,0 ease=inout
+move n4 3.6s..4.3s to=-96,0 ease=inout
+move t5 3.6s..4.3s to=-96,0 ease=inout
+move n5 3.6s..4.3s to=-96,0 ease=inout
+
+color t2 3.9s..4.3s #2a211c>#f59e0b
+color n2 3.9s..4.3s #f3ede4>#181412
+
+fade badge2 4.1s..4.5s
+scale badge2 4.1s..4.5s 0..1 ease=back
+fade badge2_txt 4.1s..4.5s
+
+fade t6 4.1s..4.6s
+move t6 4.1s..4.6s from=60,0 ease=out
+fade n6 4.1s..4.6s
+move n6 4.1s..4.6s from=60,0 ease=out
+
+say 4.2s "Number forty-two, please step forward!"
+```

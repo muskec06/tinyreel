@@ -1,0 +1,75 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=4.7 sub=words audio=music
+
+text title 320,40 "Linear Search" size=22 weight=bold anchor=middle fill=#f8fafc
+
+rect target_card 240,64 160x32 r=16 fill=#1e293b stroke=#38bdf8 width=1.5
+text target_txt 320,85 "Target: 42" size=14 weight=bold anchor=middle fill=#38bdf8 font=mono
+
+row arr 60,135 520x60 labels=14,7,29,3,58,42,19,81 fill=#1e293b stroke=#334155 width=2 font=mono size=20
+fade arr 0s..0.5s
+move arr 0s..0.5s from=0,20 ease=out
+
+text idx_lbl 48,220 "i =" size=12 font=mono anchor=end fill=#475569
+text i0 93,220 "0" size=13 font=mono anchor=middle fill=#64748b
+text i1 158,220 "1" size=13 font=mono anchor=middle fill=#64748b
+text i2 223,220 "2" size=13 font=mono anchor=middle fill=#64748b
+text i3 288,220 "3" size=13 font=mono anchor=middle fill=#64748b
+text i4 353,220 "4" size=13 font=mono anchor=middle fill=#64748b
+text i5 418,220 "5" size=13 font=mono anchor=middle fill=#64748b
+text i6 483,220 "6" size=13 font=mono anchor=middle fill=#64748b
+text i7 548,220 "7" size=13 font=mono anchor=middle fill=#64748b
+
+rect cursor 60,135 65x60 r=6 fill=none stroke=#38bdf8 width=3
+fade cursor 0.5s..0.7s
+
+icon ptr 93,112 arrow-down size=20 stroke=#38bdf8 width=2.5
+fade ptr 0.5s..0.7s
+
+icon found_ico 418,112 check size=22 stroke=#10b981 width=3
+fade found_ico 4.5s..4.8s
+scale found_ico 4.5s..4.8s 0..1 ease=back
+
+text comp 320,280 "Time Complexity: O(n)" size=14 font=mono anchor=middle fill=#94a3b8
+fade comp 5.2s..5.8s
+move comp 5.2s..5.8s from=0,10
+
+say 0.4s "Linear search checks each element one by one from left to right."
+sfx 0.7s click
+
+move cursor 1.3s..1.6s from=0,0 to=65,0 ease=inout
+move ptr 1.3s..1.6s from=0,0 to=65,0 ease=inout
+color arr-1 1.3s #0f172a
+sfx 1.6s click
+
+move cursor 2.0s..2.3s from=65,0 to=130,0 ease=inout
+move ptr 2.0s..2.3s from=65,0 to=130,0 ease=inout
+color arr-2 2.0s #0f172a
+sfx 2.3s click
+
+move cursor 2.7s..3.0s from=130,0 to=195,0 ease=inout
+move ptr 2.7s..3.0s from=130,0 to=195,0 ease=inout
+color arr-3 2.7s #0f172a
+sfx 3.0s click
+
+move cursor 3.4s..3.7s from=195,0 to=260,0 ease=inout
+move ptr 3.4s..3.7s from=195,0 to=260,0 ease=inout
+color arr-4 3.4s #0f172a
+sfx 3.7s click
+
+move cursor 4.1s..4.5s from=260,0 to=325,0 ease=inout
+move ptr 4.1s..4.5s from=260,0 to=325,0 ease=inout
+color arr-5 4.1s #0f172a
+
+hide ptr 4.5s
+color cursor 4.5s #10b981 prop=stroke
+color arr-6 4.5s #065f46
+color arr-6 4.5s #10b981 prop=stroke
+color i5 4.5s #10b981
+color target_card 4.5s #065f46
+color target_card 4.5s #10b981 prop=stroke
+color target_txt 4.5s #10b981
+sfx 4.5s chime
+
+say 4.6s "Found 42 at index 5!"
+```

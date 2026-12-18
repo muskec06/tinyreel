@@ -1,0 +1,54 @@
+```reel
+reel 640x360 7s bg=#0b1120 sub=words
+
+# Header
+text head 320,42 "Compare Plans" size=22 weight=bold anchor=middle fill=#f8fafc
+move head 0s..0.5s from=0,-15
+fade head 0s..0.5s
+
+# Plan A Card
+rect cardA 70,75 220,210 r=16 fill=#111c30 stroke=#23324d width=2
+text titleA 180,105 "Plan A" size=18 weight=bold anchor=middle fill=#94a3b8 in=cardA
+text priceA 180,135 "$29" size=28 weight=bold anchor=middle fill=#f8fafc in=cardA
+text periodA 180,153 "per month" size=11 anchor=middle fill=#64748b in=cardA
+line divA 95,166 265,166 stroke=#1e293b width=1 in=cardA
+icon checkA1 96,188 check size=14 stroke=#64748b in=cardA
+text featA1 112,192 "10 GB Cloud Storage" size=12 anchor=start fill=#94a3b8 in=cardA
+icon checkA2 96,212 check size=14 stroke=#64748b in=cardA
+text featA2 112,216 "Standard Speed" size=12 anchor=start fill=#94a3b8 in=cardA
+icon crossA3 96,236 x size=14 stroke=#475569 in=cardA
+text featA3 112,240 "Basic Support" size=12 anchor=start fill=#64748b in=cardA
+
+move cardA 0.1s..0.6s from=0,25 ease=out
+fade cardA 0.1s..0.5s
+
+# Plan B Glow & Card
+rect glowB 344,69 232,222 r=22 fill=#2563eb op=0
+rect cardB 350,75 220,210 r=16 fill=#14223d stroke=#23324d width=2
+rect badgeB 405,64 110,22 r=11 fill=#2563eb in=cardB
+text badgeTextB 460,78 "RECOMMENDED" size=9 weight=bold anchor=middle fill=#ffffff in=cardB
+text titleB 460,105 "Plan B" size=18 weight=bold anchor=middle fill=#60a5fa in=cardB
+text priceB 460,135 "$49" size=28 weight=bold anchor=middle fill=#f8fafc in=cardB
+text periodB 460,153 "per month" size=11 anchor=middle fill=#93c5fd in=cardB
+line divB 375,166 545,166 stroke=#1d4ed8 width=1 in=cardB
+icon checkB1 376,188 check size=14 stroke=#60a5fa in=cardB
+text featB1 392,192 "Unlimited Storage" size=12 weight=bold anchor=start fill=#f1f5f9 in=cardB
+icon checkB2 376,212 check size=14 stroke=#60a5fa in=cardB
+text featB2 392,216 "10x Ultra Speed" size=12 weight=bold anchor=start fill=#60a5fa in=cardB
+icon checkB3 376,236 check size=14 stroke=#60a5fa in=cardB
+text featB3 392,240 "24/7 Priority Support" size=12 weight=bold anchor=start fill=#f1f5f9 in=cardB
+
+move cardB,glowB 0.25s..0.75s from=0,25 ease=out
+fade cardB 0.25s..0.65s
+
+# Highlight Plan B
+fade glowB 2s..2.4s 0.4
+pulse glowB 2.4s..7s period=1.1 min=0.1
+color cardB 2s..2.4s #23324d>#3b82f6 prop=stroke
+scale cardB 2s..2.3s 1..1.03 ease=back
+sfx 2s success
+
+# Voiceover
+say 0.5s "While Plan A covers the basics,"
+say +0.2s "Plan B delivers ten times the speed and unlimited scale."
+```

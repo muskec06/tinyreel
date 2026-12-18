@@ -1,0 +1,44 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+icon user1 110,150 user size=56 stroke=#e6edf7 width=3
+text tu 110,230 "User" size=16 anchor=middle fill=#e6edf7
+icon srv 320,150 server size=56 stroke=#e6edf7 width=3
+text ts 320,230 "Server" size=16 anchor=middle fill=#e6edf7
+icon db 530,150 database size=56 stroke=#e6edf7 width=3
+text td 530,230 "Database" size=16 anchor=middle fill=#e6edf7
+
+line a1 170,150 265,150 stroke=#7dd3fc width=3
+line a2 375,150 480,150 stroke=#7dd3fc width=3
+text l1 218,132 "request" size=12 anchor=middle fill=#7dd3fc
+text l2 428,132 "query" size=12 anchor=middle fill=#7dd3fc
+
+line r1 480,190 375,190 stroke=#fbbf24 width=3 dash=4,6
+line r2 265,190 170,190 stroke=#fbbf24 width=3 dash=4,6
+text l3 428,208 "result" size=12 anchor=middle fill=#fbbf24
+text l4 218,208 "response" size=12 anchor=middle fill=#fbbf24
+
+fade user1 0s..0.6s
+fade tu 0s..0.6s
+fade srv 2s..2.6s
+fade ts 2s..2.6s
+fade db 4s..4.6s
+fade td 4s..4.6s
+
+draw a1 1s..1.8s
+fade l1 1s..1.4s
+draw a2 3s..3.8s
+fade l2 3s..3.4s
+pulse srv 2.6s..4s period=0.8 min=0.4
+
+draw r1 5s..5.7s
+fade l3 5s..5.4s
+draw r2 6.2s..6.9s
+fade l4 6.2s..6.6s
+
+say 0.3s "A user sends a request."
+say 2.2s "The server receives it."
+say 4.2s "The server queries the database."
+say 5.6s "The database returns the result."
+say 6.4s "The response reaches the user."
+```

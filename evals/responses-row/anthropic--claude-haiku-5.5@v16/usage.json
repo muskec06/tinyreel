@@ -1,0 +1,24 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt": "0fddb5852e36",
+ "answers": {
+  "linear": {
+   "prompt": 1760,
+   "completion": 2784,
+   "cost": 0.001568,
+   "finish": "stop"
+  },
+  "queue": {
+   "prompt": 1769,
+   "completion": 2198,
+   "cost": 0.001276,
+   "finish": "stop"
+  },
+  "bubble": {
+   "prompt": 1762,
+   "completion": 7051,
+   "cost": 0.003702,
+   "finish": "stop"
+  }
+ }
+}

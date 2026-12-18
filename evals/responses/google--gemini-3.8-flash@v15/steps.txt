@@ -1,0 +1,53 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=2 sub=words
+
+text header 320,48 "Get Started in 3 Steps" size=20 weight=bold fill=#f8fafc anchor=middle
+fade header 0.1s..0.4s
+
+# Card 1: Create Account
+rect card1 40,82 160,182 r=14 fill=#1e293b stroke=#334155 width=1
+circle num1_bg 120,124 18 fill=#0284c7 in=card1
+text num1 120,130 "1" size=16 weight=bold fill=#ffffff anchor=middle in=card1
+text t1 120,172 "Create Account" size=14 weight=bold fill=#f1f5f9 anchor=middle in=card1
+text s1 120,200 "Sign up in seconds" size=11 fill=#94a3b8 anchor=middle in=card1
+text s1_b 120,216 "with your work email" size=11 fill=#64748b anchor=middle in=card1
+
+fade card1 0.3s..0.7s
+scale card1 0.3s..0.7s 0..1 ease=back
+sfx 0.3s pop
+say 0.5s "Step one: create your account in seconds."
+
+# Connector 1
+line link1 206,173 234,173 stroke=#475569 width=2 dash=3,3
+draw link1 2.1s..2.4s
+
+# Card 2: Set Preferences
+rect card2 240,82 160,182 r=14 fill=#1e293b stroke=#334155 width=1
+circle num2_bg 320,124 18 fill=#6366f1 in=card2
+text num2 320,130 "2" size=16 weight=bold fill=#ffffff anchor=middle in=card2
+text t2 320,172 "Set Preferences" size=14 weight=bold fill=#f1f5f9 anchor=middle in=card2
+text s2 320,200 "Tailor your workspace" size=11 fill=#94a3b8 anchor=middle in=card2
+text s2_b 320,216 "to match your goals" size=11 fill=#64748b anchor=middle in=card2
+
+fade card2 2.4s..2.8s
+scale card2 2.4s..2.8s 0..1 ease=back
+sfx 2.4s pop
+say 2.6s "Step two: set up your workspace preferences."
+
+# Connector 2
+line link2 406,173 434,173 stroke=#475569 width=2 dash=3,3
+draw link2 4.2s..4.5s
+
+# Card 3: Invite Team
+rect card3 440,82 160,182 r=14 fill=#1e293b stroke=#334155 width=1
+circle num3_bg 520,124 18 fill=#10b981 in=card3
+text num3 520,130 "3" size=16 weight=bold fill=#ffffff anchor=middle in=card3
+text t3 520,172 "Invite Team" size=14 weight=bold fill=#f1f5f9 anchor=middle in=card3
+text s3 520,200 "Start collaborating" size=11 fill=#94a3b8 anchor=middle in=card3
+text s3_b 520,216 "together in real time" size=11 fill=#64748b anchor=middle in=card3
+
+fade card3 4.5s..4.9s
+scale card3 4.5s..4.9s 0..1 ease=back
+sfx 4.5s chime
+say 4.7s "Step three: invite your team to collaborate."
+```

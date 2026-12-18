@@ -1,0 +1,10 @@
+```
+reel 640x360 9s bg=#0e1726 poster=4 sub=words audio=speech
+code src 60,110 "x = 3\ny = 4\nprint(x + y)" size=18 lh=1.6 fill=#9fd4ff
+type src 0.5s..3.5s cursor
+text out 60,240 "7" size=34 weight=700 fill=#7ee787 anchor=start
+fade out 4s..4.6s
+say 3.8s "First, x gets 3 and y gets 4."
+say +0.3s "Then print adds them together."
+say +0.3s "So the screen shows 7."
+```

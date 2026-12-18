@@ -1,0 +1,9 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+circle ring 320,180 64 fill=none stroke=#7CFFB2 width=4
+scale ring 2.2s..2.6s 0..1 ease=back
+path check 320,180 "M-30 0 L-8 22 L34 -28" fill=none stroke=#7CFFB2 width=10 cap=round join=round
+draw check 2.6s..3.4s
+notes 0.2s C4,E4,G4,C5,E5 0.4 wave=tri vol=0.6
+sfx 3.4s success vol=0.5
+```

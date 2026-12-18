@@ -1,0 +1,3 @@
+{"id": "linear", "brief": "Linear search, narrated: a row of eight numbers, a marker checks them one by one until it finds 42."}
+{"id": "queue", "brief": "A queue at a bakery: five numbered tickets in a row, the first one is served and leaves, the rest move up. Short voiceover."}
+{"id": "bubble", "brief": "One pass of bubble sort on six numbers in a row: neighbours compare and swap, with a short voiceover."}

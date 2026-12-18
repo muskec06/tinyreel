@@ -1,0 +1,22 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=dark,words audio=small
+rect btn 240,150 160x50 r=10 fill=#3b82f6
+text btnt 320,181 "Log in" size=18 weight=600 anchor=middle fill=#ffffff
+circle rip 320,175 40 fill=#ffffff op=0.5
+circle tap 320,175 10 fill=#ffffff op=0.8
+move tap 0.3s..0.8s from=0,-40 to=0,0 ease=out
+fade tap 0.3s..0.8s
+fade tap 1.0s..1.2s 0
+scale rip 1.2s..2.2s 0.1..1 ease=out
+fade rip 1.2s..2.2s 0
+color btn 1.2s..1.6s #3b82f6>#22c55e
+rect toast 170,270 300x50 r=25 fill=#1f2937
+text tt 320,301 "Welcome back" size=18 weight=600 anchor=middle fill=#ffffff
+fade toast 2.2s..2.6s
+move toast 2.2s..2.8s from=0,20 ease=out
+fade tt 2.4s..2.8s
+say 0.5s "Tap log in."
+say 2.2s "Welcome back."
+sfx 1.2s click
+sfx 2.2s success
+```

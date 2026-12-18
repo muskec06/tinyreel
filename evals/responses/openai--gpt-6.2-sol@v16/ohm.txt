@@ -1,0 +1,45 @@
+reel 640x360 14.8s bg=#0e1726 poster=10 sub=words audio=speech
+text title 320,48 "Ohm’s law" size=30 weight=700 anchor=middle fill=#f4f7ff
+path wire "M112 163 V105 H528 V142 M528 210 V246 H112 V185" fill=none stroke=#91a5bf width=4 cap=round join=round
+line positive 89,163 135,163 stroke=#fbbf24 width=5 cap=round
+line negative 99,185 125,185 stroke=#fbbf24 width=5 cap=round
+text plus 72,169 "+" size=20 fill=#fbbf24
+text minus 72,192 "−" size=20 fill=#fbbf24
+path resistor "M528 142 L515 151 L541 161 L515 171 L541 181 L515 191 L541 201 L528 210" fill=none stroke=#fb923c width=4 cap=round join=round
+text batteryLabel 148,179 "Battery" size=18 fill=#fbbf24
+text wireLabel 320,89 "Wire" size=16 anchor=middle fill=#b9c9dd
+text resistorLabel 496,179 "Resistor" size=18 anchor=end fill=#fb923c
+text flowLabel 320,211 "Conventional current" size=17 anchor=middle fill=#5eead4
+fade flowLabel 4.3s..4.7s
+circle topA 112,105 5 fill=#5eead4
+circle topB 112,105 5 fill=#5eead4
+circle topC 112,105 5 fill=#5eead4
+circle topD 112,105 5 fill=#5eead4
+circle bottomA 528,246 5 fill=#5eead4
+circle bottomB 528,246 5 fill=#5eead4
+circle bottomC 528,246 5 fill=#5eead4
+circle bottomD 528,246 5 fill=#5eead4
+move topA 4.3s..8.1s from=0,0 to=416,0 ease=linear
+move topB 6.2s..10s from=0,0 to=416,0 ease=linear
+move topC 8.1s..11.9s from=0,0 to=416,0 ease=linear
+move topD 10s..13.8s from=0,0 to=416,0 ease=linear
+move bottomA 4.3s..8.1s from=0,0 to=-416,0 ease=linear
+move bottomB 6.2s..10s from=0,0 to=-416,0 ease=linear
+move bottomC 8.1s..11.9s from=0,0 to=-416,0 ease=linear
+move bottomD 10s..13.8s from=0,0 to=-416,0 ease=linear
+fade topA,bottomA 4.3s..4.5s
+fade topB,bottomB 6.2s..6.4s
+fade topC,bottomC 8.1s..8.3s
+fade topD,bottomD 10s..10.2s
+fade topA,bottomA 7.9s..8.1s 1..0
+fade topB,bottomB 9.8s..10s 1..0
+fade topC,bottomC 11.7s..11.9s 1..0
+fade topD,bottomD 13.6s..13.8s 1..0
+text equation 320,184 "V = I × R" size=37 weight=700 anchor=middle fill=#f4f7ff
+fade equation 8.4s..8.8s
+text example 320,298 "6 V ÷ 3 Ω = 2 A" size=28 weight=700 anchor=middle fill=#5eead4
+fade example 11.4s..11.8s
+say 0.3s "The battery supplies a voltage across the resistor."
+say 4.3s "Current flows around the closed loop."
+say 8.4s "Voltage equals current times resistance."
+say 11.4s "Six volts across three ohms gives two amps."

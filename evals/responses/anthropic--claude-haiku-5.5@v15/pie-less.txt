@@ -1,0 +1,14 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+text title 320,90 "Where our water goes" size=24 weight=bold anchor=middle fill=#ffffff
+rect track 80,170 480x40 r=20 fill=#1d2b4a
+rect fill 80,170 336x40 r=20 fill=#2e8bff
+text pct 320,250 "0%" size=36 weight=bold anchor=middle fill=#ffffff
+text cap 320,300 "of fresh water goes to farming" size=16 anchor=middle fill=#9fb3d1
+fade title 0s..0.5s
+fade track 0.2s..0.6s
+scale fill 1s..3s 0..1 axis=x origin=80,190 ease=out
+count pct 1s..3s 0..70
+fade cap 0.5s..1s
+say 0.5s "Seventy percent of the fresh water we use goes to farming."
+```

@@ -1,0 +1,28 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=dark,words audio=speech
+text title 320,62 "The round trip" size=32 weight=700 anchor=middle fill=#f1f5f9
+rect usercard 45,117 130x130 r=18 fill=#1d2b4a
+rect servercard 255,117 130x130 r=18 fill=#1d2b4a
+rect dbcard 465,117 130x130 r=18 fill=#1d2b4a
+icon client 110,170 user size=46 stroke=#e2e8f0
+icon host 320,170 server size=46 stroke=#e2e8f0
+icon store 530,170 database size=46 stroke=#e2e8f0
+text ul 110,222 "User" size=18 anchor=middle fill=#e2e8f0
+text sl 320,222 "Server" size=18 anchor=middle fill=#e2e8f0
+text dl 530,222 "Database" size=18 anchor=middle fill=#e2e8f0
+path outa "M184 158 L245 158 M236 151 L245 158 L236 165" fill=none stroke=#67e8f9 width=3 cap=round join=round
+path outb "M394 158 L455 158 M446 151 L455 158 L446 165" fill=none stroke=#67e8f9 width=3 cap=round join=round
+path backb "M455 193 L394 193 M403 186 L394 193 L403 200" fill=none stroke=#86efac width=3 cap=round join=round
+path backa "M245 193 L184 193 M193 186 L184 193 L193 200" fill=none stroke=#86efac width=3 cap=round join=round
+text request 320,288 "REQUEST" size=15 weight=700 anchor=middle fill=#67e8f9
+text reply 320,288 "RESPONSE" size=15 weight=700 anchor=middle fill=#86efac
+fade request 0.4s..0.7s 0..1
+fade request 4s..4.2s 1..0
+fade reply 4.2s..4.5s 0..1
+draw outa 0.6s..1.5s
+draw outb 2.35s..3.25s
+draw backb 4.2s..5.1s
+draw backa 6s..6.9s
+say 0.4s "You send a request."
+say 2.2s "The server queries the database."
+say 4.15s "The database returns the data."
+say 6.05s "The server replies to you."

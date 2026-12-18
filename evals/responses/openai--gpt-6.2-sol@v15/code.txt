@@ -1,0 +1,15 @@
+reel 640x360 10s bg=#0e1726 poster=5 audio=speech
+rect editor 56,44 528x196 r=16 fill=#18273e stroke=#344764 width=1
+circle dot1 78,68 4 fill=#fb7185
+circle dot2 92,68 4 fill=#fbbf24
+circle dot3 106,68 4 fill=#34d399
+text title 122,73 "Python" size=14 font=mono fill=#a4b6d0
+line divider 56,88 584,88 stroke=#344764 width=1
+code source 80,125 "name = 'Ada'\ngreeting = 'Hello, ' + name\nprint(greeting)" size=24 lh=1.45 fill=#dbeafe
+type source 0.5s..3.8s cursor ease=linear
+rect output 56,254 528x52 r=12 fill=#10352f
+text label 76,286 "OUTPUT" size=14 font=mono fill=#86efac
+text value 176,287 "Hello, Ada" size=24 font=mono fill=#dcfce7
+fade output,label,value 3.9s..4.2s
+sfx 4s pop vol=0.2
+say 4.3s "It prints Hello, Ada. The second line joins Hello, comma and space, with the name Ada." rate=175

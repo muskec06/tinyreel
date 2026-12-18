@@ -1,0 +1,46 @@
+```reel
+reel 640x360 6s bg=#0b1120 langs=tr,de poster=2 sub=words
+
+circle glow 320,180 150 fill=#38bdf8 op=0.07
+scale glow 0s..1.2s 0..1 ease=out
+
+rect card 110,65 420x225 r=16 fill=#1e293b stroke=#334155 width=1.5
+move card 0s..0.7s from=0,30 ease=back
+fade card 0s..0.5s
+
+rect badge 260,82 120x24 r=12 fill=#0f172a stroke=#38bdf8 width=1
+text badge_t 320,98 "GREETING" tr="SELAMLAMA" de="BEGRÜSSUNG" size=11 weight=bold fill=#38bdf8 anchor=middle
+move badge,badge_t 0.2s..0.7s from=0,15
+fade badge,badge_t 0.2s..0.6s
+
+text greet 320,140 "Hello! Welcome." tr="Merhaba! Hoş geldiniz." de="Hallo! Willkommen." size=26 weight=bold fill=#f8fafc anchor=middle
+fade greet 0.4s..0.8s
+move greet 0.4s..0.8s from=0,10
+
+text submsg 320,172 "Glad to see you here." tr="Sizi burada gördüğümüze sevindik." de="Schön, Sie hier zu sehen." size=14 fill=#94a3b8 anchor=middle
+fade submsg 0.6s..1s
+
+line div 140,200 500,200 stroke=#334155 width=1
+fade div 0.7s..1.1s
+
+rect p_en 135,215 110x48 r=8 fill=#0f172a stroke=#38bdf8 width=1.5
+text l_en 190,234 "English" size=11 weight=bold fill=#38bdf8 anchor=middle
+text t_en 190,251 "Hello" size=12 fill=#f1f5f9 anchor=middle
+move p_en,l_en,t_en 1s..1.4s from=0,15
+fade p_en,l_en,t_en 1s..1.3s
+
+rect p_tr 265,215 110x48 r=8 fill=#0f172a stroke=#f43f5e width=1.5
+text l_tr 320,234 "Türkçe" size=11 weight=bold fill=#f43f5e anchor=middle
+text t_tr 320,251 "Merhaba" size=12 fill=#f1f5f9 anchor=middle
+move p_tr,l_tr,t_tr 1.2s..1.6s from=0,15
+fade p_tr,l_tr,t_tr 1.2s..1.5s
+
+rect p_de 395,215 110x48 r=8 fill=#0f172a stroke=#facc15 width=1.5
+text l_de 450,234 "Deutsch" size=11 weight=bold fill=#facc15 anchor=middle
+text t_de 450,251 "Hallo" size=12 fill=#f1f5f9 anchor=middle
+move p_de,l_de,t_de 1.4s..1.8s from=0,15
+fade p_de,l_de,t_de 1.4s..1.7s
+
+sfx 0.3s chime
+say 0.8s "Hello! Welcome. Glad to see you here." tr="Merhaba! Hoş geldiniz. Sizi burada gördüğümüze sevindik." de="Hallo! Willkommen. Schön, Sie hier zu sehen."
+```

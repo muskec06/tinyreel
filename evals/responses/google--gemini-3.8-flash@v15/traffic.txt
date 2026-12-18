@@ -1,0 +1,44 @@
+```reel
+reel 640x360 6.5s bg=#0b1120 poster=1
+
+rect pole 252,270 16x90 fill=#1e293b
+rect housing 210,30 100x240 r=24 fill=#111827 stroke=#1e293b width=4
+
+circle red_glow 260,75 42 fill=#ef4444 op=0.25
+circle yellow_glow 260,150 42 fill=#eab308 op=0.25
+circle green_glow 260,225 42 fill=#22c55e op=0.25
+
+circle red 260,75 28 fill=#ef4444 stroke=#1f2937 width=3
+circle yellow 260,150 28 fill=#422006 stroke=#1f2937 width=3
+circle green 260,225 28 fill=#052e16 stroke=#1f2937 width=3
+
+text label_red 350,83 "STOP" size=24 weight=bold fill=#ef4444 anchor=start
+text label_yellow 350,158 "WAIT" size=24 weight=bold fill=#eab308 anchor=start
+text label_green 350,233 "GO" size=24 weight=bold fill=#22c55e anchor=start
+
+hide yellow_glow 0s
+hide green_glow 0s
+hide label_yellow 0s
+hide label_green 0s
+
+sfx 0s click
+say 0.2s "Red."
+
+sfx 2s click
+color red 2s #ef4444>#450a0a
+color yellow 2s #422006>#eab308
+hide red_glow 2s
+show yellow_glow 2s
+hide label_red 2s
+show label_yellow 2s
+say 2.2s "Yellow."
+
+sfx 4s click
+color yellow 4s #eab308>#422006
+color green 4s #052e16>#22c55e
+hide yellow_glow 4s
+show green_glow 4s
+hide label_yellow 4s
+show label_green 4s
+say 4.2s "Green."
+```

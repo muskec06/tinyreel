@@ -1,0 +1,61 @@
+reel 640x360 7s bg=#0b0f19 poster=1
+
+# Traffic light body
+rect pole 232,250 16x60 fill=#1e293b r=3
+rect housing 185,25 110x230 r=24 fill=#0f172a stroke=#1e293b width=3
+
+# Lamp sockets
+circle sock_r 240,80 32 fill=#141c2e stroke=#1e293b width=2
+circle sock_y 240,150 32 fill=#141c2e stroke=#1e293b width=2
+circle sock_g 240,220 32 fill=#141c2e stroke=#1e293b width=2
+
+# Light glows
+circle glow_r 240,80 44 fill=#ef4444 op=0
+circle glow_y 240,150 44 fill=#facc15 op=0
+circle glow_g 240,220 44 fill=#22c55e op=0
+
+# Lamps
+circle light_r 240,80 24 fill=#250f12
+circle light_y 240,150 24 fill=#261e0b
+circle light_g 240,220 24 fill=#0c2216
+
+# Status labels
+text title_r 330,78 "STOP" size=26 weight=bold fill=#ef4444 anchor=start op=0
+text desc_r 330,102 "Red light · 2 seconds" size=14 fill=#94a3b8 anchor=start op=0
+
+text title_y 330,148 "WAIT" size=26 weight=bold fill=#facc15 anchor=start op=0
+text desc_y 330,172 "Yellow light · 2 seconds" size=14 fill=#94a3b8 anchor=start op=0
+
+text title_g 330,218 "GO" size=26 weight=bold fill=#22c55e anchor=start op=0
+text desc_g 330,242 "Green light · 2 seconds" size=14 fill=#94a3b8 anchor=start op=0
+
+# Phase 1: Red (0.5s - 2.5s)
+sfx 0.5s click
+color light_r 0.5s #250f12>#ef4444
+fade glow_r 0.5s..0.6s 0..0.35
+fade title_r,desc_r 0.5s..0.7s 0..1
+move title_r,desc_r 0.5s..0.7s from=12,0
+fade glow_r 2.4s..2.5s 0.35..0
+color light_r 2.5s #ef4444>#250f12
+fade title_r,desc_r 2.3s..2.5s 1..0
+
+# Phase 2: Yellow (2.5s - 4.5s)
+sfx 2.5s click
+color light_y 2.5s #261e0b>#facc15
+fade glow_y 2.5s..2.6s 0..0.35
+fade title_y,desc_y 2.5s..2.7s 0..1
+move title_y,desc_y 2.5s..2.7s from=12,0
+fade glow_y 4.4s..4.5s 0.35..0
+color light_y 4.5s #facc15>#261e0b
+fade title_y,desc_y 4.3s..4.5s 1..0
+
+# Phase 3: Green (4.5s - 6.5s)
+sfx 4.5s click
+color light_g 4.5s #0c2216>#22c55e
+fade glow_g 4.5s..4.6s 0..0.35
+fade title_g,desc_g 4.5s..4.7s 0..1
+move title_g,desc_g 4.5s..4.7s from=12,0
+fade glow_g 6.4s..6.5s 0.35..0
+color light_g 6.5s #22c55e>#0c2216
+fade title_g,desc_g 6.3s..6.5s 1..0
+sfx 6.5s click

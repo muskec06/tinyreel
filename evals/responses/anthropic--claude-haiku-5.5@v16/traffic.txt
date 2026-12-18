@@ -1,0 +1,14 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 audio=small
+rect housing 270,60 100x240 r=20 fill=#1d2b4a
+circle red 320,110 30 fill=#3a1111
+circle yellow 320,190 30 fill=#3a3511
+circle green 320,270 30 fill=#0f3a1f
+color red 0s..0.1s #ff3b30>#ff3b30
+color red 2s #ff3b30>#3a1111
+color yellow 2s #3a3511>#ffcc00
+color yellow 4s #ffcc00>#3a3511
+color green 4s #0f3a1f>#34c759
+sfx 2s click
+sfx 4s click
+```

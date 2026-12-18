@@ -1,0 +1,33 @@
+reel 640x360 7s bg=#fff4e3 poster=4.8 sub=dark,words
+rect board 30,28 580x280 r=24 fill=#f3dfc4
+text title 320,78 "BAKERY QUEUE" size=32 weight=700 anchor=middle fill=#4b2c23
+rect counter 61,111 94x38 r=10 fill=#4b2c23
+text label 108,136 "COUNTER" size=14 weight=700 anchor=middle fill=#fff4e3
+line pointer 108,151 108,168 stroke=#4b2c23 width=2 cap=round
+rect slot 60,177 96x78 r=10 fill=#f9ead5 stroke=#a97e60 width=2 dash=4,6
+rect t1 66,183 84x66 r=8 fill=#f2b66d
+text n1 108,228 "01" size=32 weight=700 anchor=middle fill=#4b2c23 in=t1
+rect t2 172,183 84x66 r=8 fill=#fffaf1
+text n2 214,228 "02" size=32 weight=700 anchor=middle fill=#4b2c23 in=t2
+rect t3 278,183 84x66 r=8 fill=#fffaf1
+text n3 320,228 "03" size=32 weight=700 anchor=middle fill=#4b2c23 in=t3
+rect t4 384,183 84x66 r=8 fill=#fffaf1
+text n4 426,228 "04" size=32 weight=700 anchor=middle fill=#4b2c23 in=t4
+rect t5 490,183 84x66 r=8 fill=#fffaf1
+text n5 532,228 "05" size=32 weight=700 anchor=middle fill=#4b2c23 in=t5
+fade t1,t2,t3,t4,t5 0s..0.35s stagger=0.1
+text served 108,282 "SERVED" size=16 weight=700 anchor=middle fill=#315b3a
+fade served 2s..2.2s 0..1
+fade served 2.9s..3.2s 1..0
+move t1 2.55s..3.25s from=0,0 to=-170,0 ease=in
+fade t1 2.65s..3.15s 1..0
+move t2 3.35s..4.25s from=0,0 to=-106,0 ease=inout
+move t3 3.35s..4.25s from=0,0 to=-106,0 ease=inout
+move t4 3.35s..4.25s from=0,0 to=-106,0 ease=inout
+move t5 3.35s..4.25s from=0,0 to=-106,0 ease=inout
+color t2 4.05s..4.35s #fffaf1>#f2b66d
+say 0.8s "Five tickets in line."
+sfx 2s chime vol=0.22
+say 2s "Number one is served."
+say 3.6s "Everyone moves up."
+say 5s "Number two, you're next."

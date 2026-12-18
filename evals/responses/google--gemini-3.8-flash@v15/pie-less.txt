@@ -1,0 +1,31 @@
+```
+reel 640x360 6.5s bg=#0b1528 sub=words poster=3.8
+
+text title 320,65 "GLOBAL FRESHWATER" size=14 weight=bold fill=#64748b anchor=middle
+move title 0.2s..0.8s from=0,-10
+fade title 0.2s..0.8s
+
+text pct 320,125 "0%" size=48 weight=bold fill=#38bdf8 anchor=middle
+fade pct 0.5s..1s
+count pct 1.2s..3.8s 0..70
+
+rect track 100,165 440x36 r=18 fill=#1e293b stroke=#334155 width=2
+fade track 0.4s..0.9s
+
+rect fill 100,165 308x36 r=18 fill=#38bdf8
+fade fill 1s..1.2s
+scale fill 1.2s..3.8s 0..1 axis=x origin=100,183 ease=out
+
+text label 320,238 "Used for Agriculture & Farming" size=22 weight=bold fill=#f1f5f9 anchor=middle
+fade label 1.8s..2.4s
+move label 1.8s..2.4s from=0,15
+
+text detail 320,268 "Irrigating crops and raising livestock worldwide" size=14 fill=#94a3b8 anchor=middle
+fade detail 2.6s..3.2s
+move detail 2.6s..3.2s from=0,10
+
+sfx 1.2s whoosh
+say 0.5s "Seventy percent of the world's freshwater..."
+say +0.3s "...is used directly for farming."
+sfx 3.8s chime
+```

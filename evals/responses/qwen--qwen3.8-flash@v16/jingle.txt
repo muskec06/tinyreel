@@ -1,0 +1,14 @@
+reel 640x360 4s bg=#0b1220 poster=3 audio=music
+circle ring 320,180 82 fill=#13203a stroke=#34d399 width=6
+line check1 282,180 315,212 stroke=#34d399 width=14 cap=round join=round
+line check2 315,212 378,148 stroke=#34d399 width=14 cap=round join=round
+
+fade ring 0s..0.5s
+scale ring 0s..0.7s 0..1 ease=back
+
+notes 0.2s C4,E4,G4,C5 0.35 wave=bell
+sfx 2.7s whoosh vol=0.5
+draw check1 2.8s..3.25s ease=inout
+draw check2 3.25s..3.65s ease=inout
+notes 3.55s C5+E5+G5+C6 0.45 wave=bell
+sfx 3.65s success vol=0.8

@@ -1,0 +1,15 @@
+```reel
+reel 640x360 4.5s bg=#0f172a poster=2 sub=words
+
+rect card 200,80 240x160 r=18 fill=#1e293b stroke=#334155 width=1.5
+text label 320,112 "TODAY" size=12 weight=700 fill=#64748b anchor=middle in=card
+icon ic_cloud 262,152 cloud size=48 stroke=#cbd5e1 width=2 in=card
+text temp 304,164 "18°C" size=40 weight=700 fill=#f8fafc anchor=start in=card
+text desc 320,204 "Overcast" size=14 fill=#94a3b8 anchor=middle in=card
+
+fade card 0.2s..0.7s
+move card 0.2s..0.8s from=0,30 ease=out
+sfx 0.2s whoosh
+
+say 0.8s "Mild and cloudy today."
+```

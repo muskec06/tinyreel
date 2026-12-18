@@ -1,0 +1,30 @@
+reel 640x360 8s bg=#0e1726 poster=7
+rect card1 70,90 140x160 r=14 fill=#1d2b4a stroke=#3a558a width=2
+text num1 140,145 "1" size=48 anchor=middle weight=bold fill=#7dd3fc in=card1
+text sub1 140,195 "Create account" size=14 anchor=middle fill=#cbd5e1 in=card1
+
+rect card2 250,90 140x160 r=14 fill=#1d2b4a stroke=#3a558a width=2
+text num2 320,145 "2" size=48 anchor=middle weight=bold fill=#7dd3fc in=card2
+text sub2 320,195 "Set profile" size=14 anchor=middle fill=#cbd5e1 in=card2
+
+rect card3 430,90 140x160 r=14 fill=#1d2b4a stroke=#3a558a width=2
+text num3 500,145 "3" size=48 anchor=middle weight=bold fill=#7dd3fc in=card3
+text sub3 500,195 "Invite team" size=14 anchor=middle fill=#cbd5e1 in=card3
+
+hide card2 0s
+hide card3 0s
+
+move card1 0.3s..1s from=0,40 ease=out
+fade card1 0.3s..0.8s
+sfx 0.3s pop
+say 0.6s "Step one. Create account."
+
+move card2 2.4s..3.1s from=0,40 ease=out
+fade card2 2.4s..2.9s
+sfx 2.4s pop
+say 2.7s "Step two. Set profile."
+
+move card3 4.5s..5.2s from=0,40 ease=out
+fade card3 4.5s..5s
+sfx 4.5s pop
+say 4.8s "Step three. Invite team."

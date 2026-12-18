@@ -1,0 +1,43 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+text title 320,60 "Milestones" size=26 weight=bold anchor=middle fill=#ffffff
+fade title 0s..0.5s
+
+line axis 80,180 560,180 stroke=#3a4a6b width=4 cap=round
+draw axis 0s..1s
+
+circle d1 120,180 10 fill=#4fc3f7
+circle d2 320,180 10 fill=#4fc3f7
+circle d3 520,180 10 fill=#4fc3f7
+
+text y1 120,138 "2020" size=22 weight=bold anchor=middle fill=#ffffff
+text y2 320,138 "2022" size=22 weight=bold anchor=middle fill=#ffffff
+text y3 520,138 "2024" size=22 weight=bold anchor=middle fill=#ffffff
+
+text l1 120,224 "Launch" size=16 anchor=middle fill=#9fb3d1
+text l2 320,224 "Growth" size=16 anchor=middle fill=#9fb3d1
+text l3 520,224 "Scale-up" size=16 anchor=middle fill=#9fb3d1
+
+scale d1 1s..1.5s 0..1 ease=back
+scale d2 3.5s..4s 0..1 ease=back
+scale d3 6s..6.5s 0..1 ease=back
+
+move y1 1s..1.5s from=0,10
+fade y1 1s..1.5s
+move y2 3.5s..4s from=0,10
+fade y2 3.5s..4s
+move y3 6s..6.5s from=0,10
+fade y3 6s..6.5s
+
+move l1 1.2s..1.7s from=0,-10
+fade l1 1.2s..1.7s
+move l2 3.7s..4.2s from=0,-10
+fade l2 3.7s..4.2s
+move l3 6.2s..6.7s from=0,-10
+fade l3 6.2s..6.7s
+
+say 1.2s "2020: launch."
+say 3.7s "2022: growth."
+say 6.2s "2024: scale-up."
+```

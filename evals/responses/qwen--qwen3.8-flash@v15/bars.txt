@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#0e1726 poster=6 sub=words audio=speech
+text title 320,36 "Monthly Sales" size=22 weight=bold anchor=middle fill=#e5e7eb
+line yaxis 80,60 80,280 stroke=#334155 width=2
+line xaxis 80,280 560,280 stroke=#334155 width=2
+rect bar1 105,208 70x72 r=6 fill=#3b82f6
+rect bar2 205,172 70x108 r=6 fill=#3b82f6
+rect bar3 305,226 70x54 r=6 fill=#3b82f6
+rect bar4 405,136 70x144 r=6 fill=#3b82f6
+text l1 140,298 "Jan" size=14 anchor=middle fill=#94a3b8
+text l2 240,298 "Feb" size=14 anchor=middle fill=#94a3b8
+text l3 340,298 "Mar" size=14 anchor=middle fill=#94a3b8
+text l4 440,298 "Apr" size=14 anchor=middle fill=#94a3b8
+text best 440,112 "Best" size=16 weight=bold anchor=middle fill=#22c55e
+fade title 0s..0.4s
+draw yaxis 0s..0.5s
+draw xaxis 0s..0.5s
+fade l1 0.4s..0.8s
+scale bar1 0.4s..1.0s 0..1 axis=y origin=140,280 ease=out
+fade l2 1.2s..1.6s
+scale bar2 1.2s..1.8s 0..1 axis=y origin=240,280 ease=out
+fade l3 2.0s..2.4s
+scale bar3 2.0s..2.6s 0..1 axis=y origin=340,280 ease=out
+fade l4 2.8s..3.2s
+scale bar4 2.8s..3.6s 0..1 axis=y origin=440,280 ease=out
+color bar4 4.0s..4.8s #3b82f6>#22c55e
+fade best 4.0s..4.4s
+move best 4.0s..4.5s from=0,12 ease=back
+say 0.5s "January twelve."
+say 1.3s "February eighteen."
+say 2.1s "March nine."
+say 2.9s "April twenty-four."
+say 4.0s "April is the best month."

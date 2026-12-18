@@ -1,0 +1,51 @@
+```reel
+reel 640x360 5.5s bg=#090d16 poster=4 audio=music
+
+circle glow 320,180 110 fill=#38bdf8 op=0.06
+circle ring 320,180 80 fill=none stroke=#1e293b width=6
+
+text n3 320,208 "3" size=80 weight=bold anchor=middle fill=#f8fafc
+text n2 320,208 "2" size=80 weight=bold anchor=middle fill=#f8fafc
+text n1 320,208 "1" size=80 weight=bold anchor=middle fill=#f8fafc
+text go 320,212 "GO!" size=92 weight=bold anchor=middle fill=#22c55e
+
+hide n3 0s
+hide n2 0s
+hide n1 0s
+hide go 0s
+
+# Count 3
+show n3 1s
+hide n3 2s
+scale n3 1s..1.3s 0..1 ease=back
+color ring 1s #1e293b>#38bdf8 prop=stroke
+scale ring 1s..1.2s 0.88..1 ease=back
+sfx 1s beep
+
+# Count 2
+show n2 2s
+hide n2 3s
+scale n2 2s..2.3s 0..1 ease=back
+color ring 2s #1e293b>#38bdf8 prop=stroke
+scale ring 2s..2.2s 0.88..1 ease=back
+sfx 2s beep
+
+# Count 1
+show n1 3s
+hide n1 4s
+scale n1 3s..3.3s 0..1 ease=back
+color ring 3s #1e293b>#38bdf8 prop=stroke
+scale ring 3s..3.2s 0.88..1 ease=back
+sfx 3s beep
+
+# GO!
+show go 4s
+scale go 4s..4.35s 0..1.15 ease=back
+scale go 4.35s..4.5s 1.15..1 ease=out
+color ring 4s #38bdf8>#22c55e prop=stroke
+scale ring 4s..4.35s 1..1.3 ease=back
+color glow 4s #38bdf8>#22c55e
+fade glow 4s..4.4s 0.06..0.25
+sfx 4s success
+tone 4s C6 0.35 wave=tri vol=0.8
+```

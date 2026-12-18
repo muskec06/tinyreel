@@ -1,0 +1,112 @@
+reel 640x360 13s bg=#0e1726 poster=3 audio=speech
+
+text title 320,36 "Ohm's Law" size=26 anchor=middle fill=#f8f9fa
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-20 ease=out
+
+text fV 248,76 "V" size=34 anchor=middle fill=#4cc9f0
+text fEq 280,76 "=" size=34 anchor=middle fill=#f8f9fa
+text fI 312,76 "I" size=34 anchor=middle fill=#06d6a0
+text fMul 344,76 "×" size=34 anchor=middle fill=#f8f9fa
+text fR 378,76 "R" size=34 anchor=middle fill=#ffd166
+fade fV,fEq,fI,fMul,fR 0.2s..0.8s stagger=0.1
+move fV,fEq,fI,fMul,fR 0.2s..0.9s from=0,20 ease=out
+
+rect battery 100,150 44x86 r=8 fill=#1d2b4a stroke=#4cc9f0 width=3
+text plus 122,168 "+" size=20 anchor=middle fill=#4cc9f0
+text minus 122,218 "-" size=20 anchor=middle fill=#ef476f
+text Vlabel 122,132 "V" size=22 anchor=middle fill=#4cc9f0
+fade battery,plus,minus,Vlabel 0.4s..1s stagger=0.2
+move battery,plus,minus,Vlabel 0.4s..1.2s from=-40,0 ease=out
+
+line wire1 144,170 300,170 stroke=#8d99ae width=4
+line wire2 400,170 470,170 stroke=#8d99ae width=4
+line wire3 470,170 470,230 stroke=#8d99ae width=4
+line wire4 470,230 144,230 stroke=#8d99ae width=4
+draw wire1 0.8s..1.4s
+draw wire2 1.0s..1.4s
+draw wire3 1.2s..1.6s
+draw wire4 1.4s..1.8s
+
+rect resistor 300,150 100x40 r=8 fill=#2b2d42 stroke=#ffd166 width=3
+text Rin 350,170 "R" size=24 anchor=middle fill=#ffd166
+text Rlabel 350,132 "R" size=22 anchor=middle fill=#ffd166
+fade resistor,Rin,Rlabel 1.2s..1.8s stagger=0.2
+move resistor,Rin,Rlabel 1.2s..1.8s from=0,-30 ease=back
+
+text Ilabel 222,150 "I" size=22 anchor=middle fill=#06d6a0
+fade Ilabel 2.2s..2.8s
+
+circle dot1 144,170 r=5 fill=#06d6a0
+circle dot2 144,170 r=5 fill=#06d6a0
+circle dot3 144,170 r=5 fill=#06d6a0
+circle dot4 144,170 r=5 fill=#06d6a0
+circle dot5 144,170 r=5 fill=#06d6a0
+circle dot6 144,170 r=5 fill=#06d6a0
+hide dot1,dot2,dot3,dot4,dot5,dot6 0s
+show dot1 2.2s
+move dot1 2.2s..4.2s from=0,0 to=326,0 ease=linear
+hide dot1 4.2s
+show dot2 2.6s
+move dot2 2.6s..4.6s from=0,0 to=326,0 ease=linear
+hide dot2 4.6s
+show dot3 3.0s
+move dot3 3.0s..5.0s from=0,0 to=326,0 ease=linear
+hide dot3 5.0s
+show dot4 3.4s
+move dot4 3.4s..5.4s from=0,0 to=326,0 ease=linear
+hide dot4 5.4s
+show dot5 3.8s
+move dot5 3.8s..5.8s from=0,0 to=326,0 ease=linear
+hide dot5 5.8s
+show dot6 4.2s
+move dot6 4.2s..6.2s from=0,0 to=326,0 ease=linear
+hide dot6 6.2s
+
+circle vdot1 470,170 r=5 fill=#06d6a0
+circle vdot2 470,170 r=5 fill=#06d6a0
+circle vdot3 470,170 r=5 fill=#06d6a0
+hide vdot1,vdot2,vdot3 0s
+show vdot1 4.2s
+move vdot1 4.2s..4.8s from=0,0 to=0,60 ease=linear
+hide vdot1 4.8s
+show vdot2 4.6s
+move vdot2 4.6s..5.2s from=0,0 to=0,60 ease=linear
+hide vdot2 5.2s
+show vdot3 5.0s
+move vdot3 5.0s..5.6s from=0,0 to=0,60 ease=linear
+hide vdot3 5.6s
+
+circle bdot1 470,230 r=5 fill=#06d6a0
+circle bdot2 470,230 r=5 fill=#06d6a0
+circle bdot3 470,230 r=5 fill=#06d6a0
+hide bdot1,bdot2,bdot3 0s
+show bdot1 4.8s
+move bdot1 4.8s..6.8s from=0,0 to=-326,0 ease=linear
+hide bdot1 6.8s
+show bdot2 5.2s
+move bdot2 5.2s..7.2s from=0,0 to=-326,0 ease=linear
+hide bdot2 7.2s
+show bdot3 5.6s
+move bdot3 5.6s..7.6s from=0,0 to=-326,0 ease=linear
+hide bdot3 7.6s
+
+pulse fV 2.5s..3.3s period=0.4 min=0.4
+pulse fI 3.6s..4.4s period=0.4 min=0.4
+pulse fR 4.7s..5.5s period=0.4 min=0.4
+pulse Vlabel 2.5s..3.3s period=0.4 min=0.4
+pulse Ilabel 3.6s..4.4s period=0.4 min=0.4
+pulse Rlabel 4.7s..5.5s period=0.4 min=0.4
+
+sfx 0.6s chime
+sfx 2.2s pop
+sfx 4.7s click
+sfx 11.8s success
+
+say 0.6s "V equals I times R."
+say +0.3s "Voltage pushes."
+say +0.3s "Current flows."
+say +0.3s "Resistance opposes."
+say +0.3s "More voltage, more current."
+say +0.3s "More resistance, less current."
+say +0.3s "So, V equals I times R."

@@ -1,0 +1,9 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=words audio=speech
+rect editor 24,24 592x312 r=14 fill=#0b1220 stroke=#27364f width=2
+text title 24,20 "main.py" size=14 fill=#94a3b8 anchor=start in=editor
+code c 24,48 "print('Hello')\nprint('World')\nprint(2 + 2)" size=18 lh=1.6 fill=#e5e7eb in=editor
+move editor 0s..0.5s from=0,20 ease=out
+fade editor,title 0s..0.5s stagger=0.1
+type c 0.8s..3.6s cursor
+say 3.9s "It prints Hello, World, and four."
+say +0.3s "One line each."

@@ -1,0 +1,32 @@
+```reel
+reel 640x360 10s bg=#0b0f19 poster=5 sub=words
+
+rect win 80,36 480x180 r=10 fill=#111827 stroke=#1f2937 width=1
+circle d1 102,54 4 fill=#ef4444
+circle d2 116,54 4 fill=#f59e0b
+circle d3 130,54 4 fill=#10b981
+text title 320,54 "main.py" size=11 fill=#64748b anchor=middle font=mono
+
+code py 102,90 "items = [\"build\", \"test\", \"ship\"]\npipeline = \" -> \".join(items)\nprint(pipeline.upper())" size=13 lh=1.7 fill=#93c5fd
+
+rect term 80,228 480x72 r=8 fill=#030712 stroke=#1f2937 width=1
+text term_lbl 102,248 "OUTPUT" size=10 fill=#64748b font=mono weight=bold
+text term_out 102,278 "BUILD -> TEST -> SHIP" size=14 fill=#4ade80 font=mono weight=bold
+
+fade win,d1,d2,d3,title 0s..0.5s
+move win,d1,d2,d3,title 0s..0.5s from=0,15
+
+type py 0.6s..4.2s cursor
+
+fade term,term_lbl 4.4s..4.8s
+move term,term_lbl 4.4s..4.8s from=0,10
+sfx 4.6s click
+
+fade term_out 4.9s..5.2s
+move term_out 4.9s..5.2s from=-8,0
+sfx 5.0s success
+
+say 0.8s "We define a list of three steps and join them with arrows."
+say +0.3s "Then, upper transforms every character into capital letters."
+say +0.3s "This prints: BUILD, arrow, TEST, arrow, SHIP."
+```

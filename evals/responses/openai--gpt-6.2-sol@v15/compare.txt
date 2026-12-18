@@ -1,0 +1,17 @@
+reel 640x360 10s bg=#0e1726 poster=5 sub=words audio=speech
+text title 320,65 "Two plans, one choice" size=32 weight=700 anchor=middle fill=#ffffff
+rect cardA 40,104 264x180 r=16 fill=#1d2b4a stroke=#546783 width=2
+rect cardB 336,104 264x180 r=16 fill=#15392f
+rect haloB 336,104 264x180 r=16 fill=none stroke=#65f0b3 width=3
+text labelA 64,153 "Plan A" size=30 weight=700 fill=#ffffff
+text labelB 360,153 "Plan B" size=30 weight=700 fill=#ffffff
+text stepsA 64,204 "5 setup steps" size=22 fill=#c7d5e8
+text stepsB 360,204 "3 setup steps" size=22 fill=#d7f9ea
+text resultA 64,242 "Same result" size=20 fill=#c7d5e8
+text resultB 360,242 "Same result" size=20 fill=#d7f9ea
+fade title 0s..0.5s
+fade cardA,cardB,labelA,labelB,stepsA,stepsB,resultA,resultB 0.2s..0.8s
+fade haloB 3.8s..4.2s
+pulse haloB 4.2s..9.6s period=1.2 min=0.45
+say 0.9s "Both plans deliver the same result."
+say 4.2s "Plan B wins because it takes three setup steps instead of five."

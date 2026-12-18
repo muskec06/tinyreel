@@ -1,0 +1,51 @@
+```reel
+reel 640x360 6.5s bg=#0b1120 poster=3 sub=words
+
+# Title
+text title 320,65 "Our Journey" size=20 weight=700 anchor=middle fill=#f8fafc
+fade title 0.2s..0.6s
+move title 0.2s..0.6s from=0,-10
+
+# Connecting axis
+line axis 120,175 520,175 stroke=#334155 width=3 cap=round
+draw axis 0.4s..1.2s
+
+# 2020 - Step 1
+circle ring1 160,175 14 stroke=#38bdf8 width=2 fill=#0b1120
+circle dot1 160,175 6 fill=#38bdf8
+text y1 160,140 "2020" size=16 weight=700 fill=#38bdf8 anchor=middle
+text l1 160,210 "Launch" size=13 fill=#cbd5e1 anchor=middle
+
+scale ring1,dot1 1.0s..1.3s 0..1 ease=back
+fade y1,l1 1.1s..1.4s
+move y1 1.1s..1.4s from=0,8
+move l1 1.1s..1.4s from=0,-8
+sfx 1.0s pop
+say 1.0s "Started in 2020."
+
+# 2022 - Step 2
+circle ring2 320,175 14 stroke=#818cf8 width=2 fill=#0b1120
+circle dot2 320,175 6 fill=#818cf8
+text y2 320,140 "2022" size=16 weight=700 fill=#818cf8 anchor=middle
+text l2 320,210 "Global" size=13 fill=#cbd5e1 anchor=middle
+
+scale ring2,dot2 2.6s..2.9s 0..1 ease=back
+fade y2,l2 2.7s..3.0s
+move y2 2.7s..3.0s from=0,8
+move l2 2.7s..3.0s from=0,-8
+sfx 2.6s pop
+say 2.6s "Expanded globally in 2022."
+
+# 2024 - Step 3
+circle ring3 480,175 14 stroke=#a78bfa width=2 fill=#0b1120
+circle dot3 480,175 6 fill=#a78bfa
+text y3 480,140 "2024" size=16 weight=700 fill=#a78bfa anchor=middle
+text l3 480,210 "Scale" size=13 fill=#cbd5e1 anchor=middle
+
+scale ring3,dot3 4.2s..4.5s 0..1 ease=back
+fade y3,l3 4.3s..4.6s
+move y3 4.3s..4.6s from=0,8
+move l3 4.3s..4.6s from=0,-8
+sfx 4.2s chime
+say 4.2s "Scaling forward in 2024."
+```

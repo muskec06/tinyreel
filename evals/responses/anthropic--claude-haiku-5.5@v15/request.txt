@@ -1,0 +1,30 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+text title 320,60 "One request, round trip" size=22 weight=600 anchor=middle fill=#ffffff
+icon u 100,130 user size=56 stroke=#8fd3ff
+icon s 320,130 server size=56 stroke=#8fd3ff
+icon d 540,130 database size=56 stroke=#8fd3ff
+text lu 100,200 "User" size=16 anchor=middle fill=#ffffff
+text ls 320,200 "Server" size=16 anchor=middle fill=#ffffff
+text ld 540,200 "Database" size=16 anchor=middle fill=#ffffff
+icon a1 210,130 arrow-right size=28 stroke=#5b6b88
+icon a2 430,130 arrow-right size=28 stroke=#5b6b88
+circle req1 100,130 7 fill=#ffb703
+circle req2 320,130 7 fill=#ffb703
+circle rsp1 540,130 7 fill=#06d6a0
+circle rsp2 320,130 7 fill=#06d6a0
+fade u,s,d,lu,ls,ld,a1,a2 0s..0.5s stagger=0.2
+move u,s,d 0s..0.6s from=0,20
+show req1 1.8s
+move req1 2s..3s from=0,0 to=220,0 ease=inout
+show req2 3.4s
+move req2 3.5s..4.5s from=0,0 to=220,0 ease=inout
+show rsp1 5s
+move rsp1 5s..6s from=0,0 to=-220,0 ease=inout
+show rsp2 6s
+move rsp2 6s..7s from=0,0 to=-220,0 ease=inout
+hide rsp2 7.2s
+say 0.5s "A user sends a request."
+say 2.6s "The server passes it to the database."
+say 5s "The reply travels back to the user."
+```

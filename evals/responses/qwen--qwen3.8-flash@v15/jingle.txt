@@ -1,0 +1,7 @@
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+circle glow 320,180 78 fill=#111d33 stroke=#2b4a7a width=3
+path check "M272 182 L308 218 L372 152" stroke=#7ee787 width=14 cap=round join=round
+scale glow 0s..0.8s 0..1 ease=back origin=320,180
+draw check 2.6s..3.8s ease=inout
+notes 0.2s C4,E4,G4,C5,E5,G5,C6 0.25 wave=bell
+sfx 3.85s success vol=0.6

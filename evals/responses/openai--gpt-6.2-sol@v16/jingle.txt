@@ -1,0 +1,9 @@
+reel 640x360 4s bg=#0e1726 poster=3.8 audio=music
+circle halo 320,164 66 fill=#16382f stroke=#2d6655 width=2
+path tick "M287 165 L310 188 L354 142" fill=none stroke=#72f5b4 width=10 cap=round join=round
+fade halo 2.4s..2.8s
+scale halo 2.4s..2.8s 0.8..1 ease=out
+fade tick 2.8s..2.85s
+draw tick 2.8s..3.4s
+notes 0.3s C5,D5,E5,G5,A5 0.5 wave=tri vol=0.42
+tone 3.4s C6 0.6 wave=bell vol=0.55

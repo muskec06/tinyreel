@@ -1,0 +1,24 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "prompt": "0fddb5852e36",
+ "answers": {
+  "linear": {
+   "prompt": 1426,
+   "completion": 9879,
+   "cost": 0.038116,
+   "finish": "stop"
+  },
+  "queue": {
+   "prompt": 1431,
+   "completion": 7098,
+   "cost": 0.027691,
+   "finish": "stop"
+  },
+  "bubble": {
+   "prompt": 1424,
+   "completion": 3420,
+   "cost": 0.013893,
+   "finish": "stop"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+line base 80,180 560,180 stroke=#3a4a6b width=4 cap=round
+draw base 0s..1s
+
+circle d1 160,180 12 fill=#4fc3f7
+text y1 160,140 "2020" size=26 weight=bold anchor=middle
+text l1 160,225 "Launch" size=16 anchor=middle
+circle d2 320,180 12 fill=#4fc3f7
+text y2 320,140 "2022" size=26 weight=bold anchor=middle
+text l2 320,225 "Growth" size=16 anchor=middle
+circle d3 480,180 12 fill=#4fc3f7
+text y3 480,140 "2024" size=26 weight=bold anchor=middle
+text l3 480,225 "Scale" size=16 anchor=middle
+
+scale d1 1s..1.5s 0..1 ease=back
+fade y1 1s..1.5s
+move l1 1s..1.5s from=0,10
+fade l1 1s..1.5s
+
+scale d2 3s..3.5s 0..1 ease=back
+fade y2 3s..3.5s
+move l2 3s..3.5s from=0,10
+fade l2 3s..3.5s
+
+scale d3 5s..5.5s 0..1 ease=back
+fade y3 5s..5.5s
+move l3 5s..5.5s from=0,10
+fade l3 5s..5.5s
+
+say 1s "2020: launch."
+say 3s "2022: growth."
+say 5s "2024: scale."
+```

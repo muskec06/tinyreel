@@ -1,0 +1,11 @@
+```
+reel 640x360 12s bg=#0e1726 poster=3 audio=speech
+code src 60,90 "name = \"tiny\"\nfor i in range(3):\n    print(name, i)" size=16 lh=1.5 fill=#e6edf7
+type src 0.5s..4s cursor
+text label 60,190 "output:" size=14 fill=#8b98b0
+code out 60,215 "tiny 0\ntiny 1\ntiny 2" size=16 lh=1.5 fill=#7ee787
+fade out 4.5s..5s
+fade label 4.5s..5s
+say 4.8s "The loop runs three times, once for each number from zero to two."
+say +0.3s "So it prints the name tiny three times, each with its number."
+```

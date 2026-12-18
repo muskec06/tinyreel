@@ -1,0 +1,10 @@
+reel 640x360 11s bg=#0e1726 poster=7 sub=words audio=speech
+text title 88,66 "Python · What prints?" size=27 weight=700 fill=#f1f5f9
+rect editor 88,88 464x150 r=14 fill=#1d2b4a
+code demo 116,124 "name = \"Ada\"\ngreeting = \"Hello, \" + name\nprint(greeting)" size=20 lh=1.65 fill=#dbeafe
+type demo 0.6s..5s cursor
+rect result 88,256 464x49 r=10 fill=#143a37
+text label 108,286 "OUTPUT" size=13 weight=700 fill=#9ddacb
+text output 195,287 "Hello, Ada" size=21 font=mono fill=#e1fff5
+fade result,label,output 5.2s..5.5s
+say 5.5s "It prints “Hello, Ada” because the plus sign joins the greeting and the name."

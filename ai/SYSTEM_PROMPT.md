@@ -30,7 +30,7 @@ Later lines draw on top. Paint: `fill= stroke= width= op= dash=4,6 cap=round joi
 | `move id 0s..1s from=dx,dy to=dx,dy` | offset from its place (`to=0,0` default) |
 | `fade id 0s..1s [0..1]` | opacity (one number: 1 to it) |
 | `scale id 0s..1s 0..1 [axis=x|y] [origin=x,y]` | from the center |
-| `spin id 0s..2s 360 [origin=x,y]` | |
+| `spin id 0s..2s 360` | |
 | `color id 1s #a>#b` or `1s..2s` | fill (`prop=stroke`) |
 | `pulse id 1s..5s period=1 min=0.2` | blinking |
 | `draw id 0s..1s` | stroke draws itself |
@@ -53,7 +53,7 @@ Waves: `sine tri square saw bell`. `sub 1s..3s "text"`: no voice.
 ## Style that works
 - Keep the bottom 40 px clear.
 - Bring things in: `fade` + `move from=0,20` or `scale 0..1 ease=back`; rows: `fade a,b,c 0s..0.5s stagger=0.3`.
-- First voice when its subject appears; each next: `say +0.3s`. Fixed times need 0.4 s per word.
+- First voice when its subject appears; each next: `say +0.3s` (after the one before). Fixed times need 0.4 s per word.
 
 ## Example
 ```

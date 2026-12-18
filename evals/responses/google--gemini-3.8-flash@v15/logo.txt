@@ -1,0 +1,18 @@
+```reel
+reel 640x360 6s bg=#0a0f1d poster=3 audio=music
+
+circle ring 235,180 34 stroke=#38bdf8 width=4 fill=none cap=round
+circle core 235,180 8 fill=#38bdf8
+text name 288,194 "NOVA" size=44 weight=bold fill=#f8fafc anchor=start
+
+sfx 0.5s whoosh vol=0.4
+draw ring 0.5s..1.8s ease=inout
+
+fade core 1.2s..1.6s
+scale core 1.2s..1.7s 0..1 ease=back
+
+sfx 1.8s chime vol=0.6
+notes 1.8s E5,B5,E6 0.25 wave=bell vol=0.4
+fade name 1.8s..2.4s
+move name 1.8s..2.7s from=-60,0 ease=out
+```

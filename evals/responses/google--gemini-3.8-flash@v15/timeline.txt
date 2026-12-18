@@ -1,0 +1,52 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 sub=dark,words
+
+text title 320,65 "Company Timeline" size=24 weight=700 anchor=middle fill=#f8fafc
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,-12
+
+line track 120,180 520,180 stroke=#1e293b width=4 cap=round
+fade track 0.3s..0.8s
+
+line seg1 140,180 320,180 stroke=#38bdf8 width=4 cap=round
+draw seg1 2.1s..2.7s
+
+line seg2 320,180 500,180 stroke=#38bdf8 width=4 cap=round
+draw seg2 4.1s..4.7s
+
+circle dot1-ring 140,180 15 fill=#0284c7 op=0.3
+circle dot1 140,180 8 fill=#38bdf8 stroke=#ffffff width=2
+text yr1 140,145 "2020" size=18 weight=700 anchor=middle fill=#f8fafc
+text lbl1 140,218 "Launch" size=14 anchor=middle fill=#94a3b8
+
+scale dot1,dot1-ring 0.8s..1.2s 0..1 ease=back
+fade yr1,lbl1 0.9s..1.3s
+move yr1 0.9s..1.3s from=0,8
+move lbl1 0.9s..1.3s from=0,-8
+sfx 0.8s pop
+say 0.8s "In 2020, the journey begins with launch."
+
+circle dot2-ring 320,180 15 fill=#0284c7 op=0.3
+circle dot2 320,180 8 fill=#38bdf8 stroke=#ffffff width=2
+text yr2 320,145 "2022" size=18 weight=700 anchor=middle fill=#f8fafc
+text lbl2 320,218 "Scale" size=14 anchor=middle fill=#94a3b8
+
+scale dot2,dot2-ring 2.8s..3.2s 0..1 ease=back
+fade yr2,lbl2 2.9s..3.3s
+move yr2 2.9s..3.3s from=0,8
+move lbl2 2.9s..3.3s from=0,-8
+sfx 2.8s pop
+say 2.8s "By 2022, rapid scaling takes off."
+
+circle dot3-ring 500,180 15 fill=#0284c7 op=0.3
+circle dot3 500,180 8 fill=#38bdf8 stroke=#ffffff width=2
+text yr3 500,145 "2024" size=18 weight=700 anchor=middle fill=#f8fafc
+text lbl3 500,218 "Global" size=14 anchor=middle fill=#94a3b8
+
+scale dot3,dot3-ring 4.8s..5.2s 0..1 ease=back
+fade yr3,lbl3 4.9s..5.3s
+move yr3 4.9s..5.3s from=0,8
+move lbl3 4.9s..5.3s from=0,-8
+sfx 4.8s chime
+say 4.8s "And in 2024, expanding to a global scale."
+```

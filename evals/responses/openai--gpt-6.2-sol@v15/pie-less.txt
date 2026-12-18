@@ -1,0 +1,10 @@
+reel 640x360 7s bg=#0e1726 poster=5
+text title 320,86 "Global freshwater use" size=30 weight=700 anchor=middle fill=#ffffff
+rect track 70,168 500x30 r=15 fill=#293b50
+rect water 70,168 350x30 r=15 fill=#38d6c5
+scale water 1s..3.8s 0..1 axis=x origin=70,183 ease=inout
+text label 420,151 "70%" size=30 weight=700 anchor=middle fill=#38d6c5
+fade label 3.6s..4s 0..1
+text farming 70,234 "Used for farming" size=20 fill=#d3e0eb
+fade farming 1s..1.5s 0..1
+say 1s "Farming accounts for about seventy percent of global freshwater withdrawals."

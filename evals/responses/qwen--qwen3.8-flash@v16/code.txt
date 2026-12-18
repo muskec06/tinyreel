@@ -1,0 +1,20 @@
+reel 640x360 10s bg=#0e1726 poster=8 sub=dark,words audio=speech
+rect card 40,40 560x240 r=16 fill=#16213e stroke=#2a3b66 width=2
+text title 60,70 "Python" size=18 fill=#8fb3ff
+code l1 70,100 "print('Hello')" size=18 fill=#e6f1ff
+code l2 70,130 "x = 5" size=18 fill=#e6f1ff
+code l3 70,160 "print(x)" size=18 fill=#e6f1ff
+text out_label 70,200 "Output:" size=16 fill=#8fb3ff
+text out1 70,225 "Hello" size=18 fill=#69f0ae
+text out2 70,250 "5" size=18 fill=#69f0ae
+move card 0s..0.6s from=0,40 ease=out
+fade card 0s..0.5s
+fade title 0.2s..0.7s
+type l1 0.8s..2.2s cursor
+type l2 2.4s..3.4s cursor
+type l3 3.6s..4.8s cursor
+fade out_label 5.0s..5.5s
+fade out1 5.3s..5.8s
+fade out2 5.9s..6.4s
+say 5.2s "This code prints Hello."
+say +0.3s "Then it prints the number five."

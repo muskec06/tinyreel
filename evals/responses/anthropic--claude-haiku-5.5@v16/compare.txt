@@ -1,0 +1,27 @@
+```
+reel 640x360 9s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+rect card_a 80,90 220x190 r=12 fill=#1d2b4a
+text a_title 190,130 "Plan A" size=24 weight=bold anchor=middle
+text a_1 190,180 "Lower cost upfront" size=16 anchor=middle fill=#c9d3e6
+text a_2 190,210 "Slower to set up" size=16 anchor=middle fill=#c9d3e6
+
+rect card_b 340,90 220x190 r=12 fill=#1d2b4a
+text b_title 450,130 "Plan B" size=24 weight=bold anchor=middle
+text b_1 450,180 "Ships in half the time" size=16 anchor=middle fill=#c9d3e6
+text b_2 450,210 "Lower running cost" size=16 anchor=middle fill=#c9d3e6
+
+rect hl 336,86 228x198 r=16 fill=none stroke=#f5b942 width=3
+
+move card_a 0s..0.8s from=0,30
+fade card_a 0s..0.5s
+move card_b 0.3s..1.1s from=0,30
+fade card_b 0.3s..0.8s
+fade hl 1.2s..1.6s
+pulse hl 2s..8s period=1 min=0.4
+
+say 0.6s "Here are two plans."
+say +0.3s "Plan A costs less up front."
+say +0.3s "Plan B is the one I recommend."
+say +0.3s "It ships in half the time and costs less to run."
+```

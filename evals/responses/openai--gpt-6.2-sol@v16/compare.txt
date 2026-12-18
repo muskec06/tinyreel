@@ -1,0 +1,20 @@
+reel 640x360 10s bg=#0e1726 poster=6 sub=words audio=speech
+text title 320,60 "Two plans, one choice" size=30 weight=700 anchor=middle fill=#f8fafc
+rect cardA 44,91 264x186 r=16 fill=#18263b stroke=#45566e width=2
+rect cardB 332,91 264x186 r=16 fill=#123333 stroke=#4de2bc width=2
+rect glow 328,87 272x194 r=20 fill=none stroke=#4de2bc width=3
+text labelA 176,143 "Plan A" size=30 weight=700 anchor=middle fill=#f8fafc
+text labelB 464,143 "Plan B" size=30 weight=700 anchor=middle fill=#f8fafc
+line ruleA 68,162 284,162 stroke=#45566e width=1
+line ruleB 356,162 572,162 stroke=#397168 width=1
+text stepsA 176,198 "3 setup steps" size=22 anchor=middle fill=#cbd5e1
+text costA 176,233 "Same cost" size=18 anchor=middle fill=#cbd5e1
+text stepsB 464,198 "1 setup step" size=22 weight=700 anchor=middle fill=#81f3d5
+text costB 464,233 "Same cost" size=18 anchor=middle fill=#d1faef
+fade title 0s..0.5s 0..1
+fade cardA,labelA,ruleA,stepsA,costA 0.3s..0.9s 0..1
+fade cardB,labelB,ruleB,stepsB,costB 0.5s..1.1s 0..1
+fade glow 3.1s..3.4s 0..1
+pulse glow 3.4s..9.8s period=1.4 min=0.2
+say 1.1s "Both plans cost the same."
+say +0.3s "Choose Plan B. It takes just one setup step instead of three."

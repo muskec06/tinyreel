@@ -1,0 +1,45 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+text title 320,58 "Request → Server → Database → Response" size=20 anchor=middle fill=#e2e8f0
+fade title 0.1s..0.6s
+
+line l1 150,180 270,180 stroke=#334155 width=3 dash=8,8
+line l2 370,180 490,180 stroke=#334155 width=3 dash=8,8
+draw l1 0.6s..1.2s
+draw l2 1.2s..1.8s
+
+icon user 100,180 user size=54 stroke=#7dd3fc
+icon server 320,180 server size=54 stroke=#a78bfa
+icon db 540,180 database size=54 stroke=#34d399
+scale user 0.2s..0.7s 0..1 ease=back
+scale server 0.5s..1.0s 0..1 ease=back
+scale db 0.8s..1.3s 0..1 ease=back
+
+text ul 100,220 "User" anchor=middle size=16 fill=#94a3b8
+text sl 320,220 "Server" anchor=middle size=16 fill=#94a3b8
+text dl 540,220 "Database" anchor=middle size=16 fill=#94a3b8
+fade ul,sl,dl 0.8s..1.3s stagger=0.2
+
+circle req 100,180 r=8 fill=#fbbf24
+fade req 0.2s..0.5s
+move req 0.5s..1.5s from=0,0 to=220,0 ease=inout
+move req 2.0s..3.0s from=220,0 to=440,0 ease=inout
+move req 3.8s..4.8s from=440,0 to=220,0 ease=inout
+color req 3.8s..4.8s #fbbf24>#34d399
+move req 5.4s..6.4s from=220,0 to=0,0 ease=inout
+color req 5.4s..6.4s #34d399>#fbbf24
+
+pulse server 1.4s..2.4s period=0.5 min=0.6
+pulse db 2.9s..3.9s period=0.5 min=0.6
+pulse server 4.7s..5.7s period=0.5 min=0.6
+
+sfx 1.5s pop
+sfx 3.0s pop
+sfx 4.8s pop
+sfx 6.4s success
+
+say 0.5s "User sends a request."
+say 2.1s "Server receives it."
+say 3.4s "It asks the database."
+say 5.0s "Database responds."
+say 6.0s "Server sends it back."

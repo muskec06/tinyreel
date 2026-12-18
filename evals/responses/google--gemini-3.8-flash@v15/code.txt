@@ -1,0 +1,38 @@
+```reel
+reel 640x360 8.5s bg=#0a0e14 poster=5 sub=words
+
+rect editor 80,35 480x270 r=10 fill=#131821 stroke=#262f3d width=1
+circle d1 102,50 4.5 fill=#ff5f56
+circle d2 116,50 4.5 fill=#ffbd2e
+circle d3 130,50 4.5 fill=#27c93f
+text title 320,54 "main.py" size=12 fill=#7d8590 font=mono anchor=middle
+line sep 80,65 560,65 stroke=#262f3d width=1
+
+text num1 106,102 "1" size=13 fill=#484f58 font=mono anchor=end
+text num2 106,132 "2" size=13 fill=#484f58 font=mono anchor=end
+text num3 106,162 "3" size=13 fill=#484f58 font=mono anchor=end
+
+text l1 122,102 "scores = [10, 20, 30]" size=13 fill=#e6edf3 font=mono
+text l2 122,132 "total = sum(scores)" size=13 fill=#e6edf3 font=mono
+text l3 122,162 "print(total)" size=13 fill=#e6edf3 font=mono
+
+rect term 100,195 440x80 r=6 fill=#0d1117 stroke=#262f3d width=1
+text term_head 115,215 "Terminal" size=11 fill=#7d8590 font=mono
+text term_prompt 115,242 "> python main.py" size=12 fill=#8b949e font=mono
+text term_out 115,262 "60" size=14 fill=#3fb950 font=mono weight=bold
+
+fade editor,d1,d2,d3,title,sep,num1,num2,num3,term,term_head 0s..0.5s
+move editor,d1,d2,d3,title,sep,num1,num2,num3,term,term_head 0s..0.5s from=0,15
+
+type l1 0.8s..2.0s cursor
+type l2 2.2s..3.4s cursor
+type l3 3.6s..4.5s cursor
+
+fade term_prompt 4.8s..5.0s
+fade term_out 5.1s..5.3s
+scale term_out 5.1s..5.4s 0..1 ease=back
+
+sfx 0.1s pop
+sfx 5.1s chime
+say 5.2s "This sums the list of numbers and prints sixty."
+```

@@ -1,0 +1,27 @@
+reel 640x360 7s bg=#0e1726 poster=5
+text title 40,70 "Let's get you set up" size=32 weight=700 fill=#f8fafc
+text kicker 42,32 "QUICK START" size=12 weight=700 fill=#7dd3fc
+rect card1 40,110 176x174 r=16 fill=#1d2b43
+circle badge1 70,141 16 fill=#7dd3fc in=card1
+text num1 70,147 "1" size=16 weight=700 anchor=middle fill=#0e1726 in=card1
+text head1 56,196 "Create a profile" size=17 weight=700 fill=#f8fafc in=card1
+text sub1 56,225 "Add your name" size=14 fill=#cbd5e1 in=card1
+text sub1b 56,245 "and photo." size=14 fill=#cbd5e1 in=card1
+rect card2 232,110 176x174 r=16 fill=#1d2b43
+circle badge2 262,141 16 fill=#7dd3fc in=card2
+text num2 262,147 "2" size=16 weight=700 anchor=middle fill=#0e1726 in=card2
+text head2 248,196 "Set preferences" size=17 weight=700 fill=#f8fafc in=card2
+text sub2 248,225 "Choose which alerts" size=14 fill=#cbd5e1 in=card2
+text sub2b 248,245 "you want." size=14 fill=#cbd5e1 in=card2
+rect card3 424,110 176x174 r=16 fill=#1d2b43
+circle badge3 454,141 16 fill=#7dd3fc in=card3
+text num3 454,147 "3" size=16 weight=700 anchor=middle fill=#0e1726 in=card3
+text head3 440,196 "Take a tour" size=17 weight=700 fill=#f8fafc in=card3
+text sub3 440,225 "See where to find" size=14 fill=#cbd5e1 in=card3
+text sub3b 440,245 "your tools." size=14 fill=#cbd5e1 in=card3
+fade card1 0.5s..1s
+move card1 0.5s..1s from=0,18 ease=out
+fade card2 2s..2.5s
+move card2 2s..2.5s from=0,18 ease=out
+fade card3 3.5s..4s
+move card3 3.5s..4s from=0,18 ease=out

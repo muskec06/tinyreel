@@ -1,0 +1,54 @@
+```
+reel 640x360 14s bg=#0e1726 poster=4 sub=words audio=speech
+
+text eq 320,50 "V = I × R" size=34 weight=bold anchor=middle fill=#ffffff
+fade eq 0s..0.6s
+move eq 0s..0.6s from=0,-10
+
+path loop "M120 90 L520 90 L520 260 L120 260 Z" stroke=#8aa0c4 width=4 fill=none cap=round join=round
+fade loop 0.2s..0.8s
+
+rect bat 104,150 32x50 r=3 fill=#1d2b4a stroke=#e8eef8 width=2
+text batp 120,172 "+" size=18 anchor=middle fill=#ffffff
+text batm 120,194 "−" size=18 anchor=middle fill=#ffffff
+text batv 120,136 "9 V" size=16 anchor=middle fill=#ffd166
+fade bat 0.8s..1.2s
+fade batp 0.8s..1.2s
+fade batm 0.8s..1.2s
+fade batv 0.8s..1.2s
+
+rect res 504,140 32x70 r=4 fill=#1d2b4a stroke=#f5c542 width=3
+text resl 552,180 "R" size=20 anchor=start fill=#f5c542
+fade res 1.2s..1.6s
+fade resl 1.2s..1.6s
+
+text cur 320,72 "I = 1.5 A" size=18 anchor=middle fill=#ffd166
+fade cur 2.0s..2.5s
+
+circle d1 150,90 5 fill=#ffd166
+circle d2 230,90 5 fill=#ffd166
+circle d3 310,90 5 fill=#ffd166
+circle b1 490,260 5 fill=#ffd166
+circle b2 410,260 5 fill=#ffd166
+circle b3 330,260 5 fill=#ffd166
+
+move d1 0.5s..2.5s from=0,0 to=370,0 ease=linear
+move d2 0.9s..2.9s from=0,0 to=290,0 ease=linear
+move d3 1.3s..3.3s from=0,0 to=210,0 ease=linear
+move b1 0.5s..2.5s from=0,0 to=-370,0 ease=linear
+move b2 0.9s..2.9s from=0,0 to=-290,0 ease=linear
+move b3 1.3s..3.3s from=0,0 to=-210,0 ease=linear
+
+hide d1 3.4s
+hide d2 3.8s
+hide d3 4.2s
+hide b1 3.4s
+hide b2 3.8s
+hide b3 4.2s
+
+say 0.4s "Ohm's law: voltage equals current times resistance."
+say +0.3s "The battery pushes current around the loop."
+say +0.3s "The resistor slows the current down."
+say +0.3s "Raise the resistance, and the current drops."
+say +0.3s "Double the voltage, and the current doubles."
+```

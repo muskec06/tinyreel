@@ -1,0 +1,38 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=2
+
+# Background glow and ripple
+circle glow 320,220 130 fill=#e11d48 op=0.12
+circle ripple 320,220 35 stroke=#fb7185 width=2 fill=none op=0
+
+# Outro message
+text title 320,115 "Thanks for watching!" size=32 weight=bold anchor=middle fill=#f8fafc
+text sub 320,148 "See you in the next video" size=15 anchor=middle fill=#94a3b8
+
+# Subscribe button
+rect btn 230,196 180x48 r=24 fill=#e11d48
+text btn-txt 320,226 "SUBSCRIBE" size=15 weight=bold anchor=middle fill=#ffffff
+
+# Title entrance
+fade title,sub 0.3s..0.8s
+move title,sub 0.3s..0.8s from=0,-20
+
+# Button entrance
+fade btn,btn-txt 0.8s..1.2s
+move btn,btn-txt 0.8s..1.2s from=0,25
+
+# Subscribe button bounce and ripple
+sfx 2.0s whoosh
+scale btn,btn-txt 2.1s..2.4s 1..1.18 ease=out
+scale btn,btn-txt 2.4s..2.8s 1.18..1 ease=back
+sfx 2.4s pop
+
+# Ripple burst
+fade ripple 2.2s..2.4s 0..0.7
+scale ripple 2.2s..2.8s 1..3 ease=out
+fade ripple 2.4s..2.8s 0.7..0
+
+# Spoken outro
+say 0.4s "Thanks for watching!"
+say +0.3s "Don't forget to subscribe."
+```

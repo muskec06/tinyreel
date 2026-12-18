@@ -1,0 +1,25 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=3
+
+rect card 120,95 400x150 r=16 fill=#1e293b stroke=#334155 width=1
+icon upl 154,130 cloud size=22 stroke=#38bdf8 width=2
+text status 174,134 "Uploading..." size=15 weight=600 fill=#f8fafc
+text pct 480,134 "0%" size=15 weight=700 fill=#38bdf8 anchor=end font=mono
+
+rect track 140,158 360x12 r=6 fill=#334155
+rect bar 140,158 360x12 r=6 fill=#38bdf8
+text meta 140,198 "project-assets.zip • 48.2 MB" size=12 fill=#94a3b8
+
+fade card,upl,status,pct,track,bar,meta 0s..0.6s
+move card,upl,status,pct,track,bar,meta 0s..0.6s from=0,20
+
+scale bar 1s..6s 0..1 axis=x origin=140,164 ease=linear
+count pct 1s..6s 0..100 ease=linear
+
+color bar 6s #38bdf8>#22c55e
+color pct 6s #38bdf8>#22c55e
+sfx 6s success
+
+say 0.6s "Uploading your file now."
+say 6.1s "Upload complete!"
+```

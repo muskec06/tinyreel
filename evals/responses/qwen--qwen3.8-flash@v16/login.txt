@@ -1,0 +1,36 @@
+reel 640x360 6s bg=#0e1726 poster=3
+
+# login card
+rect card 120,90 400x180 r=18 fill=#14203a stroke=#1f2f55 width=1
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20 ease=out
+
+# login button
+rect btn 260,150 120x48 r=10 fill=#3b82f6 stroke=#60a5fa width=1
+text btn-label 320,174 "Log in" size=20 anchor=middle fill=#fff weight=bold
+fade btn,btn-label 0.3s..0.8s
+move btn,btn-label 0.3s..0.8s from=0,12 ease=out
+
+# tap ripple
+circle ripple 320,174 12 fill=#fff stroke=#fff width=2 op=0.35
+scale ripple 1.2s..1.9s 0..4 ease=out
+fade ripple 1.2s..1.3s
+fade ripple 1.3s..1.9s 0
+
+# button press feedback
+scale btn 1.2s..1.35s 1..0.94 ease=in
+scale btn-label 1.2s..1.35s 1..0.94 ease=in
+scale btn 1.35s..1.5s 0.94..1 ease=out
+scale btn-label 1.35s..1.5s 0.94..1 ease=out
+color btn 1.2s..1.35s #3b82f6>#2563eb
+color btn 1.35s..1.5s #2563eb>#3b82f6
+
+# toast
+rect toast 170,260 300x48 r=12 fill=#1d2b4a stroke=#3b82f6 width=1
+icon toast-check 200,284 check size=22 stroke=#22c55e
+text toast-text 320,284 "Welcome back" size=18 anchor=middle fill=#e5e7eb
+fade toast,toast-text,toast-check 1.7s..2.1s
+move toast,toast-text,toast-check 1.7s..2.1s from=0,20 ease=out
+
+sfx 1.2s click
+sfx 1.7s success

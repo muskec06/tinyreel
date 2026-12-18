@@ -1,0 +1,28 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+
+rect c1 60,100 160x150 r=12 fill=#1d2b4a
+circle n1 140,130 16 fill=#4f8cff in=c1
+text n1t 140,136 "1" size=18 weight=bold anchor=middle in=c1
+text h1 140,186 "Sign up" size=18 weight=bold anchor=middle in=c1
+text s1 140,214 "Make an account" size=13 fill=#9fb3d1 anchor=middle in=c1
+
+rect c2 240,100 160x150 r=12 fill=#1d2b4a
+circle n2 320,130 16 fill=#4f8cff in=c2
+text n2t 320,136 "2" size=18 weight=bold anchor=middle in=c2
+text h2 320,186 "Set up profile" size=18 weight=bold anchor=middle in=c2
+text s2 320,214 "Add your name and photo" size=13 fill=#9fb3d1 anchor=middle in=c2
+
+rect c3 420,100 160x150 r=12 fill=#1d2b4a
+circle n3 500,130 16 fill=#4f8cff in=c3
+text n3t 500,136 "3" size=18 weight=bold anchor=middle in=c3
+text h3 500,186 "Explore" size=18 weight=bold anchor=middle in=c3
+text s3 500,214 "Start your first project" size=13 fill=#9fb3d1 anchor=middle in=c3
+
+fade c1 0.5s..1.1s
+move c1 0.5s..1.1s from=0,20
+fade c2 2s..2.6s
+move c2 2s..2.6s from=0,20
+fade c3 3.5s..4.1s
+move c3 3.5s..4.1s from=0,20
+```

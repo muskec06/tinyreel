@@ -1,0 +1,24 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "prompt": "0fddb5852e36",
+ "answers": {
+  "linear": {
+   "prompt": 1332,
+   "completion": 677,
+   "cost": 0.010098,
+   "finish": "stop"
+  },
+  "queue": {
+   "prompt": 1338,
+   "completion": 754,
+   "cost": 0.007761,
+   "finish": "stop"
+  },
+  "bubble": {
+   "prompt": 1331,
+   "completion": 2772,
+   "cost": 0.027924,
+   "finish": "stop"
+  }
+ }
+}

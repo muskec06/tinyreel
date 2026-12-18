@@ -1,0 +1,42 @@
+reel 640x360 10s bg=#0e1726 poster=3 sub=words audio=speech
+
+text title 320,58 "Linear search" size=28 anchor=middle fill=#e6edf3
+text target 320,94 "Find: 42" size=18 anchor=middle fill=#9fb0c8
+row nums 40,150 560x70 labels=12,7,3,99,5,42,18,27 r=8 fill=#1d2b4a stroke=#2f4772 width=2
+circle mark 75,185 r=28 fill=#ffd166 op=0.12 stroke=#ffd166 width=3
+icon tick 425,245 check size=34 stroke=#22c55e
+text found 320,255 "Found 42" size=22 anchor=middle fill=#22c55e
+
+fade title 0s..0.5s
+move title 0s..0.6s from=0,-12 to=0,0 ease=out
+fade target 0.3s..0.7s
+move target 0.3s..0.8s from=0,10 to=0,0 ease=out
+fade nums 0s..0.7s
+move nums 0s..0.8s from=0,20 to=0,0 ease=out
+fade mark 0.8s..1.1s
+move mark 0.8s..1.2s from=0,-30 to=0,0 ease=out
+
+say 0.8s "Linear search checks one by one."
+sfx 1.2s pop vol=0.4
+move mark 1.6s..1.9s from=0,0 to=70,0 ease=inout
+sfx 1.9s pop vol=0.4
+move mark 2.3s..2.6s from=70,0 to=140,0 ease=inout
+sfx 2.6s pop vol=0.4
+move mark 3.0s..3.3s from=140,0 to=210,0 ease=inout
+sfx 3.3s pop vol=0.4
+move mark 3.7s..4.0s from=210,0 to=280,0 ease=inout
+sfx 4.0s pop vol=0.4
+say 3.4s "Keep looking."
+move mark 4.4s..4.7s from=280,0 to=350,0 ease=inout
+sfx 4.7s pop vol=0.5
+color mark 4.7s..5.2s #ffd166>#22c55e
+color mark 4.7s..5.2s prop=stroke #ffd166>#22c55e
+color nums-6 4.7s..5.2s #1d2b4a>#163a2a
+color nums-6 4.7s..5.2s prop=stroke #2f4772>#22c55e
+scale mark 4.7s..5.1s 1..1.12 ease=back
+fade tick 5.0s..5.4s
+scale tick 5.0s..5.5s 0..1 ease=back
+fade found 5.0s..5.4s
+move found 5.0s..5.5s from=0,12 to=0,0 ease=out
+say 4.9s "Found 42."
+sfx 4.9s success vol=0.7

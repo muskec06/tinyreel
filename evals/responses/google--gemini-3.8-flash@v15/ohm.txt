@@ -1,0 +1,95 @@
+```reel
+reel 640x360 12s bg=#0b1120 poster=2
+
+# Formula Card
+rect f_box 200,20 240,52 r=10 fill=#131d31 stroke=#334155 width=1.5
+text f_v 245,55 "V" size=32 weight=bold fill=#facc15 in=f_box
+text f_eq 275,54 "=" size=26 fill=#ffffff in=f_box
+text f_i 305,55 "I" size=32 weight=bold fill=#38bdf8 in=f_box
+text f_times 335,54 "×" size=24 fill=#ffffff in=f_box
+text f_r 368,55 "R" size=32 weight=bold fill=#f87171 in=f_box
+
+scale f_box 0.2s..0.8s 0..1 ease=back
+fade f_box 0.2s..0.6s
+
+# Circuit Wires
+line w_top 160,130 480,130 stroke=#475569 width=4 cap=round
+line w_bot 480,270 160,270 stroke=#475569 width=4 cap=round
+line w_tl 160,130 160,180 stroke=#475569 width=4 cap=round
+line w_bl 160,215 160,270 stroke=#475569 width=4 cap=round
+
+draw w_top 0.4s..1.2s
+draw w_bot 0.4s..1.2s
+draw w_tl 0.4s..1.2s
+draw w_bl 0.4s..1.2s
+
+# Battery (Voltage Source)
+line bat_p 142,180 178,180 stroke=#facc15 width=5 cap=round
+line bat_n 150,215 170,215 stroke=#94a3b8 width=5 cap=round
+text bat_lbl_p 186,182 "+" size=14 weight=bold fill=#facc15
+text bat_lbl_n 186,217 "−" size=16 weight=bold fill=#94a3b8
+text v_lbl 120,204 "Battery (V)" size=14 weight=bold fill=#facc15 anchor=end
+
+scale bat_p 0.8s..1.4s 0..1 ease=back
+scale bat_n 0.8s..1.4s 0..1 ease=back
+fade v_lbl 0.8s..1.2s
+
+# Resistor
+path res "M480,130 L480,170 L466,178 L494,188 L466,198 L494,208 L466,218 L480,226 L480,270" stroke=#f87171 width=4 fill=none cap=round join=round
+text r_lbl 510,204 "Resistor (R)" size=14 weight=bold fill=#f87171 anchor=start
+
+draw res 0.8s..1.8s
+fade r_lbl 1.2s..1.6s
+
+# Current Indicators (I)
+path i_arrow "M300,108 L340,108 M332,102 L340,108 L332,114" stroke=#38bdf8 width=2 fill=none cap=round join=round
+text i_lbl 320,96 "Current (I)" size=14 weight=bold fill=#38bdf8 anchor=middle
+fade i_arrow 1.4s..1.8s
+fade i_lbl 1.4s..1.8s
+
+# Charge Dots (Flowing clockwise along the wire)
+circle dt1 170,130 5 fill=#38bdf8
+circle dt2 270,130 5 fill=#38bdf8
+circle dt3 370,130 5 fill=#38bdf8
+
+circle db1 470,270 5 fill=#38bdf8
+circle db2 370,270 5 fill=#38bdf8
+circle db3 270,270 5 fill=#38bdf8
+
+fade dt1,dt2,dt3 1.5s..1.8s
+fade db1,db2,db3 1.5s..1.8s
+
+# Continuous Flow Animation
+move dt1 1.5s..6.5s from=0,0 to=280,0 ease=linear
+move dt2 1.5s..6.5s from=0,0 to=200,0 ease=linear
+move dt3 1.5s..6.5s from=0,0 to=100,0 ease=linear
+
+move db1 1.5s..6.5s from=0,0 to=-280,0 ease=linear
+move db2 1.5s..6.5s from=0,0 to=-200,0 ease=linear
+move db3 1.5s..6.5s from=0,0 to=-100,0 ease=linear
+
+circle dt4 170,130 5 fill=#38bdf8
+circle db4 470,270 5 fill=#38bdf8
+fade dt4,db4 6.5s..6.8s
+move dt4 6.5s..11.5s from=0,0 to=280,0 ease=linear
+move db4 6.5s..11.5s from=0,0 to=-280,0 ease=linear
+
+# Component Highlights
+pulse bat_p 4.2s..6.8s period=1 min=0.4
+pulse f_v 4.2s..6.8s period=1 min=0.3
+
+pulse i_lbl 7.2s..9.2s period=0.8 min=0.4
+pulse f_i 7.2s..9.2s period=0.8 min=0.3
+
+pulse res 9.5s..11.8s period=0.8 min=0.4
+pulse f_r 9.5s..11.8s period=0.8 min=0.3
+
+# Narration
+say 0.4s "Ohm's law relates voltage, current, and resistance in a circuit."
+sfx 0.4s chime
+say +0.4s "Voltage from the battery provides the push that drives electrical charge."
+sfx 4.2s pop
+say +0.4s "Current is the rate at which those charges flow through the wire."
+say +0.4s "And resistance opposes the flow, controlling how much current can pass."
+sfx 9.5s chime
+```

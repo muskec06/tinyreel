@@ -1,0 +1,24 @@
+reel 640x360 8s bg=#0e1726 poster=6 audio=speech sub=dark,words
+text title 320,65 "A request's round trip" size=30 weight=bold anchor=middle fill=#f8fafc
+rect usercard 54,118 128x142 r=16 fill=#1d2b4a
+rect servercard 256,118 128x142 r=16 fill=#1d2b4a
+rect dbcard 458,118 128x142 r=16 fill=#1d2b4a
+icon user 118,176 user size=44 stroke=#f8fafc
+icon server 320,176 server size=44 stroke=#f8fafc
+icon db 522,176 database size=44 stroke=#f8fafc
+text userlabel 118,232 "User" size=18 anchor=middle fill=#cbd5e1
+text serverlabel 320,232 "Server" size=18 anchor=middle fill=#cbd5e1
+text dblabel 522,232 "Database" size=18 anchor=middle fill=#cbd5e1
+path request "M190 161 L248 161 M238 153 L248 161 L238 169" fill=none stroke=#5eead4 width=3 cap=round join=round
+path query "M392 161 L450 161 M440 153 L450 161 L440 169" fill=none stroke=#5eead4 width=3 cap=round join=round
+path data "M450 200 L392 200 M402 192 L392 200 L402 208" fill=none stroke=#fbbf24 width=3 cap=round join=round
+path response "M248 200 L190 200 M200 192 L190 200 L200 208" fill=none stroke=#fbbf24 width=3 cap=round join=round
+fade title 0s..0.4s
+draw request 0.5s..1.3s
+draw query 2.15s..2.95s
+draw data 4s..4.8s
+draw response 5.85s..6.65s
+say 0.45s "The user contacts the server." rate=175
+say 2.1s "The server queries the database." rate=175
+say 3.95s "The database returns the data." rate=175
+say 5.8s "The server replies to the user." rate=175

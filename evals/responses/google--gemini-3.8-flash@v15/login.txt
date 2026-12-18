@@ -1,0 +1,54 @@
+```reel
+reel 640x360 5.5s bg=#0b0f19 poster=3
+
+# Auth Card
+rect card 200,90 240x180 r=16 fill=#111827 stroke=#1f2937 width=1.5
+text title 220,118 "Account Login" size=14 weight=bold fill=#f3f4f6
+rect inp1 220,132 200x30 r=6 fill=#1f2937 stroke=#374151 width=1
+text email 230,152 "alex@acme.com" size=11 fill=#9ca3af
+rect inp2 220,168 200x30 r=6 fill=#1f2937 stroke=#374151 width=1
+text pwd 230,188 "••••••••••" size=11 fill=#6b7280
+
+# Button & Ripple
+rect btn 220,208 200x36 r=8 fill=#3b82f6
+text btn_lbl 320,231 "Sign In" size=13 weight=bold fill=#ffffff anchor=middle
+circle rip 320,226 4 fill=#ffffff op=0
+
+# Cursor
+path cur "M320 226 L320 241 L323.5 237.5 L327 245 L329.5 243.5 L326 236.5 L331.5 236.5 Z" fill=#ffffff stroke=#0f172a width=1.2 op=0
+
+# Toast Notification
+rect toast 215,22 210x40 r=20 fill=#064e3b stroke=#10b981 width=1.5 op=0
+icon chk 235,42 check size=18 stroke=#34d399 width=2.5 op=0
+text toast_txt 254,47 "Welcome back, Alex!" size=12 weight=bold fill=#ecfdf5 op=0
+
+# Card Entrance
+fade card,title,inp1,email,inp2,pwd,btn,btn_lbl 0s..0.6s 0..1
+move card,title,inp1,email,inp2,pwd,btn,btn_lbl 0s..0.6s from=0,25 ease=out
+say 0.4s "A single tap initiates sign in."
+
+# Cursor Movement
+fade cur 0.6s..0.8s 0..1
+move cur 0.6s..1.2s from=70,50 to=0,0 ease=out
+
+# Tap Interaction
+sfx 1.25s click
+scale btn 1.25s..1.35s 1..0.95
+scale btn 1.35s..1.5s 0.95..1 ease=back
+color btn 1.25s..1.5s #3b82f6>#2563eb
+
+# Ripple Spread
+scale rip 1.25s..1.9s 1..18
+fade rip 1.25s..1.35s 0..0.5
+fade rip 1.35s..1.9s 0.5..0
+
+# Cursor Retracts
+move cur 1.4s..1.8s from=0,0 to=30,40 ease=in
+fade cur 1.5s..1.8s 1..0
+
+# Toast Pop
+fade toast,chk,toast_txt 1.8s..2.0s 0..1
+move toast,chk,toast_txt 1.8s..2.2s from=0,-35 to=0,0 ease=back
+sfx 1.85s chime
+say +0.2s "And a welcome toast confirms you're in."
+```
