@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.89.0 — 2026-12-18 (Do agents rebuild by path)
 - Do agents rebuild by path: tools/agent-eval.mjs `--files` gives the agent `write_file` and `edit_file` and asks it to build by path. In 18 live runs (evals/agent-v7, $0.57) every build went by path and every run built clean, but turns and cost per run went up (an edit and a build are two calls), so `reel` stays first (D-084); bench/AGENT.md, evals/AGENT-V7-NOTES.md.
 
 ## 0.88.0 — 2026-12-18 (Build from a file over MCP)
