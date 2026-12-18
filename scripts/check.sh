@@ -40,6 +40,9 @@ if [ -e /opt/pw-browsers/chromium ] || [ -e /usr/bin/chromium ] || [ -e /usr/bin
   # damaged built files: CLI, decoder and player give a message, never a crash (about 35 s)
   node tools/damage-fuzz.mjs > /tmp/damage-fuzz.log 2>&1 || { tail -5 /tmp/damage-fuzz.log; exit 1; }
   tail -1 /tmp/damage-fuzz.log
+  # the player for everyone: keyboard, screen reader name and state, reduced motion, subtitle contrast (about 20 s)
+  node tools/a11y-check.mjs > /tmp/a11y.log 2>&1 || { tail -5 /tmp/a11y.log; exit 1; }
+  tail -1 /tmp/a11y.log
 fi
 # the package as npm ships it: installed from its tarball in an empty project, the CLI and the MCP server work
 node tools/pack-check.mjs > /tmp/pack.log 2>&1 || { grep -E "FAIL|pack:" /tmp/pack.log; exit 1; }

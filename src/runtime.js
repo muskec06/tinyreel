@@ -25,6 +25,8 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const knob = el('g', {}, ui);
   const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
   const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
+  const live = el('text', { x: -999, y: -999, 'fill-opacity': 0, role: 'status', 'aria-live': 'polite' }, ui);
+  const say = (w) => { live.textContent = w + (hurt ? ', sound damaged' : ''); };
   let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, hurt = 0, raf = 0, timers = [];
   const showKnob = () => { const on = !playing || hover; knob.style.transition = on ? 'opacity .2s' : 'opacity .4s .8s'; knob.style.opacity = on ? '1' : '0'; };
   let still = 0;
@@ -48,7 +50,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
     if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
     timers.forEach(clearTimeout); timers = [];
     if (window.speechSynthesis) speechSynthesis.cancel();
-    showKnob(); draw();
+    showKnob(); draw(); say('paused');
   }
   async function play() {
     if (playing) return;
@@ -68,7 +70,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
       const at = parseFloat(p.getAttribute('at')) - t;
       if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));
     }
-    raf = requestAnimationFrame(tick);
+    say('playing'); raf = requestAnimationFrame(tick);
   }
   // the bar's strip seeks: press or touch and drag along it (about 28 screen px high, whatever the shown size)
   const hit = el('rect', { x: 0, y: H, width: W, height: 0, fill: 'transparent' }, ui);
@@ -95,6 +97,10 @@ export function attachPlayer(root, decodeModel, domToModel) {
   // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
   root.setAttribute('tabindex', '0');
   root.setAttribute('aria-roledescription', 'video');
+  // a group (not an image) so screen readers reach the live line that says "playing" or "paused"; named by the title
+  root.setAttribute('role', 'group');
+  if (root.querySelector('title')) root.setAttribute('aria-labelledby', root.querySelector('title').id || '');
+  if (root.querySelector('desc')) root.setAttribute('aria-describedby', root.querySelector('desc').id || '');
   root.setAttribute('aria-keyshortcuts', `Space Enter ArrowLeft ArrowRight${parts.length ? ' PageUp PageDown' : ''}`);
   root.addEventListener('keydown', (e) => {
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : play(); }

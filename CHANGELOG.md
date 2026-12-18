@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The player for everyone: tools/a11y-check.mjs checks keyboard use (Tab, visible focus, Space/Enter, arrows), the name and description a screen reader gets, play state announcements, reduced motion and subtitle contrast (worst 10 % of glyph pixels) on three gallery videos, and the playground's control names; bench/A11Y.md, part of scripts/check.sh. Fixed: play and pause were not announced; the player now exposes the SVG as a group named by its title and described by its speech, with a status line that says "playing" or "paused". Player 9,703 bytes.
 
 ## 0.99.0 — 2026-12-18 (Damaged files)
 - Damaged files: tools/damage-fuzz.mjs damages built SVGs 12 ways (cut short, changed sound data, a track removed or doubled, bad header numbers, no player) and checks `stats`, `wav`, `vtt`, `decodeModel` and the page; bench/DAMAGE-FUZZ.md, part of scripts/check.sh. Before, 6 of 28 copies threw in the player and edited bins gave the CLI "Cannot read properties of undefined". Now the decoder rejects a bad header with "damaged sound data: …", skips a track that cannot fit and reads unreadable values as silence; the player plays the picture without sound and says "sound damaged". Valid files decode exactly as before (all 21 gallery tracks byte-identical); the player is 9,334 bytes (+386). spec/CODEAUDIO.md: Damaged data.
