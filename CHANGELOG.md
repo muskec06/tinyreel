@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.92.0 — 2026-12-18 (The agent-edit scene shows edits)
 - The agent-edit scene shows edits: after the two changed lines, the gallery video types the agent's one `tinyreel_build` call with two `{old, new}` edits and the reply `applied 2 edits · wrote scene.svg`; the new voice line is Piper like the rest. Same length (11.5 s); README says how an agent sends the change.
 
 ## 0.91.0 — 2026-12-18 (Edits without tools)
