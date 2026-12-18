@@ -108,7 +108,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-start-time](steps/phase-86/01-start-time.md) | done | HASH |
+| [01-start-time](steps/phase-86/01-start-time.md) | done | 3bcacf2 |
 | [02-start-sooner](steps/phase-86/02-start-sooner.md) | pending | |
 | [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | pending | |
 
@@ -122,7 +122,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-86/01-start-time — done (HASH)
+### phase-86/01-start-time — done (3bcacf2)
 - What exists: tools/start-time.mjs (Chromium, median of 3, CPU normal and 4× slower; ready = player controls on screen, decode = first decode at the click) → bench/START-TIME.md. No SVG change.
 - Numbers (4× slower): every file is ready in ≤ 170 ms; decode 160–535 ms; slowest open-to-sound is passwords, ~0.7 s, under the 1 s bar.
 - Next step will use: bench/START-TIME.md for D-083 (below 1 s: likely change nothing). Run: `node tools/start-time.mjs [names] [--write]` (about 4 min for all).
