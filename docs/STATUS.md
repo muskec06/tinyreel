@@ -107,7 +107,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-pairs](steps/phase-90/01-edit-pairs.md) | done | d3dd93b |
-| [02-phase90-gate](steps/phase-90/02-phase90-gate.md) | done | HASH |
+| [02-phase90-gate](steps/phase-90/02-phase90-gate.md) | done | b156323 |
 
 ## Phase 91 — The agent-edit scene shows edits
 
@@ -126,7 +126,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-90/02-phase90-gate — done (HASH)
+### phase-90/02-phase90-gate — done (b156323)
 - What exists: report docs/reports/2026-12-18-phase-90.md, 0.91.0, phase-91 step files (agent-edit scene shows the edits call; gate).
 - Next step will use: examples/agent-edit.reel, tools/render.mjs stills, the gallery build, tools/stills-check.mjs --update. Left: none.
 
