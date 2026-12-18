@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The player seeks with the pointer: press, or touch and drag, along an invisible strip at the bottom (about 28 screen px high at any shown size); a sideways touch drag no longer scrolls the page (`touch-action: pan-y pinch-zoom` on the root). A tap or click elsewhere still plays and pauses. tools/touch-check.mjs (in scripts/check.sh) checks it as an iPhone 13; a player test checks mouse drags. The player is now 12 KB (was 11); the gallery is rebuilt.
 
 ## 0.83.0 — 2026-12-18 (The listening page on a phone)
 - The listening page on a phone: table cells wrap and the listen buttons stack, so nothing runs off a 390 px screen. `node tools/playground-still.mjs --phone listen` checks it; the phone checks now measure against the screen width (a mobile browser widens its layout to fit wide content, which hid the overflow) and the local server serves `.mjs` as JavaScript.

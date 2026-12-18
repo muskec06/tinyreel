@@ -67,7 +67,20 @@ export function attachPlayer(root, decodeModel, domToModel) {
     }
     raf = requestAnimationFrame(tick);
   }
-  root.addEventListener('click', () => (playing ? stop() : play()));
+  // the bar's strip seeks: press or touch and drag along it (about 28 screen px high, whatever the shown size)
+  const hit = el('rect', { x: 0, y: H, width: W, height: 0, fill: 'transparent' }, ui);
+  root.style.touchAction = 'pan-y pinch-zoom'; // a sideways touch drag is ours (the browser keeps vertical scroll and zoom)
+  const size = () => { const w = root.getBoundingClientRect().width, h = Math.min(H * 0.2, (28 * W) / (w || W)); hit.setAttribute('y', H - h); hit.setAttribute('height', h); };
+  size();
+  if (window.ResizeObserver) new ResizeObserver(size).observe(root);
+  let drag = null;
+  const at = (e) => { const r = root.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * D); };
+  hit.addEventListener('pointerdown', (e) => { drag = { was: playing }; if (playing) stop(); hit.setPointerCapture(e.pointerId); at(e); });
+  hit.addEventListener('pointermove', (e) => { if (drag) at(e); });
+  const end = () => { const d = drag; drag = null; if (d && d.was) play(); };
+  hit.addEventListener('pointerup', end);
+  hit.addEventListener('pointercancel', end);
+  root.addEventListener('click', (e) => { if (e.target !== hit) playing ? stop() : play(); });
   // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
   root.setAttribute('tabindex', '0');
   root.setAttribute('aria-roledescription', 'video');

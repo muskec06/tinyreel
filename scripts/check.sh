@@ -27,5 +27,7 @@ chrome=0; for c in "${CHROME_PATH:-}" /usr/bin/google-chrome /usr/bin/chromium /
 if [ $chrome = 1 ]; then
   node tools/stills-check.mjs > /tmp/stills.log 2>&1 || { cat /tmp/stills.log | tail -8; echo "if the change is wanted: node tools/stills-check.mjs --update"; exit 1; }
   tail -1 /tmp/stills.log
+  # the player by touch: tap plays and pauses, a drag along the bottom strip seeks
+  node tools/touch-check.mjs > /tmp/touch.log 2>&1 || { tail -3 /tmp/touch.log; exit 1; }
 fi
 echo "check: ok"

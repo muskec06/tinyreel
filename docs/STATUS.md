@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-83/01-touch](steps/phase-83/01-touch.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-83/02-phase83-gate](steps/phase-83/02-phase83-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82
 
 ## Phases
@@ -105,7 +105,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-touch](steps/phase-83/01-touch.md) | pending | |
+| [01-touch](steps/phase-83/01-touch.md) | done | HASH |
 | [02-phase83-gate](steps/phase-83/02-phase83-gate.md) | pending | |
 
 ## Tried and rejected
@@ -118,6 +118,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-83/01-touch — done (HASH)
+- What exists: a seek strip in `attachPlayer` (src/runtime.js: pointer capture, drag seeks, pointercancel ends; height 28 screen px via ResizeObserver; root `touch-action: pan-y pinch-zoom`); tools/touch-check.mjs (iPhone 13: tap plays/pauses, CDP touch drag to 60 %, strip ≥ 24 px) run by scripts/check.sh; a mouse-drag test in test/player.test.js.
+- Found: before this, the player had no pointer seek at all (only keys); a touch drag on an SVG child is cancelled unless the root sets `touch-action`.
+- Gallery rebuilt (deterministic); player 11 → 12 KB, README and launch posts updated. Left: none.
+
 ### phase-82/02-phase82-gate — done (acaa7d6)
 - What exists: report docs/reports/2026-12-18-phase-82.md, 0.83.0, phase-83 step files (player on a touch screen; gate).
 - Next step will use: `attachPlayer` in src/runtime.js, tools/player-cost.mjs (Chromium setup), docs/gallery/*.svg. Left: none.
@@ -126,7 +131,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: a `max-width:600px` rule in playground/listen.html (wrapping cells, stacked buttons); `tools/playground-still.mjs --phone listen` (waits for all 17 sounds; saves out/listen-phone.png).
 - Found: phone checks must use `screen.width` (the layout viewport grows to fit wide content); the playground phone check still passes with it. `.mjs` served as JavaScript.
 - Left: none.
-
-### phase-81/02-phase81-gate — done (517a772)
-- What exists: report docs/reports/2026-12-17-phase-81.md, 0.82.0, phase-82 step files (listening page on a phone; gate).
-- Next step will use: playground/listen.html, tools/listen.mjs, the `--phone` check in tools/playground-still.mjs. Left: none.

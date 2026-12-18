@@ -89,3 +89,29 @@ test('render --no-subs leaves the drawn subtitles out and still writes the .vtt'
   execFileSync(process.execPath, ['tools/render.mjs', join(dir, 'with.svg'), '-o', join(dir, 'v.mp4'), '--fps', '5', '--scale', '1', '--no-subs'], { env: { ...process.env, CHROME_PATH: chrome } });
   assert.match(readFileSync(join(dir, 'v.vtt'), 'utf8'), /A short line\./);
 });
+
+test('the player seeks by dragging along its bottom strip, and a click elsewhere still plays', { skip: !chrome && 'no Chrome' }, async () => {
+  const { chromium } = await import('playwright-core');
+  const { svg } = await compile('reel 320x180 10s poster=5\nrect r 0,0 40x40\nmove r 0s..10s to=200,0', { voice: null });
+  const f = join(mkdtempSync(join(tmpdir(), 'tinyreel-')), 'd.svg');
+  writeFileSync(f, svg);
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+  try {
+    const pg = await browser.newPage({ viewport: { width: 640, height: 360 } });
+    await pg.goto(pathToFileURL(f).href);
+    await pg.waitForFunction(() => window.tinyreel);
+    const label = () => pg.evaluate(() => document.querySelector('[data-ui] text').textContent);
+    const clock = async () => parseFloat(/([\d.]+) \//.exec(await label())[1]);
+    const y = 180 - 6; // the SVG is shown at its own size, 320x180
+    await pg.mouse.move(32, y); await pg.mouse.down(); await pg.mouse.move(160, y, { steps: 5 }); await pg.mouse.up();
+    assert.ok(Math.abs((await clock()) - 5) < 0.1, `dragged to the middle: ${await label()}`);
+    await pg.mouse.move(32, y); await pg.mouse.down(); await pg.mouse.move(96, y, { steps: 3 }); await pg.mouse.up();
+    assert.ok(Math.abs((await clock()) - 3) < 0.1, `dragged to 3/10: ${await label()}`);
+    assert.ok((await label()).startsWith('▶'), 'a drag does not start playback');
+    await pg.mouse.move(240, y); await pg.mouse.down(); await pg.mouse.up();
+    assert.ok(Math.abs((await clock()) - 7.5) < 0.1, `clicked at 3/4: ${await label()}`);
+    await pg.mouse.click(160, 60);
+    await pg.waitForTimeout(300);
+    assert.ok((await label()).includes('❚❚'), 'a click on the picture plays');
+  } finally { await browser.close(); }
+});
