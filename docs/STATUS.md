@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-90/02-phase90-gate](steps/phase-90/02-phase90-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89
+**Next step:** [phase-91/01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90
 
 ## Phases
 
@@ -99,22 +99,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 87 | Build from a file over MCP | 2 | done |
 | 88 | Do agents rebuild by path | 2 | done |
 | 89 | Edit and build in one call | 3 | done |
-| 90 | Edits without tools | 2 | active |
-
-## Phase 89 — Edit and build in one call
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-build-edits](steps/phase-89/01-build-edits.md) | done | 55592de |
-| [02-edits-eval](steps/phase-89/02-edits-eval.md) | done | e1492ee |
-| [03-phase89-gate](steps/phase-89/03-phase89-gate.md) | done | e5dd9fe |
+| 90 | Edits without tools | 2 | done |
+| 91 | The agent-edit scene shows edits | 2 | active |
 
 ## Phase 90 — Edits without tools
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-pairs](steps/phase-90/01-edit-pairs.md) | done | d3dd93b |
-| [02-phase90-gate](steps/phase-90/02-phase90-gate.md) | pending | |
+| [02-phase90-gate](steps/phase-90/02-phase90-gate.md) | done | HASH |
+
+## Phase 91 — The agent-edit scene shows edits
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | pending | |
+| [02-phase91-gate](steps/phase-91/02-phase91-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -126,6 +126,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-90/02-phase90-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-90.md, 0.91.0, phase-91 step files (agent-edit scene shows the edits call; gate).
+- Next step will use: examples/agent-edit.reel, tools/render.mjs stills, the gallery build, tools/stills-check.mjs --update. Left: none.
+
 ### phase-90/01-edit-pairs — done (d3dd93b)
 - What exists: tools/edit-eval.mjs `--edits` (pairsMessage, applyAnswer via `applyEdits`), 56 answers in evals/edits-pairs ($0.20), bench/EDIT.md "Pairs instead of the whole scene" section; readme-numbers counts evals/edits-pairs (spend $15.22).
 - Result: tokens Haiku −54 %, Qwen −33 %, Gemini −24 %, all 14 landed; GPT 2 of 14 applied (follows "Output only .reel code").
@@ -135,9 +139,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-89/03-phase89-gate — done (e5dd9fe)
 - What exists: report docs/reports/2026-12-18-phase-89.md, 0.90.0, README agent paragraph names `edits`, phase-90 step files (edits without tools; gate).
 - Next step will use: tools/edit-eval.mjs (`--live`, scoring), evals/edits.jsonl, `applyEdits` in bin/tinyreel-mcp.js, bench/EDIT.md, cap $0.5. Left: none.
-
-### phase-89/02-edits-eval — done (e1492ee)
-- What exists: tools/agent-eval.mjs `--edits` (records byEdits, edit sizes); evals/agent-v8 (18 runs, $0.41); bench/AGENT.md phase-89 section (v6/v7/v8 side by side); evals/AGENT-V8-NOTES.md.
-- Result: 18/18 clean; 21 rebuilds, all by edits (median 61 tokens); cost per run down 3 % (Haiku), 7 % (GPT), 33 % (Gemini, turns 10.2 → 6.5).
-- Decision: D-085, AGENTS.md and the build tool's description lead with `edits`. README spend $15.02.
-- Next step will use: phase-89/03 gate. Left: none.
