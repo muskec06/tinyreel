@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.114.0 — 2026-12-18 (What a file costs to load)
 - `tinyreel stats` (and `--json`) says how many tracks repeats wrote once and the bytes that saved, and how many bytes load before the first sound can play; the MCP build reply says the same in one line for scenes longer than 30 s. AGENTS.md: repeat a sound exactly to keep a long video small.
 
 ## 0.113.0 — 2026-12-18 (Warm before the click)

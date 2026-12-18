@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-113/02-phase113-gate](steps/phase-113/02-phase113-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+**Next step:** [phase-114/01-long-parts](steps/phase-114/01-long-parts.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113
 
 ## Phases
 
@@ -122,21 +122,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 110 | Checks that do not flake | 2 | done |
 | 111 | A faster first part | 2 | done |
 | 112 | Warm before the click | 2 | done |
-| 113 | What a file costs to load | 2 | active |
-
-## Phase 112 — Warm before the click
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-warm-start](steps/phase-112/01-warm-start.md) | done | 9440d3a |
-| [02-phase112-gate](steps/phase-112/02-phase112-gate.md) | done | f258e5f |
+| 113 | What a file costs to load | 2 | done |
+| 114 | Long sounds in parts | 2 | active |
 
 ## Phase 113 — What a file costs to load
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-load-stats](steps/phase-113/01-load-stats.md) | done | f16a9d1 |
-| [02-phase113-gate](steps/phase-113/02-phase113-gate.md) | pending | |
+| [02-phase113-gate](steps/phase-113/02-phase113-gate.md) | done | HASH |
+
+## Phase 114 — Long sounds in parts
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-long-parts](steps/phase-114/01-long-parts.md) | pending | |
+| [02-phase114-gate](steps/phase-114/02-phase114-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -148,6 +149,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-113/02-phase113-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-113.md, 0.114.0, phase-114 step files (long sound lines in 15 s parts; gate).
+- Next step will use: src/compile.js sound tracks and sameOnce, src/codeaudio.js encodeTrack, tools/long-check.mjs. Left: none.
+
 ### phase-113/01-load-stats — done (f16a9d1)
 - What exists: `loadStats(svg)` in src/compile.js (repeats, saved bytes, bytes before first sound; D-099); `tinyreel stats` two new lines and `--json`; MCP build reply "loading:" line for scenes over 30 s; AGENTS.md line on exact repeats.
 - Found: the plain long scene's 5-min drum line is one 442 KB track at 0 s, so its first sound comes after 562 of 578 KB; the varied scene splits it.
@@ -156,9 +161,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-112/02-phase112-gate — done (f258e5f)
 - What exists: report docs/reports/2026-12-18-phase-112.md, 0.113.0, phase-113 step files (stats: repeats saved, bytes before first sound; gate).
 - Next step will use: bin/tinyreel.js stats, bin/tinyreel-mcp.js build reply, AGENTS.md. Left: none.
-
-### phase-112/01-warm-start — done (9440d3a)
-- Where the time went (5 min, before): worker made and text posted within 10–50 ms of the click; the part came back at 210–230 ms (worker boot + cold decode). So: `warm()` on pointerenter / focus (once) calls askPart for the position a click would play.
-- Result: click after a 0.8 s hover 6–10 ms; plain click ~210 ms (median); spread worst median 273 ms (1.8×). bench/LONG.md has an "after a hover" column.
-- many-check: a 13th check, no worker on load for untouched videos. Gallery rebuilt, stills 21, tests 145, a11y/embed/damage ok. Player 13.5 KB.
-- Note: a hover also starts the whole-mix decode once the file is in (off the main thread). Next step will use: the gate. Left: none.
