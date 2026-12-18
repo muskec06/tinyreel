@@ -139,7 +139,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-click-stages](steps/phase-117/01-click-stages.md) | done | HASH |
+| [01-click-stages](steps/phase-117/01-click-stages.md) | done | aadaae0 |
 | [02-phase117-gate](steps/phase-117/02-phase117-gate.md) | pending | |
 
 ## Tried and rejected
@@ -152,7 +152,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-117/01-click-stages — done (HASH)
+### phase-117/01-click-stages — done (aadaae0)
 - Found (probe with a patched Worker/AudioContext, not kept): Worker, post and AudioContext under 5 ms; the worker's first job 190–290 ms, almost all decodeModel running cold (15 s part: 175 ms cold, 30 ms warm).
 - What exists: a play's or hover's first part is 3 s, the chain's parts stay 15 s (D-103); samples unchanged (range decode, long-check identical).
 - Numbers: long-check click median 10 min 285–312 → 95 ms; check-spread worst median 115 ms (4.3×); slow link first sound gallery 1.1 → 0.7 s, 10 min 1.7 → 1.3 s; slow-check both pass. Player 13.4 KB.
