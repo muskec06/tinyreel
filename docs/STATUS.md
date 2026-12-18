@@ -132,7 +132,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-seek-during-decode](steps/phase-115/01-seek-during-decode.md) | done | 152e328 |
-| [02-phase115-gate](steps/phase-115/02-phase115-gate.md) | done | HASH |
+| [02-phase115-gate](steps/phase-115/02-phase115-gate.md) | done | 6daa7fc |
 
 ## Phase 116 — Memory on long videos
 
@@ -151,7 +151,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-115/02-phase115-gate — done (HASH)
+### phase-115/02-phase115-gate — done (6daa7fc)
 - What exists: report docs/reports/2026-12-18-phase-115.md, 0.116.0, phase-116 step files (part chain at most ~1 min ahead, parts dropped after the hand-over; gate).
 - Next step will use: src/runtime.js `next`, `got`, the two workers; tools/long-check.mjs heap. Left: none.
 
