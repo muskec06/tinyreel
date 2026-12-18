@@ -121,7 +121,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-embed-guide](steps/phase-104/01-embed-guide.md) | done | f2a38a7 |
-| [02-phase104-gate](steps/phase-104/02-phase104-gate.md) | done | HASH |
+| [02-phase104-gate](steps/phase-104/02-phase104-gate.md) | done | 0acccb2 |
 
 ## Phase 105 — The picture before the sound
 
@@ -140,7 +140,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-104/02-phase104-gate — done (HASH)
+### phase-104/02-phase104-gate — done (0acccb2)
 - What exists: report docs/reports/2026-12-18-phase-104.md, 0.105.0, phase-105 step files (slow-connection check; gate).
 - Next step will use: tools/long-check.mjs (`longScene`), tools/many-check.mjs (page setup), CDP network throttling. Left: none.
 
