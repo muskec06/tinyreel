@@ -5,3 +5,7 @@
 - Checked with the real ljspeech model in a temp TINYREEL_VOICES: `voice: piper`, a build used it. Tests in test/voice.test.js (fake files, no model).
 - Docs: README Piper block (download into ~/.local/share/tinyreel/voices), AGENTS.md set-up line. Nothing downloads.
 - Next step will use: phase-94/02 gate. Left: none.
+
+### phase-94/02-phase94-gate — done (d6b9638)
+- What exists: report docs/reports/2026-12-18-phase-94.md, 0.95.0, phase-95 step files (MCP fuzz; gate).
+- Next step will use: bin/tinyreel-mcp.js (`callTool`, `handle`, the stdio loop), tools/fuzz.mjs (seeded random), test/mcp.test.js. Left: none.

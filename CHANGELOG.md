@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The CLI under bad input: tools/cli-fuzz.mjs runs every command with 56 kinds of bad input; bench/CLI-FUZZ.md. Fixed the 12 it found: `build -o` onto the input replaced the .reel with its SVG (now refused; a scene without the .reel extension builds to `<name>.svg` beside it, and `wav` never writes over its input); a flag without its value, an unknown flag, `--reuse` of a missing file and a bad `--sr` were ignored (now errors); `check`, `tokens`, `share`, `stats`, `wav` and `vtt` without a file, and `stats`/`wav`/`vtt` on a file that is not a compiled SVG, exited 0 (now an error that says what to do).
 
 ## 0.96.0 — 2026-12-18 (The MCP server under bad input)
 - The MCP server under bad input: tools/mcp-fuzz.mjs sends 267 bad requests (wrong types, 1 MB strings, path tricks, malformed edits, lines that are not JSON); bench/MCP-FUZZ.md. Fixed what it found: a line holding JSON `null` crashed the server (now an invalid-request answer); a 1 MB unknown word took 7.4 s in did-you-mean (names far off in length are skipped: 16 ms); an error line over 500 characters is cut. Now every request is answered, none over 5 s, no exit, no file written outside TINYREEL_OUT and the named .reel files.

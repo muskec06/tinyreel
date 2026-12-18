@@ -23,7 +23,19 @@ const HELP = `tinyreel — picture, motion, subtitles and sound in one SVG
 
 const argv = process.argv.slice(2), cmd = argv.shift();
 const flag = (f) => { const i = argv.indexOf(f); if (i < 0) return false; argv.splice(i, 1); return true; };
-const opt = (f) => { const i = argv.indexOf(f); if (i < 0) return null; const v = argv[i + 1]; argv.splice(i, 2); return v; };
+// a flag's value: a flag given without one (last, or followed by another flag) is an error, not ignored
+const opt = (f) => { const i = argv.indexOf(f); if (i < 0) return null; const v = argv[i + 1]; if (v === undefined || /^--?[a-z]/i.test(v)) throw new Error(`${f} needs a value (tinyreel --help)`); argv.splice(i, 2); return v; };
+/** After the flags a command knows are taken: a flag left over is unknown; files are needed unless none are. */
+const rest = (need = 1) => {
+  const unknown = argv.find((a) => /^--?[a-z]/i.test(a));
+  if (unknown) throw new Error(`unknown flag ${unknown} for "${cmd}" (tinyreel --help)`);
+  if (argv.length < need) throw new Error(`${cmd} needs a file (tinyreel --help)`);
+  return argv;
+};
+/** A compiled SVG's text, or an error that says the file is not one. */
+const svgFile = (f) => { const t = readFileSync(f, 'utf8'); if (!/<svg\b/.test(t.slice(0, 4096))) throw new Error(`${f} is not a compiled SVG: build it first (tinyreel build scene.reel)`); return t; };
+/** Writing out onto the input would destroy it. */
+const notInput = (out, input) => { if (resolve(out) === resolve(input)) throw new Error(`the output ${out} is the input file; give another name with -o`); return out; };
 const writeFileSync = (f, d) => { mkdirSync(dirname(resolve(f)), { recursive: true }); fsWrite(f, d); };
 const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml' };
 const dataUri = (f) => `data:${MIME[f.split('.').pop().toLowerCase()] || 'application/octet-stream'};base64,${readFileSync(f).toString('base64')}`;
@@ -36,8 +48,9 @@ async function tokenizer() {
 
 async function main() {
   if (cmd === 'build') {
-    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), lang = opt('--lang'), sr = opt('--sr'), file = argv[0];
-    if (!file) throw new Error('build needs a .reel file');
+    const out = opt('-o'), reuse = opt('--reuse'), preview = flag('--preview'), noVoice = flag('--no-voice'), want = opt('--voice'), lang = opt('--lang'), sr = opt('--sr'), file = rest()[0];
+    if (sr != null && !(+sr >= 8000 && +sr <= 48000)) throw new Error(`--sr ${sr}: give a sample rate from 8000 to 48000, e.g. --sr 22050`);
+    if (reuse && !existsSync(reuse)) throw new Error(`--reuse ${reuse}: no such file`);
     const src = readFileSync(file, 'utf8'), base = dirname(resolve(file)), v = selectVoice(noVoice ? 'none' : want || undefined);
     const old = reuse && existsSync(reuse) ? readFileSync(reuse, 'utf8') : null, kept = !want && v.name !== 'piper' && old && (builtVoice(old) || '').startsWith('piper:') && builtVoice(old);
     if (kept) Object.assign(v, { name: `reused ${kept}`, voice: null, defaultVoice: kept, voiceFor: () => kept }); // keep a Piper-voiced file Piper
@@ -49,7 +62,7 @@ async function main() {
       shot: async (name) => readFileSync(resolve(base, name), 'utf8'),
       reuse: old ? voiceCache(old) : null,
     });
-    const dest = out || file.replace(/\.reel$/, `${lang ? `.${lang}` : ''}${preview ? '.preview.svg' : '.svg'}`);
+    const dest = notInput(out || (/\.reel$/.test(file) ? file.replace(/\.reel$/, `${lang ? `.${lang}` : ''}${preview ? '.preview.svg' : '.svg'}`) : `${file}.svg`), file);
     writeFileSync(dest, r.svg);
     r.warnings.forEach((w) => console.error(`${file}:${w.replace(/^line /, '')}`));
     (r.notes || []).forEach((n) => console.error(`${file}:${n.replace(/^line (\d+): /, '$1: note: ')}`));
@@ -60,7 +73,9 @@ async function main() {
     else if (!preview && /^\s*say\b/m.test(src)) console.error(`voice: ${v.name}`);
   } else if (cmd === 'check') {
     let bad = 0;
-    const fix = flag('--fix'), stub = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
+    const fix = flag('--fix');
+    rest();
+    const stub = { voice: null, lint: true, clip: async () => new Float32Array(1), image: async () => 'data:,', shot: async () => '<svg viewBox="0 0 1 1" data-fps="1"><g class="f"></g></svg>' };
     // --fix: apply every "did you mean" (errors and warnings), one at a time with a recheck, up to 20; write only when something changed
     if (fix) for (const f of argv) {
       const was = readFileSync(f, 'utf8');
@@ -74,18 +89,24 @@ async function main() {
     }
     process.exitCode = bad ? 1 : 0;
   } else if (cmd === 'stats') {
-    const svg = readFileSync(argv[0], 'utf8'), m = xmlToModel(svg);
+    rest();
+    const svg = svgFile(argv[0]), m = xmlToModel(svg);
     const part = (re) => (svg.match(re) || [''])[0].length;
     console.log(`${argv[0]}: ${kb(svg.length)} total`);
     console.log(`  picture+motion ${kb(part(/<style>[\s\S]*?(?=<audio-code|<script|<\/svg>)/))}`);
     console.log(`  sound          ${kb(part(/<audio-code[\s\S]*?<\/audio-code>/))}${m ? `  ${m.tracks.length} tracks, ${(m.samples / SR).toFixed(1)} s` : ''}`);
     console.log(`  player         ${kb(part(/<script>[\s\S]*?<\/script>/))}`);
   } else if (cmd === 'audio') {
-    const out = opt('-o'), pcm = readWav(argv[0]), tr = encodeTrack(pcm), xml = trackToXml(tr, { id: basename(argv[0]).replace(/\W+/g, '_'), kind: 'clip', at: '0.000s' });
+    const out = opt('-o');
+    rest();
+    if (out) notInput(out, argv[0]);
+    const pcm = readWav(argv[0]), tr = encodeTrack(pcm), xml = trackToXml(tr, { id: basename(argv[0]).replace(/\W+/g, '_'), kind: 'clip', at: '0.000s' });
     if (out) writeFileSync(out, xml + '\n'); else process.stdout.write(xml + '\n');
     console.error(`${argv[0]}: ${(pcm.length / SR).toFixed(2)} s -> ${kb(xml.length)} (${tr.frames} frames of ${HOP} samples)`);
   } else if (cmd === 'vtt') {
-    const chapters = flag('--chapters'), out = opt('-o'), svg = readFileSync(argv[0], 'utf8'), vtt = chapters ? toChapters(svg) : toVtt(svg);
+    const chapters = flag('--chapters'), out = opt('-o');
+    rest();
+    const svg = svgFile(argv[0]), vtt = chapters ? toChapters(svg) : toVtt(svg);
     if (vtt === null) { console.error(`${argv[0]}: no parts, so no chapters`); process.exit(1); }
     if (out) { writeFileSync(out, vtt); console.error(`${out}: ${(vtt.match(/ --> /g) || []).length} cues`); } else process.stdout.write(vtt);
   } else if (cmd === 'voice') {
@@ -93,14 +114,18 @@ async function main() {
     console.log(`voice: ${v.name}${v.model ? ` (${v.model})` : ''}\nwhy: ${v.why}`);
     if (v.name !== 'piper') console.log(`for a neural voice: put a Piper voice (.onnx and its .onnx.json) in ${voicesDir() || 'a folder named by TINYREEL_VOICES'}, with the piper binary on PATH`);
   } else if (cmd === 'wav') {
-    const out = opt('-o') || argv[0].replace(/\.svg$/, '.wav'), m = xmlToModel(readFileSync(argv[0], 'utf8'));
+    const o = opt('-o');
+    rest();
+    const out = notInput(o || (/\.svg$/.test(argv[0]) ? argv[0].replace(/\.svg$/, '.wav') : `${argv[0]}.wav`), argv[0]), m = xmlToModel(svgFile(argv[0]));
     if (!m) throw new Error('no <audio-code> in this file');
     writeWav(out, decodeModel(m));
     console.log(out);
   } else if (cmd === 'tokens') {
+    rest();
     const t = await tokenizer();
     for (const f of argv) { const s = readFileSync(f, 'utf8'); console.log(`${f}: ${t.count(s)} tokens, ${s.split('\n').length} lines [${t.name}]`); }
   } else if (cmd === 'share') {
+    rest();
     const { shareLink } = await import('../tools/share.mjs');
     for (const f of argv) console.log(shareLink(readFileSync(f, 'utf8')));
   } else {
