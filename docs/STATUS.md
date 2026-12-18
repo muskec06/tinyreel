@@ -143,7 +143,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-git-branch](steps/phase-126/01-git-branch.md) | done | d060f90 |
-| [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | done | HASH |
+| [02-phase126-gate](steps/phase-126/02-phase126-gate.md) | done | e1967b6 |
 
 ## Phase 127 — Draw without a dot
 
@@ -162,7 +162,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-126/02-phase126-gate — done (HASH)
+### phase-126/02-phase126-gate — done (e1967b6)
 - What exists: report docs/reports/2026-12-18-phase-126.md, 0.127.0, phase-127 step files (draw on a capped stroke shows no dot before its span; gate).
 - Next step will use: the draw keyframes in src/compile.js, examples/git-branch.reel, tools/stills-check.mjs, evals/responses*. Left: none.
 
