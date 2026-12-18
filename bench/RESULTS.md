@@ -8,7 +8,7 @@ Regenerate with `npm run bench`.
 | agent-edit.reel | 856 | 4030 | 4.7× | 175.2 KB |
 | app-tap.reel | 764 | 2080 | 2.7× | 117.4 KB |
 | binary-search.reel | 906 | 9290 | 10.3× | 425.0 KB |
-| compound-interest.reel | 935 | 9321 | 10.0× | 390.5 KB |
+| compound-interest.reel | 778 | 8295 | 10.7× | 388.1 KB |
 | countdown.reel | 452 | 2394 | 5.3× | 82.8 KB |
 | data-story.reel | 431 | 2722 | 6.3× | 131.9 KB |
 | git-branch.reel | 827 | 5756 | 7.0× | 323.4 KB |
@@ -20,6 +20,6 @@ Regenerate with `npm run bench`.
 | pythagoras.reel | 1103 | 6873 | 6.2× | 493.6 KB |
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
-| **total** | **11518** | **68527** | **5.9×** | |
+| **total** | **11361** | **67501** | **5.9×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

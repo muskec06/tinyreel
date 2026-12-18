@@ -131,6 +131,19 @@ draw q-trend 1.4s..1.8s
 ![chart](https://muskec06.github.io/tinyreel/media/lang/chart.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=HcxBjsIwDAXQfU_xpW4dy04ClEUO0SOkbVqQImYSV4LjI_EO8HopFcHLRyeBNyxHGqXozV_x_2dn6Un5PqyP3E80RKEg8FE-6gVL7oZAF_J0Rc1LqZZmpdnTHGiO2J-1pjFMy7ZPOHt5bWkM677f82BrrgXNKTXnqblAzUWIMQtfDMKssDMfR-lJOAxbz28090ugHI1ZebLhCw)
 
+Stacked bars: write each value in parts, bottom to top (`bars 3/1,2/2`, every bar with the same number of parts)
+and one color per part (`fill=#a,#b`). The bar is `id-1`, its next parts `id-1b`, `id-1c`…, all on one scale; a
+part grows from the top of the one below it, and the value shown is the bar's total.
+
+```reel
+reel 320x180 3s bg=#0e1726 poster=2.8
+chart s 40,30 240x120 bars 3/1,3/2,3/4 labels=1,2,3 fill=#5c6b8a,#f78c6c
+scale s-1,s-2,s-3 0s..0.4s 0..1 stagger=0.3
+scale s-1b,s-2b,s-3b 1.3s..1.7s 0..1 stagger=0.3
+```
+![chart-stack](https://muskec06.github.io/tinyreel/media/lang/chart-stack.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=bcs9DoMwDEDhnVNYYjXGPxSy5DBJFGilSK1iBo5fMXXp8qbv9VobmPIlgcEc8hFHrrLpCp-3n7VHpTCUZ-onOCyMxqALX6IMOXUHmwVtVrR5gZZybR4FFQ32V2txfJQ1h4TjvoWylsFLahV8EvRJ0ScDdiKmxYGJBPxMx1F7ZLKfzTe-YxmEzImEtj_DFw)
+
 ### row
 `row id x,y WxH labels=2,5,8` draws equal boxes of WxH from x,y to the right, 4 px apart (`gap=`), each with its
 label centered inside (`size=`, `text=` for its color, `font=mono`; `fill=`, `r=` (default 6), `stroke=` for the

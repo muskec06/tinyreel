@@ -257,3 +257,13 @@ test('row: equal boxes id-1..n with their labels inside them, one group; n= for 
   assert.throws(() => parse('reel 9x9 1s\nrow e 0,0 9x9 n=2 labels=1,2,3'), /n=2 but 3 labels/);
   assert.throws(() => parse('reel 9x9 1s\nrect e-1 0,0 1x1\nrow e 0,0 9x9 n=1'), /duplicate id "e-1" \(row parts are e-1, e-l1\)/);
 });
+
+test('chart: bars in parts stack on one scale, each part with its own id, color and foot (phase 131)', () => {
+  const a = parse('reel 400x300 2s\nchart s 0,0 400x200 bars 3/1,2/2 values=none fill=#111111,#222222');
+  const get = (id) => a.objects.find((o) => o.id === id);
+  assert.deepEqual(a.objects.map((o) => o.id), ['s', 's-axis', 's-1', 's-1b', 's-2', 's-2b']);
+  assert.deepEqual([get('s-1').args, get('s-1b').args], [['40,68', '120x132'], ['40,24', '120x44']]); // the total 4 reaches the top pad (24); 3 + 1 at 44 px each
+  assert.deepEqual([get('s-1').kw.fill, get('s-1b').kw.fill, get('s-2b').kw._origin], ['#111111', '#222222', '300,112']);
+  assert.throws(() => parse('reel 1x1 1s\nchart s 0,0 9x9 bars 3/1,2'), /line 2: bar 2 has 1 parts but bar 1 has 2/);
+  assert.throws(() => parse('reel 1x1 1s\nchart s 0,0 9x9 line 3/1,2/2'), /values in parts \(a\/b\) are for bars charts/);
+});

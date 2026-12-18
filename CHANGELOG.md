@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `chart … bars 3/1,2/2 fill=#a,#b`: stacked bars in one line. Each value in parts, bottom to top, on one scale; parts `id-1`, `id-1b`, `id-1c`…, each growing from the top of the one below; the value shown is the total. Old charts compile byte-identical. compound-interest uses it (1,018 → 810 tokens; bench 935 → 778).
 
 ## 0.131.0 — 2026-12-18 (Money over time)
 - Gallery: `compound-interest`, a 24 s narrated explainer: 1,000 at 7 % a year for 30 years, each bar stacked as the deposit, simple interest and interest on interest (935 tokens; three bar charts share one base and scale).

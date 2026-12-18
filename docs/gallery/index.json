@@ -68,13 +68,13 @@
  {
   "name": "compound-interest",
   "title": "Compound interest: 1,000 at 7 % a year for 30 years; each bar stacks the deposit, simple interest and interest on interest.",
-  "bytes": 399873,
-  "visualBytes": 24166,
+  "bytes": 397389,
+  "visualBytes": 21682,
   "audioBytes": 360411,
   "runtimeBytes": 14636,
   "tracks": 6,
-  "duration": 24,
-  "sourceBytes": 2150
+  "duration": 23,
+  "sourceBytes": 1738
  },
  {
   "name": "countdown",

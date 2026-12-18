@@ -125,7 +125,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | agent-edit | 856 | 4,030 | 4.7× | 175.2 KB |
 | app-tap | 764 | 2,080 | 2.7× | 117.4 KB |
 | binary-search (30 s, parts, `sub=words`) | 906 | 9,290 | 10.3× | 425.0 KB |
-| compound-interest (24 s, `sub=words`) | 935 | 9,321 | 10.0× | 390.5 KB |
+| compound-interest (24 s, `sub=words`) | 778 | 8,295 | 10.7× | 388.1 KB |
 | countdown | 452 | 2,394 | 5.3× | 82.8 KB |
 | data-story | 431 | 2,722 | 6.3× | 131.9 KB |
 | git-branch (21 s, parts, `sub=words`) | 827 | 5,756 | 7.0× | 323.4 KB |
@@ -137,7 +137,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
-| **total** | **11,518** | **68,527** | **5.9×** | |
+| **total** | **11,361** | **67,501** | **5.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

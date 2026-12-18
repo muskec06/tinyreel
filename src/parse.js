@@ -78,7 +78,11 @@ const r1 = (v) => +v.toFixed(1);
 function chartParts(id, pos, kw, ln) {
   const [x, y] = pair(pos[0], ln), [w, h] = pair(pos[1], ln, 'x'), type = pos[2], raw = String(pos[3] ?? '');
   if (type !== 'bars' && type !== 'line') throw new Error(`line ${ln}: chart needs "bars" or "line", e.g. chart ${id} 60,60 520x240 bars 12,18,9`);
-  const data = raw.split(',').map((v) => num(v, ln, 'chart value'));
+  // `bars 1000/350/53,…`: each bar in parts, bottom to top, on one scale (parts id-1, id-1b, id-1c…; fill=#a,#b,#c)
+  const parts = raw.split(',').map((v) => v.split('/').map((x) => num(x, ln, 'chart value'))), k = parts[0].length;
+  if (k > 1 && type !== 'bars') throw new Error(`line ${ln}: values in parts (a/b) are for bars charts`);
+  parts.forEach((q, i) => { if (q.length !== k) throw new Error(`line ${ln}: bar ${i + 1} has ${q.length} parts but bar 1 has ${k}; give every bar the same number, e.g. 3/1,2/2`); });
+  const data = parts.map((q) => q.reduce((a, b) => a + b, 0));
   const n = data.length, max = Math.max(...data, 0) || 1, labels = kw.labels ? String(kw.labels).split(',') : [];
   const shown = kw.values === 'none' ? [] : kw.values ? String(kw.values).split(',') : data.map(String);
   const color = kw.fill ?? '#3b82f6', slot = w / n, base = y + h - (labels.length ? 26 : 0), top = y + 24;
@@ -88,7 +92,15 @@ function chartParts(id, pos, kw, ln) {
   if (type === 'line') add('path', 'line', [data.map((v, i) => `${i ? 'L' : 'M'}${cx(i)} ${cy(v)}`).join(' ')], { stroke: kw.stroke ?? color, width: 3, fill: 'none', join: 'round', cap: 'round' });
   const bw = r1(slot * 0.6);
   data.forEach((v, i) => {
-    if (type === 'bars') add('rect', `${i + 1}`, [`${r1(cx(i) - bw / 2)},${cy(v)}`, `${bw}x${r1(base - cy(v))}`], { fill: color, r: kw.r ?? 4, _origin: `${cx(i)},${base}`, _axis: 'y' });
+    if (type === 'bars' && k > 1) {
+      const fills = String(color).split(',');
+      let below = 0;
+      parts[i].forEach((q, j) => {
+        const foot = cy(below), head = cy(below + q);
+        add('rect', `${i + 1}${j ? String.fromCharCode(97 + j) : ''}`, [`${r1(cx(i) - bw / 2)},${head}`, `${bw}x${r1(foot - head)}`], { fill: fills[j] ?? fills[fills.length - 1], r: kw.r ?? 4, _origin: `${cx(i)},${foot}`, _axis: 'y' });
+        below += q;
+      });
+    } else if (type === 'bars') add('rect', `${i + 1}`, [`${r1(cx(i) - bw / 2)},${cy(v)}`, `${bw}x${r1(base - cy(v))}`], { fill: color, r: kw.r ?? 4, _origin: `${cx(i)},${base}`, _axis: 'y' });
     else add('circle', `${i + 1}`, [`${cx(i)},${cy(v)}`, '5'], { fill: color });
     if (labels[i] !== undefined) add('text', `l${i + 1}`, [`${cx(i)},${y + h - 6}`, labels[i]], { size: kw.size ?? 14, fill: '#8b949e' });
     if (shown[i] !== undefined) add('text', `v${i + 1}`, [`${cx(i)},${r1(cy(v) - 9)}`, shown[i]], { size: kw.size ?? 14, weight: 600, fill: '#e6edf3' });
