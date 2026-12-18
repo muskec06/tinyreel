@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Gallery: `pythagoras`, a 29 s narrated proof of a² + b² = c² for everyone: four right triangles in a square of side a + b leave c², then slide to leave a² and b² (1,084 tokens, no code on screen).
+- README numbers: a scene over 15 s counts as long (out of the short-scene mean and size range), as scenes in parts already did.
 
 ## 0.128.0 — 2026-12-18 (Draw without a dot)
 - `draw` on a round- or square-capped stroke no longer shows a dot before its span: the dash array is `1 2` and the stroke waits at offset 1.5, wholly before the path (209 of 1,524 saved model answers drew such a stroke after 0 s). git-branch drops its two hiding fades (827 tokens).

@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.6× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **5.7× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -110,6 +110,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/passwords.mp4"><img src="https://muskec06.github.io/tinyreel/media/passwords.jpg" width="400" alt="How passwords are stored, in four parts"></a><br>**Parts**: a 36-second explainer in four parts, each timed from 0 · [`.reel`](examples/passwords.reel) · [SVG](docs/gallery/passwords.svg) |<a href="https://muskec06.github.io/tinyreel/media/git-branch.mp4"><img src="https://muskec06.github.io/tinyreel/media/git-branch.jpg" width="400" alt="A git branch splits off main, gets two commits and merges back, with the commands typed beside it"></a><br>**Developers**: git branch and merge, with the commands typed beside it · [`.reel`](examples/git-branch.reel) · [SVG](docs/gallery/git-branch.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/hello.mp4"><img src="https://muskec06.github.io/tinyreel/media/hello.jpg" width="400" alt="A board wakes up and says hello"></a><br>**Hello**: a board wakes up and says hello · [`.reel`](examples/hello.reel) · [SVG](docs/gallery/hello.svg) | <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.jpg" width="400" alt="Banner: shapes become a waveform"></a><br>**Banner**: the loop at the top of this page · [`.reel`](examples/banner.reel) · [SVG](docs/gallery/banner.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/countdown.mp4"><img src="https://muskec06.github.io/tinyreel/media/countdown.jpg" width="400" alt="A countdown pops 3, 2, 1 and the release goes live"></a><br>**Countdown**: one `count … pop` line pops 3, 2, 1 on the beat · [`.reel`](examples/countdown.reel) · [SVG](docs/gallery/countdown.svg) | <a href="https://muskec06.github.io/tinyreel/media/sound-check.mp4"><img src="https://muskec06.github.io/tinyreel/media/sound-check.jpg" width="400" alt="Four tiles light up in turn: drums, click and pop, notes, voice"></a><br>**Sound check**: drums, a click, notes and a voice, with what to listen for · [`.reel`](examples/sound-check.reel) · [SVG](docs/gallery/sound-check.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/pythagoras.mp4"><img src="https://muskec06.github.io/tinyreel/media/pythagoras.jpg" width="400" alt="Four right triangles slide inside a square: the space c² becomes a² and b²"></a><br>**Everyone**: a proof of a² + b² = c² by sliding four triangles, no code on screen · [`.reel`](examples/pythagoras.reel) · [SVG](docs/gallery/pythagoras.svg) | |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -132,9 +133,10 @@ What a model has to write for the same scene. The right column is the compiler's
 | jingle | 679 | 2,260 | 3.3× | 108.7 KB |
 | ohms-law | 746 | 2,668 | 3.6× | 147.5 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,564 | 8.8× | 557.2 KB |
+| pythagoras (29 s, `sub=words`) | 1,084 | 6,760 | 6.2× | 493.3 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,785 | 3.4× | 151.5 KB |
-| **total** | **9,480** | **53,313** | **5.6×** | |
+| **total** | **10,564** | **60,073** | **5.7×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

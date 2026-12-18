@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-128/01-pythagoras](steps/phase-128/01-pythagoras.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-128/02-phase128-gate](steps/phase-128/02-phase128-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127
 
 ## Phases
@@ -150,7 +150,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-pythagoras](steps/phase-128/01-pythagoras.md) | pending | |
+| [01-pythagoras](steps/phase-128/01-pythagoras.md) | done | HASH |
 | [02-phase128-gate](steps/phase-128/02-phase128-gate.md) | pending | |
 
 ## Tried and rejected
@@ -163,6 +163,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-128/01-pythagoras — done (HASH)
+- What exists: examples/pythagoras.reel (29 s, one voice, `sub=words`, 1,084 tokens vs 6,760 for its SVG + CSS, 493 KB): four triangles in a square leave c², slide (three `move`s, no `spin` needed) and leave a² and b²; README gallery row, bench row, stills (24 scenes), Piper voices.
+- Bench total fourteen scenes 10,564 vs 60,073 (5.7×); readme-numbers counts a scene over 15 s as long (D-114).
+- Found: `pulse` holds its low opacity before its span (the c² on the right sat at 0.5 from its fade to the pulse); dropped the pulse. A model would not expect that.
+- Next step will use: phase-128/02 gate (0.129.0); the pulse finding is a candidate for phase 129.
+
 ### phase-127/02-phase127-gate — done (931576d)
 - What exists: report docs/reports/2026-12-18-phase-127.md, 0.128.0, phase-128 step files (a narrated Pythagoras proof for the gallery; gate).
 - Next step will use: `poly`, `move`, `spin`, `color` in docs/LANGUAGE.md; examples/git-branch.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
@@ -173,7 +179,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - git-branch drops its two hiding fades: 827 tokens; bench total 9,480 vs 53,313 (5.6×); stills unchanged (23 match).
 - Next step will use: phase-127/02 gate (0.128.0).
 - Run: `node --test --test-name-pattern="no dot" test/player.test.js`
-
-### phase-126/02-phase126-gate — done (e1967b6)
-- What exists: report docs/reports/2026-12-18-phase-126.md, 0.127.0, phase-127 step files (draw on a capped stroke shows no dot before its span; gate).
-- Next step will use: the draw keyframes in src/compile.js, examples/git-branch.reel, tools/stills-check.mjs, evals/responses*. Left: none.

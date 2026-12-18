@@ -1,0 +1,63 @@
+# Pythagoras by rearrangement: four copies of one right triangle in a square of side a + b leave c², then, slid, leave a² and b².
+reel 640x360 29s bg=#0e1726 poster=22 sub=words
+
+text title 320,40 "Why a² + b² = c²" size=24 weight=700 fill=#e8eef7
+rect sq 100,70 200x200 fill=#16213a stroke=#3b4a6b width=2
+poly tilt "170,70 300,140 230,270 100,200" fill=#ffd166 op=0.85
+text lc 200,180 "c²" size=30 weight=700 fill=#0e1726
+rect sa 100,70 70x70 fill=#3cff9a op=0.85
+text la 135,114 "a²" size=24 weight=700 fill=#0e1726
+rect sb 170,140 130x130 fill=#82aaff op=0.85
+text lb 235,215 "b²" size=30 weight=700 fill=#0e1726
+poly t1 "100,70 170,70 100,200" fill=#c792ea stroke=#0e1726 width=2
+poly t2 "300,70 300,140 170,70" fill=#c792ea stroke=#0e1726 width=2
+poly t3 "300,270 230,270 300,140" fill=#c792ea stroke=#0e1726 width=2
+poly t4 "100,270 100,200 230,270" fill=#c792ea stroke=#0e1726 width=2
+text sa1 135,62 "a" size=18 fill=#3cff9a
+text sb1 86,140 "b" size=18 fill=#82aaff
+text sc1 124,130 "c" size=18 fill=#ffd166
+text ea 430,182 "a²" size=34 weight=700 fill=#3cff9a
+text ep 466,182 "+" size=34 fill=#e8eef7
+text eb 502,182 "b²" size=34 weight=700 fill=#82aaff
+text eq 540,182 "=" size=34 fill=#e8eef7
+text ec 574,182 "c²" size=34 weight=700 fill=#ffd166
+
+fade title 0s..0.5s
+fade t1 0.8s..1.3s
+fade sa1 2.7s..3s
+fade sb1 3.4s..3.7s
+fade sc1 4.7s..5s
+fade sq 5.6s..6s
+fade t2 6s..6.4s
+fade t3 6.5s..6.9s
+fade t4 7s..7.4s
+fade tilt 10.5s..11.1s
+fade lc 12.7s..13.1s
+fade ec 12.9s..13.3s
+fade sa1 13.8s..14.1s 1..0
+fade sb1 13.8s..14.1s 1..0
+fade sc1 13.8s..14.1s 1..0
+fade tilt 14.1s..14.4s 1..0
+fade lc 14.1s..14.4s 1..0
+move t1 14.5s..15.4s to=0,70 ease=inout
+move t3 15.6s..16.5s to=-130,0 ease=inout
+move t4 16.7s..17.8s to=70,-130 ease=inout
+fade sa 19.2s..19.7s
+fade sb 19.2s..19.7s
+fade la 21.2s..21.5s
+fade ea 21.3s..21.6s
+fade lb 22.1s..22.4s
+fade ep 22.1s..22.3s
+fade eb 22.2s..22.5s
+fade eq 25.6s..25.9s
+
+say 0.5s "Take a right triangle, with short sides a and b, and long side c."
+say +0.4s "Four copies fit in a square whose side is a plus b."
+say +0.4s "The space they leave is a tilted square: c squared."
+say +0.4s "Now slide three of them. Same square, same four triangles."
+say +0.4s "The space left is two squares: a squared and b squared."
+say +0.4s "So a squared plus b squared equals c squared."
+sfx 14.5s whoosh vol=0.3
+sfx 15.6s whoosh vol=0.3
+sfx 16.7s whoosh vol=0.3
+sfx 25.6s success

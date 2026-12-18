@@ -82,8 +82,8 @@ function evalRows() {
   return rows;
 }
 
-/** A scene in parts (`part` lines): over 15 s, left out of the short-scene numbers (passwords, binary-search). */
-const inParts = (name) => /^part /m.test(read(`examples/${name.replace(/\.reel$/, '')}.reel`));
+/** A long scene, in parts (`part` lines) or over 15 s on its `reel` line: left out of the short-scene numbers (passwords, binary-search, pythagoras). */
+const inParts = (name) => { const s = read(`examples/${name.replace(/\.reel$/, '')}.reel`); return /^part /m.test(s) || +(/^reel \S+ ([\d.]+)s/m.exec(s)?.[1] ?? 0) > 15; };
 
 /** Mean .reel tokens of the gallery scenes in bench/RESULTS.md, without those in parts, rounded to 100. */
 function shortMean() {

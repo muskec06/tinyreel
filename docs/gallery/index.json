@@ -231,6 +231,17 @@
   "sourceBytes": 3504
  },
  {
+  "name": "pythagoras",
+  "title": "Pythagoras by rearrangement: four copies of one right triangle in a square of side a + b leave c², then, slid, leave a² and b².",
+  "bytes": 505186,
+  "visualBytes": 18055,
+  "audioBytes": 471783,
+  "runtimeBytes": 14636,
+  "tracks": 10,
+  "duration": 29,
+  "sourceBytes": 2413
+ },
+ {
   "name": "request-flow",
   "title": "Icons: a request travels from a phone to the database and back, in 40 lines.",
   "bytes": 159604,
