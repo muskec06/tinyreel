@@ -135,3 +135,17 @@ test('the seek bar grows over a faint track while the pointer is over its strip'
     assert.deepEqual(await bars(), [[3, '0'], [3, '0.55']]);
   } finally { await browser.close(); }
 });
+
+test('the player worker reads <audio-code> text into the same samples as the DOM path', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { xmlToModel, decodeModel, domToModel } = await import('../src/codeaudio.js');
+  const src = readFileSync('src/runtime.js', 'utf8');
+  // the two stand-ins the worker is built from, as written in the player
+  const P = (0, eval)(eval(/const P = ('.*?');\n/.exec(src)[1]));
+  const E = (0, eval)(`(() => { const E = ${eval(/const E = ('.*?');\n/.exec(src)[1])}; return E; })()`);
+  for (const name of ['hello', 'jingle', 'passwords']) {
+    const svg = readFileSync(`docs/gallery/${name}.svg`, 'utf8'), ac = /<audio-code\b[\s\S]*?<\/audio-code>/.exec(svg)[0];
+    const a = decodeModel(xmlToModel(svg)), b = decodeModel(domToModel(E(P(ac))));
+    assert.equal(Buffer.compare(Buffer.from(a.buffer), Buffer.from(b.buffer)), 0, name);
+  }
+});

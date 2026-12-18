@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Long videos: tools/long-check.mjs builds 1, 3, 5 and 10 minute scenes and measures build time, size, click to sound, the longest main-thread task and heap; bench/LONG.md (5 min in scripts/check.sh). The player decoded on the main thread: a click held the page 1.1 s at 5 min and 2.2 s at 10 min. It now sends the `<audio-code>` text to a worker that reads and decodes it (samples identical, a test and the tool check it): no task over 100 ms at 10 min. Player 10,642 bytes ("10 KB").
 
 ## 0.101.0 — 2026-12-18 (The README runs as written)
 - The README runs as written: tools/readme-run.mjs runs every command in the `bash`/`sh` blocks of README.md, AGENTS.md and docs/*.md in a fresh local clone (14 run, all pass; 7 skipped with the reason: network, system installs, Claude Code) and checks the 102 relative links and their anchors (none broken); bench/README-RUN.md, part of scripts/check.sh.

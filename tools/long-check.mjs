@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Mustafa Keceli
+//
+// Long videos: generated scenes of 1, 3, 5 and 10 minutes (a part every 30 s with moving shapes, a say line every
+// 6 s, notes and drums all the way). Voice none, so the sound in the file is the music bed; the say lines become
+// subtitles and the browser's own speech. Build time and size in Node; in Chromium the time from a click to the
+// first sound (AudioBufferSourceNode.start), the longest main-thread task in that span, and the JS heap after it.
+// Fails when a click blocks the page for more than 1 s.
+//   node tools/long-check.mjs [1 3 5 10] [--write]   (--write: bench/LONG.md)
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { compile } from '../src/index.js';
+
+/** A scene of `min` minutes. */
+export function longScene(min) {
+  const L = ['reel 640x360 auto audio=music', 'rect floor 0,300 640x60 fill=#16213a'], M = ['C5,E5,G5,-,A4,C5', 'D5,F5,A5,-,G5,E5', 'E5,G5,B5,-,A5,F5'];
+  for (let p = 0; p < min * 2; p++) {
+    L.push(`part 30s p${p} in=fade`, `text t${p} 320,60 "Part ${p + 1}" size=28 fill=#e8eef7`, `circle c${p} 120,180 30 fill=#7c5cff`, `rect r${p} 420,150 80x60 r=8 fill=#3cff9a`);
+    L.push(`move c${p} 0s..12s from=0,0 to=380,0`, `move r${p} 10s..28s from=0,0 to=-300,40`, 'drums 0s..30s "khsh" bpm=110 vol=0.5');
+    for (let s = 0; s < 30; s += 6) L.push(`say ${s + 0.5}s "This is sentence ${s / 6 + 1} of part ${p + 1}, spoken over a moving picture."`);
+    for (let s = 0; s < 30; s += 4) L.push(`notes ${s}s ${M[(p + s) % 3]} 0.3s wave=tri vol=0.5`);
+  }
+  return L.join('\n') + '\n';
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const mins = process.argv.slice(2).filter((x) => /^\d+$/.test(x)).map(Number), write = process.argv.includes('--write');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-long-')), rows = [];
+  const { chromium } = await import('playwright-core');
+  const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info'] });
+  try {
+    for (const min of mins.length ? mins : [1, 3, 5, 10]) {
+      const t0 = Date.now(), r = await compile(longScene(min), { voice: null }), build = Date.now() - t0, file = join(dir, `long-${min}.svg`);
+      writeFileSync(file, r.svg);
+      const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+      await page.addInitScript(() => {
+        window.__long = []; window.__start = 0;
+        new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push([e.startTime, e.duration]); }).observe({ type: 'longtask', buffered: true });
+        const s = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...a) { if (!window.__start) window.__start = performance.now(); return s.apply(this, a); };
+        addEventListener('pointerdown', () => { window.__click = performance.now(); }, true);
+      });
+      await page.goto(pathToFileURL(file).href);
+      await page.waitForFunction(() => window.tinyreel, null, { timeout: 120000 });
+      await page.waitForTimeout(500);
+      await page.mouse.click(480, 200);
+      await page.waitForFunction(() => window.__start, null, { timeout: 120000 });
+      // after sound starts: keep watching the main thread while the rest decodes (if it is done in slices)
+      await page.waitForTimeout(Math.min(20000, 1500 + min * 1500));
+      const m = await page.evaluate(() => ({ toSound: window.__start - window.__click, longest: Math.max(0, ...window.__long.filter(([s, d]) => s + d >= window.__click).map(([, d]) => d)), heap: performance.memory ? performance.memory.usedJSHeapSize : 0, playing: /❚❚/.test(document.querySelector('[data-ui] text').textContent) }));
+      // the worker's samples are the ones the page would decode itself (a fresh page decodes without the worker)
+      const sum = () => { const p = window.tinyreel.decode().pcm, u = new Uint32Array(p.buffer, p.byteOffset, p.length); let h = 2166136261; for (const v of u) h = Math.imul(h ^ v, 16777619); return h >>> 0; };
+      const viaWorker = await page.evaluate(sum);
+      await page.close();
+      const plain = await browser.newPage();
+      await plain.goto(pathToFileURL(file).href);
+      await plain.waitForFunction(() => window.tinyreel, null, { timeout: 120000 });
+      m.same = viaWorker === (await plain.evaluate(sum));
+      await plain.close();
+      rows.push({ min, build, kb: r.svg.length / 1024, gz: gzipSync(r.svg).length / 1024, ...m });
+      const x = rows[rows.length - 1];
+      console.log(`${min} min: build ${build} ms, ${x.kb.toFixed(0)} KB (gzip ${x.gz.toFixed(0)} KB), click to sound ${Math.round(x.toSound)} ms, longest task ${Math.round(x.longest)} ms, heap ${(x.heap / 1048576).toFixed(0)} MB${x.playing ? '' : ', NOT PLAYING'}${x.same ? ', samples identical' : ', SAMPLES DIFFER'}`);
+    }
+  } finally { await browser.close(); rmSync(dir, { recursive: true, force: true }); }
+  const bad = rows.filter((r) => r.longest > 1000 || !r.playing || !r.same);
+  console.log(`long videos: ${rows.length} lengths, ${bad.length} block the page over 1 s`);
+  if (write) {
+    const n = (x) => Math.round(x).toLocaleString('en');
+    writeFileSync('bench/LONG.md', `# Long videos
+
+Generated by \`node tools/long-check.mjs --write\` (Chromium through Playwright, one machine; compare rows, not machines). Each scene has a part every 30 s with two moving shapes, a say line every 6 s and notes and drums throughout; voice none, so the sound in the file is that music bed and the say lines are subtitles (spoken by the browser). *Click to sound* is from the pointer press to \`AudioBufferSourceNode.start\`; *longest task* is the longest main-thread task (Long Tasks API) from the click until a few seconds after sound starts; *heap* is the JS heap then. Passing: no task over 1 s, and the samples decoded in the worker equal (FNV hash of the bits) those a fresh page decodes on its own.
+
+| length | build | SVG | gzip | click to sound | longest task | heap | samples |
+|---|---:|---:|---:|---:|---:|---:|---|
+${rows.map((r) => `| ${r.min} min | ${n(r.build)} ms | ${n(r.kb)} KB | ${n(r.gz)} KB | ${n(r.toSound)} ms | ${n(r.longest)} ms | ${(r.heap / 1048576).toFixed(0)} MB | ${r.same ? 'identical' : '**differ**'} |`).join('\n')}
+
+${bad.length ? `${bad.length} of ${rows.length} block the page over 1 s.` : 'No length blocks the page over 1 s.'}
+`);
+  }
+  process.exit(bad.length ? 1 : 0);
+}

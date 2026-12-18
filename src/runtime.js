@@ -37,6 +37,24 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s${hurt ? '  · sound damaged' : ''}`; };
   // damaged sound data: the picture and motion still play, silent, and the bar says so
   const decode = () => { if (pcm === null && ac) try { pcm = decodeModel(domToModel(ac)); } catch (e) { pcm = 0; hurt = 1; } return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+  // a long scene takes seconds to decode: a worker does it (the decoder's own source), so the page keeps answering;
+  // where a worker cannot be made, it is decoded here as before
+  let work = null, plays = 0;
+  const decodeLater = () => {
+    if (pcm !== null || !ac) return Promise.resolve(decode());
+    return work || (work = new Promise((ok) => {
+      try {
+        // the worker gets the <audio-code> as text (one string is cheap to send) and reads it through a small stand-in
+        // for the DOM calls domToModel makes (getAttribute, querySelectorAll by tag), then decodes
+        const P = 'h=>{const r={k:[]},s=[r];for(const m of h.matchAll(/<(\\/?)([\\w-]+)([^>]*?)(\\/?)>/g)){if(m[1]){s.pop();continue}const n={t:m[2].toLowerCase(),a:{},k:[]};for(const x of m[3].matchAll(/([\\w:-]+)="([^"]*)"/g))n.a[x[1]]=x[2];s[s.length-1].k.push(n);if(!m[4])s.push(n)}return r.k[0]}';
+        const E = 'n=>({getAttribute:x=>n.a[x]??null,querySelectorAll:q=>{const o=[],w=m=>{for(const c of m.k){if(c.t===q)o.push(E(c));w(c)}};w(n);return o}})';
+        const w = new Worker(URL.createObjectURL(new Blob([`const P=${P},E=${E};onmessage=(e)=>{try{const y=(${decodeModel})((${domToModel})(E(P(e.data))));postMessage(y,[y.buffer])}catch(x){postMessage(0)}}`], { type: 'text/javascript' })));
+        w.onmessage = (e) => { w.terminate(); if (e.data) pcm = e.data; ok(decode()); };
+        w.onerror = (e) => { e.preventDefault(); w.terminate(); ok(decode()); };
+        w.postMessage(ac.outerHTML);
+      } catch (e) { ok(decode()); }
+    }));
+  };
   const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
   function tick() {
     t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
@@ -46,7 +64,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
     raf = requestAnimationFrame(tick);
   }
   function stop() {
-    playing = false; cancelAnimationFrame(raf);
+    plays++; playing = false; cancelAnimationFrame(raf);
     if (src) { try { src.stop(); } catch (e) { /* already ended */ } src = null; }
     timers.forEach(clearTimeout); timers = [];
     if (window.speechSynthesis) speechSynthesis.cancel();
@@ -57,11 +75,15 @@ export function attachPlayer(root, decodeModel, domToModel) {
     if (t >= D - 0.05 || t === poster) t = 0;
     playing = true; hover = false; showKnob();
     for (const a of anims()) a.pause();
-    const audio = decode();
+    // the AudioContext is made inside the click (browsers allow sound only then), the samples come from a worker
+    const run = ++plays;
+    if (ac && window.AudioContext) ctx = ctx || new AudioContext();
+    const audio = await decodeLater();
+    if (run !== plays) return;
     let buf = null;
-    if (audio && window.AudioContext) {
-      ctx = ctx || new AudioContext();
+    if (audio && ctx) {
       await ctx.resume();
+      if (run !== plays) return;
       try { buf = ctx.createBuffer(1, audio.pcm.length, audio.sr); buf.copyToChannel(audio.pcm, 0); } catch (e) { buf = null; hurt = 1; }
     }
     if (buf) { src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); t0 = ctx.currentTime - t; src.start(0, t); }

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-101/01-long-check](steps/phase-101/01-long-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-101/02-phase101-gate](steps/phase-101/02-phase101-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
 
 ## Phases
@@ -123,7 +123,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-long-check](steps/phase-101/01-long-check.md) | pending | |
+| [01-long-check](steps/phase-101/01-long-check.md) | done | HASH |
 | [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | pending | |
 
 ## Tried and rejected
@@ -136,6 +136,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-101/01-long-check — done (HASH)
+- What exists: tools/long-check.mjs (exports longScene), bench/LONG.md: 1/3/5/10 min = 1.2/3.7/6.2/12.4 MB, build 0.7–5.8 s, click to sound 0.4–2.1 s, longest task ≤ 78 ms (was 2.2 s at 10 min). 5 min runs in check.sh.
+- Player: decodeLater() sends ac.outerHTML to a Blob worker (tiny tag parser + domToModel + decodeModel); AudioContext made in the click; a stop/play token guards the await; fallback: decode on the page. decode() stays sync for tools. D-091.
+- Samples identical: test/player.test.js (worker reader vs DOM path on 3 gallery files) and the tool (worker vs fresh page). Player 10,642 B; README/launch say 10 KB; gallery rebuilt, stills unchanged.
+- Next step will use: the phase-101 gate. Open: click to sound is still ~2 s at 10 min (decode time; only the freeze is gone). Left: nothing.
+
 ### phase-100/02-phase100-gate — done (01465d2)
 - What exists: report docs/reports/2026-12-18-phase-100.md, 0.101.0; readme-run now copies the working tree (catches a broken README command before the commit); phase-101 step files (long videos: build, size, click-to-sound, main-thread blocks; gate).
 - Next step will use: tools/start-time.mjs (click-to-sound timing), src/runtime.js decode(), src/codeaudio.js decodeModel. Left: none.
@@ -145,7 +151,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Nothing to fix: the docs were right. The link check was tested with a missing file and a missing heading (both caught).
 - Decision: D-090 (a clone, not the package: the README addresses a clone; pack-check covers the package).
 - Next step will use: the phase-100 gate. Open: none. Left: nothing.
-
-### phase-99/02-phase99-gate — done (7aaf35e)
-- What exists: report docs/reports/2026-12-18-phase-99.md, 0.100.0, phase-100 step files (README commands run against the packed package; links resolve; gate).
-- Next step will use: tools/pack-check.mjs (npm pack in a temp folder), README.md and AGENTS.md code blocks, docs/*.md links. Left: none.
