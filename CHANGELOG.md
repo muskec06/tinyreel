@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `node tools/long-check.mjs --slow` also times a click as soon as the player is ready (*cold* in bench/PHONE.md): 0.4–0.7 s at a quarter core, against 10–50 ms once the player has warmed up.
 
 ## 0.121.0 — 2026-12-18 (Warm when idle)
 - The player warms up when the page is idle and the video is on screen, not only on hover or focus: a tap on a phone has no hover. On a quarter of one CPU core a click 0.5 s after load now sounds in 12–60 ms instead of 0.8–1.0 s; a video never played spends about 50 ms of worker time on it. The whole mix is decoded only once the video plays.

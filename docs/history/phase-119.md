@@ -11,3 +11,7 @@
 - Fix: phase 119/01 had put `srcs.push(x)` inside a comment, so a pause or seek left the first source playing; the "just below a part's first sample" test now pauses and counts sources still on (fails on the old player).
 - Run: `node tools/long-check.mjs --slow --write` (root, Linux) · Decision: D-107 · Open: click to sound still 0.8–1.0 s at a quarter core (goal 0.5 s), mostly the worker's cold start and first decode on that core.
 - Next step will use: phase-119/03 gate (0.120.0). Left: none.
+
+### phase-119/03-phase119-gate — done (d167652)
+- What exists: report docs/reports/2026-12-18-phase-119.md, 0.120.0, phase-120 step files (warm the worker when idle; gate).
+- Next step will use: src/runtime.js warm-up (pointerenter/focus), tools/long-check.mjs --slow. Left: none.
