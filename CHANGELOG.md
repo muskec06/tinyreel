@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.90.0 — 2026-12-18 (Edit and build in one call)
 - Do edits in the build save turns: tools/agent-eval.mjs `--edits`; 18 live runs (evals/agent-v8, $0.41), all clean. Against the runs that sent the whole scene, cost per run fell for every model (Haiku 3 %, GPT 7 %, Gemini 33 %; Gemini's turns 10.2 → 6.5), so AGENTS.md and the build tool's description now lead with `edits` (D-085); bench/AGENT.md, evals/AGENT-V8-NOTES.md.
 - Edit and build in one call: MCP `tinyreel_build` takes `edits`, a list of `{old, new}` applied in order (each old exactly once) to the last build of that name in the session, or to `file` (which is written), then builds. A failed edit changes and builds nothing, and says which edit, how often its text occurs, or the closest line.
 
