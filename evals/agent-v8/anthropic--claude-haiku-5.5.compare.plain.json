@@ -1,0 +1,45 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "compare",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00269,
+ "out": 2410,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 9s bg=#0e1726 poster=5 sub=words\ntext title 320,58 \"Two plans, side by side\" size=26 weight=700 anchor=middle fill=#e6edf7\nrect cardA 60,100 220x200 r=12 fill=#1d2b4a\ntext ta 170,138 \"Plan A\" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardA\ntext a1 90,178 \"Lower cost\" size=16 anchor=start fill=#c9d4e5 in=cardA\ntext a2 90,208 \"Slower rollout\" size=16 anchor=start fill=#c9d4e5 in=cardA\ntext a3 90,238 \"Fewer features\" size=16 anchor=start fill=#c9d4e5 in=cardA\nrect cardB 360,100 220x200 r=12 fill=#1d4a3a\ntext tb 470,138 \"Plan B\" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardB\ntext b1 390,178 \"Ready in 2 weeks\" size=16 anchor=start fill=#c9d4e5 in=cardB\ntext b2 390,208 \"Full feature set\" size=16 anchor=start fill=#c9d4e5 in=cardB\ntext b3 390,238 \"Faster rollout\" size=16 anchor=start fill=#c9d4e5 in=cardB\nrect ring 352,92 236x216 r=16 fill=none stroke=#4ade80 width=3\nmove cardA 0s..0.6s from=-30,0\nfade cardA 0s..0.6s\nmove cardB 0.8s..1.4s from=30,0\nfade cardB 0.8s..1.4s\nfade ring 1.4s..1.8s\nfade title 0s..0.5s\npulse ring 2.5s..8.5s period=1 min=0.2\nsay 0.5s \"Plan A is cheaper up front, but it rolls out slowly with fewer features.\"\nsay +0.3s \"Plan B is the better choice: it is ready in two weeks with the full feature set.\"",
+  "reel 640x360 10.4s bg=#0e1726 poster=5 sub=words title=\"Compare Plan A and Plan B\"\ntext title 320,58 \"Two plans, side by side\" size=26 weight=700 anchor=middle fill=#e6edf7\nrect cardA 60,100 220x200 r=12 fill=#1d2b4a\ntext ta 170,138 \"Plan A\" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardA\ntext a1 90,178 \"Lower cost\" size=16 anchor=start fill=#c9d4e5 in=cardA\ntext a2 90,208 \"Slower rollout\" size=16 anchor=start fill=#c9d4e5 in=cardA\ntext a3 90,238 \"Fewer features\" size=16 anchor=start fill=#c9d4e5 in=cardA\nrect cardB 360,100 220x200 r=12 fill=#1d4a3a\ntext tb 470,138 \"Plan B\" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardB\ntext b1 390,178 \"Ready in 2 weeks\" size=16 anchor=start fill=#c9d4e5 in=cardB\ntext b2 390,208 \"Full feature set\" size=16 anchor=start fill=#c9d4e5 in=cardB\ntext b3 390,238 \"Faster rollout\" size=16 anchor=start fill=#c9d4e5 in=cardB\nrect ring 352,92 236x216 r=16 fill=none stroke=#4ade80 width=3\nmove cardA 0s..0.6s from=-30,0\nfade cardA 0s..0.6s\nmove cardB 0.8s..1.4s from=30,0\nfade cardB 0.8s..1.4s\nfade ring 1.4s..1.8s\nfade title 0s..0.5s\npulse ring 2.5s..8.5s period=1 min=0.2\nsay 0.5s \"Plan A is cheaper up front, but it rolls out slowly with fewer features.\"\nsay +0.3s \"Plan B is the better choice: it is ready in two weeks with the full feature set.\""
+ ],
+ "holds": [
+  {
+   "shapes": 12,
+   "voices": 2,
+   "chars": 119
+  },
+  {
+   "shapes": 12,
+   "voices": 2,
+   "chars": 119
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  53
+ ],
+ "sent": 573,
+ "reel": "reel 640x360 10.4s bg=#0e1726 poster=5 sub=words title=\"Compare Plan A and Plan B\"\ntext title 320,58 \"Two plans, side by side\" size=26 weight=700 anchor=middle fill=#e6edf7\nrect cardA 60,100 220x200 r=12 fill=#1d2b4a\ntext ta 170,138 \"Plan A\" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardA\ntext a1 90,178 \"Lower cost\" size=16 anchor=start fill=#c9d4e5 in=cardA\ntext a2 90,208 \"Slower rollout\" size=16 anchor=start fill=#c9d4e5 in=cardA\ntext a3 90,238 \"Fewer features\" size=16 anchor=start fill=#c9d4e5 in=cardA\nrect cardB 360,100 220x200 r=12 fill=#1d4a3a\ntext tb 470,138 \"Plan B\" size=24 weight=700 anchor=middle fill=#e6edf7 in=cardB\ntext b1 390,178 \"Ready in 2 weeks\" size=16 anchor=start fill=#c9d4e5 in=cardB\ntext b2 390,208 \"Full feature set\" size=16 anchor=start fill=#c9d4e5 in=cardB\ntext b3 390,238 \"Faster rollout\" size=16 anchor=start fill=#c9d4e5 in=cardB\nrect ring 352,92 236x216 r=16 fill=none stroke=#4ade80 width=3\nmove cardA 0s..0.6s from=-30,0\nfade cardA 0s..0.6s\nmove cardB 0.8s..1.4s from=30,0\nfade cardB 0.8s..1.4s\nfade ring 1.4s..1.8s\nfade title 0s..0.5s\npulse ring 2.5s..8.5s period=1 min=0.2\nsay 0.5s \"Plan A is cheaper up front, but it rolls out slowly with fewer features.\"\nsay +0.3s \"Plan B is the better choice: it is ready in two weeks with the full feature set.\""
+}

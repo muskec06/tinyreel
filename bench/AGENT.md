@@ -144,3 +144,38 @@ The phase-21 briefs and models, build only, plus `write_file` and `edit_file` on
 | google/gemini-3.8-flash, by path (v7) | 6 | 6 | 11.5 | 2.7 | 1637 | 10 / 0 | 10042 | $0.0677 |
 | openai/gpt-6.2-sol, whole scene (v6) | 6 | 6 | 3.8 | 1.8 | 1247 | 0 / 5 | – | $0.0229 |
 | openai/gpt-6.2-sol, by path (v7) | 6 | 6 | 7.7 | 1.8 | 998 | 5 / 0 | 1280 | $0.0241 |
+
+### Notes (phase 88)
+
+Run on 2026-12-18 (phase-88/01): the six phase-21 briefs, the three phase-21 models, build only, temperature 0, with `write_file`, `edit_file` and `tinyreel_build {file}`; $0.57 in all (one Haiku run cut off by the network was run again).
+
+- Every model did as asked: all 39 builds went by path, none sent the scene as text. All 18 runs built clean, as in v6.
+- Haiku and GPT changed scenes with small edits (38–120 tokens each, a line or two). GPT wrote 20 % fewer scene tokens a run (1,247 → 998); Haiku 5 % (538 → 513), though it also rebuilt more (12 builds against 7).
+- Gemini mostly rewrote the whole file with `write_file` instead of `edit_file`, and wrote 41 % more scene tokens a run (1,163 → 1,637).
+- A by-path rebuild is two calls (edit, build), not one: turns went up for every model (Haiku 3.8 → 5.2, GPT 3.8 → 7.7, Gemini 10.2 → 11.5), and with each turn the model reads the whole conversation again, so cost per run rose 5–13 %.
+- So the scene tokens a path saves (bench/MCP-FILE.md estimated 22 %) are smaller than what the extra turns cost on scenes this short (500–1,700 tokens). `file` stays as an option for agents that already keep files (D-084); `reel` stays first.
+
+## Phase 89 runs that change the scene with edits in the build (evals/agent-v8/)
+
+The phase-21 briefs and models, build only; the brief adds: to change the scene after the first build, call `tinyreel_build` with the same name and `edits` ({old, new}). Same counting as phase 88; "rebuilds by text" are builds after the first that sent the whole scene again.
+
+| model | runs | built clean (no warnings left) | turns (mean) | builds (mean) | rebuilds by edits / by text | scene tokens written per run (mean) | model output tokens per run (mean) | cost (mean) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5, whole scene (v6) | 6 | 6 | 3.8 | 1.2 | – | 538 | – | $0.0030 |
+| anthropic/claude-haiku-5.5, file tools (v7) | 6 | 6 | 5.2 | 2.0 | – | 513 | 2580 | $0.0034 |
+| anthropic/claude-haiku-5.5, edits (v8) | 6 | 6 | 4.3 | 2.2 | 7 / 0 | 580 | 2428 | $0.0029 |
+| google/gemini-3.8-flash, whole scene (v6) | 6 | 6 | 10.2 | 2.7 | – | 1163 | – | $0.0647 |
+| google/gemini-3.8-flash, file tools (v7) | 6 | 6 | 11.5 | 2.7 | – | 1637 | 10042 | $0.0677 |
+| google/gemini-3.8-flash, edits (v8) | 6 | 6 | 6.5 | 2.5 | 9 / 0 | 1825 | 7213 | $0.0434 |
+| openai/gpt-6.2-sol, whole scene (v6) | 6 | 6 | 3.8 | 1.8 | – | 1247 | – | $0.0229 |
+| openai/gpt-6.2-sol, file tools (v7) | 6 | 6 | 7.7 | 1.8 | – | 998 | 1280 | $0.0241 |
+| openai/gpt-6.2-sol, edits (v8) | 6 | 6 | 3.8 | 1.8 | 5 / 0 | 926 | 1165 | $0.0214 |
+
+### Notes (phase 89)
+
+Run on 2026-12-18 (phase-89/02): the six phase-21 briefs and models, build only, temperature 0; the brief adds that a change after the first build goes as `tinyreel_build {name, edits}`. $0.41 in all.
+
+- All 18 runs built clean (as in v6 and v7). Every rebuild went by edits: 21 by edits, 0 by text (GPT's progress run needed no rebuild).
+- Cost per run fell for every model against v6: Haiku $0.0030 → $0.0029, GPT $0.0229 → $0.0214, Gemini $0.0647 → $0.0434. Gemini took 6.5 turns, from 10.2 (v6) and 11.5 (v7 with file tools); GPT 3.8 as before; Haiku 4.3, from 3.8.
+- Told about edits, Haiku and GPT rebuilt once in nearly every run (Haiku 2.2 builds a run, from 1.2), so their scene tokens did not fall much; what an edit sends is small (median 60 tokens; a few rewrote a whole block, up to 661).
+- Unlike file tools (v7), edits cost no extra turn: the change and the build are one call. AGENTS.md and the build tool's description now lead with `edits` (D-085).

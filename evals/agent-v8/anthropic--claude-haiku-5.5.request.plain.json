@@ -1,0 +1,54 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "request",
+ "still": false,
+ "turns": 6,
+ "cost": 0.00598,
+ "out": 5104,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 8s bg=#0e1726 poster=3 sub=words\nicon user 110,140 user size=72 stroke=#7dd3fc\nicon server 320,140 server size=72 stroke=#7dd3fc\nicon database 530,140 database size=72 stroke=#7dd3fc\ntext l1 110,215 \"User\" size=18 anchor=middle fill=#e2e8f0\ntext l2 320,215 \"Server\" size=18 anchor=middle fill=#e2e8f0\ntext l3 530,215 \"Database\" size=18 anchor=middle fill=#e2e8f0\nline a1 170,130 285,130 stroke=#334155 width=2 dash=4,6\nline a2 355,130 495,130 stroke=#334155 width=2 dash=4,6\nline a3 495,165 355,165 stroke=#334155 width=2 dash=4,6\nline a4 285,165 170,165 stroke=#334155 width=2 dash=4,6\ncircle p1 170,130 r=7 fill=#f59e0b\ncircle p2 355,130 r=7 fill=#f59e0b\ncircle p3 495,165 r=7 fill=#34d399\ncircle p4 285,165 r=7 fill=#34d399\nfade user,server,database 0s..0.6s stagger=0.3\nfade l1,l2,l3 0.3s..0.9s\nfade a1,a2,a3,a4 0.5s..1s\nmove p1 1s..2s from=0,0 to=115,0 ease=inout\nfade p1 2s..2.1s 0\nmove p2 2.5s..3.5s from=0,0 to=140,0 ease=inout\nfade p2 3.5s..3.6s 0\nmove p3 4s..5s from=0,0 to=-140,0 ease=inout\nfade p3 5s..5.1s 0\nmove p4 5.5s..6.5s from=0,0 to=-115,0 ease=inout\nfade p4 6.5s..6.6s 0\ncolor server 1s..1.5s #7dd3fc>#f59e0b prop=stroke\ncolor database 2.5s..3s #7dd3fc>#f59e0b prop=stroke\ncolor database 4s..4.5s #f59e0b>#7dd3fc prop=stroke\nsay 0.3s \"A user's request goes to the server.\"\nsay 3.3s \"The server asks the database.\"\nsay 5s \"The database replies, and the answer returns.\"",
+  "reel 640x360 8s bg=#0e1726 poster=3 sub=words title=\"Request flow\"\nicon user 110,140 user size=72 stroke=#7dd3fc\nicon server 320,140 server size=72 stroke=#7dd3fc\nicon database 530,140 database size=72 stroke=#7dd3fc\ntext l1 110,215 \"User\" size=18 anchor=middle fill=#e2e8f0\ntext l2 320,215 \"Server\" size=18 anchor=middle fill=#e2e8f0\ntext l3 530,215 \"Database\" size=18 anchor=middle fill=#e2e8f0\nline a1 170,130 285,130 stroke=#334155 width=2 dash=4,6\nline a2 355,130 495,130 stroke=#334155 width=2 dash=4,6\nline a3 495,165 355,165 stroke=#334155 width=2 dash=4,6\nline a4 285,165 170,165 stroke=#334155 width=2 dash=4,6\ncircle p1 170,130 r=7 fill=#f59e0b\ncircle p2 355,130 r=7 fill=#f59e0b\ncircle p3 495,165 r=7 fill=#34d399\ncircle p4 285,165 r=7 fill=#34d399\nfade user,server,database 0s..0.6s stagger=0.3\nfade l1,l2,l3 0.3s..0.9s\nfade a1,a2,a3,a4 0.5s..1s\nmove p1 1s..2s from=0,0 to=115,0 ease=inout\nfade p1 2s..2.1s 0\nmove p2 2.5s..3.5s from=0,0 to=140,0 ease=inout\nfade p2 3.5s..3.6s 0\nmove p3 4s..5s from=0,0 to=-140,0 ease=inout\nfade p3 5s..5.1s 0\nmove p4 5.5s..6.5s from=0,0 to=-115,0 ease=inout\nfade p4 6.5s..6.6s 0\ncolor server 1s..1.5s #7dd3fc>#f59e0b prop=stroke\ncolor database 2.5s..3s #7dd3fc>#f59e0b prop=stroke\ncolor database 4s..4.5s #f59e0b>#7dd3fc prop=stroke\nsay 0.3s \"A user's request goes to the server.\"\nsay 3.3s \"The server asks the database.\"\nsay 4.8s \"The database replies, then the server answers.\"",
+  "reel 640x360 8s bg=#0e1726 poster=3 sub=words title=\"Request flow\"\nicon user 110,140 user size=72 stroke=#7dd3fc\nicon server 320,140 server size=72 stroke=#7dd3fc\nicon database 530,140 database size=72 stroke=#7dd3fc\ntext l1 110,215 \"User\" size=18 anchor=middle fill=#e2e8f0\ntext l2 320,215 \"Server\" size=18 anchor=middle fill=#e2e8f0\ntext l3 530,215 \"Database\" size=18 anchor=middle fill=#e2e8f0\nline a1 170,130 285,130 stroke=#334155 width=2 dash=4,6\nline a2 355,130 495,130 stroke=#334155 width=2 dash=4,6\nline a3 495,165 355,165 stroke=#334155 width=2 dash=4,6\nline a4 285,165 170,165 stroke=#334155 width=2 dash=4,6\ncircle p1 170,130 r=7 fill=#f59e0b\ncircle p2 355,130 r=7 fill=#f59e0b\ncircle p3 495,165 r=7 fill=#34d399\ncircle p4 285,165 r=7 fill=#34d399\nfade user,server,database 0s..0.6s stagger=0.3\nfade l1,l2,l3 0.3s..0.9s\nfade a1,a2,a3,a4 0.5s..1s\nmove p1 1s..2s from=0,0 to=115,0 ease=inout\nfade p1 2s..2.1s 0\nmove p2 2.5s..3.5s from=0,0 to=140,0 ease=inout\nfade p2 3.5s..3.6s 0\nmove p3 4s..5s from=0,0 to=-140,0 ease=inout\nfade p3 5s..5.1s 0\nmove p4 5.5s..6.5s from=0,0 to=-115,0 ease=inout\nfade p4 6.5s..6.6s 0\ncolor server 1s..1.5s #7dd3fc>#f59e0b prop=stroke\ncolor database 2.5s..3s #7dd3fc>#f59e0b prop=stroke\ncolor database 4s..4.5s #f59e0b>#7dd3fc prop=stroke\nsay 0.3s \"A request reaches the server.\"\nsay 2.6s \"The server asks the database.\"\nsay 4.6s \"The database replies, then the server answers.\""
+ ],
+ "holds": [
+  {
+   "shapes": 14,
+   "voices": 3,
+   "chars": 18
+  },
+  {
+   "shapes": 14,
+   "voices": 3,
+   "chars": 18
+  },
+  {
+   "shapes": 14,
+   "voices": 3,
+   "chars": 18
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 2,
+ "edits": [
+  77,
+  86
+ ],
+ "sent": 1456,
+ "reel": "reel 640x360 8s bg=#0e1726 poster=3 sub=words title=\"Request flow\"\nicon user 110,140 user size=72 stroke=#7dd3fc\nicon server 320,140 server size=72 stroke=#7dd3fc\nicon database 530,140 database size=72 stroke=#7dd3fc\ntext l1 110,215 \"User\" size=18 anchor=middle fill=#e2e8f0\ntext l2 320,215 \"Server\" size=18 anchor=middle fill=#e2e8f0\ntext l3 530,215 \"Database\" size=18 anchor=middle fill=#e2e8f0\nline a1 170,130 285,130 stroke=#334155 width=2 dash=4,6\nline a2 355,130 495,130 stroke=#334155 width=2 dash=4,6\nline a3 495,165 355,165 stroke=#334155 width=2 dash=4,6\nline a4 285,165 170,165 stroke=#334155 width=2 dash=4,6\ncircle p1 170,130 r=7 fill=#f59e0b\ncircle p2 355,130 r=7 fill=#f59e0b\ncircle p3 495,165 r=7 fill=#34d399\ncircle p4 285,165 r=7 fill=#34d399\nfade user,server,database 0s..0.6s stagger=0.3\nfade l1,l2,l3 0.3s..0.9s\nfade a1,a2,a3,a4 0.5s..1s\nmove p1 1s..2s from=0,0 to=115,0 ease=inout\nfade p1 2s..2.1s 0\nmove p2 2.5s..3.5s from=0,0 to=140,0 ease=inout\nfade p2 3.5s..3.6s 0\nmove p3 4s..5s from=0,0 to=-140,0 ease=inout\nfade p3 5s..5.1s 0\nmove p4 5.5s..6.5s from=0,0 to=-115,0 ease=inout\nfade p4 6.5s..6.6s 0\ncolor server 1s..1.5s #7dd3fc>#f59e0b prop=stroke\ncolor database 2.5s..3s #7dd3fc>#f59e0b prop=stroke\ncolor database 4s..4.5s #f59e0b>#7dd3fc prop=stroke\nsay 0.3s \"A request reaches the server.\"\nsay 2.6s \"The server asks the database.\"\nsay 4.6s \"The database replies, then the server answers.\""
+}

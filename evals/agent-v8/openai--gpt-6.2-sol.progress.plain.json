@@ -1,0 +1,35 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "progress",
+ "still": false,
+ "turns": 3,
+ "cost": 0.01014,
+ "out": 318,
+ "builds": 1,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0
+ ],
+ "covers": [
+  0
+ ],
+ "reels": [
+  "reel 640x360 5s bg=#0b1220 poster=5\nrect card 64,91 512x178 r=24 fill=#131f33 stroke=#293b56 width=1\ncircle badge 115,147 21 fill=#203952\nicon upload 115,147 arrow-up size=21 stroke=#6ee7f2\ntext label 151,155 \"Uploading\" size=25 weight=700 fill=#f3f7ff anchor=start\ntext percent 530,155 \"0%\" size=25 weight=700 font=mono fill=#6ee7f2 anchor=end\nrect track 110,193 420x16 r=8 fill=#293b56\nrect bar 110,193 420x16 r=8 fill=#56dce8\nscale bar 0s..5s 0..1 axis=x origin=110,201 ease=linear\ncount percent 0s..5s 0..100 ease=linear"
+ ],
+ "holds": [
+  {
+   "shapes": 7,
+   "voices": 0,
+   "chars": 11
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 0,
+ "edits": [],
+ "sent": 208,
+ "reel": "reel 640x360 5s bg=#0b1220 poster=5\nrect card 64,91 512x178 r=24 fill=#131f33 stroke=#293b56 width=1\ncircle badge 115,147 21 fill=#203952\nicon upload 115,147 arrow-up size=21 stroke=#6ee7f2\ntext label 151,155 \"Uploading\" size=25 weight=700 fill=#f3f7ff anchor=start\ntext percent 530,155 \"0%\" size=25 weight=700 font=mono fill=#6ee7f2 anchor=end\nrect track 110,193 420x16 r=8 fill=#293b56\nrect bar 110,193 420x16 r=8 fill=#56dce8\nscale bar 0s..5s 0..1 axis=x origin=110,201 ease=linear\ncount percent 0s..5s 0..100 ease=linear"
+}

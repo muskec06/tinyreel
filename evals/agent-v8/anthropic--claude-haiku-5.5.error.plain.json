@@ -1,0 +1,45 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "error",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00187,
+ "out": 1270,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0e1726 poster=2\nrect card 200,110 240x120 r=14 fill=#1d2b4a\nicon warn 230,170 x size=44 stroke=#ffffff in=card\ntext msg 290,175 \"Error\" size=26 weight=700 anchor=start in=card\ntext sub1 290,205 \"Check your password\" size=16 anchor=start in=card\nfade card 0s..0.4s\nmove card 0.4s..0.5s from=-10,0 to=0,0\nmove card 0.5s..0.6s from=10,0 to=0,0\nmove card 0.6s..0.7s from=-8,0 to=0,0\nmove card 0.7s..0.8s from=8,0 to=0,0\nmove card 0.8s..0.9s from=-4,0 to=0,0\ncolor card 1s..1.5s #1d2b4a>#b3261e\nsfx 1s error\nsay 1.2s \"Check your password.\"",
+  "reel 640x360 6s bg=#0e1726 poster=2 title=\"Error: Check your password\"\nrect card 200,110 240x120 r=14 fill=#1d2b4a\nicon warn 230,170 x size=44 stroke=#ffffff in=card\ntext msg 290,175 \"Error\" size=26 weight=700 anchor=start in=card\ntext sub1 290,205 \"Check your password\" size=16 anchor=start in=card\nfade card 0s..0.4s\nmove card 0.4s..0.5s from=-10,0 to=0,0\nmove card 0.5s..0.6s from=10,0 to=0,0\nmove card 0.6s..0.7s from=-8,0 to=0,0\nmove card 0.7s..0.8s from=8,0 to=0,0\nmove card 0.8s..0.9s from=-4,0 to=0,0\ncolor card 1s..1.5s #1d2b4a>#b3261e\nsfx 1s error\nsay 1.2s \"Check your password.\""
+ ],
+ "holds": [
+  {
+   "shapes": 4,
+   "voices": 1,
+   "chars": 24
+  },
+  {
+   "shapes": 4,
+   "voices": 1,
+   "chars": 24
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  44
+ ],
+ "sent": 311,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=2 title=\"Error: Check your password\"\nrect card 200,110 240x120 r=14 fill=#1d2b4a\nicon warn 230,170 x size=44 stroke=#ffffff in=card\ntext msg 290,175 \"Error\" size=26 weight=700 anchor=start in=card\ntext sub1 290,205 \"Check your password\" size=16 anchor=start in=card\nfade card 0s..0.4s\nmove card 0.4s..0.5s from=-10,0 to=0,0\nmove card 0.5s..0.6s from=10,0 to=0,0\nmove card 0.6s..0.7s from=-8,0 to=0,0\nmove card 0.7s..0.8s from=8,0 to=0,0\nmove card 0.8s..0.9s from=-4,0 to=0,0\ncolor card 1s..1.5s #1d2b4a>#b3261e\nsfx 1s error\nsay 1.2s \"Check your password.\""
+}

@@ -1,0 +1,54 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "brief": "steps",
+ "still": false,
+ "turns": 6,
+ "cost": 0.04519,
+ "out": 7448,
+ "builds": 3,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 9s bg=#0f172a poster=4 sub=words\ntext title 320,42 \"Get Started in 3 Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext subtitle 320,64 \"A quick walkthrough of your onboarding process\" size=12 anchor=middle fill=#94a3b8\nfade title 0.1s..0.5s\nfade subtitle 0.2s..0.6s\n\nrect card1 45,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b1 70,110 12 fill=#2563eb in=card1\ntext b1_t 70,114 \"1\" size=12 weight=700 anchor=middle fill=#ffffff in=card1\ntext s1_label 88,114 \"STEP ONE\" size=10 weight=700 anchor=start fill=#93c5fd in=card1\nicon ic1 130,158 user size=36 stroke=#60a5fa in=card1\ntext t1 130,208 \"Create Profile\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext d1 130,232 \"Set up your account\" size=11 anchor=middle fill=#94a3b8 in=card1\ntext d1_2 130,248 \"and preferences\" size=11 anchor=middle fill=#64748b in=card1\n\nrect card2 235,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b2 260,110 12 fill=#7c3aed in=card2\ntext b2_t 260,114 \"2\" size=12 weight=700 anchor=middle fill=#ffffff in=card2\ntext s2_label 278,114 \"STEP TWO\" size=10 weight=700 anchor=start fill=#c4b5fd in=card2\nicon ic2 320,158 cloud size=36 stroke=#a78bfa in=card2\ntext t2 320,208 \"Connect Cloud\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext d2 320,232 \"Link your database\" size=11 anchor=middle fill=#94a3b8 in=card2\ntext d2_2 320,248 \"and cloud tools\" size=11 anchor=middle fill=#64748b in=card2\n\nrect card3 425,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b3 450,110 12 fill=#059669 in=card3\ntext b3_t 450,114 \"3\" size=12 weight=700 anchor=middle fill=#ffffff in=card3\ntext s3_label 468,114 \"STEP THREE\" size=10 weight=700 anchor=start fill=#6ee7b7 in=card3\nicon ic3 510,158 check size=36 stroke=#34d399 in=card3\ntext t3 510,208 \"Start Building\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext d3 510,232 \"Launch your project\" size=11 anchor=middle fill=#94a3b8 in=card3\ntext d3_2 510,248 \"with a single click\" size=11 anchor=middle fill=#64748b in=card3\n\nmove card1 0.5s..1.1s from=0,35 ease=out\nfade card1 0.5s..0.9s\nsfx 0.5s pop\nsay 0.6s \"Step one: create your profile.\"\n\nmove card2 2.8s..3.4s from=0,35 ease=out\nfade card2 2.8s..3.2s\nsfx 2.8s pop\nsay 2.9s \"Step two: connect your cloud.\"\n\nmove card3 5.1s..5.7s from=0,35 ease=out\nfade card3 5.1s..5.5s\nsfx 5.1s chime\nsay 5.2s \"Step three: start building.\"\n",
+  "reel 640x360 9s bg=#0f172a poster=4 sub=words title=\"Onboarding Steps\"\ntext title 320,42 \"Get Started in 3 Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext subtitle 320,64 \"A quick walkthrough of your onboarding process\" size=12 anchor=middle fill=#94a3b8\nfade title 0.1s..0.5s\nfade subtitle 0.2s..0.6s\n\nrect card1 45,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b1 70,110 12 fill=#2563eb in=card1\ntext b1_t 70,114 \"1\" size=12 weight=700 anchor=middle fill=#ffffff in=card1\ntext s1_label 88,114 \"STEP ONE\" size=10 weight=700 anchor=start fill=#93c5fd in=card1\nicon ic1 130,158 user size=36 stroke=#60a5fa in=card1\ntext t1 130,208 \"Create Profile\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext d1 130,232 \"Set up your account\" size=11 anchor=middle fill=#94a3b8 in=card1\ntext d1_2 130,248 \"and preferences\" size=11 anchor=middle fill=#64748b in=card1\n\nrect card2 235,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b2 260,110 12 fill=#7c3aed in=card2\ntext b2_t 260,114 \"2\" size=12 weight=700 anchor=middle fill=#ffffff in=card2\ntext s2_label 278,114 \"STEP TWO\" size=10 weight=700 anchor=start fill=#c4b5fd in=card2\nicon ic2 320,158 cloud size=36 stroke=#a78bfa in=card2\ntext t2 320,208 \"Connect Cloud\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext d2 320,232 \"Link your database\" size=11 anchor=middle fill=#94a3b8 in=card2\ntext d2_2 320,248 \"and cloud tools\" size=11 anchor=middle fill=#64748b in=card2\n\nrect card3 425,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b3 450,110 12 fill=#059669 in=card3\ntext b3_t 450,114 \"3\" size=12 weight=700 anchor=middle fill=#ffffff in=card3\ntext s3_label 468,114 \"STEP THREE\" size=10 weight=700 anchor=start fill=#6ee7b7 in=card3\nicon ic3 510,158 check size=36 stroke=#34d399 in=card3\ntext t3 510,208 \"Start Building\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext d3 510,232 \"Launch your project\" size=11 anchor=middle fill=#94a3b8 in=card3\ntext d3_2 510,248 \"with a single click\" size=11 anchor=middle fill=#64748b in=card3\n\nmove card1 0.5s..1.1s from=0,35 ease=out\nfade card1 0.5s..0.9s\nsfx 0.5s pop\nsay 0.6s \"Step one: create your profile.\"\n\nmove card2 2.8s..3.4s from=0,35 ease=out\nfade card2 2.8s..3.2s\nsfx 2.8s pop\nsay 2.9s \"Step two: connect your cloud.\"\n\nmove card3 5.1s..5.7s from=0,35 ease=out\nfade card3 5.1s..5.5s\nsfx 5.1s chime\nsay 5.2s \"Step three: start building.\"\n",
+  "reel 640x360 9s bg=#0f172a poster=4 sub=words title=\"Onboarding Steps\"\ntext title 320,42 \"Get Started in 3 Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext subtitle 320,64 \"A quick walkthrough of your onboarding process\" size=12 anchor=middle fill=#94a3b8\nfade title 0.1s..0.5s\nfade subtitle 0.2s..0.6s\n\nrect card1 45,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b1 70,110 12 fill=#2563eb in=card1\ntext b1_t 70,114 \"1\" size=12 weight=700 anchor=middle fill=#ffffff in=card1\ntext s1_label 88,114 \"STEP ONE\" size=10 weight=700 anchor=start fill=#93c5fd in=card1\ncircle ic1_bg 130,158 26 fill=#1e3a8a op=0.35 in=card1\nicon ic1 130,158 user size=36 stroke=#60a5fa in=card1\ntext t1 130,208 \"Create Profile\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext d1 130,232 \"Set up your account\" size=11 anchor=middle fill=#94a3b8 in=card1\ntext d1_2 130,248 \"and preferences\" size=11 anchor=middle fill=#64748b in=card1\n\nrect card2 235,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b2 260,110 12 fill=#7c3aed in=card2\ntext b2_t 260,114 \"2\" size=12 weight=700 anchor=middle fill=#ffffff in=card2\ntext s2_label 278,114 \"STEP TWO\" size=10 weight=700 anchor=start fill=#c4b5fd in=card2\ncircle ic2_bg 320,158 26 fill=#4c1d95 op=0.35 in=card2\nicon ic2 320,158 cloud size=36 stroke=#a78bfa in=card2\ntext t2 320,208 \"Connect Cloud\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext d2 320,232 \"Link your database\" size=11 anchor=middle fill=#94a3b8 in=card2\ntext d2_2 320,248 \"and cloud tools\" size=11 anchor=middle fill=#64748b in=card2\n\nrect card3 425,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b3 450,110 12 fill=#059669 in=card3\ntext b3_t 450,114 \"3\" size=12 weight=700 anchor=middle fill=#ffffff in=card3\ntext s3_label 468,114 \"STEP THREE\" size=10 weight=700 anchor=start fill=#6ee7b7 in=card3\ncircle ic3_bg 510,158 26 fill=#064e3b op=0.35 in=card3\nicon ic3 510,158 check size=36 stroke=#34d399 in=card3\ntext t3 510,208 \"Start Building\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext d3 510,232 \"Launch your project\" size=11 anchor=middle fill=#94a3b8 in=card3\ntext d3_2 510,248 \"with a single click\" size=11 anchor=middle fill=#64748b in=card3\n\nmove card1 0.5s..1.1s from=0,35 ease=out\nfade card1 0.5s..0.9s\nsfx 0.5s pop\nsay 0.6s \"Step one: create your profile.\"\n\nmove card2 2.8s..3.4s from=0,35 ease=out\nfade card2 2.8s..3.2s\nsfx 2.8s pop\nsay 2.9s \"Step two: connect your cloud.\"\n\nmove card3 5.1s..5.7s from=0,35 ease=out\nfade card3 5.1s..5.5s\nsfx 5.1s chime\nsay 5.2s \"Step three: start building.\"\n"
+ ],
+ "holds": [
+  {
+   "shapes": 26,
+   "voices": 3,
+   "chars": 243
+  },
+  {
+   "shapes": 26,
+   "voices": 3,
+   "chars": 243
+  },
+  {
+   "shapes": 29,
+   "voices": 3,
+   "chars": 243
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 2,
+ "edits": [
+  48,
+  205
+ ],
+ "sent": 2139,
+ "reel": "reel 640x360 9s bg=#0f172a poster=4 sub=words title=\"Onboarding Steps\"\ntext title 320,42 \"Get Started in 3 Steps\" size=20 weight=700 anchor=middle fill=#f8fafc\ntext subtitle 320,64 \"A quick walkthrough of your onboarding process\" size=12 anchor=middle fill=#94a3b8\nfade title 0.1s..0.5s\nfade subtitle 0.2s..0.6s\n\nrect card1 45,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b1 70,110 12 fill=#2563eb in=card1\ntext b1_t 70,114 \"1\" size=12 weight=700 anchor=middle fill=#ffffff in=card1\ntext s1_label 88,114 \"STEP ONE\" size=10 weight=700 anchor=start fill=#93c5fd in=card1\ncircle ic1_bg 130,158 26 fill=#1e3a8a op=0.35 in=card1\nicon ic1 130,158 user size=36 stroke=#60a5fa in=card1\ntext t1 130,208 \"Create Profile\" size=15 weight=700 anchor=middle fill=#f8fafc in=card1\ntext d1 130,232 \"Set up your account\" size=11 anchor=middle fill=#94a3b8 in=card1\ntext d1_2 130,248 \"and preferences\" size=11 anchor=middle fill=#64748b in=card1\n\nrect card2 235,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b2 260,110 12 fill=#7c3aed in=card2\ntext b2_t 260,114 \"2\" size=12 weight=700 anchor=middle fill=#ffffff in=card2\ntext s2_label 278,114 \"STEP TWO\" size=10 weight=700 anchor=start fill=#c4b5fd in=card2\ncircle ic2_bg 320,158 26 fill=#4c1d95 op=0.35 in=card2\nicon ic2 320,158 cloud size=36 stroke=#a78bfa in=card2\ntext t2 320,208 \"Connect Cloud\" size=15 weight=700 anchor=middle fill=#f8fafc in=card2\ntext d2 320,232 \"Link your database\" size=11 anchor=middle fill=#94a3b8 in=card2\ntext d2_2 320,248 \"and cloud tools\" size=11 anchor=middle fill=#64748b in=card2\n\nrect card3 425,85 170x195 r=14 fill=#1e293b stroke=#334155 width=1\ncircle b3 450,110 12 fill=#059669 in=card3\ntext b3_t 450,114 \"3\" size=12 weight=700 anchor=middle fill=#ffffff in=card3\ntext s3_label 468,114 \"STEP THREE\" size=10 weight=700 anchor=start fill=#6ee7b7 in=card3\ncircle ic3_bg 510,158 26 fill=#064e3b op=0.35 in=card3\nicon ic3 510,158 check size=36 stroke=#34d399 in=card3\ntext t3 510,208 \"Start Building\" size=15 weight=700 anchor=middle fill=#f8fafc in=card3\ntext d3 510,232 \"Launch your project\" size=11 anchor=middle fill=#94a3b8 in=card3\ntext d3_2 510,248 \"with a single click\" size=11 anchor=middle fill=#64748b in=card3\n\nmove card1 0.5s..1.1s from=0,35 ease=out\nfade card1 0.5s..0.9s\nsfx 0.5s pop\nsay 0.6s \"Step one: create your profile.\"\n\nmove card2 2.8s..3.4s from=0,35 ease=out\nfade card2 2.8s..3.2s\nsfx 2.8s pop\nsay 2.9s \"Step two: connect your cloud.\"\n\nmove card3 5.1s..5.7s from=0,35 ease=out\nfade card3 5.1s..5.5s\nsfx 5.1s chime\nsay 5.2s \"Step three: start building.\"\n"
+}

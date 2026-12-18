@@ -1,0 +1,45 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "steps",
+ "still": false,
+ "turns": 4,
+ "cost": 0.02407,
+ "out": 1384,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 960x540 7s bg=#10182B poster=5\nrect rule 64,60 28x4 r=2 fill=#76E6C2\ntext kicker 105,67 \"QUICK START\" size=15 weight=700 fill=#76E6C2\ntext title 64,132 \"Get started in three steps\" size=49 weight=700 fill=#F5F8FF\nrect first 64,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge1 86,211 52x42 r=12 fill=#76E6C2 in=first\ntext number1 112,239 \"01\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=first\nicon profile 291,231 user size=27 stroke=#76E6C2 in=first\ntext head1 86,313 \"Create an account\" size=23 weight=700 fill=#F5F8FF in=first\ntext body1 86,351 \"Sign up with your email.\" size=17 fill=#B8C8E0 in=first\nrect foot1 86,399 220x3 r=1.5 fill=#76E6C2 in=first\nrect second 348,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge2 370,211 52x42 r=12 fill=#AFC3FF in=second\ntext number2 396,239 \"02\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=second\nicon settings 575,231 gear size=27 stroke=#AFC3FF in=second\ntext head2 370,313 \"Set up your profile\" size=23 weight=700 fill=#F5F8FF in=second\ntext body2 370,351 \"Add your name and photo.\" size=17 fill=#B8C8E0 in=second\nrect foot2 370,399 220x3 r=1.5 fill=#AFC3FF in=second\nrect third 632,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge3 654,211 52x42 r=12 fill=#FFD18B in=third\ntext number3 680,239 \"03\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=third\nicon go 859,231 arrow-right size=27 stroke=#FFD18B in=third\ntext head3 654,313 \"Take a look around\" size=23 weight=700 fill=#F5F8FF in=third\ntext body3 654,351 \"Open your dashboard.\" size=17 fill=#B8C8E0 in=third\nrect foot3 654,399 220x3 r=1.5 fill=#FFD18B in=third\nfade first 0.45s..0.95s\nmove first 0.45s..0.95s from=0,22 ease=out\nfade second 2.05s..2.55s\nmove second 2.05s..2.55s from=0,22 ease=out\nfade third 3.65s..4.15s\nmove third 3.65s..4.15s from=0,22 ease=out\ntone 0.55s C5 0.22 vol=0.16\ntone 2.15s E5 0.22 vol=0.16\ntone 3.75s G5 0.28 vol=0.16",
+  "reel 960x540 7s bg=#10182B poster=5 title=\"Get started in three steps\"\nrect rule 64,60 28x4 r=2 fill=#76E6C2\ntext kicker 105,67 \"QUICK START\" size=15 weight=700 anchor=start fill=#76E6C2\ntext title 64,132 \"Get started in three steps\" size=49 weight=700 anchor=start fill=#F5F8FF\nrect first 64,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge1 86,211 52x42 r=12 fill=#76E6C2 in=first\ntext number1 112,239 \"01\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=first\nicon profile 291,231 user size=27 stroke=#76E6C2 in=first\ntext head1 86,313 \"Create an account\" size=23 weight=700 anchor=start fill=#F5F8FF in=first\ntext body1 86,351 \"Sign up with your email.\" size=17 anchor=start fill=#B8C8E0 in=first\nrect foot1 86,399 220x3 r=1.5 fill=#76E6C2 in=first\nrect second 348,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge2 370,211 52x42 r=12 fill=#AFC3FF in=second\ntext number2 396,239 \"02\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=second\nicon settings 575,231 gear size=27 stroke=#AFC3FF in=second\ntext head2 370,313 \"Set up your profile\" size=23 weight=700 anchor=start fill=#F5F8FF in=second\ntext body2 370,351 \"Add your name and photo.\" size=17 anchor=start fill=#B8C8E0 in=second\nrect foot2 370,399 220x3 r=1.5 fill=#AFC3FF in=second\nrect third 632,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge3 654,211 52x42 r=12 fill=#FFD18B in=third\ntext number3 680,239 \"03\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=third\nicon go 859,231 arrow-right size=27 stroke=#FFD18B in=third\ntext head3 654,313 \"Take a look around\" size=23 weight=700 anchor=start fill=#F5F8FF in=third\ntext body3 654,351 \"Open your dashboard.\" size=17 anchor=start fill=#B8C8E0 in=third\nrect foot3 654,399 220x3 r=1.5 fill=#FFD18B in=third\nfade first 0.45s..0.95s\nmove first 0.45s..0.95s from=0,22 ease=out\nfade second 2.05s..2.55s\nmove second 2.05s..2.55s from=0,22 ease=out\nfade third 3.65s..4.15s\nmove third 3.65s..4.15s from=0,22 ease=out\ntone 0.55s C5 0.22 vol=0.16\ntone 2.15s E5 0.22 vol=0.16\ntone 3.75s G5 0.28 vol=0.16"
+ ],
+ "holds": [
+  {
+   "shapes": 24,
+   "voices": 0,
+   "chars": 165
+  },
+  {
+   "shapes": 24,
+   "voices": 0,
+   "chars": 165
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  324
+ ],
+ "sent": 1132,
+ "reel": "reel 960x540 7s bg=#10182B poster=5 title=\"Get started in three steps\"\nrect rule 64,60 28x4 r=2 fill=#76E6C2\ntext kicker 105,67 \"QUICK START\" size=15 weight=700 anchor=start fill=#76E6C2\ntext title 64,132 \"Get started in three steps\" size=49 weight=700 anchor=start fill=#F5F8FF\nrect first 64,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge1 86,211 52x42 r=12 fill=#76E6C2 in=first\ntext number1 112,239 \"01\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=first\nicon profile 291,231 user size=27 stroke=#76E6C2 in=first\ntext head1 86,313 \"Create an account\" size=23 weight=700 anchor=start fill=#F5F8FF in=first\ntext body1 86,351 \"Sign up with your email.\" size=17 anchor=start fill=#B8C8E0 in=first\nrect foot1 86,399 220x3 r=1.5 fill=#76E6C2 in=first\nrect second 348,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge2 370,211 52x42 r=12 fill=#AFC3FF in=second\ntext number2 396,239 \"02\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=second\nicon settings 575,231 gear size=27 stroke=#AFC3FF in=second\ntext head2 370,313 \"Set up your profile\" size=23 weight=700 anchor=start fill=#F5F8FF in=second\ntext body2 370,351 \"Add your name and photo.\" size=17 anchor=start fill=#B8C8E0 in=second\nrect foot2 370,399 220x3 r=1.5 fill=#AFC3FF in=second\nrect third 632,188 264x248 r=22 fill=#1C2941 stroke=#34445E width=1\nrect badge3 654,211 52x42 r=12 fill=#FFD18B in=third\ntext number3 680,239 \"03\" size=18 weight=700 anchor=middle font=mono fill=#10182B in=third\nicon go 859,231 arrow-right size=27 stroke=#FFD18B in=third\ntext head3 654,313 \"Take a look around\" size=23 weight=700 anchor=start fill=#F5F8FF in=third\ntext body3 654,351 \"Open your dashboard.\" size=17 anchor=start fill=#B8C8E0 in=third\nrect foot3 654,399 220x3 r=1.5 fill=#FFD18B in=third\nfade first 0.45s..0.95s\nmove first 0.45s..0.95s from=0,22 ease=out\nfade second 2.05s..2.55s\nmove second 2.05s..2.55s from=0,22 ease=out\nfade third 3.65s..4.15s\nmove third 3.65s..4.15s from=0,22 ease=out\ntone 0.55s C5 0.22 vol=0.16\ntone 2.15s E5 0.22 vol=0.16\ntone 3.75s G5 0.28 vol=0.16"
+}

@@ -1,0 +1,45 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "progress",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00199,
+ "out": 1437,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0e1726 poster=5\ntext label 320,130 \"Uploading\" size=28 weight=600 anchor=middle fill=#e6edf7\nrect track 120,170 400x20 r=10 fill=#1d2b4a\nrect bar 120,170 400x20 r=10 fill=#3b82f6\nmove bar 0s..0.1s from=0,0\nscale bar 0s..5s 0..1 axis=x origin=120,180 ease=linear\ntext pct 320,240 \"0%\" size=32 weight=700 anchor=middle fill=#e6edf7\ncount pct 0s..5s 0..100\nfade label 0s..0.5s\nfade track 0s..0.5s\nfade pct 0s..0.5s\nsub 0s..5s \"Uploading, progress 0 to 100 percent.\"",
+  "reel 640x360 6s bg=#0e1726 poster=5 title=\"Uploading progress bar\"\ntext label 320,130 \"Uploading\" size=28 weight=600 anchor=middle fill=#e6edf7\nrect track 120,170 400x20 r=10 fill=#1d2b4a\nrect bar 120,170 400x20 r=10 fill=#3b82f6\nscale bar 0s..5s 0..1 axis=x origin=120,180 ease=linear\ntext pct 320,240 \"0%\" size=32 weight=700 anchor=middle fill=#e6edf7\ncount pct 0s..5s 0..100\nfade label 0s..0.5s\nfade track 0s..0.5s\nfade pct 0s..0.5s\nsub 0s..5s \"Uploading, progress 0 to 100 percent.\""
+ ],
+ "holds": [
+  {
+   "shapes": 4,
+   "voices": 0,
+   "chars": 11
+  },
+  {
+   "shapes": 4,
+   "voices": 0,
+   "chars": 11
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  58
+ ],
+ "sent": 273,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=5 title=\"Uploading progress bar\"\ntext label 320,130 \"Uploading\" size=28 weight=600 anchor=middle fill=#e6edf7\nrect track 120,170 400x20 r=10 fill=#1d2b4a\nrect bar 120,170 400x20 r=10 fill=#3b82f6\nscale bar 0s..5s 0..1 axis=x origin=120,180 ease=linear\ntext pct 320,240 \"0%\" size=32 weight=700 anchor=middle fill=#e6edf7\ncount pct 0s..5s 0..100\nfade label 0s..0.5s\nfade track 0s..0.5s\nfade pct 0s..0.5s\nsub 0s..5s \"Uploading, progress 0 to 100 percent.\""
+}

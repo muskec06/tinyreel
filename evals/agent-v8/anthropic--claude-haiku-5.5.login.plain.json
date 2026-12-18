@@ -1,0 +1,45 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "brief": "login",
+ "still": false,
+ "turns": 4,
+ "cost": 0.00251,
+ "out": 2169,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 6s bg=#0e1726 poster=3\nrect btn 250,150 140x48 r=10 fill=#3b82f6\ntext btnlabel 320,181 \"Log in\" size=18 weight=600 anchor=middle fill=#ffffff\ncolor btn 0.6s..1s #3b82f6>#1d4ed8\ncircle ripple 320,174 60 fill=#93c5fd op=0.5\nscale ripple 0.6s..1.4s 0..1 ease=out\nfade ripple 0.6s..1.4s 0\nsfx 0.6s pop\nrect toast 200,250 240x44 r=22 fill=#16a34a\ntext toastlabel 320,277 \"Welcome back\" size=18 weight=600 anchor=middle fill=#ffffff\nfade toast 1.6s..2.2s\nmove toast 1.6s..2.2s from=0,20\nfade toastlabel 1.6s..2.2s\nsay 0.5s \"Tap log in.\"\nsay +0.3s \"Welcome back.\"",
+  "reel 640x360 6s bg=#0e1726 poster=3 title=\"Login demo\"\nrect btn 250,150 140x48 r=10 fill=#3b82f6\ntext btnlabel 320,181 \"Log in\" size=18 weight=600 anchor=middle fill=#ffffff\ncolor btn 0.6s..1s #3b82f6>#1d4ed8\ncircle ripple 320,174 60 fill=#93c5fd op=0.5\nscale ripple 0.6s..1.4s 0..1 ease=out\nfade ripple 0.6s..1.4s 0\nsfx 0.6s pop\nrect toast 200,250 240x44 r=22 fill=#16a34a\ntext toastlabel 320,277 \"Welcome back\" size=18 weight=600 anchor=middle fill=#ffffff\nfade toast 1.6s..2.2s\nmove toast 1.6s..2.2s from=0,20\nfade toastlabel 1.6s..2.2s\nsay 0.5s \"Tap log in.\"\nsay +0.3s \"Welcome back.\""
+ ],
+ "holds": [
+  {
+   "shapes": 5,
+   "voices": 2,
+   "chars": 18
+  },
+  {
+   "shapes": 5,
+   "voices": 2,
+   "chars": 18
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  41
+ ],
+ "sent": 302,
+ "reel": "reel 640x360 6s bg=#0e1726 poster=3 title=\"Login demo\"\nrect btn 250,150 140x48 r=10 fill=#3b82f6\ntext btnlabel 320,181 \"Log in\" size=18 weight=600 anchor=middle fill=#ffffff\ncolor btn 0.6s..1s #3b82f6>#1d4ed8\ncircle ripple 320,174 60 fill=#93c5fd op=0.5\nscale ripple 0.6s..1.4s 0..1 ease=out\nfade ripple 0.6s..1.4s 0\nsfx 0.6s pop\nrect toast 200,250 240x44 r=22 fill=#16a34a\ntext toastlabel 320,277 \"Welcome back\" size=18 weight=600 anchor=middle fill=#ffffff\nfade toast 1.6s..2.2s\nmove toast 1.6s..2.2s from=0,20\nfade toastlabel 1.6s..2.2s\nsay 0.5s \"Tap log in.\"\nsay +0.3s \"Welcome back.\""
+}

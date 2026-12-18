@@ -1,0 +1,45 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "error",
+ "still": false,
+ "turns": 4,
+ "cost": 0.01826,
+ "out": 925,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 720x400 4s bg=#0c111b poster=2.4 sub=words audio=speech\nrect card 153,46 414x270 r=24 fill=#171f2e stroke=#2d394e width=1\nrect locktile 180,72 40x40 r=11 fill=#26344c\nicon lockmark 200,92 lock size=21 stroke=#c2d4f6\ntext heading 234,90 \"Sign in\" size=24 weight=700 fill=#f5f7fc anchor=start\ntext intro 235,110 \"Confirm your password to continue\" size=13 fill=#a2afc3 anchor=start\ntext label 180,153 \"PASSWORD\" size=11 weight=700 fill=#adc0dc anchor=start font=mono\nrect field 180,164 360x48 r=10 fill=#101725 stroke=#45546e width=1\ntext mask 196,195 \"••••••••••\" size=22 fill=#d8e4fa anchor=start\ncolor field 0.82s..1.08s #45546e>#ff657b prop=stroke\nrect alert 180,227 360x61 r=11 fill=#222b3a stroke=#465167 width=1\ncircle badge 204,257 12 fill=#384456 in=alert\ntext bang 204,262 \"!\" size=15 weight=700 fill=#e3e9f5 anchor=middle in=alert\ntext message 225,254 \"Incorrect password\" size=17 weight=700 fill=#e3e9f5 anchor=start in=alert\ntext help 225,273 \"Try again.\" size=13 fill=#aebbd0 anchor=start in=alert\nmove alert 0.8s..0.87s from=0,0 to=-10,0 ease=out\nmove alert 0.87s..0.96s from=-10,0 to=10,0 ease=inout\nmove alert 0.96s..1.05s from=10,0 to=-7,0 ease=inout\nmove alert 1.05s..1.14s from=-7,0 to=5,0 ease=inout\nmove alert 1.14s..1.24s from=5,0 to=0,0 ease=out\ncolor alert 0.82s..1.08s #222b3a>#3b1d2b\ncolor alert 0.82s..1.08s #465167>#a74559 prop=stroke\ncolor badge 0.82s..1.08s #384456>#722e43\ncolor bang 0.82s..1.08s #e3e9f5>#ffabb7\ncolor message 0.82s..1.08s #e3e9f5>#ff8799\ncolor help 0.82s..1.08s #aebbd0>#f4b5bf\nsay 0.95s \"Check your password\"",
+  "reel 720x400 4s bg=#0c111b poster=2.4 sub=words audio=speech title=\"Incorrect password — sign-in error\"\nrect card 153,46 414x270 r=24 fill=#171f2e stroke=#2d394e width=1\nrect locktile 180,72 40x40 r=11 fill=#26344c\nicon lockmark 200,92 lock size=21 stroke=#c2d4f6\ntext heading 234,90 \"Sign in\" size=24 weight=700 fill=#f5f7fc anchor=start\ntext intro 235,110 \"Confirm your password to continue\" size=13 fill=#a2afc3 anchor=start\ntext label 180,153 \"PASSWORD\" size=11 weight=700 fill=#adc0dc anchor=start font=mono\nrect field 180,164 360x48 r=10 fill=#101725 stroke=#45546e width=1\ntext mask 196,195 \"••••••••••\" size=22 fill=#d8e4fa anchor=start\ncolor field 0.82s..1.08s #45546e>#ff657b prop=stroke\nrect alert 180,227 360x61 r=11 fill=#222b3a stroke=#465167 width=1\ncircle badge 204,257 12 fill=#384456 in=alert\ntext bang 204,262 \"!\" size=15 weight=700 fill=#e3e9f5 anchor=middle in=alert\ntext message 225,254 \"Incorrect password\" size=17 weight=700 fill=#e3e9f5 anchor=start in=alert\ntext help 225,273 \"Try again.\" size=13 fill=#aebbd0 anchor=start in=alert\nmove alert 0.8s..0.87s from=0,0 to=-10,0 ease=out\nmove alert 0.87s..0.96s from=-10,0 to=10,0 ease=inout\nmove alert 0.96s..1.05s from=10,0 to=-7,0 ease=inout\nmove alert 1.05s..1.14s from=-7,0 to=5,0 ease=inout\nmove alert 1.14s..1.24s from=5,0 to=0,0 ease=out\ncolor alert 0.82s..1.08s #222b3a>#3b1d2b\ncolor alert 0.82s..1.08s #465167>#a74559 prop=stroke\ncolor badge 0.82s..1.08s #384456>#722e43\ncolor bang 0.82s..1.08s #e3e9f5>#ffabb7\ncolor message 0.82s..1.08s #e3e9f5>#ff8799\ncolor help 0.82s..1.08s #aebbd0>#f4b5bf\nsay 0.95s \"Check your password\""
+ ],
+ "holds": [
+  {
+   "shapes": 13,
+   "voices": 1,
+   "chars": 87
+  },
+  {
+   "shapes": 13,
+   "voices": 1,
+   "chars": 87
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  61
+ ],
+ "sent": 719,
+ "reel": "reel 720x400 4s bg=#0c111b poster=2.4 sub=words audio=speech title=\"Incorrect password — sign-in error\"\nrect card 153,46 414x270 r=24 fill=#171f2e stroke=#2d394e width=1\nrect locktile 180,72 40x40 r=11 fill=#26344c\nicon lockmark 200,92 lock size=21 stroke=#c2d4f6\ntext heading 234,90 \"Sign in\" size=24 weight=700 fill=#f5f7fc anchor=start\ntext intro 235,110 \"Confirm your password to continue\" size=13 fill=#a2afc3 anchor=start\ntext label 180,153 \"PASSWORD\" size=11 weight=700 fill=#adc0dc anchor=start font=mono\nrect field 180,164 360x48 r=10 fill=#101725 stroke=#45546e width=1\ntext mask 196,195 \"••••••••••\" size=22 fill=#d8e4fa anchor=start\ncolor field 0.82s..1.08s #45546e>#ff657b prop=stroke\nrect alert 180,227 360x61 r=11 fill=#222b3a stroke=#465167 width=1\ncircle badge 204,257 12 fill=#384456 in=alert\ntext bang 204,262 \"!\" size=15 weight=700 fill=#e3e9f5 anchor=middle in=alert\ntext message 225,254 \"Incorrect password\" size=17 weight=700 fill=#e3e9f5 anchor=start in=alert\ntext help 225,273 \"Try again.\" size=13 fill=#aebbd0 anchor=start in=alert\nmove alert 0.8s..0.87s from=0,0 to=-10,0 ease=out\nmove alert 0.87s..0.96s from=-10,0 to=10,0 ease=inout\nmove alert 0.96s..1.05s from=10,0 to=-7,0 ease=inout\nmove alert 1.05s..1.14s from=-7,0 to=5,0 ease=inout\nmove alert 1.14s..1.24s from=5,0 to=0,0 ease=out\ncolor alert 0.82s..1.08s #222b3a>#3b1d2b\ncolor alert 0.82s..1.08s #465167>#a74559 prop=stroke\ncolor badge 0.82s..1.08s #384456>#722e43\ncolor bang 0.82s..1.08s #e3e9f5>#ffabb7\ncolor message 0.82s..1.08s #e3e9f5>#ff8799\ncolor help 0.82s..1.08s #aebbd0>#f4b5bf\nsay 0.95s \"Check your password\""
+}

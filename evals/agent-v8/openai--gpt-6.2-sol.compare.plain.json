@@ -1,0 +1,45 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "brief": "compare",
+ "still": false,
+ "turns": 4,
+ "cost": 0.01702,
+ "out": 823,
+ "builds": 2,
+ "stills": 0,
+ "warnings": 0,
+ "built": true,
+ "error": null,
+ "overlaps": [
+  0,
+  0
+ ],
+ "covers": [
+  0,
+  0
+ ],
+ "reels": [
+  "reel 640x360 9s bg=#101923 poster=4 sub=words\ntext kicker 36,36 \"ILLUSTRATIVE COMPARISON\" size=11 weight=700 anchor=start fill=#8fa4b8\ntext title 36,76 \"Which plan gets you started sooner?\" size=27 weight=700 anchor=start fill=#f4f8fc\nrect a 36,107 274x183 r=16 fill=#1a2836 stroke=#3c5268 width=1\nrect halo 325,100 286x197 r=21 fill=none stroke=#69edbc width=2\nrect b 331,107 273x183 r=16 fill=#14372f stroke=#69edbc width=2\ntext ta 56,146 \"Plan A\" size=22 weight=700 anchor=start fill=#f4f8fc\ntext tb 351,146 \"Plan B\" size=22 weight=700 anchor=start fill=#f4f8fc\nrect badge 511,126 74x23 r=11 fill=#69edbc\ntext pick 548,142 \"FASTER\" size=10 weight=700 anchor=middle fill=#103025\nline da 56,163 290,163 stroke=#3c5268\nline db 351,163 584,163 stroke=#39715e\ntext la 56,189 \"SETUP TIME\" size=11 weight=700 anchor=start fill=#aabed0\ntext lb 351,189 \"SETUP TIME\" size=11 weight=700 anchor=start fill=#a5d9c6\ntext va 56,228 \"2 days\" size=33 weight=700 anchor=start fill=#f4f8fc\ntext vb 351,228 \"1 day\" size=33 weight=700 anchor=start fill=#83f4cb\nrect tracka 56,251 234x8 r=4 fill=#34485b\nrect trackb 351,251 233x8 r=4 fill=#275144\nrect bara 56,251 234x8 r=4 fill=#9eb5cb\nrect barb 351,251 117x8 r=4 fill=#69edbc\nscale bara 0.2s..1s 0..1 axis=x origin=56,255 ease=out\nscale barb 0.2s..1s 0..1 axis=x origin=351,255 ease=out\nfade halo 2.4s..2.7s 0..1\npulse halo 2.7s..8.8s period=1.35 min=0.18\nfade badge,pick 2.4s..2.8s 0..1\nsay 0.4s \"If speed is the priority, pick Plan B. It takes one day to set up instead of two, so you can start a day earlier.\"",
+  "reel 640x360 9s bg=#101923 poster=4 sub=words title=\"Plan A vs. Plan B: Setup time\"\ntext kicker 36,36 \"ILLUSTRATIVE COMPARISON\" size=11 weight=700 anchor=start fill=#8fa4b8\ntext title 36,76 \"Which plan gets you started sooner?\" size=27 weight=700 anchor=start fill=#f4f8fc\nrect a 36,107 274x183 r=16 fill=#1a2836 stroke=#3c5268 width=1\nrect halo 325,100 286x197 r=21 fill=none stroke=#69edbc width=2\nrect b 331,107 273x183 r=16 fill=#14372f stroke=#69edbc width=2\ntext ta 56,146 \"Plan A\" size=22 weight=700 anchor=start fill=#f4f8fc\ntext tb 351,146 \"Plan B\" size=22 weight=700 anchor=start fill=#f4f8fc\nrect badge 511,126 74x23 r=11 fill=#69edbc\ntext pick 548,142 \"FASTER\" size=10 weight=700 anchor=middle fill=#103025\nline da 56,163 290,163 stroke=#3c5268\nline db 351,163 584,163 stroke=#39715e\ntext la 56,189 \"SETUP TIME\" size=11 weight=700 anchor=start fill=#aabed0\ntext lb 351,189 \"SETUP TIME\" size=11 weight=700 anchor=start fill=#a5d9c6\ntext va 56,228 \"2 days\" size=33 weight=700 anchor=start fill=#f4f8fc\ntext vb 351,228 \"1 day\" size=33 weight=700 anchor=start fill=#83f4cb\nrect tracka 56,251 234x8 r=4 fill=#34485b\nrect trackb 351,251 233x8 r=4 fill=#275144\nrect bara 56,251 234x8 r=4 fill=#9eb5cb\nrect barb 351,251 117x8 r=4 fill=#69edbc\nscale bara 0.2s..1s 0..1 axis=x origin=56,255 ease=out\nscale barb 0.2s..1s 0..1 axis=x origin=351,255 ease=out\nfade halo 2.4s..2.7s 0..1\npulse halo 2.7s..8.8s period=1.35 min=0.18\nfade badge,pick 2.4s..2.8s 0..1\nsay 0.4s \"If speed is the priority, pick Plan B. It takes one day to set up instead of two, so you can start a day earlier.\""
+ ],
+ "holds": [
+  {
+   "shapes": 19,
+   "voices": 1,
+   "chars": 107
+  },
+  {
+   "shapes": 19,
+   "voices": 1,
+   "chars": 107
+  }
+ ],
+ "byPath": 0,
+ "byReel": 1,
+ "byEdits": 1,
+ "edits": [
+  50
+ ],
+ "sent": 668,
+ "reel": "reel 640x360 9s bg=#101923 poster=4 sub=words title=\"Plan A vs. Plan B: Setup time\"\ntext kicker 36,36 \"ILLUSTRATIVE COMPARISON\" size=11 weight=700 anchor=start fill=#8fa4b8\ntext title 36,76 \"Which plan gets you started sooner?\" size=27 weight=700 anchor=start fill=#f4f8fc\nrect a 36,107 274x183 r=16 fill=#1a2836 stroke=#3c5268 width=1\nrect halo 325,100 286x197 r=21 fill=none stroke=#69edbc width=2\nrect b 331,107 273x183 r=16 fill=#14372f stroke=#69edbc width=2\ntext ta 56,146 \"Plan A\" size=22 weight=700 anchor=start fill=#f4f8fc\ntext tb 351,146 \"Plan B\" size=22 weight=700 anchor=start fill=#f4f8fc\nrect badge 511,126 74x23 r=11 fill=#69edbc\ntext pick 548,142 \"FASTER\" size=10 weight=700 anchor=middle fill=#103025\nline da 56,163 290,163 stroke=#3c5268\nline db 351,163 584,163 stroke=#39715e\ntext la 56,189 \"SETUP TIME\" size=11 weight=700 anchor=start fill=#aabed0\ntext lb 351,189 \"SETUP TIME\" size=11 weight=700 anchor=start fill=#a5d9c6\ntext va 56,228 \"2 days\" size=33 weight=700 anchor=start fill=#f4f8fc\ntext vb 351,228 \"1 day\" size=33 weight=700 anchor=start fill=#83f4cb\nrect tracka 56,251 234x8 r=4 fill=#34485b\nrect trackb 351,251 233x8 r=4 fill=#275144\nrect bara 56,251 234x8 r=4 fill=#9eb5cb\nrect barb 351,251 117x8 r=4 fill=#69edbc\nscale bara 0.2s..1s 0..1 axis=x origin=56,255 ease=out\nscale barb 0.2s..1s 0..1 axis=x origin=351,255 ease=out\nfade halo 2.4s..2.7s 0..1\npulse halo 2.7s..8.8s period=1.35 min=0.18\nfade badge,pick 2.4s..2.8s 0..1\nsay 0.4s \"If speed is the priority, pick Plan B. It takes one day to set up instead of two, so you can start a day earlier.\""
+}
