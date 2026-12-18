@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-96/02-phase96-gate](steps/phase-96/02-phase96-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95
+**Next step:** [phase-97/01-playground-fuzz](steps/phase-97/01-playground-fuzz.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96
 
 ## Phases
 
@@ -105,21 +105,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 93 | Package check before release | 2 | done |
 | 94 | A neural voice without settings | 2 | done |
 | 95 | The MCP server under bad input | 2 | done |
-| 96 | The CLI under bad input | 2 | active |
-
-## Phase 95 — The MCP server under bad input
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-mcp-fuzz](steps/phase-95/01-mcp-fuzz.md) | done | 88b31c8 |
-| [02-phase95-gate](steps/phase-95/02-phase95-gate.md) | done | d628770 |
+| 96 | The CLI under bad input | 2 | done |
+| 97 | The playground under bad input | 2 | active |
 
 ## Phase 96 — The CLI under bad input
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cli-fuzz](steps/phase-96/01-cli-fuzz.md) | done | d9c9ae1 |
-| [02-phase96-gate](steps/phase-96/02-phase96-gate.md) | pending | |
+| [02-phase96-gate](steps/phase-96/02-phase96-gate.md) | done | HASH |
+
+## Phase 97 — The playground under bad input
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-playground-fuzz](steps/phase-97/01-playground-fuzz.md) | pending | |
+| [02-phase97-gate](steps/phase-97/02-phase97-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -131,18 +132,16 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-96/02-phase96-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-96.md, 0.97.0, tools/cli-fuzz.mjs in scripts/check.sh, phase-97 step files (playground fuzz; gate).
+- Next step will use: playground/ (editor, build, share), tools/playground-still.mjs (local server, Playwright). Left: none.
+
 ### phase-96/01-cli-fuzz — done (d9c9ae1)
 - What exists: tools/cli-fuzz.mjs (56 runs, fresh inputs each run, 20 s limit; checks exit codes, stack traces, overwritten inputs, stray writes) → bench/CLI-FUZZ.md; test/cli.test.js.
 - Before: 12 wrong exit codes, among them `build -o` onto the input (replaced the .reel). After: 56 of 56 as expected, 0 stack traces.
 - bin/tinyreel.js: `opt` refuses a flag without value; `rest()` refuses unknown flags and missing files; `svgFile` for stats/wav/vtt; `notInput` for build/wav/audio; `--sr` 8000–48000; `--reuse` must exist; a non-.reel scene builds to `<name>.svg`.
-- Run: `node tools/cli-fuzz.mjs [--write]` (~20 s; not in check.sh). Next step will use: phase-96/02 gate. Left: none.
+- Run: `node tools/cli-fuzz.mjs [--write]` (about 5 s; in scripts/check.sh from the gate). Next step will use: phase-96/02 gate. Left: none.
 
 ### phase-95/02-phase95-gate — done (d628770)
 - What exists: report docs/reports/2026-12-18-phase-95.md, 0.96.0, phase-96 step files (CLI fuzz; gate).
 - Next step will use: bin/tinyreel.js (commands, `opt`, `main().catch`), tools/mcp-fuzz.mjs as a model, the CLI tests. Left: none.
-
-### phase-95/01-mcp-fuzz — done (88b31c8)
-- What exists: tools/mcp-fuzz.mjs (267 bad requests over stdio, temp TINYREEL_OUT and cwd, file snapshots) → bench/MCP-FUZZ.md: 263/263 answered, 0 over 5 s, 0 exits, 0 stray writes.
-- Fixed: JSON `null`/non-object lines crashed the server (now -32600); `nearest` skips names far off in length (1 MB word: 7.4 s → 16 ms); error lines over 500 chars cut; null params treated as {}. Test in test/mcp.test.js.
-- Run: `node tools/mcp-fuzz.mjs [--write]` (not in check.sh; it opens Chrome for still calls).
-- Next step will use: phase-95/02 gate. Left: none.

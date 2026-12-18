@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.97.0 — 2026-12-18 (The CLI under bad input)
 - The CLI under bad input: tools/cli-fuzz.mjs runs every command with 56 kinds of bad input; bench/CLI-FUZZ.md. Fixed the 12 it found: `build -o` onto the input replaced the .reel with its SVG (now refused; a scene without the .reel extension builds to `<name>.svg` beside it, and `wav` never writes over its input); a flag without its value, an unknown flag, `--reuse` of a missing file and a bad `--sr` were ignored (now errors); `check`, `tokens`, `share`, `stats`, `wav` and `vtt` without a file, and `stats`/`wav`/`vtt` on a file that is not a compiled SVG, exited 0 (now an error that says what to do).
 
 ## 0.96.0 — 2026-12-18 (The MCP server under bad input)
