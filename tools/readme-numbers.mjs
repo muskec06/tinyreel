@@ -82,9 +82,12 @@ function evalRows() {
   return rows;
 }
 
-/** Mean .reel tokens of the gallery scenes in bench/RESULTS.md, without the 36-second one, rounded to 100. */
+/** A scene in parts (`part` lines): over 15 s, left out of the short-scene numbers (passwords, binary-search). */
+const inParts = (name) => /^part /m.test(read(`examples/${name.replace(/\.reel$/, '')}.reel`));
+
+/** Mean .reel tokens of the gallery scenes in bench/RESULTS.md, without those in parts, rounded to 100. */
 function shortMean() {
-  const rows = read('bench/RESULTS.md').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((p) => /\.reel$/.test(p[1] ?? '') && !/^passwords/.test(p[1]));
+  const rows = read('bench/RESULTS.md').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((p) => /\.reel$/.test(p[1] ?? '') && !inParts(p[1]));
   return Math.round(rows.reduce((s, p) => s + +p[2], 0) / rows.length / 100) * 100;
 }
 
@@ -169,7 +172,7 @@ export function launchNumbers() {
 /** Band error of the voices as built against their Piper original (bench/VOICE-FIDELITY.md). */
 const voiceErr = () => /\| as built[^|]*\| [\d.]+ dB \| ([\d.]+) dB \|/.exec(read('bench/VOICE-FIDELITY.md'))[1];
 /** Size range of the hand-written scenes up to 12 s (bench/RESULTS.md, passwords is 36 s), in tens of KB. */
-const sizeRange = () => { const kb = [...read('bench/RESULTS.md').matchAll(/^\| ([\w-]+)\.reel \|[^\n]*\| ([\d.]+) KB \|$/gm)].filter(([, k]) => k !== 'passwords').map(([, , v]) => +v); return `${Math.floor(Math.min(...kb) / 10) * 10}–${Math.ceil(Math.max(...kb) / 10) * 10} KB`; };
+const sizeRange = () => { const kb = [...read('bench/RESULTS.md').matchAll(/^\| ([\w-]+)\.reel \|[^\n]*\| ([\d.]+) KB \|$/gm)].filter(([, k]) => !inParts(k)).map(([, , v]) => +v); return `${Math.floor(Math.min(...kb) / 10) * 10}–${Math.ceil(Math.max(...kb) / 10) * 10} KB`; };
 
 /** docs/SOUND.md's numbers, from the sound bench files: [what, text]. */
 export function soundNumbers() {

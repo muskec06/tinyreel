@@ -6,3 +6,7 @@
 - Also: a short sound (the whole mix as near as a part) starts no worker on warm-up (askPart checked that after making one); many-check now checks that only a video with a long sound works before it is touched.
 - Run: `node tools/long-check.mjs --slow --write` · Decision: D-108 · Open: a click before the warm-up ends still waits as in phase 119.
 - Next step will use: phase-120/02 gate (0.121.0). Left: none.
+
+### phase-120/02-phase120-gate — done (0bfc7a4)
+- What exists: report docs/reports/2026-12-18-phase-120.md, 0.121.0, phase-121 step files (a click during the warm-up; gate).
+- Next step will use: tools/long-check.mjs --slow (a cold click column), src/runtime.js warm-up. Left: none.

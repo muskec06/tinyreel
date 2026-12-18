@@ -44,6 +44,17 @@
   "sourceBytes": 4989
  },
  {
+  "name": "binary-search",
+  "title": "Binary search: find 37 among 15 sorted numbers in three looks, then why it scales.",
+  "bytes": 439911,
+  "visualBytes": 29707,
+  "audioBytes": 394852,
+  "runtimeBytes": 14636,
+  "tracks": 11,
+  "duration": 30,
+  "sourceBytes": 2672
+ },
+ {
   "name": "code-to-video",
   "title": "Code → video: A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
   "bytes": 177521,
