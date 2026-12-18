@@ -143,7 +143,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-cold-click](steps/phase-121/01-cold-click.md) | done | HASH |
+| [01-cold-click](steps/phase-121/01-cold-click.md) | done | 33fdea1 |
 | [02-phase121-gate](steps/phase-121/02-phase121-gate.md) | pending | |
 
 ## Tried and rejected
@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-121/01-cold-click — done (HASH)
+### phase-121/01-cold-click — done (33fdea1)
 - What exists: `long-check --slow` has a *cold* column (a click as soon as the player is ready, median of 3): 0.4–0.7 s at a quarter core; warmed clicks 10–50 ms (bench/PHONE.md).
 - Tried: warm-up at once instead of on idle: cold 0.46–0.76 s, no gain; reverted (D-109). The wait is the worker's cold start and first decode.
 - Run: `node tools/long-check.mjs --slow --write` · Decision: D-109 · Open: none for the player now.
