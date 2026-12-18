@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-116/01-part-memory](steps/phase-116/01-part-memory.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-116/02-phase116-gate](steps/phase-116/02-phase116-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115
 
 ## Phases
@@ -138,7 +138,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-part-memory](steps/phase-116/01-part-memory.md) | pending | |
+| [01-part-memory](steps/phase-116/01-part-memory.md) | done | HASH |
 | [02-phase116-gate](steps/phase-116/02-phase116-gate.md) | pending | |
 
 ## Tried and rejected
@@ -151,6 +151,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-116/01-part-memory — done (HASH)
+- What exists: the part chain asks for a part only when it is due within 60 s (timer, cleared on stop); `end()` drops `got` when the whole mix arrives (D-102); test "parts … about a minute ahead" (old player: chain reached 330 s).
+- Numbers: long-check 10 min heap 78 → 52 MB (phase 114: 53), 5 min 36 → 27 MB; all lengths pass, samples identical; slow-check both modes pass, seeks to 1:00 and PageDown 10–16 ms. Player 13.4 KB.
+- Next step will use: phase-116/02 gate. Left: none.
+
 ### phase-115/02-phase115-gate — done (6daa7fc)
 - What exists: report docs/reports/2026-12-18-phase-115.md, 0.116.0, phase-116 step files (part chain at most ~1 min ahead, parts dropped after the hand-over; gate).
 - Next step will use: src/runtime.js `next`, `got`, the two workers; tools/long-check.mjs heap. Left: none.
@@ -160,7 +165,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Cause: one worker ran jobs in order, and the part chain (every next part asked as the last arrives) queued behind the whole decode.
 - Numbers: slow link seeks to 1:00 and PageDown 0.25–2.1 s → 11–18 ms (parts decoded ahead); long-check all pass, 10-min click 285 ms, heap 53 → 78 MB (both workers' parts in flight). Player 13.3 KB.
 - Next step will use: phase-115/02 gate. Left: none.
-
-### phase-114/02-phase114-gate — done (7149e0d)
-- What exists: report docs/reports/2026-12-18-phase-114.md, 0.115.0, phase-115 step files (seeks while the whole mix decodes; gate).
-- Next step will use: src/runtime.js worker jobs and askPart, tools/slow-check.mjs seek pass, test/player.test.js. Left: none.

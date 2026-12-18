@@ -121,17 +121,17 @@ What a model has to write for the same scene. The right column is the compiler's
 
 | scene | .reel tokens | SVG + CSS tokens | fewer tokens | final file (with sound) |
 | --- | ---: | ---: | ---: | ---: |
-| agent-edit | 856 | 4,030 | 4.7× | 174.2 KB |
-| app-tap | 764 | 2,080 | 2.7× | 116.4 KB |
-| countdown | 452 | 2,418 | 5.3× | 81.9 KB |
-| data-story | 431 | 2,714 | 6.3× | 131.0 KB |
-| greeting | 371 | 1,254 | 3.4× | 96.8 KB |
-| hello | 579 | 2,058 | 3.6× | 158.9 KB |
-| jingle | 679 | 2,256 | 3.3× | 107.8 KB |
-| ohms-law | 746 | 2,660 | 3.6× | 146.5 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 556.3 KB |
-| request-flow | 514 | 2,381 | 4.6× | 154.9 KB |
-| sound-check | 819 | 2,785 | 3.4× | 150.6 KB |
+| agent-edit | 856 | 4,030 | 4.7× | 174.3 KB |
+| app-tap | 764 | 2,080 | 2.7× | 116.5 KB |
+| countdown | 452 | 2,418 | 5.3× | 82.0 KB |
+| data-story | 431 | 2,714 | 6.3× | 131.1 KB |
+| greeting | 371 | 1,254 | 3.4× | 96.9 KB |
+| hello | 579 | 2,058 | 3.6× | 159.0 KB |
+| jingle | 679 | 2,256 | 3.3× | 107.9 KB |
+| ohms-law | 746 | 2,660 | 3.6× | 146.6 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 556.4 KB |
+| request-flow | 514 | 2,381 | 4.6× | 155.0 KB |
+| sound-check | 819 | 2,785 | 3.4× | 150.7 KB |
 | **total** | **7,747** | **38,196** | **4.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).

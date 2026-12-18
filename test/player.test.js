@@ -239,6 +239,36 @@ test('a seek while the whole mix decodes plays its own part at once, not after t
   } finally { await browser.close(); }
 });
 
+test('parts are asked for at most about a minute ahead, and after the hand-over a seek plays from the whole mix (phase 116)', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
+  const { longScene } = await import('../tools/long-check.mjs');
+  const { chromium } = await import('playwright-core');
+  const { svg } = await compile(longScene(10, { vary: true }), { voice: null, wholeLines: true });
+  const f = join(mkdtempSync(join(tmpdir(), 'tinyreel-')), 'mem.svg');
+  writeFileSync(f, svg);
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+    await page.addInitScript(() => {
+      window.__s = []; window.__parts = [];
+      const post = Worker.prototype.postMessage;
+      Worker.prototype.postMessage = function (m, ...r) { if (m && m.p) window.__parts.push(m.f); return post.call(this, m, ...r); };
+      const go = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (when = 0, off = 0) { window.__s.push({ at: performance.now(), off }); return go.call(this, when, off); };
+    });
+    await page.goto(pathToFileURL(f).href);
+    await page.mouse.click(320, 150);
+    await page.waitForFunction(() => window.__s.some((x) => x.off > 1), null, { timeout: 60000 });
+    const sr = +/<audio-code sr="(\d+)"/.exec(svg)[1], parts = await page.evaluate(() => window.__parts);
+    assert.ok(parts.length >= 2, `${parts.length} parts asked`);
+    assert.ok(Math.max(...parts) / sr <= 80, `the furthest part asked starts at ${(Math.max(...parts) / sr).toFixed(0)} s`);
+    const n = await page.evaluate(() => window.__s.length), t0 = await page.evaluate(() => { const t = performance.now(); document.documentElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true })); return t; });
+    await page.waitForTimeout(400);
+    const after = await page.evaluate((k) => window.__s.slice(k), n);
+    assert.ok(after.length && after[0].at - t0 < 300 && after[0].off > 29, `after the hand-over a seek plays from the whole mix at once: ${JSON.stringify(after[0])}`);
+    assert.equal((await page.evaluate(() => window.__parts)).length, parts.length, 'and asks for no part');
+  } finally { await browser.close(); }
+});
+
 test('repeated tracks are written once (same="id") and decode as if written out, in Node and through the player\'s reader', async () => {
   const { readFileSync } = await import('node:fs');
   const { xmlToModel, decodeModel, domToModel } = await import('../src/codeaudio.js');

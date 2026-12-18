@@ -60,9 +60,10 @@ export function attachPlayer(root, decodeModel, domToModel) {
       // the job, run in the worker: $d (read and decode a text) and postMessage are the worker's own
       const job = ({ p, f, u, h }) => { const y = p ? $d(p, [f, u]).slice(f, u) : $d(h); postMessage(p ? { y, f, u } : { y }, [y.buffer]); };
       const u = URL.createObjectURL(new Blob([`const P=${PS},E=${ES},$d=(h,r)=>(${decodeModel})((${domToModel})(E(P(h))),r);onmessage=(e)=>{try{(${job})(e.data)}catch(x){postMessage({})}}`], { type: 'text/javascript' }));
-      // parts and the whole mix have a worker each, so a seek's part never waits behind the whole decode (phase 115)
+      // parts and the whole mix have a worker each, so a seek's part never waits behind the whole decode (phase 115);
+      // once the whole mix is in, the parts are dropped (phase 116)
       let wh = null;
-      const end = (d) => { for (const x of [w, wh]) if (x) x.terminate(); w = wh = null; if (d && d.y) pcm = d.y; work = 2; wake(); };
+      const end = (d) => { for (const x of [w, wh]) if (x) x.terminate(); w = wh = null; if (d && d.y) pcm = d.y; work = 2; got = []; wake(); };
       const fail = (e) => { e.preventDefault(); end(); };
       w = new Worker(u);
       w.onmessage = (e) => { if (e.data.f !== undefined) { got.push(e.data); wake(); } else end(); };
@@ -149,10 +150,12 @@ export function attachPlayer(root, decodeModel, domToModel) {
     const put = (y, when, off) => { const b = ctx.createBuffer(1, y.length, sr), x = ctx.createBufferSource(); b.copyToChannel(y, 0); x.buffer = b; x.connect(ctx.destination); x.start(when, off); srcs.push(x); return x; };
     if (buf) {
       const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.destination); t0 = ctx.currentTime - t; x.start(0, t - (audio.f || 0) / audio.sr); srcs.push(x);
-      // playing parts: the next one is asked for at once and starts on the sample where this one ends; if it is late,
-      // the player waits for it from there ("…")
+      // playing parts: the next one is asked for once it is due within a minute and starts on the sample where this one
+      // ends; if it is late, the player waits for it from there ("…")
       const next = (f) => {
-        if (f >= num(ac, 'samples')) return;
+        if (f >= num(ac, 'samples') || run !== plays || pcm !== null || work === 2) return;
+        const due = t0 + f / sr - ctx.currentTime - 60;
+        if (due > 0) return timers.push(setTimeout(() => next(f), due * 1000));
         askPart(f);
         const look = () => {
           if (run !== plays || pcm !== null || work === 2) return;

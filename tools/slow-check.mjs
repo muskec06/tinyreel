@@ -178,7 +178,7 @@ The 10-minute scene with no repeats (8.9 MB), playing while it loads: a press on
 |---|---:|---|---:|---|
 ${seeks.map((x) => `| ${x.name} | ${Number.isNaN(x.ms) ? '–' : `${n(x.ms)} ms`} | ${Number.isNaN(x.ms) ? '–' : x.waiting ? 'yes' : 'no'} | ${x.at.toFixed(1)} s | ${x.drift !== undefined ? `offset off by ${Math.round(x.drift * 1000)} ms` : `want ${x.target} s`}${x.ok ? '' : ' **fail**'} |`).join('\n')}
 
-The jump to 8:00 waits for its data, which at this speed arrives long after the click (the transfer, not the player). The player asks for the parts after the play position one after another as their tracks arrive, and since phase 115 the whole mix decodes in a worker of its own, so those parts are ready early: the seeks to 1:00 and PageDown find theirs decoded and sound at once (before, they waited 0.25–2.1 s). ${bad.length ? `${bad.length} of ${rows.length + seeks.length} fail.` : 'All cases pass.'}
+The jump to 8:00 waits for its data, which at this speed arrives long after the click (the transfer, not the player). The player asks for the parts up to a minute after the play position one after another as their tracks arrive (phase 116), and since phase 115 the whole mix decodes in a worker of its own, so those parts are ready early: the seeks to 1:00 and PageDown find theirs decoded and sound at once (before, they waited 0.25–2.1 s). ${bad.length ? `${bad.length} of ${rows.length + seeks.length} fail.` : 'All cases pass.'}
 `);
 }
 process.exit(bad.length ? 1 : 0);

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Less memory on long videos: the player asks for parts at most about a minute ahead of the play position, and drops them once the whole mix plays.
 
 ## 0.116.0 — 2026-12-18 (Seeks while the whole mix decodes)
 - A seek while the whole mix decodes plays at once: parts and the whole mix have a worker each, so a seek's part no longer waits behind the whole decode (it waited 1.5–2.1 s on a 10-minute scene). tools/slow-check.mjs now times the source a seek starts, not a later hand-over.
