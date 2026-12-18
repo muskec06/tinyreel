@@ -145,7 +145,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-pythagoras](steps/phase-128/01-pythagoras.md) | done | 417096c |
-| [02-phase128-gate](steps/phase-128/02-phase128-gate.md) | done | HASH |
+| [02-phase128-gate](steps/phase-128/02-phase128-gate.md) | done | 166d460 |
 
 ## Phase 129 — Pulse at rest
 
@@ -164,7 +164,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-128/02-phase128-gate — done (HASH)
+### phase-128/02-phase128-gate — done (166d460)
 - What exists: report docs/reports/2026-12-18-phase-128.md, 0.129.0, phase-129 step files (pulse rests at full opacity before and after its span; gate).
 - Next step will use: the pulse keyframes in src/compile.js, docs/LANGUAGE.md, tools/stills-check.mjs, evals/responses*. Left: none.
 
