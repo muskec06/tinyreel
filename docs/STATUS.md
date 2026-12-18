@@ -143,7 +143,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cold-worker](steps/phase-119/01-cold-worker.md) | done | 11bbe69 |
-| [02-first-layout](steps/phase-119/02-first-layout.md) | done | HASH |
+| [02-first-layout](steps/phase-119/02-first-layout.md) | done | 206dada |
 | [03-phase119-gate](steps/phase-119/03-phase119-gate.md) | pending | |
 
 ## Tried and rejected
@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-119/02-first-layout — done (HASH)
+### phase-119/02-first-layout — done (206dada)
 - What exists: traced at a quarter core, the first frame's 0.5–0.9 s "Layout" is ~2 ms of CPU; the main thread waits for the one quarter core while the worker decodes. `long-check --slow` now reports the longest task's own CPU (Chromium trace): 9–67 ms (bench/PHONE.md). No player change for layout (D-107).
 - Fix: phase 119/01 had put `srcs.push(x)` inside a comment, so a pause or seek left the first source playing; the "just below a part's first sample" test now pauses and counts sources still on (fails on the old player).
 - Run: `node tools/long-check.mjs --slow --write` (root, Linux) · Decision: D-107 · Open: click to sound still 0.8–1.0 s at a quarter core (goal 0.5 s), mostly the worker's cold start and first decode on that core.
