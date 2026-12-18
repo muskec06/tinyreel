@@ -124,17 +124,17 @@ What a model has to write for the same scene. The right column is the compiler's
 | agent-edit | 856 | 4,030 | 4.7× | 175.2 KB |
 | app-tap | 764 | 2,080 | 2.7× | 117.4 KB |
 | binary-search (30 s, parts, `sub=words`) | 906 | 9,290 | 10.3× | 425.0 KB |
-| countdown | 452 | 2,418 | 5.3× | 82.8 KB |
-| data-story | 431 | 2,714 | 6.3× | 131.9 KB |
-| git-branch (21 s, parts, `sub=words`) | 853 | 5,907 | 6.9× | 323.8 KB |
+| countdown | 452 | 2,422 | 5.4× | 82.8 KB |
+| data-story | 431 | 2,722 | 6.3× | 131.9 KB |
+| git-branch (21 s, parts, `sub=words`) | 827 | 5,795 | 7.0× | 323.5 KB |
 | greeting | 371 | 1,254 | 3.4× | 97.8 KB |
 | hello | 579 | 2,058 | 3.6× | 159.9 KB |
-| jingle | 679 | 2,256 | 3.3× | 108.7 KB |
-| ohms-law | 746 | 2,660 | 3.6× | 147.5 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,560 | 8.8× | 557.2 KB |
-| request-flow | 514 | 2,381 | 4.6× | 155.9 KB |
+| jingle | 679 | 2,260 | 3.3× | 108.7 KB |
+| ohms-law | 746 | 2,668 | 3.6× | 147.5 KB |
+| passwords (36 s, parts, `sub=words`) | 1,536 | 13,564 | 8.8× | 557.2 KB |
+| request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,785 | 3.4× | 151.5 KB |
-| **total** | **9,506** | **53,393** | **5.6×** | |
+| **total** | **9,480** | **53,313** | **5.6×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

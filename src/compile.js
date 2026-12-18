@@ -352,7 +352,11 @@ function motionCss(m, name, D, obj = {}) {
       if (!pts.length) throw new Error(`line ${ln}: pulse needs a span that lasts, e.g. ${t0}s..${+(t0 + 2).toFixed(3)}s`);
       return { wrap: true, css: kf(name, 'opacity', pts, D) };
     }
-    case 'draw': { const [t0, t1] = span(a[0], ln); return { wrap: false, draw: true, css: kf(name, 'stroke-dashoffset', [[t0, 1], [t1, 0]], D, ease) }; }
+    case 'draw': {
+      // dash 1, gap 2: before the span the dash sits wholly before the path start, so no cap shows as a dot
+      const [t0, t1] = span(a[0], ln);
+      return { wrap: false, draw: true, css: kf(name, 'stroke-dashoffset', [[t0, 1], [t1, 0]], D, ease).replace('{0%{stroke-dashoffset:1}', '{0%{stroke-dashoffset:1.5}') };
+    }
     case 'show': case 'hide': {
       const t = at(), [v0, v1] = m.kind === 'show' ? [0, 1] : [1, 0];
       return { wrap: true, css: kf(name, 'opacity', [[t, v0], [t + 0.001, v1]], D) };
@@ -841,10 +845,10 @@ async function compileOnce(src, opts = {}) {
     // a dashed shape cannot also be drawn by its own dash array: a solid copy in a mask is drawn and shows the dashes
     const dashDraw = drawIds.has(o.id) && o.kw.dash, own = (shapeAnims[o.id] || []).filter((n) => !dashDraw || !drawNames[o.id].includes(n));
     if (own.length) extra.push(`class="a" style="animation-name:${own.join(',')}"`);
-    if (drawIds.has(o.id) && !dashDraw) extra.push('pathLength="1" stroke-dasharray="1"');
+    if (drawIds.has(o.id) && !dashDraw) extra.push('pathLength="1" stroke-dasharray="1 2"');
     if (dashDraw) {
       const w = (+o.kw.width || 1) + 2, copy = { ...o, kw: { ...o.kw, dash: undefined, op: undefined, stroke: '#fff', fill: 'none', width: w } };
-      maskSvg = `<mask id="dm_${o.id}" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">${shape(copy, `class="a" style="animation-name:${drawNames[o.id].join(',')}" pathLength="1" stroke-dasharray="1"`)}</mask>`;
+      maskSvg = `<mask id="dm_${o.id}" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000">${shape(copy, `class="a" style="animation-name:${drawNames[o.id].join(',')}" pathLength="1" stroke-dasharray="1 2"`)}</mask>`;
       extra.push(`mask="url(#dm_${o.id})"`);
     }
     const ty = typed[o.id];

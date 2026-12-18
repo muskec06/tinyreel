@@ -27,7 +27,6 @@ draw main 0.4s..1.4s
 scale c1 0.9s..1.2s 0..1 ease=back
 scale c2 1.4s..1.7s 0..1 ease=back
 fade lmain 1.2s..1.6s
-fade out 3.6s..3.7s
 draw out 3.6s..4.6s
 fade lfeat 4.4s..4.8s
 type k1 3.6s..4.6s
@@ -38,7 +37,6 @@ type k3 9s..9.8s
 scale c3 10.8s..11.1s 0..1 ease=back
 type k4 13s..13.6s
 type k5 14s..14.6s
-fade back 14.6s..14.7s
 draw back 14.6s..15.4s
 scale m 15.4s..15.8s 0..1 ease=back
 pulse m 15.8s..18s period=0.6 min=0.5

@@ -153,7 +153,7 @@ test('chart trend= adds id-trend over the bar tops; draw on a dashed path keeps 
   const compile = plainCompile((await import('../src/index.js')).compile);
   const r = await compile('reel 400x300 2s\nchart c 0,0 400x200 bars 1,2 trend=#3cff9a\ndraw c-trend 0.5s..1s', { voice: null });
   assert.equal(repeatedAttribute(r.svg), null);
-  assert.match(r.svg, /<mask id="dm_c-trend"[^>]*><path [^>]*pathLength="1" stroke-dasharray="1"/);
+  assert.match(r.svg, /<mask id="dm_c-trend"[^>]*><path [^>]*pathLength="1" stroke-dasharray="1 2"/);
   assert.match(r.svg, /mask="url\(#dm_c-trend\)"/);
   const plain = await compile('reel 9x9 1s\npath p "M0 0 L9 9" stroke=#fff\ndraw p 0s..1s', { voice: null });
   assert.doesNotMatch(plain.svg, /<mask/);

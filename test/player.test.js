@@ -340,3 +340,30 @@ test('repeated tracks are written once (same="id") and decode as if written out,
   assert.equal(Buffer.compare(Buffer.from(d.buffer), Buffer.from(e.buffer)), 0);
   assert.equal(Buffer.compare(Buffer.from(f.buffer), Buffer.from(e.buffer)), 0);
 });
+
+test('a draw on a round-capped path shows nothing before its span: no dot at either end (phase 127)', { skip: !chrome && 'no Chrome', timeout: 60000 }, async () => {
+  const { chromium } = await import('playwright-core');
+  const dir = mkdtempSync(join(tmpdir(), 'tinyreel-'));
+  const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 400, height: 200 }, deviceScaleFactor: 2 });
+    const lit = async (poster) => {
+      const { svg } = await compile(`reel 400x200 3s bg=#000 poster=${poster}\npath a "M50 50 C80 50 80 80 110 80 L150 80" stroke=#fff width=8 fill=none cap=round\ndraw a 1s..2s`, { voice: null });
+      const f = join(dir, `d${poster}.svg`);
+      writeFileSync(f, svg);
+      await page.goto(pathToFileURL(f).href);
+      await page.waitForFunction(() => window.tinyreel);
+      const png = (await page.screenshot({ clip: { x: 0, y: 0, width: 200, height: 100 } })).toString('base64');
+      return page.evaluate(async (b) => {
+        const im = new Image(); im.src = `data:image/png;base64,${b}`; await im.decode();
+        const c = new OffscreenCanvas(im.width, im.height);
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, c.width, c.height).data;
+        let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 128) n++;
+        return n;
+      }, png);
+    };
+    assert.equal(await lit(0.5), 0); // the cap dot of the old dash array: about 200 bright pixels at scale 2
+    assert.ok(await lit(2.5) > 500);
+  } finally { await browser.close(); }
+});

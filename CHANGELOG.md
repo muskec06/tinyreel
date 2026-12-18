@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `draw` on a round- or square-capped stroke no longer shows a dot before its span: the dash array is `1 2` and the stroke waits at offset 1.5, wholly before the path (209 of 1,524 saved model answers drew such a stroke after 0 s). git-branch drops its two hiding fades (827 tokens).
 
 ## 0.127.0 — 2026-12-18 (A git explainer)
 - Gallery: `git-branch`, a 21 s narrated explainer for developers: a feature branch splits off main, gets two commits while main moves on, and merges back, with `git switch -c`, `git commit` and `git merge` typed beside it (853 tokens).
