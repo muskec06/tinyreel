@@ -133,7 +133,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-part-memory](steps/phase-116/01-part-memory.md) | done | 70e367c |
-| [02-phase116-gate](steps/phase-116/02-phase116-gate.md) | done | HASH |
+| [02-phase116-gate](steps/phase-116/02-phase116-gate.md) | done | 847da3d |
 
 ## Phase 117 — Click to sound on long scenes
 
@@ -152,7 +152,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-116/02-phase116-gate — done (HASH)
+### phase-116/02-phase116-gate — done (847da3d)
 - What exists: report docs/reports/2026-12-18-phase-116.md, 0.117.0, phase-117 step files (time the stages of a click on the 10-min scene and cut the largest; gate).
 - Next step will use: src/runtime.js askPart and worker job, tools/long-check.mjs, tools/check-spread.mjs. Left: none.
 
