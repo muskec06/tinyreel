@@ -101,7 +101,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-seek-bar](steps/phase-84/01-seek-bar.md) | done | 23279d8 |
-| [02-phase84-gate](steps/phase-84/02-phase84-gate.md) | done | HASH |
+| [02-phase84-gate](steps/phase-84/02-phase84-gate.md) | done | a45f19a |
 
 ## Phase 85 — A smaller player
 
@@ -120,7 +120,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-84/02-phase84-gate — done (HASH)
+### phase-84/02-phase84-gate — done (a45f19a)
 - What exists: report docs/reports/2026-12-18-phase-84.md, 0.85.0, phase-85 step files (a smaller player; gate).
 - Next step will use: `runtimeSource` and `lean` in src/runtime.js, test/player.test.js, tools/touch-check.mjs, tools/player-cost.mjs. Left: none.
 
