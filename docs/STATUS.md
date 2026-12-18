@@ -149,7 +149,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-moon-phases](steps/phase-132/01-moon-phases.md) | done | 8a24d35 |
-| [02-phase132-gate](steps/phase-132/02-phase132-gate.md) | done | HASH |
+| [02-phase132-gate](steps/phase-132/02-phase132-gate.md) | done | 96f94ce |
 
 ## Phase 133 — Words that take turns
 
@@ -168,7 +168,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-132/02-phase132-gate — done (HASH)
+### phase-132/02-phase132-gate — done (96f94ce)
 - What exists: report docs/reports/2026-12-18-phase-132.md, 0.133.0, phase-133 step files (one line for words that take turns in a text; gate).
 - Next step will use: motionCss and the `count` case in src/compile.js (texts it makes), src/parse.js motion list, `### count` in docs/LANGUAGE.md, examples/moon-phases.reel. Left: none.
 
