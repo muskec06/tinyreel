@@ -111,7 +111,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-folder](steps/phase-94/01-voice-folder.md) | done | bb42044 |
-| [02-phase94-gate](steps/phase-94/02-phase94-gate.md) | done | HASH |
+| [02-phase94-gate](steps/phase-94/02-phase94-gate.md) | done | d6b9638 |
 
 ## Phase 95 — The MCP server under bad input
 
@@ -130,7 +130,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-94/02-phase94-gate — done (HASH)
+### phase-94/02-phase94-gate — done (d6b9638)
 - What exists: report docs/reports/2026-12-18-phase-94.md, 0.95.0, phase-95 step files (MCP fuzz; gate).
 - Next step will use: bin/tinyreel-mcp.js (`callTool`, `handle`, the stdio loop), tools/fuzz.mjs (seeded random), test/mcp.test.js. Left: none.
 
