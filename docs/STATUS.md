@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-101/02-phase101-gate](steps/phase-101/02-phase101-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+**Next step:** [phase-102/01-first-sound](steps/phase-102/01-first-sound.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101
 
 ## Phases
 
@@ -110,21 +110,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 98 | Damaged files | 2 | done |
 | 99 | The player for everyone | 2 | done |
 | 100 | The README runs as written | 2 | done |
-| 101 | Long videos | 2 | active |
-
-## Phase 100 — The README runs as written
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-readme-run](steps/phase-100/01-readme-run.md) | done | 968c551 |
-| [02-phase100-gate](steps/phase-100/02-phase100-gate.md) | done | 01465d2 |
+| 101 | Long videos | 2 | done |
+| 102 | Fast first sound | 2 | active |
 
 ## Phase 101 — Long videos
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-long-check](steps/phase-101/01-long-check.md) | done | a56ac7a |
-| [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | pending | |
+| [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | done | HASH |
+
+## Phase 102 — Fast first sound
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-first-sound](steps/phase-102/01-first-sound.md) | pending | |
+| [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -136,6 +137,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-101/02-phase101-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-101.md, 0.102.0, phase-102 step files (sound within 0.5 s at any length; gate).
+- Next step will use: src/runtime.js decodeLater (worker), src/codeaudio.js decodeModel (per-track seed, peak scaling at the end), tools/long-check.mjs. Left: none.
+
 ### phase-101/01-long-check — done (a56ac7a)
 - What exists: tools/long-check.mjs (exports longScene), bench/LONG.md: 1/3/5/10 min = 1.2/3.7/6.2/12.4 MB, build 0.7–5.8 s, click to sound 0.4–2.1 s, longest task ≤ 78 ms (was 2.2 s at 10 min). 5 min runs in check.sh.
 - Player: decodeLater() sends ac.outerHTML to a Blob worker (tiny tag parser + domToModel + decodeModel); AudioContext made in the click; a stop/play token guards the await; fallback: decode on the page. decode() stays sync for tools. D-091.
@@ -145,9 +150,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-100/02-phase100-gate — done (01465d2)
 - What exists: report docs/reports/2026-12-18-phase-100.md, 0.101.0; readme-run now copies the working tree (catches a broken README command before the commit); phase-101 step files (long videos: build, size, click-to-sound, main-thread blocks; gate).
 - Next step will use: tools/start-time.mjs (click-to-sound timing), src/runtime.js decode(), src/codeaudio.js decodeModel. Left: none.
-
-### phase-100/01-readme-run — done (968c551)
-- What exists: tools/readme-run.mjs (about 30 s, in check.sh with Chromium), bench/README-RUN.md: 14 commands from README.md and docs/SOUND.md run in a fresh local clone, all pass (incl. render to MP4); 7 skipped with reasons; 102 relative links and anchors, none broken.
-- Nothing to fix: the docs were right. The link check was tested with a missing file and a missing heading (both caught).
-- Decision: D-090 (a clone, not the package: the README addresses a clone; pack-check covers the package).
-- Next step will use: the phase-100 gate. Open: none. Left: nothing.
