@@ -116,7 +116,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-voice-folder](steps/phase-94/01-voice-folder.md) | done | HASH |
+| [01-voice-folder](steps/phase-94/01-voice-folder.md) | done | bb42044 |
 | [02-phase94-gate](steps/phase-94/02-phase94-gate.md) | pending | |
 
 ## Tried and rejected
@@ -129,7 +129,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-94/01-voice-folder — done (HASH)
+### phase-94/01-voice-folder — done (bb42044)
 - What exists: src/node.js `voicesDir`, `findVoice`; `selectVoice` uses a voices-folder model when TINYREEL_PIPER_MODEL is unset (en_US first, .onnx needs its .json) and returns `model` and `why`; `tinyreel voice` prints them.
 - Checked with the real ljspeech model in a temp TINYREEL_VOICES: `voice: piper`, a build used it. Tests in test/voice.test.js (fake files, no model).
 - Docs: README Piper block (download into ~/.local/share/tinyreel/voices), AGENTS.md set-up line. Nothing downloads.
