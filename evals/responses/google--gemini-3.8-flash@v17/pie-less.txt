@@ -1,0 +1,31 @@
+```reel
+reel 640x360 6.5s bg=#0b132b poster=3.5 sub=words
+
+text title 320,80 "Global Freshwater Consumption" size=22 weight=bold anchor=middle fill=#f8fafc
+text subtitle 320,108 "Where does the world's freshwater go?" size=14 anchor=middle fill=#94a3b8
+
+rect track 120,154 400x36 r=18 fill=#1e293b stroke=#334155 width=2
+rect fill 120,154 280x36 r=18 fill=#38bdf8
+rect rest 400,154 120x36 r=18 fill=#475569 op=0.4
+
+text pct 260,230 "0%" size=44 weight=bold anchor=middle fill=#38bdf8
+text label 260,262 "Agriculture & Farming" size=15 weight=bold anchor=middle fill=#e2e8f0
+
+text rest-pct 460,230 "30%" size=22 weight=bold anchor=middle fill=#64748b
+text rest-lbl 460,256 "Industry & Cities" size=13 anchor=middle fill=#64748b
+
+fade title,subtitle 0s..0.6s
+move title,subtitle 0s..0.6s from=0,-12
+
+fade track 0.4s..0.8s
+scale fill 0.8s..3.6s 0..1 axis=x origin=120,172 ease=out
+count pct 0.8s..3.6s 0..70
+fade pct,label 0.8s..1.2s
+
+fade rest,rest-pct,rest-lbl 3.8s..4.4s
+move rest-pct,rest-lbl 3.8s..4.4s from=0,10
+
+sfx 0.8s whoosh
+say 0.5s "Roughly seventy percent of all freshwater drawn worldwide is used for agriculture."
+sfx 3.6s chime
+```

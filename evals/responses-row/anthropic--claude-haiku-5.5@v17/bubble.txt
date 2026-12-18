@@ -1,0 +1,42 @@
+```
+reel 640x360 10s bg=#0e1726 audio=speech sub=words
+
+text title 320,70 "One bubble pass" size=22 anchor=middle
+
+row r 140,150 360x60 labels=5,3,8,1,9,2
+rect hl 136,146 124x68 r=8 stroke=#f5c542 width=3 fill=none
+
+fade title 0s..0.5s
+fade r 0s..0.5s
+fade hl 0.5s..0.8s
+
+# Pair 1-2: 5 and 3 swap
+move r-1 1.5s..2.3s from=0,0 to=60,0
+move r-2 1.5s..2.3s from=0,0 to=-60,0
+
+# Pair 2-3: 5 and 8 stay
+move hl 2.6s..3.2s from=0,0 to=60,0
+
+# Pair 3-4: 8 and 1 swap
+move hl 3.4s..4.0s from=60,0 to=120,0
+move r-3 4.2s..5.0s from=0,0 to=60,0
+move r-4 4.2s..5.0s from=0,0 to=-60,0
+
+# Pair 4-5: 8 and 9 stay
+move hl 5.2s..5.8s from=120,0 to=180,0
+
+# Pair 5-6: 9 and 2 swap
+move hl 6.0s..6.6s from=180,0 to=240,0
+move r-5 6.8s..7.6s from=0,0 to=60,0
+move r-6 6.8s..7.6s from=0,0 to=-60,0
+
+fade hl 8.2s..8.6s 0
+
+say 0.5s "One bubble pass. Compare neighbours."
+say +0.3s "Five and three: swap."
+say +0.3s "Five and eight: fine."
+say +0.3s "Eight and one: swap."
+say +0.3s "Eight and nine: fine."
+say +0.3s "Nine and two: swap."
+say +0.3s "The largest value, nine, is now at the end."
+```

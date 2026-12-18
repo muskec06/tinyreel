@@ -1,0 +1,44 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=speech
+text title 320,65 "A request’s round trip" size=30 weight=700 anchor=middle fill=#f1f5ff
+line link1 151,162 277,162 stroke=#374863 width=3 cap=round
+line link2 363,162 489,162 stroke=#374863 width=3 cap=round
+rect userCard 65,122 86x80 r=18 fill=#1c2a42
+rect serverCard 277,122 86x80 r=18 fill=#1c2a42
+rect databaseCard 489,122 86x80 r=18 fill=#1c2a42
+icon userIcon 108,162 user size=40 stroke=#c5d7ff
+icon serverIcon 320,162 server size=40 stroke=#c5d7ff
+icon databaseIcon 532,162 database size=40 stroke=#c5d7ff
+text userLabel 108,231 "User" size=18 anchor=middle fill=#c2cfe5
+text serverLabel 320,231 "Server" size=18 anchor=middle fill=#c2cfe5
+text databaseLabel 532,231 "Database" size=18 anchor=middle fill=#c2cfe5
+fade title 0s..0.35s
+fade userCard,serverCard,databaseCard,userIcon,serverIcon,databaseIcon,userLabel,serverLabel,databaseLabel,link1,link2 0s..0.35s
+circle request 158,162 6 fill=#6ce4ff
+circle query 370,162 6 fill=#6ce4ff
+circle result 482,162 6 fill=#8cf2bc
+circle reply 270,162 6 fill=#8cf2bc
+text requestLabel 214,142 "Request" size=14 anchor=middle fill=#6ce4ff
+text queryLabel 426,142 "Query" size=14 anchor=middle fill=#6ce4ff
+text resultLabel 426,142 "Data" size=14 anchor=middle fill=#8cf2bc
+text replyLabel 214,142 "Response" size=14 anchor=middle fill=#8cf2bc
+hide request,requestLabel 0s
+hide query,queryLabel 0s
+hide result,resultLabel 0s
+hide reply,replyLabel 0s
+show request,requestLabel 0.55s
+move request 0.55s..2.35s from=0,0 to=112,0 ease=inout
+hide request,requestLabel 2.35s
+show query,queryLabel 2.55s
+move query 2.55s..4.35s from=0,0 to=112,0 ease=inout
+hide query,queryLabel 4.35s
+show result,resultLabel 4.6s
+move result 4.6s..6s from=0,0 to=-112,0 ease=inout
+hide result,resultLabel 6s
+show reply,replyLabel 6.15s
+move reply 6.15s..7.55s from=0,0 to=-112,0 ease=inout
+hide reply,replyLabel 7.55s
+color userCard 7.55s..7.75s #1c2a42>#245446
+say 0.45s "The user sends a request."
+say 2.5s "The server queries the database."
+say 4.55s "The database returns the data."
+say 6.15s "The server replies."

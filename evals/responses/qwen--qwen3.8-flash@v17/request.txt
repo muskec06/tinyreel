@@ -1,0 +1,54 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+line l1 110,180 210,180 stroke=#24324f width=3
+line l2 270,180 370,180 stroke=#24324f width=3
+
+icon user 80,180 user size=56 stroke=#93c5fd
+text ul 80,240 "User" size=16 anchor=middle fill=#93c5fd
+icon server 240,180 server size=64 stroke=#fbbf24
+text sl 240,240 "Server" size=16 anchor=middle fill=#fbbf24
+icon db 400,180 database size=64 stroke=#a78bfa
+text dl 400,240 "Database" size=16 anchor=middle fill=#a78bfa
+
+circle dot 80,180 8 fill=#60a5fa
+
+move user 0s..0.5s from=0,20 ease=out
+fade user 0s..0.5s
+move ul 0.1s..0.6s from=0,20 ease=out
+fade ul 0.1s..0.6s
+move server 0.2s..0.7s from=0,20 ease=out
+fade server 0.2s..0.7s
+move sl 0.3s..0.8s from=0,20 ease=out
+fade sl 0.3s..0.8s
+move db 0.4s..0.9s from=0,20 ease=out
+fade db 0.4s..0.9s
+move dl 0.5s..1.0s from=0,20 ease=out
+fade dl 0.5s..1.0s
+fade l1 0.6s..1.1s
+fade l2 0.8s..1.3s
+fade dot 0.7s..1.0s
+
+move dot 0.9s..1.8s from=0,0 to=160,0 ease=inout
+pulse server 1.6s..2.2s period=0.3
+say 0.4s "User sends request."
+say 1.8s "Server receives it."
+move dot 2.0s..3.0s from=160,0 to=320,0 ease=inout
+pulse db 2.8s..3.6s period=0.3
+say 3.0s "Server queries database."
+move dot 3.2s..4.2s from=320,0 to=160,0 ease=inout
+color dot 4.1s..4.3s #60a5fa>#34d399
+pulse server 4.0s..4.4s period=0.2
+say 4.2s "Database returns data."
+move dot 4.5s..5.5s from=160,0 to=0,0 ease=inout
+pulse user 5.3s..6.0s period=0.3
+say 5.4s "Response goes back."
+fade dot 6.5s..7.2s 0
+
+sfx 0.9s pop vol=0.4
+sfx 1.8s chime vol=0.4
+sfx 2.0s whoosh vol=0.3
+sfx 3.0s beep vol=0.4
+sfx 3.2s whoosh vol=0.3
+sfx 4.2s success vol=0.4
+sfx 4.5s whoosh vol=0.3
+sfx 5.4s chime vol=0.4

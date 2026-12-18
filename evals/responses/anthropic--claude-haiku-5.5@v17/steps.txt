@@ -1,0 +1,28 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+rect c1 40,80 180x150 r=12 fill=#1d2b4a
+text n1 130,140 "1" size=40 weight=bold anchor=middle fill=#5ad1ff in=c1
+text h1 130,185 "Sign up" size=18 weight=bold anchor=middle fill=#ffffff in=c1
+text s1 130,212 "Create a free account" size=12 anchor=middle fill=#9fb3d1 in=c1
+fade c1 0.5s..1s
+move c1 0.5s..1s from=0,20
+
+rect c2 230,80 180x150 r=12 fill=#1d2b4a
+text n2 320,140 "2" size=40 weight=bold anchor=middle fill=#5ad1ff in=c2
+text h2 320,185 "Add projects" size=18 weight=bold anchor=middle fill=#ffffff in=c2
+text s2 320,212 "Organize your work" size=12 anchor=middle fill=#9fb3d1 in=c2
+fade c2 2.5s..3s
+move c2 2.5s..3s from=0,20
+
+rect c3 420,80 180x150 r=12 fill=#1d2b4a
+text n3 510,140 "3" size=40 weight=bold anchor=middle fill=#5ad1ff in=c3
+text h3 510,185 "Invite team" size=18 weight=bold anchor=middle fill=#ffffff in=c3
+text s3 510,212 "Work together" size=12 anchor=middle fill=#9fb3d1 in=c3
+fade c3 4.5s..5s
+move c3 4.5s..5s from=0,20
+
+say 0.6s "Step one. Create a free account."
+say 2.6s "Step two. Add your projects."
+say 4.6s "Step three. Invite your team."
+```

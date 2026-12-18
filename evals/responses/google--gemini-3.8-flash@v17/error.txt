@@ -1,0 +1,37 @@
+```reel
+reel 640x360 5s bg=#0b1120 poster=2
+
+# Container Card
+rect card 180,60 280x210 r=14 fill=#131c31 stroke=#1e293b width=1.5
+icon lock 320,100 lock size=28 stroke=#64748b width=1.8
+text lbl 200,135 "PASSWORD" size=11 weight=700 fill=#64748b
+
+# Input Field & Value
+rect input 200,146 240x42 r=8 fill=#0b1120 stroke=#334155 width=1.5
+text dots 214,173 "••••••••••••" size=18 fill=#e2e8f0
+
+# Error Notice
+icon err-icon 210,210 x size=14 stroke=#ef4444 width=2 op=0
+text err-msg 224,214 "Incorrect password" size=12 weight=600 fill=#ef4444 op=0
+
+# Entrance
+fade card,lock,lbl,input,dots 0s..0.5s
+move card,lock,lbl,input,dots 0s..0.5s from=0,16 ease=out
+
+# Shake & Error Transition
+sfx 1.1s error
+color input 1.1s..1.3s #334155>#ef4444 prop=stroke
+color input 1.1s..1.3s #0b1120>#2b1115 prop=fill
+color dots 1.1s..1.3s #e2e8f0>#fca5a5
+
+fade err-icon,err-msg 1.1s..1.3s 0..1
+move err-icon,err-msg 1.1s..1.3s from=0,-4 ease=out
+
+move input,dots 1.1s..1.18s to=-10,0
+move input,dots 1.18s..1.26s from=-10,0 to=10,0
+move input,dots 1.26s..1.34s from=10,0 to=-7,0
+move input,dots 1.34s..1.42s from=-7,0 to=7,0
+move input,dots 1.42s..1.5s from=7,0 to=0,0
+
+say 1.5s "Check your password."
+```

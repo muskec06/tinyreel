@@ -1,0 +1,70 @@
+```reel
+640x360 11s bg=#0b1329 poster=3 sub=words
+
+# Circuit wires
+path wire "M150 140 L150 95 Q150 85 160 85 L440 85 Q450 85 450 95 L450 140 M450 220 L450 265 Q450 275 440 275 L160 275 Q150 275 150 265 L150 220" fill=none stroke=#334155 width=4 cap=round
+draw wire 0s..1.2s
+
+# Battery (Voltage source V)
+rect bat_body 132,145 36x70 r=6 fill=#1e293b stroke=#38bdf8 width=2
+rect bat_cap 142,137 16x8 r=2 fill=#38bdf8
+text bat_plus 150,163 "+" size=16 weight=bold fill=#38bdf8 anchor=middle
+text bat_lbl 150,185 "V" size=20 weight=bold fill=#38bdf8 anchor=middle
+text bat_sub 150,203 "Voltage" size=10 fill=#94a3b8 anchor=middle
+fade bat_body,bat_cap,bat_plus,bat_lbl,bat_sub 0.3s..0.8s
+scale bat_body,bat_cap,bat_plus,bat_lbl,bat_sub 0.3s..0.8s 0..1 ease=back
+
+# Resistor (Resistance R)
+rect res_body 430,145 40x70 r=4 fill=#1e293b stroke=#f43f5e width=2
+path res_zigzag "M450 152 L442 160 L458 170 L442 180 L458 190 L442 200 L450 208" fill=none stroke=#f43f5e width=3 cap=round join=round
+text res_lbl 450,185 "R" size=20 weight=bold fill=#f43f5e anchor=middle
+text res_sub 450,230 "Resistor" size=11 fill=#f43f5e anchor=middle
+fade res_body,res_zigzag,res_lbl,res_sub 0.6s..1.1s
+scale res_body,res_zigzag,res_lbl,res_sub 0.6s..1.1s 0..1 ease=back
+
+# Current arrow and label (I)
+path arrow_i "M285 73 L315 73 M310 68 L318 73 L310 78" fill=none stroke=#fbbf24 width=2.5 cap=round join=round
+text lbl_i 300,62 "Current (I)" size=13 weight=bold fill=#fbbf24 anchor=middle
+fade arrow_i,lbl_i 3s..3.5s
+
+# Flowing charge dots (Current)
+circle dot1 190,85 5 fill=#fbbf24
+circle dot2 270,85 5 fill=#fbbf24
+circle dot3 350,85 5 fill=#fbbf24
+circle dot4 410,85 5 fill=#fbbf24
+circle dot5 410,275 5 fill=#fbbf24
+circle dot6 330,275 5 fill=#fbbf24
+circle dot7 250,275 5 fill=#fbbf24
+circle dot8 190,275 5 fill=#fbbf24
+fade dot1,dot2,dot3,dot4,dot5,dot6,dot7,dot8 3.2s..3.8s
+
+# Charge movement
+move dot1 3.5s..10.5s to=120,0 ease=linear
+move dot2 3.5s..10.5s to=120,0 ease=linear
+move dot3 3.5s..10.5s to=80,0 ease=linear
+move dot4 3.5s..10.5s to=40,50 ease=linear
+move dot5 3.5s..10.5s to=-120,0 ease=linear
+move dot6 3.5s..10.5s to=-120,0 ease=linear
+move dot7 3.5s..10.5s to=-100,0 ease=linear
+move dot8 3.5s..10.5s to=-40,-50 ease=linear
+
+# Formula board at center
+rect board 210,140 180x80 r=12 fill=#0f172a stroke=#334155 width=1.5
+text eq_v 245,188 "V" size=30 weight=bold fill=#38bdf8 anchor=middle in=board
+text eq_eq 275,188 "=" size=24 fill=#94a3b8 anchor=middle in=board
+text eq_i 305,188 "I" size=30 weight=bold fill=#fbbf24 anchor=middle in=board
+text eq_mul 332,188 "×" size=22 fill=#94a3b8 anchor=middle in=board
+text eq_r 355,188 "R" size=30 weight=bold fill=#f43f5e anchor=middle in=board
+text law_title 300,126 "OHM'S LAW" size=12 weight=bold fill=#64748b anchor=middle
+fade board,eq_v,eq_eq,eq_i,eq_mul,eq_r,law_title 1.2s..1.8s
+scale board,eq_v,eq_eq,eq_i,eq_mul,eq_r 1.2s..1.8s 0.8..1 ease=back
+
+# Sound effects & Narration
+sfx 0.3s click
+sfx 1.2s chime
+say 0.5s "Ohm's law defines the relationship between voltage, current, and resistance."
+say +0.3s "The battery provides voltage V, which pushes electric charge through the wire as current I."
+sfx 7.2s pop
+pulse res_body 7.2s..10s period=1.2
+say +0.3s "The resistor R resists that flow, giving the fundamental equation: V equals I times R."
+```

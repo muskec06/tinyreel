@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+text l1 60,110 "x = 4" size=20 font=mono
+text l2 60,150 "y = x * 3" size=20 font=mono
+text l3 60,190 "print(y)" size=20 font=mono
+type l1 0.5s..1.5s cursor
+type l2 1.8s..3s cursor
+type l3 3.3s..4.5s cursor
+text out 60,250 "12" size=28 font=mono fill=#7ee787
+fade out 5s..5.5s
+say 5s "This code sets x to four, multiplies it by three, and prints twelve."
+```

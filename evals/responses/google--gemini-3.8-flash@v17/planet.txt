@@ -1,0 +1,31 @@
+```reel
+reel 640x360 8s bg=#070b14 poster=4 audio=music
+
+# Distant stars
+circle s1 110,75 1.5 fill=#ffffff op=0.35
+circle s2 520,65 2 fill=#ffffff op=0.5
+circle s3 160,285 1.5 fill=#ffffff op=0.3
+circle s4 495,270 1.5 fill=#ffffff op=0.45
+circle s5 75,190 2 fill=#ffffff op=0.3
+circle s6 575,185 1.2 fill=#ffffff op=0.25
+pulse s2 1s..7s period=2.2
+
+# Orbit path
+circle orbit 320,180 110 fill=none stroke=#ffffff op=0.1 dash=4,6
+
+# Sun with corona glow
+circle glow2 320,180 50 fill=#f59e0b op=0.12
+circle glow1 320,180 36 fill=#fbbf24 op=0.25
+circle sun 320,180 22 fill=#fef08a
+pulse glow2 0s..8s period=2.5
+
+# Orbiting system
+circle arm 320,180 110 fill=none stroke=none
+circle planet 430,180 8 fill=#38bdf8 in=arm
+circle moon 444,180 2.5 fill=#cbd5e1 in=arm
+spin arm 0s..8s 360 ease=linear
+
+# Soft ambient music notes
+notes 0.4s C4,E4,G4,B4,C5,G4,E4,C4 0.45 wave=sine vol=0.45
+notes 4.0s F4,A4,C5,E5,D5,A4,F4,C4 0.45 wave=sine vol=0.4
+```

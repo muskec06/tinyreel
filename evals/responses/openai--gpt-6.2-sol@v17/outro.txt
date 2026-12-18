@@ -1,0 +1,10 @@
+reel 640x360 5s bg=#101827 poster=3
+text thanks 320,132 "Thanks for watching" size=42 weight=bold anchor=middle fill=#f8fafc
+fade thanks 0s..0.4s 0..1
+move thanks 0s..0.4s from=0,12 ease=out
+rect button 214,180 212x58 r=29 fill=#dc2626
+text label 320,217 "Subscribe" size=23 weight=bold anchor=middle fill=#ffffff in=button
+fade button 1.8s..2s 0..1
+move button 1.8s..2.5s from=0,48 to=0,0 ease=back
+say 0.35s "Thanks for watching." nosub
+sfx 1.8s whoosh vol=0.65

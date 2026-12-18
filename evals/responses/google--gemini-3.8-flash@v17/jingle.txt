@@ -1,0 +1,48 @@
+```reel
+reel 640x360 4s bg=#090d16 audio=music poster=2.8
+
+# Ascending melody notes
+notes 0.4s C4,E4,G4,B4 0.4 wave=bell
+notes 2.1s C5+E5+G5+C6 1.4 wave=bell
+sfx 2.2s success
+
+# Ascending chime bars
+rect b1 264,145 16x45 r=8 fill=#38bdf8 op=0
+rect b2 296,125 16x65 r=8 fill=#818cf8 op=0
+rect b3 328,105 16x85 r=8 fill=#c084fc op=0
+rect b4 360,85 16x105 r=8 fill=#f472b6 op=0
+
+fade b1 0.4s..0.6s 0..1
+scale b1 0.4s..0.7s 0..1 axis=y origin=272,190 ease=back
+
+fade b2 0.8s..1.0s 0..1
+scale b2 0.8s..1.1s 0..1 axis=y origin=304,190 ease=back
+
+fade b3 1.2s..1.4s 0..1
+scale b3 1.2s..1.5s 0..1 axis=y origin=336,190 ease=back
+
+fade b4 1.6s..1.8s 0..1
+scale b4 1.6s..1.9s 0..1 axis=y origin=368,190 ease=back
+
+fade b1,b2,b3,b4 1.9s..2.2s 1..0
+
+# Final resolution badge & checkmark
+circle glow 320,148 80 fill=#22c55e op=0
+circle ring 320,148 46 fill=#0c231a stroke=#22c55e width=4 op=0
+path check "M298 148 L314 164 L344 132" fill=none stroke=#4ade80 width=5 cap=round join=round
+
+show glow 2.1s
+fade glow 2.1s..2.7s 0..0.2
+
+show ring 2.1s
+fade ring 2.1s..2.4s 0..1
+scale ring 2.1s..2.5s 0..1 ease=back
+
+show check 2.3s
+draw check 2.3s..2.9s ease=out
+
+# Resolution text
+text label 320,228 "All Done" size=20 weight=600 fill=#f8fafc anchor=middle op=0
+fade label 2.4s..2.8s 0..1
+move label 2.4s..2.8s from=0,10
+```

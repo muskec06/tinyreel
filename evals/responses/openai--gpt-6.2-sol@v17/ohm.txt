@@ -1,0 +1,44 @@
+reel 640x360 15s bg=#0e1726 poster=10 sub=words audio=speech
+text title 32,43 "Ohm’s law" size=28 weight=700 fill=#f4f7ff
+text formula 608,44 "V = I × R" size=32 weight=700 anchor=end fill=#7ce8ff
+fade formula 0.2s..0.7s
+move formula 0.2s..0.7s from=0,12 ease=out
+path wire "M160 160 L160 108 L465 108 L465 135 M465 213 L465 242 L160 242 L160 184" fill=none stroke=#8195b1 width=4 cap=round join=round
+line batteryTop 136,160 184,160 stroke=#ffd479 width=5 cap=round
+line batteryBottom 147,184 173,184 stroke=#ffd479 width=5 cap=round
+text plus 119,166 "+" size=21 fill=#ffd479
+text minus 119,191 "−" size=21 fill=#ffd479
+text batteryLabel 104,221 "Battery" size=16 anchor=end fill=#ffd479
+path resistor "M465 135 L454 144 L476 154 L454 164 L476 174 L454 184 L476 194 L465 203 L465 213" fill=none stroke=#ffae96 width=4 cap=round join=round
+text resistorLabel 489,181 "Resistor" size=16 fill=#ffae96
+text currentLabel 310,172 "Current (I)" size=21 weight=700 anchor=middle fill=#7ce8ff
+text currentHint 310,195 "Flow of electric charge" size=15 anchor=middle fill=#aebed3
+fade currentLabel,currentHint 5.8s..6.2s
+poly rightArrow "316,87 333,87 333,82 343,90 333,98 333,93 316,93" fill=#7ce8ff
+poly leftArrow "343,257 326,257 326,252 316,260 326,268 326,263 343,263" fill=#7ce8ff
+fade rightArrow,leftArrow 5.8s..6.2s
+circle dotA 180,108 5 fill=#7ce8ff
+circle dotB 180,108 5 fill=#7ce8ff
+circle dotC 445,242 5 fill=#7ce8ff
+circle dotD 445,242 5 fill=#7ce8ff
+circle dotE 180,108 5 fill=#7ce8ff
+circle dotF 445,242 5 fill=#7ce8ff
+move dotA 5.8s..9s from=0,0 to=265,0 ease=linear
+move dotB 7.4s..10.6s from=0,0 to=265,0 ease=linear
+move dotC 5.8s..9s from=0,0 to=-265,0 ease=linear
+move dotD 7.4s..10.6s from=0,0 to=-265,0 ease=linear
+move dotE 9s..12.2s from=0,0 to=265,0 ease=linear
+move dotF 9s..12.2s from=0,0 to=-265,0 ease=linear
+fade dotA,dotC 5.8s..6s
+fade dotA,dotC 8.8s..9s 0
+fade dotB,dotD 7.4s..7.6s
+fade dotB,dotD 10.4s..10.6s 0
+fade dotE,dotF 9s..9.2s
+fade dotE,dotF 12s..12.2s 0
+text example 320,305 "I = V ÷ R = 6 V ÷ 3 Ω = 2 A" size=24 weight=700 anchor=middle fill=#f4f7ff
+fade example 10.7s..11.1s
+move example 10.7s..11.1s from=0,10 ease=out
+say 0.3s "Voltage equals current times resistance."
+say 2.5s "The battery provides voltage. The resistor opposes the flow of charge."
+say 6.7s "The dots show conventional current, from plus to minus around the circuit."
+say 10.8s "Divide six volts by three ohms to get two amps."

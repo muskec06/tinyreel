@@ -1,0 +1,59 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=4 sub=dark,words audio=speech
+
+# Connecting lines
+line wire1 140,160 280,160 stroke=#1e293b width=3 cap=round
+line wire2 360,160 500,160 stroke=#1e293b width=3 cap=round
+
+# Nodes background cards
+rect card_user 70,110 80x100 r=12 fill=#111c33 stroke=#1e293b width=1.5
+rect card_server 280,110 80x100 r=12 fill=#111c33 stroke=#1e293b width=1.5
+rect card_db 490,110 80x100 r=12 fill=#111c33 stroke=#1e293b width=1.5
+
+# Icons
+icon u_icon 110,150 user size=36 stroke=#38bdf8 width=2 in=card_user
+text u_lbl 110,195 "Client" size=12 weight=600 anchor=middle fill=#94a3b8 in=card_user
+
+icon s_icon 320,150 server size=36 stroke=#a855f7 width=2 in=card_server
+text s_lbl 320,195 "Server" size=12 weight=600 anchor=middle fill=#94a3b8 in=card_server
+
+icon d_icon 530,150 database size=36 stroke=#22c55e width=2 in=card_db
+text d_lbl 530,195 "Database" size=12 weight=600 anchor=middle fill=#94a3b8 in=card_db
+
+# Request packet (blue)
+circle pkt_req 110,160 8 fill=#38bdf8
+# Response packet (green)
+circle pkt_res 530,160 8 fill=#22c55e op=0
+
+# Entrance
+scale card_user,card_server,card_db 0s..0.5s 0..1 ease=back stagger=0.15
+fade card_user,card_server,card_db 0s..0.4s stagger=0.15
+draw wire1,wire2 0.3s..0.8s
+
+# Narration & Journey
+say 0.5s "A user sends a request to the application."
+sfx 0.8s whoosh
+fade pkt_req 0.8s..1s 0..1
+move pkt_req 1s..2s from=0,0 to=210,0 ease=inout
+color card_server 2s..2.3s #111c33>#1f1c3d
+
+say +0.3s "The server processes it and queries the database."
+sfx 2.4s click
+move pkt_req 2.4s..3.4s from=210,0 to=420,0 ease=inout
+color card_db 3.4s..3.7s #111c33>#142b22
+fade pkt_req 3.4s..3.6s 1..0
+
+say +0.4s "The database fetches the records..."
+sfx 4.3s pop
+fade pkt_res 4.2s..4.4s 0..1
+move pkt_res 4.4s..5.4s from=0,0 to=-210,0 ease=inout
+color card_db 4.5s..4.8s #142b22>#111c33
+
+say +0.2s "...and sends the response all the way back."
+sfx 5.5s whoosh
+move pkt_res 5.6s..6.6s from=-210,0 to=-420,0 ease=inout
+color card_server 5.7s..6.0s #1f1c3d>#111c33
+sfx 6.6s success
+color card_user 6.6s..6.9s #111c33>#0e2a47
+pulse u_icon 6.6s..7.6s period=0.5
+```

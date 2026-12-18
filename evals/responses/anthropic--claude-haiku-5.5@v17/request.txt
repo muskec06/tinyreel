@@ -1,0 +1,37 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+icon user 110,130 user size=60 stroke=#8fb8ff
+icon server 320,130 server size=60 stroke=#8fb8ff
+icon database 530,130 database size=60 stroke=#8fb8ff
+icon arr1 215,130 arrow-right size=28 stroke=#5b6f96
+icon arr2 425,130 arrow-right size=28 stroke=#5b6f96
+text l1 110,225 "User" size=18 anchor=middle fill=#e6edf7
+text l2 320,225 "Server" size=18 anchor=middle fill=#e6edf7
+text l3 530,225 "Database" size=18 anchor=middle fill=#e6edf7
+
+circle pk1 110,130 7 fill=#ffd166
+circle pk2 320,130 7 fill=#ffd166
+circle pk3 530,130 7 fill=#ffd166
+
+fade user,server,database 0s..0.5s stagger=0.3
+fade arr1,arr2 0.6s..1s
+fade l1,l2,l3 0.8s..1.2s
+
+fade pk1 0s..0.1s 0
+fade pk1 1.9s..2s 1
+move pk1 2s..3s from=0,0 to=210,0
+
+fade pk2 0s..0.1s 0
+fade pk2 3.4s..3.5s 1
+move pk2 3.5s..4.5s from=0,0 to=210,0
+
+fade pk3 0s..0.1s 0
+fade pk3 5.4s..5.5s 1
+move pk3 5.5s..7s from=0,0 to=-420,0
+
+say 0.4s "A user sends a request."
+say +0.3s "The server receives it."
+say +0.3s "It queries the database."
+say +0.3s "The answer returns to the user."
+```

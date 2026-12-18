@@ -1,0 +1,30 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=3 sub=words
+
+rect card 100,60 440x220 r=16 fill=#1e293b stroke=#334155 width=1
+icon icn 320,115 cloud size=44 stroke=#38bdf8 width=2
+icon chk 320,115 check size=44 stroke=#22c55e width=2.5 op=0
+
+text label 140,175 "Uploading..." size=16 weight=600 fill=#e2e8f0
+text pct 500,175 "0%" size=16 weight=700 fill=#38bdf8 anchor=end
+
+rect bar-bg 140,195 360x12 r=6 fill=#0f172a
+rect bar-fill 140,195 360x12 r=6 fill=#38bdf8
+
+fade card,icn,label,pct,bar-bg,bar-fill 0s..0.5s
+move card,icn,label,pct,bar-bg,bar-fill 0s..0.6s from=0,20 ease=out
+
+say 0.6s "Uploading your file, please wait."
+
+scale bar-fill 1s..6s 0..1 axis=x origin=140,201 ease=linear
+count pct 1s..6s 0..100
+
+hide icn 6s
+fade chk 6s..6.2s 0..1
+scale chk 6s..6.4s 0.4..1 ease=back
+color bar-fill 6s #38bdf8>#22c55e
+color pct 6s #38bdf8>#22c55e
+
+sfx 6s success
+say 6.1s "Upload complete!"
+```

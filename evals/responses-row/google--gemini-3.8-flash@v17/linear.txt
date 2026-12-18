@@ -1,0 +1,61 @@
+```reel
+reel 640x360 9.2s bg=#0b1120 poster=7 sub=words audio=speech
+
+text title 320,44 "LINEAR SEARCH" size=16 weight=bold fill=#94a3b8 anchor=middle font=mono
+rect target_box 260,66 120x30 r=6 fill=#1e293b stroke=#38bdf8 width=1.5
+text target_txt 320,86 "TARGET = 42" size=13 weight=bold fill=#38bdf8 anchor=middle font=mono
+
+fade title,target_box,target_txt 0.2s..0.6s
+
+row arr 80,136 480x54 labels=15,8,31,4,42,90,23,67 fill=#1e293b stroke=#334155 width=2
+fade arr 0.4s..0.8s
+move arr 0.4s..0.8s from=0,16
+
+text i0 110,210 "0" size=12 fill=#64748b anchor=middle font=mono
+text i1 170,210 "1" size=12 fill=#64748b anchor=middle font=mono
+text i2 230,210 "2" size=12 fill=#64748b anchor=middle font=mono
+text i3 290,210 "3" size=12 fill=#64748b anchor=middle font=mono
+text i4 350,210 "4" size=12 fill=#64748b anchor=middle font=mono
+text i5 410,210 "5" size=12 fill=#64748b anchor=middle font=mono
+text i6 470,210 "6" size=12 fill=#64748b anchor=middle font=mono
+text i7 530,210 "7" size=12 fill=#64748b anchor=middle font=mono
+fade i0,i1,i2,i3,i4,i5,i6,i7 0.6s..0.9s
+
+icon ptr 110,116 arrow-down size=22 stroke=#38bdf8 width=2.5
+fade ptr 2.8s..3.1s
+scale ptr 2.8s..3.1s 0..1 ease=back
+
+say 0.3s "To find 42, linear search inspects each element in order."
+
+color arr-1 3.3s #ef4444 prop=stroke
+sfx 3.3s pop
+
+move ptr 3.8s..4.0s to=60,0
+color arr-2 4.1s #ef4444 prop=stroke
+sfx 4.1s pop
+
+move ptr 4.6s..4.8s to=120,0
+color arr-3 4.9s #ef4444 prop=stroke
+sfx 4.9s pop
+
+say 3.5s "Checking one by one..."
+
+move ptr 5.4s..5.6s to=180,0
+color arr-4 5.7s #ef4444 prop=stroke
+sfx 5.7s pop
+
+move ptr 6.2s..6.4s to=240,0
+color ptr 6.5s #22c55e prop=stroke
+color arr-5 6.5s #22c55e prop=stroke
+color arr-5 6.5s #166534
+color i4 6.5s #22c55e
+scale arr-5 6.5s..6.8s 1..1.12 ease=back
+sfx 6.5s chime
+
+rect badge 225,242 190x36 r=18 fill=#14532d stroke=#22c55e width=1.5
+text badge_txt 320,265 "MATCH FOUND: INDEX 4" size=12 weight=bold fill=#86efac anchor=middle font=mono
+fade badge,badge_txt 6.6s..6.9s
+scale badge,badge_txt 6.6s..6.9s 0.8..1 ease=back
+
+say 6.6s "Found it! Match confirmed at index four."
+```

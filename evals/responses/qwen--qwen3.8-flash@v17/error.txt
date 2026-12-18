@@ -1,0 +1,14 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=words
+rect card 170,140 300x80 r=14 fill=#1d2b4a stroke=#334155 width=2
+text err 320,180 "Invalid password" size=28 anchor=middle fill=#dfe7f3 in=card
+fade card 0s..0.4s
+move card 0s..0.4s from=0,20 to=0,0 ease=out
+move card 0.5s..0.55s from=0,0 to=-8,0 ease=linear
+move card 0.55s..0.60s from=-8,0 to=8,0 ease=linear
+move card 0.60s..0.65s from=8,0 to=-6,0 ease=linear
+move card 0.65s..0.70s from=-6,0 to=6,0 ease=linear
+move card 0.70s..0.75s from=6,0 to=-3,0 ease=linear
+move card 0.75s..0.80s from=-3,0 to=0,0 ease=linear
+color err 1.0s..1.5s #dfe7f3>#ff5555
+color card 1.0s..1.5s #334155>#ff5555 prop=stroke
+say 1.2s "Check your password."

@@ -1,0 +1,49 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 langs=tr,de poster=2 sub=words audio=speech
+
+text title 320,38 "Welcome" tr="Hoş Geldiniz" de="Willkommen" size=22 weight=bold anchor=middle fill=#f8fafc
+text desc 320,58 "Greetings in three languages" tr="Üç dilde selamlama" de="Grüße in drei Sprachen" size=13 anchor=middle fill=#64748b
+move title,desc 0s..0.6s from=0,-20 ease=out
+fade title,desc 0s..0.5s
+
+# English card
+rect c1 100,75 440x58 r=12 fill=#111c33 stroke=#1e293b width=1.5
+rect b1 114,87 40x34 r=8 fill=#2563eb
+text tag1 134,109 "EN" size=13 weight=bold anchor=middle fill=#ffffff
+text hi1 170,102 "Hello, welcome!" size=17 weight=bold fill=#f8fafc
+text sub1 170,121 "English" size=11 fill=#94a3b8
+
+move c1,b1,tag1,hi1,sub1 0.4s..0.85s from=-30,0 ease=out
+fade c1,b1,tag1,hi1,sub1 0.4s..0.7s
+color c1 0.8s..1.2s #1e293b>#3b82f6 prop=stroke
+sfx 0.4s pop
+
+# Turkish card
+rect c2 100,143 440x58 r=12 fill=#111c33 stroke=#1e293b width=1.5
+rect b2 114,155 40x34 r=8 fill=#dc2626
+text tag2 134,177 "TR" size=13 weight=bold anchor=middle fill=#ffffff
+text hi2 170,170 "Merhaba, hoş geldiniz!" size=17 weight=bold fill=#f8fafc
+text sub2 170,189 "Türkçe" size=11 fill=#94a3b8
+
+move c2,b2,tag2,hi2,sub2 1.0s..1.45s from=-30,0 ease=out
+fade c2,b2,tag2,hi2,sub2 1.0s..1.3s
+color c2 1.4s..1.8s #1e293b>#ef4444 prop=stroke
+sfx 1.0s pop
+
+# German card
+rect c3 100,211 440x58 r=12 fill=#111c33 stroke=#1e293b width=1.5
+rect b3 114,223 40x34 r=8 fill=#d97706
+text tag3 134,245 "DE" size=13 weight=bold anchor=middle fill=#ffffff
+text hi3 170,238 "Hallo, willkommen!" size=17 weight=bold fill=#f8fafc
+text sub3 170,257 "Deutsch" size=11 fill=#94a3b8
+
+move c3,b3,tag3,hi3,sub3 1.6s..2.05s from=-30,0 ease=out
+fade c3,b3,tag3,hi3,sub3 1.6s..1.9s
+color c3 2.0s..2.4s #1e293b>#f59e0b prop=stroke
+sfx 1.6s pop
+sfx 2.4s chime
+
+# Speech audio with localized translations
+say 0.6s "Hello, welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo, willkommen!"
+say +0.4s "A warm greeting in English, Turkish, and German." tr="İngilizce, Türkçe ve Almanca sıcak bir karşılama." de="Ein herzlicher Gruß auf Englisch, Türkisch und Deutsch."
+```

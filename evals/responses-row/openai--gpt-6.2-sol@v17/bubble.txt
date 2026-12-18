@@ -1,0 +1,83 @@
+reel 640x360 10.5s bg=#0e1726 poster=8.6 sub=dark,words audio=speech
+text title 320,53 "Bubble sort: one pass" size=32 weight=700 anchor=middle fill=#f1f5f9
+text direction 320,81 "SCAN LEFT TO RIGHT" size=13 weight=700 anchor=middle fill=#93abc5
+
+rect slot1 56,144 78x70 r=12 fill=#18253a
+rect slot2 146,144 78x70 r=12 fill=#18253a
+rect slot3 236,144 78x70 r=12 fill=#18253a
+rect slot4 326,144 78x70 r=12 fill=#18253a
+rect slot5 416,144 78x70 r=12 fill=#18253a
+rect slot6 506,144 78x70 r=12 fill=#18253a
+
+rect pair1 51,139 178x80 r=16 fill=none stroke=#74e3fb width=2
+rect pair2 141,139 178x80 r=16 fill=none stroke=#74e3fb width=2
+rect pair3 231,139 178x80 r=16 fill=none stroke=#74e3fb width=2
+rect pair4 321,139 178x80 r=16 fill=none stroke=#74e3fb width=2
+rect pair5 411,139 178x80 r=16 fill=none stroke=#74e3fb width=2
+show pair1 0.4s
+hide pair1 2s
+show pair2 2s
+hide pair2 3.25s
+show pair3 3.25s
+hide pair3 4.5s
+show pair4 4.5s
+hide pair4 5.75s
+show pair5 5.75s
+hide pair5 7s
+
+rect three 56,144 78x70 r=12 fill=#263b56
+text n3 95,191 "3" size=34 weight=700 anchor=middle fill=#f1f5f9 in=three
+rect one 236,144 78x70 r=12 fill=#263b56
+text n1 275,191 "1" size=34 weight=700 anchor=middle fill=#f1f5f9 in=one
+rect five 326,144 78x70 r=12 fill=#263b56
+text n5 365,191 "5" size=34 weight=700 anchor=middle fill=#f1f5f9 in=five
+rect two 416,144 78x70 r=12 fill=#263b56
+text n2 455,191 "2" size=34 weight=700 anchor=middle fill=#f1f5f9 in=two
+rect four 506,144 78x70 r=12 fill=#263b56
+text n4 545,191 "4" size=34 weight=700 anchor=middle fill=#f1f5f9 in=four
+move one 2.65s..3.15s from=0,0 to=-90,0 ease=inout
+move five 3.9s..4.4s from=0,0 to=-90,0 ease=inout
+move two 5.15s..5.65s from=0,0 to=-90,0 ease=inout
+move four 6.4s..6.9s from=0,0 to=-90,0 ease=inout
+
+rect sixA 146,144 78x70 r=12 fill=#ffca70
+text n6a 185,191 "6" size=34 weight=700 anchor=middle fill=#222034 in=sixA
+rect sixB 236,144 78x70 r=12 fill=#ffca70
+text n6b 275,191 "6" size=34 weight=700 anchor=middle fill=#222034 in=sixB
+rect sixC 326,144 78x70 r=12 fill=#ffca70
+text n6c 365,191 "6" size=34 weight=700 anchor=middle fill=#222034 in=sixC
+rect sixD 416,144 78x70 r=12 fill=#ffca70
+text n6d 455,191 "6" size=34 weight=700 anchor=middle fill=#222034 in=sixD
+move sixA 2.45s..3.15s from=0,0 to=90,0 ease=inout
+hide sixA 3.25s
+show sixB 3.25s
+move sixB 3.7s..4.4s from=0,0 to=90,0 ease=inout
+hide sixB 4.5s
+show sixC 4.5s
+move sixC 4.95s..5.65s from=0,0 to=90,0 ease=inout
+hide sixC 5.75s
+show sixD 5.75s
+move sixD 6.2s..6.9s from=0,0 to=90,0 ease=inout
+color sixD 7s..7.35s #ffca70>#74e6ad
+
+text compare1 320,269 "3 < 6  ·  Keep" size=22 anchor=middle fill=#b9d3e9
+text compare2 320,269 "6 > 1  ·  Swap" size=22 anchor=middle fill=#ffca70
+text compare3 320,269 "6 > 5  ·  Swap" size=22 anchor=middle fill=#ffca70
+text compare4 320,269 "6 > 2  ·  Swap" size=22 anchor=middle fill=#ffca70
+text compare5 320,269 "6 > 4  ·  Swap" size=22 anchor=middle fill=#ffca70
+text done 320,269 "One pass done. Largest number in place." size=21 weight=700 anchor=middle fill=#74e6ad
+show compare1 0.4s
+hide compare1 2s
+show compare2 2s
+hide compare2 3.25s
+show compare3 3.25s
+hide compare3 4.5s
+show compare4 4.5s
+hide compare4 5.75s
+show compare5 5.75s
+hide compare5 7s
+fade done 7s..7.35s
+
+say 0.4s "Compare each pair of neighbors."
+say 2.45s "Swap if the left number is bigger."
+say 7.2s "Six ends up at the far right."

@@ -1,0 +1,11 @@
+reel 640x360 10s bg=#0e1726 poster=3 sub=words audio=speech
+rect term 40,40 560x260 r=12 fill=#111827 stroke=#334155 width=2
+text title 60,62 "Python" size=14 anchor=start fill=#94a3b8 in=term
+code py 60,86 "print('Hello')\nprint(2 + 3)\nprint('Hi')" size=18 fill=#e5e7eb in=term
+code out 60,186 "Hello\n5\nHi" size=18 fill=#4ade80 op=0 in=term
+move term 0s..0.8s from=0,20 ease=out
+fade term 0s..0.6s
+type py 1s..5s cursor
+sfx 5.1s success
+fade out 5.2s..6s 1
+say 6s "This code prints Hello, five, and Hi."

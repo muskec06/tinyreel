@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Tried and measured, not kept: a guide line saying a row's boxes move on their own (v17: 70 of 80 short answers clean against 75 for v16; bench/EVAL.md, evals/NOTES.md).
 
 ## 0.125.0 — 2026-12-18 (Today's guide, measured live)
 - The guide measured live with four models (v16): 75 of 80 short answers clean, against 74 for v13; the trimmed `say +0.3s` explanation is back (without it, v15: 68 of 80, more overlapping voices). bench/EVAL.md, evals/NOTES.md; three row briefs in evals/prompts-row.jsonl (`--set row`).

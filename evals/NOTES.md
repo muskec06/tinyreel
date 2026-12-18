@@ -168,3 +168,11 @@ Three briefs that ask for numbers in a row (evals/prompts-row.jsonl), the same f
 - Linear search (a fixed row and a marker): all four wrote `row`. Bubble sort and a queue (boxes that swap or leave):
   none did; they wrote each box as a `rect` and a `text` (7–12 rects), which moving `id-3` of a row would have saved.
 - 8 of the 11 answers are clean, 10 compile (Qwen's queue came back empty).
+
+## v17 (phase-125/01): a row's boxes move on their own
+The row line became "boxes `id-1`… (label inside); `move id-3` swaps one", paid for by `pulse`'s `min=0.2` and "One
+command per line." (1,297 tokens). Same four models and settings, $0.37 (short) and $0.13 (rows).
+- Rows: bubble sort and queue answers with `row` 2 of 8 (Haiku bubble, GPT queue; v16 0 of 7), but linear search 2 of
+  4 (v16 4 of 4). Three briefs a model is too few to call this a change.
+- Short briefs: 70 of 80 clean (Haiku 17, Gemini 16, GPT 19, Qwen 18), under the 72 it had to reach: back to v16's
+  guide (D-112).

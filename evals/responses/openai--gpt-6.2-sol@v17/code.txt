@@ -1,0 +1,10 @@
+reel 640x360 9s bg=#101827 poster=5 audio=speech
+text title 64,62 "A three-line Python program" size=26 weight=bold fill=#f1f5f9
+rect editor 64,88 512x146 r=14 fill=#1e293b
+code script 86,126 "apples = 3\npears = 2\nprint(apples + pears)" size=22 lh=1.5 fill=#bae6fd
+type script 0.3s..3.1s cursor
+rect output 64,248 512x54 r=12 fill=#17352f
+text label 86,282 "OUTPUT" size=14 weight=bold fill=#a7f3d0
+text result 173,283 "5" size=24 font=mono fill=#ecfdf5
+fade output,label,result 3.2s..3.5s
+say 3.6s "Python adds three and two, then prints five."

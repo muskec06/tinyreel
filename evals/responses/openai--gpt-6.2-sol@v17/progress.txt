@@ -1,0 +1,7 @@
+reel 640x360 5s bg=#0e1726 poster=5
+text label 120,159 "Uploading" size=28 weight=700 fill=#f8fafc
+text percent 520,159 "0%" size=28 weight=700 anchor=end font=mono fill=#5eead4
+rect track 120,184 400x16 r=8 fill=#26354a
+rect progress 120,184 400x16 r=8 fill=#5eead4
+scale progress 0s..5s 0..1 axis=x origin=120,192 ease=linear
+count percent 0s..5s 0..100 ease=linear

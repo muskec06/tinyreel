@@ -1,0 +1,18 @@
+reel 640x360 8s bg=#090f20 poster=2 audio=music
+circle star1 79,62 1.5 fill=#c6dcff op=0.7
+circle star2 150,247 1 fill=#c6dcff op=0.6
+circle star3 202,44 1 fill=#c6dcff op=0.5
+circle star4 457,57 1.5 fill=#c6dcff op=0.75
+circle star5 555,205 1 fill=#c6dcff op=0.6
+circle star6 498,277 1.5 fill=#c6dcff op=0.5
+circle star7 69,193 1 fill=#c6dcff op=0.5
+circle orbit 320,155 112 fill=none stroke=#50617e width=1 dash=2,6
+circle halo1 320,155 51 fill=#ffac45 op=0.08
+circle halo2 320,155 42 fill=#ffac45 op=0.15
+circle sun 320,155 31 fill=#ffc15b
+circle sunlit 312,147 20 fill=#ffdc8a op=0.8
+rect carrier 198,33 244x244 fill=none
+circle planet 432,155 10 fill=#77c7ed in=carrier
+circle glint 429,152 5 fill=#c7efff op=0.8 in=carrier
+spin carrier 0s..8s 360 ease=linear
+notes 0s C4+G4,E4,G4,-,D4+A4,F4,A4,-,E4+B4,G4,B4,-,C4+G4,E4,C5,- 0.5 wave=sine vol=0.2

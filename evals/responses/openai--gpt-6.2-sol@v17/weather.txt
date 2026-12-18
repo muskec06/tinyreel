@@ -1,0 +1,8 @@
+reel 640x360 4s bg=#101b2c poster=2 sub=dark,words audio=speech
+rect card 150,88 340x160 r=24 fill=#1e3049 stroke=#344d6a width=2
+circle badge 232,168 42 fill=#273e59 in=card
+icon cloud 232,168 cloud size=50 stroke=#c6e5ff width=3 in=card
+text temp 302,190 "18°C" size=56 weight=700 fill=#f4f9ff in=card
+move card 0s..0.6s from=0,18 ease=out
+fade card 0s..0.5s 0..1
+say 0.6s "Mild and cloudy today"

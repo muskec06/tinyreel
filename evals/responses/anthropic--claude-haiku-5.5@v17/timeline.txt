@@ -1,0 +1,33 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+
+line base 80,180 560,180 stroke=#3a4a6b width=3 cap=round
+draw base 0s..1s
+
+circle d1 120,180 10 fill=#7dd3fc
+circle d2 320,180 10 fill=#7dd3fc
+circle d3 520,180 10 fill=#7dd3fc
+scale d1 1s..1.4s 0..1 ease=back
+scale d2 2s..2.4s 0..1 ease=back
+scale d3 3s..3.4s 0..1 ease=back
+
+text y1 120,140 "2020" size=22 weight=bold anchor=middle
+text y2 320,140 "2022" size=22 weight=bold anchor=middle
+text y3 520,140 "2024" size=22 weight=bold anchor=middle
+fade y1 1s..1.5s
+fade y2 2s..2.5s
+fade y3 3s..3.5s
+move y1 1s..1.5s from=0,10
+move y2 2s..2.5s from=0,10
+move y3 3s..3.5s from=0,10
+
+text l1 120,218 "Founded" size=16 anchor=middle fill=#cbd5e1
+text l2 320,218 "Growth" size=16 anchor=middle fill=#cbd5e1
+text l3 520,218 "Expansion" size=16 anchor=middle fill=#cbd5e1
+fade l1 1.3s..1.8s
+fade l2 2.3s..2.8s
+fade l3 3.3s..3.8s
+move l1 1.3s..1.8s from=0,10
+move l2 2.3s..2.8s from=0,10
+move l3 3.3s..3.8s from=0,10
+```

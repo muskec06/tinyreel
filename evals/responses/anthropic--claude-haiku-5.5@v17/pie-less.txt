@@ -1,0 +1,17 @@
+```
+reel 640x360 8s bg=#0e1726 poster=8 audio=speech
+text title 60,90 "Where our water goes" size=24 weight=bold anchor=start fill=#ffffff
+fade title 0s..0.6s
+move title 0s..0.6s from=0,20
+rect track 60,160 520x40 r=20 fill=#1d2b4a
+fade track 0s..0.4s
+rect fill 60,160 364x40 r=20 fill=#3fb6a8
+scale fill 0.5s..3s 0..1 axis=x origin=60,180
+text pct 60,240 "70%" size=36 weight=bold anchor=start fill=#ffffff
+count pct 0.5s..3s 0..70
+fade pct 0.5s..1s
+text label 60,300 "Farming" size=18 anchor=start fill=#9fb3d1
+fade label 3s..3.6s
+say 0.5s "About seventy percent of the world's fresh water is used for farming."
+say +0.3s "Crops and livestock need far more water than anything else we do."
+```

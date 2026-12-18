@@ -1,0 +1,49 @@
+reel 640x360 7s bg=#0e1726 poster=3 sub=words audio=speech
+
+text title 320,60 "Bakery Queue" size=28 anchor=middle fill=#f8fafc
+move title 0s..0.8s from=0,-20
+fade title 0s..0.5s
+
+rect counter 35,150 70x100 r=10 fill=#7c2d12 stroke=#d97706 width=3
+text serve 70,200 "Counter" size=14 anchor=middle fill=#f8fafc
+
+rect t1 150,150 60x80 r=10 fill=#fbbf24 stroke=#78350f width=2
+text n1 180,190 "1" size=30 anchor=middle fill=#111827
+
+rect t2 230,150 60x80 r=10 fill=#fbbf24 stroke=#78350f width=2
+text n2 260,190 "2" size=30 anchor=middle fill=#111827
+
+rect t3 310,150 60x80 r=10 fill=#fbbf24 stroke=#78350f width=2
+text n3 340,190 "3" size=30 anchor=middle fill=#111827
+
+rect t4 390,150 60x80 r=10 fill=#fbbf24 stroke=#78350f width=2
+text n4 420,190 "4" size=30 anchor=middle fill=#111827
+
+rect t5 470,150 60x80 r=10 fill=#fbbf24 stroke=#78350f width=2
+text n5 500,190 "5" size=30 anchor=middle fill=#111827
+
+fade t1,n1,t2,n2,t3,n3,t4,n4,t5,n5 0.6s..1.6s stagger=0.1
+
+move t1 2.8s..3.8s to=-110,-10 ease=inout
+move n1 2.8s..3.8s to=-110,-10 ease=inout
+fade t1 3.3s..3.8s 0
+fade n1 3.3s..3.8s 0
+
+move t2 3.9s..4.9s to=-80,0 ease=inout
+move n2 3.9s..4.9s to=-80,0 ease=inout
+
+move t3 3.9s..4.9s to=-160,0 ease=inout
+move n3 3.9s..4.9s to=-160,0 ease=inout
+
+move t4 3.9s..4.9s to=-240,0 ease=inout
+move n4 3.9s..4.9s to=-240,0 ease=inout
+
+move t5 3.9s..4.9s to=-320,0 ease=inout
+move n5 3.9s..4.9s to=-320,0 ease=inout
+
+sfx 2.8 pop
+sfx 3.9 whoosh
+
+say 0.5s "Five tickets in a queue."
+say 2.8s "Ticket one is served."
+say 4.6s "The queue moves up."

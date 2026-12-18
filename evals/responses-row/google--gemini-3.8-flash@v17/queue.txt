@@ -1,0 +1,82 @@
+```reel
+# A bakery queue where ticket #41 is served and the line moves forward
+reel 640x360 6.5s bg=#1a120c poster=2
+
+# Bakery header & counter display
+text brand 320,44 "ARTISAN BAKERY" size=14 weight=bold fill=#c29b62 anchor=middle
+text queue_lbl 320,64 "ORDER QUEUE" size=11 fill=#7a634a anchor=middle
+
+rect counter 245,80 150x32 r=6 fill=#2a1d15 stroke=#c29b62 width=1.5
+text now1 320,101 "SERVING: #41" size=13 weight=bold fill=#f5c253 anchor=middle font=mono
+text now2 320,101 "SERVING: #42" size=13 weight=bold fill=#f5c253 anchor=middle font=mono op=0
+
+# Counter counter indicator line
+line counter_line 88,128 552,128 stroke=#342218 width=1
+
+# Ticket cards (width 80, height 110, gap 16, step 96)
+# Ticket 1 (serving)
+rect t1 88,144 80x110 r=8 fill=#fbf2e3 stroke=#e4d2be width=1.5
+text lbl1 128,168 "TICKET" size=10 weight=bold fill=#94755b anchor=middle
+text num1 128,210 "#41" size=26 weight=bold fill=#2b180d anchor=middle font=mono
+icon chk1 128,232 check size=16 stroke=#15803d width=2.5 op=0
+
+# Ticket 2
+rect t2 184,144 80x110 r=8 fill=#fbf2e3 stroke=#e4d2be width=1.5
+text lbl2 224,168 "TICKET" size=10 weight=bold fill=#94755b anchor=middle
+text num2 224,210 "#42" size=26 weight=bold fill=#2b180d anchor=middle font=mono
+
+# Ticket 3
+rect t3 280,144 80x110 r=8 fill=#fbf2e3 stroke=#e4d2be width=1.5
+text lbl3 320,168 "TICKET" size=10 weight=bold fill=#94755b anchor=middle
+text num3 320,210 "#43" size=26 weight=bold fill=#2b180d anchor=middle font=mono
+
+# Ticket 4
+rect t4 376,144 80x110 r=8 fill=#fbf2e3 stroke=#e4d2be width=1.5
+text lbl4 416,168 "TICKET" size=10 weight=bold fill=#94755b anchor=middle
+text num4 416,210 "#44" size=26 weight=bold fill=#2b180d anchor=middle font=mono
+
+# Ticket 5
+rect t5 472,144 80x110 r=8 fill=#fbf2e3 stroke=#e4d2be width=1.5
+text lbl5 512,168 "TICKET" size=10 weight=bold fill=#94755b anchor=middle
+text num5 512,210 "#45" size=26 weight=bold fill=#2b180d anchor=middle font=mono
+
+# Ticket 6 (joins the queue at the end)
+rect t6 472,144 80x110 r=8 fill=#fbf2e3 stroke=#e4d2be width=1.5 op=0
+text lbl6 512,168 "TICKET" size=10 weight=bold fill=#94755b anchor=middle op=0
+text num6 512,210 "#46" size=26 weight=bold fill=#2b180d anchor=middle font=mono op=0
+
+# Entrance animation for starting line
+fade t1,lbl1,num1,t2,lbl2,num2,t3,lbl3,num3,t4,lbl4,num4,t5,lbl5,num5 0s..0.5s
+move t1,lbl1,num1,t2,lbl2,num2,t3,lbl3,num3,t4,lbl4,num4,t5,lbl5,num5 0s..0.5s from=0,20 ease=out
+
+# Customer 41 is called
+say 0.8s "Now serving number forty-one!"
+sfx 1.1s chime
+color t1 1.1s..1.4s #dcfce7
+color t1 1.1s..1.4s #86efac prop=stroke
+fade chk1 1.1s..1.4s 1
+
+# Ticket 41 served and leaves counter
+sfx 2.4s whoosh
+move t1,lbl1,num1,chk1 2.3s..2.9s to=0,-120 ease=in
+fade t1,lbl1,num1,chk1 2.4s..2.9s 0
+
+# Next customer announced & queue steps forward
+say 3.2s "Next please, step right up."
+
+move t2,lbl2,num2 3.3s..4.0s to=-96,0 ease=inout
+move t3,lbl3,num3 3.3s..4.0s to=-96,0 ease=inout
+move t4,lbl4,num4 3.3s..4.0s to=-96,0 ease=inout
+move t5,lbl5,num5 3.3s..4.0s to=-96,0 ease=inout
+
+# New ticket #46 slides in behind #45
+fade t6,lbl6,num6 3.4s..3.9s 1
+move t6,lbl6,num6 3.3s..4.0s from=60,0 to=0,0 ease=inout
+
+# Display board updates to #42
+fade now1 3.8s..4.1s 0
+fade now2 4.1s..4.3s 1
+sfx 4.2s pop
+color t2 4.2s..4.5s #fef08a
+color t2 4.2s..4.5s #facc15 prop=stroke
+```

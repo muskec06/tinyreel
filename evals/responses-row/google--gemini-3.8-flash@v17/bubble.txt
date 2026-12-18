@@ -1,0 +1,84 @@
+```reel
+reel 640x360 12s bg=#0b1120 poster=2 sub=words
+
+text title 320,48 "BUBBLE SORT" size=18 weight=bold fill=#38bdf8 anchor=middle
+text subtitle 320,72 "Pass 1: Compare and swap adjacent pairs" size=13 fill=#94a3b8 anchor=middle
+line baseline 80,222 560,222 stroke=#1e293b width=2
+
+# Six elements: 5, 1, 4, 2, 8, 3
+rect c5 100,130 60x70 r=12 fill=#1e293b stroke=#334155 width=2
+text t5 130,173 "5" size=26 weight=bold fill=#f1f5f9 anchor=middle
+
+rect c1 176,130 60x70 r=12 fill=#1e293b stroke=#334155 width=2
+text t1 206,173 "1" size=26 weight=bold fill=#f1f5f9 anchor=middle
+
+rect c4 252,130 60x70 r=12 fill=#1e293b stroke=#334155 width=2
+text t4 282,173 "4" size=26 weight=bold fill=#f1f5f9 anchor=middle
+
+rect c2 328,130 60x70 r=12 fill=#1e293b stroke=#334155 width=2
+text t2 358,173 "2" size=26 weight=bold fill=#f1f5f9 anchor=middle
+
+rect c8 404,130 60x70 r=12 fill=#1e293b stroke=#334155 width=2
+text t8 434,173 "8" size=26 weight=bold fill=#f1f5f9 anchor=middle
+
+rect c3 480,130 60x70 r=12 fill=#1e293b stroke=#334155 width=2
+text t3 510,173 "3" size=26 weight=bold fill=#f1f5f9 anchor=middle
+
+text tag 510,104 "SORTED" size=11 weight=bold fill=#34d399 anchor=middle op=0
+
+# Entrance
+fade c5,t5,c1,t1,c4,t4,c2,t2,c8,t8,c3,t3 0s..0.5s
+move c5,t5,c1,t1,c4,t4,c2,t2,c8,t8,c3,t3 0s..0.5s from=0,24
+
+say 0.4s "Compare adjacent pairs and swap them if they are out of order."
+
+# Step 1: Compare 5 & 1 -> Swap
+color c5,c1 1.7s #38bdf8 prop=stroke
+sfx 1.7s click
+move c5,t5 2.1s..2.5s to=76,0
+move c1,t1 2.1s..2.5s to=-76,0
+sfx 2.2s whoosh
+color c1 2.5s #334155 prop=stroke
+
+# Step 2: Compare 5 & 4 -> Swap
+color c5,c4 3.2s #38bdf8 prop=stroke
+sfx 3.2s click
+move c5,t5 3.6s..4.0s from=76,0 to=152,0
+move c4,t4 3.6s..4.0s to=-76,0
+sfx 3.7s whoosh
+color c4 4.0s #334155 prop=stroke
+
+say +0.6s "Larger items step right, while smaller items stay put."
+
+# Step 3: Compare 5 & 2 -> Swap
+color c5,c2 4.8s #38bdf8 prop=stroke
+sfx 4.8s click
+move c5,t5 5.2s..5.6s from=152,0 to=228,0
+move c2,t2 5.2s..5.6s to=-76,0
+sfx 5.3s whoosh
+color c2 5.6s #334155 prop=stroke
+
+# Step 4: Compare 5 & 8 -> No swap (order is correct)
+color c5,c8 6.4s #38bdf8 prop=stroke
+sfx 6.4s click
+color c5,c8 6.7s #10b981 prop=stroke
+sfx 6.7s pop
+color c5 7.2s #334155 prop=stroke
+
+say +0.8s "By the end of one pass, the maximum bubbles into place."
+
+# Step 5: Compare 8 & 3 -> Swap
+color c8,c3 7.7s #38bdf8 prop=stroke
+sfx 7.7s click
+move c8,t8 8.1s..8.5s to=76,0
+move c3,t3 8.1s..8.5s to=-76,0
+sfx 8.2s whoosh
+color c3 8.5s #334155 prop=stroke
+
+# Lock 8 into sorted position
+color c8 8.9s..9.3s #065f46
+color c8 8.9s..9.3s #34d399 prop=stroke
+fade tag 8.9s..9.3s 1
+move tag 8.9s..9.3s from=0,6
+sfx 9.0s chime
+```

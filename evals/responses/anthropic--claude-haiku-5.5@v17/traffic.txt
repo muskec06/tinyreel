@@ -1,0 +1,20 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 audio=small
+rect housing 270,60 100x240 r=20 fill=#1a1f2b
+circle redDim 320,110 38 fill=#3a1414
+circle yelDim 320,180 38 fill=#3a3414
+circle grnDim 320,250 38 fill=#14361c
+circle redOn 320,110 38 fill=#ff3b3b
+circle yelOn 320,180 38 fill=#ffd23b
+circle grnOn 320,250 38 fill=#3bff6a
+fade redOn 0s..0.1s 1
+fade redOn 2s..2.1s 0
+fade yelOn 0s..0.1s 0
+fade yelOn 2s..2.1s 1
+fade yelOn 4s..4.1s 0
+fade grnOn 0s..0.1s 0
+fade grnOn 4s..4.1s 1
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

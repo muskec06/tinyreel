@@ -1,0 +1,39 @@
+```reel
+reel 640x360 7.5s bg=#0f172a poster=3 sub=words
+
+text title 320,42 "Compare Plans" size=20 weight=bold anchor=middle fill=#94a3b8
+fade title 0s..0.5s
+
+# Plan A (Standard)
+rect cardA 85,72 210x210 r=14 fill=#1e293b stroke=#334155 width=1
+text nameA 190,105 "Plan A" size=18 weight=bold anchor=middle fill=#f8fafc in=cardA
+text priceA 190,135 "$19 / mo" size=22 weight=bold anchor=middle fill=#94a3b8 in=cardA
+text featA1 110,172 "• 5 Team Members" size=12 fill=#64748b in=cardA
+text featA2 110,198 "• 10 GB Storage" size=12 fill=#64748b in=cardA
+text featA3 110,224 "• Standard Support" size=12 fill=#64748b in=cardA
+
+fade cardA 0.2s..0.7s
+move cardA 0.2s..0.7s from=0,30 ease=out
+
+# Plan B (Highlighted)
+rect cardB 345,72 210x210 r=14 fill=#1e293b stroke=#3b82f6 width=2
+rect badge 400,60 100x22 r=11 fill=#2563eb
+text badgeTxt 450,75 "BEST VALUE" size=10 weight=bold anchor=middle fill=#ffffff in=badge
+
+text nameB 450,105 "Plan B" size=18 weight=bold anchor=middle fill=#60a5fa in=cardB
+text priceB 450,135 "$29 / mo" size=22 weight=bold anchor=middle fill=#ffffff in=cardB
+text featB1 370,172 "✓ Unlimited Members" size=12 weight=bold fill=#e2e8f0 in=cardB
+text featB2 370,198 "✓ 1 TB Storage" size=12 weight=bold fill=#e2e8f0 in=cardB
+text featB3 370,224 "✓ 24/7 Priority Support" size=12 weight=bold fill=#38bdf8 in=cardB
+
+fade cardB,badge 0.35s..0.85s
+move cardB,badge 0.35s..0.85s from=0,30 ease=out
+
+# Pulse highlight on B
+pulse cardB 2.4s..7s period=1.1
+color cardB 2.4s..2.8s #3b82f6>#60a5fa prop=stroke
+sfx 2.4s chime
+
+say 0.5s "Comparing your options?"
+say +0.3s "Plan A covers the basics, but Plan B unlocks unlimited growth and priority support."
+```

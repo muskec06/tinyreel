@@ -1,0 +1,19 @@
+reel 640x360 8s bg=#fff3dc poster=5 sub=dark,words audio=speech
+text title 320,67 "THE BAKERY QUEUE" size=28 weight=bold anchor=middle fill=#513322
+text counter 76,128 "COUNTER" size=14 weight=bold anchor=middle fill=#513322
+rect ledge 28,140 96x82 r=10 fill=#79462e
+text bread 76,192 "🥐" size=34 anchor=middle
+line track 151,225 582,225 stroke=#dfc49f width=3 cap=round
+row tickets 151,156 431x58 labels=1,2,3,4,5 fill=#a24c32
+fade tickets 0s..0.45s 0..1
+say 0.5s "Five tickets in line at the bakery."
+say 3.2s "Number one is served and leaves."
+move tickets-1 3.2s..3.75s from=0,0 to=-104,0 ease=inout
+sfx 3.75s chime vol=0.25
+move tickets-1 3.75s..4.25s from=-104,0 to=-104,64 ease=in
+fade tickets-1 3.85s..4.25s 1..0
+say 5.8s "Everyone else moves up."
+move tickets-2 5.8s..6.45s from=0,0 to=-86,0 ease=inout
+move tickets-3 5.8s..6.45s from=0,0 to=-86,0 ease=inout
+move tickets-4 5.8s..6.45s from=0,0 to=-86,0 ease=inout
+move tickets-5 5.8s..6.45s from=0,0 to=-86,0 ease=inout

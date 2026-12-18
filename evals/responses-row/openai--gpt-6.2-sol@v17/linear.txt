@@ -1,0 +1,45 @@
+reel 640x360 10s bg=#0e1726 poster=8 sub=dark,words audio=speech
+text title 320,70 "Linear search" size=38 weight=700 anchor=middle fill=#f8fafc
+text target 320,111 "TARGET: 42" size=17 font=mono anchor=middle fill=#a9c2dc
+rect b1 37,151 64x58 r=10 fill=#1d304b
+rect b2 109,151 64x58 r=10 fill=#1d304b
+rect b3 181,151 64x58 r=10 fill=#1d304b
+rect b4 253,151 64x58 r=10 fill=#1d304b
+rect b5 325,151 64x58 r=10 fill=#1d304b
+rect b6 397,151 64x58 r=10 fill=#1d304b
+rect b7 469,151 64x58 r=10 fill=#1d304b
+rect b8 541,151 64x58 r=10 fill=#1d304b
+text n1 69,189 "17" size=26 anchor=middle fill=#f8fafc
+text n2 141,189 "8" size=26 anchor=middle fill=#f8fafc
+text n3 213,189 "31" size=26 anchor=middle fill=#f8fafc
+text n4 285,189 "5" size=26 anchor=middle fill=#f8fafc
+text n5 357,189 "26" size=26 anchor=middle fill=#f8fafc
+text n6 429,189 "13" size=26 anchor=middle fill=#f8fafc
+text n7 501,189 "42" size=26 weight=700 anchor=middle fill=#f8fafc
+text n8 573,189 "19" size=26 anchor=middle fill=#f8fafc
+poly m1 "69,219 58,233 80,233" fill=#75c9ff
+poly m2 "141,219 130,233 152,233" fill=#75c9ff
+poly m3 "213,219 202,233 224,233" fill=#75c9ff
+poly m4 "285,219 274,233 296,233" fill=#75c9ff
+poly m5 "357,219 346,233 368,233" fill=#75c9ff
+poly m6 "429,219 418,233 440,233" fill=#75c9ff
+poly m7 "501,219 490,233 512,233" fill=#75e6b4
+text found 320,281 "Found 42 at position 7" size=24 weight=700 anchor=middle fill=#75e6b4
+show m1 1.3s
+hide m1 2.15s
+show m2 2.15s
+hide m2 3s
+show m3 3s
+hide m3 3.85s
+show m4 3.85s
+hide m4 4.7s
+show m5 4.7s
+hide m5 5.55s
+show m6 5.55s
+hide m6 6.4s
+show m7 6.4s
+color b7 6.4s..6.7s #1d304b>#17644f
+fade found 6.4s..6.8s 0..1
+move found 6.4s..6.8s from=0,10 ease=out
+say 0.2s "To find forty-two, start at the left and check one number at a time."
+say 6.45s "There it is, in the seventh spot. Stop at the match."

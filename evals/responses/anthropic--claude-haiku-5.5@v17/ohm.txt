@@ -1,0 +1,29 @@
+```
+reel 640x360 15s bg=#0e1726 poster=14 audio=speech sub=words
+
+text title 320,40 "Ohm's law" size=28 weight=bold anchor=middle
+path wire "M120 100 L520 100 L520 260 L120 260 Z" stroke=#8ecae6 width=4 join=round
+line bp1 104,166 136,166 stroke=#f4a261 width=2
+line bp2 110,176 130,176 stroke=#f4a261 width=5
+text bat 84,181 "9 V" size=18 anchor=end
+rect R 508,140 24x80 r=4 fill=#1d2b4a stroke=#ffd166 width=2
+text Rl 546,184 "R" size=18
+text f 320,300 "V = I × R" size=24 anchor=middle
+fade f 0s..1s
+
+circle d1 130,100 4 fill=#ffd166
+circle d2 170,100 4 fill=#ffd166
+circle d3 210,100 4 fill=#ffd166
+fade d1,d2,d3 2.5s..3s stagger=0.3
+move d1 3s..9s from=0,0 to=380,0 ease=linear
+move d2 3s..9s from=0,0 to=380,0 ease=linear
+move d3 3s..9s from=0,0 to=380,0 ease=linear
+
+pulse R 8s..14s period=1
+
+say 0.5s "Ohm's law links voltage, current, and resistance."
+say +0.3s "The battery pushes charge around the loop. That push is voltage."
+say +0.3s "Current is the flow of charge."
+say +0.3s "The resistor makes that flow harder."
+say +0.3s "So V equals I times R."
+```

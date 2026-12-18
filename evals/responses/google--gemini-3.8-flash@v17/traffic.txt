@@ -1,0 +1,76 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=1
+
+# Pole & Mount
+rect pole 314,240 12x110 fill=#1e293b r=4
+rect base 280,340 80x8 fill=#1e293b r=4
+
+# Traffic Light Housing
+rect housing 265,32 110x218 r=26 fill=#111827 stroke=#334155 width=3
+
+# Light Hoods / Inner wells
+circle well-r 320,72 30 fill=#1e293b
+circle well-y 320,141 30 fill=#1e293b
+circle well-g 320,210 30 fill=#1e293b
+
+# Dark / Unlit Lamps
+circle lamp-r-off 320,72 24 fill=#3f1212 stroke=#260b0b width=2
+circle lamp-y-off 320,141 24 fill=#382b08 stroke=#201905 width=2
+circle lamp-g-off 320,210 24 fill=#0c2e1a stroke=#061a0e width=2
+
+# Active Lamp Halos
+circle glow-r 320,72 38 fill=#ef4444 op=0
+circle glow-y 320,141 38 fill=#eab308 op=0
+circle glow-g 320,210 38 fill=#22c55e op=0
+
+# Active Lamps
+circle lamp-r 320,72 24 fill=#ef4444 stroke=#fca5a5 width=2 op=0
+circle lamp-y 320,141 24 fill=#facc15 stroke=#fef08a width=2 op=0
+circle lamp-g 320,210 24 fill=#22c55e stroke=#86efac width=2 op=0
+
+# Status Indicator Badges
+rect badge-r 410,56 120x32 r=8 fill=#ef4444 op=0
+text txt-r 470,77 "STOP" size=14 weight=bold fill=#ffffff anchor=middle op=0
+
+rect badge-y 410,125 120x32 r=8 fill=#eab308 op=0
+text txt-y 470,146 "WAIT" size=14 weight=bold fill=#0f172a anchor=middle op=0
+
+rect badge-g 410,194 120x32 r=8 fill=#22c55e op=0
+text txt-g 470,215 "GO" size=14 weight=bold fill=#ffffff anchor=middle op=0
+
+# Phase 1: Red (0.5s .. 2.5s = 2s)
+sfx 0.5s click
+fade glow-r 0.5s..0.55s 0..0.35
+fade glow-r 2.45s..2.5s 0.35..0
+fade lamp-r 0.5s..0.55s 0..1
+fade lamp-r 2.45s..2.5s 1..0
+fade badge-r 0.5s..0.6s 0..1
+fade badge-r 2.4s..2.5s 1..0
+fade txt-r 0.5s..0.6s 0..1
+fade txt-r 2.4s..2.5s 1..0
+say 0.6s "Red light: Stop."
+
+# Phase 2: Yellow (2.5s .. 4.5s = 2s)
+sfx 2.5s click
+fade glow-y 2.5s..2.55s 0..0.35
+fade glow-y 4.45s..4.5s 0.35..0
+fade lamp-y 2.5s..2.55s 0..1
+fade lamp-y 4.45s..4.5s 1..0
+fade badge-y 2.5s..2.6s 0..1
+fade badge-y 4.4s..4.5s 1..0
+fade txt-y 2.5s..2.6s 0..1
+fade txt-y 4.4s..4.5s 1..0
+say 2.6s "Yellow light: Prepare to go."
+
+# Phase 3: Green (4.5s .. 6.5s = 2s)
+sfx 4.5s click
+fade glow-g 4.5s..4.55s 0..0.35
+fade glow-g 6.45s..6.5s 0.35..0
+fade lamp-g 4.5s..4.55s 0..1
+fade lamp-g 6.45s..6.5s 1..0
+fade badge-g 4.5s..4.6s 0..1
+fade badge-g 6.4s..6.5s 1..0
+fade txt-g 4.5s..4.6s 0..1
+fade txt-g 6.4s..6.5s 1..0
+say 4.6s "Green light: Go."
+```

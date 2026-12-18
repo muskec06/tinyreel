@@ -1,0 +1,6 @@
+reel 640x360 6s bg=#0e1726 poster=4
+circle mark 235,165 36 fill=none stroke=#70e8ff width=4 cap=round
+text name 293,185 "Nova" size=58 weight=700 fill=#ffffff
+draw mark 0.3s..1.8s
+move name 1.8s..2.8s from=-48,0 to=0,0 ease=out
+fade name 1.8s..2.4s 0..1

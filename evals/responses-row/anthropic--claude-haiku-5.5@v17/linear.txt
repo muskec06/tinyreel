@@ -1,0 +1,33 @@
+```
+reel 640x360 13s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+text title 320,50 "Linear search" size=24 weight=bold anchor=middle
+text target 320,95 "Find 42" size=18 anchor=middle fill=#9fb3d1
+row nums 40,150 560x60 labels=17,5,29,8,42,3,11,26 fill=#1d2b4a
+fade nums 0s..0.6s stagger=0.1
+poly mark "75,222 67,234 83,234" fill=#f5c542
+fade mark 0.8s..1.2s
+text result 320,300 "Found 42 at position 5" size=20 anchor=middle fill=#4ade80
+
+say 0.5s "Linear search checks each value, left to right."
+
+say 3s "Is it 17? No. Next."
+color nums-1 3s..3.4s #1d2b4a>#33507a
+move mark 4s..4.5s from=0,0 to=70,0
+
+say 5s "Is it 5? No."
+color nums-2 5s..5.4s #1d2b4a>#33507a
+move mark 6s..6.5s from=70,0 to=140,0
+
+say 7s "Is it 29? No."
+color nums-3 7s..7.4s #1d2b4a>#33507a
+move mark 8s..8.5s from=140,0 to=210,0
+
+say 9s "Is it 8? No."
+color nums-4 9s..9.4s #1d2b4a>#33507a
+move mark 10s..10.5s from=210,0 to=280,0
+
+say 11s "Is it 42? Yes. Found it."
+color nums-5 11.4s..12s #1d2b4a>#4ade80
+fade result 11.5s..12s
+```

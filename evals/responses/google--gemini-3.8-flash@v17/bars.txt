@@ -1,0 +1,24 @@
+```reel
+reel 640x360 6s bg=#0b101b poster=3
+
+rect card 100,24 440x260 r=16 fill=#131c2e stroke=#1e293b width=1
+text title 320,54 "Monthly Output" size=18 weight=bold anchor=middle fill=#f8fafc
+
+chart sales 130,80 380x170 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+scale sales-1 0.5s..0.9s 0..1 axis=y ease=out
+scale sales-2 0.9s..1.3s 0..1 axis=y ease=out
+scale sales-3 1.3s..1.7s 0..1 axis=y ease=out
+scale sales-4 1.7s..2.2s 0..1 axis=y ease=out
+
+sfx 0.5s pop vol=0.3
+sfx 0.9s pop vol=0.4
+sfx 1.3s pop vol=0.3
+sfx 1.7s pop vol=0.5
+
+color sales-4 2.8s..3.2s #38bdf8>#10b981
+sfx 2.8s chime vol=0.6
+
+say 0.4s "Tracking our momentum month by month..."
+say +0.3s "April was our best month yet at twenty-four."
+```

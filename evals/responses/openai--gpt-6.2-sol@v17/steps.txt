@@ -1,0 +1,30 @@
+reel 640x360 8s bg=#10182b poster=6
+text title 32,76 "Getting started" size=36 weight=700 fill=#ffffff
+text label 34,34 "QUICK START" size=13 weight=700 fill=#9eafff
+
+rect card1 32,112 184x170 r=16 fill=#202d48
+circle badge1 66,146 17 fill=#aab8ff in=card1
+text number1 66,152 "1" size=17 weight=700 anchor=middle fill=#10182b in=card1
+text heading1 49,200 "Create an account" size=16 weight=700 fill=#ffffff in=card1
+text subtitle1 49,232 "Sign up with email." size=14 fill=#ccd6ee in=card1
+fade card1 0.4s..0.8s 0..1
+move card1 0.4s..0.9s from=0,16 ease=out
+sfx 0.5s pop vol=0.25
+
+rect card2 228,112 184x170 r=16 fill=#202d48
+circle badge2 262,146 17 fill=#aab8ff in=card2
+text number2 262,152 "2" size=17 weight=700 anchor=middle fill=#10182b in=card2
+text heading2 245,200 "Set up your profile" size=16 weight=700 fill=#ffffff in=card2
+text subtitle2 245,232 "Add a name and photo." size=14 fill=#ccd6ee in=card2
+fade card2 2s..2.4s 0..1
+move card2 2s..2.5s from=0,16 ease=out
+sfx 2.1s pop vol=0.25
+
+rect card3 424,112 184x170 r=16 fill=#202d48
+circle badge3 458,146 17 fill=#aab8ff in=card3
+text number3 458,152 "3" size=17 weight=700 anchor=middle fill=#10182b in=card3
+text heading3 441,200 "Take a quick tour" size=16 weight=700 fill=#ffffff in=card3
+text subtitle3 441,232 "Find your way around." size=14 fill=#ccd6ee in=card3
+fade card3 3.6s..4s 0..1
+move card3 3.6s..4.1s from=0,16 ease=out
+sfx 3.7s pop vol=0.25

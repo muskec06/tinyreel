@@ -1,0 +1,43 @@
+```reel
+reel 640x360 7.5s bg=#0e1117 poster=2 sub=words
+
+# Editor Window
+rect win 100,35 440x250 r=10 fill=#181825 stroke=#313244 width=1.5
+rect bar 100,35 440x28 r=10 fill=#11111b
+circle dot1 120,49 4.5 fill=#f38ba8
+circle dot2 134,49 4.5 fill=#f9e2af
+circle dot3 148,49 4.5 fill=#a6e3a1
+text title 320,49 "script.py" size=11 fill=#9399b2 anchor=middle font=mono
+
+# Code Area
+code lnum 122,82 "1\n2\n3" size=13 lh=1.6 fill=#45475a
+code src 145,82 "numbers = [1, 2, 3]\ndoubled = [n * 2 for n in numbers]\nprint(doubled)" size=13 lh=1.6 fill=#cdd6f4
+
+# Terminal Output Drawer
+rect term 112,160 416x110 r=6 fill=#11111b stroke=#313244 width=1
+text term_prompt 126,182 ">>> python script.py" size=11 font=mono fill=#6c7086
+text term_out 126,220 "[2, 4, 6]" size=18 font=mono fill=#a6e3a1 weight=bold
+icon term_chk 490,220 check size=20 stroke=#a6e3a1 width=2.5
+
+# Window Intro
+fade win,bar,dot1,dot2,dot3,title,lnum 0s..0.4s
+scale win 0s..0.5s 0.95..1 ease=out
+
+# Code Typing
+type src 0.5s..3.8s cursor
+
+# Terminal Execution
+fade term,term_prompt 4.1s..4.4s 0..1
+move term,term_prompt 4.1s..4.4s from=0,12
+
+fade term_out 4.6s..4.8s 0..1
+scale term_out 4.6s..4.9s 0.8..1 ease=back
+sfx 4.6s success
+
+fade term_chk 4.8s..5.0s 0..1
+scale term_chk 4.8s..5.1s 0..1 ease=back
+
+# Narration
+say 0.6s "We start with a list and double each value using list comprehension."
+say +0.4s "When printed, Python outputs the transformed list: two, four, six."
+```

@@ -1,0 +1,30 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words audio=speech
+
+text head 320,90 "NOW SERVING" size=18 weight=bold anchor=middle fill=#8aa4c8
+rect t1 60,140 90x80 r=10 fill=#1d2b4a
+text n1 105,186 "1" size=30 weight=bold anchor=middle in=t1
+rect t2 172,140 90x80 r=10 fill=#1d2b4a
+text n2 217,186 "2" size=30 weight=bold anchor=middle in=t2
+rect t3 284,140 90x80 r=10 fill=#1d2b4a
+text n3 329,186 "3" size=30 weight=bold anchor=middle in=t3
+rect t4 396,140 90x80 r=10 fill=#1d2b4a
+text n4 441,186 "4" size=30 weight=bold anchor=middle in=t4
+rect t5 508,140 90x80 r=10 fill=#1d2b4a
+text n5 553,186 "5" size=30 weight=bold anchor=middle in=t5
+
+fade head 0s..0.5s
+fade t1,t2,t3,t4,t5 0s..0.5s stagger=0.1
+color t1 0.5s..1.2s #1d2b4a>#f5b841
+
+move t1 1.6s..2.4s to=0,-120
+fade t1 1.6s..2.4s 0
+
+move t2 2.6s..3.4s to=-112,0
+move t3 2.8s..3.6s to=-112,0
+move t4 3.0s..3.8s to=-112,0
+move t5 3.2s..4s to=-112,0
+
+say 0.5s "Now serving number one."
+say +0.3s "Everyone else moves up one place."
+```

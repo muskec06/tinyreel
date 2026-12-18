@@ -1,0 +1,28 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=music
+
+rect pivot 160,20 320x320 fill=#0e1726
+spin pivot 0s..8s 360 ease=linear
+
+circle st1 80,70 2 fill=#ffffff op=0.7
+circle st2 520,90 3 fill=#ffffff op=0.5
+circle st3 120,240 2 fill=#ffffff op=0.6
+circle st4 560,230 2 fill=#ffffff op=0.4
+pulse st1 1s..8s period=3
+pulse st2 2s..8s period=4
+pulse st3 3s..8s period=2
+pulse st4 4s..8s period=5
+
+circle orbit 320,180 80 stroke=#2a3f66 width=2 dash=4,6
+fade orbit 0s..0.8s
+
+circle glow 320,180 38 fill=#ffd166 op=0.25
+scale glow 0s..0.9s 0..1 ease=back
+
+circle sun 320,180 24 fill=#ffd166 stroke=#ffaa00 width=3
+scale sun 0s..0.8s 0..1 ease=back
+pulse sun 1s..8s period=2
+
+circle planet 400,180 10 fill=#7aa2ff stroke=#bfe0ff width=2 in=pivot
+fade planet 0s..0.6s
+
+notes 0s C4+E4,G4+B4,D5+G5,B4+D5,G4+B4,E4+G4,C4+E4,G4+B4 1 wave=sine vol=0.45

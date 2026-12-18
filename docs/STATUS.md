@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-125/01-moving-rows](steps/phase-125/01-moving-rows.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-125/02-phase125-gate](steps/phase-125/02-phase125-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124
 
 ## Phases
@@ -147,18 +147,24 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-moving-rows](steps/phase-125/01-moving-rows.md) | pending | |
+| [01-moving-rows](steps/phase-125/01-moving-rows.md) | done, not kept | HASH |
 | [02-phase125-gate](steps/phase-125/02-phase125-gate.md) | pending | |
 
 ## Tried and rejected
 
+- A guide line that a row's boxes move alone (`move id-3`): v17 70 of 80 clean against 75, and few more moving-box answers used `row` (D-112).
 - `display:none` on parts outside their time to cut the first frame's layout: the layout is 2 ms of CPU, and it would cancel the CSS animations the player holds (D-107).
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
 - Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
 - The prompt's tables as lists (64 tokens shorter): v14 71 of 80 clean against 72–74, answers longer (D-067).
-- A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
 
 ## Handoff notes (last 3)
+
+### phase-125/01-moving-rows — done, not kept (HASH)
+- What exists: v17 runs (20 short briefs and the 3 row briefs, four models) saved in evals/responses*/<model>@v17; evals/NOTES.md, bench/EVAL.md, README patterns, spend $16.69.
+- Tried: row line "boxes `id-1`… (label inside); `move id-3` swaps one" (paid by `pulse min=` and "One command per line."): short clean 70 of 80 (v16 75, bar 72); moving-box answers with `row` 0/7 → 2/8, linear 4/4 → 2/4. Guide back to v16 (D-112). Spend this step $0.50.
+- Decision: D-112 · Open: run-to-run spread is large (v13→v16 same-ish guide 74–75, v15/v17 68–70): changes under ~5 answers cannot be told apart with one run.
+- Next step will use: phase-125/02 gate (0.126.0). Left: none.
 
 ### phase-124/02-phase124-gate — done (a602cb5)
 - What exists: report docs/reports/2026-12-18-phase-124.md, 0.125.0, phase-125 step files (the guide's row line shows a moving box, measured on row and short briefs; gate).
@@ -169,7 +175,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Numbers: v15 (all phase-123 trims) 68 of 80 clean, 7 voice overlaps; restored "(after the one before)" on `say +0.3s`, dropped spin `[origin=x,y]` (1,298 tokens); v16 75 of 80 (v13 74, v14 71). Rows: all four used `row` for linear search, none for bubble sort or a queue. Spend this step $0.96.
 - Decision: D-111 · Open: models write boxes that move as rect+text even with `row` (moving `id-3` is not shown in the guide).
 - Next step will use: phase-124/02 gate (0.125.0). Left: none.
-
-### phase-123/02-phase123-gate — done (a6b9c75)
-- What exists: report docs/reports/2026-12-18-phase-123.md, 0.124.0, phase-124 step files (today's guide measured live with the four v13 models; gate).
-- Next step will use: tools/eval.mjs --live (OpenRouter key is proxy-injected), evals/prompts.jsonl, bench/EVAL.md. Left: none.

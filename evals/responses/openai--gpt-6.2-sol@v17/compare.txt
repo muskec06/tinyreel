@@ -1,0 +1,20 @@
+reel 640x360 10s bg=#0e1726 poster=4 sub=words audio=speech
+text title 320,58 "Two plans, one trade-off" size=28 weight=700 anchor=middle fill=#f8fafc
+text label 320,86 "EXAMPLE COMPARISON" size=12 weight=700 anchor=middle fill=#a8b8cf
+rect cardA 42,111 260x169 r=16 fill=#1c2a40 stroke=#52657f width=2
+rect cardB 338,111 260x169 r=16 fill=#10332f stroke=#37c8a1 width=2
+rect glowB 333,106 270x179 r=20 fill=none stroke=#6ef5ce width=3
+text nameA 64,156 "Plan A" size=30 weight=700 fill=#f8fafc
+text nameB 360,156 "Plan B" size=30 weight=700 fill=#f8fafc
+text a1 64,203 "Less setup" size=20 fill=#e2e8f0
+text a2 64,237 "More manual work later" size=16 fill=#b5c4d8
+text b1 360,203 "More setup" size=20 fill=#e2e8f0
+text b2 360,237 "Less manual work later" size=16 fill=#9cebd8
+fade title,label 0s..0.4s
+fade cardA,nameA,a1,a2 0.2s..0.7s
+fade cardB,nameB,b1,b2 0.4s..0.9s
+hide glowB 0s
+show glowB 3.4s
+pulse glowB 3.4s..9.8s period=1.5
+say 0.9s "Plan A is quicker to set up."
+say +0.3s "Plan B takes longer up front, but it's the better choice if you'll repeat the task: you'll do less by hand each time." rate=185
