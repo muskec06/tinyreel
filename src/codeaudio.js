@@ -245,12 +245,12 @@ export function domToModel(el) {
       cos: [...g.querySelectorAll('cosine')].map((c) => {
         const offs = String(ga(c, 'gainOffsetDb')).split(',').map(Number), S = +(ga(c, 'short') || 0);
         return { frame: fr(ga(c, 'at')), off: offs[0], ...(S ? { short: S, offs } : {}),
-          runs: ga(c, 'bins').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
+          runs: String(ga(c, 'bins') || '').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, String(v || '').split(',').map(Number)]; }) };
       }),
     })),
     bands: [...t.querySelectorAll('band')].map((b) => ({
       lo: +ga(b, 'lo'), hi: +ga(b, 'hi'),
-      knots: ga(b, 'knots').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
+      knots: String(ga(b, 'knots') || '').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }),
     })),
   }));
   return { sr, hop, samples: +ga(el, 'samples'), tracks };
@@ -270,13 +270,13 @@ export function xmlToModel(xml) {
       groups: [...body.matchAll(/<g\b([^>]*)>([\s\S]*?)<\/g>/g)].map(([, ga, gb]) => ({
         gainDb: +attrs(ga).gainDb,
         cos: [...gb.matchAll(/<cosine\b([^>]*)\/>/g)].map(([, ca]) => {
-          const c = attrs(ca), offs = c.gainOffsetDb.split(',').map(Number), S = +(c.short || 0);
-          return { frame: fr(c.at), off: offs[0], ...(S ? { short: S, offs } : {}), runs: c.bins.trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, v.split(',').map(Number)]; }) };
+          const c = attrs(ca), offs = String(c.gainOffsetDb || '').split(',').map(Number), S = +(c.short || 0);
+          return { frame: fr(c.at), off: offs[0], ...(S ? { short: S, offs } : {}), runs: String(c.bins || '').trim().split(/\s+/).map((r) => { const [lo, v] = r.split(':'); return [+lo, String(v || '').split(',').map(Number)]; }) };
         }),
       })),
       bands: [...body.matchAll(/<band\b([^>]*)\/>/g)].map(([, ba]) => {
         const b = attrs(ba);
-        return { lo: +b.lo, hi: +b.hi, knots: b.knots.trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }) };
+        return { lo: +b.lo, hi: +b.hi, knots: String(b.knots || '').trim().split(/\s+/).map((k) => { const p = k.lastIndexOf(':'); return [fr(k.slice(0, p)), +k.slice(p + 1)]; }) };
       }),
     };
   });
@@ -286,6 +286,8 @@ export function xmlToModel(xml) {
 /** Decode a model into one mono Float32Array mix. Self-contained: embedded in every SVG. */
 export function decodeModel(model) {
   const { sr, hop: M, samples: N } = model;
+  // damaged data: a header out of range is an error; a track that cannot fit is skipped; unreadable values are silence
+  if (!(sr >= 3000 && sr <= 192000) || !(M >= 16 && M <= 8192 && (M & (M - 1)) === 0) || !(Number.isInteger(N) && N >= 0 && N <= sr * 3600)) throw new Error(`damaged sound data: sr=${sr} hop=${M} samples=${N}`);
   const win = new Float32Array(2 * M);
   // inverse MDCT of N coefficients (X from o) into y (2N, before window and 2/N): a DCT-IV of N points through an
   // N/2-point complex FFT (pre-twiddle, radix-2 FFT, post-twiddle), then unfolded by the DCT-IV's symmetries
@@ -317,7 +319,7 @@ export function decodeModel(model) {
   const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   for (const tr of model.tracks) {
     const F = tr.frames;
-    if (!F) continue;
+    if (!(F > 0 && Number.isInteger(F) && F * M <= N + 4 * M)) continue;
     // short[i] = S when frame i is S short blocks of M / S coefficients (bin m j + k = coefficient k of block j)
     const C = new Float32Array(F * M), main = new Uint8Array(F * M), short = new Uint8Array(F + 2), soff = [];
     for (const g of tr.groups) for (const c of g.cos) {
@@ -373,6 +375,7 @@ export function decodeModel(model) {
     const off = Math.round(tr.at * sr), vol = tr.vol ?? 1;
     for (let n = 0; n < F * M; n++) { const j = off + n; if (j >= 0 && j < N) mix[j] += out[n + M] * vol; }
   }
+  for (let i = 0; i < N; i++) if (!Number.isFinite(mix[i])) mix[i] = 0;
   let peak = 0;
   for (const v of mix) peak = Math.max(peak, Math.abs(v));
   if (peak > 0.98) for (let n = 0; n < N; n++) mix[n] *= 0.98 / peak;

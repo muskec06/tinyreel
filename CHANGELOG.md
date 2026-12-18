@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Damaged files: tools/damage-fuzz.mjs damages built SVGs 12 ways (cut short, changed sound data, a track removed or doubled, bad header numbers, no player) and checks `stats`, `wav`, `vtt`, `decodeModel` and the page; bench/DAMAGE-FUZZ.md, part of scripts/check.sh. Before, 6 of 28 copies threw in the player and edited bins gave the CLI "Cannot read properties of undefined". Now the decoder rejects a bad header with "damaged sound data: …", skips a track that cannot fit and reads unreadable values as silence; the player plays the picture without sound and says "sound damaged". Valid files decode exactly as before (all 21 gallery tracks byte-identical); the player is 9,334 bytes (+386). spec/CODEAUDIO.md: Damaged data.
 
 ## 0.98.0 — 2026-12-18 (The playground under bad input)
 - The playground under bad input: tools/playground-fuzz.mjs pastes a 1 MB scene, control characters, a 20,000-character line, 5,000 shapes and an all-error scene, and opens broken, empty and 2 MB share links; bench/PLAYGROUND-FUZZ.md, part of scripts/check.sh. Fixed: Share and the problem list threw on big scenes, a broken share link threw or said nothing (now a warning, and the example opens), the page froze 84 s on a 1 MB scene (it builds up to 256 KB and says so). The text-cover check in the compiler was quadratic: a 1 MB scene took 102 s with `tinyreel build`, now 2.4 s; cover warnings stop at 50.

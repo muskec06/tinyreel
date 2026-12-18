@@ -94,3 +94,17 @@ test('limitPeaks: only a peak that would clip at the target level comes down, ov
   assert.ok(Math.abs(y[11025 - 200] - x[11025 - 200]) < 1e-4, '9 ms before the peak is as it was (within 0.01 dB)');
   assert.ok(Math.abs(y[11025 + 11000] - x[11025 + 11000]) < 1e-4, 'recovered 0.5 s after (50 ms recovery)');
 });
+
+test('damaged sound data: a bad header is an error with a message, unreadable values are silence', () => {
+  const pcm = Float32Array.from({ length: SR }, (_, i) => 0.3 * Math.sin(i * 0.05));
+  const xml = `<audio-code sr="${SR}" hop="512" samples="${SR}">${trackToXml(encodeTrack(pcm), { id: 'a', kind: 'clip', at: '0.000s' })}</audio-code>`;
+  for (const [attr, v] of [['sr', '-16000'], ['hop', '0'], ['hop', '500'], ['samples', '999999999999']]) {
+    const m = xmlToModel(xml.replace(new RegExp(`(<audio-code[^>]*\\b${attr}=")[^"]*`), `$1${v}`));
+    assert.throws(() => decodeModel(m), /damaged sound data: sr=/);
+  }
+  const flipped = xmlToModel(xml.replace(/bins="([^"]*)"/g, (m, b) => `bins="${b.replace(/:/g, '').replace(/1/g, 'x')}"`).replace(/gainDb="[^"]*"/, 'gainDb="9e9"'));
+  const y = decodeModel(flipped);
+  assert.equal(y.length, SR);
+  assert.ok(y.every(Number.isFinite));
+  assert.equal(decodeModel(xmlToModel(xml.replace(/frames="\d+"/, 'frames="NaN"'))).every((v) => v === 0), true);
+});

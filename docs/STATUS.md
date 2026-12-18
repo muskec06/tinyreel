@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-98/01-damage-fuzz](steps/phase-98/01-damage-fuzz.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-98/02-phase98-gate](steps/phase-98/02-phase98-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97
 
 ## Phases
@@ -120,7 +120,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-damage-fuzz](steps/phase-98/01-damage-fuzz.md) | pending | |
+| [01-damage-fuzz](steps/phase-98/01-damage-fuzz.md) | done | HASH |
 | [02-phase98-gate](steps/phase-98/02-phase98-gate.md) | pending | |
 
 ## Tried and rejected
@@ -133,6 +133,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-98/01-damage-fuzz — done (HASH)
+- What exists: tools/damage-fuzz.mjs (28 damaged copies of hello/jingle/a soundless scene × stats, wav, vtt, decodeModel, page; about 35 s, in check.sh with Chromium), bench/DAMAGE-FUZZ.md: 0 fail (6 before, all player crashes).
+- Decoder: bad header → "damaged sound data: …"; a track that cannot fit is skipped; unreadable values are silence; parsers tolerate missing attributes. Gallery decodes byte-identical (21 files checked).
+- Player: decode or createBuffer errors → plays silent, bar says "sound damaged". Player 9,334 B (+386); gallery rebuilt, README bench rows updated; spec/CODEAUDIO.md "Damaged data"; D-088.
+- Next step will use: the phase-98 gate. Open: none. Left: nothing.
+
 ### phase-97/02-phase97-gate — done (eea0d9e)
 - What exists: report docs/reports/2026-12-18-phase-97.md, 0.98.0, phase-98 step files (damaged built SVGs: CLI, decodeModel, page; gate).
 - Next step will use: docs/gallery/*.svg (copies only), src/codeaudio.js decodeModel, bin/tinyreel.js stats/wav/vtt, tools/playground-fuzz.mjs (server + Playwright pattern). Left: none.
@@ -143,7 +149,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Compiler: the text-cover check used a grid instead of all pairs and capped warnings at 50: 1 MB scene 102 s → 2.4 s (`tinyreel build`); gallery stills unchanged; test added.
 - Decision: D-087 (playground builds up to 256 KB). Run: `node tools/playground-fuzz.mjs [--write]`.
 - Next step will use: the phase-97 gate. Open: none. Left: nothing.
-
-### phase-96/02-phase96-gate — done (0bf8f8b)
-- What exists: report docs/reports/2026-12-18-phase-96.md, 0.97.0, tools/cli-fuzz.mjs in scripts/check.sh, phase-97 step files (playground fuzz; gate).
-- Next step will use: playground/ (editor, build, share), tools/playground-still.mjs (local server, Playwright). Left: none.

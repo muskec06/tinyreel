@@ -2,10 +2,10 @@
  {
   "name": "agent-edit",
   "title": "Agent edit: one request, two changed lines sent as one build call with edits, and the video follows.",
-  "bytes": 173368,
+  "bytes": 173754,
   "visualBytes": 10195,
   "audioBytes": 153716,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 5,
   "duration": 11.5,
   "sourceBytes": 2097
@@ -13,10 +13,10 @@
  {
   "name": "app-tap",
   "title": "Product demo: a tap, a ripple, a toast. Click sound and narration included.",
-  "bytes": 114324,
+  "bytes": 114710,
   "visualBytes": 5563,
   "audioBytes": 99341,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 4,
   "duration": 7.4,
   "sourceBytes": 1738
@@ -24,10 +24,10 @@
  {
   "name": "atom-3d",
   "title": "A 3D shot inside a reel: examples/atom.t3 (tinythree) rendered by tools/shot3d.mjs, played on the reel's timeline.",
-  "bytes": 293118,
+  "bytes": 293504,
   "visualBytes": 165214,
   "audioBytes": 118452,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 9,
   "sourceBytes": 859
@@ -35,10 +35,10 @@
  {
   "name": "banner",
   "title": "Banner: picture, motion, words and sound in one file. Loops; shapes turn into a waveform.",
-  "bytes": 82212,
+  "bytes": 82598,
   "visualBytes": 22797,
   "audioBytes": 50110,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 7,
   "sourceBytes": 4989
@@ -46,10 +46,10 @@
  {
   "name": "code-to-video",
   "title": "Code → video: A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
-  "bytes": 171326,
+  "bytes": 171712,
   "visualBytes": 19680,
   "audioBytes": 142189,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 8.2,
   "sourceBytes": 3952
@@ -57,10 +57,10 @@
  {
   "name": "countdown",
   "title": "A countdown in one line: `count … pop` pops each digit in on its beat; the last voice follows the one before with `say +`.",
-  "bytes": 87063,
+  "bytes": 87449,
   "visualBytes": 6222,
   "audioBytes": 71448,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 8,
   "duration": 6,
   "sourceBytes": 1025
@@ -68,10 +68,10 @@
  {
   "name": "data-story",
   "title": "Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)",
-  "bytes": 129158,
+  "bytes": 129544,
   "visualBytes": 6924,
   "audioBytes": 112761,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 8,
   "sourceBytes": 910
@@ -79,10 +79,10 @@
  {
   "name": "explain-attacks",
   "title": "Codec 5: attacks. A snare hit coded with one long window and with eight short ones; the faint copy before the hit is pre-echo.",
-  "bytes": 318116,
+  "bytes": 318502,
   "visualBytes": 17425,
   "audioBytes": 291105,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 5,
   "duration": 17.5,
   "sourceBytes": 11968
@@ -90,10 +90,10 @@
  {
   "name": "explain-cosines",
   "title": "Codec 2: one window is a sum of cosines; each is a frequency bin and a digit q from -9 to 9.",
-  "bytes": 162344,
+  "bytes": 162730,
   "visualBytes": 16539,
   "audioBytes": 136351,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 2,
   "duration": 9,
   "sourceBytes": 12351
@@ -101,10 +101,10 @@
  {
   "name": "explain-ladder",
   "title": "Codec 3: amplitudes are one digit q on a square law, A·(q/9)², so quiet details get finer steps.",
-  "bytes": 174948,
+  "bytes": 175334,
   "visualBytes": 13319,
   "audioBytes": 152158,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 2,
   "duration": 9.6,
   "sourceBytes": 3657
@@ -112,10 +112,10 @@
  {
   "name": "explain-reconstruction",
   "title": "Codec 4: the voice you hear is decoded from the numbers in the file; the waveform draws in sync.",
-  "bytes": 127115,
+  "bytes": 127501,
   "visualBytes": 6223,
   "audioBytes": 111442,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 2,
   "duration": 7.3,
   "sourceBytes": 4569
@@ -123,10 +123,10 @@
  {
   "name": "explain-windowing",
   "title": "Codec 1: windowing. Speech is cut into overlapping 46 ms windows; each becomes one <cosine> line.",
-  "bytes": 177750,
+  "bytes": 178136,
   "visualBytes": 10521,
   "audioBytes": 157753,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 2,
   "duration": 10,
   "sourceBytes": 6352
@@ -134,10 +134,10 @@
  {
   "name": "greeting",
   "title": "One scene, three languages: build with --lang tr or --lang de.",
-  "bytes": 94334,
+  "bytes": 94720,
   "visualBytes": 3246,
   "audioBytes": 81676,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 7.5,
   "sourceBytes": 989
@@ -145,10 +145,10 @@
  {
   "name": "greeting.tr",
   "title": "One scene, three languages: build with --lang tr or --lang de.",
-  "bytes": 147701,
+  "bytes": 148087,
   "visualBytes": 3246,
   "audioBytes": 135034,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 7.5,
   "sourceBytes": 989
@@ -156,10 +156,10 @@
  {
   "name": "greeting.de",
   "title": "One scene, three languages: build with --lang tr or --lang de.",
-  "bytes": 84491,
+  "bytes": 84877,
   "visualBytes": 3251,
   "audioBytes": 71822,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 7.5,
   "sourceBytes": 989
@@ -167,10 +167,10 @@
  {
   "name": "hello",
   "title": "A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
-  "bytes": 157875,
+  "bytes": 158261,
   "visualBytes": 5101,
   "audioBytes": 143319,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 8.2,
   "sourceBytes": 1362
@@ -178,10 +178,10 @@
  {
   "name": "jingle",
   "title": "Music without a voice: a melody, a chord, a drum beat and an equalizer that follows them.",
-  "bytes": 105451,
+  "bytes": 105837,
   "visualBytes": 5477,
   "audioBytes": 90667,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 4,
   "duration": 5,
   "sourceBytes": 1405
@@ -189,10 +189,10 @@
  {
   "name": "ohms-law",
   "title": "Explainer: a circuit draws itself, current starts to flow, the formula lands.",
-  "bytes": 145053,
+  "bytes": 145439,
   "visualBytes": 6873,
   "audioBytes": 128728,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 3,
   "duration": 9,
   "sourceBytes": 1588
@@ -200,10 +200,10 @@
  {
   "name": "passwords",
   "title": "Parts: a 36-second explainer written as four parts whose times all start at 0.",
-  "bytes": 562806,
+  "bytes": 563192,
   "visualBytes": 34891,
   "audioBytes": 518113,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 16,
   "duration": 36,
   "sourceBytes": 3504
@@ -211,10 +211,10 @@
  {
   "name": "request-flow",
   "title": "Icons: a request travels from a phone to the database and back, in 40 lines.",
-  "bytes": 153717,
+  "bytes": 154103,
   "visualBytes": 6127,
   "audioBytes": 138126,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 5,
   "duration": 8,
   "sourceBytes": 1234
@@ -222,10 +222,10 @@
  {
   "name": "sound-check",
   "title": "Sound check: drums, a click and a pop, a note line and a voice, each with what to listen for.",
-  "bytes": 152536,
+  "bytes": 152922,
   "visualBytes": 6768,
   "audioBytes": 136359,
-  "runtimeBytes": 8979,
+  "runtimeBytes": 9365,
   "tracks": 6,
   "duration": 10,
   "sourceBytes": 1702

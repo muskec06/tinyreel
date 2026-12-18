@@ -25,15 +25,16 @@ export function attachPlayer(root, decodeModel, domToModel) {
   const knob = el('g', {}, ui);
   const pill = el('rect', { x: 10, y: H - 34, width: 96, height: 24, rx: 12, fill: '#000', 'fill-opacity': '0.45' }, knob);
   const label = el('text', { x: 22, y: H - 18, fill: '#fff' }, knob);
-  let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, raf = 0, timers = [];
+  let t = poster, playing = false, hover = false, ctx = null, src = null, t0 = 0, pcm = null, hurt = 0, raf = 0, timers = [];
   const showKnob = () => { const on = !playing || hover; knob.style.transition = on ? 'opacity .2s' : 'opacity .4s .8s'; knob.style.opacity = on ? '1' : '0'; };
   let still = 0;
   root.addEventListener('pointermove', () => { hover = true; showKnob(); clearTimeout(still); still = setTimeout(() => { hover = false; showKnob(); }, 1500); });
   root.addEventListener('pointerleave', () => { hover = false; showKnob(); });
   const anims = () => root.getAnimations({ subtree: true }).filter((a) => !ui.contains(a.effect && a.effect.target));
   const seek = (s) => { t = Math.max(0, Math.min(D, s)); for (const a of anims()) { a.pause(); a.currentTime = t * 1000; } draw(); };
-  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s`; };
-  const decode = () => { if (!pcm && ac) pcm = decodeModel(domToModel(ac)); return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
+  const draw = () => { bar.setAttribute('width', (W * t) / D); label.textContent = `${playing ? '❚❚' : '▶'}  ${t.toFixed(1)} / ${D.toFixed(1)}s${hurt ? '  · sound damaged' : ''}`; };
+  // damaged sound data: the picture and motion still play, silent, and the bar says so
+  const decode = () => { if (pcm === null && ac) try { pcm = decodeModel(domToModel(ac)); } catch (e) { pcm = 0; hurt = 1; } return pcm && { sr: +ac.getAttribute('sr'), pcm }; };
   const pending = () => (ac ? [...ac.querySelectorAll('track')].filter((x) => x.getAttribute('frames') === '0' && x.getAttribute('text')) : []);
   function tick() {
     t = ctx ? ctx.currentTime - t0 : performance.now() / 1000 - t0;
@@ -55,14 +56,14 @@ export function attachPlayer(root, decodeModel, domToModel) {
     playing = true; hover = false; showKnob();
     for (const a of anims()) a.pause();
     const audio = decode();
+    let buf = null;
     if (audio && window.AudioContext) {
       ctx = ctx || new AudioContext();
       await ctx.resume();
-      const buf = ctx.createBuffer(1, audio.pcm.length, audio.sr);
-      buf.copyToChannel(audio.pcm, 0);
-      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-      t0 = ctx.currentTime - t; src.start(0, t);
-    } else { ctx = null; t0 = performance.now() / 1000 - t; }
+      try { buf = ctx.createBuffer(1, audio.pcm.length, audio.sr); buf.copyToChannel(audio.pcm, 0); } catch (e) { buf = null; hurt = 1; }
+    }
+    if (buf) { src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); t0 = ctx.currentTime - t; src.start(0, t); }
+    else { ctx = null; t0 = performance.now() / 1000 - t; }
     for (const p of pending()) {
       const at = parseFloat(p.getAttribute('at')) - t;
       if (at >= 0 && window.speechSynthesis) timers.push(setTimeout(() => { const u = new SpeechSynthesisUtterance(p.getAttribute('text')); u.lang = p.getAttribute('lang') || 'en-US'; speechSynthesis.speak(u); }, at * 1000));

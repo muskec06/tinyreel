@@ -43,6 +43,14 @@ Times are `frame × hop / sr` seconds with three decimals; frame index = round(t
    (m samples), then 0; after a short frame its left half is the mirror. Aliasing still cancels (block switching).
 5. Each track is scaled by `vol` and added to the mix at `at`. If the mix peak exceeds 0.98 it is scaled to 0.98.
 
+
+### Damaged data (since 0.99)
+A file can arrive cut short or edited. The reference decoder then does this, and decodes valid files exactly as before:
+- A header out of range is an error with a message: `sr` outside 3000–192000, `hop` not a power of two in 16–8192, `samples` not a whole number in 0 … one hour.
+- A track whose `frames` is not a whole number above 0, or whose frames reach more than four hops past `samples`, is skipped.
+- A value that does not read as a number (a run without `:`, a bin like `x9`, a missing `bins`, `knots` or `gainOffsetDb`) is silence; a sample that is not finite (a huge `gainDb`) is 0 before the peak scaling.
+- The embedded player catches a decoding error: the picture and motion play without sound and the bar says "sound damaged".
+
 ## Encoding (reference encoder, `src/codeaudio.js`)
 
 - Input padded with M zeros in front. Frames whose peak is below −60 dB are skipped.
