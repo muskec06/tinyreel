@@ -134,7 +134,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-click-stages](steps/phase-117/01-click-stages.md) | done | aadaae0 |
-| [02-phase117-gate](steps/phase-117/02-phase117-gate.md) | done | HASH |
+| [02-phase117-gate](steps/phase-117/02-phase117-gate.md) | done | 997f42a |
 
 ## Phase 118 — Long videos at phone speed
 
@@ -153,7 +153,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-117/02-phase117-gate — done (HASH)
+### phase-117/02-phase117-gate — done (997f42a)
 - What exists: report docs/reports/2026-12-18-phase-117.md, 0.118.0, phase-118 step files (long-check --cpu 4 → bench/PHONE.md, fix what fails; gate).
 - Next step will use: tools/long-check.mjs, tools/player-cost.mjs (CPU throttling), src/runtime.js askPart/next. Left: none.
 
