@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `node tools/long-check.mjs --slow` runs the long-video checks with Chromium given a quarter of one CPU core (Linux cgroup; DevTools CPU throttling does not slow workers) and writes bench/PHONE.md: click to sound 1.2–1.6 s there, no wait while playing.
 
 ## 0.118.0 — 2026-12-18 (Click to sound on long scenes)
 - Faster first sound: a play's first part is 3 s instead of 15 s. A new worker decodes slowly until its code warms up (a 15 s part took 175 ms cold, 30 ms warm), so the click waits for less; the parts after it are 15 s as before.

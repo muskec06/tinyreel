@@ -8,7 +8,10 @@
 // first sound (AudioBufferSourceNode.start), the longest main-thread task in that span, and the JS heap after it.
 // Fails when a click blocks the page for more than 1 s.
 //   node tools/long-check.mjs [1 3 5 10] [--write]   (--write: bench/LONG.md)
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+//   --slow: Chromium gets a quarter of one CPU core (a Linux cgroup CPU quota, Linux and root only), counts the frames
+//   the player waits ("…") in 20 s of play, and --write writes bench/PHONE.md. DevTools CPU throttling is not used: it
+//   slows only the page's main thread, not the worker that decodes (phase 118).
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -28,10 +31,21 @@ export function longScene(min, { vary = false } = {}) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const mins = process.argv.slice(2).filter((x) => /^\d+$/.test(x)).map(Number), write = process.argv.includes('--write');
+  const mins = process.argv.slice(2).filter((x) => /^\d+$/.test(x)).map(Number), write = process.argv.includes('--write'), slow = process.argv.includes('--slow');
   const dir = mkdtempSync(join(tmpdir(), 'tinyreel-long-')), rows = [];
   const { chromium } = await import('playwright-core');
-  const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
+  let chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
+  if (slow) {
+    // the browser and every process it starts run in a cgroup allowed 2.5 ms of CPU every 10 ms
+    const v1 = '/sys/fs/cgroup/cpu', g = existsSync(`${v1}/cpu.cfs_quota_us`) ? `${v1}/tinyreel-slow` : '/sys/fs/cgroup/tinyreel-slow';
+    try {
+      mkdirSync(g, { recursive: true });
+      if (g.startsWith(v1)) { writeFileSync(`${g}/cpu.cfs_period_us`, '10000'); writeFileSync(`${g}/cpu.cfs_quota_us`, '2500'); } else writeFileSync(`${g}/cpu.max`, '2500 10000');
+    } catch (e) { console.error(`--slow needs a writable cgroup CPU controller (Linux, root): ${e.message}`); process.exit(2); }
+    const wrap = join(dir, 'chrome.sh');
+    writeFileSync(wrap, `#!/bin/sh\necho $$ > ${g}/cgroup.procs\nexec "${chrome}" "$@"\n`); chmodSync(wrap, 0o755);
+    chrome = wrap;
+  }
   const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info'] });
   try {
     for (const min of mins.length ? mins : [1, 3, 5, 10]) {
@@ -45,6 +59,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
           const s = AudioBufferSourceNode.prototype.start;
           AudioBufferSourceNode.prototype.start = function (...a) { window.__starts = (window.__starts || 0) + 1; if (!window.__start) window.__start = performance.now(); return s.apply(this, a); };
           addEventListener('pointerdown', () => { window.__click = performance.now(); }, true);
+          // frames in which the player shows "…" after its first sound, until __stop is set (--slow)
+          window.__waits = 0;
+          const look = () => { const l = document.querySelector('[data-ui] text'); if (window.__start && !window.__stop && l && l.textContent.startsWith('…')) window.__waits++; requestAnimationFrame(look); };
+          requestAnimationFrame(look);
         });
         await pg.goto(pathToFileURL(file).href);
         await pg.waitForFunction(() => window.tinyreel, null, { timeout: 120000 });
@@ -55,13 +73,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
         await pg.waitForFunction(() => window.__start, null, { timeout: 120000 });
       };
       await open(page);
+      if (slow) { await page.waitForTimeout(20000); await page.evaluate(() => { window.__stop = 1; }); }
       // seeking while the rest decodes: three steps ahead at once, sound starts again from the new place
       await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
       await page.waitForTimeout(400);
       const seekOk = await page.evaluate(() => window.__starts >= 2 && /❚❚/.test(document.querySelector('[data-ui] text').textContent));
       // after sound starts: keep watching the main thread while the rest decodes (if it is done in slices)
       await page.waitForTimeout(Math.min(20000, 1500 + min * 1500));
-      const m = { seekOk, ...(await page.evaluate(() => ({ toSound: window.__start - window.__click, longest: Math.max(0, ...window.__long.filter(([s, d]) => s + d >= window.__click).map(([, d]) => d)), heap: performance.memory ? performance.memory.usedJSHeapSize : 0, playing: /❚❚/.test(document.querySelector('[data-ui] text').textContent) }))) };
+      const m = { seekOk, ...(await page.evaluate(() => ({ toSound: window.__start - window.__click, longest: Math.max(0, ...window.__long.filter(([s, d]) => s + d >= window.__click).map(([, d]) => d)), heap: performance.memory ? performance.memory.usedJSHeapSize : 0, waits: window.__waits, playing: /❚❚/.test(document.querySelector('[data-ui] text').textContent) }))) };
       // the worker's samples are the ones the page would decode itself (a fresh page decodes without the worker)
       const sum = () => { const p = window.tinyreel.decode().pcm, u = new Uint32Array(p.buffer, p.byteOffset, p.length); let h = 2166136261; for (const v of u) h = Math.imul(h ^ v, 16777619); return h >>> 0; };
       const viaWorker = await page.evaluate(sum);
@@ -78,12 +97,25 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const hv = await browser.newPage({ viewport: { width: 960, height: 540 } }); await open(hv, true); m.hovered = await hv.evaluate(() => window.__start - window.__click); await hv.close();
       rows.push({ min, build, kb: r.svg.length / 1024, gz: gzipSync(r.svg).length / 1024, ...m });
       const x = rows[rows.length - 1];
-      console.log(`${min} min: build ${build} ms, ${x.kb.toFixed(0)} KB (gzip ${x.gz.toFixed(0)} KB), click to sound ${Math.round(x.toSound)} ms (median of ${x.clicks.map(Math.round).join(', ')}; after a hover ${Math.round(x.hovered)} ms), longest task ${Math.round(x.longest)} ms, heap ${(x.heap / 1048576).toFixed(0)} MB${x.playing ? '' : ', NOT PLAYING'}${x.same ? ', samples identical' : ', SAMPLES DIFFER'}${x.seekOk ? '' : ', SEEK LOST SOUND'}`);
+      console.log(`${min} min: build ${build} ms, ${x.kb.toFixed(0)} KB (gzip ${x.gz.toFixed(0)} KB), click to sound ${Math.round(x.toSound)} ms (median of ${x.clicks.map(Math.round).join(', ')}; after a hover ${Math.round(x.hovered)} ms), longest task ${Math.round(x.longest)} ms, heap ${(x.heap / 1048576).toFixed(0)} MB${slow ? `, waits in 20 s ${x.waits}` : ''}${x.playing ? '' : ', NOT PLAYING'}${x.same ? ', samples identical' : ', SAMPLES DIFFER'}${x.seekOk ? '' : ', SEEK LOST SOUND'}`);
     }
   } finally { await browser.close(); rmSync(dir, { recursive: true, force: true }); }
-  const bad = rows.filter((r) => r.longest > 1000 || r.toSound > 500 || !r.playing || !r.same || !r.seekOk);
-  console.log(`long videos: ${rows.length} lengths, ${bad.length} fail (sound over 0.5 s, a task over 1 s, a lost seek or different samples)`);
-  if (write) {
+  const bad = rows.filter((r) => r.longest > 1000 || r.toSound > 500 || !r.playing || !r.same || !r.seekOk || (slow && r.waits));
+  console.log(`long videos${slow ? ' at a quarter core' : ''}: ${rows.length} lengths, ${bad.length} fail (sound over 0.5 s, a task over 1 s, a lost seek or different samples${slow ? ', a wait while playing' : ''})`);
+  if (write && slow) {
+    const n = (x) => Math.round(x).toLocaleString('en');
+    writeFileSync('bench/PHONE.md', `# Long videos on a slow CPU
+
+Generated by \`node tools/long-check.mjs --slow --write\` (Linux, root). The scenes and checks of [LONG.md](LONG.md), with Chromium and every process it starts given a quarter of one CPU core (a cgroup CPU quota of 2.5 ms every 10 ms): one core 4× slower than this machine's, shared by the page, the worker and the browser. That is stricter than a phone, which has several slower cores; DevTools CPU throttling is not used because it slows only the page's main thread, not the worker that decodes. *Waits* counts the frames in which the player showed "…" in the 20 s after its first sound. Passing: as in LONG.md, and no wait while playing.
+
+| length | click to sound | clicks | after a hover | longest task | waits in 20 s | samples |
+|---|---:|---|---:|---:|---:|---|
+${rows.map((r) => `| ${r.min} min | ${n(r.toSound)} ms | ${r.clicks.map(n).join(', ')} | ${n(r.hovered)} ms | ${n(r.longest)} ms | ${r.waits} | ${r.same ? 'identical' : '**differ**'} |`).join('\n')}
+
+${bad.length ? `${bad.length} of ${rows.length} fail.` : 'All lengths pass.'}
+`);
+  }
+  if (write && !slow) {
     const n = (x) => Math.round(x).toLocaleString('en');
     writeFileSync('bench/LONG.md', `# Long videos
 
