@@ -124,7 +124,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-first-sound](steps/phase-102/01-first-sound.md) | done | HASH |
+| [01-first-sound](steps/phase-102/01-first-sound.md) | done | e4ab0f6 |
 | [02-phase102-gate](steps/phase-102/02-phase102-gate.md) | pending | |
 
 ## Tried and rejected
@@ -137,7 +137,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-102/01-first-sound — done (HASH)
+### phase-102/01-first-sound — done (e4ab0f6)
 - What exists: player startWork(): the page picks tracks sounding in [t, t+15 s] from their attributes and posts them first; the worker decodes that part, then the page sends the whole text; whole() swaps buffers 0.1 s ahead on the audio clock. Only for scenes over 15 s with tracks left out.
 - Numbers (bench/LONG.md): click to sound 235–439 ms for 1–10 min (was up to 2,128 ms); longest task ≤ 86 ms; seek during decode keeps sound; samples identical. long-check fails above 500 ms.
 - Exactness: test/player.test.js (part == whole slice at 0, 20.3, 50 s). Peak scaling would break it; no gallery or long scene needs it (D-092). No format change.
