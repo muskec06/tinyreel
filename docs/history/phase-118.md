@@ -11,3 +11,7 @@
 - What exists: the player keeps its animation list with each one's changing span from its keyframes and sets only those that change since the last time shown (D-105); same computed styles at 40 times on all gallery files and the 3-min scene; stills match. Player 14 KB.
 - Numbers: player-cost seek median ~10× less (passwords 2.1 → 0.2 ms); quarter core: click 1.2–1.5 s, longest task 0.5–0.9 s (goals 1 s / 0.3 s not reached); 1× long-check 10 min click 89 ms.
 - Left: worker cold start and first-frame layout at a slow CPU → phase 119 (gate).
+
+### phase-118/02-phase118-gate — done (e8c1938)
+- What exists: report docs/reports/2026-12-18-phase-118.md, 0.119.0, phase-119 step files (worker cold start; first frame's layout; gate).
+- Next step will use: tools/long-check.mjs --slow, src/runtime.js worker(), Chromium tracing as in phase 118. Left: none.

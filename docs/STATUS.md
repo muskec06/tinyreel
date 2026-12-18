@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-119/03-phase119-gate](steps/phase-119/03-phase119-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118
+**Next step:** [phase-120/01-idle-warm](steps/phase-120/01-idle-warm.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119
 
 ## Phases
 
@@ -128,15 +128,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 116 | Memory on long videos | 2 | done |
 | 117 | Click to sound on long scenes | 2 | done |
 | 118 | Long videos at phone speed | 3 | done |
-| 119 | First play on a slow CPU | 3 | active |
-
-## Phase 118 — Long videos at phone speed
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01a-phone-measure](steps/phase-118/01a-phone-measure.md) | done | a3c914a |
-| [01b-phone-fix](steps/phase-118/01b-phone-fix.md) | done, goal not reached | ec3f1c0 |
-| [02-phase118-gate](steps/phase-118/02-phase118-gate.md) | done | e8c1938 |
+| 119 | First play on a slow CPU | 3 | done |
+| 120 | Warm when idle | 2 | active |
 
 ## Phase 119 — First play on a slow CPU
 
@@ -144,7 +137,14 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-cold-worker](steps/phase-119/01-cold-worker.md) | done | 11bbe69 |
 | [02-first-layout](steps/phase-119/02-first-layout.md) | done | 206dada |
-| [03-phase119-gate](steps/phase-119/03-phase119-gate.md) | pending | |
+| [03-phase119-gate](steps/phase-119/03-phase119-gate.md) | done | HASH |
+
+## Phase 120 — Warm when idle
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-idle-warm](steps/phase-120/01-idle-warm.md) | pending | |
+| [02-phase120-gate](steps/phase-120/02-phase120-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -155,6 +155,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
 
 ## Handoff notes (last 3)
+
+### phase-119/03-phase119-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-119.md, 0.120.0, phase-120 step files (warm the worker when idle; gate).
+- Next step will use: src/runtime.js warm-up (pointerenter/focus), tools/long-check.mjs --slow. Left: none.
 
 ### phase-119/02-first-layout — done (206dada)
 - What exists: traced at a quarter core, the first frame's 0.5–0.9 s "Layout" is ~2 ms of CPU; the main thread waits for the one quarter core while the worker decodes. `long-check --slow` now reports the longest task's own CPU (Chromium trace): 9–67 ms (bench/PHONE.md). No player change for layout (D-107).
@@ -167,7 +171,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: first part 1 s, each next part twice as long up to 15 s (D-106, replaces D-103); fix: a play from 1e-15 s before a part's first sample threw on a negative offset and hung on "…" (1 in 5 runs of three quick seeks; test added, fails on the old player).
 - Numbers: quarter core click 1.2–1.5 → 0.78–1.06 s, after a hover 0.3–0.5 → 0.06–0.12 s, waits 0; 1× long-check 10 min ~60 ms; slow-check both pass.
 - Next step will use: phase-119/02 (first frame's layout). Left: none.
-
-### phase-118/02-phase118-gate — done (e8c1938)
-- What exists: report docs/reports/2026-12-18-phase-118.md, 0.119.0, phase-119 step files (worker cold start; first frame's layout; gate).
-- Next step will use: tools/long-check.mjs --slow, src/runtime.js worker(), Chromium tracing as in phase 118. Left: none.

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+
+## 0.120.0 — 2026-12-18 (First play on a slow CPU)
+
+## 0.120.0 — 2026-12-18 (First play on a slow CPU)
 - Fix: since the last change a play's first sound source was not kept in the player's list, so a pause or seek left it playing to its end; a test now pauses and counts the sources still on.
 - `node tools/long-check.mjs --slow` reports the main thread's own CPU time in its longest task (from a Chromium trace): 9–67 ms; the rest of that task's 0.4–0.9 s is the main thread waiting for the quarter core while the worker decodes.
 - A play's first part is 1 s and each next part twice as long, up to 15 s: on a slow CPU the click waits for a short decode, and each part is decoded while the one before plays.
