@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.124.0 — 2026-12-18 (A row in one line)
 - New shape `row id x,y WxH labels=2,5,8`: a row of equal boxes, each with its label inside, as `id-1`… (one line for an array, a queue or memory cells). binary-search uses it: 1,283 → 927 tokens. The guide names it in one row and stays under 1,300 tokens (a few phrases shortened).
 
 ## 0.123.0 — 2026-12-18 (An algorithm explainer)
