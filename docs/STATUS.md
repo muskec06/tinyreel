@@ -119,7 +119,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-playground-fuzz](steps/phase-97/01-playground-fuzz.md) | done | HASH |
+| [01-playground-fuzz](steps/phase-97/01-playground-fuzz.md) | done | 74c73fb |
 | [02-phase97-gate](steps/phase-97/02-phase97-gate.md) | pending | |
 
 ## Tried and rejected
@@ -132,7 +132,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-97/01-playground-fuzz — done (HASH)
+### phase-97/01-playground-fuzz — done (74c73fb)
 - What exists: tools/playground-fuzz.mjs (9 inputs, about 30 s, in check.sh when Chromium exists), bench/PLAYGROUND-FUZZ.md: 0 uncaught, longest freeze 0.45 s.
 - Fixed: Share and the problem list overflowed the stack on 1 MB scenes; broken/empty/not-deflate share links threw or said nothing (now a warning, the example opens); 84 s freeze on a 1 MB scene.
 - Compiler: the text-cover check used a grid instead of all pairs and capped warnings at 50: 1 MB scene 102 s → 2.4 s (`tinyreel build`); gallery stills unchanged; test added.
