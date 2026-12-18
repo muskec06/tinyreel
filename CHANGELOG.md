@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- A play's first part is 1 s and each next part twice as long, up to 15 s: on a slow CPU the click waits for a short decode, and each part is decoded while the one before plays.
+- Fix: a play from a time a hair (1e-15 s) before a part's first sample stopped with the label on "…" (the offset into the part was negative); it showed up in about 1 of 5 runs of three quick seeks with 1 s parts.
 
 ## 0.119.0 — 2026-12-18 (Long videos at phone speed)
 - Cheaper frames: the player sets only the animations whose keyframes change between the last time shown and the new one, and no longer asks the page for its animations every frame; a seek's JavaScript is about 10× less (bench/PLAYER-COST.md), the picture the same (checked on every gallery file and a long scene, frame by frame).

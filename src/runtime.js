@@ -94,7 +94,8 @@ export function attachPlayer(root, decodeModel, domToModel) {
     return w;
   };
   // ask for the part of L s from sample f (once the tracks it needs are in); none when the whole mix is as near.
-  // A play's first part is 3 s: a new worker decodes slowly until its code warms up, so the click waits for less (phase 117)
+  // A play's first part is 1 s and each next one twice as long, up to 15 s: the click waits only for a short decode, and
+  // each part is decoded while the one before plays (phases 117, 119)
   const askPart = (f, L = 15) => {
     if (asked.has(f) || pcm !== null || work === 2) return;
     const t = f / sr, n = num(ac, 'samples'), hop = num(ac, 'hop');
@@ -115,9 +116,9 @@ export function attachPlayer(root, decodeModel, domToModel) {
       if (!AC()) return fin() ? ok(null) : later(() => AC() || fin(), look);
       if (pcm !== null || (work === 2 && fin())) return ok(decode());
       if (work === 2) return later(fin, look);
-      const s = Math.floor(t * sr), p = got.find((q) => q.f <= s && s + sr < q.u);
+      const s = Math.floor(t * sr), p = got.find((q) => q.f <= s && s + sr / 2 < q.u);
       if (p) return ok({ sr, pcm: p.y, f: p.f });
-      askPart(s, 3);
+      askPart(s, 1);
       if (!work && fin()) worker();
       wait.push(look);
     };
@@ -168,25 +169,25 @@ export function attachPlayer(root, decodeModel, domToModel) {
     }
     const put = (y, when, off) => { const b = ctx.createBuffer(1, y.length, sr), x = ctx.createBufferSource(); b.copyToChannel(y, 0); x.buffer = b; x.connect(ctx.destination); x.start(when, off); srcs.push(x); return x; };
     if (buf) {
-      const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.destination); t0 = ctx.currentTime - t; x.start(0, t - (audio.f || 0) / audio.sr); srcs.push(x);
+      const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.destination); t0 = ctx.currentTime - t; x.start(0, Math.max(0, t - (audio.f || 0) / audio.sr)); // t from a part's first sample can be 1e-15 below it srcs.push(x);
       // playing parts: the next one is asked for once it is due within a minute and starts on the sample where this one
       // ends; if it is late, the player waits for it from there ("…")
-      const next = (f) => {
+      const next = (f, L) => {
         if (f >= num(ac, 'samples') || run !== plays || pcm !== null || work === 2) return;
         const due = t0 + f / sr - ctx.currentTime - 60;
-        if (due > 0) return timers.push(setTimeout(() => next(f), due * 1000));
-        askPart(f);
+        if (due > 0) return timers.push(setTimeout(() => next(f, L), due * 1000));
+        askPart(f, L);
         const look = () => {
           if (run !== plays || pcm !== null || work === 2) return;
           const q = got.find((p) => p.f === f);
           if (!q) return wait.push(look);
           const when = t0 + f / sr;
           if (when < ctx.currentTime + 0.02) { stop(); seek(f / sr); return play(); }
-          put(q.y, when, 0); speak(run); next(q.u);
+          put(q.y, when, 0); speak(run); next(q.u, Math.min(15, 2 * L));
         };
         look();
       };
-      if (audio.f !== undefined) { next(audio.f + audio.pcm.length); whole().then((all) => {
+      if (audio.f !== undefined) { next(audio.f + audio.pcm.length, Math.min(15, (2 * audio.pcm.length) / sr)); whole().then((all) => {
         // when the whole mix is ready, it takes over at the same sample, 0.1 s ahead on the clock
         if (run !== plays || !all) return;
         const when = ctx.currentTime + 0.1, old = srcs.splice(0);
@@ -222,7 +223,7 @@ export function attachPlayer(root, decodeModel, domToModel) {
   root.addEventListener('click', (e) => { if (e.target !== hit) playing ? stop() : play(); });
   // warm before the click: when the pointer reaches the video or it gets focus, the worker starts and decodes the part
   // a click would play first (never on page load alone: a video nobody touches does no work)
-  const warm = () => { if (AC() && pcm === null && !work) askPart(Math.floor((t >= D - 0.05 || t === poster ? 0 : t) * sr), 3); };
+  const warm = () => { if (AC() && pcm === null && !work) askPart(Math.floor((t >= D - 0.05 || t === poster ? 0 : t) * sr), 1); };
   root.addEventListener('pointerenter', warm, { once: true });
   root.addEventListener('focus', warm, { once: true });
   // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
