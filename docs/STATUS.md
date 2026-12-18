@@ -128,7 +128,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-play-early](steps/phase-106/01-play-early.md) | done | HASH |
+| [01-play-early](steps/phase-106/01-play-early.md) | done | 8f88487 |
 | [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | pending | |
 
 ## Tried and rejected
@@ -141,7 +141,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-106/01-play-early — done (HASH)
+### phase-106/01-play-early — done (8f88487)
 - What exists: SVG order shapes → player → `<audio-code>` (tracks in start order; spec "Order"); the player finds `<audio-code>` lazily, asks the worker for 15 s parts from tracks already loaded, chains them on exact samples, swaps to the whole mix after load; "…" on the label while it waits (D-096).
 - Result (bench/SLOW.md, 1.6 Mbit/s): 10 min scene first sound 64 s → 3.8 s, 0 waits in 25 s of play; gallery ~1 s; picture unchanged. long-check 5/10 ok (10 min ~470 ms, the old player measures the same today).
 - Player 11.7 → 12.7 KB (README "12 KB"). Gallery rebuilt (md5 stable), stills 21 match, tests 141, a11y/many/embed/damage ok.
