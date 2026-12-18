@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-90/01-edit-pairs](steps/phase-90/01-edit-pairs.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-90/02-phase90-gate](steps/phase-90/02-phase90-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89
 
 ## Phases
@@ -113,7 +113,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-edit-pairs](steps/phase-90/01-edit-pairs.md) | pending | |
+| [01-edit-pairs](steps/phase-90/01-edit-pairs.md) | done | HASH |
 | [02-phase90-gate](steps/phase-90/02-phase90-gate.md) | pending | |
 
 ## Tried and rejected
@@ -126,6 +126,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-90/01-edit-pairs — done (HASH)
+- What exists: tools/edit-eval.mjs `--edits` (pairsMessage, applyAnswer via `applyEdits`), 56 answers in evals/edits-pairs ($0.20), bench/EDIT.md "Pairs instead of the whole scene" section; readme-numbers counts evals/edits-pairs (spend $15.22).
+- Result: tokens Haiku −54 %, Qwen −33 %, Gemini −24 %, all 14 landed; GPT 2 of 14 applied (follows "Output only .reel code").
+- Decision: D-086, chat edits keep the whole scene; no docs change; SYSTEM_PROMPT unchanged.
+- Next step will use: phase-90/02 gate. Left: none.
+
 ### phase-89/03-phase89-gate — done (e5dd9fe)
 - What exists: report docs/reports/2026-12-18-phase-89.md, 0.90.0, README agent paragraph names `edits`, phase-90 step files (edits without tools; gate).
 - Next step will use: tools/edit-eval.mjs (`--live`, scoring), evals/edits.jsonl, `applyEdits` in bin/tinyreel-mcp.js, bench/EDIT.md, cap $0.5. Left: none.
@@ -135,8 +141,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Result: 18/18 clean; 21 rebuilds, all by edits (median 61 tokens); cost per run down 3 % (Haiku), 7 % (GPT), 33 % (Gemini, turns 10.2 → 6.5).
 - Decision: D-085, AGENTS.md and the build tool's description lead with `edits`. README spend $15.02.
 - Next step will use: phase-89/03 gate. Left: none.
-
-### phase-89/01-build-edits — done (55592de)
-- What exists: MCP `tinyreel_build {edits: [{old, new}]}` with `name` (the server keeps each name's last good scene, `lastScene`) or with `file` (written, then built); `applyEdits` exported; a failed edit builds nothing and names the edit, its count, or the closest line (near.js `distance`). Reply starts `applied N edits`.
-- Tests over stdio in test/mcp.test.js; README MCP line; tool description.
-- Next step will use: tools/agent-eval.mjs (add `--edits`, like `--files`), evals/agent-v6/-v7, cap $1. Left: none.

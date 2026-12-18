@@ -1,0 +1,12 @@
+```json
+[
+  {
+    "old": "text app    320,62 \"Sensors\" size=13 weight=700 fill=#11151c",
+    "new": "text app    320,62 \"Plant check\" size=13 weight=700 fill=#11151c"
+  },
+  {
+    "old": "text btnl   320,271 \"Run check\" size=12 weight=600 fill=#ffffff",
+    "new": "text btnl   320,271 \"Check now\" size=12 weight=600 fill=#ffffff"
+  }
+]
+```

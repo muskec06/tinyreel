@@ -1,0 +1,16 @@
+```json
+[
+  {
+    "old": "chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4 values=1.2k,1.4k,1.7k,2.4k trend=#3cff9a",
+    "new": "chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4,2.9 labels=Q1,Q2,Q3,Q4,Q5 values=1.2k,1.4k,1.7k,2.4k,2.9k trend=#3cff9a"
+  },
+  {
+    "old": "scale q-4 2.0s..2.8s 0..1",
+    "new": "scale q-4 2.0s..2.8s 0..1\nscale q-5 2.4s..3.2s 0..1"
+  },
+  {
+    "old": "fade q-v4 2.8s..3.1s",
+    "new": "fade q-v4 2.8s..3.1s\nfade q-v5 3.2s..3.5s"
+  }
+]
+```

@@ -1,0 +1,89 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "answers": {
+  "hello-title": {
+   "prompt": 2202,
+   "completion": 605,
+   "cost": 0.00392,
+   "finish": "stop"
+  },
+  "hello-led": {
+   "prompt": 2208,
+   "completion": 443,
+   "cost": 0.003317,
+   "finish": "stop"
+  },
+  "greeting-french": {
+   "prompt": 1962,
+   "completion": 4722,
+   "cost": 0.019179,
+   "finish": "stop"
+  },
+  "greeting-spin": {
+   "prompt": 1952,
+   "completion": 373,
+   "cost": 0.002863,
+   "finish": "stop"
+  },
+  "data-q5": {
+   "prompt": 2000,
+   "completion": 5146,
+   "cost": 0.020798,
+   "finish": "stop"
+  },
+  "data-orange": {
+   "prompt": 1999,
+   "completion": 758,
+   "cost": 0.004342,
+   "finish": "stop"
+  },
+  "flow-latency": {
+   "prompt": 2140,
+   "completion": 310,
+   "cost": 0.002767,
+   "finish": "stop"
+  },
+  "flow-voice": {
+   "prompt": 2145,
+   "completion": 4805,
+   "cost": 0.019627,
+   "finish": "stop"
+  },
+  "ohm-slow": {
+   "prompt": 2370,
+   "completion": 2110,
+   "cost": 0.00969,
+   "finish": "stop"
+  },
+  "ohm-no-r": {
+   "prompt": 2364,
+   "completion": 1404,
+   "cost": 0.007038,
+   "finish": "stop"
+  },
+  "tap-rename": {
+   "prompt": 2449,
+   "completion": 800,
+   "cost": 0.004837,
+   "finish": "stop"
+  },
+  "tap-dark": {
+   "prompt": 2455,
+   "completion": 1764,
+   "cost": 0.008456,
+   "finish": "stop"
+  },
+  "trend-q5": {
+   "prompt": 1952,
+   "completion": 4337,
+   "cost": 0.017728,
+   "finish": "stop"
+  },
+  "trend-orange": {
+   "prompt": 1951,
+   "completion": 676,
+   "cost": 0.003998,
+   "finish": "stop"
+  }
+ }
+}

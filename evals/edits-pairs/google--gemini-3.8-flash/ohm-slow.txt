@@ -1,0 +1,8 @@
+```json
+[
+  {
+    "old": "move  e1    3.6s..5.2s from=0,0 to=60,0 ease=linear\nmove  e2    3.6s..5.2s from=0,0 to=60,0 ease=linear\nmove  e3    3.6s..5.2s from=0,-60 to=0,40 ease=linear",
+    "new": "move  e1    3.6s..6.8s from=0,0 to=60,0 ease=linear\nmove  e2    3.6s..6.8s from=0,0 to=60,0 ease=linear\nmove  e3    3.6s..6.8s from=0,-60 to=0,40 ease=linear"
+  }
+]
+```

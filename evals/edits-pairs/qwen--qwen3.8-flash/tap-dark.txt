@@ -1,0 +1,8 @@
+```json
+[
+  {"old":"bg=#eef1f6","new":"bg=#0e1726"},
+  {"old":"\"1. Open the app\" size=15 weight=600 fill=#11151c","new":"\"1. Open the app\" size=15 weight=600 fill=#ffffff"},
+  {"old":"\"2. One tap\" size=15 weight=600 fill=#11151c","new":"\"2. One tap\" size=15 weight=600 fill=#ffffff"},
+  {"old":"\"3. Instant answer\" size=15 weight=600 fill=#11151c","new":"\"3. Instant answer\" size=15 weight=600 fill=#ffffff"}
+]
+```

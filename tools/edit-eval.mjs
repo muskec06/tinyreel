@@ -7,6 +7,8 @@
 //   node tools/edit-eval.mjs --self         each case's check fails on the unedited reel (the checks test the change)
 //   node tools/edit-eval.mjs --live --model a/b,c/d [--max-usd 1] [--max-tokens 16000]
 //       one pass through OpenRouter with ai/SYSTEM_PROMPT.md as the system prompt; answers + usage saved, spend limit kept.
+//   --edits (phase 90, with --live): the answer is a JSON list of {old, new} pairs instead of the whole scene
+//       (evals/edits-pairs/), applied with applyEdits and scored the same way; bench/EDIT.md compares the two.
 // Cases: evals/edits.jsonl — { id, file, request, must?: [regex], mustNot?: [regex], voices?: n } (regexes use the m flag).
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -14,14 +16,27 @@ import { fileURLToPath } from 'node:url';
 import { getEncoding } from 'js-tiktoken';
 import { compile } from '../src/index.js';
 import { extractReel, modelDir } from './eval.mjs';
+import { applyEdits } from '../bin/tinyreel-mcp.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const enc = getEncoding('o200k_base');
-const BASE = join(ROOT, 'evals/edits');
+const BASE = join(ROOT, 'evals/edits'), PAIRS = join(ROOT, 'evals/edits-pairs');
 
 export const loadCases = () => readFileSync(join(ROOT, 'evals/edits.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
 
 export const userMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nReply with the whole edited scene in one \`\`\`reel block.\n`;
+
+export const pairsMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nDo not reply with the whole scene. Reply with the change as a JSON list of replacements in one \`\`\`json block: [{"old": "…", "new": "…"}]. Each old is text copied exactly from the scene (a line, or part of one) that occurs there once; new is what takes its place (new lines included, joined with \\n). They are applied in order.`;
+
+/** A pairs answer applied to the case's scene: { src } or { src: '', why }. */
+export function applyAnswer(c, text) {
+  const m = /```json\s*\n([\s\S]*?)```/.exec(text) || /(\[[\s\S]*\])/.exec(text);
+  if (!m) return { src: '', why: 'no JSON list in the answer' };
+  let pairs;
+  try { pairs = JSON.parse(m[1]); } catch (e) { return { src: '', why: `JSON does not parse: ${e.message}` }; }
+  const r = applyEdits(readFileSync(join(ROOT, c.file), 'utf8'), pairs);
+  return r.error ? { src: '', why: r.error } : { src: r.src };
+}
 
 /** The lines only in a (out) and only in b (in), as multisets of trimmed lines; blank lines ignored. */
 export function lineChanges(a, b) {
@@ -56,12 +71,12 @@ export async function scoreEdit(c, src) {
   return r;
 }
 
-async function live(models, cases, maxUsd, maxTokens) {
+async function live(models, cases, maxUsd, maxTokens, pairs = false) {
   const system = readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
   const key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
   let spent = 0;
   for (const model of models) {
-    const dir = join(BASE, modelDir(model)), uf = join(dir, 'usage.json');
+    const dir = join(pairs ? PAIRS : BASE, modelDir(model)), uf = join(dir, 'usage.json');
     mkdirSync(dir, { recursive: true });
     const usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model, answers: {} };
     for (const c of cases) {
@@ -71,7 +86,7 @@ async function live(models, cases, maxUsd, maxTokens) {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ model, temperature: 0, max_tokens: maxTokens, usage: { include: true },
-          messages: [{ role: 'system', content: system }, { role: 'user', content: userMessage(c) }] }),
+          messages: [{ role: 'system', content: system }, { role: 'user', content: pairs ? pairsMessage(c) : userMessage(c) }] }),
       });
       const j = await res.json().catch(() => ({}));
       const ch = j.choices?.[0], text = ch?.message?.content || '';
@@ -88,17 +103,19 @@ async function live(models, cases, maxUsd, maxTokens) {
 }
 
 /** Every saved answer scored: [{ model, id, ...score, completion, cost }]. */
-export async function scoreAll(cases = loadCases()) {
+export async function scoreAll(cases = loadCases(), base = BASE) {
   const rows = [];
-  if (!existsSync(BASE)) return rows;
-  for (const m of readdirSync(BASE).sort()) {
-    const uf = join(BASE, m, 'usage.json'), usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model: m, answers: {} };
+  if (!existsSync(base)) return rows;
+  for (const m of readdirSync(base).sort()) {
+    const uf = join(base, m, 'usage.json'), usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model: m, answers: {} };
     for (const c of cases) {
-      const f = join(BASE, m, `${c.id}.txt`);
+      const f = join(base, m, `${c.id}.txt`);
       if (!existsSync(f)) continue;
-      const s = await scoreEdit(c, extractReel(readFileSync(f, 'utf8')));
-      const u = usage.answers[c.id] || {}, jf = join(BASE, m, `${c.id}.judge.json`), judge = existsSync(jf) ? JSON.parse(readFileSync(jf, 'utf8')) : null;
-      rows.push({ model: usage.model, id: c.id, ...s, completion: u.completion, cost: u.cost || 0, judge });
+      const text = readFileSync(f, 'utf8'), a = base === PAIRS ? applyAnswer(c, text) : { src: extractReel(text) };
+      const s = await scoreEdit(c, a.src);
+      if (a.why) s.failed = [a.why];
+      const u = usage.answers[c.id] || {}, jf = join(base, m, `${c.id}.judge.json`), judge = existsSync(jf) ? JSON.parse(readFileSync(jf, 'utf8')) : null;
+      rows.push({ model: usage.model, id: c.id, ...s, applied: !a.why, completion: u.completion, cost: u.cost || 0, judge });
     }
   }
   return rows;
@@ -117,6 +134,19 @@ async function table() {
     L.push(`| ${m} | ${rs.length}/${cases.length} | ${rs.filter((r) => r.valid).length} | ${rs.filter((r) => r.landed).length} | ${rs.filter((r) => r.landed && !r.warnings.length).length} | ${median(rs.map((r) => r.added))} / ${median(rs.map((r) => r.removed))} | ${median(rs.map((r) => r.completion || 0))} | ${follow(rs)} | ${low(rs)} | $${rs.reduce((s, r) => s + r.cost, 0).toFixed(3)} |`);
   }
   const all = rows.length, landed = rows.filter((r) => r.landed);
+  // phase 90: the same cases answered as {old, new} pairs
+  const prow = await scoreAll(cases, PAIRS), pm = [...new Set(prow.map((r) => r.model))];
+  const pairsMd = prow.length ? `
+## Pairs instead of the whole scene
+
+[Phase 90](../docs/steps/phase-90/01-edit-pairs.md): the same cases and models, one pass, the same system prompt, but the user message asks for the change as a JSON list of \`{old, new}\` replacements (each old copied from the scene, found once) instead of the whole scene. The pairs are applied with \`applyEdits\` (the MCP server's), then scored with the same checks; a list that does not parse or apply counts as not compiled. Answers: [evals/edits-pairs/](../evals/edits-pairs/). \`node tools/edit-eval.mjs --live --edits --model …\`
+
+| model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+${pm.map((m) => { const rs = prow.filter((r) => r.model === m), ws = rows.filter((r) => r.model === m); return `| ${m} | ${rs.length}/${cases.length} | ${rs.filter((r) => r.applied).length} | ${rs.filter((r) => r.landed).length} | ${rs.filter((r) => r.landed && !r.warnings.length).length} | ${median(rs.map((r) => r.completion || 0))} | ${ws.filter((r) => r.landed).length}, ${median(ws.map((r) => r.completion || 0))} | $${rs.reduce((t, r) => t + r.cost, 0).toFixed(3)} |`; }).join('\n')}
+
+${prow.filter((r) => !r.landed || r.warnings.length).map((r) => `- ${r.model} · ${r.id}: ${[...r.failed, ...r.warnings].join('; ').slice(0, 200)}`).join('\n') || '- every pair answer landed without new warnings'}
+` : '';
   const miss = rows.filter((r) => !r.landed || r.warnings.length).map((r) => `- ${r.model} · ${r.id}: ${[...r.failed, ...r.warnings].join('; ').slice(0, 200)}`);
   const per = cases.map((c) => { const rs = rows.filter((r) => r.id === c.id); return `| ${c.id} | ${c.request.replace(/\|/g, '\\|')} | ${enc.encode(readFileSync(join(ROOT, c.file), 'utf8')).length} | ${rs.filter((r) => r.landed).length}/${rs.length} | ${median(rs.map((r) => r.added + r.removed))} | ${follow(rs)} |`; });
   return `# Edit eval
@@ -148,7 +178,7 @@ ${miss.join('\n') || '- none'}
 ${['position', 'text', 'color', 'timing', 'other'].map((k) => [k, judged(rows).filter((r) => r.judge.follow < 5 && r.judge.cause === k)]).filter(([, rs]) => rs.length).map(([k, rs]) => `| ${k} | ${rs.length} | ${rs.filter((r) => r.judge.follow <= 3).length} |`).join('\n')}
 
 ${judged(rows).filter((r) => r.judge.follow <= 3).sort((x, y) => x.judge.follow - y.judge.follow || x.id.localeCompare(y.id)).map((r) => `- ${r.judge.follow} · ${r.model} · ${r.id} (${r.judge.cause}): ${r.judge.note}`).join('\n')}
-`;
+${pairsMd}`;
 }
 
 async function main() {
@@ -162,7 +192,7 @@ async function main() {
   if (args.includes('--live')) {
     const mi = args.indexOf('--model'), ui = args.indexOf('--max-usd'), ti = args.indexOf('--max-tokens');
     if (mi < 0) throw new Error('--live needs --model <openrouter id>[,<id>...]');
-    const usd = await live(args[mi + 1].split(','), cases, ui < 0 ? 1 : +args[ui + 1], ti < 0 ? 16000 : +args[ti + 1]);
+    const usd = await live(args[mi + 1].split(','), cases, ui < 0 ? 1 : +args[ui + 1], ti < 0 ? 16000 : +args[ti + 1], args.includes('--edits'));
     console.error(`spent $${usd.toFixed(3)}`);
   }
   const md = await table();

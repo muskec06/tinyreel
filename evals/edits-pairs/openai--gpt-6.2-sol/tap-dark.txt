@@ -1,0 +1,4 @@
+reel 640x360 7.4s bg=#0e1726 poster=4.2 sub=dark
+text cap1   120,120 "1. Open the app" size=15 weight=600 fill=#eef1f6
+text cap2   520,180 "2. One tap" size=15 weight=600 fill=#eef1f6
+text cap3   520,226 "3. Instant answer" size=15 weight=600 fill=#eef1f6

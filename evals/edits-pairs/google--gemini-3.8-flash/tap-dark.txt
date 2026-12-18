@@ -1,0 +1,12 @@
+```json
+[
+  {
+    "old": "reel 640x360 7.4s bg=#eef1f6 poster=4.2 sub=dark",
+    "new": "reel 640x360 7.4s bg=#0e1726 poster=4.2"
+  },
+  {
+    "old": "text cap1   120,120 \"1. Open the app\" size=15 weight=600 fill=#11151c\ntext cap2   520,180 \"2. One tap\" size=15 weight=600 fill=#11151c\ntext cap3   520,226 \"3. Instant answer\" size=15 weight=600 fill=#11151c",
+    "new": "text cap1   120,120 \"1. Open the app\" size=15 weight=600 fill=#ffffff\ntext cap2   520,180 \"2. One tap\" size=15 weight=600 fill=#ffffff\ntext cap3   520,226 \"3. Instant answer\" size=15 weight=600 fill=#ffffff"
+  }
+]
+```

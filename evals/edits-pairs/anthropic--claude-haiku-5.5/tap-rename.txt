@@ -1,0 +1,6 @@
+```json
+[
+  {"old": "\"Sensors\"", "new": "\"Plant check\""},
+  {"old": "\"Run check\"", "new": "\"Check now\""}
+]
+```

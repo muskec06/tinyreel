@@ -1,0 +1,8 @@
+```json
+[
+  {
+    "old": "say 4.3s \"The database answers, and the screen updates.\"",
+    "new": "say 4.3s \"The database answers, and the screen updates.\"\nsay +0.3s \"All in under a tenth of a second.\""
+  }
+]
+```

@@ -1,0 +1,11 @@
+```json
+[
+  {"old": "One scene, three languages", "new": "One scene, four languages"},
+  {"old": "or --lang de.", "new": ", --lang de or --lang fr."},
+  {"old": "langs=tr,de", "new": "langs=tr,de,fr"},
+  {"old": "de=\"Hallo\"", "new": "de=\"Hallo\" fr=\"Bonjour\""},
+  {"old": "de=\"eine Szene · drei Sprachen\"", "new": "de=\"eine Szene · drei Sprachen\" fr=\"une scène · trois langues\""},
+  {"old": "de=\"Hallo! Dieselbe Szene spricht deine Sprache.\"", "new": "de=\"Hallo! Dieselbe Szene spricht deine Sprache.\" fr=\"Bonjour ! La même scène parle votre langue.\""},
+  {"old": "de=\"Nur die Wörter ändern sich.\"", "new": "de=\"Nur die Wörter ändern sich.\" fr=\"Seuls les mots changent.\""}
+]
+```

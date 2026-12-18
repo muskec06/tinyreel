@@ -1,0 +1,8 @@
+# [
+#   {"old":"# One scene, three languages: build with --lang tr or --lang de.","new":"# One scene, four languages: build with --lang tr, --lang de, or --lang fr."},
+#   {"old":"langs=tr,de","new":"langs=tr,de,fr"},
+#   {"old":"tr=\"Merhaba\" de=\"Hallo\"","new":"tr=\"Merhaba\" de=\"Hallo\" fr=\"Bonjour\""},
+#   {"old":"\"one scene · three languages\" size=14 fill=#8fa3bf tr=\"tek sahne · üç dil\" de=\"eine Szene · drei Sprachen\"","new":"\"one scene · four languages\" size=14 fill=#8fa3bf tr=\"tek sahne · dört dil\" de=\"eine Szene · vier Sprachen\" fr=\"une scène · quatre langues\""},
+#   {"old":"de=\"Hallo! Dieselbe Szene spricht deine Sprache.\"","new":"de=\"Hallo! Dieselbe Szene spricht deine Sprache.\" fr=\"Bonjour ! La même scène parle ta langue.\""},
+#   {"old":"de=\"Nur die Wörter ändern sich.\"","new":"de=\"Nur die Wörter ändern sich.\" fr=\"Seuls les mots changent.\""}
+# ]

@@ -1,0 +1,1 @@
+say +0.3s "All in under a tenth of a second."

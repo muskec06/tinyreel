@@ -1,0 +1,6 @@
+```json
+[
+  {"old": "text rlab  320,84 \"R\" size=22 weight=600 fill=#ff7a59", "new": ""},
+  {"old": "fade  rlab  2.6s..3s", "new": ""}
+]
+```

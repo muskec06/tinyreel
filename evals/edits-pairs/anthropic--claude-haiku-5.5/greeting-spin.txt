@@ -1,0 +1,3 @@
+```json
+[{"old": "spin mer 0.5s..7.5s 720 origin=320,150", "new": "spin mer 0.5s..7.5s 360 origin=320,150"}]
+```

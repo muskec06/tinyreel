@@ -54,3 +54,28 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 - 3 · anthropic/claude-haiku-5.5 · flow-voice (text): The new line says "under a tenth of a second" while the on-screen label still reads "about 120 ms", which is more than 100 ms, so the two now contradict each other.
 - 3 · qwen/qwen3.8-flash · flow-voice (text): The new line says "under a tenth of a second" (under 100 ms), but the on-screen label still reads "about 120 ms", so the two now contradict each other.
 - 3 · google/gemini-3.8-flash · greeting-french (text): With French added the scene has four languages, but the note still says "three languages" in English and "trois langues" in French, so the count is stale.
+
+## Pairs instead of the whole scene
+
+[Phase 90](../docs/steps/phase-90/01-edit-pairs.md): the same cases and models, one pass, the same system prompt, but the user message asks for the change as a JSON list of `{old, new}` replacements (each old copied from the scene, found once) instead of the whole scene. The pairs are applied with `applyEdits` (the MCP server's), then scored with the same checks; a list that does not parse or apply counts as not compiled. Answers: [evals/edits-pairs/](../evals/edits-pairs/). `node tools/edit-eval.mjs --live --edits --model …`
+
+| model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| anthropic/claude-haiku-5.5 | 14/14 | 14 | 14 | 14 | 445.5 | 14, 966 | $0.008 |
+| google/gemini-3.8-flash | 14/14 | 14 | 14 | 14 | 1102 | 14, 1446 | $0.129 |
+| openai/gpt-6.2-sol | 14/14 | 2 | 2 | 2 | 100.5 | 14, 604 | $0.048 |
+| qwen/qwen3.8-flash | 14/14 | 14 | 14 | 14 | 731 | 14, 1091 | $0.018 |
+
+- openai/gpt-6.2-sol · hello-title: no JSON list in the answer
+- openai/gpt-6.2-sol · hello-led: no JSON list in the answer
+- openai/gpt-6.2-sol · greeting-french: JSON does not parse: Unexpected token '#', "[
+#   {"old""... is not valid JSON
+- openai/gpt-6.2-sol · data-q5: no JSON list in the answer
+- openai/gpt-6.2-sol · data-orange: no JSON list in the answer
+- openai/gpt-6.2-sol · flow-latency: no JSON list in the answer
+- openai/gpt-6.2-sol · flow-voice: no JSON list in the answer
+- openai/gpt-6.2-sol · ohm-slow: no JSON list in the answer
+- openai/gpt-6.2-sol · ohm-no-r: edit 1: its old text is not in the scene; the closest line is line 11: text rlab  320,84 "R" size=22 weight=600 fill=#ff7a59. Nothing was changed or built.
+- openai/gpt-6.2-sol · tap-dark: no JSON list in the answer
+- openai/gpt-6.2-sol · trend-q5: no JSON list in the answer
+- openai/gpt-6.2-sol · trend-orange: no JSON list in the answer

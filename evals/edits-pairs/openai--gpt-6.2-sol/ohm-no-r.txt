@@ -1,0 +1,1 @@
+# [{"old":"text rlab  320,85 \"R\" size=22 weight=600 fill=#ff7a59\n","new":""},{"old":"fade  rlab  2.6s..3s\n","new":""}]

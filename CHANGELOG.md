@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edits without tools: tools/edit-eval.mjs `--edits` asks for a change as {old, new} pairs instead of the whole scene (evals/edits-pairs, $0.20). Haiku wrote 54 % fewer tokens, Qwen 33 %, Gemini 24 %, all 14 changes landed; GPT-6.2 Sol kept to the system prompt's "output only .reel code" and gave a usable list in 2 of 14. Chat edits keep the whole scene (D-086); bench/EDIT.md.
 
 ## 0.90.0 — 2026-12-18 (Edit and build in one call)
 - Do edits in the build save turns: tools/agent-eval.mjs `--edits`; 18 live runs (evals/agent-v8, $0.41), all clean. Against the runs that sent the whole scene, cost per run fell for every model (Haiku 3 %, GPT 7 %, Gemini 33 %; Gemini's turns 10.2 → 6.5), so AGENTS.md and the build tool's description now lead with `edits` (D-085); bench/AGENT.md, evals/AGENT-V8-NOTES.md.
