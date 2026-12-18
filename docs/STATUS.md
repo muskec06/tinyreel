@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-92/02-phase92-gate](steps/phase-92/02-phase92-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91
+**Next step:** [phase-93/01-pack-check](steps/phase-93/01-pack-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92
 
 ## Phases
 
@@ -101,21 +101,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 89 | Edit and build in one call | 3 | done |
 | 90 | Edits without tools | 2 | done |
 | 91 | The agent-edit scene shows edits | 2 | done |
-| 92 | An agent demo you can repeat | 2 | active |
-
-## Phase 91 — The agent-edit scene shows edits
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | done | af2a2f8 |
-| [02-phase91-gate](steps/phase-91/02-phase91-gate.md) | done | 191870c |
+| 92 | An agent demo you can repeat | 2 | done |
+| 93 | Package check before release | 2 | active |
 
 ## Phase 92 — An agent demo you can repeat
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-demo](steps/phase-92/01-agent-demo.md) | done | a2f20fc |
-| [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | pending | |
+| [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | done | HASH |
+
+## Phase 93 — Package check before release
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-pack-check](steps/phase-93/01-pack-check.md) | pending | |
+| [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -127,6 +128,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-92/02-phase92-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-92.md, 0.93.0, phase-93 step files (package check from a tarball; gate).
+- Next step will use: package.json "files" and "bin", bin/tinyreel.js, bin/tinyreel-mcp.js, docs/steps/phase-5/04-release.md. Left: none.
+
 ### phase-92/01-agent-demo — done (a2f20fc)
 - What exists: tools/mcp-demo.mjs `--edit`, `--save`, `--from … --write` (exports `scenes`, `shortArgs`, `page`); evals/demo/cache.json (paths saved as tinyreel-out/); docs/AGENT-DEMO.md; README MCP paragraph links it; readme-numbers counts evals/demo (spend $15.23).
 - Run: Claude Haiku 5.5 made a CPU-cache video (4 turns, $0.0031), then the change (orange title, "Thanks for watching") in one `edits` call (2 turns, $0.0020).
@@ -135,9 +140,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-91/02-phase91-gate — done (191870c)
 - What exists: report docs/reports/2026-12-18-phase-91.md, 0.92.0, phase-92 step files (a recorded agent demo page; gate).
 - Next step will use: tools/mcp-demo.mjs, tools/share.mjs, tools/readme-numbers.mjs `spend()`, OpenRouter, cap $0.10. Left: none.
-
-### phase-91/01-agent-edit-scene — done (af2a2f8)
-- What exists: examples/agent-edit.reel types the MCP call (`tinyreel_build {name, edits: [2 pairs]}`) at 6.5–7.5 s and the reply line; the button changes at 7.9 s; new voice "One call sends both edits, and the video follows." (Piper, ljspeech-medium); 11.5 s as before.
-- Gallery rebuilt (only agent-edit changed; deterministic), stills updated, bench rows, README total and launch posts (7,747 / 38,114 tokens; files 80–170 KB).
-- Run: a changed voice line needs `TINYREEL_VOICE=piper TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx npm run build` once; then `TINYREEL_VOICE=none` rebuilds reuse it.
-- Next step will use: phase-91/02 gate. Left: none.

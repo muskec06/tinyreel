@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.93.0 — 2026-12-18 (An agent demo you can repeat)
 - An agent demo you can repeat: tools/mcp-demo.mjs `--edit`, `--save` and `--from … --write` record a model making a scene over MCP and then changing it, and write docs/AGENT-DEMO.md (every call, shortened arguments, playground links before and after). Claude Haiku 5.5 made a CPU-cache video in 4 turns and changed it (orange title, a closing line) with one `edits` call: $0.005 in all.
 
 ## 0.92.0 — 2026-12-18 (The agent-edit scene shows edits)
