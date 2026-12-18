@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-87/02-phase87-gate](steps/phase-87/02-phase87-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86
+**Next step:** [phase-88/01-agent-files](steps/phase-88/01-agent-files.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87
 
 ## Phases
 
@@ -96,22 +96,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 84 | A seek bar you can see | 2 | done |
 | 85 | A smaller player | 2 | done |
 | 86 | Time to first sound | 3 | done |
-| 87 | Build from a file over MCP | 2 | active |
-
-## Phase 86 — Time to first sound
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-start-time](steps/phase-86/01-start-time.md) | done | 3bcacf2 |
-| [02-start-sooner](steps/phase-86/02-start-sooner.md) | done | 3891d62 |
-| [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | done | 1b3c042 |
+| 87 | Build from a file over MCP | 2 | done |
+| 88 | Do agents rebuild by path | 2 | active |
 
 ## Phase 87 — Build from a file over MCP
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-mcp-file](steps/phase-87/01-mcp-file.md) | done | fc099d1 |
-| [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | pending | |
+| [02-phase87-gate](steps/phase-87/02-phase87-gate.md) | done | HASH |
+
+## Phase 88 — Do agents rebuild by path
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-agent-files](steps/phase-88/01-agent-files.md) | pending | |
+| [02-phase88-gate](steps/phase-88/02-phase88-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -123,6 +123,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-87/02-phase87-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-87.md, 0.88.0, phase-88 step files (a live agent run with file tools; gate).
+- Next step will use: tools/agent-eval.mjs, evals/agent-v6, bench/AGENT.md, OpenRouter (proxy-injected key), cap $1. Left: none.
+
 ### phase-87/01-mcp-file — done (fc099d1)
 - What exists: MCP `tinyreel_build`/`tinyreel_check` take `file` (a .reel path) in place of `reel`; the SVG takes the file's name; `fix: true` writes the mended scene back. Errors for both/neither, missing, non-.reel, empty. Tests over stdio.
 - tools/mcp-file.mjs → bench/MCP-FILE.md: in saved agent runs (evals/agent-v6*, 28 rebuilds) by-path rebuilds would send 22 % fewer tokens; 53–83 % for agents that change a line or two, 10 % for Gemini (rewrites most lines).
@@ -132,8 +136,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-86/03-phase86-gate — done (1b3c042)
 - What exists: report docs/reports/2026-12-18-phase-86.md, 0.87.0, phase-87 step files (build from a file over MCP; gate).
 - Next step will use: bin/tinyreel-mcp.js, test/mcp.test.js, AGENTS.md, evals/ agent transcripts, bench/EDIT.md. Left: none.
-
-### phase-86/02-start-sooner — done (3891d62)
-- What exists: D-083 (no change): the slowest open-to-sound, CPU 4× slower, is 0.71 s (passwords), under the 1 s bar; player and SVGs unchanged.
-- Open: a scene several times longer than passwords would pass 1 s; re-run `node tools/start-time.mjs --write` when a gallery file grows past ~1 MB.
-- Next step will use: phase-86/03 gate. Left: none.

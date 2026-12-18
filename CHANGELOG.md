@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.88.0 — 2026-12-18 (Build from a file over MCP)
 - Build from a file over MCP: `tinyreel_build` and `tinyreel_check` take `file`, a path to a .reel, in place of `reel` (the SVG takes the file's name; `fix: true` writes the mended scene back to the file). An agent edits the scene with its own file tools and rebuilds by path. In saved agent runs that would have sent 22 % fewer tokens over 28 rebuilds (53–83 % for agents that change a line or two); bench/MCP-FILE.md.
 
 ## 0.87.0 — 2026-12-18 (Time to first sound)
