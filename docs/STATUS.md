@@ -110,7 +110,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-pack-check](steps/phase-93/01-pack-check.md) | done | 009a9ec |
-| [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | done | HASH |
+| [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | done | d528ec6 |
 
 ## Phase 94 — A neural voice without settings
 
@@ -129,7 +129,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-93/02-phase93-gate — done (HASH)
+### phase-93/02-phase93-gate — done (d528ec6)
 - What exists: report docs/reports/2026-12-18-phase-93.md, 0.94.0, phase-94 step files (Piper voice from a default folder, `tinyreel voice`; gate).
 - Next step will use: src/node.js `selectVoice`/`piperVoice`, bin/tinyreel.js commands, the selectVoice tests. Left: none.
 
