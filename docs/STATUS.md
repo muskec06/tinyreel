@@ -108,7 +108,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-edit-scene](steps/phase-91/01-agent-edit-scene.md) | done | af2a2f8 |
-| [02-phase91-gate](steps/phase-91/02-phase91-gate.md) | done | HASH |
+| [02-phase91-gate](steps/phase-91/02-phase91-gate.md) | done | 191870c |
 
 ## Phase 92 — An agent demo you can repeat
 
@@ -127,7 +127,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-91/02-phase91-gate — done (HASH)
+### phase-91/02-phase91-gate — done (191870c)
 - What exists: report docs/reports/2026-12-18-phase-91.md, 0.92.0, phase-92 step files (a recorded agent demo page; gate).
 - Next step will use: tools/mcp-demo.mjs, tools/share.mjs, tools/readme-numbers.mjs `spend()`, OpenRouter, cap $0.10. Left: none.
 
