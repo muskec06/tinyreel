@@ -138,7 +138,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cold-click](steps/phase-121/01-cold-click.md) | done | 33fdea1 |
-| [02-phase121-gate](steps/phase-121/02-phase121-gate.md) | done | HASH |
+| [02-phase121-gate](steps/phase-121/02-phase121-gate.md) | done | 1705ce8 |
 
 ## Phase 122 — An algorithm explainer
 
@@ -157,7 +157,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-121/02-phase121-gate — done (HASH)
+### phase-121/02-phase121-gate — done (1705ce8)
 - What exists: report docs/reports/2026-12-18-phase-121.md, 0.122.0, phase-122 step files (binary search explainer for the gallery; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md (the language), examples/*.reel, tools/build-gallery.mjs, tools/stills-check.mjs. Left: none.
 
