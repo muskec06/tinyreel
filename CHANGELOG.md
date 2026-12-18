@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.100.0 — 2026-12-18 (The player for everyone)
 - The player for everyone: tools/a11y-check.mjs checks keyboard use (Tab, visible focus, Space/Enter, arrows), the name and description a screen reader gets, play state announcements, reduced motion and subtitle contrast (worst 10 % of glyph pixels) on three gallery videos, and the playground's control names; bench/A11Y.md, part of scripts/check.sh. Fixed: play and pause were not announced; the player now exposes the SVG as a group named by its title and described by its speech, with a status line that says "playing" or "paused". Player 9,703 bytes.
 
 ## 0.99.0 — 2026-12-18 (Damaged files)
