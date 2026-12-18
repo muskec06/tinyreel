@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.101.0 — 2026-12-18 (The README runs as written)
 - The README runs as written: tools/readme-run.mjs runs every command in the `bash`/`sh` blocks of README.md, AGENTS.md and docs/*.md in a fresh local clone (14 run, all pass; 7 skipped with the reason: network, system installs, Claude Code) and checks the 102 relative links and their anchors (none broken); bench/README-RUN.md, part of scripts/check.sh.
 
 ## 0.100.0 — 2026-12-18 (The player for everyone)

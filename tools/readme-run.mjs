@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Mustafa Keceli
 //
-// The README runs as written: every command in the fenced bash/sh blocks of README.md and AGENTS.md runs in a fresh
-// clone of this repository (committed files only; node_modules linked from here, so no network), and every relative
+// The README runs as written: every command in the fenced bash/sh blocks of README.md, AGENTS.md and docs/*.md runs
+// in a fresh copy of this repository's tracked files (node_modules linked from here, so no network), and every relative
 // link in README.md, AGENTS.md and docs/*.md points to a file, and its #anchor to a heading.
 // Commands that need a network, root, a key or another program are listed as skipped, with the reason.
 //   node tools/readme-run.mjs [--write]   (--write: bench/README-RUN.md)
 import { execSync, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 const ROOT = resolve('.'), DOCS = ['README.md', 'AGENTS.md', ...readdirSync('docs').filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
 const SKIP = [
-  [/^git clone|npm install$/, 'the tool makes the clone itself (local, no network)'],
+  [/^git clone|npm install$/, 'the tool makes its own copy of the repository (no network)'],
   [/^sudo |^pipx |^pip /, 'installs system software'],
   [/^base=|^curl |^mkdir -p ~|huggingface/, 'downloads a voice (network)'],
   [/^claude mcp add/, 'registers the server with Claude Code (another program)'],
@@ -36,9 +36,10 @@ for (const doc of DOCS) {
   }
 }
 
-// the clone: committed files only, this checkout's node_modules, the files a command expects the reader to have
+// the copy: tracked files only, this checkout's node_modules, the files a command expects the reader to have
 const tmp = mkdtempSync(join(tmpdir(), 'tinyreel-readme-')), repo = join(tmp, 'tinyreel');
-execSync(`git clone -q --local --no-hardlinks ${JSON.stringify(ROOT)} ${JSON.stringify(repo)}`);
+// the tracked files as they are now (uncommitted edits included), so check.sh catches a broken command before the commit
+for (const f of execSync('git ls-files -z', { encoding: 'utf8' }).split('\0').filter((f) => f && existsSync(f))) { mkdirSync(dirname(join(repo, f)), { recursive: true }); copyFileSync(f, join(repo, f)); }
 symlinkSync(join(ROOT, 'node_modules'), join(repo, 'node_modules'));
 copyFileSync(join(repo, 'examples/hello.reel'), join(repo, 'my-scene.reel'));
 const env = { ...process.env, TINYREEL_VOICE: process.env.TINYREEL_VOICE || 'none' };
@@ -80,6 +81,6 @@ const ran = rows.filter((r) => r.res !== 'skipped').length;
 console.log(`readme run: ${ran} commands run, ${badRuns.length} fail, ${rows.length - ran} skipped; ${links.length} relative links, ${badLinks.length} broken`);
 if (process.argv.includes('--write')) {
   const esc = (s) => String(s).replace(/\|/g, '\\|');
-  writeFileSync('bench/README-RUN.md', `# The README runs as written\n\nMade by \`node tools/readme-run.mjs --write\`. Every command in the \`bash\`/\`sh\` blocks of README.md and AGENTS.md, run in a fresh local clone (committed files only; \`my-scene.reel\` is a copy of examples/hello.reel and \`voice.wav\` is made from out/hello.svg; voice: none). Pass: exit 0 and every file named after \`-o\` or \`>\` exists and is not empty.\n\n| Doc | Command | Result | Detail |\n|---|---|---|---|\n${rows.map((r) => `| ${r.doc} | \`${esc(r.cmd)}\` | ${r.res === 'fail' ? '**fail**' : r.res} | ${esc(r.why)} |`).join('\n')}\n\n${ran} commands run, ${badRuns.length} fail, ${rows.length - ran} skipped.\n\nLinks: ${links.length} relative links in ${files.length} files (README.md, AGENTS.md, docs/*.md), ${badLinks.length} broken${badLinks.length ? ':\n\n' + badLinks.map((l) => `- ${l.f}: \`${l.href}\` (${l.why})`).join('\n') : '.'}\n`);
+  writeFileSync('bench/README-RUN.md', `# The README runs as written\n\nMade by \`node tools/readme-run.mjs --write\`. Every command in the \`bash\`/\`sh\` blocks of README.md and AGENTS.md, run in a fresh copy of the tracked files (uncommitted edits included; \`my-scene.reel\` is a copy of examples/hello.reel and \`voice.wav\` is made from out/hello.svg; voice: none). Pass: exit 0 and every file named after \`-o\` or \`>\` exists and is not empty.\n\n| Doc | Command | Result | Detail |\n|---|---|---|---|\n${rows.map((r) => `| ${r.doc} | \`${esc(r.cmd)}\` | ${r.res === 'fail' ? '**fail**' : r.res} | ${esc(r.why)} |`).join('\n')}\n\n${ran} commands run, ${badRuns.length} fail, ${rows.length - ran} skipped.\n\nLinks: ${links.length} relative links in ${files.length} files (README.md, AGENTS.md, docs/*.md), ${badLinks.length} broken${badLinks.length ? ':\n\n' + badLinks.map((l) => `- ${l.f}: \`${l.href}\` (${l.why})`).join('\n') : '.'}\n`);
 }
 process.exit(badRuns.length || badLinks.length ? 1 : 0);

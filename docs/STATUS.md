@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-100/02-phase100-gate](steps/phase-100/02-phase100-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99
+**Next step:** [phase-101/01-long-check](steps/phase-101/01-long-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
 
 ## Phases
 
@@ -109,21 +109,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 97 | The playground under bad input | 2 | done |
 | 98 | Damaged files | 2 | done |
 | 99 | The player for everyone | 2 | done |
-| 100 | The README runs as written | 2 | active |
-
-## Phase 99 — The player for everyone
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-a11y-check](steps/phase-99/01-a11y-check.md) | done | ae44464 |
-| [02-phase99-gate](steps/phase-99/02-phase99-gate.md) | done | 7aaf35e |
+| 100 | The README runs as written | 2 | done |
+| 101 | Long videos | 2 | active |
 
 ## Phase 100 — The README runs as written
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-readme-run](steps/phase-100/01-readme-run.md) | done | 968c551 |
-| [02-phase100-gate](steps/phase-100/02-phase100-gate.md) | pending | |
+| [02-phase100-gate](steps/phase-100/02-phase100-gate.md) | done | HASH |
+
+## Phase 101 — Long videos
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-long-check](steps/phase-101/01-long-check.md) | pending | |
+| [02-phase101-gate](steps/phase-101/02-phase101-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -135,6 +136,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-100/02-phase100-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-100.md, 0.101.0; readme-run now copies the working tree (catches a broken README command before the commit); phase-101 step files (long videos: build, size, click-to-sound, main-thread blocks; gate).
+- Next step will use: tools/start-time.mjs (click-to-sound timing), src/runtime.js decode(), src/codeaudio.js decodeModel. Left: none.
+
 ### phase-100/01-readme-run — done (968c551)
 - What exists: tools/readme-run.mjs (about 30 s, in check.sh with Chromium), bench/README-RUN.md: 14 commands from README.md and docs/SOUND.md run in a fresh local clone, all pass (incl. render to MP4); 7 skipped with reasons; 102 relative links and anchors, none broken.
 - Nothing to fix: the docs were right. The link check was tested with a missing file and a missing heading (both caught).
@@ -144,10 +149,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-99/02-phase99-gate — done (7aaf35e)
 - What exists: report docs/reports/2026-12-18-phase-99.md, 0.100.0, phase-100 step files (README commands run against the packed package; links resolve; gate).
 - Next step will use: tools/pack-check.mjs (npm pack in a temp folder), README.md and AGENTS.md code blocks, docs/*.md links. Left: none.
-
-### phase-99/01-a11y-check — done (ae44464)
-- What exists: tools/a11y-check.mjs (34 checks: hello, passwords, countdown + playground; about 20 s, in check.sh with Chromium), bench/A11Y.md: 34 of 34 (31 before).
-- Fix: play and pause were not announced. Player sets role=group, aria-labelledby title, aria-describedby desc, and a status line "playing"/"paused" (", sound damaged"). D-089.
-- Already fine: Tab + visible focus, Space/Enter, arrows, reduced motion (still until play), subtitle contrast 14–20 : 1.
-- Player 9,703 B (+369; still "9 KB" by readme-numbers rounding); gallery rebuilt, stills unchanged, README bench rows updated.
-- Next step will use: the phase-99 gate. Open: none. Left: nothing.
