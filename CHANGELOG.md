@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.131.0 — 2026-12-18 (Money over time)
 - Gallery: `compound-interest`, a 24 s narrated explainer: 1,000 at 7 % a year for 30 years, each bar stacked as the deposit, simple interest and interest on interest (935 tokens; three bar charts share one base and scale).
 - pythagoras pulses its c² again at the end, now that a pulse rests at full opacity.
 
