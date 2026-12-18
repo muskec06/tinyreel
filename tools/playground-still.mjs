@@ -10,7 +10,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 
 const a = process.argv.slice(2), phone = a.includes('--phone') && a.splice(a.indexOf('--phone'), 1), oi = a.indexOf('-o'), out = oi >= 0 ? a.splice(oi, 2)[1] : phone ? 'out/playground-phone.png' : 'out/playground.png', ex = a[0] || 'passwords';
-const ROOT = resolve('.'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.md': 'text/plain', '.reel': 'text/plain' };
+const ROOT = resolve('.'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.md': 'text/plain', '.reel': 'text/plain' };
 const server = createServer((req, res) => {
   let p = normalize(join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
   if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
@@ -24,12 +24,32 @@ const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chr
 const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
 const page = phone ? await (await browser.newContext({ ...devices['iPhone 13'] })).newPage() : await browser.newPage({ viewport: { width: 1280, height: 720 } }), errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
+if (phone && ex === 'listen') {
+  // the listening page: every control and row inside the screen, no sideways scroll
+  await page.goto(`http://127.0.0.1:${port}/playground/listen.html`);
+  await page.waitForFunction(() => /made and encoded/.test(document.getElementById('status').textContent), null, { timeout: 90000 });
+  const bad = await page.evaluate(() => {
+    const W = Math.min(innerWidth, screen.width), out = [];
+    for (const el of document.querySelectorAll('h1, p, table, tr, td, button, canvas, svg')) {
+      if (getComputedStyle(el).display === 'none') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.left < -0.5 || r.right > W + 0.5)) out.push(`${el.tagName.toLowerCase()} ${el.id || el.className || el.textContent.trim().slice(0, 20)} runs off (${Math.round(r.left)}..${Math.round(r.right)} of ${W})`);
+    }
+    if (document.documentElement.scrollWidth > W + 1) out.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px wide)`);
+    return [...new Set(out)].slice(0, 8);
+  });
+  await page.screenshot({ path: out.replace('playground-phone', 'listen-phone'), fullPage: true });
+  await browser.close(); server.close();
+  if (bad.length) { console.error(`listening page on a phone: ${bad.join('; ')}`); process.exit(1); }
+  console.log(`${out.replace('playground-phone', 'listen-phone')}  listening page on a phone (iPhone 13): everything on screen, no sideways scroll`);
+  process.exit(0);
+}
 await page.goto(`http://127.0.0.1:${port}/playground/?ex=${ex}`);
 await page.waitForFunction(() => document.querySelector('#stage svg') && document.querySelector('#s-svg').textContent !== '–', null, { timeout: 30000 });
 // --phone: every header control and footer item inside the screen, no sideways scroll, the picture above the editor.
 if (phone) {
   const bad = await page.evaluate(() => {
-    const W = innerWidth, out = [];
+    const W = Math.min(innerWidth, screen.width), out = [];
     for (const el of document.querySelectorAll('header > *, footer > *')) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
