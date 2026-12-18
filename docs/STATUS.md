@@ -136,7 +136,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01a-phone-measure](steps/phase-118/01a-phone-measure.md) | done | a3c914a |
 | [01b-phone-fix](steps/phase-118/01b-phone-fix.md) | done, goal not reached | ec3f1c0 |
-| [02-phase118-gate](steps/phase-118/02-phase118-gate.md) | done | HASH |
+| [02-phase118-gate](steps/phase-118/02-phase118-gate.md) | done | e8c1938 |
 
 ## Phase 119 — First play on a slow CPU
 
@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-118/02-phase118-gate — done (HASH)
+### phase-118/02-phase118-gate — done (e8c1938)
 - What exists: report docs/reports/2026-12-18-phase-118.md, 0.119.0, phase-119 step files (worker cold start; first frame's layout; gate).
 - Next step will use: tools/long-check.mjs --slow, src/runtime.js worker(), Chromium tracing as in phase 118. Left: none.
 
