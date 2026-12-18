@@ -258,7 +258,8 @@ export function domToModel(el) {
 
 /** Build the decoder model from SVG/XML text (Node and tests). Only reads our own format. */
 export function xmlToModel(xml) {
-  const ac = xml.match(/<audio-code\b[^>]*>[\s\S]*?<\/audio-code>/);
+  // never inside a script (a player's source may mention the tag)
+  const ac = xml.replace(/<script\b[\s\S]*?<\/script>/g, '').match(/<audio-code\b[^>]*>[\s\S]*?<\/audio-code>/);
   if (!ac) return null;
   const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   const head = attrs(ac[0].match(/<audio-code\b[^>]*>/)[0]);

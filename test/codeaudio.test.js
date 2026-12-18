@@ -108,3 +108,10 @@ test('damaged sound data: a bad header is an error with a message, unreadable va
   assert.ok(y.every(Number.isFinite));
   assert.equal(decodeModel(xmlToModel(xml.replace(/frames="\d+"/, 'frames="NaN"'))).every((v) => v === 0), true);
 });
+
+test('a scene without sound has no <audio-code>, even though the player source is in the file', async () => {
+  const { compile } = await import('../src/index.js');
+  const svg = (await compile('reel 320x180 2s\nrect box 160,90 120x60 fill=#14664a\n', { voice: null })).svg;
+  assert.equal(xmlToModel(svg), null);
+  assert.equal(xmlToModel(svg.slice(0, Math.floor(svg.length / 2))), null);
+});

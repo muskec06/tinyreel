@@ -10,21 +10,21 @@ Made by `node tools/damage-fuzz.mjs --write`. Built SVGs (hello: voice, jingle: 
 | hello | flipped bytes in the sound data | pass | — |
 | hello | a track deleted | pass | — |
 | hello | a track doubled | pass | — |
-| hello | negative sample rate | pass | wav: error: damaged sound data: sr=-16000 hop=512 samples=180810; decode: damaged sound data: sr=-16000 hop=512 samples=180810; page: plays silent, "sound damaged" |
-| hello | hop 0 | pass | wav: error: damaged sound data: sr=22050 hop=0 samples=180810; decode: damaged sound data: sr=22050 hop=0 samples=180810; page: plays silent, "sound damaged" |
-| hello | samples huge | pass | wav: error: damaged sound data: sr=22050 hop=512 samples=999999999999; decode: damaged sound data: sr=22050 hop=512 samples=999999999999; page: plays silent, "sound damaged" |
+| hello | negative sample rate | pass | wav: error: damaged sound data: sr=-16000 hop=512 samples=180810; decode: damaged sound data: sr=-16000 hop=512 samples=180810 |
+| hello | hop 0 | pass | wav: error: damaged sound data: sr=22050 hop=0 samples=180810; decode: damaged sound data: sr=22050 hop=0 samples=180810 |
+| hello | samples huge | pass | wav: error: damaged sound data: sr=22050 hop=512 samples=999999999999; decode: damaged sound data: sr=22050 hop=512 samples=999999999999 |
 | hello | frames NaN | pass | — |
 | hello | gain huge | pass | — |
 | hello | no player script | pass | — |
 | jingle | cut at 10 % | pass | wav: error: no <audio-code> in this file |
 | jingle | cut at 50 % | pass | wav: error: no <audio-code> in this file |
-| jingle | cut at 90 % | pass | wav: error: no <audio-code> in this file |
+| jingle | cut at 90 % | pass | — |
 | jingle | flipped bytes in the sound data | pass | — |
 | jingle | a track deleted | pass | — |
 | jingle | a track doubled | pass | — |
-| jingle | negative sample rate | pass | wav: error: damaged sound data: sr=-16000 hop=512 samples=110250; decode: damaged sound data: sr=-16000 hop=512 samples=110250; page: plays silent, "sound damaged" |
-| jingle | hop 0 | pass | wav: error: damaged sound data: sr=22050 hop=0 samples=110250; decode: damaged sound data: sr=22050 hop=0 samples=110250; page: plays silent, "sound damaged" |
-| jingle | samples huge | pass | wav: error: damaged sound data: sr=22050 hop=512 samples=999999999999; decode: damaged sound data: sr=22050 hop=512 samples=999999999999; page: plays silent, "sound damaged" |
+| jingle | negative sample rate | pass | wav: error: damaged sound data: sr=-16000 hop=512 samples=110250; decode: damaged sound data: sr=-16000 hop=512 samples=110250 |
+| jingle | hop 0 | pass | wav: error: damaged sound data: sr=22050 hop=0 samples=110250; decode: damaged sound data: sr=22050 hop=0 samples=110250 |
+| jingle | samples huge | pass | wav: error: damaged sound data: sr=22050 hop=512 samples=999999999999; decode: damaged sound data: sr=22050 hop=512 samples=999999999999 |
 | jingle | frames NaN | pass | — |
 | jingle | gain huge | pass | — |
 | jingle | no player script | pass | — |
@@ -34,5 +34,3 @@ Made by `node tools/damage-fuzz.mjs --write`. Built SVGs (hello: voice, jingle: 
 | quiet | no player script | pass | wav: error: no <audio-code> in this file |
 
 28 damaged files, 0 fail.
-
-Before the fixes (phase-98/01): 6 of 28 copies failed, all in the page: changed bins threw "Cannot read properties of undefined (reading 'split')", a negative sample rate threw from `createBuffer`, a huge `samples` threw "Invalid typed array length"; each stopped the player. In Node the same bins gave `tinyreel wav` the message "Cannot read properties of undefined", which says nothing about the file.

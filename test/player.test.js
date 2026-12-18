@@ -141,11 +141,28 @@ test('the player worker reads <audio-code> text into the same samples as the DOM
   const { xmlToModel, decodeModel, domToModel } = await import('../src/codeaudio.js');
   const src = readFileSync('src/runtime.js', 'utf8');
   // the two stand-ins the worker is built from, as written in the player
-  const P = (0, eval)(eval(/const P = ('.*?');\n/.exec(src)[1]));
-  const E = (0, eval)(`(() => { const E = ${eval(/const E = ('.*?');\n/.exec(src)[1])}; return E; })()`);
+  const P = (0, eval)(eval(/const PS = ('.*?');\n/.exec(src)[1]));
+  const E = (0, eval)(`(() => { const E = ${eval(/const ES = ('.*?');\n/.exec(src)[1])}; return E; })()`);
   for (const name of ['hello', 'jingle', 'passwords']) {
     const svg = readFileSync(`docs/gallery/${name}.svg`, 'utf8'), ac = /<audio-code\b[\s\S]*?<\/audio-code>/.exec(svg)[0];
     const a = decodeModel(xmlToModel(svg)), b = decodeModel(domToModel(E(P(ac))));
     assert.equal(Buffer.compare(Buffer.from(a.buffer), Buffer.from(b.buffer)), 0, name);
+  }
+});
+
+test('the part decoded first (tracks that sound in 15 s from the play position) equals the whole mix there', async () => {
+  const { xmlToModel, decodeModel } = await import('../src/codeaudio.js');
+  const { longScene } = await import('../tools/long-check.mjs');
+  const svg = (await compile(longScene(1), { voice: null })).svg, ac = /<audio-code\b[\s\S]*?<\/audio-code>/.exec(svg)[0];
+  const num = (tag, q) => parseFloat((new RegExp(`\\s${q}="([^"]*)"`).exec(tag) || [])[1]) || 0;
+  const head = ac.slice(0, ac.indexOf('>') + 1), sr = num(head, 'sr'), hop = num(head, 'hop'), n = num(head, 'samples');
+  const whole = decodeModel(xmlToModel(svg)), tracks = ac.match(/<track\b[\s\S]*?<\/track>/g);
+  for (const from of [0, 20.3, 50]) {
+    // the same choice the player makes from the track attributes
+    const use = tracks.filter((x) => { const tag = x.slice(0, x.indexOf('>')); return num(tag, 'at') < from + 15 && num(tag, 'at') + (num(tag, 'frames') * hop) / sr >= from; });
+    assert.ok(use.length < tracks.length);
+    const f = Math.floor(from * sr), u = Math.min(n, Math.ceil((from + 15) * sr));
+    const part = decodeModel(xmlToModel(`<audio-code sr="${sr}" hop="${hop}" samples="${n}">${use.join('')}</audio-code>`)).slice(f, u);
+    assert.equal(Buffer.compare(Buffer.from(part.buffer), Buffer.from(whole.slice(f, u).buffer)), 0, `from ${from} s`);
   }
 });

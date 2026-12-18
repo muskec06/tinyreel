@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Fast first sound: the player's worker first decodes only the tracks that sound in the 15 s after the play position, plays that part and switches to the whole mix (0.1 s ahead on the audio clock) when it is ready; the part has the same samples as the whole mix there (a test). Click to sound at 10 min: 2,128 → 439 ms; seeking while the rest decodes keeps sound. tools/long-check.mjs fails above 500 ms. Player 11,703 bytes ("11 KB").
 
 ## 0.102.0 — 2026-12-18 (Long videos)
 - Long videos: tools/long-check.mjs builds 1, 3, 5 and 10 minute scenes and measures build time, size, click to sound, the longest main-thread task and heap; bench/LONG.md (5 min in scripts/check.sh). The player decoded on the main thread: a click held the page 1.1 s at 5 min and 2.2 s at 10 min. It now sends the `<audio-code>` text to a worker that reads and decodes it (samples identical, a test and the tool check it): no task over 100 ms at 10 min. Player 10,642 bytes ("10 KB").
