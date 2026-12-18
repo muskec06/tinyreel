@@ -126,7 +126,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-gzip-wire](steps/phase-109/01-gzip-wire.md) | done | f04b506 |
-| [02-phase109-gate](steps/phase-109/02-phase109-gate.md) | done | HASH |
+| [02-phase109-gate](steps/phase-109/02-phase109-gate.md) | done | 40bc4ab |
 
 ## Phase 110 — Checks that do not flake
 
@@ -145,7 +145,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-109/02-phase109-gate — done (HASH)
+### phase-109/02-phase109-gate — done (40bc4ab)
 - What exists: report docs/reports/2026-12-18-phase-109.md, 0.110.0, phase-110 step files (timing checks steady: spread tool, medians; gate).
 - Next step will use: scripts/check.sh, tools/long-check.mjs, playground-fuzz, damage-fuzz. Left: none.
 
