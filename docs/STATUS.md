@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-117/02-phase117-gate](steps/phase-117/02-phase117-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116
+**Next step:** [phase-118/01-phone-speed](steps/phase-118/01-phone-speed.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117
 
 ## Phases
 
@@ -126,21 +126,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 114 | Long sounds in parts | 2 | done |
 | 115 | Seeks while the whole mix decodes | 2 | done |
 | 116 | Memory on long videos | 2 | done |
-| 117 | Click to sound on long scenes | 2 | active |
-
-## Phase 116 — Memory on long videos
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-part-memory](steps/phase-116/01-part-memory.md) | done | 70e367c |
-| [02-phase116-gate](steps/phase-116/02-phase116-gate.md) | done | 847da3d |
+| 117 | Click to sound on long scenes | 2 | done |
+| 118 | Long videos at phone speed | 2 | active |
 
 ## Phase 117 — Click to sound on long scenes
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-click-stages](steps/phase-117/01-click-stages.md) | done | aadaae0 |
-| [02-phase117-gate](steps/phase-117/02-phase117-gate.md) | pending | |
+| [02-phase117-gate](steps/phase-117/02-phase117-gate.md) | done | HASH |
+
+## Phase 118 — Long videos at phone speed
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-phone-speed](steps/phase-118/01-phone-speed.md) | pending | |
+| [02-phase118-gate](steps/phase-118/02-phase118-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -152,6 +153,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-117/02-phase117-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-117.md, 0.118.0, phase-118 step files (long-check --cpu 4 → bench/PHONE.md, fix what fails; gate).
+- Next step will use: tools/long-check.mjs, tools/player-cost.mjs (CPU throttling), src/runtime.js askPart/next. Left: none.
+
 ### phase-117/01-click-stages — done (aadaae0)
 - Found (probe with a patched Worker/AudioContext, not kept): Worker, post and AudioContext under 5 ms; the worker's first job 190–290 ms, almost all decodeModel running cold (15 s part: 175 ms cold, 30 ms warm).
 - What exists: a play's or hover's first part is 3 s, the chain's parts stay 15 s (D-103); samples unchanged (range decode, long-check identical).
@@ -161,8 +166,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-116/02-phase116-gate — done (847da3d)
 - What exists: report docs/reports/2026-12-18-phase-116.md, 0.117.0, phase-117 step files (time the stages of a click on the 10-min scene and cut the largest; gate).
 - Next step will use: src/runtime.js askPart and worker job, tools/long-check.mjs, tools/check-spread.mjs. Left: none.
-
-### phase-116/01-part-memory — done (70e367c)
-- What exists: the part chain asks for a part only when it is due within 60 s (timer, cleared on stop); `end()` drops `got` when the whole mix arrives (D-102); test "parts … about a minute ahead" (old player: chain reached 330 s).
-- Numbers: long-check 10 min heap 78 → 52 MB (phase 114: 53), 5 min 36 → 27 MB; all lengths pass, samples identical; slow-check both modes pass, seeks to 1:00 and PageDown 10–16 ms. Player 13.4 KB.
-- Next step will use: phase-116/02 gate. Left: none.
