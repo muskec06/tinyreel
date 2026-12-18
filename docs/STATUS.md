@@ -129,7 +129,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-seek-loading](steps/phase-107/01-seek-loading.md) | done | HASH |
+| [01-seek-loading](steps/phase-107/01-seek-loading.md) | done | a81257b |
 | [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | pending | |
 
 ## Tried and rejected
@@ -142,7 +142,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-107/01-seek-loading — done (HASH)
+### phase-107/01-seek-loading — done (a81257b)
 - What exists: tools/slow-check.mjs seek pass (also `--only-seek`, ~2 min): 10-min scene at 1.6 Mbit/s, bar to 8:00 (not loaded), 1:00, PageDown, then the hand-over at load; bench/SLOW.md "Seeking while it loads". Player test streams a 3-min scene from a local server in pieces (no network).
 - Result: 8:00 waits with "…" until its data (47 s, the transfer), then plays there; 1:00 and PageDown 0.4–0.5 s; hand-over offset within 30 ms of the shown position (label has 0.1 s steps), no restart.
 - Fix: a sound wait for a stopped or moved play now ends (it kept asking the worker for parts nobody would play). Player 12.8 KB; gallery rebuilt, stills 21, tests 142.
