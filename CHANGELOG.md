@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A smaller player: every SVG now embeds the player minified (src/player.min.js, made by `node tools/player-min.mjs --write-src` with terser, a pinned devDependency; src/runtime.js stays the source). 12,819 → 8,948 bytes, 30.2 % less (gzip 19 %); bench/PLAYER-SIZE.md. Gallery rebuilt; the player is 9 KB.
 
 ## 0.85.0 — 2026-12-18 (A seek bar you can see)
 - A seek bar you can see: while the pointer is over the seek strip, or dragging on it, the player's bar grows to about 8 screen px over a faint full-width track; stills and MP4 frames are unchanged. Gallery rebuilt; the player is 13 KB.

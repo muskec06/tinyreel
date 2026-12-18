@@ -343,7 +343,8 @@ test('vtt: the subtitles of a compiled svg as WebVTT, in time order, lines and w
 test('the embedded player carries no comment lines or indentation, and no string in it spans lines', async () => {
   const { attachPlayer, decodeModel, domToModel } = await import('../src/index.js');
   for (const f of [attachPlayer, decodeModel, domToModel]) assert.ok(!String(f).split('\n').some((l) => (l.match(/`/g) || []).length % 2), `${f.name}: a template literal spans lines`);
-  const s = runtimeSource();
+  const { leanSource } = await import('../src/runtime.js');
+  const s = leanSource();
   assert.ok(!s.split('\n').some((l) => /^\s/.test(l) || l.startsWith('//')), 'a line keeps its indentation or is a comment');
   assert.ok(s.length < String(attachPlayer).length + String(decodeModel).length + String(domToModel).length);
 });
@@ -429,4 +430,12 @@ test('broken lines the fuzz found fail with an error that names the line (bench/
     ['reel 320x180 4s\ndrums 0s..2s "khsh" bpm=0', /^Error: line 2: bpm must be from 20 to 400/],
   ];
   for (const [src, re] of cases) await assert.rejects(async () => compile(src, { voice: null, lint: true }), re, src);
+});
+
+test('the embedded player is the minified player, and src/player.min.js matches a fresh minify (node tools/player-min.mjs --write-src)', async () => {
+  const { minified } = await import('../tools/player-min.mjs');
+  const fresh = await minified();
+  assert.equal(runtimeSource(), fresh);
+  assert.ok(!fresh.includes(']]>'), 'the player would end its CDATA section');
+  assert.doesNotThrow(() => new Function(fresh));
 });

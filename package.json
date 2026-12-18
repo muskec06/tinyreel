@@ -58,6 +58,7 @@
   "devDependencies": {
     "js-tiktoken": "^1.0.21",
     "playwright-core": "^1.57.0",
+    "terser": "5.51.4",
     "three": "^0.187.0",
     "tinythree": "github:muskec06/tinythree#f03e052cf2cffff815f0e10944c7f6e6459a14d8"
   }

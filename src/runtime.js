@@ -7,6 +7,7 @@
 // cannot drift.
 
 import { decodeModel, domToModel } from './codeaudio.js';
+import { PLAYER_MIN } from './player.min.js';
 
 export function attachPlayer(root, decodeModel, domToModel) {
   const NS = 'http://www.w3.org/2000/svg', D = parseFloat(root.getAttribute('data-duration'));
@@ -114,7 +115,12 @@ export function attachPlayer(root, decodeModel, domToModel) {
 /** A function's source without its comment-only lines and indentation (no string or template in it spans lines). */
 const lean = (f) => String(f).split('\n').filter((l) => !/^\s*\/\//.test(l)).map((l) => l.trimStart()).join('\n');
 
+/** The player as written, comments and indentation dropped (tools/player-min.mjs minifies this). */
+export function leanSource() {
+  return `(${lean(attachPlayer)})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, ${lean(decodeModel)}, ${lean(domToModel)});`;
+}
+
 /** Source text of the <script> placed inside compiled SVGs. */
 export function runtimeSource() {
-  return `(${lean(attachPlayer)})(document.currentScript && document.currentScript.closest('svg') || document.documentElement, ${lean(decodeModel)}, ${lean(domToModel)});`;
+  return PLAYER_MIN;
 }
