@@ -125,7 +125,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-same-tracks](steps/phase-108/01-same-tracks.md) | done | 3478225 |
-| [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | done | HASH |
+| [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | done | e7610db |
 
 ## Phase 109 — Compressed on the wire
 
@@ -144,7 +144,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-108/02-phase108-gate — done (HASH)
+### phase-108/02-phase108-gate — done (e7610db)
 - What exists: report docs/reports/2026-12-18-phase-108.md, 0.109.0, phase-109 step files (gzip on the wire, a "Serving" note; gate).
 - Next step will use: tools/slow-check.mjs (server, seek pass), docs/EMBED.md. Left: none.
 
