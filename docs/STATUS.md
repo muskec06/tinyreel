@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-111/02-phase111-gate](steps/phase-111/02-phase111-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+**Next step:** [phase-112/01-warm-start](steps/phase-112/01-warm-start.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111
 
 ## Phases
 
@@ -120,21 +120,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 108 | Repeated sounds once | 2 | done |
 | 109 | Compressed on the wire | 2 | done |
 | 110 | Checks that do not flake | 2 | done |
-| 111 | A faster first part | 2 | active |
-
-## Phase 110 — Checks that do not flake
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-steady-checks](steps/phase-110/01-steady-checks.md) | done | 6bf3446 |
-| [02-phase110-gate](steps/phase-110/02-phase110-gate.md) | done | 7948e65 |
+| 111 | A faster first part | 2 | done |
+| 112 | Warm before the click | 2 | active |
 
 ## Phase 111 — A faster first part
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-range-decode](steps/phase-111/01-range-decode.md) | done | 7bfc349 |
-| [02-phase111-gate](steps/phase-111/02-phase111-gate.md) | pending | |
+| [02-phase111-gate](steps/phase-111/02-phase111-gate.md) | done | HASH |
+
+## Phase 112 — Warm before the click
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-warm-start](steps/phase-112/01-warm-start.md) | pending | |
+| [02-phase112-gate](steps/phase-112/02-phase112-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -146,6 +147,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-111/02-phase111-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-111.md, 0.112.0, phase-112 step files (start the worker on hover or focus; gate).
+- Next step will use: src/runtime.js (worker(), askPart), tools/long-check.mjs, tools/many-check.mjs. Left: none.
+
 ### phase-111/01-range-decode — done (7bfc349)
 - What exists: `decodeModel(model, [from, to])`: frames that do not reach the range skip the IMDCT; their noise draws are jumped with `seed += n * 0x6d2b79f5` (mulberry32's state is additive); the worker passes the part's range. `level()` helper for band dB.
 - Result: 15 s part of the long scene 140 → 63 ms in Node; click to sound 5/10 min ~250 ms (was ~300); spread worst median 351 → 290 ms (margin 1.7×). Whole decode not slower.
@@ -155,9 +160,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-110/02-phase110-gate — done (7948e65)
 - What exists: report docs/reports/2026-12-18-phase-110.md, 0.111.0, phase-111 step files (decode only a part's frames; gate).
 - Next step will use: src/codeaudio.js decodeModel, the player worker job, tools/long-check.mjs, tools/check-spread.mjs. Left: none.
-
-### phase-110/01-steady-checks — done (6bf3446)
-- What exists: tools/check-spread.mjs (`--runs N --write`, ~9 min for 5) and bench/SPREAD.md; long-check click to sound = median of 3 fresh pages; damage-fuzz prints its longest page answer (D-098).
-- Spread over 5 runs: click to sound (median) 289–351 ms of 500 (1.4×); longest task ≤ 51 of 1000; playground freeze ≤ 530 of 2000; damage answer ≤ 8 of 2000.
-- Proof: a player delayed 1.5 s (by hand, reverted) measured 1,882 ms and failed long-check.
-- Open: the first check.sh after a container restart measured a median of 542 ms (343, 552, 542); not reproduced in 4 later runs (283–335). Watch it; a slower machine needs its own spread run. Next: the gate.
