@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-108/02-phase108-gate](steps/phase-108/02-phase108-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107
+**Next step:** [phase-109/01-gzip-wire](steps/phase-109/01-gzip-wire.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108
 
 ## Phases
 
@@ -117,21 +117,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 105 | The picture before the sound | 2 | done |
 | 106 | Play before the whole file arrives | 2 | done |
 | 107 | Seeking while it loads | 2 | done |
-| 108 | Repeated sounds once | 2 | active |
-
-## Phase 107 — Seeking while it loads
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-seek-loading](steps/phase-107/01-seek-loading.md) | done | a81257b |
-| [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | done | 489625f |
+| 108 | Repeated sounds once | 2 | done |
+| 109 | Compressed on the wire | 2 | active |
 
 ## Phase 108 — Repeated sounds once
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-same-tracks](steps/phase-108/01-same-tracks.md) | done | 3478225 |
-| [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | pending | |
+| [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | done | HASH |
+
+## Phase 109 — Compressed on the wire
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-gzip-wire](steps/phase-109/01-gzip-wire.md) | pending | |
+| [02-phase109-gate](steps/phase-109/02-phase109-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -143,6 +144,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-108/02-phase108-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-108.md, 0.109.0, phase-109 step files (gzip on the wire, a "Serving" note; gate).
+- Next step will use: tools/slow-check.mjs (server, seek pass), docs/EMBED.md. Left: none.
+
 ### phase-108/01-same-tracks — done (3478225)
 - What exists: `sameOnce()` in src/compile.js writes a repeated track as `<track … same="sK"></track>` (after the start-order sort, K the first full copy); xmlToModel and domToModel copy K's data; a bad reference is silent; the player sends referenced tracks with a part; voiceCache skips references; spec v0.3 (D-097).
 - Result: long 10 min 12.4 MB → 0.64 MB (gzip 158 KB), countdown 89 → 81 KB; slow-check: first sound 3.6 s, file in 3.5 s; LONG.md updated (all lengths pass).
@@ -152,9 +157,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-107/02-phase107-gate — done (489625f)
 - What exists: report docs/reports/2026-12-18-phase-107.md, 0.108.0, phase-108 step files (repeated tracks written once as `same=`; gate).
 - Next step will use: src/codeaudio.js (trackToXml, xmlToModel, domToModel, decodeModel), src/compile.js track loop, the player part picking, spec/CODEAUDIO.md. Left: none.
-
-### phase-107/01-seek-loading — done (a81257b)
-- What exists: tools/slow-check.mjs seek pass (also `--only-seek`, ~2 min): 10-min scene at 1.6 Mbit/s, bar to 8:00 (not loaded), 1:00, PageDown, then the hand-over at load; bench/SLOW.md "Seeking while it loads". Player test streams a 3-min scene from a local server in pieces (no network).
-- Result: 8:00 waits with "…" until its data (47 s, the transfer), then plays there; 1:00 and PageDown 0.4–0.5 s; hand-over offset within 30 ms of the shown position (label has 0.1 s steps), no restart.
-- Fix: a sound wait for a stopped or moved play now ends (it kept asking the worker for parts nobody would play). Player 12.8 KB; gallery rebuilt, stills 21, tests 142.
-- Next step will use: the gate. Left: none.
