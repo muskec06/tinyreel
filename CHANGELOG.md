@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Warm before the click: the player starts its worker and decodes the part a click would play first when the pointer enters the video or it gets keyboard focus, never on page load alone (tools/many-check.mjs checks that a page of untouched videos starts no worker). A click after a hover sounds in under 10 ms on the long scenes; without one, about 210 ms (bench/LONG.md "after a hover").
 
 ## 0.112.0 — 2026-12-18 (A faster first part)
 - A faster first part: `decodeModel(model, [from, to])` makes only that stretch, byte-identical to the whole decode there. Frames that do not reach it skip the inverse MDCT, and their noise draws are skipped in one step (the generator adds a constant per draw, so n draws are one addition). The player's worker decodes each part this way: a 15 s part of the long scene decodes in about half the time, and click to sound at 5 and 10 min is ~250 ms instead of ~300 (bench/LONG.md, bench/SPREAD.md margin 1.4× → 1.7×). Player 13 KB.

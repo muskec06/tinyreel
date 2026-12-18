@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-112/01-warm-start](steps/phase-112/01-warm-start.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-112/02-phase112-gate](steps/phase-112/02-phase112-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111
 
 ## Phases
@@ -134,7 +134,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-warm-start](steps/phase-112/01-warm-start.md) | pending | |
+| [01-warm-start](steps/phase-112/01-warm-start.md) | done | HASH |
 | [02-phase112-gate](steps/phase-112/02-phase112-gate.md) | pending | |
 
 ## Tried and rejected
@@ -147,6 +147,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-112/01-warm-start — done (HASH)
+- Where the time went (5 min, before): worker made and text posted within 10–50 ms of the click; the part came back at 210–230 ms (worker boot + cold decode). So: `warm()` on pointerenter / focus (once) calls askPart for the position a click would play.
+- Result: click after a 0.8 s hover 6–10 ms; plain click ~210 ms (median); spread worst median 273 ms (1.8×). bench/LONG.md has an "after a hover" column.
+- many-check: a 13th check, no worker on load for untouched videos. Gallery rebuilt, stills 21, tests 145, a11y/embed/damage ok. Player 13.5 KB.
+- Note: a hover also starts the whole-mix decode once the file is in (off the main thread). Next step will use: the gate. Left: none.
+
 ### phase-111/02-phase111-gate — done (da97c14)
 - What exists: report docs/reports/2026-12-18-phase-111.md, 0.112.0, phase-112 step files (start the worker on hover or focus; gate).
 - Next step will use: src/runtime.js (worker(), askPart), tools/long-check.mjs, tools/many-check.mjs. Left: none.
@@ -156,7 +162,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Result: 15 s part of the long scene 140 → 63 ms in Node; click to sound 5/10 min ~250 ms (was ~300); spread worst median 351 → 290 ms (margin 1.7×). Whole decode not slower.
 - Test: range decode equals the whole decode on 4 gallery files (short frames included) and a long scene at edges. Gallery rebuilt, stills 21, tests 145, many/a11y/embed ok.
 - Next step will use: the gate. Left: none.
-
-### phase-110/02-phase110-gate — done (7948e65)
-- What exists: report docs/reports/2026-12-18-phase-110.md, 0.111.0, phase-111 step files (decode only a part's frames; gate).
-- Next step will use: src/codeaudio.js decodeModel, the player worker job, tools/long-check.mjs, tools/check-spread.mjs. Left: none.

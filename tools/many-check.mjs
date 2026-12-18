@@ -32,7 +32,9 @@ try {
   const page = await browser.newPage({ viewport: { width: 1500, height: 900 } }), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript(() => {
-    window.__starts = [];
+    window.__starts = []; window.__workers = 0;
+    const W = window.Worker;
+    window.Worker = class extends W { constructor(...a) { super(...a); window.__workers++; } };
     const s = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...a) { window.__starts.push(window.__who); return s.apply(this, a); };
     addEventListener('pointerdown', (e) => { window.__who = e.target.closest('.v')?.id; }, true);
@@ -40,6 +42,9 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/out/many.html`);
   await page.waitForFunction(() => [...document.querySelectorAll('.v svg')].every((s) => s.tinyreel), null, { timeout: 30000 });
   await page.waitForTimeout(300);
+  // videos nobody has touched do no work: no worker starts on load (the player warms up on pointerenter or focus)
+  const idle = await page.evaluate(() => window.__workers);
+  check('no video starts work before it is touched', idle === 0, `${idle} workers after load`);
 
   // names defined twice across the page
   const dup = await page.evaluate(() => {

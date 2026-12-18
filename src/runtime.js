@@ -193,6 +193,11 @@ export function attachPlayer(root, decodeModel, domToModel) {
   hit.addEventListener('pointerup', end);
   hit.addEventListener('pointercancel', end);
   root.addEventListener('click', (e) => { if (e.target !== hit) playing ? stop() : play(); });
+  // warm before the click: when the pointer reaches the video or it gets focus, the worker starts and decodes the part
+  // a click would play first (never on page load alone: a video nobody touches does no work)
+  const warm = () => { if (AC() && pcm === null && !work) askPart(Math.floor((t >= D - 0.05 || t === poster ? 0 : t) * sr)); };
+  root.addEventListener('pointerenter', warm, { once: true });
+  root.addEventListener('focus', warm, { once: true });
   // keyboard: Space or Enter plays and pauses, the arrows seek 2 s, PageUp/PageDown jump between parts; screen readers hear it is a video and its keys
   root.setAttribute('tabindex', '0');
   root.setAttribute('aria-roledescription', 'video');
