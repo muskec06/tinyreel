@@ -63,6 +63,8 @@ export function spend() {
     if (existsSync(f)) for (const a of Object.values(json(f).answers || {})) s += a.cost || 0;
     for (const g of readdirSync(join(d, m)).filter((x) => x.endsWith('.judge.json'))) s += json(join(d, m, g)).cost || 0;
   }
+  // recorded demos (tools/mcp-demo.mjs --save)
+  if (existsSync('evals/demo')) for (const f of readdirSync('evals/demo').filter((x) => x.endsWith('.json'))) s += json(join('evals/demo', f)).turns.reduce((t, x) => t + (x.cost || 0), 0);
   for (const d of readdirSync('evals').filter((x) => x.startsWith('agent'))) {
     if (!existsSync(join('evals', d)) || d.endsWith('.md')) continue;
     for (const f of readdirSync(join('evals', d)).filter((x) => x.endsWith('.json'))) { const r = json(join('evals', d, f)); s += (r.cost || 0) + (r.judge?.cost || 0); }

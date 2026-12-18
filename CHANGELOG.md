@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- An agent demo you can repeat: tools/mcp-demo.mjs `--edit`, `--save` and `--from … --write` record a model making a scene over MCP and then changing it, and write docs/AGENT-DEMO.md (every call, shortened arguments, playground links before and after). Claude Haiku 5.5 made a CPU-cache video in 4 turns and changed it (orange title, a closing line) with one `edits` call: $0.005 in all.
 
 ## 0.92.0 — 2026-12-18 (The agent-edit scene shows edits)
 - The agent-edit scene shows edits: after the two changed lines, the gallery video types the agent's one `tinyreel_build` call with two `{old, new}` edits and the reply `applied 2 edits · wrote scene.svg`; the new voice line is Piper like the rest. Same length (11.5 s); README says how an agent sends the change.

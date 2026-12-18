@@ -237,3 +237,17 @@ test('mcp: tinyreel_build applies edits to the last build of a name or to a file
     assert.deepEqual(applyEdits('a b', [{ old: 'a', new: '$&x' }]), { src: '$&x b' }, 'new text is taken as it is');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('mcp-demo: the page follows reel and edits to the scene before and after the change', async () => {
+  const { scenes, page } = await import('../tools/mcp-demo.mjs');
+  const run = { model: 'm', date: '2026-12-18', brief: 'make', edit: 'change', file: 'x.json', turns: [
+    { phase: 'make', out: 10, cost: 0.001, calls: [{ name: 'tinyreel_build', args: { name: 'a', reel: 'reel 100x100 1s\nrect r 0,0 9x9 fill=#f00' }, reply: 'wrote a.svg' }] },
+    { phase: 'change', out: 5, cost: 0.0005, calls: [{ name: 'tinyreel_build', args: { name: 'a', edits: [{ old: '#f00', new: '#0af' }] }, reply: 'applied 1 edit\nwrote a.svg' }] },
+  ] };
+  assert.deepEqual(scenes(run).map((s) => s.scene.split('\n')[1]), ['rect r 0,0 9x9 fill=#f00', 'rect r 0,0 9x9 fill=#0af']);
+  const md = page(run);
+  assert.match(md, /reel: 2 lines \(\[open\]\(https:\/\/muskec06\.github\.io\/tinyreel\/playground\/#z=/);
+  assert.match(md, /edits: `"#f00"` → `"#0af"`/);
+  assert.match(md, /\| change \| 1 \| 5 \| \$0\.0005 \|/);
+  assert.match(md, /went out as `edits`/);
+});

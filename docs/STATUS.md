@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-92/01-agent-demo](steps/phase-92/01-agent-demo.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-92/02-phase92-gate](steps/phase-92/02-phase92-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91
 
 ## Phases
@@ -114,7 +114,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-agent-demo](steps/phase-92/01-agent-demo.md) | pending | |
+| [01-agent-demo](steps/phase-92/01-agent-demo.md) | done | HASH |
 | [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | pending | |
 
 ## Tried and rejected
@@ -127,6 +127,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-92/01-agent-demo — done (HASH)
+- What exists: tools/mcp-demo.mjs `--edit`, `--save`, `--from … --write` (exports `scenes`, `shortArgs`, `page`); evals/demo/cache.json (paths saved as tinyreel-out/); docs/AGENT-DEMO.md; README MCP paragraph links it; readme-numbers counts evals/demo (spend $15.23).
+- Run: Claude Haiku 5.5 made a CPU-cache video (4 turns, $0.0031), then the change (orange title, "Thanks for watching") in one `edits` call (2 turns, $0.0020).
+- Next step will use: phase-92/02 gate. Left: none.
+
 ### phase-91/02-phase91-gate — done (191870c)
 - What exists: report docs/reports/2026-12-18-phase-91.md, 0.92.0, phase-92 step files (a recorded agent demo page; gate).
 - Next step will use: tools/mcp-demo.mjs, tools/share.mjs, tools/readme-numbers.mjs `spend()`, OpenRouter, cap $0.10. Left: none.
@@ -136,7 +141,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Gallery rebuilt (only agent-edit changed; deterministic), stills updated, bench rows, README total and launch posts (7,747 / 38,114 tokens; files 80–170 KB).
 - Run: a changed voice line needs `TINYREEL_VOICE=piper TINYREEL_PIPER_MODEL=…/en_US-ljspeech-medium.onnx npm run build` once; then `TINYREEL_VOICE=none` rebuilds reuse it.
 - Next step will use: phase-91/02 gate. Left: none.
-
-### phase-90/02-phase90-gate — done (b156323)
-- What exists: report docs/reports/2026-12-18-phase-90.md, 0.91.0, phase-91 step files (agent-edit scene shows the edits call; gate).
-- Next step will use: examples/agent-edit.reel, tools/render.mjs stills, the gallery build, tools/stills-check.mjs --update. Left: none.
