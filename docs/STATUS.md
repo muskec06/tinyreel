@@ -122,7 +122,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-slow-check](steps/phase-105/01-slow-check.md) | done | d52a796 |
-| [02-phase105-gate](steps/phase-105/02-phase105-gate.md) | done | HASH |
+| [02-phase105-gate](steps/phase-105/02-phase105-gate.md) | done | 7c7ac7d |
 
 ## Phase 106 — Play before the whole file arrives
 
@@ -141,7 +141,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-105/02-phase105-gate — done (HASH)
+### phase-105/02-phase105-gate — done (7c7ac7d)
 - What exists: report docs/reports/2026-12-18-phase-105.md, 0.106.0, phase-106 step files (play while the file loads; gate).
 - Next step will use: src/runtime.js (startWork, soundAt: the phase-102 part path), tools/slow-check.mjs, the compile order test. Left: none.
 
