@@ -105,7 +105,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-agent-files](steps/phase-88/01-agent-files.md) | done | 236be7e |
-| [02-phase88-gate](steps/phase-88/02-phase88-gate.md) | done | HASH |
+| [02-phase88-gate](steps/phase-88/02-phase88-gate.md) | done | a13f854 |
 
 ## Phase 89 — Edit and build in one call
 
@@ -125,7 +125,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-88/02-phase88-gate — done (HASH)
+### phase-88/02-phase88-gate — done (a13f854)
 - What exists: report docs/reports/2026-12-18-phase-88.md, 0.89.0, phase-89 step files (edits in tinyreel_build; live eval; gate).
 - Next step will use: bin/tinyreel-mcp.js (`lastBuild`, file handling), src/near.js `distance`, test/mcp.test.js. Left: none.
 
