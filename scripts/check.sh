@@ -30,4 +30,7 @@ if [ $chrome = 1 ]; then
   # the player by touch: tap plays and pauses, a drag along the bottom strip seeks
   node tools/touch-check.mjs > /tmp/touch.log 2>&1 || { tail -3 /tmp/touch.log; exit 1; }
 fi
+# the package as npm ships it: installed from its tarball in an empty project, the CLI and the MCP server work
+node tools/pack-check.mjs > /tmp/pack.log 2>&1 || { grep -E "FAIL|pack:" /tmp/pack.log; exit 1; }
+tail -1 /tmp/pack.log
 echo "check: ok"

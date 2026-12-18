@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Package check before release: tools/pack-check.mjs packs the package, installs the tarball offline in an empty project and from there builds with the CLI, fixes a typo with `check --fix`, drives the MCP server (tools/list, `reel`, `edits`, `file`, `fix`) and checks that every relative import resolves inside the package. All 10 pass (47 files, 116.8 KB packed); it runs in scripts/check.sh (about 1 s); bench/PACK.md.
 
 ## 0.93.0 — 2026-12-18 (An agent demo you can repeat)
 - An agent demo you can repeat: tools/mcp-demo.mjs `--edit`, `--save` and `--from … --write` record a model making a scene over MCP and then changing it, and write docs/AGENT-DEMO.md (every call, shortened arguments, playground links before and after). Claude Haiku 5.5 made a CPU-cache video in 4 turns and changed it (orange title, a closing line) with one `edits` call: $0.005 in all.

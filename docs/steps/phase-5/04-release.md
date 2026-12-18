@@ -6,7 +6,7 @@
 - Agent, once published: README MCP config `npx -y -p tinyreel tinyreel-mcp` (there is no separate `tinyreel-mcp` package; plain `npx tinyreel-mcp` would not find it) and `npx tinyreel build` in the quick start.
 
 ## Checked (phase-10/04)
-- `npm pack`: 38 files, 81.7 kB packed, 223.4 kB unpacked; only the tools users run (render, share, shot3d, split), docs/LANGUAGE.md, ai/, spec/, examples.
+- `npm pack`: 47 files, 116.8 KB packed, 327.2 KB unpacked (`node tools/pack-check.mjs --write`, bench/PACK.md: installed from the tarball, the CLI and MCP server work); only the tools users run (render, share, shot3d, split), docs/LANGUAGE.md, ai/, spec/, examples.
 - Installed from the tarball into an empty folder: `tinyreel check`, `build --voice none`, `share` work; `tinyreel-mcp` answers initialize and lists its five tools.
 - README links are relative; npm shows them as links into the GitHub repository (the `repository` field is set).
 
