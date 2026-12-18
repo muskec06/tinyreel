@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-97/02-phase97-gate](steps/phase-97/02-phase97-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96
+**Next step:** [phase-98/01-damage-fuzz](steps/phase-98/01-damage-fuzz.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97
 
 ## Phases
 
@@ -106,21 +106,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 94 | A neural voice without settings | 2 | done |
 | 95 | The MCP server under bad input | 2 | done |
 | 96 | The CLI under bad input | 2 | done |
-| 97 | The playground under bad input | 2 | active |
-
-## Phase 96 — The CLI under bad input
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-cli-fuzz](steps/phase-96/01-cli-fuzz.md) | done | d9c9ae1 |
-| [02-phase96-gate](steps/phase-96/02-phase96-gate.md) | done | 0bf8f8b |
+| 97 | The playground under bad input | 2 | done |
+| 98 | Damaged files | 2 | active |
 
 ## Phase 97 — The playground under bad input
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-playground-fuzz](steps/phase-97/01-playground-fuzz.md) | done | 74c73fb |
-| [02-phase97-gate](steps/phase-97/02-phase97-gate.md) | pending | |
+| [02-phase97-gate](steps/phase-97/02-phase97-gate.md) | done | HASH |
+
+## Phase 98 — Damaged files
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-damage-fuzz](steps/phase-98/01-damage-fuzz.md) | pending | |
+| [02-phase98-gate](steps/phase-98/02-phase98-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -132,6 +133,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-97/02-phase97-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-97.md, 0.98.0, phase-98 step files (damaged built SVGs: CLI, decodeModel, page; gate).
+- Next step will use: docs/gallery/*.svg (copies only), src/codeaudio.js decodeModel, bin/tinyreel.js stats/wav/vtt, tools/playground-fuzz.mjs (server + Playwright pattern). Left: none.
+
 ### phase-97/01-playground-fuzz — done (74c73fb)
 - What exists: tools/playground-fuzz.mjs (9 inputs, about 30 s, in check.sh when Chromium exists), bench/PLAYGROUND-FUZZ.md: 0 uncaught, longest freeze 0.45 s.
 - Fixed: Share and the problem list overflowed the stack on 1 MB scenes; broken/empty/not-deflate share links threw or said nothing (now a warning, the example opens); 84 s freeze on a 1 MB scene.
@@ -142,9 +147,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-96/02-phase96-gate — done (0bf8f8b)
 - What exists: report docs/reports/2026-12-18-phase-96.md, 0.97.0, tools/cli-fuzz.mjs in scripts/check.sh, phase-97 step files (playground fuzz; gate).
 - Next step will use: playground/ (editor, build, share), tools/playground-still.mjs (local server, Playwright). Left: none.
-
-### phase-96/01-cli-fuzz — done (d9c9ae1)
-- What exists: tools/cli-fuzz.mjs (56 runs, fresh inputs each run, 20 s limit; checks exit codes, stack traces, overwritten inputs, stray writes) → bench/CLI-FUZZ.md; test/cli.test.js.
-- Before: 12 wrong exit codes, among them `build -o` onto the input (replaced the .reel). After: 56 of 56 as expected, 0 stack traces.
-- bin/tinyreel.js: `opt` refuses a flag without value; `rest()` refuses unknown flags and missing files; `svgFile` for stats/wav/vtt; `notInput` for build/wav/audio; `--sr` 8000–48000; `--reuse` must exist; a non-.reel scene builds to `<name>.svg`.
-- Run: `node tools/cli-fuzz.mjs [--write]` (about 5 s; in scripts/check.sh from the gate). Next step will use: phase-96/02 gate. Left: none.

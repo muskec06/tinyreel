@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.98.0 — 2026-12-18 (The playground under bad input)
 - The playground under bad input: tools/playground-fuzz.mjs pastes a 1 MB scene, control characters, a 20,000-character line, 5,000 shapes and an all-error scene, and opens broken, empty and 2 MB share links; bench/PLAYGROUND-FUZZ.md, part of scripts/check.sh. Fixed: Share and the problem list threw on big scenes, a broken share link threw or said nothing (now a warning, and the example opens), the page froze 84 s on a 1 MB scene (it builds up to 256 KB and says so). The text-cover check in the compiler was quadratic: a 1 MB scene took 102 s with `tinyreel build`, now 2.4 s; cover warnings stop at 50.
 
 ## 0.97.0 — 2026-12-18 (The CLI under bad input)
