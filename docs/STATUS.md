@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-107/02-phase107-gate](steps/phase-107/02-phase107-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106
+**Next step:** [phase-108/01-same-tracks](steps/phase-108/01-same-tracks.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107
 
 ## Phases
 
@@ -116,21 +116,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 104 | Putting a video in a page | 2 | done |
 | 105 | The picture before the sound | 2 | done |
 | 106 | Play before the whole file arrives | 2 | done |
-| 107 | Seeking while it loads | 2 | active |
-
-## Phase 106 — Play before the whole file arrives
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-play-early](steps/phase-106/01-play-early.md) | done | 8f88487 |
-| [02-phase106-gate](steps/phase-106/02-phase106-gate.md) | done | c43b8eb |
+| 107 | Seeking while it loads | 2 | done |
+| 108 | Repeated sounds once | 2 | active |
 
 ## Phase 107 — Seeking while it loads
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-seek-loading](steps/phase-107/01-seek-loading.md) | done | a81257b |
-| [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | pending | |
+| [02-phase107-gate](steps/phase-107/02-phase107-gate.md) | done | HASH |
+
+## Phase 108 — Repeated sounds once
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-same-tracks](steps/phase-108/01-same-tracks.md) | pending | |
+| [02-phase108-gate](steps/phase-108/02-phase108-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -142,6 +143,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-107/02-phase107-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-107.md, 0.108.0, phase-108 step files (repeated tracks written once as `same=`; gate).
+- Next step will use: src/codeaudio.js (trackToXml, xmlToModel, domToModel, decodeModel), src/compile.js track loop, the player part picking, spec/CODEAUDIO.md. Left: none.
+
 ### phase-107/01-seek-loading — done (a81257b)
 - What exists: tools/slow-check.mjs seek pass (also `--only-seek`, ~2 min): 10-min scene at 1.6 Mbit/s, bar to 8:00 (not loaded), 1:00, PageDown, then the hand-over at load; bench/SLOW.md "Seeking while it loads". Player test streams a 3-min scene from a local server in pieces (no network).
 - Result: 8:00 waits with "…" until its data (47 s, the transfer), then plays there; 1:00 and PageDown 0.4–0.5 s; hand-over offset within 30 ms of the shown position (label has 0.1 s steps), no restart.
@@ -151,9 +156,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-106/02-phase106-gate — done (c43b8eb)
 - What exists: report docs/reports/2026-12-18-phase-106.md, 0.107.0, phase-107 step files (seek while loading, hand-over to the whole mix; gate).
 - Next step will use: tools/slow-check.mjs, src/runtime.js (askPart, next, whole swap). Left: none.
-
-### phase-106/01-play-early — done (8f88487)
-- What exists: SVG order shapes → player → `<audio-code>` (tracks in start order; spec "Order"); the player finds `<audio-code>` lazily, asks the worker for 15 s parts from tracks already loaded, chains them on exact samples, swaps to the whole mix after load; "…" on the label while it waits (D-096).
-- Result (bench/SLOW.md, 1.6 Mbit/s): 10 min scene first sound 64 s → 3.8 s, 0 waits in 25 s of play; gallery ~1 s; picture unchanged. long-check 5/10 ok (10 min ~470 ms, the old player measures the same today).
-- Player 11.7 → 12.7 KB (README "12 KB"). Gallery rebuilt (md5 stable), stills 21 match, tests 141, a11y/many/embed/damage ok.
-- Open: the whole-mix swap at load (64 s) is covered by long-check, not by slow-check (it stops at 25 s). Next step will use: the gate. Left: none.
