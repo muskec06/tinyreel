@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-93/02-phase93-gate](steps/phase-93/02-phase93-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92
+**Next step:** [phase-94/01-voice-folder](steps/phase-94/01-voice-folder.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93
 
 ## Phases
 
@@ -102,21 +102,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 90 | Edits without tools | 2 | done |
 | 91 | The agent-edit scene shows edits | 2 | done |
 | 92 | An agent demo you can repeat | 2 | done |
-| 93 | Package check before release | 2 | active |
-
-## Phase 92 — An agent demo you can repeat
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-agent-demo](steps/phase-92/01-agent-demo.md) | done | a2f20fc |
-| [02-phase92-gate](steps/phase-92/02-phase92-gate.md) | done | e909d06 |
+| 93 | Package check before release | 2 | done |
+| 94 | A neural voice without settings | 2 | active |
 
 ## Phase 93 — Package check before release
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-pack-check](steps/phase-93/01-pack-check.md) | done | 009a9ec |
-| [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | pending | |
+| [02-phase93-gate](steps/phase-93/02-phase93-gate.md) | done | HASH |
+
+## Phase 94 — A neural voice without settings
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-voice-folder](steps/phase-94/01-voice-folder.md) | pending | |
+| [02-phase94-gate](steps/phase-94/02-phase94-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -128,6 +129,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-93/02-phase93-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-93.md, 0.94.0, phase-94 step files (Piper voice from a default folder, `tinyreel voice`; gate).
+- Next step will use: src/node.js `selectVoice`/`piperVoice`, bin/tinyreel.js commands, the selectVoice tests. Left: none.
+
 ### phase-93/01-pack-check — done (009a9ec)
 - What exists: tools/pack-check.mjs (npm pack → offline install in an empty project → CLI build, `check --fix`, MCP tools/list + reel/edits/file/fix, import scan); bench/PACK.md; in scripts/check.sh (~1 s).
 - Result: 10 of 10 pass; 47 files, 116.8 KB packed, 327.2 KB unpacked; nothing to fix in "files". Release step file numbers updated.
@@ -136,8 +141,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-92/02-phase92-gate — done (e909d06)
 - What exists: report docs/reports/2026-12-18-phase-92.md, 0.93.0, phase-93 step files (package check from a tarball; gate).
 - Next step will use: package.json "files" and "bin", bin/tinyreel.js, bin/tinyreel-mcp.js, docs/steps/phase-5/04-release.md. Left: none.
-
-### phase-92/01-agent-demo — done (a2f20fc)
-- What exists: tools/mcp-demo.mjs `--edit`, `--save`, `--from … --write` (exports `scenes`, `shortArgs`, `page`); evals/demo/cache.json (paths saved as tinyreel-out/); docs/AGENT-DEMO.md; README MCP paragraph links it; readme-numbers counts evals/demo (spend $15.23).
-- Run: Claude Haiku 5.5 made a CPU-cache video (4 turns, $0.0031), then the change (orange title, "Thanks for watching") in one `edits` call (2 turns, $0.0020).
-- Next step will use: phase-92/02 gate. Left: none.
