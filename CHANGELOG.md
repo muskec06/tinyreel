@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Gallery: `compound-interest`, a 24 s narrated explainer: 1,000 at 7 % a year for 30 years, each bar stacked as the deposit, simple interest and interest on interest (935 tokens; three bar charts share one base and scale).
+- pythagoras pulses its c² again at the end, now that a pulse rests at full opacity.
 
 ## 0.130.0 — 2026-12-18 (Pulse at rest)
 - `pulse` rests at full opacity before and after its span (it sat at `min` until the pulse and after it); inside the span it dips from full to `min` and back, the period stretched to a whole number of dips. 243 of the 266 saved model answers with a pulse showed the pulsed shape outside its span.

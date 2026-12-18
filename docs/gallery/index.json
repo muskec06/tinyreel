@@ -66,6 +66,17 @@
   "sourceBytes": 3952
  },
  {
+  "name": "compound-interest",
+  "title": "Compound interest: 1,000 at 7 % a year for 30 years; each bar stacks the deposit, simple interest and interest on interest.",
+  "bytes": 399873,
+  "visualBytes": 24166,
+  "audioBytes": 360411,
+  "runtimeBytes": 14636,
+  "tracks": 6,
+  "duration": 24,
+  "sourceBytes": 2150
+ },
+ {
   "name": "countdown",
   "title": "A countdown in one line: `count … pop` pops each digit in on its beat; the last voice follows the one before with `say +`.",
   "bytes": 84782,
@@ -233,13 +244,13 @@
  {
   "name": "pythagoras",
   "title": "Pythagoras by rearrangement: four copies of one right triangle in a square of side a + b leave c², then, slid, leave a² and b².",
-  "bytes": 505186,
-  "visualBytes": 18055,
+  "bytes": 505466,
+  "visualBytes": 18335,
   "audioBytes": 471783,
   "runtimeBytes": 14636,
   "tracks": 10,
   "duration": 29,
-  "sourceBytes": 2413
+  "sourceBytes": 2450
  },
  {
   "name": "request-flow",

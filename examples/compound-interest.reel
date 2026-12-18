@@ -1,0 +1,40 @@
+# Compound interest: 1,000 at 7 % a year for 30 years; each bar stacks the deposit, simple interest and interest on interest.
+# Three bar charts share one base and one scale: heights 240, 101.38 and 48.96 put 7,612, 3,100 and 1,000 at the same 190 px per 7,612.
+reel 640x360 24s bg=#0e1726 poster=20 sub=words
+
+text title 40,40 "1,000 at 7 % a year" size=22 weight=700 fill=#e8eef7 anchor=start
+chart a 40,60 400x240 bars 1000,1403,1967,2759,3870,5427,7612 labels=0,5,10,15,20,25,30 values=1.0k,1.4k,2.0k,2.8k,3.9k,5.4k,7.6k fill=#f78c6c
+chart b 40,172.62 400x101.38 bars 1000,1350,1700,2050,2400,2750,3100 values=none fill=#82aaff
+chart c 40,225.04 400x48.96 bars 1000,1000,1000,1000,1000,1000,1000 values=none fill=#5c6b8a
+text yrs 448,294 "years" size=13 fill=#8b949e anchor=start
+text total 610,110 "7,612" size=40 weight=700 fill=#e8eef7 anchor=end
+rect kc 470,150 14x14 fill=#5c6b8a
+text tc 492,162 "your 1,000" size=14 fill=#c9d1d9 anchor=start
+rect kb 470,180 14x14 fill=#82aaff
+text tb 492,192 "interest on it" size=14 fill=#c9d1d9 anchor=start
+rect ka 470,210 14x14 fill=#f78c6c
+text ta 492,222 "interest on interest" size=14 fill=#c9d1d9 anchor=start
+
+fade title 0s..0.5s
+draw a-axis 0.3s..0.9s
+scale c-1,b-1,a-1 1s..1.4s 0..1
+fade kc,tc 1.2s..1.6s
+scale c-2,c-3,c-4,c-5,c-6,c-7 4.9s..5.3s 0..1 stagger=0.5
+scale b-2,b-3,b-4,b-5,b-6,b-7 4.9s..5.3s 0..1 stagger=0.5
+scale a-2,a-3,a-4,a-5,a-6,a-7 4.9s..5.3s 0..1 stagger=0.5
+fade a-v1 1.4s..1.7s
+fade a-v2,a-v3,a-v4,a-v5,a-v6,a-v7 5.3s..5.6s stagger=0.5
+fade kb,tb 7.8s..8.2s
+color b-1,b-2,b-3,b-4,b-5,b-6,b-7 7.8s..8.4s #82aaff>#b4ccff
+color b-1,b-2,b-3,b-4,b-5,b-6,b-7 11.8s..12.4s #b4ccff>#82aaff
+fade ka,ta 13s..13.4s
+color a-5,a-6,a-7 15.4s..16s #f78c6c>#ffb08f
+fade total 18.2s..18.7s
+color a-v7 18.2s..18.8s #e6edf3>#ffb08f
+
+say 0.5s "Save one thousand, and let it grow seven percent a year."
+say +0.4s "Each bar is five more years."
+say +0.4s "Blue is interest on your thousand: the same every year."
+say +0.4s "Orange is interest on interest. Slow at first, then it takes over."
+say +0.4s "After thirty years: seven thousand six hundred, from one thousand."
+sfx 18.2s chime vol=0.5

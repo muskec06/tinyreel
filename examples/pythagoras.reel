@@ -50,6 +50,7 @@ fade lb 22.1s..22.4s
 fade ep 22.1s..22.3s
 fade eb 22.2s..22.5s
 fade eq 25.6s..25.9s
+pulse ec 26s..28s period=0.7 min=0.5
 
 say 0.5s "Take a right triangle, with short sides a and b, and long side c."
 say +0.4s "Four copies fit in a square whose side is a plus b."
