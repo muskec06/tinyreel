@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-85/02-phase85-gate](steps/phase-85/02-phase85-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84
+**Next step:** [phase-86/01-start-time](steps/phase-86/01-start-time.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85
 
 ## Phases
 
@@ -94,21 +94,23 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 82 | The listening page on a phone | 2 | done |
 | 83 | The player on a touch screen | 2 | done |
 | 84 | A seek bar you can see | 2 | done |
-| 85 | A smaller player | 2 | active |
-
-## Phase 84 — A seek bar you can see
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-seek-bar](steps/phase-84/01-seek-bar.md) | done | 23279d8 |
-| [02-phase84-gate](steps/phase-84/02-phase84-gate.md) | done | a45f19a |
+| 85 | A smaller player | 2 | done |
+| 86 | Time to first sound | 3 | active |
 
 ## Phase 85 — A smaller player
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-player-min](steps/phase-85/01-player-min.md) | done | 37a792c |
-| [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | pending | |
+| [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | done | HASH |
+
+## Phase 86 — Time to first sound
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-start-time](steps/phase-86/01-start-time.md) | pending | |
+| [02-start-sooner](steps/phase-86/02-start-sooner.md) | pending | |
+| [03-phase86-gate](steps/phase-86/03-phase86-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -119,6 +121,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - A lighter speech preset: on fresh Piper voices nothing saves 15 % within 0.2 dB of today's error; the best within it saves 9 % (D-068).
 
 ## Handoff notes (last 3)
+
+### phase-85/02-phase85-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-85.md, 0.86.0, phase-86 step files (time to first sound; start sooner if needed; gate).
+- Next step will use: src/runtime.js (when the player is ready), docs/gallery/*.svg, Playwright with a CDP session. Left: none.
 
 ### phase-85/01-player-min — done (37a792c)
 - What exists: tools/player-min.mjs (terser 5.51.4, BSD-2-Clause, pinned dev only) → bench/PLAYER-SIZE.md and src/player.min.js; runtimeSource() embeds the minified player, leanSource() keeps the lean one.
@@ -131,7 +137,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-84/02-phase84-gate — done (a45f19a)
 - What exists: report docs/reports/2026-12-18-phase-84.md, 0.85.0, phase-85 step files (a smaller player; gate).
 - Next step will use: `runtimeSource` and `lean` in src/runtime.js, test/player.test.js, tools/touch-check.mjs, tools/player-cost.mjs. Left: none.
-
-### phase-84/01-seek-bar — done (23279d8)
-- What exists: `track` and `grow()` in `attachPlayer` (src/runtime.js): over the strip or dragging, bar and track ~8 screen px, track at 0.2 opacity; back on leave (touch: on lift). Test in test/player.test.js.
-- Looked at a hover still of passwords: thick bar, faint track, part ticks above it. Gallery rebuilt (deterministic), stills unchanged. Left: none.
