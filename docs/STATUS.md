@@ -102,7 +102,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-player-min](steps/phase-85/01-player-min.md) | done | 37a792c |
-| [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | done | HASH |
+| [02-phase85-gate](steps/phase-85/02-phase85-gate.md) | done | 6ba90a8 |
 
 ## Phase 86 — Time to first sound
 
@@ -122,7 +122,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-85/02-phase85-gate — done (HASH)
+### phase-85/02-phase85-gate — done (6ba90a8)
 - What exists: report docs/reports/2026-12-18-phase-85.md, 0.86.0, phase-86 step files (time to first sound; start sooner if needed; gate).
 - Next step will use: src/runtime.js (when the player is ready), docs/gallery/*.svg, Playwright with a CDP session. Left: none.
 
