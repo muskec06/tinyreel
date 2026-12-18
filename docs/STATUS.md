@@ -112,7 +112,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-build-edits](steps/phase-89/01-build-edits.md) | done | 55592de |
-| [02-edits-eval](steps/phase-89/02-edits-eval.md) | done | HASH |
+| [02-edits-eval](steps/phase-89/02-edits-eval.md) | done | e1492ee |
 | [03-phase89-gate](steps/phase-89/03-phase89-gate.md) | pending | |
 
 ## Tried and rejected
@@ -125,7 +125,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-89/02-edits-eval — done (HASH)
+### phase-89/02-edits-eval — done (e1492ee)
 - What exists: tools/agent-eval.mjs `--edits` (records byEdits, edit sizes); evals/agent-v8 (18 runs, $0.41); bench/AGENT.md phase-89 section (v6/v7/v8 side by side); evals/AGENT-V8-NOTES.md.
 - Result: 18/18 clean; 21 rebuilds, all by edits (median 61 tokens); cost per run down 3 % (Haiku), 7 % (GPT), 33 % (Gemini, turns 10.2 → 6.5).
 - Decision: D-085, AGENTS.md and the build tool's description lead with `edits`. README spend $15.02.
