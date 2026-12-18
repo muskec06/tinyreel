@@ -142,7 +142,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-moving-rows](steps/phase-125/01-moving-rows.md) | done, not kept | 47ff9b3 |
-| [02-phase125-gate](steps/phase-125/02-phase125-gate.md) | done | HASH |
+| [02-phase125-gate](steps/phase-125/02-phase125-gate.md) | done | 6f19575 |
 
 ## Phase 126 — A git explainer
 
@@ -161,7 +161,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-125/02-phase125-gate — done (HASH)
+### phase-125/02-phase125-gate — done (6f19575)
 - What exists: report docs/reports/2026-12-18-phase-125.md, 0.126.0, phase-126 step files (a git branch/merge explainer for the gallery; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, examples/binary-search.reel as a model, Piper (TINYREEL_PIPER_MODEL), tools/build-gallery.mjs, stills-check. Left: none.
 
