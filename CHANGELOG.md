@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.133.0 — 2026-12-18 (Moon phases)
 - Gallery: `moon-phases`, a 30 s narrated science explainer: the Moon goes round the Earth always half lit (a `spin` around the Earth and an opposite `spin` of its lit half keep that half facing the Sun), and beside it the phase seen from Earth, named as it shows (1,318 tokens).
 
 ## 0.132.0 — 2026-12-18 (Stacked bars)

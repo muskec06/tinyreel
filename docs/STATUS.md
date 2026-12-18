@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-132/02-phase132-gate](steps/phase-132/02-phase132-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131
+**Next step:** [phase-133/01-words-take-turns](steps/phase-133/01-words-take-turns.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132
 
 ## Phases
 
@@ -141,21 +141,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 129 | Pulse at rest | 2 | done |
 | 130 | Money over time | 2 | done |
 | 131 | Stacked bars | 2 | done |
-| 132 | Moon phases | 2 | active |
-
-## Phase 131 — Stacked bars
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-stacked-bars](steps/phase-131/01-stacked-bars.md) | done | d79f9f8 |
-| [02-phase131-gate](steps/phase-131/02-phase131-gate.md) | done | a1fec26 |
+| 132 | Moon phases | 2 | done |
+| 133 | Words that take turns | 2 | active |
 
 ## Phase 132 — Moon phases
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-moon-phases](steps/phase-132/01-moon-phases.md) | done | 8a24d35 |
-| [02-phase132-gate](steps/phase-132/02-phase132-gate.md) | pending | |
+| [02-phase132-gate](steps/phase-132/02-phase132-gate.md) | done | HASH |
+
+## Phase 133 — Words that take turns
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-words-take-turns](steps/phase-133/01-words-take-turns.md) | pending | |
+| [02-phase133-gate](steps/phase-133/02-phase133-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -167,6 +168,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-132/02-phase132-gate — done (HASH)
+- What exists: report docs/reports/2026-12-18-phase-132.md, 0.133.0, phase-133 step files (one line for words that take turns in a text; gate).
+- Next step will use: motionCss and the `count` case in src/compile.js (texts it makes), src/parse.js motion list, `### count` in docs/LANGUAGE.md, examples/moon-phases.reel. Left: none.
+
 ### phase-132/01-moon-phases — done (8a24d35)
 - What exists: examples/moon-phases.reel (30 s, 1,318 tokens vs 7,051 for its SVG + CSS, 304 KB): sunlight from the left, the Moon orbits the Earth (`spin moon … -360 origin=200,180`) with its lit half in it (`in=moon`) spun back `360` about the Moon's centre, so the lit half always faces the Sun; on the right eight phases as paths and texts taking turns; gallery row, bench, stills (26).
 - Hard with today's language: each phase is its own path and its own label with two fades (14 shapes, 32 fade lines); a shape whose path changes over time (or a lit fraction of a circle) would make it a few lines. The counter-spin trick worked first time.
@@ -176,9 +181,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-131/02-phase131-gate — done (a1fec26)
 - What exists: report docs/reports/2026-12-18-phase-131.md, 0.132.0, phase-132 step files (a moon-phases science explainer; gate).
 - Next step will use: `spin … origin=`, `path`, `fade`/`show`/`hide` in docs/LANGUAGE.md; examples/pythagoras.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
-
-### phase-131/01-stacked-bars — done (d79f9f8)
-- What exists: `chart … bars 3/1,2/2 fill=#a,#b` stacks parts on one scale (ids `id-1`, `id-1b`…, each part's foot on the one below; total shown) (D-116); parse test; LANGUAGE.md paragraph and still `chart-stack`.
-- compound-interest rewritten with one chart line: 1,018 → 810 tokens (bench 935 → 778), parts now grow layer by layer as the voice names them; old charts byte-identical, stills 25 match.
-- Not in the guide (it is at 1,298 tokens); models learn it from LANGUAGE.md only. Bench total 11,361 vs 67,501 (5.9×).
-- Next step will use: phase-131/02 gate (0.132.0).
