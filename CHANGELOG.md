@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.135.0 — 2026-12-18 (Room in the guide)
 - Tried and measured, not kept: the guide with `words` and stacked bars (v18: 72 of 80 short answers clean against 75 for v16). With those lines, 3 of 4 models stacked bars and 2 of 4 used `words` in two new briefs (evals/prompts-turns.jsonl, `--set turns`). bench/EVAL.md, evals/NOTES.md.
 
 ## 0.134.0 — 2026-12-18 (Words that take turns)
