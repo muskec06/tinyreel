@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-114/01-long-parts](steps/phase-114/01-long-parts.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-114/02-phase114-gate](steps/phase-114/02-phase114-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113
 
 ## Phases
@@ -136,7 +136,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-long-parts](steps/phase-114/01-long-parts.md) | pending | |
+| [01-long-parts](steps/phase-114/01-long-parts.md) | done | HASH |
 | [02-phase114-gate](steps/phase-114/02-phase114-gate.md) | pending | |
 
 ## Tried and rejected
@@ -149,6 +149,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-114/01-long-parts — done (HASH)
+- What exists: `inParts()` in src/compile.js writes a drums line over 8 s as parts of round(4 s/bar) whole bars, at to the µs (D-100; the step said 15 s parts over 30 s, but the 30 s lines would not split); `wholeLines` compile option for tools; tools/parts-check.mjs → bench/PARTS.md; spec "Parts" note.
+- Numbers: 10-min long scene 0.64 → 0.33 MB; 5-min bytes before first sound 562 → 196 KB; slow link first sound 3.6 → 1.7 s. Band error vs synthesized drums within +0.11 dB of the whole line (grid luck moves it ±0.15 dB); no click at seams.
+- Open: slow-check --gzip "PageDown" times the next source start, which can be the whole-mix hand-over (1.5–2.1 s); one of two runs read 93.3 s and failed. Left: none.
+
 ### phase-113/02-phase113-gate — done (f94ee06)
 - What exists: report docs/reports/2026-12-18-phase-113.md, 0.114.0, phase-114 step files (long sound lines in 15 s parts; gate).
 - Next step will use: src/compile.js sound tracks and sameOnce, src/codeaudio.js encodeTrack, tools/long-check.mjs. Left: none.
@@ -157,7 +162,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `loadStats(svg)` in src/compile.js (repeats, saved bytes, bytes before first sound; D-099); `tinyreel stats` two new lines and `--json`; MCP build reply "loading:" line for scenes over 30 s; AGENTS.md line on exact repeats.
 - Found: the plain long scene's 5-min drum line is one 442 KB track at 0 s, so its first sound comes after 562 of 578 KB; the varied scene splits it.
 - Next step will use: phase-113/02 gate. Run: `node bin/tinyreel.js stats x.svg --json`. Left: none.
-
-### phase-112/02-phase112-gate — done (f258e5f)
-- What exists: report docs/reports/2026-12-18-phase-112.md, 0.113.0, phase-113 step files (stats: repeats saved, bytes before first sound; gate).
-- Next step will use: bin/tinyreel.js stats, bin/tinyreel-mcp.js build reply, AGENTS.md. Left: none.

@@ -486,3 +486,21 @@ test('a repeated sound is written once: later copies are same="id" references, a
   const voiced = '<audio-code sr="22050" hop="512" samples="1"><track id="s0" kind="voice" at="0.000s" text="Hi" voice="en-us" rate="150" frames="2"><g at="0.000s" gainDb="1"></g></track><track id="s1" kind="voice" at="1.000s" text="Hi" voice="en-us" rate="150" frames="2" same="s0"></track></audio-code>';
   assert.match(voiceCache(voiced).get('Hi|en-us|150'), /^<track id="s0"/);
 });
+
+test('a long drums line is written in equal parts that add up to the whole line (D-100)', async () => {
+  const { compile, xmlToModel, decodeModel } = await import('../src/index.js');
+  const { bandError } = await import('../tools/fidelity.mjs');
+  const reel = 'reel 320x180 30s audio=music\ndrums 0s..30s "khsh" bpm=110';
+  const [whole, parts] = await Promise.all([{ wholeLines: true }, {}].map((o) => compile(reel, { voice: null, ...o })));
+  const at = [...parts.svg.matchAll(/<track\b[^>]* at="([\d.]+)s"/g)].map((m) => m[1]);
+  assert.equal(at.length, 7, '27 bars of 1.09 s in parts of 4 bars');
+  assert.equal(at[1], '4.363636', 'a part starts to the microsecond');
+  assert.equal((parts.svg.match(/ same="s0"/g) || []).length, 5, 'equal parts are references; the last, shorter part is not');
+  assert.ok(parts.svg.length < whole.svg.length / 3);
+  const a = decodeModel(xmlToModel(whole.svg)), b = decodeModel(xmlToModel(parts.svg));
+  assert.equal(a.length, b.length);
+  assert.ok(bandError(a, b) < 1.5, `parts sound like the whole line: ${bandError(a, b).toFixed(2)} dB`);
+  const short = await compile('reel 320x180 6s\ndrums 0s..6s "khsh" bpm=110', { voice: null });
+  assert.equal((short.svg.match(/<track\b/g) || []).length, 1, 'a line of 8 s or less stays one track');
+  assert.equal(short.svg, (await compile('reel 320x180 6s\ndrums 0s..6s "khsh" bpm=110', { voice: null, wholeLines: true })).svg);
+});

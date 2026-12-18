@@ -561,6 +561,25 @@ function synthPcm(s) {
   try { return synthLine(s); } catch (e) { throw /^line \d+/.test(e.message) ? e : new Error(`line ${s.ln}: ${e.message}`); }
 }
 
+/**
+ * A drums line that repeats for more than 8 s is written as lines of about 4 s each (whole bars, so the parts are
+ * equal and become same= references, and the first sound waits for one part, not the whole line; D-100). The hits are
+ * the same: drums() adds them up, so the parts add up to the whole line. A part's start is written to the microsecond
+ * (`fine`), so the bars do not drift by the millisecond rounding of a track's at.
+ */
+export function inParts(s) {
+  if (s.kind !== 'drums' || s.until == null) return [s];
+  const bpm = +(s.kw.bpm ?? 120), len = String(s.args[0]).replace(/\s+/g, '').length * 30 / bpm;
+  if (!(bpm >= 20 && bpm <= 400) || !(len > 0)) return [s]; // synthLine reports it
+  const reps = Math.max(1, Math.floor((s.until - s.at) / len + 1e-9));
+  if (reps * len <= 8) return [s];
+  const k = Math.max(1, Math.round(4 / len));
+  return Array.from({ length: Math.ceil(reps / k) }, (_, j) => {
+    const at = +(s.at + j * k * len).toFixed(6);
+    return { ...s, at, until: at + Math.min(k, reps - j * k) * len, fine: true };
+  });
+}
+
 /** A positive length in seconds (tone length, notes step), at most a minute. */
 const length = (v, ln, what) => { const x = num(v, ln, what); if (!(x > 0 && x <= 60)) throw new Error(`line ${ln}: ${what} must be above 0 and at most 60s, e.g. 0.2s`); return x; };
 
@@ -726,13 +745,13 @@ async function compileOnce(src, opts = {}) {
   if (!Number.isInteger(sr) || sr < 8000 || sr > 48000) throw new Error(`sample rate ${sr}: use a whole number of Hz from 8000 to 48000`);
   const enc = S.audio === 'speech' ? '' : S.audio; // non-default presets are named on the track, so reuse never mixes them
   const voiced = ast.sounds.some((s) => s.kind === 'say');
-  for (const s of ast.sounds) {
+  for (const s of opts.wholeLines ? ast.sounds : ast.sounds.flatMap(inParts)) {
     if (s.after !== undefined) { const p = voices.at(-1); s.at = +(Math.max(p ? p.t1 : 0, s.at) + s.after).toFixed(3); }
     const vname = s.kw.voice ?? dv;
     const key = s.kind === 'say' ? `${s.args[0]}|${vname}|${s.kw.rate ?? 150}${enc && `|${enc}`}${sr !== SR ? `|${sr}` : ''}` : null;
     const reused = key && opts.reuse && opts.reuse.get(key);
     let dur, xml;
-    const attrs = { id: `s${tracks.length}`, kind: s.kind === 'say' ? 'voice' : s.kind, at: `${s.at.toFixed(3)}s` };
+    const attrs = { id: `s${tracks.length}`, kind: s.kind === 'say' ? 'voice' : s.kind, at: `${s.fine && Math.abs(s.at - +s.at.toFixed(3)) > 1e-9 ? s.at.toFixed(6) : s.at.toFixed(3)}s` };
     if (s.kind === 'say') Object.assign(attrs, { text: s.args[0], voice: vname, rate: s.kw.rate ?? 150 });
     if (enc) attrs.enc = enc;
     if (reused) {

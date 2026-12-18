@@ -29,6 +29,8 @@ Repeats (v0.3, since 0.109): a writer writes a track whose coded data and attrib
 
 Order (since 0.107): writers put the tracks in start order (`at`, ties in scene order), and in an SVG the `<audio-code>` after the player script, so a player reading a file that is still loading knows every track that starts before a time once a track starting after it has arrived, and can play the part it has. Decoders do not depend on the order: older files (tracks in scene order, `<audio-code>` before the script) decode as before; the mix sums tracks in file order, so reordering can change the last bits of a sample.
 
+Parts (since 0.115, no format change): a writer may write one long sound as several tracks that start where the one before ends, each coded on its own; the tracks add up to the sound, as any tracks do. The reference compiler writes a `drums` line longer than 8 s as parts of whole bars, about 4 s each, so equal parts become `same=` references and a player reading a file that is still loading has the first part early. A part's `at` may have up to six decimals (decoders read `at` as a number of seconds; `parseFloat` reads any length).
+
 ## Decoding
 
 1. Frame reference amplitude `A = 10^((gainDb + gainOffsetDb) / 20)`; in a short frame each block j has its own, from the j-th offset.

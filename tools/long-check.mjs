@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { compile } from '../src/index.js';
 
-/** A scene of `min` minutes; `vary`: a different drum tempo in every part, so no track repeats (phase 108). */
+/** A scene of `min` minutes; `vary`: a different drum tempo in every part, so no track repeats when compiled with wholeLines (phases 108, 114). */
 export function longScene(min, { vary = false } = {}) {
   const L = ['reel 640x360 auto audio=music', 'rect floor 0,300 640x60 fill=#16213a'], M = ['C5,E5,G5,-,A4,C5', 'D5,F5,A5,-,G5,E5', 'E5,G5,B5,-,A5,F5'];
   for (let p = 0; p < min * 2; p++) {
@@ -95,7 +95,7 @@ ${rows.map((r) => `| ${r.min} min | ${n(r.build)} ms | ${n(r.kb)} KB | ${n(r.gz)
 
 ${bad.length ? `${bad.length} of ${rows.length} fail.` : 'All lengths pass.'}
 
-History. Until phase 101 the player decoded on the main thread when first played: the click held the page for the whole decode, 755 ms at 3 min, 1,120 ms at 5 min and 2,189 ms at 10 min. Phase 101 moved decoding to a worker that is sent the \`<audio-code>\` text (sending the parsed model cost 0.7 s of copying): no freeze, but sound still waited for the whole decode (2,128 ms at 10 min). Phase 102 first sends only the tracks that sound in the 15 s after the play position (picked from their attributes), plays that part, and switches to the whole mix 0.1 s ahead on the audio clock when it is ready; tracks are decoded on their own and summed in order, so the part has the same samples as the whole mix there (test/player.test.js), unless the whole mix needs the peak scaling (none of the gallery or these scenes do). Phase 108 writes a repeated track once (\`same=\`): these scenes repeat their drum bar and notes every part, so the 10-minute file went from 12.4 MB to 0.64 MB.
+History. Until phase 101 the player decoded on the main thread when first played: the click held the page for the whole decode, 755 ms at 3 min, 1,120 ms at 5 min and 2,189 ms at 10 min. Phase 101 moved decoding to a worker that is sent the \`<audio-code>\` text (sending the parsed model cost 0.7 s of copying): no freeze, but sound still waited for the whole decode (2,128 ms at 10 min). Phase 102 first sends only the tracks that sound in the 15 s after the play position (picked from their attributes), plays that part, and switches to the whole mix 0.1 s ahead on the audio clock when it is ready; tracks are decoded on their own and summed in order, so the part has the same samples as the whole mix there (test/player.test.js), unless the whole mix needs the peak scaling (none of the gallery or these scenes do). Phase 108 writes a repeated track once (\`same=\`): these scenes repeat their drum bar and notes every part, so the 10-minute file went from 12.4 MB to 0.64 MB; phase 114 writes a drums line longer than 8 s as parts of about 4 s, which repeat too: 0.33 MB.
 `);
   }
   process.exit(bad.length ? 1 : 0);

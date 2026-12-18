@@ -173,7 +173,7 @@ test('the part decoded first (tracks that sound in 15 s from the play position) 
 test('a file still loading plays: parts from the tracks already in, one after another, then the whole mix at the same place', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
   const { createServer } = await import('node:http');
   const { longScene } = await import('../tools/long-check.mjs');
-  const svg = Buffer.from((await compile(longScene(3, { vary: true }), { voice: null })).svg); // no repeats: 2.6 MB
+  const svg = Buffer.from((await compile(longScene(3, { vary: true }), { voice: null, wholeLines: true })).svg); // no repeats: 2.6 MB
   // a local server that sends the file in 140 pieces, one every 70 ms (about 10 s)
   const server = createServer(async (req, res) => {
     if (req.url !== '/x.svg') { res.writeHead(404); return res.end(); }

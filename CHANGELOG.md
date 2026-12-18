@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A `drums` line longer than 8 s is written as parts of whole bars, about 4 s each: equal parts are written once (`same=`), and a player reading a long file that is still loading has its first part early. The 10-minute long scene went from 0.64 MB to 0.33 MB, and the bytes before its first sound from 562 KB to 196 KB (5-min scene); the sound stays as close to the synthesized drums (bench/PARTS.md, `node tools/parts-check.mjs`).
 
 ## 0.114.0 — 2026-12-18 (What a file costs to load)
 - `tinyreel stats` (and `--json`) says how many tracks repeats wrote once and the bytes that saved, and how many bytes load before the first sound can play; the MCP build reply says the same in one line for scenes longer than 30 s. AGENTS.md: repeat a sound exactly to keep a long video small.
