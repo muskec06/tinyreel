@@ -159,7 +159,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-steps](steps/phase-142/01-steps.md) | done | 048cc0a |
-| [02-phase142-gate](steps/phase-142/02-phase142-gate.md) | done | HASH |
+| [02-phase142-gate](steps/phase-142/02-phase142-gate.md) | done | 3640236 |
 
 ## Phase 143 — Repeats in the guide
 
@@ -178,7 +178,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-142/02-phase142-gate — done (HASH)
+### phase-142/02-phase142-gate — done (3640236)
 - What exists: report docs/reports/2026-12-19-phase-142.md, 0.143.0, phase-143 step files (repeats in the guide, measured; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, tools/eval.mjs --live (tag v19, cap $4), D-119's keep rule (≥ 68/80). Left: none.
 
