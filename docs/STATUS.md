@@ -181,7 +181,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-refraction](steps/phase-164/01-refraction.md) | done | 93549dd |
-| [02-phase164-gate](steps/phase-164/02-phase164-gate.md) | done | HASH |
+| [02-phase164-gate](steps/phase-164/02-phase164-gate.md) | done | 73b9cc2 |
 
 ## Phase 165 — The lever
 
@@ -200,7 +200,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-164/02-phase164-gate — done (HASH)
+### phase-164/02-phase164-gate — done (73b9cc2)
 - What exists: report docs/reports/2026-12-19-phase-164.md, 0.165.0, phase-165 step files (lever example; gate).
 - Next step will use: spin with origin=, in= children, move, the gallery routine. Left: none.
 
