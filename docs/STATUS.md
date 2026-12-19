@@ -193,7 +193,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-keep-form](steps/phase-176/01-keep-form.md) | done | e7cb253 |
-| [02-phase176-gate](steps/phase-176/02-phase176-gate.md) | done | HASH |
+| [02-phase176-gate](steps/phase-176/02-phase176-gate.md) | done | c255465 |
 
 ## Phase 177 — Keep the form, asked in the edit
 
@@ -212,7 +212,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-176/02-phase176-gate — done (HASH)
+### phase-176/02-phase176-gate — done (c255465)
 - What exists: report docs/reports/2026-12-19-phase-176.md, 0.177.0, phase-177 step files (the keep-form rule in the edit request; gate).
 - Next step will use: tools/edit-eval.mjs userMessage, bin/tinyreel-mcp.js, `--dir evals/trials/phase-177`. Needs OpenRouter credit (402 at the end of 176). Left: none.
 
