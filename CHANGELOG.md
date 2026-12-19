@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.171.0 — 2026-12-19 (Moves that add up)
 - A move written as places after the moves before it (`from=` = where they left the shape) is read as a step, with a note (D-138): 105 saved answers whose shapes flew off the frame now move as meant.
 
 ## 0.170.0 — 2026-12-19 (DNS lookup)
