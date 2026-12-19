@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.140.0 — 2026-12-19 (How sound travels)
 - New example `sound-waves` (23 s): how sound travels, from a shaking speaker cone to an ear; rings and the cone use `repeat=`, the label follows the voice.
 
 ## 0.139.0 — 2026-12-19 (Motion that repeats)
