@@ -253,6 +253,17 @@
   "sourceBytes": 1405
  },
  {
+  "name": "lever",
+  "title": "The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 2 m the 1 kg balances it. A crowbar uses the same rule.",
+  "bytes": 449978,
+  "visualBytes": 15485,
+  "audioBytes": 419127,
+  "runtimeBytes": 14636,
+  "tracks": 5,
+  "duration": 25,
+  "sourceBytes": 1714
+ },
+ {
   "name": "moon-phases",
   "title": "Moon phases: the Moon is always half lit by the Sun; going round the Earth, it shows us more or less of that half.",
   "bytes": 309396,

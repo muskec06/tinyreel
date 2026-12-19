@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-165/01-lever](steps/phase-165/01-lever.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-165/02-phase165-gate](steps/phase-165/02-phase165-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164
 
 ## Phases
@@ -187,7 +187,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-lever](steps/phase-165/01-lever.md) | pending | |
+| [01-lever](steps/phase-165/01-lever.md) | done | HASH |
 | [02-phase165-gate](steps/phase-165/02-phase165-gate.md) | pending | |
 
 ## Tried and rejected
@@ -200,6 +200,14 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-165/01 — done (HASH)
+- What exists: examples/lever.reel (25 s, 649 tokens): seesaw with weights as in= children of the beam, eq lines updated with `words`, crowbar lifts a rock; gallery, stills (38), bench row, README cell.
+- Next step will use: the 165/02 gate (report, 0.166.0, plan phase 166).
+- Run: node bin/tinyreel.js build examples/lever.reel -o /tmp/lever.svg
+- Decision: none new; equations change via a two-step `words` line instead of a second text.
+- Open: media/lever.mp4 and .jpg come from the Pages workflow on push.
+- Left: nothing for this step.
+
 ### phase-164/02-phase164-gate — done (73b9cc2)
 - What exists: report docs/reports/2026-12-19-phase-164.md, 0.165.0, phase-165 step files (lever example; gate).
 - Next step will use: spin with origin=, in= children, move, the gallery routine. Left: none.
@@ -207,7 +215,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-164/01-refraction — done (93549dd)
 - What exists: examples/refraction.reel (24.5 s, 757 tokens, 5 voices, clean with estimated voices): a ray drawn in two pieces (45° → 32°, n = 1.33), a photon on two follow legs (slower in water), run twice; a glass with a straw whose underwater part is seen shifted, the real line dashed. Gallery cell, bench row (719 vs 6,101, 8.5×), stills 37. Total 27 scenes 21,370 vs 148,221 (6.9×).
 - Next step will use: the gate. Left: none.
-
-### phase-163/02-phase163-gate — done (9d9272e)
-- What exists: report docs/reports/2026-12-19-phase-163.md, 0.164.0, phase-164 step files (refraction example; gate).
-- Next step will use: draw, follow legs, examples/projectile.reel as a model, the gallery routine. Left: none.

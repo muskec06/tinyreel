@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **6.9× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **7.0× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -117,6 +117,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/projectile.mp4"><img src="https://muskec06.github.io/tinyreel/media/projectile.jpg" width="400" alt="A ball thrown at 30, 60 and 45 degrees on real parabolas; 30 and 60 land together, 45 goes furthest"></a><br>**Physics**: one throw at three angles, the ball and its arrow on each parabola with `follow … turn` · [`.reel`](examples/projectile.reel) · [SVG](docs/gallery/projectile.svg) || <a href="https://muskec06.github.io/tinyreel/media/orbits.mp4"><img src="https://muskec06.github.io/tinyreel/media/orbits.jpg" width="400" alt="Mercury, Venus, Earth and Mars circling the Sun at their real period ratios, the Moon circling the Earth, a counter of Earth years"></a><br>**Astronomy**: four inner planets at their real pace, `follow … repeat=` on circular paths · [`.reel`](examples/orbits.reel) · [SVG](docs/gallery/orbits.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/seasons.mp4"><img src="https://muskec06.github.io/tinyreel/media/seasons.jpg" width="400" alt="The Earth with its tilted axis going round the Sun: in June the north leans toward the Sun, in December away; closest in early January"></a><br>**Science**: why summer is warm, the tilt and not the distance; the axis stays put as `follow` carries the Earth · [`.reel`](examples/seasons.reel) · [SVG](docs/gallery/seasons.svg) || <a href="https://muskec06.github.io/tinyreel/media/tides.mp4"><img src="https://muskec06.github.io/tinyreel/media/tides.jpg" width="400" alt="Seen from above the North Pole, the Moon stretches the ocean into two bulges and a harbour on the turning Earth passes two high and two low tides"></a><br>**Science**: two tides a day; the Earth turns with `spin … repeat=`, its harbour `in=` it, a label in step with `words` · [`.reel`](examples/tides.reel) · [SVG](docs/gallery/tides.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/eclipse.mp4"><img src="https://muskec06.github.io/tinyreel/media/eclipse.jpg" width="400" alt="A solar eclipse: from the side the Moon's shadow falls on a small patch of the Earth; from the ground the Moon covers the Sun, the sky goes dark and the corona shows"></a><br>**Science**: a solar eclipse in two parts, from the side and from the ground; the sky darkens with `color` · [`.reel`](examples/eclipse.reel) · [SVG](docs/gallery/eclipse.svg) || <a href="https://muskec06.github.io/tinyreel/media/refraction.mp4"><img src="https://muskec06.github.io/tinyreel/media/refraction.jpg" width="400" alt="A light ray entering water at 45 degrees bends to about 32 and slows down; a straw in a glass looks broken at the surface"></a><br>**Physics**: why light bends; the ray is drawn with `draw` and a photon `follow`s it, slower in water · [`.reel`](examples/refraction.reel) · [SVG](docs/gallery/refraction.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/lever.mp4"><img src="https://muskec06.github.io/tinyreel/media/lever.jpg" width="400" alt="A seesaw tips toward a 2 kg weight until a 1 kg weight moves out to twice the distance and it balances; a crowbar lifts a rock"></a><br>**Physics**: the lever rule, weight times distance; weights ride the beam with `in=` and one `spin` tips it all · [`.reel`](examples/lever.reel) · [SVG](docs/gallery/lever.svg) | |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -141,6 +142,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | heartbeat (22.5 s, `sub=words`) | 814 | 9,233 | 11.3× | 398.5 KB |
 | hello | 579 | 1,848 | 3.2× | 159.5 KB |
 | jingle | 679 | 2,024 | 3.0× | 108.3 KB |
+| lever (25 s, `sub=words`) | 649 | 5,866 | 9.0× | 439.4 KB |
 | moon-phases (30 s, `sub=words`) | 1,100 | 6,576 | 6.0× | 302.1 KB |
 | ohms-law | 746 | 2,518 | 3.4× | 147.2 KB |
 | orbits (25.5 s, `sub=words`) | 921 | 6,812 | 7.4× | 523.8 KB |
@@ -155,7 +157,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | tides (29 s, `sub=words`) | 699 | 7,205 | 10.3× | 500.6 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,576 | 7.5× | 290.7 KB |
-| **total** | **21,370** | **148,221** | **6.9×** | |
+| **total** | **22,019** | **154,087** | **7.0×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

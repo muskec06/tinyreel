@@ -18,6 +18,7 @@ Regenerate with `npm run bench`.
 | heartbeat.reel | 814 | 9233 | 11.3× | 398.5 KB |
 | hello.reel | 579 | 1848 | 3.2× | 159.5 KB |
 | jingle.reel | 679 | 2024 | 3.0× | 108.3 KB |
+| lever.reel | 649 | 5866 | 9.0× | 439.4 KB |
 | moon-phases.reel | 1100 | 6576 | 6.0× | 302.1 KB |
 | ohms-law.reel | 746 | 2518 | 3.4× | 147.2 KB |
 | orbits.reel | 921 | 6812 | 7.4× | 523.8 KB |
@@ -32,6 +33,6 @@ Regenerate with `npm run bench`.
 | sound-waves.reel | 1067 | 7485 | 7.0× | 377.9 KB |
 | tides.reel | 699 | 7205 | 10.3× | 500.6 KB |
 | water-cycle.reel | 874 | 6576 | 7.5× | 290.7 KB |
-| **total** | **21370** | **148221** | **6.9×** | |
+| **total** | **22019** | **154087** | **7.0×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

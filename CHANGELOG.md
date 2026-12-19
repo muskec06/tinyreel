@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `lever` (25 s): a seesaw tips toward 2 kg until 1 kg moves out to twice the distance and balances it; a crowbar lifts a rock. Weights ride the beam with `in=`, so one `spin` tips everything.
 
 ## 0.165.0 — 2026-12-19 (Refraction)
 - New example `refraction` (24.5 s): light entering water at 45° goes on at 32° and slows; a straw in a glass looks broken.
