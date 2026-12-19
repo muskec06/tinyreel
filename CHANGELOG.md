@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.142.0 — 2026-12-19 (The pendulum clock)
 - New example `pendulum-clock` (21 s): a pendulum swings (`swing=`), the escape wheel steps a tooth a tick (`repeat=`), the ticks are one `drums` line and gears turn the hands.
 
 ## 0.141.0 — 2026-12-19 (Back and forth)
