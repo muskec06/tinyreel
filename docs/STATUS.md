@@ -173,7 +173,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-past-the-end](steps/phase-151/01-past-the-end.md) | done | HASH |
+| [01-past-the-end](steps/phase-151/01-past-the-end.md) | done | 41b00fe |
 | [02-phase151-gate](steps/phase-151/02-phase151-gate.md) | pending | |
 
 ## Tried and rejected
@@ -186,7 +186,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-151/01-past-the-end — done (HASH)
+### phase-151/01-past-the-end — done (41b00fe)
 - What exists: warning `<kind> "id" ends at Xs, past the end of the Ds reel, so it is cut off` (compile.js, before sound tracks); repeats/swings/steps exempt (D-130). Test in compile.test.js; LANGUAGE.md line.
 - bench/WARNINGS.md has `motion-late` (1 answer). van-wait check takes an auto reel with a 20.5 s part: edit eval 74/80.
 - Next step will use: the gate. Run: `node tools/warning-counts.mjs --write`. Left: none.
