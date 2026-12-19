@@ -165,7 +165,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-follow-in-guide](steps/phase-148/01-follow-in-guide.md) | done | 3261188 |
-| [02-phase148-gate](steps/phase-148/02-phase148-gate.md) | done | HASH |
+| [02-phase148-gate](steps/phase-148/02-phase148-gate.md) | done | d2185b5 |
 
 ## Phase 149 — Throw and catch
 
@@ -184,7 +184,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-148/02-phase148-gate — done (HASH)
+### phase-148/02-phase148-gate — done (d2185b5)
 - What exists: report docs/reports/2026-12-19-phase-148.md, 0.149.0, phase-149 step files (projectile showcase; gate).
 - Next step will use: `follow` (LANGUAGE `### follow`), `words` on cue, examples/delivery-route.reel as a model. Left: none.
 
