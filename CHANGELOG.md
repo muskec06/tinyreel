@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.144.0 — 2026-12-19 (Repeats in the guide)
 - The guide (ai/SYSTEM_PROMPT.md, v19) names `repeat=`, `swing=` and `steps=`; 70 of 80 short answers clean (v18: 72 and 69).
 
 ## 0.143.0 — 2026-12-19 (Steps that add up)
