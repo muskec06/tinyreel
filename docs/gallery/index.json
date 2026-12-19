@@ -330,6 +330,17 @@
   "sourceBytes": 1234
  },
  {
+  "name": "seasons",
+  "title": "The seasons: the Earth's axis leans the same way all year; in June the north leans toward the Sun, in December away. The Earth is closest in January, so distance is not the reason.",
+  "bytes": 467749,
+  "visualBytes": 17741,
+  "audioBytes": 434613,
+  "runtimeBytes": 14636,
+  "tracks": 5,
+  "duration": 27,
+  "sourceBytes": 1722
+ },
+ {
   "name": "sound-check",
   "title": "Sound check: drums, a click and a pop, a note line and a voice, each with what to listen for.",
   "bytes": 154770,

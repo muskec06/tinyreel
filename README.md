@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **6.5× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **6.6× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -115,6 +115,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/sound-waves.mp4"><img src="https://muskec06.github.io/tinyreel/media/sound-waves.jpg" width="400" alt="A speaker sends out rings; tall and short, close and far waves; a wave reaches an ear"></a><br>**Physics**: how sound travels, rings that repeat from one `repeat=` line each · [`.reel`](examples/sound-waves.reel) · [SVG](docs/gallery/sound-waves.svg) | <a href="https://muskec06.github.io/tinyreel/media/pendulum-clock.mp4"><img src="https://muskec06.github.io/tinyreel/media/pendulum-clock.jpg" width="400" alt="A pendulum swings, an escape wheel steps one tooth a tick, gears turn the clock hands"></a><br>**How things work**: a pendulum clock, ticking along with one `swing=` and one `repeat=` line · [`.reel`](examples/pendulum-clock.reel) · [SVG](docs/gallery/pendulum-clock.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/heartbeat.mp4"><img src="https://muskec06.github.io/tinyreel/media/heartbeat.jpg" width="400" alt="A heart beats, blood dots circle the lungs and the body, a monitor trace draws, 75 beats a minute"></a><br>**Biology**: the heartbeat, a pump that beats in time with its drum from one `swing=` line · [`.reel`](examples/heartbeat.reel) · [SVG](docs/gallery/heartbeat.svg) | <a href="https://muskec06.github.io/tinyreel/media/delivery-route.mp4"><img src="https://muskec06.github.io/tinyreel/media/delivery-route.jpg" width="400" alt="A van follows the road round its corners on a small map and lights up three stops"></a><br>**Map**: a van drives its route, stopping at each house: one `follow … turn` line per leg · [`.reel`](examples/delivery-route.reel) · [SVG](docs/gallery/delivery-route.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/projectile.mp4"><img src="https://muskec06.github.io/tinyreel/media/projectile.jpg" width="400" alt="A ball thrown at 30, 60 and 45 degrees on real parabolas; 30 and 60 land together, 45 goes furthest"></a><br>**Physics**: one throw at three angles, the ball and its arrow on each parabola with `follow … turn` · [`.reel`](examples/projectile.reel) · [SVG](docs/gallery/projectile.svg) || <a href="https://muskec06.github.io/tinyreel/media/orbits.mp4"><img src="https://muskec06.github.io/tinyreel/media/orbits.jpg" width="400" alt="Mercury, Venus, Earth and Mars circling the Sun at their real period ratios, the Moon circling the Earth, a counter of Earth years"></a><br>**Astronomy**: four inner planets at their real pace, `follow … repeat=` on circular paths · [`.reel`](examples/orbits.reel) · [SVG](docs/gallery/orbits.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/seasons.mp4"><img src="https://muskec06.github.io/tinyreel/media/seasons.jpg" width="400" alt="The Earth with its tilted axis going round the Sun: in June the north leans toward the Sun, in December away; closest in early January"></a><br>**Science**: why summer is warm, the tilt and not the distance; the axis stays put as `follow` carries the Earth · [`.reel`](examples/seasons.reel) · [SVG](docs/gallery/seasons.svg) | |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -145,11 +146,12 @@ What a model has to write for the same scene. The right column is the compiler's
 | pendulum-clock (21 s, `sub=words`) | 988 | 6,911 | 7.0× | 358.0 KB |
 | projectile (19.5 s, `sub=words`) | 745 | 5,405 | 7.3× | 354.1 KB |
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
+| seasons (27 s, `sub=words`) | 612 | 5,672 | 9.3× | 456.8 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,576 | 7.5× | 290.7 KB |
-| **total** | **18,657** | **121,109** | **6.5×** | |
+| **total** | **19,269** | **126,781** | **6.6×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `seasons` (27 s): why summer is warm; the Earth's tilted axis stays put while `follow` carries it round the Sun, and the Earth is closest in January.
 
 ## 0.154.0 — 2026-12-19 (Lighter follow)
 - `follow` writes far fewer keyframes for the same motion (within 0.25 px), and none after the reel ends: orbits 667 → 524 KB, projectile 394 → 354 KB.
