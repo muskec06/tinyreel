@@ -26,6 +26,7 @@ Regenerate with `npm run bench`.
 | orbits.reel | 921 | 6812 | 7.4× | 523.8 KB |
 | passwords.reel | 1540 | 13536 | 8.8× | 557.2 KB |
 | pendulum-clock.reel | 988 | 6911 | 7.0× | 358.0 KB |
+| photosynthesis.reel | 896 | 6743 | 7.5× | 452.8 KB |
 | projectile.reel | 745 | 5399 | 7.2× | 354.1 KB |
 | pythagoras.reel | 1103 | 6869 | 6.2× | 493.6 KB |
 | refraction.reel | 719 | 6103 | 8.5× | 423.0 KB |
@@ -35,6 +36,6 @@ Regenerate with `npm run bench`.
 | sound-waves.reel | 1067 | 7487 | 7.0× | 377.9 KB |
 | tides.reel | 699 | 7213 | 10.3× | 500.6 KB |
 | water-cycle.reel | 874 | 6582 | 7.5× | 290.7 KB |
-| **total** | **24200** | **168433** | **7.0×** | |
+| **total** | **25096** | **175176** | **7.0×** | |
 
 sub=words on hello.reel: +2227 bytes of CSS and markup for 7.8 s of speech (286 B/s).

@@ -341,6 +341,17 @@
   "sourceBytes": 2381
  },
  {
+  "name": "photosynthesis",
+  "title": "Photosynthesis: a leaf takes in carbon dioxide from the air and water from the roots, and with the energy of light makes sugar and gives out oxygen.",
+  "bytes": 463660,
+  "visualBytes": 17759,
+  "audioBytes": 430528,
+  "runtimeBytes": 14636,
+  "tracks": 6,
+  "duration": 26,
+  "sourceBytes": 2215
+ },
+ {
   "name": "projectile",
   "title": "Throw and catch: the same throw at 30, 60 and 45 degrees; real parabolas, so 30 and 60 land together and 45 goes furthest.",
   "bytes": 362563,
