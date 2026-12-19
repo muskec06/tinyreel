@@ -177,7 +177,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-eclipse](steps/phase-160/01-eclipse.md) | done | a96adf5 |
-| [02-phase160-gate](steps/phase-160/02-phase160-gate.md) | done | HASH |
+| [02-phase160-gate](steps/phase-160/02-phase160-gate.md) | done | aa22b2f |
 
 ## Phase 161 — Words the compiler skips
 
@@ -196,7 +196,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-160/02-phase160-gate — done (HASH)
+### phase-160/02-phase160-gate — done (aa22b2f)
 - What exists: report docs/reports/2026-12-19-phase-160.md, 0.161.0, phase-161 step files (warning for unread positional words on motion lines; gate).
 - Next step will use: motionCss and the motion cases in src/compile.js, tools/warning-counts.mjs. Left: none.
 
