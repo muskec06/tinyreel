@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.161.0 — 2026-12-19 (Eclipse)
 - New example `eclipse` (28 s, two parts): the Moon's shadow on a small patch of the Earth, then the same eclipse from the ground with the sky darkening and the corona.
 
 ## 0.160.0 — 2026-12-19 (Children placed as if relative)
