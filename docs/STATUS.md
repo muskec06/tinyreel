@@ -156,7 +156,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-sound-waves](steps/phase-139/01-sound-waves.md) | done | b3f6004 |
-| [02-phase139-gate](steps/phase-139/02-phase139-gate.md) | done | HASH |
+| [02-phase139-gate](steps/phase-139/02-phase139-gate.md) | done | de33fb4 |
 
 ## Phase 140 — Back and forth
 
@@ -175,7 +175,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-139/02-phase139-gate — done (HASH)
+### phase-139/02-phase139-gate — done (de33fb4)
 - What exists: report docs/reports/2026-12-19-phase-139.md, 0.140.0, phase-140 step files (alternating repeat; gate).
 - Next step will use: repeatKf and motionCss in src/compile.js, LANGUAGE `### repeat`, examples/sound-waves.reel. Left: none.
 
