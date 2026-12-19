@@ -172,7 +172,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-edit-motion](steps/phase-150/01-edit-motion.md) | done | HASH |
+| [01-edit-motion](steps/phase-150/01-edit-motion.md) | done | 82f5de6 |
 | [02-phase150-gate](steps/phase-150/02-phase150-gate.md) | pending | |
 
 ## Tried and rejected
@@ -185,7 +185,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-150/01-edit-motion — done (HASH)
+### phase-150/01-edit-motion — done (82f5de6)
 - What exists: 6 motion edit cases (water-rain/river, pendulum-wide, van-wait, throw-no60, heart-100) on 5 new frozen bases; bench/EDIT.md 73/80 landed, median 2/2.
 - Fix: `words` cue lists inside a `part` shift each time (parse.js `shift`), test added.
 - Next step will use: bench/EDIT.md, evals/EDIT-NOTES.md "Motion edits". Run: `node tools/edit-eval.mjs --write`. Decision: D-129. Spend $19.06.
