@@ -177,7 +177,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-long-v20](steps/phase-155/01-long-v20.md) | done | HASH |
+| [01-long-v20](steps/phase-155/01-long-v20.md) | done | 93dacfe |
 | [02-phase155-gate](steps/phase-155/02-phase155-gate.md) | pending | |
 
 ## Tried and rejected
@@ -190,7 +190,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-155/01-long-v20 — done (HASH)
+### phase-155/01-long-v20 — done (93dacfe)
 - What exists: evals/responses-long/*@v20 (24 answers, $0.26), bench/EVAL.md and WARNINGS.md rewritten; README long line + counts (1,902 answers, $19.32); evals/NOTES.md "Long videos, v20".
 - Result: valid 17/24, clean 10 (v13 15/13). Main cause: Haiku wrote whole-reel times inside parts (4 of 6).
 - Next step will use: the gate; phase 156 should accept (with a note) part times written for the whole reel. Left: none.
