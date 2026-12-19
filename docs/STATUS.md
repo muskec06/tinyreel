@@ -189,7 +189,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-doppler-dns](steps/phase-172/01-edit-doppler-dns.md) | done | 8292d9e |
-| [02-phase172-gate](steps/phase-172/02-phase172-gate.md) | done | HASH |
+| [02-phase172-gate](steps/phase-172/02-phase172-gate.md) | done | 4871458 |
 
 ## Phase 173 — Photosynthesis
 
@@ -208,7 +208,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-172/02-phase172-gate — done (HASH)
+### phase-172/02-phase172-gate — done (4871458)
 - What exists: report docs/reports/2026-12-19-phase-172.md, 0.173.0, phase-173 step files (photosynthesis example; gate).
 - Next step will use: draw, move steps, fade, the gallery routine. Left: none.
 
