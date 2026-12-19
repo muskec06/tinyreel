@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.162.0 — 2026-12-19 (Words the compiler skips)
 - Warning: a word a motion line does not read (`move a 0s..1s 30,0` → did you mean to=30,0?).
 
 ## 0.161.0 — 2026-12-19 (Eclipse)
