@@ -189,7 +189,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-voice-estimate](steps/phase-167/01-voice-estimate.md) | done | HASH |
+| [01-voice-estimate](steps/phase-167/01-voice-estimate.md) | done | 71b21b2 |
 | [02-phase167-gate](steps/phase-167/02-phase167-gate.md) | pending | |
 
 ## Tried and rejected
@@ -202,7 +202,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-167/01-voice-estimate — done (HASH)
+### phase-167/01-voice-estimate — done (71b21b2)
 - What exists: estimateSpeech (src/compile.js) = 0.18 + 0.057/word + 0.059/letter + 0.25/pause + 0.13/stop (D-137); tools/voice-estimate.mjs [--check] reads the Piper tracks of docs/gallery: mean error 0.499 → 0.249 s, most short −1.01 → −0.66 s.
 - Rescored: bench/EVAL.md, WARNINGS.md (voice-overlap 124 → 137, voice-late 14 → 18), EDIT.md; README clean counts (v13 still 73; long 27 → 25 of 30).
 - Checked with Piper: of the voice warnings the new rule adds, 44 of 93 are real; of those it drops, only 9 of 49 were.
