@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.138.0 — 2026-12-19 (Words on cue)
 - `words id 4.2s,7.5s "a,b,c"`: `words` takes its change times as well as a span, so a label follows the voice. water-cycle's narration now runs on `say +0.4s` with its label on the voices' start times (18 s, was 21 s).
 
 ## 0.137.0 — 2026-12-19 (The water cycle)
