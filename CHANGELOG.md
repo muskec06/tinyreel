@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `heartbeat` (22.5 s): a heart beats with one `swing=` line in time with a `drums` line, blood circles the lungs and the body (`spin … repeat=`), a monitor trace, `count` to 75 a minute.
 
 ## 0.144.0 — 2026-12-19 (Repeats in the guide)
 - The guide (ai/SYSTEM_PROMPT.md, v19) names `repeat=`, `swing=` and `steps=`; 70 of 80 short answers clean (v18: 72 and 69).
