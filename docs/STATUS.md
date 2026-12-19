@@ -187,7 +187,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-move-chain](steps/phase-170/01-move-chain.md) | done | acaddd3 |
-| [02-phase170-gate](steps/phase-170/02-phase170-gate.md) | done | HASH |
+| [02-phase170-gate](steps/phase-170/02-phase170-gate.md) | done | ddc2780 |
 
 ## Phase 171 — Off the frame on the way
 
@@ -206,7 +206,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-170/02-phase170-gate — done (HASH)
+### phase-170/02-phase170-gate — done (ddc2780)
 - What exists: report docs/reports/2026-12-19-phase-170.md, 0.171.0, phase-171 step files (off the frame on the way; gate).
 - Next step will use: offFrame and moveChains in src/compile.js, tools/warning-counts.mjs. Left: none.
 
