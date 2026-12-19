@@ -320,6 +320,18 @@ words s 0.5s..3s "draft,review,done"
 ![words](https://muskec06.github.io/tinyreel/media/lang/words.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=LctBCsMgEAXQfU7xMVuRUZvEjYdpcEwFaYojMfT03fTtX2Ou8I5uGwgPwX7EmdhubsXnlM4terNMne8OgV1JWyKo1J65K0j5cvQOg8vx6nEjQi61xtmHPeUwjbMlgYDMIsZ4-Ufd-Co8dDrfrKYf)
 
+### repeat
+`repeat=3` on `move`, `fade`, `scale` or `spin` plays the span that many times back to back, each from its start; after
+the last it holds the end. Rain, a bounce or a ticking hand is one line.
+
+```reel
+reel 320x180 3s bg=#0e1726 poster=1.3
+line drop 160,30 156,44 stroke=#9fd0ff width=3 cap=round
+move drop 0.2s..0.8s to=-8,110 repeat=4 ease=in
+```
+![repeat](https://muskec06.github.io/tinyreel/media/lang/repeat.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=Lcs9EsIgEAbQnlN8M2mR2YUYY7GHQdloxhgYwJ_j2_j6V1U3BE9fngmh4XKTgZRPfkLJrWsVdsFs665INRfwRDYQ-DjZcUTrNT9UhvOSaFnwWVO_S8A1Fqn5tSfzzO9_JOebc-Tmhp7lMFtmQtWiscsIjU1l3c0P)
+
 ### Many shapes, one line: stagger
 Give several ids with commas; `stagger=` starts each next one that much later.
 

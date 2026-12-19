@@ -21,7 +21,7 @@ Regenerate with `npm run bench`.
 | pythagoras.reel | 1103 | 6873 | 6.2× | 493.6 KB |
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
-| water-cycle.reel | 978 | 6727 | 6.9× | 289.6 KB |
-| **total** | **13439** | **80804** | **6.0×** | |
+| water-cycle.reel | 831 | 6407 | 7.7× | 288.6 KB |
+| **total** | **13292** | **80484** | **6.1×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

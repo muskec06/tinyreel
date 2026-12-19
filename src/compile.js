@@ -317,6 +317,22 @@ function kf(name, prop, pts, D, ease) {
   return `@keyframes ${name}{${rows.join('')}}`;
 }
 
+/**
+ * `repeat=n`: the span [t0, t1] plays n times back to back, each from v0 (a jump back that lasts D/50000 s, at least
+ * 1 ms, so it is its own keyframe); after the last it holds v1 (D-121).
+ */
+function repeatKf(name, prop, t0, t1, v0, v1, n, D, ease) {
+  const L = t1 - t0, eps = Math.max(0.001, D / 50000), tf = ease && ease !== 'linear' ? `;animation-timing-function:${ease}` : '';
+  const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, rows = [`0%{${prop}:${v0}}`];
+  for (let i = 0; i < n; i++) {
+    const s = t0 + i * L;
+    if (i) rows.push(`${pct(s)}{${prop}:${v1}}`);
+    rows.push(`${pct(i ? s + eps : s)}{${prop}:${v0}${tf}}`);
+  }
+  rows.push(`${pct(t0 + n * L)}{${prop}:${v1}}`, `100%{${prop}:${v1}}`);
+  return `@keyframes ${name}{${rows.join('')}}`;
+}
+
 // Lenient forms models often write (phase-3/01 eval): one time = an instant change; one value = from 1 (normal) to it.
 const when = (s, ln) => (String(s).includes('..') ? span(s, ln) : ((t) => [t, t + 0.001])(num(s, ln, 'time')));
 const level = (s, ln) => (s === undefined ? [0, 1] : String(s).includes('..') ? span(s, ln) : [1, num(s, ln)]);
@@ -326,18 +342,22 @@ function motionCss(m, name, D, obj = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
   if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}"${didYouMean(kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
   const at = () => num(a[0], ln, 'time');
+  const n = kw.repeat === undefined ? 1 : num(kw.repeat, ln, 'repeat');
+  if (!(n >= 1 && n <= 500 && n === Math.floor(n))) throw new Error(`line ${ln}: repeat= is how many times the span plays, a whole number from 1 to 500, e.g. repeat=3`);
+  // one span, or the span n times back to back (repeat=, D-121)
+  const rk = (nm, prop, pts, d, e) => (n > 1 ? repeatKf(nm, prop, pts[0][0], pts[1][0], pts[0][1], pts[1][1], n, d, e) : kf(nm, prop, pts, d, e));
   switch (m.kind) {
     case 'move': {
       const [t0, t1] = span(a[0], ln), [fx, fy] = pair(kw.from ?? '0,0', ln), [tx, ty] = pair(kw.to ?? '0,0', ln);
-      return { wrap: true, css: kf(name, 'transform', [[t0, `translate(${fx}px,${fy}px)`], [t1, `translate(${tx}px,${ty}px)`]], D, ease) };
+      return { wrap: true, css: rk(name, 'transform', [[t0, `translate(${fx}px,${fy}px)`], [t1, `translate(${tx}px,${ty}px)`]], D, ease) };
     }
-    case 'fade': { const [t0, t1] = when(a[0], ln), [o0, o1] = level(a[1], ln); return { wrap: true, css: kf(name, 'opacity', [[t0, o0], [t1, o1]], D, ease) }; }
+    case 'fade': { const [t0, t1] = when(a[0], ln), [o0, o1] = level(a[1], ln); return { wrap: true, css: rk(name, 'opacity', [[t0, o0], [t1, o1]], D, ease) }; }
     case 'scale': {
       const [t0, t1] = when(a[0], ln), [s0, s1] = level(a[1], ln);
       const axis = kw.axis ?? obj.kw?._axis, f = (s) => (axis === 'x' ? `scale(${s},1)` : axis === 'y' ? `scale(1,${s})` : `scale(${s})`);
-      return { wrap: true, origin: kw.origin ?? obj.kw?._origin, css: kf(name, 'transform', [[t0, f(s0)], [t1, f(s1)]], D, ease) };
+      return { wrap: true, origin: kw.origin ?? obj.kw?._origin, css: rk(name, 'transform', [[t0, f(s0)], [t1, f(s1)]], D, ease) };
     }
-    case 'spin': { const [t0, t1] = span(a[0], ln), deg = num(a[1] ?? 360, ln); return { wrap: true, origin: kw.origin, css: kf(name, 'transform', [[t0, 'rotate(0deg)'], [t1, `rotate(${deg}deg)`]], D, ease) }; }
+    case 'spin': { const [t0, t1] = span(a[0], ln), deg = num(a[1] ?? 360, ln); return { wrap: true, origin: kw.origin, css: rk(name, 'transform', [[t0, 'rotate(0deg)'], [t1, `rotate(${deg}deg)`]], D, ease) }; }
     case 'color': {
       const t = String(a[0]).includes('..') ? span(a[0], ln) : [at(), at() + 0.2];
       const prop = kw.prop === 'stroke' ? 'stroke' : 'fill', own = obj.kw && obj.kw[prop];
@@ -761,6 +781,7 @@ async function compileOnce(src, opts = {}) {
       return;
     }
     const c = (m.kind === 'fade' || m.kind === 'show' || m.kind === 'hide') && !m.part ? chains[m.id] : null;
+    if (c && (c.n > 1 || c.op0) && m.kw.repeat !== undefined) throw new Error(`line ${m.ln}: repeat= on a fade needs it to be the only fade, show or hide on "${m.id}" (and no op=0 on it)`);
     if (c && (c.n > 1 || c.op0)) {
       if (c.first === i) css.push(chainCss(name, 'opacity', c.pts, D)), (wraps[m.id] ||= []).push({ name });
       return;

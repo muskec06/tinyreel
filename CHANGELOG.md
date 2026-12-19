@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `repeat=n` plays a move, fade, scale or spin span n times (rain, a blink, a bounce) without copying lines. water-cycle's rain uses it: 4 drops instead of 7, 1,011 → 864 tokens.
 
 ## 0.138.0 — 2026-12-19 (Words on cue)
 - `words id 4.2s,7.5s "a,b,c"`: `words` takes its change times as well as a span, so a label follows the voice. water-cycle's narration now runs on `say +0.4s` with its label on the voices' start times (18 s, was 21 s).

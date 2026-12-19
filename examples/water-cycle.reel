@@ -18,9 +18,6 @@ line d1 410,150 406,162 stroke=#9fd0ff width=3 cap=round
 line d2 440,146 436,158 stroke=#9fd0ff width=3 cap=round
 line d3 470,152 466,164 stroke=#9fd0ff width=3 cap=round
 line d4 500,146 496,158 stroke=#9fd0ff width=3 cap=round
-line d5 425,148 421,160 stroke=#9fd0ff width=3 cap=round
-line d6 455,150 451,162 stroke=#9fd0ff width=3 cap=round
-line d7 485,146 481,158 stroke=#9fd0ff width=3 cap=round
 path river "M448 200 C430 225 420 240 410 262 S372 284 350 292" stroke=#4ea3ff width=5 fill=none cap=round
 
 fade title,stage 0s..0.5s
@@ -33,11 +30,8 @@ scale cloud 3.9s..6s 0.5..1 ease=out
 move cloud 7.5s..9.5s to=180,0 ease=inout
 color cloud,c1,c2 9.1s..10.1s #e8eef7>#8a97ab
 fade d1,d2,d3,d4 10.2s..10.4s stagger=0.15
-move d1,d2,d3,d4 10.2s..11.2s to=-8,60 stagger=0.15 ease=in
-fade d1,d2,d3,d4 11s..11.2s 1..0 stagger=0.15
-fade d5,d6,d7 10.8s..11s stagger=0.2
-move d5,d6,d7 10.8s..11.8s to=-8,60 stagger=0.2 ease=in
-fade d5,d6,d7 11.6s..11.8s 1..0 stagger=0.2
+move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=3 ease=in
+fade d1,d2,d3,d4 11.8s..12s 1..0 stagger=0.15
 draw river 12s..13.8s
 
 say 0.5s "The Sun warms the sea, and water rises as vapour."

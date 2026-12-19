@@ -526,3 +526,13 @@ test('words on cue: given change times, one per word after the first; span lines
   await assert.rejects(compileRaw('reel 320x180 4s\ntext t 160,90 "x"\nwords t 1s,2s,3s "a,b,c"', { voice: null }), /^Error: line 3: words has 3 words, so it needs 2 change times/);
   await assert.rejects(compileRaw('reel 320x180 4s\ntext t 160,90 "x"\nwords t 2s,1s "a,b,c"', { voice: null }), /^Error: line 3: words change times must go forward: 2s then 1s/);
 });
+
+test('repeat=n plays a move, fade, scale or spin span n times back to back, each from its start (phase 138)', async () => {
+  const { svg, warnings } = await compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=0,60 repeat=2 ease=in', { voice: null });
+  assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []);
+  assert.match(svg, /\{0%\{transform:translate\(0px,0px\)\}25\.000%\{transform:translate\(0px,0px\);animation-timing-function:[^}]+\}50\.000%\{transform:translate\(0px,60px\)\}50\.025%\{transform:translate\(0px,0px\);animation-timing-function:[^}]+\}75\.000%\{transform:translate\(0px,60px\)\}100%\{transform:translate\(0px,60px\)\}\}/);
+  const once = (await compileRaw('reel 320x180 4s\ncircle d 100,40 5\nspin d 1s..2s 90', { voice: null })).svg;
+  assert.equal(once, (await compileRaw('reel 320x180 4s\ncircle d 100,40 5\nspin d 1s..2s 90 repeat=1', { voice: null })).svg);
+  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=0,6 repeat=0', { voice: null }), /^Error: line 3: repeat= is how many times the span plays/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nfade d 0s..1s\nfade d 2s..3s 1..0 repeat=2', { voice: null }), /^Error: line 4: repeat= on a fade needs it to be the only fade/);
+});
