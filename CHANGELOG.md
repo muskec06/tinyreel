@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.137.0 — 2026-12-19 (The water cycle)
 - Gallery: `water-cycle`, a 21 s narrated science explainer: vapour rises from the sea, a cloud forms and drifts over a mountain, rain falls, a river runs back; the stage named with one `words` line (954 tokens).
 
 ## 0.136.0 — 2026-12-19 (How noisy is the eval)
