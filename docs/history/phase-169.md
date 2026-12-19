@@ -6,3 +6,7 @@
 - Decision: each trip is a step (`to=dx,dy` from where the dot is), because moves on one id add up.
 - Open: written the other way (`from=` = the last `to=`) the dot flew off the frame; 106 of 1,878 saved model answers chain moves that way (scratch count): phase 170.
 - Left: none.
+
+### phase-169/02-phase169-gate — done (81be743)
+- What exists: report docs/reports/2026-12-19-phase-169.md, 0.170.0, phase-170 step files (moves that add up; gate).
+- Next step will use: move compilation in src/compile.js, tools/warning-counts.mjs, the stills tools. Left: none.
