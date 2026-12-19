@@ -182,7 +182,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-lever](steps/phase-165/01-lever.md) | done | a16cd4c |
-| [02-phase165-gate](steps/phase-165/02-phase165-gate.md) | done | HASH |
+| [02-phase165-gate](steps/phase-165/02-phase165-gate.md) | done | 35fcf65 |
 
 ## Phase 166 — Agents edit refraction and lever
 
@@ -201,7 +201,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-165/02-phase165-gate — done (HASH)
+### phase-165/02-phase165-gate — done (35fcf65)
 - What exists: report docs/reports/2026-12-19-phase-165.md, 0.166.0, phase-166 step files (edit cases for refraction and lever; gate).
 - Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.
 
