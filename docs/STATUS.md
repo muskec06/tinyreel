@@ -167,7 +167,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-motion](steps/phase-150/01-edit-motion.md) | done | 82f5de6 |
-| [02-phase150-gate](steps/phase-150/02-phase150-gate.md) | done | HASH |
+| [02-phase150-gate](steps/phase-150/02-phase150-gate.md) | done | c172135 |
 
 ## Phase 151 — Past the end
 
@@ -186,7 +186,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-150/02-phase150-gate — done (HASH)
+### phase-150/02-phase150-gate — done (c172135)
 - What exists: report docs/reports/2026-12-19-phase-150.md, 0.151.0, phase-151 step files (warning for anything past a fixed reel length; gate).
 - Next step will use: src/compile.js warnings, tools/warning-counts.mjs, evals/edits.jsonl van-wait. Left: none.
 
