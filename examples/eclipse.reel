@@ -14,8 +14,8 @@ circle spot 531,180 4 fill=#05070d op=0
 move moon 1.5s..5s to=0,84 ease=inout
 fade shadow,spot 5s..5.6s
 pulse spot 6s..10s period=1 min=0.3
-say 0.5s "A solar eclipse happens when the Moon passes exactly between the Sun and the Earth."
-say +0.3s "Its shadow falls on one small patch of the Earth, and only there does day turn to night."
+say 0.5s "A solar eclipse: the Moon passes exactly between the Sun and the Earth."
+say +0.3s "Its shadow touches one small patch, where day turns to night."
 
 part 17s ground in=fade
 rect sky 0,0 640x360 fill=#4a90d9

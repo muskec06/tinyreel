@@ -135,7 +135,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | countdown | 452 | 2,394 | 5.3× | 82.8 KB |
 | data-story | 431 | 2,722 | 6.3× | 131.9 KB |
 | delivery-route (19.5 s, `sub=words`) | 787 | 4,610 | 5.9× | 282.1 KB |
-| eclipse (28 s, parts, `sub=words`) | 687 | 8,625 | 12.6× | 467.8 KB |
+| eclipse (28 s, parts, `sub=words`) | 679 | 8,136 | 12.0× | 448.4 KB |
 | git-branch (21 s, parts, `sub=words`) | 827 | 5,756 | 7.0× | 323.4 KB |
 | greeting | 371 | 1,175 | 3.2× | 97.6 KB |
 | heartbeat (22.5 s, `sub=words`) | 814 | 9,233 | 11.3× | 398.5 KB |
@@ -144,7 +144,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | moon-phases (30 s, `sub=words`) | 1,100 | 6,576 | 6.0× | 302.1 KB |
 | ohms-law | 746 | 2,518 | 3.4× | 147.2 KB |
 | orbits (25.5 s, `sub=words`) | 921 | 6,812 | 7.4× | 523.8 KB |
-| passwords (36 s, parts, `sub=words`) | 1,536 | 13,536 | 8.8× | 557.2 KB |
+| passwords (36 s, parts, `sub=words`) | 1,540 | 13,534 | 8.8× | 557.2 KB |
 | pendulum-clock (21 s, `sub=words`) | 988 | 6,911 | 7.0× | 358.0 KB |
 | projectile (19.5 s, `sub=words`) | 745 | 5,405 | 7.3× | 354.1 KB |
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
@@ -154,7 +154,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | tides (29 s, `sub=words`) | 699 | 7,205 | 10.3× | 500.6 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,576 | 7.5× | 290.7 KB |
-| **total** | **20,655** | **142,611** | **6.9×** | |
+| **total** | **20,651** | **142,120** | **6.9×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

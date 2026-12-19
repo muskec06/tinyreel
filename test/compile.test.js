@@ -61,6 +61,8 @@ test('notes and every example compile', async () => {
   for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel'))) {
     const r = await compile(readFileSync(`examples/${f}`, 'utf8'), { voice: null, shot: async (p) => readFileSync(`examples/${p}`, 'utf8') });
     assert.ok(r.stats.bytes > 1000, f);
+    // with voices timed by estimate (no voice engine), every example is still free of warnings (phase 163)
+    assert.deepEqual(r.warnings.filter((w) => !/no voice engine/.test(w)), [], f);
   }
 });
 

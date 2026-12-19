@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- eclipse and passwords compile without warnings when voices are only estimated (no voice engine); a test keeps every example that way.
 
 ## 0.163.0 — 2026-12-19 (Agents edit the new scenes)
 - Edit eval: four cases on orbits, seasons, tides and eclipse (24 cases, 85 of 96 landed).

@@ -112,13 +112,13 @@
  {
   "name": "eclipse",
   "title": "Eclipse: from the side, the Moon passes between the Sun and the Earth and its shadow touches one small patch; from that patch, the Moon covers the Sun, the sky goes dark and the corona shows.",
-  "bytes": 479048,
-  "visualBytes": 23284,
-  "audioBytes": 440328,
+  "bytes": 459189,
+  "visualBytes": 22033,
+  "audioBytes": 421759,
   "runtimeBytes": 14636,
   "tracks": 5,
   "duration": 28,
-  "sourceBytes": 1854
+  "sourceBytes": 1815
  },
  {
   "name": "explain-attacks",
@@ -288,13 +288,13 @@
  {
   "name": "passwords",
   "title": "Parts: a 36-second explainer written as four parts whose times all start at 0.",
-  "bytes": 570562,
-  "visualBytes": 36986,
+  "bytes": 570560,
+  "visualBytes": 36984,
   "audioBytes": 518113,
   "runtimeBytes": 14636,
   "tracks": 16,
   "duration": 36,
-  "sourceBytes": 3504
+  "sourceBytes": 3510
  },
  {
   "name": "pendulum-clock",
