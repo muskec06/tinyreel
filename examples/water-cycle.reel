@@ -1,0 +1,48 @@
+# The water cycle: the Sun lifts vapour from the sea, a cloud forms, the wind brings it over the mountain, rain, a river runs back.
+reel 640x360 21s bg=#0e1a2e poster=13 sub=words
+
+text title 320,34 "The water cycle" size=22 weight=700 fill=#e8eef7
+text stage 320,62 "evaporation" size=17 weight=600 fill=#82aaff
+circle sun 64,74 26 fill=#ffd166
+rect sea 0,250 372x70 fill=#1e5aa8
+poly mount "350,320 470,160 600,320" fill=#33483c
+poly snow "470,160 448,192 470,184 492,192" fill=#e8eef7
+circle v1 70,246 4 fill=#9fd0ff
+circle v2 130,246 4 fill=#9fd0ff
+circle v3 190,246 4 fill=#9fd0ff
+circle v4 250,246 4 fill=#9fd0ff
+rect cloud 200,104 110x26 r=13 fill=#e8eef7
+circle c1 232,104 22 fill=#e8eef7 in=cloud
+circle c2 268,98 28 fill=#e8eef7 in=cloud
+line d1 410,150 406,162 stroke=#9fd0ff width=3 cap=round
+line d2 440,146 436,158 stroke=#9fd0ff width=3 cap=round
+line d3 470,152 466,164 stroke=#9fd0ff width=3 cap=round
+line d4 500,146 496,158 stroke=#9fd0ff width=3 cap=round
+line d5 425,148 421,160 stroke=#9fd0ff width=3 cap=round
+line d6 455,150 451,162 stroke=#9fd0ff width=3 cap=round
+line d7 485,146 481,158 stroke=#9fd0ff width=3 cap=round
+path river "M448 200 C430 225 420 240 410 262 S372 284 350 292" stroke=#4ea3ff width=5 fill=none cap=round
+
+fade title,stage 0s..0.5s
+words stage 1s..15s "evaporation,condensation,wind,rain,collection"
+fade v1,v2,v3,v4 1.2s..1.6s stagger=0.3
+move v1,v2,v3,v4 1.2s..4.2s to=60,-130 stagger=0.3 ease=linear
+fade v1,v2,v3,v4 3.6s..4.4s 1..0 stagger=0.3
+fade cloud 4.4s..5s
+scale cloud 4.4s..6.5s 0.5..1 ease=out
+move cloud 8s..10s to=180,0 ease=inout
+color cloud,c1,c2 9.6s..10.6s #e8eef7>#8a97ab
+fade d1,d2,d3,d4 11.4s..11.6s stagger=0.15
+move d1,d2,d3,d4 11.4s..12.4s to=-8,60 stagger=0.15 ease=in
+fade d1,d2,d3,d4 12.2s..12.4s 1..0 stagger=0.15
+fade d5,d6,d7 12s..12.2s stagger=0.2
+move d5,d6,d7 12s..13s to=-8,60 stagger=0.2 ease=in
+fade d5,d6,d7 12.8s..13s 1..0 stagger=0.2
+draw river 14.8s..16.6s
+
+say 0.5s "The Sun warms the sea, and water rises as vapour."
+say 4.6s "High up it cools, and gathers into a cloud."
+say 8s "The wind carries the cloud over the mountain."
+say 11.5s "There it falls as rain."
+say 15s "Rivers carry the water back to the sea, and it starts again."
+sfx 11.4s whoosh vol=0.3

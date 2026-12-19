@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Gallery: `water-cycle`, a 21 s narrated science explainer: vapour rises from the sea, a cloud forms and drifts over a mountain, rain falls, a river runs back; the stage named with one `words` line (954 tokens).
 
 ## 0.136.0 — 2026-12-19 (How noisy is the eval)
 - The guide (ai/SYSTEM_PROMPT.md, 1,299 tokens) now has `words` and stacked bars (`3/1,2/2`), with shorter wording elsewhere (v18). The v16 guide run twice gave 75 and 68 of 80 clean short answers, so v18's 72 is within the noise; later guide changes are kept when at or above the lower of two runs of the guide they replace (D-119).
