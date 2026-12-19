@@ -12,6 +12,7 @@ Regenerate with `npm run bench`.
 | countdown.reel | 452 | 2396 | 5.3× | 82.8 KB |
 | data-story.reel | 431 | 2707 | 6.3× | 131.9 KB |
 | delivery-route.reel | 787 | 4610 | 5.9× | 282.1 KB |
+| dns.reel | 850 | 7071 | 8.3× | 463.9 KB |
 | doppler.reel | 1331 | 7274 | 5.5× | 549.7 KB |
 | eclipse.reel | 679 | 8140 | 12.0× | 448.4 KB |
 | git-branch.reel | 827 | 5748 | 7.0× | 323.4 KB |
@@ -34,6 +35,6 @@ Regenerate with `npm run bench`.
 | sound-waves.reel | 1067 | 7487 | 7.0× | 377.9 KB |
 | tides.reel | 699 | 7213 | 10.3× | 500.6 KB |
 | water-cycle.reel | 874 | 6582 | 7.5× | 290.7 KB |
-| **total** | **23350** | **161362** | **6.9×** | |
+| **total** | **24200** | **168433** | **7.0×** | |
 
 sub=words on hello.reel: +2227 bytes of CSS and markup for 7.8 s of speech (286 B/s).

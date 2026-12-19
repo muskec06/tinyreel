@@ -110,6 +110,17 @@
   "sourceBytes": 1944
  },
  {
+  "name": "dns",
+  "title": "DNS lookup: a name like example.com becomes a number address by asking the root, the .com servers and the site's own name server; the answer is cached for next time.",
+  "bytes": 475065,
+  "visualBytes": 18883,
+  "audioBytes": 440770,
+  "runtimeBytes": 14636,
+  "tracks": 5,
+  "duration": 27,
+  "sourceBytes": 2244
+ },
+ {
   "name": "doppler",
   "title": "The Doppler effect: a siren sounds higher as it comes and lower once it has passed, because the car bunches up the waves ahead and spreads them out behind.",
   "bytes": 562863,

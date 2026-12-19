@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `dns` (27 s): a name becomes an address; one message dot asks the resolver, the root, the .com servers and the name server, and the answer lands in a cache.
 
 ## 0.169.0 — 2026-12-19 (Doppler)
 - New example `doppler` (24 s): a siren drives past a listener; wave rings bunch up ahead and spread out behind, and the two-tone siren (`notes`) drops two semitones as the car passes.

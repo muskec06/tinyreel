@@ -7,3 +7,7 @@
 - Decision: the step's "never 0.5 s short" bar is relaxed to "less short than before" (4 lines, was 8); noted in D-137.
 - Next step will use: the 167/02 gate (report, 0.168.0, plan phase 168).
 - Left: none.
+
+### phase-167/02-phase167-gate — done (0d08ad9)
+- What exists: report docs/reports/2026-12-19-phase-167.md, 0.168.0, phase-168 step files (Doppler example with a siren; gate).
+- Next step will use: notes/tone, move, scale+fade rings, the gallery routine. Left: none.

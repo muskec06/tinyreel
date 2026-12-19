@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="28" data-poster="16" id="r1exqm" role="img" aria-labelledby="r1exqm_title r1exqm_desc">
+<title id="r1exqm_title">How a name finds its address</title><desc id="r1exqm_desc">When you type a name like example dot com, your computer first needs its number. It asks a resolver, which starts at the root servers: they say, ask dot com. The dot com servers point to the site's own name server, and that one gives the number. The number comes back to your browser, and is kept in a cache. Next time, the answer comes straight from the cache, with no trip at all.</desc>
+<!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
+<style>#r1exqm .a{animation-duration:28s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#r1exqm .a{animation-play-state:paused;animation-delay:-16s}}
+@keyframes r1exqmk0{0%{opacity:0}0.000%{opacity:0}1.786%{opacity:1}100%{opacity:1}}
+@keyframes r1exqmk1_0{0%{width:0px}3.571%{width:0px;animation-timing-function:steps(11,end)}8.571%{width:127.5px}100%{width:127.5px}}
+@keyframes r1exqmk1_c{0%{transform:translate(60.8px,115.55px)}3.571%{transform:translate(60.8px,115.55px);animation-timing-function:steps(11,end)}8.571%{transform:translate(169.3px,115.55px);animation-timing-function:steps(1,end)}100%{transform:translate(169.3px,115.55px)}}
+@keyframes r1exqmk1_o{0%{opacity:0}3.568%{opacity:0}3.571%{opacity:1}10.714%{opacity:1}10.718%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmk2{0%{opacity:0}20.714%{opacity:0}21.429%{opacity:1}68.571%{opacity:1}69.643%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmk3{0%{transform:translate(-110px,-60px)}21.429%{transform:translate(-110px,-60px);animation-timing-function:cubic-bezier(.65,0,.35,1)}25.000%{transform:translate(0px,0px)}100%{transform:translate(0px,0px)}}
+@keyframes r1exqmk4{0%{transform:translate(0px,0px)}26.429%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}30.000%{transform:translate(160px,-92px)}100%{transform:translate(160px,-92px)}}
+@keyframes r1exqmk5{0%{transform:translate(0px,0px)}30.714%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}34.286%{transform:translate(-160px,92px)}100%{transform:translate(-160px,92px)}}
+@keyframes r1exqmk6{0%{opacity:0}34.286%{opacity:0}35.357%{opacity:1}100%{opacity:1}}
+@keyframes r1exqmk7{0%{transform:translate(0px,0px)}49.286%{transform:translate(0px,0px)}49.286%{transform:translate(0px,0px)}50.000%{transform:translate(0px,-22.4px)}58.214%{transform:translate(0px,-22.4px)}58.929%{transform:translate(0px,-44.8px)}100%{transform:translate(0px,-44.8px)}}
+@keyframes r1exqmk8{0%{transform:translate(0px,0px)}42.143%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}45.714%{transform:translate(160px,-2px)}100%{transform:translate(160px,-2px)}}
+@keyframes r1exqmk9{0%{transform:translate(0px,0px)}46.429%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.000%{transform:translate(-160px,2px)}100%{transform:translate(-160px,2px)}}
+@keyframes r1exqmk10{0%{transform:translate(0px,0px)}51.071%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}54.643%{transform:translate(160px,88px)}100%{transform:translate(160px,88px)}}
+@keyframes r1exqmk11{0%{transform:translate(0px,0px)}55.357%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}58.929%{transform:translate(-160px,-88px)}100%{transform:translate(-160px,-88px)}}
+@keyframes r1exqmk12{0%{transform:translate(0px,0px)}64.286%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}68.571%{transform:translate(-110px,-60px)}100%{transform:translate(-110px,-60px)}}
+@keyframes r1exqmk13{0%{opacity:0}69.286%{opacity:0}70.714%{opacity:1}100%{opacity:1}}
+@keyframes r1exqmk15{0%{opacity:1}80.357%{opacity:1}82.143%{opacity:0.4}83.929%{opacity:1}85.714%{opacity:0.4}87.500%{opacity:1}100%{opacity:1}}
+#r1exqm .w{animation-timing-function:step-end}
+@keyframes r1exqmu0{0%{opacity:0}1.786%{opacity:0}2.214%{opacity:1}20.746%{opacity:1}21.282%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmu0w0{0%,2.66%{fill:#fff}1.79%{fill:#ffd166}}
+@keyframes r1exqmu0w1{0%,3.54%{fill:#fff}2.66%{fill:#ffd166}}
+@keyframes r1exqmu0w2{0%,5.05%{fill:#fff}3.54%{fill:#ffd166}}
+@keyframes r1exqmu0w3{0%,5.93%{fill:#fff}5.05%{fill:#ffd166}}
+@keyframes r1exqmu0w4{0%,7.44%{fill:#fff}5.93%{fill:#ffd166}}
+@keyframes r1exqmu0w5{0%,8.94%{fill:#fff}7.44%{fill:#ffd166}}
+@keyframes r1exqmu0w6{0%,11.08%{fill:#fff}8.94%{fill:#ffd166}}
+@keyframes r1exqmu0w7{0%,11.96%{fill:#fff}11.08%{fill:#ffd166}}
+@keyframes r1exqmu0w8{0%,13.21%{fill:#fff}11.96%{fill:#ffd166}}
+@keyframes r1exqmu0w9{0%,14.09%{fill:#fff}13.21%{fill:#ffd166}}
+@keyframes r1exqmu0w10{0%,16.23%{fill:#fff}14.09%{fill:#ffd166}}
+@keyframes r1exqmu0w11{0%,17.1%{fill:#fff}16.23%{fill:#ffd166}}
+@keyframes r1exqmu0w12{0%,17.98%{fill:#fff}17.1%{fill:#ffd166}}
+@keyframes r1exqmu0w13{0%,18.86%{fill:#fff}17.98%{fill:#ffd166}}
+@keyframes r1exqmu0w14{0%,20.75%{fill:#fff}18.86%{fill:#ffd166}}
+@keyframes r1exqmu1{0%{opacity:0}21.818%{opacity:0}22.246%{opacity:1}41.721%{opacity:1}42.257%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmu1w0{0%,22.87%{fill:#fff}21.82%{fill:#ffd166}}
+@keyframes r1exqmu1w1{0%,23.93%{fill:#fff}22.87%{fill:#ffd166}}
+@keyframes r1exqmu1w2{0%,24.98%{fill:#fff}23.93%{fill:#ffd166}}
+@keyframes r1exqmu1w3{0%,28%{fill:#fff}24.98%{fill:#ffd166}}
+@keyframes r1exqmu1w4{0%,29.06%{fill:#fff}28%{fill:#ffd166}}
+@keyframes r1exqmu1w5{0%,30.11%{fill:#fff}29.06%{fill:#ffd166}}
+@keyframes r1exqmu1w6{0%,31.17%{fill:#fff}30.11%{fill:#ffd166}}
+@keyframes r1exqmu1w7{0%,32.22%{fill:#fff}31.17%{fill:#ffd166}}
+@keyframes r1exqmu1w8{0%,33.28%{fill:#fff}32.22%{fill:#ffd166}}
+@keyframes r1exqmu1w9{0%,35.54%{fill:#fff}33.28%{fill:#ffd166}}
+@keyframes r1exqmu1w10{0%,36.59%{fill:#fff}35.54%{fill:#ffd166}}
+@keyframes r1exqmu1w11{0%,38.1%{fill:#fff}36.59%{fill:#ffd166}}
+@keyframes r1exqmu1w12{0%,39.16%{fill:#fff}38.1%{fill:#ffd166}}
+@keyframes r1exqmu1w13{0%,40.21%{fill:#fff}39.16%{fill:#ffd166}}
+@keyframes r1exqmu1w14{0%,41.72%{fill:#fff}40.21%{fill:#ffd166}}
+@keyframes r1exqmu2{0%{opacity:0}42.793%{opacity:0}43.221%{opacity:1}63.214%{opacity:1}63.750%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmu2w0{0%,43.69%{fill:#fff}42.79%{fill:#ffd166}}
+@keyframes r1exqmu2w1{0%,44.58%{fill:#fff}43.69%{fill:#ffd166}}
+@keyframes r1exqmu2w2{0%,45.47%{fill:#fff}44.58%{fill:#ffd166}}
+@keyframes r1exqmu2w3{0%,47%{fill:#fff}45.47%{fill:#ffd166}}
+@keyframes r1exqmu2w4{0%,47.9%{fill:#fff}47%{fill:#ffd166}}
+@keyframes r1exqmu2w5{0%,48.79%{fill:#fff}47.9%{fill:#ffd166}}
+@keyframes r1exqmu2w6{0%,49.69%{fill:#fff}48.79%{fill:#ffd166}}
+@keyframes r1exqmu2w7{0%,51.22%{fill:#fff}49.69%{fill:#ffd166}}
+@keyframes r1exqmu2w8{0%,52.11%{fill:#fff}51.22%{fill:#ffd166}}
+@keyframes r1exqmu2w9{0%,53.64%{fill:#fff}52.11%{fill:#ffd166}}
+@keyframes r1exqmu2w10{0%,55.56%{fill:#fff}53.64%{fill:#ffd166}}
+@keyframes r1exqmu2w11{0%,56.45%{fill:#fff}55.56%{fill:#ffd166}}
+@keyframes r1exqmu2w12{0%,57.34%{fill:#fff}56.45%{fill:#ffd166}}
+@keyframes r1exqmu2w13{0%,58.87%{fill:#fff}57.34%{fill:#ffd166}}
+@keyframes r1exqmu2w14{0%,60.41%{fill:#fff}58.87%{fill:#ffd166}}
+@keyframes r1exqmu2w15{0%,61.3%{fill:#fff}60.41%{fill:#ffd166}}
+@keyframes r1exqmu2w16{0%,63.21%{fill:#fff}61.3%{fill:#ffd166}}
+@keyframes r1exqmu3{0%{opacity:0}64.286%{opacity:0}64.714%{opacity:1}79.468%{opacity:1}80.004%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmu3w0{0%,65.19%{fill:#fff}64.29%{fill:#ffd166}}
+@keyframes r1exqmu3w1{0%,66.75%{fill:#fff}65.19%{fill:#ffd166}}
+@keyframes r1exqmu3w2{0%,68.31%{fill:#fff}66.75%{fill:#ffd166}}
+@keyframes r1exqmu3w3{0%,69.22%{fill:#fff}68.31%{fill:#ffd166}}
+@keyframes r1exqmu3w4{0%,70.12%{fill:#fff}69.22%{fill:#ffd166}}
+@keyframes r1exqmu3w5{0%,71.03%{fill:#fff}70.12%{fill:#ffd166}}
+@keyframes r1exqmu3w6{0%,72.98%{fill:#fff}71.03%{fill:#ffd166}}
+@keyframes r1exqmu3w7{0%,73.89%{fill:#fff}72.98%{fill:#ffd166}}
+@keyframes r1exqmu3w8{0%,74.8%{fill:#fff}73.89%{fill:#ffd166}}
+@keyframes r1exqmu3w9{0%,75.7%{fill:#fff}74.8%{fill:#ffd166}}
+@keyframes r1exqmu3w10{0%,76.61%{fill:#fff}75.7%{fill:#ffd166}}
+@keyframes r1exqmu3w11{0%,77.52%{fill:#fff}76.61%{fill:#ffd166}}
+@keyframes r1exqmu3w12{0%,79.47%{fill:#fff}77.52%{fill:#ffd166}}
+@keyframes r1exqmu4{0%{opacity:0}80.539%{opacity:0}80.968%{opacity:1}98.925%{opacity:1}99.461%{opacity:0}100%{opacity:0}}
+@keyframes r1exqmu4w0{0%,81.55%{fill:#fff}80.54%{fill:#ffd166}}
+@keyframes r1exqmu4w1{0%,83.72%{fill:#fff}81.55%{fill:#ffd166}}
+@keyframes r1exqmu4w2{0%,84.74%{fill:#fff}83.72%{fill:#ffd166}}
+@keyframes r1exqmu4w3{0%,86.47%{fill:#fff}84.74%{fill:#ffd166}}
+@keyframes r1exqmu4w4{0%,88.21%{fill:#fff}86.47%{fill:#ffd166}}
+@keyframes r1exqmu4w5{0%,89.23%{fill:#fff}88.21%{fill:#ffd166}}
+@keyframes r1exqmu4w6{0%,90.24%{fill:#fff}89.23%{fill:#ffd166}}
+@keyframes r1exqmu4w7{0%,91.25%{fill:#fff}90.24%{fill:#ffd166}}
+@keyframes r1exqmu4w8{0%,93.42%{fill:#fff}91.25%{fill:#ffd166}}
+@keyframes r1exqmu4w9{0%,94.44%{fill:#fff}93.42%{fill:#ffd166}}
+@keyframes r1exqmu4w10{0%,95.45%{fill:#fff}94.44%{fill:#ffd166}}
+@keyframes r1exqmu4w11{0%,96.46%{fill:#fff}95.45%{fill:#ffd166}}
+@keyframes r1exqmu4w12{0%,97.48%{fill:#fff}96.46%{fill:#ffd166}}
+@keyframes r1exqmu4w13{0%,98.93%{fill:#fff}97.48%{fill:#ffd166}}</style>
+<rect width="640" height="360" fill="#0b1222"/>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk0"><text x="320" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eef7">How a name finds its address</text></g></g>
+<g id="browser"><rect x="30" y="72" width="170" height="86" rx="8" fill="#16233a" stroke="#4ea3ff" stroke-width="2"/></g>
+<g id="bl"><text x="115" y="96" text-anchor="middle" font-size="13" font-weight="400" fill="#9fb3c8">browser</text></g>
+<g id="url"><clipPath id="r1exqmk1"><rect class="a" x="52.3" y="111.3" width="0" height="25.5" style="animation-name:r1exqmk1_0"/></clipPath><text x="115" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#e8eef7" clip-path="url(#r1exqmk1)">example.com</text><g class="a" style="animation-name:r1exqmk1_o"><rect class="a" width="2" height="18.7" fill="#e8eef7" style="animation-name:r1exqmk1_c"/></g></g>
+<g id="cache"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk15"><rect x="30" y="200" width="170" height="70" rx="8" fill="#16233a" stroke="#9fb3c8" stroke-width="2" stroke-dasharray="5 4"/></g></g>
+<g id="cl"><text x="115" y="222" text-anchor="middle" font-size="13" font-weight="400" fill="#9fb3c8">cache</text></g>
+<g id="cip"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk13"><text x="115" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#7ee0a1">93.184.215.14</text></g></g>
+<g id="res"><rect x="250" y="150" width="120" height="50" rx="8" fill="#1d2b44" stroke="#ffd166" stroke-width="2"/></g>
+<g id="rl"><text x="310" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd166">resolver</text></g>
+<g id="ans"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk6"><clipPath id="r1exqmk7"><rect x="-10000" y="216.6" width="20000" height="21"/></clipPath><g clip-path="url(#r1exqmk7)"><g class="a" style="animation-name:r1exqmk7"><text x="310" y="232" text-anchor="middle" font-size="14" font-weight="400" fill="#ffd166"><tspan x="310">ask .com</tspan><tspan x="310" dy="22.4">ask ns1.example.com</tspan><tspan x="310" dy="22.4">93.184.215.14</tspan></text></g></g></g></g>
+<g id="root"><rect x="470" y="60" width="140" height="46" rx="8" fill="#16233a" stroke="#c8a46e" stroke-width="2"/></g>
+<g id="rootl"><text x="540" y="88" text-anchor="middle" font-size="15" font-weight="400" fill="#e8eef7">root</text></g>
+<g id="com"><rect x="470" y="150" width="140" height="46" rx="8" fill="#16233a" stroke="#c8a46e" stroke-width="2"/></g>
+<g id="coml"><text x="540" y="178" text-anchor="middle" font-size="15" font-weight="400" fill="#e8eef7">.com servers</text></g>
+<g id="ns"><rect x="470" y="240" width="140" height="46" rx="8" fill="#16233a" stroke="#c8a46e" stroke-width="2"/></g>
+<g id="nsl"><text x="540" y="268" text-anchor="middle" font-size="14" font-weight="400" fill="#e8eef7">ns1.example.com</text></g>
+<g id="msg"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1exqmk12"><circle cx="310" cy="175" r="7" fill="#fff6d5"/></g></g></g></g></g></g></g></g></g></g>
+<g class="a sub" style="animation-name:r1exqmu0"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.50..5.81"><tspan x="320"><tspan class="a w" style="animation-name:r1exqmu0w0">When</tspan> <tspan class="a w" style="animation-name:r1exqmu0w1">you</tspan> <tspan class="a w" style="animation-name:r1exqmu0w2">type</tspan> <tspan class="a w" style="animation-name:r1exqmu0w3">a</tspan> <tspan class="a w" style="animation-name:r1exqmu0w4">name</tspan> <tspan class="a w" style="animation-name:r1exqmu0w5">like</tspan> <tspan class="a w" style="animation-name:r1exqmu0w6">example</tspan> <tspan class="a w" style="animation-name:r1exqmu0w7">dot</tspan> <tspan class="a w" style="animation-name:r1exqmu0w8">com,</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1exqmu0w9">your</tspan> <tspan class="a w" style="animation-name:r1exqmu0w10">computer</tspan> <tspan class="a w" style="animation-name:r1exqmu0w11">first</tspan> <tspan class="a w" style="animation-name:r1exqmu0w12">needs</tspan> <tspan class="a w" style="animation-name:r1exqmu0w13">its</tspan> <tspan class="a w" style="animation-name:r1exqmu0w14">number.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1exqmu1"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="6.11..11.68"><tspan x="320"><tspan class="a w" style="animation-name:r1exqmu1w0">It</tspan> <tspan class="a w" style="animation-name:r1exqmu1w1">asks</tspan> <tspan class="a w" style="animation-name:r1exqmu1w2">a</tspan> <tspan class="a w" style="animation-name:r1exqmu1w3">resolver,</tspan> <tspan class="a w" style="animation-name:r1exqmu1w4">which</tspan> <tspan class="a w" style="animation-name:r1exqmu1w5">starts</tspan> <tspan class="a w" style="animation-name:r1exqmu1w6">at</tspan> <tspan class="a w" style="animation-name:r1exqmu1w7">the</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1exqmu1w8">root</tspan> <tspan class="a w" style="animation-name:r1exqmu1w9">servers:</tspan> <tspan class="a w" style="animation-name:r1exqmu1w10">they</tspan> <tspan class="a w" style="animation-name:r1exqmu1w11">say,</tspan> <tspan class="a w" style="animation-name:r1exqmu1w12">ask</tspan> <tspan class="a w" style="animation-name:r1exqmu1w13">dot</tspan> <tspan class="a w" style="animation-name:r1exqmu1w14">com.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1exqmu2"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="11.98..17.70"><tspan x="320"><tspan class="a w" style="animation-name:r1exqmu2w0">The</tspan> <tspan class="a w" style="animation-name:r1exqmu2w1">dot</tspan> <tspan class="a w" style="animation-name:r1exqmu2w2">com</tspan> <tspan class="a w" style="animation-name:r1exqmu2w3">servers</tspan> <tspan class="a w" style="animation-name:r1exqmu2w4">point</tspan> <tspan class="a w" style="animation-name:r1exqmu2w5">to</tspan> <tspan class="a w" style="animation-name:r1exqmu2w6">the</tspan> <tspan class="a w" style="animation-name:r1exqmu2w7">site's</tspan> <tspan class="a w" style="animation-name:r1exqmu2w8">own</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1exqmu2w9">name</tspan> <tspan class="a w" style="animation-name:r1exqmu2w10">server,</tspan> <tspan class="a w" style="animation-name:r1exqmu2w11">and</tspan> <tspan class="a w" style="animation-name:r1exqmu2w12">that</tspan> <tspan class="a w" style="animation-name:r1exqmu2w13">one</tspan> <tspan class="a w" style="animation-name:r1exqmu2w14">gives</tspan> <tspan class="a w" style="animation-name:r1exqmu2w15">the</tspan> <tspan class="a w" style="animation-name:r1exqmu2w16">number.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1exqmu3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="18.00..22.25"><tspan x="320"><tspan class="a w" style="animation-name:r1exqmu3w0">The</tspan> <tspan class="a w" style="animation-name:r1exqmu3w1">number</tspan> <tspan class="a w" style="animation-name:r1exqmu3w2">comes</tspan> <tspan class="a w" style="animation-name:r1exqmu3w3">back</tspan> <tspan class="a w" style="animation-name:r1exqmu3w4">to</tspan> <tspan class="a w" style="animation-name:r1exqmu3w5">your</tspan> <tspan class="a w" style="animation-name:r1exqmu3w6">browser,</tspan> <tspan class="a w" style="animation-name:r1exqmu3w7">and</tspan> <tspan class="a w" style="animation-name:r1exqmu3w8">is</tspan> <tspan class="a w" style="animation-name:r1exqmu3w9">kept</tspan> <tspan class="a w" style="animation-name:r1exqmu3w10">in</tspan> <tspan class="a w" style="animation-name:r1exqmu3w11">a</tspan> <tspan class="a w" style="animation-name:r1exqmu3w12">cache.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1exqmu4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="22.55..27.70"><tspan x="320"><tspan class="a w" style="animation-name:r1exqmu4w0">Next</tspan> <tspan class="a w" style="animation-name:r1exqmu4w1">time,</tspan> <tspan class="a w" style="animation-name:r1exqmu4w2">the</tspan> <tspan class="a w" style="animation-name:r1exqmu4w3">answer</tspan> <tspan class="a w" style="animation-name:r1exqmu4w4">comes</tspan> <tspan class="a w" style="animation-name:r1exqmu4w5">straight</tspan> <tspan class="a w" style="animation-name:r1exqmu4w6">from</tspan> <tspan class="a w" style="animation-name:r1exqmu4w7">the</tspan> <tspan class="a w" style="animation-name:r1exqmu4w8">cache,</tspan> <tspan class="a w" style="animation-name:r1exqmu4w9">with</tspan> <tspan class="a w" style="animation-name:r1exqmu4w10">no</tspan> <tspan class="a w" style="animation-name:r1exqmu4w11">trip</tspan> <tspan class="a w" style="animation-name:r1exqmu4w12">at</tspan> <tspan class="a w" style="animation-name:r1exqmu4w13">all.</tspan></tspan></text></g>
+
+
+</svg>
