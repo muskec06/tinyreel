@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.153.0 — 2026-12-19 (Orbits)
 - New example `orbits` (25.5 s): Mercury, Venus, Earth and Mars round the Sun at their real period ratios with `follow … repeat=`, the Moon round the Earth, a count of Earth years.
 
 ## 0.152.0 — 2026-12-19 (Past the end)
