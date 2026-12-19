@@ -1,0 +1,7 @@
+reel 640x360 8s bg=#0e1726 poster=3 audio=music
+circle orbit 320,180 60 fill=#0e1726 stroke=#2b3f66 width=2
+circle sun 320,180 22 fill=#ffd166 stroke=#ffe9a8 width=2
+circle planet 380,180 7 fill=#7ec8ff stroke=#cfe8ff width=1 in=sun
+spin sun 0s..8s 360 ease=linear
+draw orbit 0s..1.5s ease=inout
+notes 0s C4,E4,G4,C5,E5,G5,C5,G4,E4,C4 0.8 wave=sine vol=0.22

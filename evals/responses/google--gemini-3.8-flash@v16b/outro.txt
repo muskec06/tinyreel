@@ -1,0 +1,31 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=2.5
+
+# Ambient background glow
+circle glow 320,210 140 fill=#ef4444 op=0.08
+fade glow 0s..1.2s 0..0.12
+
+# Headings
+text title 320,115 "Thanks for watching!" size=32 weight=bold anchor=middle fill=#f8fafc
+text subtitle 320,152 "Don't forget to subscribe" size=16 anchor=middle fill=#94a3b8
+
+fade title,subtitle 0.2s..0.7s
+move title,subtitle 0.2s..0.7s from=0,-15
+
+# Subscribe button
+rect btn 215,188 210x52 r=26 fill=#ef4444
+text btn-text 320,221 "SUBSCRIBE" size=16 weight=bold anchor=middle fill=#ffffff
+
+# Button entrance with whoosh
+fade btn,btn-text 1.1s..1.5s
+scale btn,btn-text 1.1s..1.6s 0..1 ease=back
+sfx 1.1s whoosh
+
+# Bounce animation with pop sound
+scale btn,btn-text 2.5s..2.65s 1..1.14 ease=out
+scale btn,btn-text 2.65s..2.9s 1.14..1 ease=back
+sfx 2.65s pop
+
+# Voiceover
+say 0.3s "Thanks for watching! Don't forget to subscribe."
+```

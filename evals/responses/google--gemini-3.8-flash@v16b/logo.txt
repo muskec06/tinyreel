@@ -1,0 +1,23 @@
+```reel
+reel 640x360 6s bg=#0b0f19 poster=3
+
+# Shapes
+circle ring 250,180 32 fill=none stroke=#38bdf8 width=4 cap=round
+circle core 250,180 12 fill=#818cf8
+text brand 300,194 "NOVA" size=44 weight=bold fill=#f8fafc
+text sub 302,214 "INNOVATION LAB" size=10 weight=600 fill=#64748b
+
+# Animation
+draw ring 0.6s..1.8s ease=inout
+scale core 1.2s..1.8s 0..1 ease=back
+
+move brand 1.8s..2.6s from=-40,0 ease=out
+fade brand 1.8s..2.4s
+
+move sub 2.2s..2.9s from=-20,0 ease=out
+fade sub 2.2s..2.8s
+
+# Audio
+sfx 0.6s whoosh
+sfx 2.0s chime
+```

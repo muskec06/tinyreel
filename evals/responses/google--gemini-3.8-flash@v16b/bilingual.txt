@@ -1,0 +1,36 @@
+```reel
+reel 640x360 6s bg=#0b1120 langs=tr,de poster=2 sub=words
+
+rect card 120,50 400x230 r=16 fill=#1e293b stroke=#334155 width=1
+
+circle avatar_bg 320,105 26 fill=#3b82f6 op=0.15 in=card
+icon avatar 320,105 user size=26 stroke=#60a5fa in=card
+
+text greeting 320,162 "Hello, welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo, willkommen!" size=26 weight=bold anchor=middle fill=#f8fafc in=card
+text subtext 320,195 "Great to have you here." tr="Burada olmanız harika." de="Schön, dass du hier bist." size=15 anchor=middle fill=#94a3b8 in=card
+
+rect pill_en 160,225 90x28 r=14 fill=#0f172a stroke=#38bdf8 width=1 in=card
+text t_en 205,244 "English" size=12 weight=bold anchor=middle fill=#38bdf8 in=card
+
+rect pill_tr 275,225 90x28 r=14 fill=#0f172a stroke=#f43f5e width=1 in=card
+text t_tr 320,244 "Türkçe" size=12 weight=bold anchor=middle fill=#f43f5e in=card
+
+rect pill_de 390,225 90x28 r=14 fill=#0f172a stroke=#eab308 width=1 in=card
+text t_de 435,244 "Deutsch" size=12 weight=bold anchor=middle fill=#eab308 in=card
+
+move card 0s..0.7s from=0,40 ease=out
+fade card 0s..0.5s
+scale avatar_bg 0.2s..0.6s 0..1 ease=back
+fade avatar 0.3s..0.6s
+
+move greeting 0.4s..0.8s from=0,12 ease=out
+fade greeting 0.4s..0.8s
+fade subtext 0.6s..0.9s
+
+fade pill_en,t_en 0.7s..1.0s
+fade pill_tr,t_tr 0.9s..1.2s
+fade pill_de,t_de 1.1s..1.4s
+
+sfx 0.2s pop
+say 0.6s "Hello, welcome! Great to have you here." tr="Merhaba, hoş geldiniz! Burada olmanız harika." de="Hallo, willkommen! Schön, dass du hier bist."
+```

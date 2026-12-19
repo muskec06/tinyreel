@@ -1,0 +1,21 @@
+```
+reel 640x360 6s bg=#0e1726 poster=1 audio=small
+text title 320,28 "Traffic Light" size=20 weight=600 anchor=middle fill=#cbd5e1
+rect housing 250,50 140x280 r=22 fill=#1f2937
+circle redDim 320,95 38 fill=#3a1518
+circle yellowDim 320,190 38 fill=#3b3216
+circle greenDim 320,285 38 fill=#12301f
+circle redLit 320,95 38 fill=#ff3b30
+circle yellowLit 320,190 38 fill=#ffcc00
+circle greenLit 320,285 38 fill=#34d399
+hide yellowLit 0s
+hide greenLit 0s
+show yellowLit 2s
+hide yellowLit 4s
+show greenLit 4s
+hide redLit 2s
+show redLit 6s
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

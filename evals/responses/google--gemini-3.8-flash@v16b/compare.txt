@@ -1,0 +1,48 @@
+```reel
+reel 640x360 7.5s bg=#0f172a sub=words
+
+# Header
+text header 320,44 "Compare Plans" size=22 weight=bold anchor=middle fill=#f8fafc
+fade header 0s..0.5s
+move header 0s..0.5s from=0,-15
+
+# Plan A
+rect cardA 70,75 220x220 r=14 fill=#1e293b stroke=#334155 width=2
+text titleA 180,110 "Plan A" size=20 weight=bold anchor=middle fill=#94a3b8
+text priceA 180,140 "$19 / mo" size=15 anchor=middle fill=#64748b
+line divA 95,158 265,158 stroke=#334155 width=1
+text featA1 105,188 "• Standard speed" size=13 anchor=start fill=#94a3b8
+text featA2 105,214 "• 20 GB storage" size=13 anchor=start fill=#94a3b8
+text featA3 105,240 "• Email support" size=13 anchor=start fill=#94a3b8
+
+# Plan B Glow & Card
+rect glowB 346,71 228x228 r=18 fill=none stroke=#38bdf8 width=3 op=0
+rect cardB 350,75 220x220 r=14 fill=#1e293b stroke=#38bdf8 width=2
+rect badgeB 410,63 100x24 r=12 fill=#0284c7
+text badgeTxt 460,79 "BEST VALUE" size=10 weight=bold anchor=middle fill=#ffffff
+text titleB 460,110 "Plan B" size=20 weight=bold anchor=middle fill=#38bdf8
+text priceB 460,140 "$29 / mo" size=15 weight=bold anchor=middle fill=#f8fafc
+line divB 375,158 545,158 stroke=#334155 width=1
+text featB1 385,188 "• 10x Turbo speed" size=13 weight=bold anchor=start fill=#38bdf8
+text featB2 385,214 "• Unlimited storage" size=13 anchor=start fill=#f1f5f9
+text featB3 385,240 "• 24/7 Priority support" size=13 anchor=start fill=#f1f5f9
+
+# Entrances
+fade cardA,titleA,priceA,divA,featA1,featA2,featA3 0.3s..0.7s
+move cardA,titleA,priceA,divA,featA1,featA2,featA3 0.3s..0.7s from=0,25 ease=out
+sfx 0.4s pop
+
+fade cardB,badgeB,badgeTxt,titleB,priceB,divB,featB1,featB2,featB3 0.7s..1.1s
+move cardB,badgeB,badgeTxt,titleB,priceB,divB,featB1,featB2,featB3 0.7s..1.1s from=0,25 ease=out
+sfx 0.8s whoosh
+
+# Plan B Highlight & Pulse
+fade glowB 2.2s..2.5s 0.8
+pulse glowB 2.2s..7.2s period=1 min=0.15
+scale cardB,badgeB,badgeTxt,titleB,priceB,divB,featB1,featB2,featB3 2.2s..2.6s 1..1.04 ease=back
+sfx 2.2s chime
+
+# Voiceover
+say 0.8s "Plan A covers the basics."
+say +0.4s "Plan B delivers ten times the performance and unlimited scale, making it the clear winner."
+```

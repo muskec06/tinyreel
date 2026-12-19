@@ -1,0 +1,15 @@
+reel 640x360 8s bg=#0e1726 poster=4 audio=speech sub=words
+text title 48,61 "Python in three lines" size=29 weight=700 fill=#f3f7ff
+rect editor 48,85 544x151 r=14 fill=#172742 stroke=#314766 width=1
+code numbers 68,125 "1\n2\n3" size=23 lh=1.5 fill=#8498b8
+code first 110,125 "apples = 3" size=23 fill=#a6e3fa
+code second 110,159.5 "pears = 2" size=23 fill=#a6e3fa
+code third 110,194 "print(apples + pears)" size=23 fill=#b4f0bb
+type first 0.3s..1.2s cursor
+type second 1.3s..2.2s cursor
+type third 2.3s..3.8s cursor
+rect output 48,249 544x53 r=12 fill=#173632
+text label 68,282 "OUTPUT" size=16 weight=700 font=mono fill=#a1d8c4
+text result 162,284 "5" size=25 weight=700 font=mono fill=#e1fff0
+fade output,label,result 4s..4.25s
+say 4.2s "Three apples plus two pears makes five, so Python prints five."

@@ -1,0 +1,58 @@
+```reel
+reel 640x360 6s bg=#090d16 poster=2 sub=words
+
+# Login Card
+rect card 200,80 240x200 r=14 fill=#111827 stroke=#1f2937 width=1
+circle avatar 320,115 16 fill=#1f293b
+icon avatar_ic 320,115 user size=18 stroke=#94a3b8
+
+# Form fields
+rect field1 224,142 192x30 r=6 fill=#1e293b stroke=#334155 width=1
+text val1 234,161 "alex@acme.co" size=11 fill=#e2e8f0
+
+rect field2 224,180 192x30 r=6 fill=#1e293b stroke=#334155 width=1
+text val2 234,200 "••••••••••••" size=12 fill=#94a3b8
+
+# Login Button
+rect btn 224,222 192x36 r=8 fill=#3b82f6
+text btn_txt 320,244 "Log In" size=13 weight=bold fill=#ffffff anchor=middle
+
+# Ripple & Tap Cursor
+circle ripple 320,240 10 fill=#93c5fd op=0
+circle cursor 345,290 10 fill=#ffffff op=0 stroke=#60a5fa width=2
+
+# Toast Notification (Top)
+rect toast 200,22 240x42 r=10 fill=#1e293b stroke=#10b981 width=1.5 op=0
+icon toast_ic 222,43 check size=18 stroke=#10b981 op=0
+text toast_title 238,38 "Welcome back!" size=12 weight=bold fill=#ffffff op=0
+text toast_sub 238,52 "Authenticated successfully" size=10 fill=#94a3b8 op=0
+
+# Card Entrance
+fade card,avatar,avatar_ic,field1,val1,field2,val2,btn,btn_txt 0s..0.5s 0..1
+move card,avatar,avatar_ic,field1,val1,field2,val2,btn,btn_txt 0s..0.5s from=0,25 ease=out
+
+# Cursor Arrives and Taps
+fade cursor 0.6s..0.9s 0..1
+move cursor 0.6s..1.2s from=20,30 to=0,0 ease=out
+scale cursor 1.2s..1.35s 1..0.85 ease=in
+scale cursor 1.35s..1.5s 0.85..1 ease=out
+fade cursor 1.6s..1.9s 1..0
+
+# Button Tap & Ripple
+scale btn 1.3s..1.4s 1..0.96 ease=in
+scale btn 1.4s..1.55s 0.96..1 ease=out
+color btn 1.35s..1.7s #3b82f6>#10b981
+fade ripple 1.35s 0.6
+scale ripple 1.35s..1.9s 0.2..4 ease=out
+fade ripple 1.5s..1.9s 0.6..0
+sfx 1.35s click
+
+# Toast Notification Appears
+fade toast,toast_ic,toast_title,toast_sub 1.9s..2.3s 0..1
+move toast,toast_ic,toast_title,toast_sub 1.9s..2.4s from=0,-20 ease=back
+sfx 2.0s success
+
+# Voice
+say 0.4s "A single tap triggers seamless authentication."
+say +0.4s "Instant feedback welcomes your users right back."
+```

@@ -1,0 +1,30 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=dark,words
+
+rect card 120,70 400x170 r=16 fill=#1d2b4a
+text title 320,105 "Sign in" size=22 anchor=middle fill=#e5edff in=card
+rect btn 260,160 120x44 r=22 fill=#4f8cff in=card
+text btnLabel 320,182 "Login" size=16 anchor=middle fill=#ffffff in=btn
+
+circle ripple 320,182 r=36 fill=#ffffff op=0.18
+circle tap 320,182 r=10 fill=#ffffff op=0.85
+
+rect toast 170,260 300x50 r=14 fill=#16a34a op=0
+icon check 200,285 size=22 stroke=#ffffff in=toast
+text toastText 228,285 "Welcome back" size=18 anchor=start fill=#ffffff in=toast
+
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20 to=0,0 ease=out
+
+scale tap 1s..1.2s 0..1 ease=out
+hide tap 1.35s
+
+scale ripple 1s..1.9s 0..1 ease=out
+hide ripple 2.1s
+
+move toast 2s..2.5s from=0,20 to=0,0 ease=out
+fade toast 2s..2.5s
+type toastText 2.3s..3.1s cursor
+
+sfx 1s click
+sfx 2s success
+say 2.5s "Welcome back." voice=en-us rate=150 nosub

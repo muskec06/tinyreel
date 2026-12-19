@@ -1,0 +1,5 @@
+reel 640x360 4s bg=#0e1726 poster=2 audio=music
+path check 320,180 "M-60 0 L-15 45 L60 -45" stroke=#4ade80 width=12 cap=round join=round
+notes 0s C4,E4,G4,C5,E5,G5,B5,C6 0.35 wave=bell vol=0.85
+draw check 2.8s..3.8s ease=inout
+sfx 3.7s success vol=0.7

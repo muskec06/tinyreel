@@ -1,0 +1,23 @@
+reel 640x360 5s bg=#0e1726 poster=3
+rect card 170,46 300x248 r=22 fill=#17243a stroke=#31415b width=1
+circle badge 320,96 22 fill=#253650
+icon account 320,96 user size=23 stroke=#a9bdff
+text title 320,148 "Sign in" size=26 weight=700 anchor=middle fill=#f4f7ff
+text hint 320,174 "Continue to your account" size=14 anchor=middle fill=#aab9d0
+rect button 222,194 196x48 r=14 fill=#a9bdff
+text label 320,225 "Log in" size=17 weight=700 anchor=middle fill=#14213b
+circle ripple 320,218 54 fill=none stroke=#a9bdff width=3
+scale ripple 1.35s..2.05s 0.12..1.65 ease=out
+fade ripple 1.35s..2.05s 0.95..0
+circle tap 320,218 7 fill=#fff
+fade tap 1.24s..1.35s 0..0.9
+fade tap 1.35s..1.56s 0.9..0
+color button 1.35s #a9bdff>#849fee
+color button 1.45s..1.7s #849fee>#a9bdff
+sfx 1.35s click vol=0.35
+rect toast 202,256 236x48 r=14 fill=#1b3836 stroke=#43756b width=1
+icon checkmark 230,280 check size=19 stroke=#9cf5cb
+text message 251,286 "Welcome back" size=17 weight=700 fill=#e8fff4
+fade toast,checkmark,message 1.95s..2.24s 0..1
+move toast,checkmark,message 1.95s..2.24s from=0,12 ease=out
+sfx 2.03s chime vol=0.42

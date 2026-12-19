@@ -1,0 +1,30 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+icon user 90,180 user size=48 stroke=#9ec5ff
+icon server 320,180 server size=48 stroke=#7ee0c0
+icon database 550,180 database size=48 stroke=#ffd166
+line l1 130,180 290,180 stroke=#33456b width=3 cap=round
+line l2 350,180 510,180 stroke=#33456b width=3 cap=round
+circle req 90,180 r=8 fill=#9ec5ff
+text lu 90,235 "User" size=14 anchor=middle fill=#9ec5ff
+text ls 320,235 "Server" size=14 anchor=middle fill=#7ee0c0
+text ld 550,235 "Database" size=14 anchor=middle fill=#ffd166
+fade user,server,database 0s..0.8s stagger=0.2
+fade lu,ls,ld 0.3s..1.0s stagger=0.2
+draw l1 0.5s..1.2s
+draw l2 1.2s..1.8s
+scale req 1.5s..1.8s 0..1 ease=back
+move req 1.8s..3.0s from=0,0 to=230,0 ease=inout
+move req 3.2s..4.4s from=230,0 to=460,0 ease=inout
+color req 4.6s #9ec5ff>#7ee0c0
+move req 5.5s..7.0s from=460,0 to=0,0 ease=inout
+pulse server 3.0s..3.3s period=0.15 min=0.2
+pulse database 4.4s..4.7s period=0.15 min=0.2
+pulse user 7.0s..7.3s period=0.15 min=0.2
+sfx 1.8s pop
+sfx 3.2s pop
+sfx 5.5s whoosh
+sfx 7.0s success
+say 0.8s "A user sends a request."
+say 2.8s "The server receives it."
+say 4.0s "It queries the database."
+say 5.6s "The response returns."

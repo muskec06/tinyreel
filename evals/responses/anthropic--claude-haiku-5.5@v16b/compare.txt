@@ -1,0 +1,29 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+rect a 60,90 220x180 r=12 fill=#1d2b4a
+rect b 360,90 220x180 r=12 fill=#1d2b4a
+rect hl 352,82 236x196 r=16 fill=none stroke=#38bdf8 width=3
+
+text ta 170,130 "Plan A" size=22 weight=bold anchor=middle fill=#e6edf5
+text a1 170,180 "Lower upfront cost" size=14 anchor=middle fill=#8aa0b8
+text a2 170,210 "Manual setup" size=14 anchor=middle fill=#8aa0b8
+text a3 170,240 "Higher yearly fees" size=14 anchor=middle fill=#8aa0b8
+
+text tb 470,130 "Plan B" size=22 weight=bold anchor=middle fill=#38bdf8
+text b1 470,180 "Automated setup" size=14 anchor=middle fill=#e6edf5
+text b2 470,210 "Lower yearly fees" size=14 anchor=middle fill=#e6edf5
+text b3 470,240 "Scales with your team" size=14 anchor=middle fill=#e6edf5
+
+move a,b 0s..0.8s from=0,20
+fade a,b 0s..0.5s
+fade ta,a1,a2,a3,tb,b1,b2,b3 0.3s..1.3s stagger=0.1
+
+fade hl 2s..2.6s
+pulse hl 3s..10s period=1 min=0.3
+
+say 0.5s "Here are two plans, side by side."
+say +0.3s "Plan A is cheaper up front."
+say +0.3s "Plan B is the one I recommend."
+say +0.3s "It lowers yearly fees and scales with your team."
+```

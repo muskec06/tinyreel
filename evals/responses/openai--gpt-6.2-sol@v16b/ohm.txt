@@ -1,0 +1,57 @@
+reel 640x360 14s bg=#0e1726 poster=7 sub=words audio=speech
+text title 40,49 "Ohm’s law" size=32 weight=bold fill=#f1f5ff
+text formula 40,97 "V = I × R" size=34 weight=bold fill=#7de5ff
+text volts 42,145 "V  Voltage · volts" size=17 fill=#ffd47a
+text amps 42,177 "I   Current · amperes" size=17 fill=#7de5ff
+text ohms 42,209 "R  Resistance · ohms" size=17 fill=#ffac91
+fade volts 0.5s..1s
+fade amps 3s..3.5s
+fade ohms 6s..6.5s
+path upper "M364 163 L364 111 L551 111 L551 137" fill=none stroke=#8094ad width=4 join=round
+path lower "M551 211 L551 237 L364 237 L364 183" fill=none stroke=#8094ad width=4 join=round
+line positive 346,163 382,163 stroke=#ffd47a width=4 cap=round
+line negative 354,183 374,183 stroke=#ffd47a width=4 cap=round
+text plus 337,168 "+" size=18 anchor=end fill=#ffd47a
+text minus 337,189 "−" size=18 anchor=end fill=#ffd47a
+text battery 364,270 "Battery" size=16 anchor=middle fill=#ffd47a
+path resistor "M551 137 L551 145 L541 151 L561 159 L541 167 L561 175 L541 183 L561 191 L551 199 L551 211" fill=none stroke=#ffac91 width=4 join=round
+text load 551,270 "Resistor" size=16 anchor=middle fill=#ffac91
+text wire 455,88 "Wire" size=15 anchor=middle fill=#bbcbe0
+circle a 368,111 4 fill=#7de5ff
+circle b 368,111 4 fill=#7de5ff
+circle c 368,111 4 fill=#7de5ff
+circle d 368,111 4 fill=#7de5ff
+circle e 547,237 4 fill=#7de5ff
+circle f 547,237 4 fill=#7de5ff
+circle g 547,237 4 fill=#7de5ff
+circle h 547,237 4 fill=#7de5ff
+move a 3s..7s from=0,0 to=179,0 ease=linear
+move b 4.7s..8.7s from=0,0 to=179,0 ease=linear
+move c 6.4s..10.4s from=0,0 to=179,0 ease=linear
+move d 8.1s..12.1s from=0,0 to=179,0 ease=linear
+move e 3.8s..7.8s from=0,0 to=-179,0 ease=linear
+move f 5.5s..9.5s from=0,0 to=-179,0 ease=linear
+move g 7.2s..11.2s from=0,0 to=-179,0 ease=linear
+move h 8.9s..12.9s from=0,0 to=-179,0 ease=linear
+fade a 3s..3.2s
+fade b 4.7s..4.9s
+fade c 6.4s..6.6s
+fade d 8.1s..8.3s
+fade e 3.8s..4s
+fade f 5.5s..5.7s
+fade g 7.2s..7.4s
+fade h 8.9s..9.1s
+hide a 7s
+hide b 8.7s
+hide c 10.4s
+hide d 12.1s
+hide e 7.8s
+hide f 9.5s
+hide g 11.2s
+hide h 12.9s
+text example 42,267 "6 V = 2 A × 3 Ω" size=23 weight=bold fill=#f1f5ff
+fade example 10.1s..10.6s
+say 0.5s "The battery supplies voltage."
+say 2.9s "The dots show current flowing around the loop."
+say 6.3s "Across the resistor, voltage equals current times resistance."
+say 10.1s "Six volts across three ohms gives two amps."

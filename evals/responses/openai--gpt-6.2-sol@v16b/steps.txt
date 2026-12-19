@@ -1,0 +1,27 @@
+reel 640x360 6s bg=#0e1726 poster=5
+text title 28,68 "Get started" size=36 weight=700 fill=#f8fafc
+text intro 30,100 "Three simple steps" size=17 fill=#b8c6dc
+rect first 28,132 184x164 r=16 fill=#1d2b4a
+circle badge1 57,163 16 fill=#a5eddb in=first
+text num1 57,169 "1" size=17 weight=700 anchor=middle fill=#0e1726 in=first
+text title1 44,211 "Create account" size=18 weight=700 fill=#f8fafc in=first
+text desc1 44,240 "Sign up with email." size=14 fill=#c0cde2 in=first
+rect second 228,132 184x164 r=16 fill=#1d2b4a
+circle badge2 257,163 16 fill=#a5eddb in=second
+text num2 257,169 "2" size=17 weight=700 anchor=middle fill=#0e1726 in=second
+text title2 244,211 "Set up profile" size=18 weight=700 fill=#f8fafc in=second
+text desc2 244,240 "Add a name and photo." size=14 fill=#c0cde2 in=second
+rect third 428,132 184x164 r=16 fill=#1d2b4a
+circle badge3 457,163 16 fill=#a5eddb in=third
+text num3 457,169 "3" size=17 weight=700 anchor=middle fill=#0e1726 in=third
+text title3 444,211 "Take a tour" size=18 weight=700 fill=#f8fafc in=third
+text desc3 444,240 "See where things are." size=14 fill=#c0cde2 in=third
+fade first 0.4s..0.8s
+move first 0.4s..0.85s from=0,18 ease=out
+fade second 1.8s..2.2s
+move second 1.8s..2.25s from=0,18 ease=out
+fade third 3.2s..3.6s
+move third 3.2s..3.65s from=0,18 ease=out
+sfx 0.75s pop vol=0.22
+sfx 2.15s pop vol=0.22
+sfx 3.55s pop vol=0.22

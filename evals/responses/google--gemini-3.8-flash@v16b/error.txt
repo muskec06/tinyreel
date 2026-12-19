@@ -1,0 +1,32 @@
+```reel
+reel 640x360 4s bg=#0b0f17 poster=1.5
+
+rect card 170,85 300x150 r=12 fill=#111827 stroke=#1f2937 width=2
+text label 190,114 "Password" size=12 weight=bold fill=#94a3b8 in=card
+
+rect input 190,126 260x44 r=8 fill=#1e293b stroke=#334155 width=1.5 in=card
+text dots 206,154 "••••••••••••" size=16 fill=#f8fafc in=card
+
+icon err_icon 428,148 x size=18 stroke=#ef4444 width=2 in=card
+text err_msg 192,192 "Incorrect password. Try again." size=12 weight=bold fill=#ef4444 in=card
+
+fade card 0s..0.4s
+move card 0s..0.5s from=0,20 ease=out
+
+fade err_icon,err_msg 0s 0
+
+fade err_icon,err_msg 1s..1.15s 0..1
+color input 1s..1.2s #1e293b>#2a1215
+color input 1s..1.2s #334155>#ef4444 prop=stroke
+color card 1s..1.2s #1f2937>#7f1d1d prop=stroke
+
+move card 1s..1.08s to=-10,0
+move card 1.08s..1.16s to=10,0
+move card 1.16s..1.24s to=-8,0
+move card 1.24s..1.32s to=6,0
+move card 1.32s..1.38s to=-3,0
+move card 1.38s..1.44s to=0,0
+
+sfx 1s error
+say 1.2s "Check your password."
+```

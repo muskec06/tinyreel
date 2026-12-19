@@ -1,0 +1,51 @@
+```reel
+reel 640x360 7s bg=#0c1017 poster=1
+
+# Housing and mount
+rect pole 232,280 16x80 fill=#181d26 r=4
+rect body 180,35 120x250 r=24 fill=#141820 stroke=#222836 width=3
+
+# Dark unlit lenses
+circle r_bg 240,85 26 fill=#2e1010
+circle y_bg 240,160 26 fill=#2e260e
+circle g_bg 240,235 26 fill=#0c2415
+
+# Glows
+circle r_glow 240,85 40 fill=#ff3b30 op=0.2
+circle y_glow 240,160 40 fill=#ffcc00 op=0.2
+circle g_glow 240,235 40 fill=#34c759 op=0.2
+
+# Active lit lenses
+circle r_lit 240,85 26 fill=#ff3b30
+circle y_lit 240,160 26 fill=#ffcc00
+circle g_lit 240,235 26 fill=#34c759
+
+# Glass highlights
+circle r_glint 232,77 6 fill=#ffffff op=0.35
+circle y_glint 232,152 6 fill=#ffffff op=0.35
+circle g_glint 232,227 6 fill=#ffffff op=0.35
+
+# State labels
+text txt_red 340,94 "STOP" size=28 weight=bold fill=#ff3b30 anchor=start
+text txt_yel 340,169 "WAIT" size=28 weight=bold fill=#ffcc00 anchor=start
+text txt_grn 340,244 "GO" size=28 weight=bold fill=#34c759 anchor=start
+
+# Entrance
+fade body,pole,r_bg,y_bg,g_bg 0s..0.4s
+move body,pole,r_bg,y_bg,g_bg 0s..0.4s from=0,20
+
+# Red light (0.5s - 2.5s)
+sfx 0.5s click
+show r_lit,r_glow,r_glint,txt_red 0.5s
+hide r_lit,r_glow,r_glint,txt_red 2.5s
+
+# Yellow light (2.5s - 4.5s)
+sfx 2.5s click
+show y_lit,y_glow,y_glint,txt_yel 2.5s
+hide y_lit,y_glow,y_glint,txt_yel 4.5s
+
+# Green light (4.5s - 6.5s)
+sfx 4.5s click
+show g_lit,g_glow,g_glint,txt_grn 4.5s
+hide g_lit,g_glow,g_glint,txt_grn 6.5s
+```

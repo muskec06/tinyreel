@@ -1,0 +1,42 @@
+```
+reel 640x360 15s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+text title 320,38 "Ohm's law" size=24 weight=bold anchor=middle fill=#ffffff
+fade title 0s..0.6s
+
+text eq 320,80 "V = I × R" size=30 anchor=middle fill=#ffd166
+fade eq 5.5s..6.5s
+
+line w1 120,110 120,168 stroke=#cfd8e3 width=3
+line w2 120,180 120,260 stroke=#cfd8e3 width=3
+line w3 120,110 520,110 stroke=#cfd8e3 width=3
+line w4 520,110 520,160 stroke=#cfd8e3 width=3
+line w5 520,210 520,260 stroke=#cfd8e3 width=3
+line w6 520,260 120,260 stroke=#cfd8e3 width=3
+line bplus 104,168 136,168 stroke=#ffd166 width=4
+line bminus 112,180 128,180 stroke=#ffd166 width=3
+rect res 504,160 32x50 r=4 fill=#1d2b4a stroke=#7dd3fc width=3
+text rlab 520,190 "R" size=18 anchor=middle fill=#7dd3fc
+text blab 78,178 "V" size=18 anchor=middle fill=#ffd166
+text ilab 320,142 "current I" size=16 anchor=middle fill=#cfd8e3
+
+fade w1,w2,w3,w4,w5,w6,bplus,bminus,res 0.5s..1.2s stagger=0.1
+
+circle t1 150,110 5 fill=#ffd166
+circle t2 150,110 5 fill=#ffd166
+circle t3 150,110 5 fill=#ffd166
+circle b1 490,260 5 fill=#ffd166
+circle b2 490,260 5 fill=#ffd166
+
+fade t1,t2,t3,b1,b2 1.2s..1.5s
+move t1 1.5s..4.5s from=0,0 to=350,0
+move t2 2.5s..5.5s from=0,0 to=350,0
+move t3 3.5s..6.5s from=0,0 to=350,0
+move b1 3.5s..6.5s from=0,0 to=-350,0
+move b2 4.5s..7.5s from=0,0 to=-350,0
+
+say 0.5s "Ohm's law links three things: voltage, current, and resistance."
+say +0.3s "The battery pushes charge around the loop. That push is voltage, V."
+say +0.3s "The resistor slows the flow. More resistance means less current."
+say +0.3s "Multiply current I by resistance R, and you get voltage V."
+```

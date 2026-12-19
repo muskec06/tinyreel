@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#0e1726 poster=3
+
+text title 320,45 "Onboarding" size=28 weight=bold anchor=middle fill=#fff
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10 ease=out
+
+rect c1 40,100 160x160 r=16 fill=#1d2b4a stroke=#3a5a8a width=2
+circle n1 80,140 22 fill=#4f8cff in=c1
+text num1 80,147 "1" size=22 weight=bold anchor=middle fill=#fff in=c1
+text t1 120,190 "Welcome" size=18 weight=bold anchor=middle fill=#fff in=c1
+text s1 120,215 "Create account" size=13 anchor=middle fill=#9fb3d1 in=c1
+fade c1 0.8s..1.1s
+move c1 0.8s..1.2s from=0,20 ease=out
+sfx 0.8s pop
+
+rect c2 240,100 160x160 r=16 fill=#1d2b4a stroke=#3a5a8a width=2
+circle n2 280,140 22 fill=#4f8cff in=c2
+text num2 280,147 "2" size=22 weight=bold anchor=middle fill=#fff in=c2
+text t2 320,190 "Preferences" size=18 weight=bold anchor=middle fill=#fff in=c2
+text s2 320,215 "Set your defaults" size=13 anchor=middle fill=#9fb3d1 in=c2
+fade c2 1.6s..1.9s
+move c2 1.6s..2.0s from=0,20 ease=out
+sfx 1.6s pop
+
+rect c3 440,100 160x160 r=16 fill=#1d2b4a stroke=#3a5a8a width=2
+circle n3 480,140 22 fill=#4f8cff in=c3
+text num3 480,147 "3" size=22 weight=bold anchor=middle fill=#fff in=c3
+text t3 520,190 "Launch" size=18 weight=bold anchor=middle fill=#fff in=c3
+text s3 520,215 "Start exploring" size=13 anchor=middle fill=#9fb3d1 in=c3
+fade c3 2.4s..2.7s
+move c3 2.4s..2.8s from=0,20 ease=out
+sfx 2.4s pop

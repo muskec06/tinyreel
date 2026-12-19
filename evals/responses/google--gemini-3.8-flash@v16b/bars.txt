@@ -1,0 +1,30 @@
+```reel
+reel 640x360 6.5s bg=#0f172a poster=3 sub=words
+
+rect card 100,35 440,265 r=16 fill=#1e293b stroke=#334155 width=1
+text title 320,68 "Monthly Performance" size=18 weight=bold anchor=middle fill=#f8fafc
+
+chart c 145,100 350x165 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+scale c-1 0.5s..1.0s 0..1 axis=y ease=out
+sfx 0.5s pop vol=0.5
+
+scale c-2 1.0s..1.5s 0..1 axis=y ease=out
+sfx 1.0s pop vol=0.5
+
+scale c-3 1.5s..2.0s 0..1 axis=y ease=out
+sfx 1.5s pop vol=0.5
+
+scale c-4 2.0s..2.5s 0..1 axis=y ease=out
+sfx 2.0s pop vol=0.6
+
+say 0.4s "Tracking our output across the last four months."
+
+color c-4 3.1s..3.5s #38bdf8>#4ade80
+text badge 440,88 "Top: 24" size=14 weight=bold anchor=middle fill=#4ade80
+fade badge 3.1s..3.4s
+scale badge 3.1s..3.5s 0..1 ease=back
+sfx 3.1s chime vol=0.7
+
+say +0.6s "April was our strongest month yet!"
+```

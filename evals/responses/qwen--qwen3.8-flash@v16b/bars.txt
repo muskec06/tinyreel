@@ -1,0 +1,42 @@
+reel 640x360 8s bg=#0e1726 poster=4.5 sub=words audio=speech
+text title 320,34 "Monthly values" size=22 anchor=middle fill=#e2e8f0
+line axis 100,260 540,260 stroke=#334155 width=2
+rect bar1 140,170 60x90 r=6 fill=#3b82f6
+rect bar2 240,125 60x135 r=6 fill=#3b82f6
+rect bar3 340,192 60x68 r=6 fill=#3b82f6
+rect bar4 440,80 60x180 r=6 fill=#3b82f6
+text m1 170,276 "Jan" size=14 anchor=middle fill=#94a3b8
+text m2 270,276 "Feb" size=14 anchor=middle fill=#94a3b8
+text m3 370,276 "Mar" size=14 anchor=middle fill=#94a3b8
+text m4 470,276 "Apr" size=14 anchor=middle fill=#94a3b8
+text v1 170,158 "12" size=16 anchor=middle fill=#cbd5e1
+text v2 270,113 "18" size=16 anchor=middle fill=#cbd5e1
+text v3 370,180 "9" size=16 anchor=middle fill=#cbd5e1
+text v4 470,68 "24" size=16 anchor=middle fill=#cbd5e1
+text best 470,48 "Best: April" size=18 anchor=middle fill=#22c55e
+fade title 0.2s..0.7s
+fade axis 0.3s..0.8s
+fade m1,m2,m3,m4 0.6s..1.0s stagger=0.2
+scale bar1 1.0s..1.6s 0..1 axis=y origin=170,260 ease=out
+scale bar2 1.7s..2.3s 0..1 axis=y origin=270,260 ease=out
+scale bar3 2.4s..3.0s 0..1 axis=y origin=370,260 ease=out
+scale bar4 3.1s..3.8s 0..1 axis=y origin=470,260 ease=out
+fade v1 1.5s..1.8s
+fade v2 2.2s..2.5s
+fade v3 2.9s..3.2s
+fade v4 3.6s..3.9s
+color bar4 3.9s..4.3s #3b82f6>#22c55e
+fade best 4.1s..4.5s
+move best 4.1s..4.6s from=0,10
+pulse best 4.6s..6.0s period=0.8 min=0.55
+say 0.8s "Four months."
+say 1.3s "Twelve."
+say 1.8s "Eighteen."
+say 2.3s "Nine."
+say 2.8s "Twenty-four."
+say 4.1s "April is the best month."
+sfx 1.0s pop
+sfx 1.7s pop
+sfx 2.4s pop
+sfx 3.1s pop
+sfx 4.1s success

@@ -1,0 +1,20 @@
+```reel
+reel 640x360 4s bg=#0b1120 audio=music
+
+circle glow 320,145 110 fill=#10b981 op=0.08
+circle disc 320,145 52 fill=#064e3b
+circle ring 320,145 52 fill=none stroke=#10b981 width=4
+path check "M298 145 L313 160 L344 129" fill=none stroke=#34d399 width=6 cap=round join=round
+
+text label 320,235 "Complete" size=24 weight=bold fill=#f1f5f9 anchor=middle
+
+scale glow,disc,ring 1.3s..1.7s 0..1 ease=back
+fade glow 1.3s..1.7s
+draw check 1.5s..2.2s ease=out
+fade label 1.8s..2.3s
+move label 1.8s..2.3s from=0,15
+
+notes 0.2s C4,E4,G4,B4,D5 0.2 wave=bell
+tone 1.3s C5+E5+G5 1.8 wave=bell
+sfx 1.5s success
+```

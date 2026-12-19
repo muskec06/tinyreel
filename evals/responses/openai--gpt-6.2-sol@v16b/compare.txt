@@ -1,0 +1,19 @@
+reel 640x360 11s bg=#101827 poster=7 sub=dark,words audio=speech
+text title 320,48 "Which plan fits the deadline?" size=27 weight=700 anchor=middle fill=#f8fafc
+rect card-a 44,80 264x170 r=16 fill=#1e293b stroke=#475569 width=2
+rect card-b 332,80 264x170 r=16 fill=#103b36 stroke=#457a70 width=2
+rect glow 332,80 264x170 r=16 fill=none stroke=#5eead4 width=4
+text name-a 68,119 "Plan A" size=22 weight=700 fill=#f8fafc
+text name-b 356,119 "Plan B" size=22 weight=700 fill=#f8fafc
+text days-a 68,174 "5 days" size=38 weight=700 fill=#f8fafc
+text days-b 356,174 "2 days" size=38 weight=700 fill=#99f6e4
+text cost-a 68,216 "Lower cost" size=19 fill=#cbd5e1
+text cost-b 356,216 "Higher cost" size=19 fill=#ccfbf1
+text verdict 320,291 "Pick B when speed matters most." size=21 weight=700 anchor=middle fill=#99f6e4
+fade title,card-a,card-b,name-a,name-b,days-a,days-b,cost-a,cost-b 0s..0.6s
+fade glow 3.9s..4.2s
+pulse glow 4.2s..11s period=1.4 min=0.3
+fade verdict 7.4s..8s
+move verdict 7.4s..8s from=0,12 ease=out
+say 0.7s "Plan A costs less, but takes five days."
+say 4.1s "Choose Plan B if the deadline is tight. It costs more, but finishes three days sooner."

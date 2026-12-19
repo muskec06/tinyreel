@@ -1,0 +1,26 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+
+text title 320,58 "Compare Plans" size=28 anchor=middle fill=#e6edf7
+rect a 80,110 200x140 r=12 fill=#1d2b4a stroke=#334155 width=2
+text aTitle 180,148 "Plan A" size=22 anchor=middle in=a fill=#e6edf7
+text a1 180,182 "Basics" size=16 anchor=middle in=a fill=#9fb0c8
+text a2 180,206 "Manual setup" size=16 anchor=middle in=a fill=#9fb0c8
+
+rect b 360,110 200x140 r=12 fill=#163a5f stroke=#6ad0ff width=3
+rect bglow 352,102 216x156 r=16 fill=none stroke=#6ad0ff width=4 op=0.75
+text bTitle 460,148 "Plan B" size=22 anchor=middle in=b fill=#ffffff
+text b1 460,182 "Automation" size=16 anchor=middle in=b fill=#cfe9ff
+text b2 460,206 "Priority support" size=16 anchor=middle in=b fill=#cfe9ff
+text b3 460,230 "Better value" size=16 anchor=middle in=b fill=#cfe9ff
+
+move title 0s..0.7s from=0,-20 ease=out
+fade title 0s..0.5s
+move a 0.2s..0.9s from=-30,0 ease=out
+fade a 0.2s..0.9s
+move b 0.5s..1.2s from=30,0 ease=out
+fade b 0.5s..1.2s
+fade bglow 1.2s..1.6s
+pulse bglow 1.6s..7.4s period=0.8 min=0.35
+
+say 0.8s "Plan A is the basic option."
+say +0.3s "Plan B is highlighted because it adds automation and support."

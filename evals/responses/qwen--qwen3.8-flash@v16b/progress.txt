@@ -1,0 +1,12 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=dark,words
+rect card 80,110 480x140 r=16 fill=#1d2b4a stroke=#2a3b5c width=2
+text status 320,145 "Uploading" size=26 anchor=middle fill=#ffffff
+line track 140,195 500,195 stroke=#2a3b5c width=16 cap=round
+line bar 140,195 500,195 stroke=#4f8cff width=16 cap=round
+text pct 320,228 "0%" size=18 anchor=middle fill=#a7c7ff
+fade card 0s..0.5s
+fade status 0s..0.5s
+fade track 0s..0.5s
+fade bar 0s..0.5s
+draw bar 0s..5s ease=linear
+count pct 0s..5s 0..100

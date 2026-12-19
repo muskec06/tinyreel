@@ -185,3 +185,9 @@ models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
   with `words` from 2 of 4 (Gemini, Qwen); all 8 compile, 6 clean.
 - Short briefs: 72 of 80 clean (Haiku 19, Gemini 16, GPT 19, Qwen 18; one Qwen answer hit the token cap), under the
   75 it had to reach (v16): back to v16's guide (D-118). None of the eight problems touch a trimmed line.
+
+## v16b (phase-135/01): the same guide again
+The v16 guide run a second time, same four models and settings, $0.39: 68 of 80 clean (Haiku 17, Gemini 16, GPT 19,
+Qwen 16) against 75 the first time. Temperature 0 does not make the providers repeat themselves: one guide spans 68–75.
+v18 (72) is inside that span, so the guide is v18, with `words` and stacked bars (D-119). From now on a guide change
+is kept when it is at or above the lower run of the guide it replaces (68 for v16).

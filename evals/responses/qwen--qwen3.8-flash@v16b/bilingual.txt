@@ -1,0 +1,14 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=words langs=tr,de
+rect card 110,95 420x150 r=18 fill=#1d2b4a stroke=#3b82f6 width=2
+text en 320,135 "Hello!" size=38 anchor=middle in=card
+text tr 320,180 "Merhaba!" size=26 anchor=middle in=card
+text de 320,218 "Hallo!" size=26 anchor=middle in=card
+fade card 0s..0.7s
+move card 0s..0.7s from=0,40 to=0,0 ease=out
+fade en 0.7s..1.1s
+fade tr 2.0s..2.4s
+fade de 3.2s..3.6s
+say 1.0s "Hello!" voice=en-us tr="Merhaba!" de="Hallo!"
+sfx 1.0s chime
+sfx 2.0s pop
+sfx 3.2s pop

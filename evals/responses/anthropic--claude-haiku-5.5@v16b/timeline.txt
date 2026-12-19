@@ -1,0 +1,29 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 audio=small
+line axis 80,180 560,180 stroke=#3a4a6b width=3
+draw axis 0s..1s
+
+circle d1 120,180 10 fill=#4fc3f7
+scale d1 0.5s..0.9s 0..1 ease=back
+text y1 120,140 "2020" size=22 weight=bold anchor=middle fill=#ffffff
+fade y1 0.5s..0.9s
+text l1 120,220 "Founded" size=16 anchor=middle fill=#cfd8e3
+fade l1 0.8s..1.2s
+sfx 0.5s pop
+
+circle d2 320,180 10 fill=#4fc3f7
+scale d2 2.5s..2.9s 0..1 ease=back
+text y2 320,140 "2022" size=22 weight=bold anchor=middle fill=#ffffff
+fade y2 2.5s..2.9s
+text l2 320,220 "First release" size=16 anchor=middle fill=#cfd8e3
+fade l2 2.8s..3.2s
+sfx 2.5s pop
+
+circle d3 520,180 10 fill=#4fc3f7
+scale d3 4.5s..4.9s 0..1 ease=back
+text y3 520,140 "2024" size=22 weight=bold anchor=middle fill=#ffffff
+fade y3 4.5s..4.9s
+text l3 520,220 "Going global" size=16 anchor=middle fill=#cfd8e3
+fade l3 4.8s..5.2s
+sfx 4.5s pop
+```

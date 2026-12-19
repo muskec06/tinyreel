@@ -1,0 +1,31 @@
+```
+reel 640x360 8s bg=#0e1726 audio=speech
+
+rect c1 40,90 170x160 r=12 fill=#1d2b4a
+circle n1 125,130 18 fill=#4da3ff in=c1
+text k1 125,137 "1" size=20 weight=bold anchor=middle fill=#0e1726 in=c1
+text h1 125,190 "Sign up" size=18 weight=bold anchor=middle in=c1
+text s1 125,222 "Create your account" size=12 anchor=middle fill=#9fb3d1 in=c1
+fade c1 0.5s..1s
+move c1 0.5s..1.3s from=0,30 ease=back
+
+rect c2 235,90 170x160 r=12 fill=#1d2b4a
+circle n2 320,130 18 fill=#4da3ff in=c2
+text k2 320,137 "2" size=20 weight=bold anchor=middle fill=#0e1726 in=c2
+text h2 320,190 "Pick a plan" size=18 weight=bold anchor=middle in=c2
+text s2 320,222 "Choose what fits" size=12 anchor=middle fill=#9fb3d1 in=c2
+fade c2 3s..3.5s
+move c2 3s..3.8s from=0,30 ease=back
+
+rect c3 430,90 170x160 r=12 fill=#1d2b4a
+circle n3 515,130 18 fill=#4da3ff in=c3
+text k3 515,137 "3" size=20 weight=bold anchor=middle fill=#0e1726 in=c3
+text h3 515,190 "Invite team" size=18 weight=bold anchor=middle in=c3
+text s3 515,222 "Bring your people" size=12 anchor=middle fill=#9fb3d1 in=c3
+fade c3 5.5s..6s
+move c3 5.5s..6.3s from=0,30 ease=back
+
+say 0.5s "Step one: sign up for an account."
+say 3s "Step two: pick a plan that fits."
+say 5.5s "Step three: invite your team."
+```

@@ -1,0 +1,27 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=2 sub=words
+
+rect card 100,65 440x210 r=16 fill=#111827 stroke=#1f2937 width=1.5
+icon cloud_ico 320,115 cloud size=36 stroke=#38bdf8 width=2.5
+
+text label 130,175 "Uploading..." size=15 weight=bold fill=#f1f5f9
+text pct 510,175 "0%" size=15 weight=bold anchor=end fill=#38bdf8 font=mono
+
+rect track 130,190 380x10 r=5 fill=#1e293b
+rect bar 130,190 380x10 r=5 fill=#38bdf8
+
+text file_info 320,232 "backup_data_bundle.zip" size=12 fill=#64748b anchor=middle font=mono
+
+fade card,cloud_ico,label,pct,track,file_info 0s..0.5s
+move card,cloud_ico,label,pct,track,file_info 0s..0.6s from=0,16 ease=out
+
+say 0.4s "Uploading your files to the cloud."
+
+scale bar 0.8s..5.8s 0..1 axis=x origin=130,195 ease=linear
+count pct 0.8s..5.8s 0..100 ease=linear
+
+color bar 5.8s #38bdf8>#22c55e
+color cloud_ico 5.8s #38bdf8>#22c55e prop=stroke
+color pct 5.8s #38bdf8>#22c55e
+sfx 5.8s success
+```

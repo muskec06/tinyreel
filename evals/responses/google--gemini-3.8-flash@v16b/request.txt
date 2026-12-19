@@ -1,0 +1,73 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=4 sub=words
+
+text title 320,40 "Client - Server - Database Flow" size=18 weight=700 fill=#f8fafc anchor=middle
+fade title 0.2s..0.6s
+move title 0.2s..0.6s from=0,-15
+
+rect card-user 70,105 100x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon ic-user 120,148 user size=38 stroke=#38bdf8 width=2.5
+text lbl-user 120,192 "Client" size=13 weight=600 anchor=middle fill=#94a3b8
+
+rect card-server 270,105 100x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon ic-server 320,148 server size=38 stroke=#818cf8 width=2.5
+text lbl-server 320,192 "Server" size=13 weight=600 anchor=middle fill=#94a3b8
+
+rect card-db 470,105 100x110 r=16 fill=#1e293b stroke=#334155 width=2
+icon ic-db 520,148 database size=38 stroke=#34d399 width=2.5
+text lbl-db 520,192 "Database" size=13 weight=600 anchor=middle fill=#94a3b8
+
+line req-line-1 170,138 270,138 stroke=#38bdf8 width=2 dash=4,4 op=0.35
+line req-line-2 370,138 470,138 stroke=#38bdf8 width=2 dash=4,4 op=0.35
+line res-line-1 270,178 170,178 stroke=#34d399 width=2 dash=4,4 op=0.35
+line res-line-2 470,178 370,178 stroke=#34d399 width=2 dash=4,4 op=0.35
+
+scale card-user,card-server,card-db 0s..0.5s 0..1 ease=back
+fade card-user,card-server,card-db 0s..0.4s
+fade ic-user,lbl-user,ic-server,lbl-server,ic-db,lbl-db 0.2s..0.5s
+draw req-line-1,req-line-2,res-line-1,res-line-2 0.4s..0.9s
+
+text tag-req 320,118 "Request" size=11 weight=600 fill=#38bdf8 anchor=middle
+fade tag-req 0.8s..1.1s
+text tag-res 320,198 "Response" size=11 weight=600 fill=#34d399 anchor=middle
+fade tag-res 3.8s..4.1s
+
+circle req 120,138 7 fill=#38bdf8
+fade req 0.7s..0.9s
+move req 0.9s..1.9s to=200,0 ease=inout
+sfx 0.9s whoosh
+
+scale card-server 1.9s..2.2s 1..1.08 ease=back
+color card-server 1.9s..2.1s #1e293b>#312e81
+color card-server 2.2s..2.4s #312e81>#1e293b
+sfx 1.9s pop
+
+move req 2.3s..3.3s from=200,0 to=400,0 ease=inout
+sfx 2.3s whoosh
+
+scale card-db 3.3s..3.6s 1..1.08 ease=back
+color card-db 3.3s..3.5s #1e293b>#064e3b
+color card-db 3.7s..3.9s #064e3b>#1e293b
+sfx 3.3s chime
+fade req 3.4s..3.6s 1..0
+
+circle res 520,178 7 fill=#34d399
+fade res 3.7s..3.9s
+move res 3.9s..4.9s to=-200,0 ease=inout
+sfx 3.9s whoosh
+
+scale card-server 4.9s..5.2s 1..1.08 ease=back
+sfx 4.9s pop
+
+move res 5.2s..6.2s from=-200,0 to=-400,0 ease=inout
+sfx 5.2s whoosh
+
+scale card-user 6.2s..6.5s 1..1.1 ease=back
+color card-user 6.2s..6.5s #1e293b>#0c4a6e
+color card-user 6.8s..7.1s #0c4a6e>#1e293b
+sfx 6.2s success
+
+say 0.5s "A client sends a request to the server."
+say 2.3s "The server queries the database."
+say 4.2s "And returns the response back to the client."
+```

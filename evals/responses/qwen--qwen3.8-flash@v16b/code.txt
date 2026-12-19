@@ -1,0 +1,13 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+rect card 70,55 500x210 r=14 fill=#1d2b4a stroke=#334155 width=2
+text title 320,85 "Python" size=18 anchor=middle fill=#7dd3fc
+code py 100,115 "print('Hello')\nname = 'Ada'\nprint(name)" size=18 lh=1.4 fill=#e2e8f0
+rect out 100,215 440x40 r=8 fill=#0f172a stroke=#334155 width=2
+text outtext 120,235 "Output: Hello, then Ada" size=16 anchor=start fill=#86efac
+fade card 0s..0.5s
+move card 0s..0.8s from=0,20 ease=out
+fade title 0.2s..0.7s
+type py 0.6s..3.0s cursor
+sfx 3.0s chime
+fade out,outtext 3.3s..3.8s
+say 3.3s "The code prints Hello, then Ada."

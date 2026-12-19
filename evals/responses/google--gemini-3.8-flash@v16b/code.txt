@@ -1,0 +1,30 @@
+```reel
+reel 640x360 7.5s bg=#0b0f19 poster=3 sub=words
+
+rect win 70,35 500x265 r=10 fill=#121826 stroke=#243044 width=1.5
+circle b1 95,54 4.5 fill=#f87171
+circle b2 108,54 4.5 fill=#fbbf24
+circle b3 121,54 4.5 fill=#34d399
+text win_title 320,58 "main.py" size=11 fill=#64748b anchor=middle font=mono
+
+code py 95,90 "names = ['Alice', 'Bob']\nfor name in names:\n    print(f'Hello, {name}!')" size=15 lh=1.5 fill=#e2e8f0
+
+rect term 95,175 450x85 r=6 fill=#080d16 stroke=#1e293b width=1
+text term_tag 110,193 "OUTPUT" size=10 weight=700 fill=#475569 font=mono
+text out1 110,217 "Hello, Alice!" size=13 font=mono fill=#38bdf8
+text out2 110,237 "Hello, Bob!" size=13 font=mono fill=#38bdf8
+
+move win 0s..0.6s from=0,30 ease=out
+fade win 0s..0.5s
+fade b1,b2,b3,win_title 0.2s..0.5s
+
+type py 0.6s..3.2s cursor
+
+fade term,term_tag 3.5s..3.8s
+sfx 3.5s pop
+fade out1 3.8s..4.0s
+fade out2 4.1s..4.3s
+
+say 0.6s "We loop through the list of names,"
+say +0.4s "and print a greeting for each one in order."
+```

@@ -1,0 +1,9 @@
+```
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+circle ring 320,170 70 stroke=#7ee787 width=6 fill=none
+scale ring 0s..0.6s 0..1 ease=back
+path check "M285 175 L310 200 L358 147" stroke=#7ee787 width=12 cap=round join=round fill=none
+draw check 2.6s..3.4s
+notes 0s C4,E4,G4,C5,E5,G5 0.2 wave=tri
+notes 3.4s C5+E5+G5 0.5 wave=tri
+```

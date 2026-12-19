@@ -1,0 +1,18 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+rect panel 40,90 560x170 r=10 fill=#1d2b4a
+code l1 70,120 "x = [1, 2, 3]" size=18 fill=#9ecbff
+type l1 1s..2s cursor
+code l2 70,155 "total = sum(x)" size=18 fill=#9ecbff
+type l2 2.2s..3.2s cursor
+code l3 70,190 "print(total)" size=18 fill=#9ecbff
+type l3 3.4s..4.2s cursor
+text out 70,300 "Output: 6" size=22 fill=#ffd166 anchor=start
+fade out 0s..0.01s 0
+show out 5s
+fade out 5s..5.5s
+
+say 4.6s "The code adds up the list, then prints the total."
+say +0.3s "The screen shows six."
+```

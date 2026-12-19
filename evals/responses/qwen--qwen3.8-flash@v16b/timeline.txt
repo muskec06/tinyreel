@@ -1,0 +1,30 @@
+reel 640x360 8s bg=#0e1726 poster=3
+text title 320,60 "Timeline" size=28 anchor=middle weight=bold fill=#e2e8f0
+fade title 0s..0.6s
+
+line tl 80,180 560,180 stroke=#334155 width=4
+draw tl 0s..1s ease=inout
+
+circle d1 140,180 r=10 fill=#38bdf8
+scale d1 1.2s..1.8s 0..1 ease=back
+text y1 140,135 "2020" size=24 anchor=middle weight=bold fill=#38bdf8
+fade y1 1.2s..1.6s
+move y1 1.2s..1.6s from=0,10 to=0,0 ease=out
+text l1 140,220 "Start" size=18 anchor=middle fill=#cbd5e1
+fade l1 1.4s..1.8s
+
+circle d2 320,180 r=10 fill=#34d399
+scale d2 2.6s..3.2s 0..1 ease=back
+text y2 320,135 "2022" size=24 anchor=middle weight=bold fill=#34d399
+fade y2 2.6s..3.0s
+move y2 2.6s..3.0s from=0,10 to=0,0 ease=out
+text l2 320,220 "Growth" size=18 anchor=middle fill=#cbd5e1
+fade l2 2.8s..3.2s
+
+circle d3 500,180 r=10 fill=#f472b6
+scale d3 4.0s..4.6s 0..1 ease=back
+text y3 500,135 "2024" size=24 anchor=middle weight=bold fill=#f472b6
+fade y3 4.0s..4.4s
+move y3 4.0s..4.4s from=0,10 to=0,0 ease=out
+text l3 500,220 "Today" size=18 anchor=middle fill=#cbd5e1
+fade l3 4.2s..4.6s

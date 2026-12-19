@@ -1,0 +1,79 @@
+```reel
+reel 640x360 11s bg=#0a0f1d poster=3
+
+# Top formula bar
+rect f_card 190,16 260,48 r=10 fill=#111827 stroke=#1e293b width=1.5
+text f_v 230,48 "V" size=26 weight=bold fill=#38bdf8 anchor=middle
+text f_eq 265,47 "=" size=22 weight=bold fill=#64748b anchor=middle
+text f_i 300,48 "I" size=26 weight=bold fill=#4ade80 anchor=middle
+text f_mul 335,47 "×" size=20 weight=bold fill=#64748b anchor=middle
+text f_r 370,48 "R" size=26 weight=bold fill=#f87171 anchor=middle
+
+# Circuit wires
+line w_top 160,105 480,105 stroke=#334155 width=4 cap=round
+line w_r1 480,105 480,155 stroke=#334155 width=4 cap=round
+line w_r2 480,225 480,275 stroke=#334155 width=4 cap=round
+line w_bot 480,275 160,275 stroke=#334155 width=4 cap=round
+line w_l1 160,275 160,225 stroke=#334155 width=4 cap=round
+line w_l2 160,155 160,105 stroke=#334155 width=4 cap=round
+
+# Battery component (Left)
+line bat_pos 138,172 182,172 stroke=#38bdf8 width=6 cap=round
+line bat_neg 147,208 173,208 stroke=#64748b width=6 cap=round
+text bat_lbl 95,185 "V" size=24 weight=bold fill=#38bdf8 anchor=middle
+text bat_sub 95,205 "Voltage" size=12 fill=#94a3b8 anchor=middle
+text bat_p 194,172 "+" size=18 weight=bold fill=#38bdf8 anchor=middle
+text bat_m 194,208 "-" size=20 weight=bold fill=#64748b anchor=middle
+
+# Resistor component (Right)
+path res_zig "M480 155 L496 167 L464 179 L496 191 L464 203 L496 215 L480 225" fill=none stroke=#f87171 width=4 join=round cap=round
+text res_lbl 545,185 "R" size=24 weight=bold fill=#f87171 anchor=middle
+text res_sub 545,205 "Resistance" size=12 fill=#94a3b8 anchor=middle
+
+# Current flow indicator and moving dots
+text cur_lbl 320,132 "Current (I) →" size=13 weight=bold fill=#4ade80 anchor=middle
+circle d1 160,135 4.5 fill=#4ade80
+circle d2 220,105 4.5 fill=#4ade80
+circle d3 340,105 4.5 fill=#4ade80
+circle d4 480,135 4.5 fill=#4ade80
+circle d5 480,245 4.5 fill=#4ade80
+circle d6 420,275 4.5 fill=#4ade80
+circle d7 300,275 4.5 fill=#4ade80
+circle d8 160,245 4.5 fill=#4ade80
+
+# Intro appearances
+move f_card 0s..0.6s from=0,-30 ease=out
+fade f_card,f_v,f_eq,f_i,f_mul,f_r 0s..0.5s
+draw w_top,w_r1,w_r2,w_bot,w_l1,w_l2 0.2s..1s
+scale bat_pos,bat_neg,res_zig 0.4s..0.9s 0..1 ease=back
+fade bat_lbl,bat_sub,bat_p,bat_m,res_lbl,res_sub 0.7s..1.2s
+sfx 0.2s whoosh
+
+# Current dots motion
+fade cur_lbl,d1,d2,d3,d4,d5,d6,d7,d8 1.5s..2s
+move d1 1.8s..10.5s from=0,0 to=0,-30 ease=linear
+move d2 1.8s..10.5s from=0,0 to=120,0 ease=linear
+move d3 1.8s..10.5s from=0,0 to=140,0 ease=linear
+move d4 1.8s..10.5s from=0,0 to=0,20 ease=linear
+move d5 1.8s..10.5s from=0,0 to=0,30 ease=linear
+move d6 1.8s..10.5s from=0,0 to=-120,0 ease=linear
+move d7 1.8s..10.5s from=0,0 to=-140,0 ease=linear
+move d8 1.8s..10.5s from=0,0 to=0,-20 ease=linear
+
+# Voltage highlight during narration
+scale f_v 3.8s..4.2s 1..1.3 ease=back
+scale f_v 4.6s..5s 1.3..1 ease=out
+pulse bat_pos,bat_lbl 3.8s..6.5s period=0.7 min=0.3
+sfx 3.8s pop
+
+# Resistance highlight during narration
+scale f_r 7.2s..7.6s 1..1.3 ease=back
+scale f_r 8s..8.4s 1.3..1 ease=out
+pulse res_zig,res_lbl 7.2s..10s period=0.7 min=0.3
+sfx 7.2s pop
+
+# Narration
+say 0.4s "Ohm's law defines the relationship: Voltage equals Current times Resistance."
+say +0.3s "The battery provides voltage, the push that drives electric charge through the wire."
+say +0.3s "The resistor resists that flow, controlling how much current can pass."
+```

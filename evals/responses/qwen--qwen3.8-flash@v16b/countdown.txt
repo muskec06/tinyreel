@@ -1,0 +1,18 @@
+reel 640x360 5s bg=#0e1726 poster=3 sub=dark
+rect glow 320,180 180x180 r=90 fill=#1d2b4a op=0.6
+scale glow 0s..0.25s 0..1 ease=out
+text n1 320,180 "3" size=140 weight=bold anchor=middle fill=#ffffff
+text n2 320,180 "2" size=140 weight=bold anchor=middle fill=#ffffff
+text n3 320,180 "1" size=140 weight=bold anchor=middle fill=#ffffff
+text go 320,180 "Go!" size=120 weight=bold anchor=middle fill=#4ade80
+scale n1 0s..0.25s 0..1 ease=back
+scale n1 0.75s..1s 1..0 ease=in
+scale n2 1s..1.25s 0..1 ease=back
+scale n2 1.75s..2s 1..0 ease=in
+scale n3 2s..2.25s 0..1 ease=back
+scale n3 2.75s..3s 1..0 ease=in
+scale go 3s..3.45s 0..1 ease=back
+sfx 0s beep
+sfx 1s beep
+sfx 2s beep
+sfx 3s chime

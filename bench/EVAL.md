@@ -13,6 +13,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v14 | 20/20 | 19 | 19 | 297 | 0 | $0.019 |
 | anthropic--claude-haiku-5.5@v15 | 20/20 | 20 | 19 | 281 | 0.05 | $0.018 |
 | anthropic--claude-haiku-5.5@v16 | 20/20 | 20 | 18 | 272 | 0.15 | $0.016 |
+| anthropic--claude-haiku-5.5@v16b | 20/20 | 19 | 17 | 285 | 0.15 | $0.019 |
 | anthropic--claude-haiku-5.5@v17 | 20/20 | 20 | 17 | 250 | 0.15 | $0.017 |
 | anthropic--claude-haiku-5.5@v18 | 20/20 | 20 | 19 | 276 | 0.05 | $0.017 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
@@ -36,6 +37,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v14 | 20/20 | 20 | 16 | 716 | 0.25 | $0.265 |
 | google--gemini-3.8-flash@v15 | 20/20 | 20 | 14 | 627 | 0.5 | $0.248 |
 | google--gemini-3.8-flash@v16 | 20/20 | 19 | 18 | 632 | 0.05 | $0.261 |
+| google--gemini-3.8-flash@v16b | 20/20 | 19 | 16 | 588 | 0.3 | $0.234 |
 | google--gemini-3.8-flash@v17 | 20/20 | 19 | 16 | 560 | 0.3 | $0.221 |
 | google--gemini-3.8-flash@v18 | 20/20 | 20 | 16 | 621 | 0.2 | $0.256 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
@@ -56,6 +58,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v14 | 20/20 | 20 | 18 | 314 | 0.15 | $0.072 |
 | openai--gpt-6.2-sol@v15 | 20/20 | 20 | 19 | 338 | 0.05 | $0.080 |
 | openai--gpt-6.2-sol@v16 | 20/20 | 20 | 19 | 330 | 0.05 | $0.073 |
+| openai--gpt-6.2-sol@v16b | 20/20 | 20 | 19 | 344 | 0.05 | $0.079 |
 | openai--gpt-6.2-sol@v17 | 20/20 | 20 | 19 | 342 | 0.05 | $0.076 |
 | openai--gpt-6.2-sol@v18 | 20/20 | 20 | 19 | 323 | 0.05 | $0.075 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 17 | 416 | 0.15 | $0.094 |
@@ -73,6 +76,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v14 | 20/20 | 19 | 18 | 323 | 0.05 | $0.049 |
 | qwen--qwen3.8-flash@v15 | 20/20 | 19 | 16 | 292 | 0.15 | $0.059 |
 | qwen--qwen3.8-flash@v16 | 20/20 | 20 | 20 | 415 | 0 | $0.060 |
+| qwen--qwen3.8-flash@v16b | 20/20 | 18 | 16 | 365 | 0.15 | $0.055 |
 | qwen--qwen3.8-flash@v17 | 20/20 | 19 | 18 | 316 | 0.05 | $0.059 |
 | qwen--qwen3.8-flash@v18 | 20/20 | 19 | 18 | 402 | 0.05 | $0.060 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
@@ -289,6 +293,12 @@ models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
 - Short briefs: 72 of 80 clean (Haiku 19, Gemini 16, GPT 19, Qwen 18; one Qwen answer hit the token cap), under the
   75 it had to reach (v16): back to v16's guide (D-118). None of the eight problems touch a trimmed line.
 
+## v16b (phase-135/01): the same guide again
+The v16 guide run a second time, same four models and settings, $0.39: 68 of 80 clean (Haiku 17, Gemini 16, GPT 19,
+Qwen 16) against 75 the first time. Temperature 0 does not make the providers repeat themselves: one guide spans 68–75.
+v18 (72) is inside that span, so the guide is v18, with `words` and stacked bars (D-119). From now on a guide change
+is kept when it is at or above the lower run of the guide it replaces (68 for v16).
+
 ## First problem per answer
 
 - anthropic--claude-haiku-5.5/request: line 51: voice starts at 4.20s while line 50 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
@@ -306,6 +316,9 @@ models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
 - anthropic--claude-haiku-5.5@v15/bars: line 13: voice starts at 3.60s while line 12 speaks until 4.56s; move it to 4.8s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v16/request: line 41: voice starts at 5.60s while line 40 speaks until 6.54s; move it to 6.7s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v16/planet: line 6: "pivot" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- anthropic--claude-haiku-5.5@v16b/login: line 22: unknown sfx "tap" (chime, beep, pop, click, whoosh, success, error)
+- anthropic--claude-haiku-5.5@v16b/request: line 51: voice starts at 3.80s while line 50 speaks until 4.64s; move it to 4.8s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v16b/steps: line 29: voice starts at 5.50s while line 28 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v17/code: line 10: voice ends at 9.98s, after the reel (8s)
 - anthropic--claude-haiku-5.5@v17/steps: line 26: voice starts at 4.60s while line 25 speaks until 5.31s; move it to 5.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v17/compare: line 23: voice starts at 2.20s while line 22 speaks until 3.22s; move it to 3.4s or later (or write say +0.2s)
@@ -365,6 +378,10 @@ models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
 - google--gemini-3.8-flash@v15/timeline: line 38: voice starts at 2.80s while line 26 speaks until 3.62s; move it to 3.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v16/login: line 34: color needs "#from>#to"
 - google--gemini-3.8-flash@v16/request: line 77: voice starts at 2.40s while line 76 speaks until 3.78s; move it to 4.0s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v16b/countdown: line 45: unknown wave "triangle" (sine, tri, square, saw, bell)
+- google--gemini-3.8-flash@v16b/request: line 13: text "lbl-server" covers text "tag-res" (line 31) at 4s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v16b/steps: line 16: text "d1" covers text "d2" (line 24) at 2.71s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v16b/outro: line 4: "glow" is never visible: op=0.08 multiplies its fades (up to 0.12), so it shows at most 1 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v17/ohm: no reel line in the answer
 - google--gemini-3.8-flash@v17/request: line 45: voice ends at 9.66s, after the reel (8s)
 - google--gemini-3.8-flash@v17/steps: line 58: voice starts at 4.80s while line 50 speaks until 5.41s; move it to 5.6s or later (or write say +0.2s)
@@ -445,6 +462,7 @@ models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
 - openai--gpt-6.2-sol@v14/ohm: line 8: text "plus" covers text "batteryLabel" (line 10) at 0.01s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v15/login: line 13: this color starts at 1.56s while line 12 is still changing "login" until 1.65s; start it later
 - openai--gpt-6.2-sol@v16/request: line 23: voice starts at 3.95s while line 22 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v16b/login: line 16: this color starts at 1.45s while line 15 is still changing "button" until 1.55s; start it later
 - openai--gpt-6.2-sol@v17/ohm: line 44: voice starts at 10.80s while line 43 speaks until 11.53s; move it to 11.7s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v18/request: line 29: voice starts at 5.90s while line 28 speaks until 6.49s; move it to 6.7s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
@@ -479,6 +497,10 @@ models and settings, $0.41 (short) and $0.09 (two new briefs, `--set turns`).
 - qwen--qwen3.8-flash@v15/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v15/request: line 44: voice starts at 5.00s while line 43 speaks until 5.66s; move it to 5.9s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v15/compare: line 21: voice starts at 5.80s while line 20 speaks until 6.48s; move it to 6.7s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v16b/bars: line 33: voice starts at 1.30s while line 32 speaks until 1.82s; move it to 2.0s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v16b/login: line 12: unknown icon "undefined" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
+- qwen--qwen3.8-flash@v16b/request: line 29: voice starts at 4.00s while line 28 speaks until 4.79s; move it to 5.0s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v16b/weather: line 3: unknown icon "undefined" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
 - qwen--qwen3.8-flash@v17/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v17/request: line 41: voice starts at 4.20s while line 37 speaks until 4.71s; move it to 4.9s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v18/login: no reel line in the answer

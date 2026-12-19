@@ -1,0 +1,55 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words audio=speech
+
+icon user 110,140 user size=56 stroke=#e2e8f0 width=3
+icon server 320,140 server size=56 stroke=#e2e8f0 width=3
+icon database 530,140 database size=56 stroke=#e2e8f0 width=3
+move user 0s..0.6s from=0,20
+move server 0.3s..0.9s from=0,20
+move database 0.6s..1.2s from=0,20
+fade user 0s..0.6s
+fade server 0.3s..0.9s
+fade database 0.6s..1.2s
+
+text lu 110,235 "User" size=18 anchor=middle fill=#e2e8f0
+text ls 320,235 "Server" size=18 anchor=middle fill=#e2e8f0
+text ld 530,235 "Database" size=18 anchor=middle fill=#e2e8f0
+fade lu 0.6s..1s
+fade ls 0.9s..1.3s
+fade ld 1.2s..1.6s
+
+line a1 170,140 265,140 stroke=#64748b width=3 dash=4,6
+line a2 375,140 475,140 stroke=#64748b width=3 dash=4,6
+
+circle p1 110,140 8 fill=#fbbf24
+hide p1 0s
+show p1 2.2s
+move p1 2.2s..3.2s from=0,0 to=210,0
+hide p1 3.2s
+
+circle p2 320,140 8 fill=#fbbf24
+hide p2 0s
+show p2 3.8s
+move p2 3.8s..4.8s from=0,0 to=210,0
+hide p2 4.8s
+
+circle p3 530,140 8 fill=#38bdf8
+hide p3 0s
+show p3 5.2s
+move p3 5.2s..6s from=0,0 to=-210,0
+hide p3 6s
+
+circle p4 320,140 8 fill=#38bdf8
+hide p4 0s
+show p4 6.2s
+move p4 6.2s..7s from=0,0 to=-210,0
+hide p4 7s
+
+color user 7s..7.8s #e2e8f0>#34d399
+
+say 0.5s "A user sends a request."
+say +0.3s "The server gets it."
+say 3.8s "It asks the database."
+say +0.3s "The data comes back."
+say 6.2s "The user gets the answer."
+```

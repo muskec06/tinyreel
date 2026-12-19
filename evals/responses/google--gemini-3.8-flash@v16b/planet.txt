@@ -1,0 +1,42 @@
+```reel
+reel 640x360 8s bg=#030712 audio=music
+
+# Distant stars
+circle s1 90,65 1.5 fill=#ffffff op=0.5
+circle s2 510,75 1 fill=#ffffff op=0.4
+circle s3 130,270 1.2 fill=#ffffff op=0.6
+circle s4 530,250 1.5 fill=#ffffff op=0.5
+circle s5 230,45 1 fill=#ffffff op=0.3
+circle s6 410,305 1 fill=#ffffff op=0.4
+circle s7 75,175 1.2 fill=#ffffff op=0.4
+circle s8 575,155 1.5 fill=#ffffff op=0.5
+
+# Orbit path
+circle orbit 320,180 120 fill=none stroke=#334155 width=1 dash=4,6 op=0.6
+
+# Sun and glow
+circle sun_outer 320,180 48 fill=#f59e0b op=0.15
+circle sun_glow 320,180 34 fill=#f59e0b op=0.3
+circle sun 320,180 22 fill=#fbbf24
+pulse sun_outer 0s..8s period=2.5 min=0.08
+pulse sun_glow 0s..8s period=2.5 min=0.2
+
+# Orbiting arm centered at (320, 180)
+rect arm 200,60 240x240 fill=none
+circle planet_glow 320,60 13 fill=#38bdf8 op=0.25 in=arm
+circle planet 320,60 7 fill=#38bdf8 in=arm
+
+# Exactly one revolution in 8 seconds
+spin arm 0s..8s 360 ease=linear
+
+# Subtle caption
+text info 320,312 "1 ORBIT • 8 SECONDS" size=11 weight=bold anchor=middle fill=#475569
+fade info 0.5s..1.5s 0.8
+
+# Soft celestial chimes
+notes 0.2s C4,E4,G4,B4 0.45 wave=bell vol=0.3
+notes 2.2s A3,C4,E4,G4 0.45 wave=bell vol=0.3
+notes 4.2s F3,A3,C4,E4 0.45 wave=bell vol=0.3
+notes 6.2s G3,B3,D4,G4 0.45 wave=bell vol=0.3
+tone 7.5s C5 0.5 wave=bell vol=0.25
+```
