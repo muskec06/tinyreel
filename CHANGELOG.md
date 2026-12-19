@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.164.0 — 2026-12-19 (Clean without a voice)
 - eclipse and passwords compile without warnings when voices are only estimated (no voice engine); a test keeps every example that way.
 
 ## 0.163.0 — 2026-12-19 (Agents edit the new scenes)
