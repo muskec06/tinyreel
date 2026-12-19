@@ -171,7 +171,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-seasons](steps/phase-154/01-seasons.md) | done | 5374cd9 |
-| [02-phase154-gate](steps/phase-154/02-phase154-gate.md) | done | HASH |
+| [02-phase154-gate](steps/phase-154/02-phase154-gate.md) | done | d714647 |
 
 ## Phase 155 — Long scenes on v20
 
@@ -190,7 +190,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-154/02-phase154-gate — done (HASH)
+### phase-154/02-phase154-gate — done (d714647)
 - What exists: report docs/reports/2026-12-19-phase-154.md, 0.155.0, phase-155 step files (long briefs on v20, live; gate). README bench rows back in order (request-flow, seasons).
 - Next step will use: tools/eval.mjs --set long, evals/prompts-long.jsonl, evals/NOTES.md. Left: none.
 
