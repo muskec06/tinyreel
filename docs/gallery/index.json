@@ -253,6 +253,17 @@
   "sourceBytes": 3504
  },
  {
+  "name": "pendulum-clock",
+  "title": "The pendulum clock: a pendulum swings in equal times, each swing lets the escape wheel turn one tooth with a tick, gears pass it on to the hands.",
+  "bytes": 366183,
+  "visualBytes": 18045,
+  "audioBytes": 332864,
+  "runtimeBytes": 14636,
+  "tracks": 8,
+  "duration": 21,
+  "sourceBytes": 2376
+ },
+ {
   "name": "pythagoras",
   "title": "Pythagoras by rearrangement: four copies of one right triangle in a square of side a + b leave c², then, slid, leave a² and b².",
   "bytes": 505466,

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-141/01-pendulum-clock](steps/phase-141/01-pendulum-clock.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-141/02-phase141-gate](steps/phase-141/02-phase141-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140
 
 ## Phases
@@ -163,7 +163,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-pendulum-clock](steps/phase-141/01-pendulum-clock.md) | pending | |
+| [01-pendulum-clock](steps/phase-141/01-pendulum-clock.md) | done | HASH |
 | [02-phase141-gate](steps/phase-141/02-phase141-gate.md) | pending | |
 
 ## Tried and rejected
@@ -176,6 +176,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-141/01-pendulum-clock — done (HASH)
+- What exists: examples/pendulum-clock.reel (21 s, 5 voice lines, `sub=words`): pendulum `spin … swing=19`, escape wheel (an 8-tooth poly) `spin … 45 repeat=12 ease=out` in step with the swings, ticks as `drums "h." bpm=60`, a second gear, hands. 1,019 tokens (`tinyreel tokens`), bench 984 vs 6,767 (6.9×). Gallery cell, bench row, stills (29); other scenes byte-identical.
+- Bench: nineteen scenes 15,343 vs 94,736 (6.2×). Open: a hand that ticks round (a turn in steps that add up) needs a line per step; the second hand sweeps instead. Repeat only fakes it on symmetric shapes.
+- Next step will use: phase-141/02 gate (0.142.0). Left: none.
+
 ### phase-140/02-phase140-gate — done (9867b65)
 - What exists: report docs/reports/2026-12-19-phase-140.md, 0.141.0, phase-141 step files (pendulum-clock showcase; gate).
 - Next step will use: `swing=`/`repeat=` (LANGUAGE `### repeat`), `words` on cue, examples/sound-waves.reel as a model. Left: none.
@@ -184,7 +189,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `swing=n` (1–500) on move/fade/scale/spin: cycles alternate start→end, end→start with no jump; holds where the last ends; with `repeat=` on one line it is an error; a swung fade must be its shape's only fade. repeatKf(…, back). Test; LANGUAGE `### repeat` gains a pendulum example and `swing` still. D-122.
 - sound-waves: `move cone 0.9s..1.1s to=6,0 swing=16` (was repeat=13, jumped back); same 1,098 tokens; other scenes byte-identical; stills 28 match.
 - Next step will use: phase-140/02 gate (0.141.0). Open: not in the guide (1,299 tokens). Left: none.
-
-### phase-139/02-phase139-gate — done (de33fb4)
-- What exists: report docs/reports/2026-12-19-phase-139.md, 0.140.0, phase-140 step files (alternating repeat; gate).
-- Next step will use: repeatKf and motionCss in src/compile.js, LANGUAGE `### repeat`, examples/sound-waves.reel. Left: none.

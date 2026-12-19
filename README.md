@@ -3,7 +3,7 @@
 <a href="https://muskec06.github.io/tinyreel/media/banner.mp4"><img src="https://muskec06.github.io/tinyreel/media/banner.webp" width="100%" alt="tinyreel: picture, motion, words and sound in one SVG. Four shapes turn into a waveform."></a>
 
 **Picture, motion, subtitles and sound in one self-contained SVG.**<br>
-A tiny scene language for AI models: a narrated video in about **600 tokens**, **6.1× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
+A tiny scene language for AI models: a narrated video in about **600 tokens**, **6.2× fewer** than writing the SVG + CSS by hand, and the voice comes for free.
 
 [![CI](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml/badge.svg)](https://github.com/muskec06/tinyreel/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -112,7 +112,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/countdown.mp4"><img src="https://muskec06.github.io/tinyreel/media/countdown.jpg" width="400" alt="A countdown pops 3, 2, 1 and the release goes live"></a><br>**Countdown**: one `count … pop` line pops 3, 2, 1 on the beat · [`.reel`](examples/countdown.reel) · [SVG](docs/gallery/countdown.svg) | <a href="https://muskec06.github.io/tinyreel/media/sound-check.mp4"><img src="https://muskec06.github.io/tinyreel/media/sound-check.jpg" width="400" alt="Four tiles light up in turn: drums, click and pop, notes, voice"></a><br>**Sound check**: drums, a click, notes and a voice, with what to listen for · [`.reel`](examples/sound-check.reel) · [SVG](docs/gallery/sound-check.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/pythagoras.mp4"><img src="https://muskec06.github.io/tinyreel/media/pythagoras.jpg" width="400" alt="Four right triangles slide inside a square: the space c² becomes a² and b²"></a><br>**Everyone**: a proof of a² + b² = c² by sliding four triangles, no code on screen · [`.reel`](examples/pythagoras.reel) · [SVG](docs/gallery/pythagoras.svg) | <a href="https://muskec06.github.io/tinyreel/media/compound-interest.mp4"><img src="https://muskec06.github.io/tinyreel/media/compound-interest.jpg" width="400" alt="Stacked bars for 1,000 at 7 % over 30 years: deposit, interest, and interest on interest"></a><br>**Money**: 1,000 at 7 % for 30 years, the interest on interest taking over · [`.reel`](examples/compound-interest.reel) · [SVG](docs/gallery/compound-interest.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/moon-phases.mp4"><img src="https://muskec06.github.io/tinyreel/media/moon-phases.jpg" width="400" alt="The Moon goes round the Earth, always half lit, and beside it the phase seen from Earth"></a><br>**Science**: why the Moon has phases, its orbit beside the view from Earth · [`.reel`](examples/moon-phases.reel) · [SVG](docs/gallery/moon-phases.svg) | <a href="https://muskec06.github.io/tinyreel/media/water-cycle.mp4"><img src="https://muskec06.github.io/tinyreel/media/water-cycle.jpg" width="400" alt="Vapour rises from the sea, a cloud forms and drifts over a mountain, rain falls and a river runs back"></a><br>**School**: the water cycle, each stage named as it happens with one `words` line · [`.reel`](examples/water-cycle.reel) · [SVG](docs/gallery/water-cycle.svg) |
-| <a href="https://muskec06.github.io/tinyreel/media/sound-waves.mp4"><img src="https://muskec06.github.io/tinyreel/media/sound-waves.jpg" width="400" alt="A speaker sends out rings; tall and short, close and far waves; a wave reaches an ear"></a><br>**Physics**: how sound travels, rings that repeat from one `repeat=` line each · [`.reel`](examples/sound-waves.reel) · [SVG](docs/gallery/sound-waves.svg) | |
+| <a href="https://muskec06.github.io/tinyreel/media/sound-waves.mp4"><img src="https://muskec06.github.io/tinyreel/media/sound-waves.jpg" width="400" alt="A speaker sends out rings; tall and short, close and far waves; a wave reaches an ear"></a><br>**Physics**: how sound travels, rings that repeat from one `repeat=` line each · [`.reel`](examples/sound-waves.reel) · [SVG](docs/gallery/sound-waves.svg) | <a href="https://muskec06.github.io/tinyreel/media/pendulum-clock.mp4"><img src="https://muskec06.github.io/tinyreel/media/pendulum-clock.jpg" width="400" alt="A pendulum swings, an escape wheel steps one tooth a tick, gears turn the clock hands"></a><br>**How things work**: a pendulum clock, ticking along with one `swing=` and one `repeat=` line · [`.reel`](examples/pendulum-clock.reel) · [SVG](docs/gallery/pendulum-clock.svg) |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -137,12 +137,13 @@ What a model has to write for the same scene. The right column is the compiler's
 | moon-phases (30 s, `sub=words`) | 1,100 | 6,576 | 6.0× | 302.1 KB |
 | ohms-law | 746 | 2,518 | 3.4× | 147.2 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,536 | 8.8× | 557.2 KB |
+| pendulum-clock (21 s, `sub=words`) | 984 | 6,767 | 6.9× | 357.6 KB |
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | water-cycle (18 s, `sub=words`) | 831 | 6,407 | 7.7× | 288.6 KB |
-| **total** | **14,359** | **87,969** | **6.1×** | |
+| **total** | **15,343** | **94,736** | **6.2×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 
