@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-153/02-phase153-gate](steps/phase-153/02-phase153-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152
+**Next step:** [phase-154/01-seasons](steps/phase-154/01-seasons.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153
 
 ## Phases
 
@@ -162,21 +162,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 150 | Agents edit motion | 2 | done |
 | 151 | Past the end | 2 | done |
 | 152 | Orbits | 2 | done |
-| 153 | Lighter follow | 2 | active |
-
-## Phase 152 — Orbits
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-orbits](steps/phase-152/01-orbits.md) | done | 3653170 |
-| [02-phase152-gate](steps/phase-152/02-phase152-gate.md) | done | 985754d |
+| 153 | Lighter follow | 2 | done |
+| 154 | The seasons | 2 | active |
 
 ## Phase 153 — Lighter follow
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-lighter-follow](steps/phase-153/01-lighter-follow.md) | done | 2844e5c |
-| [02-phase153-gate](steps/phase-153/02-phase153-gate.md) | pending | |
+| [02-phase153-gate](steps/phase-153/02-phase153-gate.md) | done | HASH |
+
+## Phase 154 — The seasons
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-seasons](steps/phase-154/01-seasons.md) | pending | |
+| [02-phase154-gate](steps/phase-154/02-phase154-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -188,6 +189,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-153/02-phase153-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-153.md, 0.154.0, phase-154 step files (seasons example; gate).
+- Next step will use: examples/orbits.reel as a model (follow on an orbit, in= children), the gallery routine. Left: none.
+
 ### phase-153/01-lighter-follow — done (2844e5c)
 - What exists: followKf samples numerically, thins each cycle by error (Douglas–Peucker in time: 0.25 px, 2° with turn) and cuts at the reel end (D-131). Test samples a turning circle every 0.01 s: within 0.3 px and 3.5°.
 - Sizes: orbits 683 → 536 KB, projectile 403 → 363, delivery-route 304 → 289, water-cycle 306 → 298; other scenes byte-identical; stills match.
@@ -196,8 +201,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-152/02-phase152-gate — done (985754d)
 - What exists: report docs/reports/2026-12-19-phase-152.md, 0.153.0, phase-153 step files (fewer follow keyframe rows; gate).
 - Next step will use: followKf and clipEnd in src/compile.js, tools/stills-check.mjs, the gallery routine. Left: none.
-
-### phase-152/01-orbits — done (3653170)
-- What exists: examples/orbits.reel (25.5 s, 5 voices; follow repeat= on circle arcs, moon in=earth, count of years); gallery cell, bench row (921 vs 6,812, 7.4×), stills 33; total 23 scenes 18,657 vs 121,109 (6.5×).
-- Open: follow keyframes are heavy (one row per 2 px a cycle, rows past the reel end kept): orbits picture 246 KB, a planet 40–80 KB. Phase 153 should sample by error and drop rows after the end.
-- Next step will use: the gate. Left: none.

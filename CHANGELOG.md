@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.154.0 — 2026-12-19 (Lighter follow)
 - `follow` writes far fewer keyframes for the same motion (within 0.25 px), and none after the reel ends: orbits 667 → 524 KB, projectile 394 → 354 KB.
 
 ## 0.153.0 — 2026-12-19 (Orbits)
