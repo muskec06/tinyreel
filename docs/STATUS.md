@@ -187,7 +187,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-lever](steps/phase-165/01-lever.md) | done | HASH |
+| [01-lever](steps/phase-165/01-lever.md) | done | a16cd4c |
 | [02-phase165-gate](steps/phase-165/02-phase165-gate.md) | pending | |
 
 ## Tried and rejected
@@ -200,7 +200,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-165/01 — done (HASH)
+### phase-165/01 — done (a16cd4c)
 - What exists: examples/lever.reel (25 s, 649 tokens): seesaw with weights as in= children of the beam, eq lines updated with `words`, crowbar lifts a rock; gallery, stills (38), bench row, README cell.
 - Next step will use: the 165/02 gate (report, 0.166.0, plan phase 166).
 - Run: node bin/tinyreel.js build examples/lever.reel -o /tmp/lever.svg
