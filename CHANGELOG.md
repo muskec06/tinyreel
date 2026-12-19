@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.160.0 — 2026-12-19 (Children placed as if relative)
 - Warning: an `in=` child placed as an offset from its parent (`text label 100,30 in=btn`), with the reel position it may mean.
 
 ## 0.159.0 — 2026-12-19 (Turn about the shape)
