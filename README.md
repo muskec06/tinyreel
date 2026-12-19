@@ -114,6 +114,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/moon-phases.mp4"><img src="https://muskec06.github.io/tinyreel/media/moon-phases.jpg" width="400" alt="The Moon goes round the Earth, always half lit, and beside it the phase seen from Earth"></a><br>**Science**: why the Moon has phases, its orbit beside the view from Earth · [`.reel`](examples/moon-phases.reel) · [SVG](docs/gallery/moon-phases.svg) | <a href="https://muskec06.github.io/tinyreel/media/water-cycle.mp4"><img src="https://muskec06.github.io/tinyreel/media/water-cycle.jpg" width="400" alt="Vapour rises from the sea, a cloud forms and drifts over a mountain, rain falls and a river runs back"></a><br>**School**: the water cycle, each stage named as it happens with one `words` line · [`.reel`](examples/water-cycle.reel) · [SVG](docs/gallery/water-cycle.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/sound-waves.mp4"><img src="https://muskec06.github.io/tinyreel/media/sound-waves.jpg" width="400" alt="A speaker sends out rings; tall and short, close and far waves; a wave reaches an ear"></a><br>**Physics**: how sound travels, rings that repeat from one `repeat=` line each · [`.reel`](examples/sound-waves.reel) · [SVG](docs/gallery/sound-waves.svg) | <a href="https://muskec06.github.io/tinyreel/media/pendulum-clock.mp4"><img src="https://muskec06.github.io/tinyreel/media/pendulum-clock.jpg" width="400" alt="A pendulum swings, an escape wheel steps one tooth a tick, gears turn the clock hands"></a><br>**How things work**: a pendulum clock, ticking along with one `swing=` and one `repeat=` line · [`.reel`](examples/pendulum-clock.reel) · [SVG](docs/gallery/pendulum-clock.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/heartbeat.mp4"><img src="https://muskec06.github.io/tinyreel/media/heartbeat.jpg" width="400" alt="A heart beats, blood dots circle the lungs and the body, a monitor trace draws, 75 beats a minute"></a><br>**Biology**: the heartbeat, a pump that beats in time with its drum from one `swing=` line · [`.reel`](examples/heartbeat.reel) · [SVG](docs/gallery/heartbeat.svg) | <a href="https://muskec06.github.io/tinyreel/media/delivery-route.mp4"><img src="https://muskec06.github.io/tinyreel/media/delivery-route.jpg" width="400" alt="A van follows the road round its corners on a small map and lights up three stops"></a><br>**Map**: a van drives its route, stopping at each house: one `follow … turn` line per leg · [`.reel`](examples/delivery-route.reel) · [SVG](docs/gallery/delivery-route.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/projectile.mp4"><img src="https://muskec06.github.io/tinyreel/media/projectile.jpg" width="400" alt="A ball thrown at 30, 60 and 45 degrees on real parabolas; 30 and 60 land together, 45 goes furthest"></a><br>**Physics**: one throw at three angles, the ball and its arrow on each parabola with `follow … turn` · [`.reel`](examples/projectile.reel) · [SVG](docs/gallery/projectile.svg) | |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -141,12 +142,13 @@ What a model has to write for the same scene. The right column is the compiler's
 | ohms-law | 746 | 2,518 | 3.4× | 147.2 KB |
 | passwords (36 s, parts, `sub=words`) | 1,536 | 13,536 | 8.8× | 557.2 KB |
 | pendulum-clock (21 s, `sub=words`) | 988 | 6,911 | 7.0× | 358.0 KB |
+| projectile (19.5 s, `sub=words`) | 745 | 5,405 | 7.3× | 393.5 KB |
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,576 | 7.5× | 298.9 KB |
-| **total** | **16,991** | **108,892** | **6.4×** | |
+| **total** | **17,736** | **114,297** | **6.4×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

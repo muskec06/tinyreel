@@ -286,6 +286,17 @@
   "sourceBytes": 2381
  },
  {
+  "name": "projectile",
+  "title": "Throw and catch: the same throw at 30, 60 and 45 degrees; real parabolas, so 30 and 60 land together and 45 goes furthest.",
+  "bytes": 402980,
+  "visualBytes": 59974,
+  "audioBytes": 327740,
+  "runtimeBytes": 14636,
+  "tracks": 9,
+  "duration": 19.5,
+  "sourceBytes": 1802
+ },
+ {
   "name": "pythagoras",
   "title": "Pythagoras by rearrangement: four copies of one right triangle in a square of side a + b leave c², then, slid, leave a² and b².",
   "bytes": 505466,

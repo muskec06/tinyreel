@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `projectile` (19.5 s): one throw at 30°, 60° and 45° on real parabolas; the ball and its arrow follow each arc with `follow … turn`.
 
 ## 0.149.0 — 2026-12-19 (Follow in the guide)
 - The guide (v20) has a `follow` row; 74 of 80 short answers clean (v19: 70), and all eight answers to two new path briefs use `follow`.
