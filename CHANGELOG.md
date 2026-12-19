@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.155.0 — 2026-12-19 (The seasons)
 - New example `seasons` (27 s): why summer is warm; the Earth's tilted axis stays put while `follow` carries it round the Sun, and the Earth is closest in January.
 
 ## 0.154.0 — 2026-12-19 (Lighter follow)

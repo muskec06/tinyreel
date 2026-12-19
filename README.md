@@ -146,8 +146,8 @@ What a model has to write for the same scene. The right column is the compiler's
 | pendulum-clock (21 s, `sub=words`) | 988 | 6,911 | 7.0× | 358.0 KB |
 | projectile (19.5 s, `sub=words`) | 745 | 5,405 | 7.3× | 354.1 KB |
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
-| seasons (27 s, `sub=words`) | 612 | 5,672 | 9.3× | 456.8 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
+| seasons (27 s, `sub=words`) | 612 | 5,672 | 9.3× | 456.8 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,576 | 7.5× | 290.7 KB |
