@@ -402,7 +402,7 @@ Sound has no picture; the stills show the subtitles it makes. The mix is levelle
 
 ### say
 `say 0.5s "Text to speak."` adds a voice and its subtitle (`voice=en-us rate=150 nosub`). Speech takes about
-0.4 s a word; a voice that starts up to 0.5 s early is moved after the previous one. `say +0.3s "…"` starts 0.3 s
+0.4 s a word (without a voice engine the compiler estimates it from the words, letters and pauses, D-137); a voice that starts up to 0.5 s early is moved after the previous one. `say +0.3s "…"` starts 0.3 s
 after the voice before it ends (in a part, never before the part starts), so lines never overlap whatever their length.
 A last voice that ends after the reel lengthens it by up to 1.5 s, or up to 5 s when it is written `say +…`.
 A motion that ends after the reel (one play of its span; `repeat=`, `swing=` and `steps=` may run on to the end) is a warning: it would be cut off.

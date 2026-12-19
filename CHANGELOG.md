@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Closer voice estimate without a voice engine: words, letters and pauses instead of 0.36 s a word; mean error against Piper 0.50 → 0.25 s (`tools/voice-estimate.mjs`). Saved answers rescored.
 
 ## 0.167.0 — 2026-12-19 (Agents edit refraction and lever)
 - Edit eval: two cases on the new scenes, refraction in glass and the lever with the weight at 3 m; 91 of 104 changes land.

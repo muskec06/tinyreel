@@ -7,32 +7,32 @@ Regenerate with `npm run bench`.
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit.reel | 856 | 4030 | 4.7× | 175.2 KB |
 | app-tap.reel | 764 | 2080 | 2.7× | 117.4 KB |
-| binary-search.reel | 906 | 9290 | 10.3× | 425.0 KB |
+| binary-search.reel | 906 | 9288 | 10.3× | 425.0 KB |
 | compound-interest.reel | 778 | 8295 | 10.7× | 388.1 KB |
-| countdown.reel | 452 | 2394 | 5.3× | 82.8 KB |
-| data-story.reel | 431 | 2722 | 6.3× | 131.9 KB |
+| countdown.reel | 452 | 2396 | 5.3× | 82.8 KB |
+| data-story.reel | 431 | 2707 | 6.3× | 131.9 KB |
 | delivery-route.reel | 787 | 4610 | 5.9× | 282.1 KB |
-| eclipse.reel | 679 | 8136 | 12.0× | 448.4 KB |
-| git-branch.reel | 827 | 5756 | 7.0× | 323.4 KB |
+| eclipse.reel | 679 | 8140 | 12.0× | 448.4 KB |
+| git-branch.reel | 827 | 5748 | 7.0× | 323.4 KB |
 | greeting.reel | 371 | 1175 | 3.2× | 97.6 KB |
-| heartbeat.reel | 814 | 9233 | 11.3× | 398.5 KB |
+| heartbeat.reel | 814 | 9245 | 11.4× | 398.5 KB |
 | hello.reel | 579 | 1848 | 3.2× | 159.5 KB |
 | jingle.reel | 679 | 2024 | 3.0× | 108.3 KB |
 | lever.reel | 649 | 5866 | 9.0× | 439.4 KB |
-| moon-phases.reel | 1100 | 6576 | 6.0× | 302.1 KB |
+| moon-phases.reel | 1100 | 6580 | 6.0× | 302.1 KB |
 | ohms-law.reel | 746 | 2518 | 3.4× | 147.2 KB |
 | orbits.reel | 921 | 6812 | 7.4× | 523.8 KB |
-| passwords.reel | 1540 | 13534 | 8.8× | 557.2 KB |
+| passwords.reel | 1540 | 13536 | 8.8× | 557.2 KB |
 | pendulum-clock.reel | 988 | 6911 | 7.0× | 358.0 KB |
-| projectile.reel | 745 | 5405 | 7.3× | 354.1 KB |
-| pythagoras.reel | 1103 | 6873 | 6.2× | 493.6 KB |
-| refraction.reel | 719 | 6101 | 8.5× | 423.0 KB |
+| projectile.reel | 745 | 5399 | 7.2× | 354.1 KB |
+| pythagoras.reel | 1103 | 6869 | 6.2× | 493.6 KB |
+| refraction.reel | 719 | 6103 | 8.5× | 423.0 KB |
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
-| seasons.reel | 612 | 5672 | 9.3× | 456.8 KB |
+| seasons.reel | 612 | 5666 | 9.3× | 456.8 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
-| sound-waves.reel | 1067 | 7485 | 7.0× | 377.9 KB |
-| tides.reel | 699 | 7205 | 10.3× | 500.6 KB |
-| water-cycle.reel | 874 | 6576 | 7.5× | 290.7 KB |
-| **total** | **22019** | **154087** | **7.0×** | |
+| sound-waves.reel | 1067 | 7487 | 7.0× | 377.9 KB |
+| tides.reel | 699 | 7213 | 10.3× | 500.6 KB |
+| water-cycle.reel | 874 | 6582 | 7.5× | 290.7 KB |
+| **total** | **22019** | **154088** | **7.0×** | |
 
-sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).
+sub=words on hello.reel: +2227 bytes of CSS and markup for 7.8 s of speech (286 B/s).

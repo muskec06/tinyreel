@@ -6,8 +6,8 @@
 | --- | ---: | ---: |
 | off-frame | 0 | 0.0 % |
 | empty-poster | 4 | 0.2 % |
-| voice-overlap | 124 | 6.5 % |
-| voice-late | 14 | 0.7 % |
+| voice-overlap | 137 | 7.2 % |
+| voice-late | 18 | 0.9 % |
 | motion-late | 1 | 0.1 % |
 | relative-child | 8 | 0.4 % |
 | unread-word | 0 | 0.0 % |

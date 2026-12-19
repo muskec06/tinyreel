@@ -82,12 +82,12 @@ test('render --no-subs leaves the drawn subtitles out and still writes the .vtt'
     execFileSync(process.execPath, ['tools/render.mjs', join(dir, `${name}.svg`), '-o', join(dir, `${name}.png`), '--still', '2', '--scale', '1', ...flags], { env: { ...process.env, CHROME_PATH: chrome } });
     return readFileSync(join(dir, `${name}.png`));
   };
-  const said = (await compile(`${base}\nsay 0.5s "A short line."`, { voice: null })).svg;
+  const said = (await compile(`${base}\nsay 0.5s "A short line for the subtitle."`, { voice: null })).svg;
   const plain = (await compile(base, { voice: null })).svg;
   assert.notDeepEqual(run(said, 'with'), run(plain, 'plain'), 'the subtitle is drawn by default');
   assert.deepEqual(run(said, 'clean', '--no-subs'), run(plain, 'plain2'), 'with --no-subs the frame is the scene without its subtitle');
   execFileSync(process.execPath, ['tools/render.mjs', join(dir, 'with.svg'), '-o', join(dir, 'v.mp4'), '--fps', '5', '--scale', '1', '--no-subs'], { env: { ...process.env, CHROME_PATH: chrome } });
-  assert.match(readFileSync(join(dir, 'v.vtt'), 'utf8'), /A short line\./);
+  assert.match(readFileSync(join(dir, 'v.vtt'), 'utf8'), /A short line for the subtitle\./);
 });
 
 test('the player seeks by dragging along its bottom strip, and a click elsewhere still plays', { skip: !chrome && 'no Chrome' }, async () => {

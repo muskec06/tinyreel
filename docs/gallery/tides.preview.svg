@@ -1,129 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="34.1" data-poster="19" id="r1329j" role="img" aria-labelledby="r1329j_title r1329j_desc">
-<title id="r1329j_title">Two tides a day</title><desc id="r1329j_desc">The sea rises and falls twice a day, and the Moon is the reason. It pulls hardest on the side of the Earth that faces it, and least on the far side. So the ocean stretches into two bulges, one toward the Moon and one away from it. As the Earth turns, a harbour passes through both: two high tides and two low tides every day. The Moon moves on a little, so each high tide comes almost an hour later than the day before.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="29.7" data-poster="19" id="r1939i" role="img" aria-labelledby="r1939i_title r1939i_desc">
+<title id="r1939i_title">Two tides a day</title><desc id="r1939i_desc">The sea rises and falls twice a day, and the Moon is the reason. It pulls hardest on the side of the Earth that faces it, and least on the far side. So the ocean stretches into two bulges, one toward the Moon and one away from it. As the Earth turns, a harbour passes through both: two high tides and two low tides every day. The Moon moves on a little, so each high tide comes almost an hour later than the day before.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>#r1329j .a{animation-duration:34.1s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
-@media (prefers-reduced-motion:reduce){#r1329j .a{animation-play-state:paused;animation-delay:-19s}}
-@keyframes r1329jk0{0%{opacity:0}0.000%{opacity:0}1.466%{opacity:1}100%{opacity:1}}
-@keyframes r1329jk1{0%{opacity:0}13.490%{opacity:0}14.956%{opacity:1}29.326%{opacity:1}29.328%{opacity:0}100%{opacity:0}}
-@keyframes r1329jk2{0%{opacity:0}13.490%{opacity:0}14.956%{opacity:1}29.326%{opacity:1}29.328%{opacity:0}100%{opacity:0}}
-@keyframes r1329jk3{0%{opacity:0}13.490%{opacity:0}14.956%{opacity:1}29.326%{opacity:1}29.328%{opacity:0}100%{opacity:0}}
-@keyframes r1329jk4{0%{opacity:0}13.490%{opacity:0}14.956%{opacity:1}29.326%{opacity:1}29.328%{opacity:0}100%{opacity:0}}
-@keyframes r1329jk9{0%{opacity:1}29.912%{opacity:1}31.378%{opacity:0.6}32.845%{opacity:1}34.311%{opacity:0.6}35.777%{opacity:1}100%{opacity:1}}
-@keyframes r1329jk10{0%{transform:rotate(0deg)}45.455%{transform:rotate(0deg)}63.050%{transform:rotate(-360deg)}63.053%{transform:rotate(0deg)}80.645%{transform:rotate(-360deg)}100%{transform:rotate(-360deg)}}
-@keyframes r1329jk11{0%{opacity:0}45.748%{opacity:0}47.214%{opacity:1}100%{opacity:1}}
-@keyframes r1329jk12{0%{opacity:0}45.748%{opacity:0}47.214%{opacity:1}100%{opacity:1}}
-@keyframes r1329jk13{0%{transform:translate(0px,0px)}49.443%{transform:translate(0px,0px)}49.443%{transform:translate(0px,0px)}50.029%{transform:translate(0px,-25.6px)}53.988%{transform:translate(0px,-25.6px)}54.575%{transform:translate(0px,-51.2px)}58.563%{transform:translate(0px,-51.2px)}59.150%{transform:translate(0px,-76.80000000000001px)}63.109%{transform:translate(0px,-76.80000000000001px)}63.695%{transform:translate(0px,-102.4px)}67.683%{transform:translate(0px,-102.4px)}68.270%{transform:translate(0px,-128px)}72.258%{transform:translate(0px,-128px)}72.845%{transform:translate(0px,-153.60000000000002px)}76.804%{transform:translate(0px,-153.60000000000002px)}77.390%{transform:translate(0px,-179.20000000000002px)}100%{transform:translate(0px,-179.20000000000002px)}}
-@keyframes r1329jk14{0%{transform:translate(0px,0px)}45.455%{transform:translate(0px,0px)}51.463%{transform:translate(-0.54px,-13.7px)}57.471%{transform:translate(-2.14px,-27.31px)}62.621%{transform:translate(-4.35px,-38.86px)}69.487%{transform:translate(-8.46px,-53.97px)}74.637%{transform:translate(-12.38px,-65.05px)}80.645%{transform:translate(-17.9px,-77.6px)}100%{transform:translate(-17.9px,-77.6px)}}
-@keyframes r1329jk15{0%{transform:rotate(0deg)}45.455%{transform:rotate(0deg)}80.645%{transform:rotate(-26deg)}100%{transform:rotate(-26deg)}}
-#r1329j .w{animation-timing-function:step-end}
-@keyframes r1329ju0{0%{opacity:0}1.466%{opacity:0}1.818%{opacity:1}17.126%{opacity:1}17.566%{opacity:0}100%{opacity:0}}
-@keyframes r1329ju0w0{0%,2.39%{fill:#fff}1.47%{fill:#ffd166}}
-@keyframes r1329ju0w1{0%,3.31%{fill:#fff}2.39%{fill:#ffd166}}
-@keyframes r1329ju0w2{0%,4.89%{fill:#fff}3.31%{fill:#ffd166}}
-@keyframes r1329ju0w3{0%,5.81%{fill:#fff}4.89%{fill:#ffd166}}
-@keyframes r1329ju0w4{0%,6.73%{fill:#fff}5.81%{fill:#ffd166}}
-@keyframes r1329ju0w5{0%,8.31%{fill:#fff}6.73%{fill:#ffd166}}
-@keyframes r1329ju0w6{0%,9.23%{fill:#fff}8.31%{fill:#ffd166}}
-@keyframes r1329ju0w7{0%,10.55%{fill:#fff}9.23%{fill:#ffd166}}
-@keyframes r1329ju0w8{0%,11.47%{fill:#fff}10.55%{fill:#ffd166}}
-@keyframes r1329ju0w9{0%,12.39%{fill:#fff}11.47%{fill:#ffd166}}
-@keyframes r1329ju0w10{0%,13.31%{fill:#fff}12.39%{fill:#ffd166}}
-@keyframes r1329ju0w11{0%,14.23%{fill:#fff}13.31%{fill:#ffd166}}
-@keyframes r1329ju0w12{0%,15.15%{fill:#fff}14.23%{fill:#ffd166}}
-@keyframes r1329ju0w13{0%,17.13%{fill:#fff}15.15%{fill:#ffd166}}
-@keyframes r1329ju1{0%{opacity:0}18.006%{opacity:0}18.358%{opacity:1}37.889%{opacity:1}38.328%{opacity:0}100%{opacity:0}}
-@keyframes r1329ju1w0{0%,18.92%{fill:#fff}18.01%{fill:#ffd166}}
-@keyframes r1329ju1w1{0%,19.84%{fill:#fff}18.92%{fill:#ffd166}}
-@keyframes r1329ju1w2{0%,21.41%{fill:#fff}19.84%{fill:#ffd166}}
-@keyframes r1329ju1w3{0%,22.32%{fill:#fff}21.41%{fill:#ffd166}}
-@keyframes r1329ju1w4{0%,23.24%{fill:#fff}22.32%{fill:#ffd166}}
-@keyframes r1329ju1w5{0%,24.81%{fill:#fff}23.24%{fill:#ffd166}}
-@keyframes r1329ju1w6{0%,25.72%{fill:#fff}24.81%{fill:#ffd166}}
-@keyframes r1329ju1w7{0%,26.64%{fill:#fff}25.72%{fill:#ffd166}}
-@keyframes r1329ju1w8{0%,27.55%{fill:#fff}26.64%{fill:#ffd166}}
-@keyframes r1329ju1w9{0%,28.47%{fill:#fff}27.55%{fill:#ffd166}}
-@keyframes r1329ju1w10{0%,30.04%{fill:#fff}28.47%{fill:#ffd166}}
-@keyframes r1329ju1w11{0%,31.35%{fill:#fff}30.04%{fill:#ffd166}}
-@keyframes r1329ju1w12{0%,32.26%{fill:#fff}31.35%{fill:#ffd166}}
-@keyframes r1329ju1w13{0%,33.18%{fill:#fff}32.26%{fill:#ffd166}}
-@keyframes r1329ju1w14{0%,34.1%{fill:#fff}33.18%{fill:#ffd166}}
-@keyframes r1329ju1w15{0%,35.01%{fill:#fff}34.1%{fill:#ffd166}}
-@keyframes r1329ju1w16{0%,35.93%{fill:#fff}35.01%{fill:#ffd166}}
-@keyframes r1329ju1w17{0%,37.89%{fill:#fff}35.93%{fill:#ffd166}}
-@keyframes r1329ju2{0%{opacity:0}38.768%{opacity:0}39.120%{opacity:1}56.540%{opacity:1}56.979%{opacity:0}100%{opacity:0}}
-@keyframes r1329ju2w0{0%,39.56%{fill:#fff}38.77%{fill:#ffd166}}
-@keyframes r1329ju2w1{0%,40.34%{fill:#fff}39.56%{fill:#ffd166}}
-@keyframes r1329ju2w2{0%,41.69%{fill:#fff}40.34%{fill:#ffd166}}
-@keyframes r1329ju2w3{0%,43.04%{fill:#fff}41.69%{fill:#ffd166}}
-@keyframes r1329ju2w4{0%,44.39%{fill:#fff}43.04%{fill:#ffd166}}
-@keyframes r1329ju2w5{0%,45.18%{fill:#fff}44.39%{fill:#ffd166}}
-@keyframes r1329ju2w6{0%,46.87%{fill:#fff}45.18%{fill:#ffd166}}
-@keyframes r1329ju2w7{0%,48.22%{fill:#fff}46.87%{fill:#ffd166}}
-@keyframes r1329ju2w8{0%,49.57%{fill:#fff}48.22%{fill:#ffd166}}
-@keyframes r1329ju2w9{0%,50.35%{fill:#fff}49.57%{fill:#ffd166}}
-@keyframes r1329ju2w10{0%,51.14%{fill:#fff}50.35%{fill:#ffd166}}
-@keyframes r1329ju2w11{0%,51.93%{fill:#fff}51.14%{fill:#ffd166}}
-@keyframes r1329ju2w12{0%,53.28%{fill:#fff}51.93%{fill:#ffd166}}
-@keyframes r1329ju2w13{0%,54.63%{fill:#fff}53.28%{fill:#ffd166}}
-@keyframes r1329ju2w14{0%,55.41%{fill:#fff}54.63%{fill:#ffd166}}
-@keyframes r1329ju2w15{0%,56.54%{fill:#fff}55.41%{fill:#ffd166}}
-@keyframes r1329ju3{0%{opacity:0}57.419%{opacity:0}57.771%{opacity:1}77.302%{opacity:1}77.742%{opacity:0}100%{opacity:0}}
-@keyframes r1329ju3w0{0%,58.26%{fill:#fff}57.42%{fill:#ffd166}}
-@keyframes r1329ju3w1{0%,59.11%{fill:#fff}58.26%{fill:#ffd166}}
-@keyframes r1329ju3w2{0%,59.95%{fill:#fff}59.11%{fill:#ffd166}}
-@keyframes r1329ju3w3{0%,61.15%{fill:#fff}59.95%{fill:#ffd166}}
-@keyframes r1329ju3w4{0%,62%{fill:#fff}61.15%{fill:#ffd166}}
-@keyframes r1329ju3w5{0%,63.44%{fill:#fff}62%{fill:#ffd166}}
-@keyframes r1329ju3w6{0%,64.89%{fill:#fff}63.44%{fill:#ffd166}}
-@keyframes r1329ju3w7{0%,65.73%{fill:#fff}64.89%{fill:#ffd166}}
-@keyframes r1329ju3w8{0%,66.94%{fill:#fff}65.73%{fill:#ffd166}}
-@keyframes r1329ju3w9{0%,67.78%{fill:#fff}66.94%{fill:#ffd166}}
-@keyframes r1329ju3w10{0%,68.63%{fill:#fff}67.78%{fill:#ffd166}}
-@keyframes r1329ju3w11{0%,70.07%{fill:#fff}68.63%{fill:#ffd166}}
-@keyframes r1329ju3w12{0%,70.92%{fill:#fff}70.07%{fill:#ffd166}}
-@keyframes r1329ju3w13{0%,71.76%{fill:#fff}70.92%{fill:#ffd166}}
-@keyframes r1329ju3w14{0%,72.6%{fill:#fff}71.76%{fill:#ffd166}}
-@keyframes r1329ju3w15{0%,74.05%{fill:#fff}72.6%{fill:#ffd166}}
-@keyframes r1329ju3w16{0%,76.1%{fill:#fff}74.05%{fill:#ffd166}}
-@keyframes r1329ju3w17{0%,77.3%{fill:#fff}76.1%{fill:#ffd166}}
-@keyframes r1329ju4{0%{opacity:0}78.182%{opacity:0}78.534%{opacity:1}99.120%{opacity:1}99.560%{opacity:0}100%{opacity:0}}
-@keyframes r1329ju4w0{0%,79%{fill:#fff}78.18%{fill:#ffd166}}
-@keyframes r1329ju4w1{0%,79.82%{fill:#fff}79%{fill:#ffd166}}
-@keyframes r1329ju4w2{0%,81.22%{fill:#fff}79.82%{fill:#ffd166}}
-@keyframes r1329ju4w3{0%,82.04%{fill:#fff}81.22%{fill:#ffd166}}
-@keyframes r1329ju4w4{0%,82.86%{fill:#fff}82.04%{fill:#ffd166}}
-@keyframes r1329ju4w5{0%,84.62%{fill:#fff}82.86%{fill:#ffd166}}
-@keyframes r1329ju4w6{0%,85.43%{fill:#fff}84.62%{fill:#ffd166}}
-@keyframes r1329ju4w7{0%,86.25%{fill:#fff}85.43%{fill:#ffd166}}
-@keyframes r1329ju4w8{0%,87.07%{fill:#fff}86.25%{fill:#ffd166}}
-@keyframes r1329ju4w9{0%,88.48%{fill:#fff}87.07%{fill:#ffd166}}
-@keyframes r1329ju4w10{0%,89.88%{fill:#fff}88.48%{fill:#ffd166}}
-@keyframes r1329ju4w11{0%,91.28%{fill:#fff}89.88%{fill:#ffd166}}
-@keyframes r1329ju4w12{0%,92.1%{fill:#fff}91.28%{fill:#ffd166}}
-@keyframes r1329ju4w13{0%,92.92%{fill:#fff}92.1%{fill:#ffd166}}
-@keyframes r1329ju4w14{0%,94.32%{fill:#fff}92.92%{fill:#ffd166}}
-@keyframes r1329ju4w15{0%,95.14%{fill:#fff}94.32%{fill:#ffd166}}
-@keyframes r1329ju4w16{0%,95.96%{fill:#fff}95.14%{fill:#ffd166}}
-@keyframes r1329ju4w17{0%,96.78%{fill:#fff}95.96%{fill:#ffd166}}
-@keyframes r1329ju4w18{0%,99.12%{fill:#fff}96.78%{fill:#ffd166}}</style>
+<style>#r1939i .a{animation-duration:29.7s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#r1939i .a{animation-play-state:paused;animation-delay:-19s}}
+@keyframes r1939ik0{0%{opacity:0}0.000%{opacity:0}1.684%{opacity:1}100%{opacity:1}}
+@keyframes r1939ik1{0%{opacity:0}15.488%{opacity:0}17.172%{opacity:1}33.670%{opacity:1}33.673%{opacity:0}100%{opacity:0}}
+@keyframes r1939ik2{0%{opacity:0}15.488%{opacity:0}17.172%{opacity:1}33.670%{opacity:1}33.673%{opacity:0}100%{opacity:0}}
+@keyframes r1939ik3{0%{opacity:0}15.488%{opacity:0}17.172%{opacity:1}33.670%{opacity:1}33.673%{opacity:0}100%{opacity:0}}
+@keyframes r1939ik4{0%{opacity:0}15.488%{opacity:0}17.172%{opacity:1}33.670%{opacity:1}33.673%{opacity:0}100%{opacity:0}}
+@keyframes r1939ik9{0%{opacity:1}34.343%{opacity:1}36.027%{opacity:0.6}37.710%{opacity:1}39.394%{opacity:0.6}41.077%{opacity:1}100%{opacity:1}}
+@keyframes r1939ik10{0%{transform:rotate(0deg)}52.189%{transform:rotate(0deg)}72.391%{transform:rotate(-360deg)}72.394%{transform:rotate(0deg)}92.593%{transform:rotate(-360deg)}100%{transform:rotate(-360deg)}}
+@keyframes r1939ik11{0%{opacity:0}52.525%{opacity:0}54.209%{opacity:1}100%{opacity:1}}
+@keyframes r1939ik12{0%{opacity:0}52.525%{opacity:0}54.209%{opacity:1}100%{opacity:1}}
+@keyframes r1939ik13{0%{transform:translate(0px,0px)}56.768%{transform:translate(0px,0px)}56.768%{transform:translate(0px,0px)}57.441%{transform:translate(0px,-25.6px)}61.987%{transform:translate(0px,-25.6px)}62.660%{transform:translate(0px,-51.2px)}67.239%{transform:translate(0px,-51.2px)}67.912%{transform:translate(0px,-76.80000000000001px)}72.458%{transform:translate(0px,-76.80000000000001px)}73.131%{transform:translate(0px,-102.4px)}77.710%{transform:translate(0px,-102.4px)}78.384%{transform:translate(0px,-128px)}82.963%{transform:translate(0px,-128px)}83.636%{transform:translate(0px,-153.60000000000002px)}88.182%{transform:translate(0px,-153.60000000000002px)}88.855%{transform:translate(0px,-179.20000000000002px)}100%{transform:translate(0px,-179.20000000000002px)}}
+@keyframes r1939ik14{0%{transform:translate(0px,0px)}52.189%{transform:translate(0px,0px)}59.087%{transform:translate(-0.54px,-13.7px)}65.985%{transform:translate(-2.14px,-27.31px)}71.898%{transform:translate(-4.35px,-38.86px)}79.782%{transform:translate(-8.46px,-53.97px)}85.694%{transform:translate(-12.38px,-65.05px)}92.593%{transform:translate(-17.9px,-77.6px)}100%{transform:translate(-17.9px,-77.6px)}}
+@keyframes r1939ik15{0%{transform:rotate(0deg)}52.189%{transform:rotate(0deg)}92.593%{transform:rotate(-26deg)}100%{transform:rotate(-26deg)}}
+#r1939i .w{animation-timing-function:step-end}
+@keyframes r1939iu0{0%{opacity:0}1.684%{opacity:0}2.088%{opacity:1}16.387%{opacity:1}16.892%{opacity:0}100%{opacity:0}}
+@keyframes r1939iu0w0{0%,2.55%{fill:#fff}1.68%{fill:#ffd166}}
+@keyframes r1939iu0w1{0%,3.41%{fill:#fff}2.55%{fill:#ffd166}}
+@keyframes r1939iu0w2{0%,4.9%{fill:#fff}3.41%{fill:#ffd166}}
+@keyframes r1939iu0w3{0%,5.76%{fill:#fff}4.9%{fill:#ffd166}}
+@keyframes r1939iu0w4{0%,6.63%{fill:#fff}5.76%{fill:#ffd166}}
+@keyframes r1939iu0w5{0%,8.11%{fill:#fff}6.63%{fill:#ffd166}}
+@keyframes r1939iu0w6{0%,8.97%{fill:#fff}8.11%{fill:#ffd166}}
+@keyframes r1939iu0w7{0%,10.21%{fill:#fff}8.97%{fill:#ffd166}}
+@keyframes r1939iu0w8{0%,11.07%{fill:#fff}10.21%{fill:#ffd166}}
+@keyframes r1939iu0w9{0%,11.94%{fill:#fff}11.07%{fill:#ffd166}}
+@keyframes r1939iu0w10{0%,12.8%{fill:#fff}11.94%{fill:#ffd166}}
+@keyframes r1939iu0w11{0%,13.67%{fill:#fff}12.8%{fill:#ffd166}}
+@keyframes r1939iu0w12{0%,14.53%{fill:#fff}13.67%{fill:#ffd166}}
+@keyframes r1939iu0w13{0%,16.39%{fill:#fff}14.53%{fill:#ffd166}}
+@keyframes r1939iu1{0%{opacity:0}17.397%{opacity:0}17.801%{opacity:1}35.848%{opacity:1}36.354%{opacity:0}100%{opacity:0}}
+@keyframes r1939iu1w0{0%,18.25%{fill:#fff}17.4%{fill:#ffd166}}
+@keyframes r1939iu1w1{0%,19.1%{fill:#fff}18.25%{fill:#ffd166}}
+@keyframes r1939iu1w2{0%,20.55%{fill:#fff}19.1%{fill:#ffd166}}
+@keyframes r1939iu1w3{0%,21.4%{fill:#fff}20.55%{fill:#ffd166}}
+@keyframes r1939iu1w4{0%,22.25%{fill:#fff}21.4%{fill:#ffd166}}
+@keyframes r1939iu1w5{0%,23.71%{fill:#fff}22.25%{fill:#ffd166}}
+@keyframes r1939iu1w6{0%,24.56%{fill:#fff}23.71%{fill:#ffd166}}
+@keyframes r1939iu1w7{0%,25.41%{fill:#fff}24.56%{fill:#ffd166}}
+@keyframes r1939iu1w8{0%,26.26%{fill:#fff}25.41%{fill:#ffd166}}
+@keyframes r1939iu1w9{0%,27.11%{fill:#fff}26.26%{fill:#ffd166}}
+@keyframes r1939iu1w10{0%,28.57%{fill:#fff}27.11%{fill:#ffd166}}
+@keyframes r1939iu1w11{0%,29.78%{fill:#fff}28.57%{fill:#ffd166}}
+@keyframes r1939iu1w12{0%,30.63%{fill:#fff}29.78%{fill:#ffd166}}
+@keyframes r1939iu1w13{0%,31.48%{fill:#fff}30.63%{fill:#ffd166}}
+@keyframes r1939iu1w14{0%,32.33%{fill:#fff}31.48%{fill:#ffd166}}
+@keyframes r1939iu1w15{0%,33.18%{fill:#fff}32.33%{fill:#ffd166}}
+@keyframes r1939iu1w16{0%,34.03%{fill:#fff}33.18%{fill:#ffd166}}
+@keyframes r1939iu1w17{0%,35.85%{fill:#fff}34.03%{fill:#ffd166}}
+@keyframes r1939iu2{0%{opacity:0}36.859%{opacity:0}37.263%{opacity:1}54.926%{opacity:1}55.431%{opacity:0}100%{opacity:0}}
+@keyframes r1939iu2w0{0%,37.66%{fill:#fff}36.86%{fill:#ffd166}}
+@keyframes r1939iu2w1{0%,38.46%{fill:#fff}37.66%{fill:#ffd166}}
+@keyframes r1939iu2w2{0%,39.83%{fill:#fff}38.46%{fill:#ffd166}}
+@keyframes r1939iu2w3{0%,41.2%{fill:#fff}39.83%{fill:#ffd166}}
+@keyframes r1939iu2w4{0%,42.58%{fill:#fff}41.2%{fill:#ffd166}}
+@keyframes r1939iu2w5{0%,43.38%{fill:#fff}42.58%{fill:#ffd166}}
+@keyframes r1939iu2w6{0%,45.09%{fill:#fff}43.38%{fill:#ffd166}}
+@keyframes r1939iu2w7{0%,46.46%{fill:#fff}45.09%{fill:#ffd166}}
+@keyframes r1939iu2w8{0%,47.84%{fill:#fff}46.46%{fill:#ffd166}}
+@keyframes r1939iu2w9{0%,48.64%{fill:#fff}47.84%{fill:#ffd166}}
+@keyframes r1939iu2w10{0%,49.44%{fill:#fff}48.64%{fill:#ffd166}}
+@keyframes r1939iu2w11{0%,50.24%{fill:#fff}49.44%{fill:#ffd166}}
+@keyframes r1939iu2w12{0%,51.61%{fill:#fff}50.24%{fill:#ffd166}}
+@keyframes r1939iu2w13{0%,52.98%{fill:#fff}51.61%{fill:#ffd166}}
+@keyframes r1939iu2w14{0%,53.78%{fill:#fff}52.98%{fill:#ffd166}}
+@keyframes r1939iu2w15{0%,54.93%{fill:#fff}53.78%{fill:#ffd166}}
+@keyframes r1939iu3{0%{opacity:0}55.936%{opacity:0}56.340%{opacity:1}77.414%{opacity:1}77.919%{opacity:0}100%{opacity:0}}
+@keyframes r1939iu3w0{0%,56.85%{fill:#fff}55.94%{fill:#ffd166}}
+@keyframes r1939iu3w1{0%,57.76%{fill:#fff}56.85%{fill:#ffd166}}
+@keyframes r1939iu3w2{0%,58.67%{fill:#fff}57.76%{fill:#ffd166}}
+@keyframes r1939iu3w3{0%,59.97%{fill:#fff}58.67%{fill:#ffd166}}
+@keyframes r1939iu3w4{0%,60.88%{fill:#fff}59.97%{fill:#ffd166}}
+@keyframes r1939iu3w5{0%,62.44%{fill:#fff}60.88%{fill:#ffd166}}
+@keyframes r1939iu3w6{0%,64.01%{fill:#fff}62.44%{fill:#ffd166}}
+@keyframes r1939iu3w7{0%,64.92%{fill:#fff}64.01%{fill:#ffd166}}
+@keyframes r1939iu3w8{0%,66.22%{fill:#fff}64.92%{fill:#ffd166}}
+@keyframes r1939iu3w9{0%,67.13%{fill:#fff}66.22%{fill:#ffd166}}
+@keyframes r1939iu3w10{0%,68.04%{fill:#fff}67.13%{fill:#ffd166}}
+@keyframes r1939iu3w11{0%,69.6%{fill:#fff}68.04%{fill:#ffd166}}
+@keyframes r1939iu3w12{0%,70.52%{fill:#fff}69.6%{fill:#ffd166}}
+@keyframes r1939iu3w13{0%,71.43%{fill:#fff}70.52%{fill:#ffd166}}
+@keyframes r1939iu3w14{0%,72.34%{fill:#fff}71.43%{fill:#ffd166}}
+@keyframes r1939iu3w15{0%,73.9%{fill:#fff}72.34%{fill:#ffd166}}
+@keyframes r1939iu3w16{0%,76.11%{fill:#fff}73.9%{fill:#ffd166}}
+@keyframes r1939iu3w17{0%,77.41%{fill:#fff}76.11%{fill:#ffd166}}
+@keyframes r1939iu4{0%{opacity:0}78.424%{opacity:0}78.828%{opacity:1}98.855%{opacity:1}99.360%{opacity:0}100%{opacity:0}}
+@keyframes r1939iu4w0{0%,79.22%{fill:#fff}78.42%{fill:#ffd166}}
+@keyframes r1939iu4w1{0%,80.02%{fill:#fff}79.22%{fill:#ffd166}}
+@keyframes r1939iu4w2{0%,81.39%{fill:#fff}80.02%{fill:#ffd166}}
+@keyframes r1939iu4w3{0%,82.19%{fill:#fff}81.39%{fill:#ffd166}}
+@keyframes r1939iu4w4{0%,82.99%{fill:#fff}82.19%{fill:#ffd166}}
+@keyframes r1939iu4w5{0%,84.7%{fill:#fff}82.99%{fill:#ffd166}}
+@keyframes r1939iu4w6{0%,85.5%{fill:#fff}84.7%{fill:#ffd166}}
+@keyframes r1939iu4w7{0%,86.3%{fill:#fff}85.5%{fill:#ffd166}}
+@keyframes r1939iu4w8{0%,87.1%{fill:#fff}86.3%{fill:#ffd166}}
+@keyframes r1939iu4w9{0%,88.47%{fill:#fff}87.1%{fill:#ffd166}}
+@keyframes r1939iu4w10{0%,89.84%{fill:#fff}88.47%{fill:#ffd166}}
+@keyframes r1939iu4w11{0%,91.21%{fill:#fff}89.84%{fill:#ffd166}}
+@keyframes r1939iu4w12{0%,92.01%{fill:#fff}91.21%{fill:#ffd166}}
+@keyframes r1939iu4w13{0%,92.81%{fill:#fff}92.01%{fill:#ffd166}}
+@keyframes r1939iu4w14{0%,94.18%{fill:#fff}92.81%{fill:#ffd166}}
+@keyframes r1939iu4w15{0%,94.97%{fill:#fff}94.18%{fill:#ffd166}}
+@keyframes r1939iu4w16{0%,95.77%{fill:#fff}94.97%{fill:#ffd166}}
+@keyframes r1939iu4w17{0%,96.57%{fill:#fff}95.77%{fill:#ffd166}}
+@keyframes r1939iu4w18{0%,98.86%{fill:#fff}96.57%{fill:#ffd166}}</style>
 <rect width="640" height="360" fill="#0b1222"/>
-<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk0"><text x="320" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eef7">Two tides a day</text></g></g>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik0"><text x="320" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eef7">Two tides a day</text></g></g>
 <g id="orbit"><path d="M393.1 226.8 A177 177 0 0 0 355.6 76.2" fill="none" stroke="#2b3a55" stroke-width="1.5" stroke-dasharray="4 6"/></g>
 <g id="route"><path d="M397 190 A177 177 0 0 0 379.1 112.4" fill="none" stroke="none"/></g>
-<g id="ocean"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk9"><g class="a" style="transform-box:view-box;transform-origin:220px 190px;animation-name:r1329jk15"><ellipse cx="220" cy="190" rx="74" ry="52" fill="#1f5fa8"/></g></g></g>
-<g id="earth"><g class="a" style="transform-box:view-box;transform-origin:220px 190px;animation-name:r1329jk10"><circle cx="220" cy="190" r="44" fill="#2f7d5a"/><g id="cap"><circle cx="220" cy="190" r="12" fill="#e8eef7" opacity="0.8"/></g><g id="harbour"><circle cx="264" cy="190" r="5" fill="#ffd166" stroke="#0b1222" stroke-width="1.5"/></g></g></g>
-<g id="moon"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk14"><circle cx="397" cy="190" r="13" fill="#c8d1de"/></g></g>
-<g id="a1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk1"><g transform="translate(292,120) scale(1.6667)"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g id="a2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk2"><g transform="translate(207,127) scale(1.0833)"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g id="a3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk3"><g transform="translate(133,133) scale(0.5833)"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g id="pull"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk4"><text x="220" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#ffd166">the Moon's pull: strong near, weak far</text></g></g>
-<g id="hk"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk11"><circle cx="452" cy="246" r="5" fill="#ffd166"/></g></g>
-<g id="tide"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1329jk12"><clipPath id="r1329jk13"><rect x="-10000" y="233.4" width="20000" height="24"/></clipPath><g clip-path="url(#r1329jk13)"><g class="a" style="animation-name:r1329jk13"><text x="466" y="251" text-anchor="start" font-size="16" font-weight="400" fill="#e8eef7"><tspan x="466">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan><tspan x="466" dy="25.6">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan><tspan x="466" dy="25.6">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan><tspan x="466" dy="25.6">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan></text></g></g></g></g>
-<g class="a sub" style="animation-name:r1329ju0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.50..5.84"><tspan x="320"><tspan class="a w" style="animation-name:r1329ju0w0">The</tspan> <tspan class="a w" style="animation-name:r1329ju0w1">sea</tspan> <tspan class="a w" style="animation-name:r1329ju0w2">rises</tspan> <tspan class="a w" style="animation-name:r1329ju0w3">and</tspan> <tspan class="a w" style="animation-name:r1329ju0w4">falls</tspan> <tspan class="a w" style="animation-name:r1329ju0w5">twice</tspan> <tspan class="a w" style="animation-name:r1329ju0w6">a</tspan> <tspan class="a w" style="animation-name:r1329ju0w7">day,</tspan> <tspan class="a w" style="animation-name:r1329ju0w8">and</tspan> <tspan class="a w" style="animation-name:r1329ju0w9">the</tspan> <tspan class="a w" style="animation-name:r1329ju0w10">Moon</tspan> <tspan class="a w" style="animation-name:r1329ju0w11">is</tspan> <tspan class="a w" style="animation-name:r1329ju0w12">the</tspan> <tspan class="a w" style="animation-name:r1329ju0w13">reason.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:r1329ju1"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="6.14..12.92"><tspan x="320"><tspan class="a w" style="animation-name:r1329ju1w0">It</tspan> <tspan class="a w" style="animation-name:r1329ju1w1">pulls</tspan> <tspan class="a w" style="animation-name:r1329ju1w2">hardest</tspan> <tspan class="a w" style="animation-name:r1329ju1w3">on</tspan> <tspan class="a w" style="animation-name:r1329ju1w4">the</tspan> <tspan class="a w" style="animation-name:r1329ju1w5">side</tspan> <tspan class="a w" style="animation-name:r1329ju1w6">of</tspan> <tspan class="a w" style="animation-name:r1329ju1w7">the</tspan> <tspan class="a w" style="animation-name:r1329ju1w8">Earth</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1329ju1w9">that</tspan> <tspan class="a w" style="animation-name:r1329ju1w10">faces</tspan> <tspan class="a w" style="animation-name:r1329ju1w11">it,</tspan> <tspan class="a w" style="animation-name:r1329ju1w12">and</tspan> <tspan class="a w" style="animation-name:r1329ju1w13">least</tspan> <tspan class="a w" style="animation-name:r1329ju1w14">on</tspan> <tspan class="a w" style="animation-name:r1329ju1w15">the</tspan> <tspan class="a w" style="animation-name:r1329ju1w16">far</tspan> <tspan class="a w" style="animation-name:r1329ju1w17">side.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:r1329ju2"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="13.22..19.28"><tspan x="320"><tspan class="a w" style="animation-name:r1329ju2w0">So</tspan> <tspan class="a w" style="animation-name:r1329ju2w1">the</tspan> <tspan class="a w" style="animation-name:r1329ju2w2">ocean</tspan> <tspan class="a w" style="animation-name:r1329ju2w3">stretches</tspan> <tspan class="a w" style="animation-name:r1329ju2w4">into</tspan> <tspan class="a w" style="animation-name:r1329ju2w5">two</tspan> <tspan class="a w" style="animation-name:r1329ju2w6">bulges,</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1329ju2w7">one</tspan> <tspan class="a w" style="animation-name:r1329ju2w8">toward</tspan> <tspan class="a w" style="animation-name:r1329ju2w9">the</tspan> <tspan class="a w" style="animation-name:r1329ju2w10">Moon</tspan> <tspan class="a w" style="animation-name:r1329ju2w11">and</tspan> <tspan class="a w" style="animation-name:r1329ju2w12">one</tspan> <tspan class="a w" style="animation-name:r1329ju2w13">away</tspan> <tspan class="a w" style="animation-name:r1329ju2w14">from</tspan> <tspan class="a w" style="animation-name:r1329ju2w15">it.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:r1329ju3"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="19.58..26.36"><tspan x="320"><tspan class="a w" style="animation-name:r1329ju3w0">As</tspan> <tspan class="a w" style="animation-name:r1329ju3w1">the</tspan> <tspan class="a w" style="animation-name:r1329ju3w2">Earth</tspan> <tspan class="a w" style="animation-name:r1329ju3w3">turns,</tspan> <tspan class="a w" style="animation-name:r1329ju3w4">a</tspan> <tspan class="a w" style="animation-name:r1329ju3w5">harbour</tspan> <tspan class="a w" style="animation-name:r1329ju3w6">passes</tspan> <tspan class="a w" style="animation-name:r1329ju3w7">through</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1329ju3w8">both:</tspan> <tspan class="a w" style="animation-name:r1329ju3w9">two</tspan> <tspan class="a w" style="animation-name:r1329ju3w10">high</tspan> <tspan class="a w" style="animation-name:r1329ju3w11">tides</tspan> <tspan class="a w" style="animation-name:r1329ju3w12">and</tspan> <tspan class="a w" style="animation-name:r1329ju3w13">two</tspan> <tspan class="a w" style="animation-name:r1329ju3w14">low</tspan> <tspan class="a w" style="animation-name:r1329ju3w15">tides</tspan> <tspan class="a w" style="animation-name:r1329ju3w16">every</tspan> <tspan class="a w" style="animation-name:r1329ju3w17">day.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:r1329ju4"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="26.66..33.80"><tspan x="320"><tspan class="a w" style="animation-name:r1329ju4w0">The</tspan> <tspan class="a w" style="animation-name:r1329ju4w1">Moon</tspan> <tspan class="a w" style="animation-name:r1329ju4w2">moves</tspan> <tspan class="a w" style="animation-name:r1329ju4w3">on</tspan> <tspan class="a w" style="animation-name:r1329ju4w4">a</tspan> <tspan class="a w" style="animation-name:r1329ju4w5">little,</tspan> <tspan class="a w" style="animation-name:r1329ju4w6">so</tspan> <tspan class="a w" style="animation-name:r1329ju4w7">each</tspan> <tspan class="a w" style="animation-name:r1329ju4w8">high</tspan> <tspan class="a w" style="animation-name:r1329ju4w9">tide</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1329ju4w10">comes</tspan> <tspan class="a w" style="animation-name:r1329ju4w11">almost</tspan> <tspan class="a w" style="animation-name:r1329ju4w12">an</tspan> <tspan class="a w" style="animation-name:r1329ju4w13">hour</tspan> <tspan class="a w" style="animation-name:r1329ju4w14">later</tspan> <tspan class="a w" style="animation-name:r1329ju4w15">than</tspan> <tspan class="a w" style="animation-name:r1329ju4w16">the</tspan> <tspan class="a w" style="animation-name:r1329ju4w17">day</tspan> <tspan class="a w" style="animation-name:r1329ju4w18">before.</tspan></tspan></text></g>
+<g id="ocean"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik9"><g class="a" style="transform-box:view-box;transform-origin:220px 190px;animation-name:r1939ik15"><ellipse cx="220" cy="190" rx="74" ry="52" fill="#1f5fa8"/></g></g></g>
+<g id="earth"><g class="a" style="transform-box:view-box;transform-origin:220px 190px;animation-name:r1939ik10"><circle cx="220" cy="190" r="44" fill="#2f7d5a"/><g id="cap"><circle cx="220" cy="190" r="12" fill="#e8eef7" opacity="0.8"/></g><g id="harbour"><circle cx="264" cy="190" r="5" fill="#ffd166" stroke="#0b1222" stroke-width="1.5"/></g></g></g>
+<g id="moon"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik14"><circle cx="397" cy="190" r="13" fill="#c8d1de"/></g></g>
+<g id="a1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik1"><g transform="translate(292,120) scale(1.6667)"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="a2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik2"><g transform="translate(207,127) scale(1.0833)"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="a3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik3"><g transform="translate(133,133) scale(0.5833)"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="pull"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik4"><text x="220" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#ffd166">the Moon's pull: strong near, weak far</text></g></g>
+<g id="hk"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik11"><circle cx="452" cy="246" r="5" fill="#ffd166"/></g></g>
+<g id="tide"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1939ik12"><clipPath id="r1939ik13"><rect x="-10000" y="233.4" width="20000" height="24"/></clipPath><g clip-path="url(#r1939ik13)"><g class="a" style="animation-name:r1939ik13"><text x="466" y="251" text-anchor="start" font-size="16" font-weight="400" fill="#e8eef7"><tspan x="466">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan><tspan x="466" dy="25.6">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan><tspan x="466" dy="25.6">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan><tspan x="466" dy="25.6">harbour: high tide</tspan><tspan x="466" dy="25.6">harbour: low tide</tspan></text></g></g></g></g>
+<g class="a sub" style="animation-name:r1939iu0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.50..4.87"><tspan x="320"><tspan class="a w" style="animation-name:r1939iu0w0">The</tspan> <tspan class="a w" style="animation-name:r1939iu0w1">sea</tspan> <tspan class="a w" style="animation-name:r1939iu0w2">rises</tspan> <tspan class="a w" style="animation-name:r1939iu0w3">and</tspan> <tspan class="a w" style="animation-name:r1939iu0w4">falls</tspan> <tspan class="a w" style="animation-name:r1939iu0w5">twice</tspan> <tspan class="a w" style="animation-name:r1939iu0w6">a</tspan> <tspan class="a w" style="animation-name:r1939iu0w7">day,</tspan> <tspan class="a w" style="animation-name:r1939iu0w8">and</tspan> <tspan class="a w" style="animation-name:r1939iu0w9">the</tspan> <tspan class="a w" style="animation-name:r1939iu0w10">Moon</tspan> <tspan class="a w" style="animation-name:r1939iu0w11">is</tspan> <tspan class="a w" style="animation-name:r1939iu0w12">the</tspan> <tspan class="a w" style="animation-name:r1939iu0w13">reason.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1939iu1"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="5.17..10.65"><tspan x="320"><tspan class="a w" style="animation-name:r1939iu1w0">It</tspan> <tspan class="a w" style="animation-name:r1939iu1w1">pulls</tspan> <tspan class="a w" style="animation-name:r1939iu1w2">hardest</tspan> <tspan class="a w" style="animation-name:r1939iu1w3">on</tspan> <tspan class="a w" style="animation-name:r1939iu1w4">the</tspan> <tspan class="a w" style="animation-name:r1939iu1w5">side</tspan> <tspan class="a w" style="animation-name:r1939iu1w6">of</tspan> <tspan class="a w" style="animation-name:r1939iu1w7">the</tspan> <tspan class="a w" style="animation-name:r1939iu1w8">Earth</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1939iu1w9">that</tspan> <tspan class="a w" style="animation-name:r1939iu1w10">faces</tspan> <tspan class="a w" style="animation-name:r1939iu1w11">it,</tspan> <tspan class="a w" style="animation-name:r1939iu1w12">and</tspan> <tspan class="a w" style="animation-name:r1939iu1w13">least</tspan> <tspan class="a w" style="animation-name:r1939iu1w14">on</tspan> <tspan class="a w" style="animation-name:r1939iu1w15">the</tspan> <tspan class="a w" style="animation-name:r1939iu1w16">far</tspan> <tspan class="a w" style="animation-name:r1939iu1w17">side.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1939iu2"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="10.95..16.31"><tspan x="320"><tspan class="a w" style="animation-name:r1939iu2w0">So</tspan> <tspan class="a w" style="animation-name:r1939iu2w1">the</tspan> <tspan class="a w" style="animation-name:r1939iu2w2">ocean</tspan> <tspan class="a w" style="animation-name:r1939iu2w3">stretches</tspan> <tspan class="a w" style="animation-name:r1939iu2w4">into</tspan> <tspan class="a w" style="animation-name:r1939iu2w5">two</tspan> <tspan class="a w" style="animation-name:r1939iu2w6">bulges,</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1939iu2w7">one</tspan> <tspan class="a w" style="animation-name:r1939iu2w8">toward</tspan> <tspan class="a w" style="animation-name:r1939iu2w9">the</tspan> <tspan class="a w" style="animation-name:r1939iu2w10">Moon</tspan> <tspan class="a w" style="animation-name:r1939iu2w11">and</tspan> <tspan class="a w" style="animation-name:r1939iu2w12">one</tspan> <tspan class="a w" style="animation-name:r1939iu2w13">away</tspan> <tspan class="a w" style="animation-name:r1939iu2w14">from</tspan> <tspan class="a w" style="animation-name:r1939iu2w15">it.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1939iu3"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="16.61..22.99"><tspan x="320"><tspan class="a w" style="animation-name:r1939iu3w0">As</tspan> <tspan class="a w" style="animation-name:r1939iu3w1">the</tspan> <tspan class="a w" style="animation-name:r1939iu3w2">Earth</tspan> <tspan class="a w" style="animation-name:r1939iu3w3">turns,</tspan> <tspan class="a w" style="animation-name:r1939iu3w4">a</tspan> <tspan class="a w" style="animation-name:r1939iu3w5">harbour</tspan> <tspan class="a w" style="animation-name:r1939iu3w6">passes</tspan> <tspan class="a w" style="animation-name:r1939iu3w7">through</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1939iu3w8">both:</tspan> <tspan class="a w" style="animation-name:r1939iu3w9">two</tspan> <tspan class="a w" style="animation-name:r1939iu3w10">high</tspan> <tspan class="a w" style="animation-name:r1939iu3w11">tides</tspan> <tspan class="a w" style="animation-name:r1939iu3w12">and</tspan> <tspan class="a w" style="animation-name:r1939iu3w13">two</tspan> <tspan class="a w" style="animation-name:r1939iu3w14">low</tspan> <tspan class="a w" style="animation-name:r1939iu3w15">tides</tspan> <tspan class="a w" style="animation-name:r1939iu3w16">every</tspan> <tspan class="a w" style="animation-name:r1939iu3w17">day.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1939iu4"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="23.29..29.36"><tspan x="320"><tspan class="a w" style="animation-name:r1939iu4w0">The</tspan> <tspan class="a w" style="animation-name:r1939iu4w1">Moon</tspan> <tspan class="a w" style="animation-name:r1939iu4w2">moves</tspan> <tspan class="a w" style="animation-name:r1939iu4w3">on</tspan> <tspan class="a w" style="animation-name:r1939iu4w4">a</tspan> <tspan class="a w" style="animation-name:r1939iu4w5">little,</tspan> <tspan class="a w" style="animation-name:r1939iu4w6">so</tspan> <tspan class="a w" style="animation-name:r1939iu4w7">each</tspan> <tspan class="a w" style="animation-name:r1939iu4w8">high</tspan> <tspan class="a w" style="animation-name:r1939iu4w9">tide</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:r1939iu4w10">comes</tspan> <tspan class="a w" style="animation-name:r1939iu4w11">almost</tspan> <tspan class="a w" style="animation-name:r1939iu4w12">an</tspan> <tspan class="a w" style="animation-name:r1939iu4w13">hour</tspan> <tspan class="a w" style="animation-name:r1939iu4w14">later</tspan> <tspan class="a w" style="animation-name:r1939iu4w15">than</tspan> <tspan class="a w" style="animation-name:r1939iu4w16">the</tspan> <tspan class="a w" style="animation-name:r1939iu4w17">day</tspan> <tspan class="a w" style="animation-name:r1939iu4w18">before.</tspan></tspan></text></g>
 
 
 </svg>

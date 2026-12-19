@@ -142,12 +142,15 @@ test('forms models write: one color from the shape own fill, swapped sfx args, s
 
 test('a voice up to 0.5 s early is moved after the one before (note); a later one stays a warning', async () => {
   const words = (n) => Array.from({ length: n }, () => 'word').join(' ');
-  // estimate: 0.3 + 0.36 per word, so 5 words = 2.1 s
-  const r = await compile(`reel 640x360 9s\nsay 0s "${words(5)}"\nsay 1.8s "${words(2)}"\nsay 3s "${words(2)}"`, { tts: null });
-  assert.deepEqual(r.notes, ['line 3: voice moved from 1.80s to 2.25s, after line 2', 'line 4: voice moved from 3.00s to 3.42s, after line 3']); // the move can push the next one
+  const end = 0.5 + estimateSpeech(words(5)), early = +(end - 0.3).toFixed(2), at = +(end + 0.15).toFixed(2);
+  const r = await compile(`reel 640x360 9s\nsay 0.5s "${words(5)}"\nsay ${early}s "${words(2)}"`, { tts: null });
+  assert.equal(r.notes.length, 1);
+  const [, from, to] = r.notes[0].match(/^line 3: voice moved from ([\d.]+)s to ([\d.]+)s, after line 2$/);
+  assert.equal(+from, early);
+  assert.ok(Math.abs(+to - at) <= 0.011, `${to} ≈ ${at}`);
   assert.ok(!r.warnings.some((w) => /voice starts/.test(w)));
-  assert.match(r.svg, /kind="voice" at="2\.250s"/);
-  assert.match(r.svg, /data-t="2\.25\.\.3\.27"/);
+  const placed = [...r.svg.matchAll(/kind="voice" at="([\d.]+)s"/g)].map((m) => +m[1]);
+  assert.ok(Math.abs(placed[1] - at) <= 0.011, `${placed[1]} ≈ ${at}`);
   const far = await compile(`reel 640x360 9s\nsay 0s "${words(5)}"\nsay 1s "${words(2)}"`, { tts: null });
   assert.deepEqual(far.notes, []);
   assert.match(far.warnings.join('\n'), /line 3: voice starts at 1\.00s/);
@@ -224,8 +227,8 @@ test('an empty poster frame is a warning; a poster on a part boundary is not', a
 
 test('say +0.3s starts after the voice before ends; in a part never before the part', async () => {
   const r = await compile('reel 320x180 auto\npart 6s a\nrect a 0,0 10x10\nsay 0.5s "This first sentence is long enough to run on."\nsay +0.3s "Second line."\npart 4s b\nrect b 0,0 10x10\nsay +0.2s "Third."', { voice: null });
-  assert.deepEqual(r.voices, [{ ln: 4, t0: 0.5, t1: 4.04, part: 'a', abs: [0.5, 4.04] }, { ln: 5, t0: 4.34, t1: 5.36, part: 'a', abs: [4.34, 5.36] }, { ln: 8, t0: 0.2, t1: 0.86, part: 'b', abs: [6.2, 6.86] }]);
-  assert.match(r.svg, /data-t="4\.34\.\.5\.36"/);
+  assert.deepEqual(r.voices, [{ ln: 4, t0: 0.5, t1: 3.51, part: 'a', abs: [0.5, 3.51] }, { ln: 5, t0: 3.81, t1: 4.88, part: 'a', abs: [3.81, 4.88] }, { ln: 8, t0: 0.2, t1: 0.92, part: 'b', abs: [6.2, 6.92] }]);
+  assert.match(r.svg, /data-t="3\.81\.\.4\.88"/);
   assert.deepEqual(r.warnings.filter((w) => !/no voice engine/.test(w)), []);
   assert.equal((await compile('reel 320x180 3s\nrect a 0,0 10x10\nsay +0.4s "First."', { voice: null })).voices[0].t0, 0.4);
   await assert.rejects(compile('reel 320x180 3s\nsay +x "Bad."', { voice: null }), /line 2: /);

@@ -7,3 +7,7 @@
 - Decision: none new; equations change via a two-step `words` line instead of a second text.
 - Open: media/lever.mp4 and .jpg come from the Pages workflow on push.
 - Left: nothing for this step.
+
+### phase-165/02-phase165-gate — done (35fcf65)
+- What exists: report docs/reports/2026-12-19-phase-165.md, 0.166.0, phase-166 step files (edit cases for refraction and lever; gate).
+- Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.

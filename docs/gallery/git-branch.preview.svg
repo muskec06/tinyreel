@@ -1,102 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="21" data-poster="16.5" data-parts="0 merge" id="rg3o6f" role="img" aria-labelledby="rg3o6f_title rg3o6f_desc">
-<title id="rg3o6f_title">Branch and merge</title><desc id="rg3o6f_desc">Main holds the work everyone shares. A branch starts a new line of work from here. Commits on the branch leave main alone. Meanwhile, main moves on. A merge brings the branch back, in one new commit. Two lines of work, one history.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="21" data-poster="16.5" data-parts="0 merge" id="r1t62p" role="img" aria-labelledby="r1t62p_title r1t62p_desc">
+<title id="r1t62p_title">Branch and merge</title><desc id="r1t62p_desc">Main holds the work everyone shares. A branch starts a new line of work from here. Commits on the branch leave main alone. Meanwhile, main moves on. A merge brings the branch back, in one new commit. Two lines of work, one history.</desc>
 <!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
-<style>#rg3o6f .a{animation-duration:21s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
-@media (prefers-reduced-motion:reduce){#rg3o6f .a{animation-play-state:paused;animation-delay:-16.5s}}
-@keyframes rg3o6fk0{0%{opacity:0}0.000%{opacity:0}2.381%{opacity:1}100%{opacity:1}}
-@keyframes rg3o6fk1{0%{opacity:0}1.429%{opacity:0}3.333%{opacity:1}100%{opacity:1}}
-@keyframes rg3o6fk2{0%{stroke-dashoffset:1.5}1.905%{stroke-dashoffset:1}6.667%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
-@keyframes rg3o6fk3{0%{transform:scale(0)}4.286%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}5.714%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes rg3o6fk4{0%{transform:scale(0)}6.667%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}8.095%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes rg3o6fk5{0%{opacity:0}5.714%{opacity:0}7.619%{opacity:1}100%{opacity:1}}
-@keyframes rg3o6fk6{0%{stroke-dashoffset:1.5}17.143%{stroke-dashoffset:1}21.905%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
-@keyframes rg3o6fk7{0%{opacity:0}20.952%{opacity:0}22.857%{opacity:1}100%{opacity:1}}
-@keyframes rg3o6fk8_0{0%{width:0px}17.143%{width:0px;animation-timing-function:steps(23,end)}21.905%{width:167.6px}100%{width:167.6px}}
-@keyframes rg3o6fk9{0%{transform:scale(0)}38.095%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}39.524%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes rg3o6fk10_0{0%{width:0px}36.190%{width:0px;animation-timing-function:steps(23,end)}40.000%{width:167.6px}100%{width:167.6px}}
-@keyframes rg3o6fk11{0%{transform:scale(0)}44.762%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.190%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes rg3o6fk12_0{0%{width:0px}42.857%{width:0px;animation-timing-function:steps(23,end)}46.667%{width:167.6px}100%{width:167.6px}}
-@keyframes rg3o6fk13{0%{transform:scale(0)}51.429%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.857%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes rg3o6fk14_0{0%{width:0px}61.905%{width:0px;animation-timing-function:steps(17,end)}64.762%{width:124.4px}100%{width:124.4px}}
-@keyframes rg3o6fk15_0{0%{width:0px}66.667%{width:0px;animation-timing-function:steps(19,end)}69.524%{width:138.8px}100%{width:138.8px}}
-@keyframes rg3o6fk16{0%{stroke-dashoffset:1.5}69.524%{stroke-dashoffset:1}73.333%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
-@keyframes rg3o6fk17{0%{transform:scale(0)}73.333%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}75.238%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes rg3o6fk18{0%{opacity:1}75.238%{opacity:1}76.548%{opacity:0.5}77.857%{opacity:1}79.167%{opacity:0.5}80.476%{opacity:1}81.786%{opacity:0.5}83.095%{opacity:1}84.405%{opacity:0.5}85.714%{opacity:1}100%{opacity:1}}
-#rg3o6f .w{animation-timing-function:step-end}
-@keyframes rg3o6fu0{0%{opacity:0}2.857%{opacity:0}3.429%{opacity:1}14.571%{opacity:1}15.286%{opacity:0}100%{opacity:0}}
-@keyframes rg3o6fu0w0{0%,4.12%{fill:#fff}2.86%{fill:#ffd166}}
-@keyframes rg3o6fu0w1{0%,5.38%{fill:#fff}4.12%{fill:#ffd166}}
-@keyframes rg3o6fu0w2{0%,6.64%{fill:#fff}5.38%{fill:#ffd166}}
-@keyframes rg3o6fu0w3{0%,7.9%{fill:#fff}6.64%{fill:#ffd166}}
-@keyframes rg3o6fu0w4{0%,11.87%{fill:#fff}7.9%{fill:#ffd166}}
-@keyframes rg3o6fu0w5{0%,14.57%{fill:#fff}11.87%{fill:#ffd166}}
-@keyframes rg3o6fu1{0%{opacity:0}16.190%{opacity:0}16.762%{opacity:1}34.524%{opacity:1}35.238%{opacity:0}100%{opacity:0}}
-@keyframes rg3o6fu1w0{0%,17.74%{fill:#fff}16.19%{fill:#ffd166}}
-@keyframes rg3o6fu1w1{0%,19.28%{fill:#fff}17.74%{fill:#ffd166}}
-@keyframes rg3o6fu1w2{0%,20.83%{fill:#fff}19.28%{fill:#ffd166}}
-@keyframes rg3o6fu1w3{0%,22.38%{fill:#fff}20.83%{fill:#ffd166}}
-@keyframes rg3o6fu1w4{0%,23.92%{fill:#fff}22.38%{fill:#ffd166}}
-@keyframes rg3o6fu1w5{0%,26.57%{fill:#fff}23.92%{fill:#ffd166}}
-@keyframes rg3o6fu1w6{0%,28.12%{fill:#fff}26.57%{fill:#ffd166}}
-@keyframes rg3o6fu1w7{0%,29.66%{fill:#fff}28.12%{fill:#ffd166}}
-@keyframes rg3o6fu1w8{0%,31.21%{fill:#fff}29.66%{fill:#ffd166}}
-@keyframes rg3o6fu1w9{0%,34.52%{fill:#fff}31.21%{fill:#ffd166}}
-@keyframes rg3o6fu2{0%{opacity:0}35.238%{opacity:0}35.810%{opacity:1}48.667%{opacity:1}49.381%{opacity:0}100%{opacity:0}}
-@keyframes rg3o6fu2w0{0%,37.48%{fill:#fff}35.24%{fill:#ffd166}}
-@keyframes rg3o6fu2w1{0%,38.78%{fill:#fff}37.48%{fill:#ffd166}}
-@keyframes rg3o6fu2w2{0%,40.09%{fill:#fff}38.78%{fill:#ffd166}}
-@keyframes rg3o6fu2w3{0%,41.39%{fill:#fff}40.09%{fill:#ffd166}}
-@keyframes rg3o6fu2w4{0%,43.63%{fill:#fff}41.39%{fill:#ffd166}}
-@keyframes rg3o6fu2w5{0%,44.94%{fill:#fff}43.63%{fill:#ffd166}}
-@keyframes rg3o6fu2w6{0%,48.67%{fill:#fff}44.94%{fill:#ffd166}}
-@keyframes rg3o6fu3{0%{opacity:0}50.476%{opacity:0}51.048%{opacity:1}58.762%{opacity:1}59.476%{opacity:0}100%{opacity:0}}
-@keyframes rg3o6fu3w0{0%,53.86%{fill:#fff}50.48%{fill:#ffd166}}
-@keyframes rg3o6fu3w1{0%,55.04%{fill:#fff}53.86%{fill:#ffd166}}
-@keyframes rg3o6fu3w2{0%,57.07%{fill:#fff}55.04%{fill:#ffd166}}
-@keyframes rg3o6fu3w3{0%,58.76%{fill:#fff}57.07%{fill:#ffd166}}
-@keyframes rg3o6fu4{0%{opacity:0}61.905%{opacity:0}62.476%{opacity:1}80.476%{opacity:1}81.190%{opacity:0}100%{opacity:0}}
-@keyframes rg3o6fu4w0{0%,63.33%{fill:#fff}61.9%{fill:#ffd166}}
-@keyframes rg3o6fu4w1{0%,65.78%{fill:#fff}63.33%{fill:#ffd166}}
-@keyframes rg3o6fu4w2{0%,67.21%{fill:#fff}65.78%{fill:#ffd166}}
-@keyframes rg3o6fu4w3{0%,68.64%{fill:#fff}67.21%{fill:#ffd166}}
-@keyframes rg3o6fu4w4{0%,70.07%{fill:#fff}68.64%{fill:#ffd166}}
-@keyframes rg3o6fu4w5{0%,72.11%{fill:#fff}70.07%{fill:#ffd166}}
-@keyframes rg3o6fu4w6{0%,73.54%{fill:#fff}72.11%{fill:#ffd166}}
-@keyframes rg3o6fu4w7{0%,75.99%{fill:#fff}73.54%{fill:#ffd166}}
-@keyframes rg3o6fu4w8{0%,77.41%{fill:#fff}75.99%{fill:#ffd166}}
-@keyframes rg3o6fu4w9{0%,80.48%{fill:#fff}77.41%{fill:#ffd166}}
-@keyframes rg3o6fu5{0%{opacity:0}83.810%{opacity:0}84.381%{opacity:1}95.524%{opacity:1}96.238%{opacity:0}100%{opacity:0}}
-@keyframes rg3o6fu5w0{0%,85.02%{fill:#fff}83.81%{fill:#ffd166}}
-@keyframes rg3o6fu5w1{0%,87.08%{fill:#fff}85.02%{fill:#ffd166}}
-@keyframes rg3o6fu5w2{0%,88.29%{fill:#fff}87.08%{fill:#ffd166}}
-@keyframes rg3o6fu5w3{0%,90.01%{fill:#fff}88.29%{fill:#ffd166}}
-@keyframes rg3o6fu5w4{0%,92.08%{fill:#fff}90.01%{fill:#ffd166}}
-@keyframes rg3o6fu5w5{0%,95.52%{fill:#fff}92.08%{fill:#ffd166}}</style>
+<style>#r1t62p .a{animation-duration:21s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#r1t62p .a{animation-play-state:paused;animation-delay:-16.5s}}
+@keyframes r1t62pk0{0%{opacity:0}0.000%{opacity:0}2.381%{opacity:1}100%{opacity:1}}
+@keyframes r1t62pk1{0%{opacity:0}1.429%{opacity:0}3.333%{opacity:1}100%{opacity:1}}
+@keyframes r1t62pk2{0%{stroke-dashoffset:1.5}1.905%{stroke-dashoffset:1}6.667%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes r1t62pk3{0%{transform:scale(0)}4.286%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}5.714%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1t62pk4{0%{transform:scale(0)}6.667%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}8.095%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1t62pk5{0%{opacity:0}5.714%{opacity:0}7.619%{opacity:1}100%{opacity:1}}
+@keyframes r1t62pk6{0%{stroke-dashoffset:1.5}17.143%{stroke-dashoffset:1}21.905%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes r1t62pk7{0%{opacity:0}20.952%{opacity:0}22.857%{opacity:1}100%{opacity:1}}
+@keyframes r1t62pk8_0{0%{width:0px}17.143%{width:0px;animation-timing-function:steps(23,end)}21.905%{width:167.6px}100%{width:167.6px}}
+@keyframes r1t62pk9{0%{transform:scale(0)}38.095%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}39.524%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1t62pk10_0{0%{width:0px}36.190%{width:0px;animation-timing-function:steps(23,end)}40.000%{width:167.6px}100%{width:167.6px}}
+@keyframes r1t62pk11{0%{transform:scale(0)}44.762%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}46.190%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1t62pk12_0{0%{width:0px}42.857%{width:0px;animation-timing-function:steps(23,end)}46.667%{width:167.6px}100%{width:167.6px}}
+@keyframes r1t62pk13{0%{transform:scale(0)}51.429%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52.857%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1t62pk14_0{0%{width:0px}61.905%{width:0px;animation-timing-function:steps(17,end)}64.762%{width:124.4px}100%{width:124.4px}}
+@keyframes r1t62pk15_0{0%{width:0px}66.667%{width:0px;animation-timing-function:steps(19,end)}69.524%{width:138.8px}100%{width:138.8px}}
+@keyframes r1t62pk16{0%{stroke-dashoffset:1.5}69.524%{stroke-dashoffset:1}73.333%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes r1t62pk17{0%{transform:scale(0)}73.333%{transform:scale(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}75.238%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes r1t62pk18{0%{opacity:1}75.238%{opacity:1}76.548%{opacity:0.5}77.857%{opacity:1}79.167%{opacity:0.5}80.476%{opacity:1}81.786%{opacity:0.5}83.095%{opacity:1}84.405%{opacity:0.5}85.714%{opacity:1}100%{opacity:1}}
+#r1t62p .w{animation-timing-function:step-end}
+@keyframes r1t62pu0{0%{opacity:0}2.857%{opacity:0}3.429%{opacity:1}14.671%{opacity:1}15.386%{opacity:0}100%{opacity:0}}
+@keyframes r1t62pu0w0{0%,4.13%{fill:#fff}2.86%{fill:#ffd166}}
+@keyframes r1t62pu0w1{0%,5.4%{fill:#fff}4.13%{fill:#ffd166}}
+@keyframes r1t62pu0w2{0%,6.67%{fill:#fff}5.4%{fill:#ffd166}}
+@keyframes r1t62pu0w3{0%,7.95%{fill:#fff}6.67%{fill:#ffd166}}
+@keyframes r1t62pu0w4{0%,11.95%{fill:#fff}7.95%{fill:#ffd166}}
+@keyframes r1t62pu0w5{0%,14.67%{fill:#fff}11.95%{fill:#ffd166}}
+@keyframes r1t62pu1{0%{opacity:0}16.190%{opacity:0}16.762%{opacity:1}30.495%{opacity:1}31.210%{opacity:0}100%{opacity:0}}
+@keyframes r1t62pu1w0{0%,17.4%{fill:#fff}16.19%{fill:#ffd166}}
+@keyframes r1t62pu1w1{0%,18.6%{fill:#fff}17.4%{fill:#ffd166}}
+@keyframes r1t62pu1w2{0%,19.81%{fill:#fff}18.6%{fill:#ffd166}}
+@keyframes r1t62pu1w3{0%,21.02%{fill:#fff}19.81%{fill:#ffd166}}
+@keyframes r1t62pu1w4{0%,22.22%{fill:#fff}21.02%{fill:#ffd166}}
+@keyframes r1t62pu1w5{0%,24.29%{fill:#fff}22.22%{fill:#ffd166}}
+@keyframes r1t62pu1w6{0%,25.5%{fill:#fff}24.29%{fill:#ffd166}}
+@keyframes r1t62pu1w7{0%,26.7%{fill:#fff}25.5%{fill:#ffd166}}
+@keyframes r1t62pu1w8{0%,27.91%{fill:#fff}26.7%{fill:#ffd166}}
+@keyframes r1t62pu1w9{0%,30.5%{fill:#fff}27.91%{fill:#ffd166}}
+@keyframes r1t62pu2{0%{opacity:0}35.238%{opacity:0}35.810%{opacity:1}47.886%{opacity:1}48.600%{opacity:0}100%{opacity:0}}
+@keyframes r1t62pu2w0{0%,37.35%{fill:#fff}35.24%{fill:#ffd166}}
+@keyframes r1t62pu2w1{0%,38.58%{fill:#fff}37.35%{fill:#ffd166}}
+@keyframes r1t62pu2w2{0%,39.81%{fill:#fff}38.58%{fill:#ffd166}}
+@keyframes r1t62pu2w3{0%,41.03%{fill:#fff}39.81%{fill:#ffd166}}
+@keyframes r1t62pu2w4{0%,43.14%{fill:#fff}41.03%{fill:#ffd166}}
+@keyframes r1t62pu2w5{0%,44.37%{fill:#fff}43.14%{fill:#ffd166}}
+@keyframes r1t62pu2w6{0%,47.89%{fill:#fff}44.37%{fill:#ffd166}}
+@keyframes r1t62pu3{0%{opacity:0}50.476%{opacity:0}51.048%{opacity:1}60.410%{opacity:1}61.124%{opacity:0}100%{opacity:0}}
+@keyframes r1t62pu3w0{0%,54.53%{fill:#fff}50.48%{fill:#ffd166}}
+@keyframes r1t62pu3w1{0%,55.95%{fill:#fff}54.53%{fill:#ffd166}}
+@keyframes r1t62pu3w2{0%,58.38%{fill:#fff}55.95%{fill:#ffd166}}
+@keyframes r1t62pu3w3{0%,60.41%{fill:#fff}58.38%{fill:#ffd166}}
+@keyframes r1t62pu4{0%{opacity:0}61.905%{opacity:0}62.476%{opacity:1}78.805%{opacity:1}79.519%{opacity:0}100%{opacity:0}}
+@keyframes r1t62pu4w0{0%,63.2%{fill:#fff}61.9%{fill:#ffd166}}
+@keyframes r1t62pu4w1{0%,65.43%{fill:#fff}63.2%{fill:#ffd166}}
+@keyframes r1t62pu4w2{0%,66.73%{fill:#fff}65.43%{fill:#ffd166}}
+@keyframes r1t62pu4w3{0%,68.03%{fill:#fff}66.73%{fill:#ffd166}}
+@keyframes r1t62pu4w4{0%,69.33%{fill:#fff}68.03%{fill:#ffd166}}
+@keyframes r1t62pu4w5{0%,71.19%{fill:#fff}69.33%{fill:#ffd166}}
+@keyframes r1t62pu4w6{0%,72.49%{fill:#fff}71.19%{fill:#ffd166}}
+@keyframes r1t62pu4w7{0%,74.72%{fill:#fff}72.49%{fill:#ffd166}}
+@keyframes r1t62pu4w8{0%,76.02%{fill:#fff}74.72%{fill:#ffd166}}
+@keyframes r1t62pu4w9{0%,78.8%{fill:#fff}76.02%{fill:#ffd166}}
+@keyframes r1t62pu5{0%{opacity:0}83.810%{opacity:0}84.381%{opacity:1}95.410%{opacity:1}96.124%{opacity:0}100%{opacity:0}}
+@keyframes r1t62pu5w0{0%,85%{fill:#fff}83.81%{fill:#ffd166}}
+@keyframes r1t62pu5w1{0%,87.05%{fill:#fff}85%{fill:#ffd166}}
+@keyframes r1t62pu5w2{0%,88.24%{fill:#fff}87.05%{fill:#ffd166}}
+@keyframes r1t62pu5w3{0%,89.95%{fill:#fff}88.24%{fill:#ffd166}}
+@keyframes r1t62pu5w4{0%,92%{fill:#fff}89.95%{fill:#ffd166}}
+@keyframes r1t62pu5w5{0%,95.41%{fill:#fff}92%{fill:#ffd166}}</style>
 <rect width="640" height="360" fill="#0e1726"/>
-<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk0"><text x="320" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#e8eef7">Branch and merge</text></g></g>
-<g id="main"><line x1="40" y1="150" x2="390" y2="150" stroke="#82aaff" stroke-width="4" stroke-linecap="round" class="a" style="animation-name:rg3o6fk2" pathLength="1" stroke-dasharray="1 2"/></g>
-<g id="lmain"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk5"><text x="40" y="130" text-anchor="start" font-size="14" font-weight="400" fill="#82aaff">main</text></g></g>
-<g id="out"><path d="M130 150 C165 150 165 230 200 230 L290 230" fill="none" stroke="#c792ea" stroke-width="4" stroke-linecap="round" class="a" style="animation-name:rg3o6fk6" pathLength="1" stroke-dasharray="1 2"/></g>
-<g id="back"><path d="M290 230 C325 230 325 150 360 150" fill="none" stroke="#c792ea" stroke-width="4" stroke-linecap="round" class="a" style="animation-name:rg3o6fk16" pathLength="1" stroke-dasharray="1 2"/></g>
-<g id="lfeat"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk7"><text x="200" y="258" text-anchor="start" font-size="14" font-weight="400" fill="#c792ea">feature</text></g></g>
-<g id="c1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk3"><circle cx="70" cy="150" r="9" fill="#82aaff"/></g></g>
-<g id="c2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk4"><circle cx="130" cy="150" r="9" fill="#82aaff"/></g></g>
-<g id="f1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk9"><circle cx="210" cy="230" r="9" fill="#c792ea"/></g></g>
-<g id="f2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk11"><circle cx="270" cy="230" r="9" fill="#c792ea"/></g></g>
-<g id="c3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk13"><circle cx="240" cy="150" r="9" fill="#82aaff"/></g></g>
-<g id="m"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk18"><circle cx="360" cy="150" r="12" fill="#3cff9a"/></g></g></g>
-<g id="panel"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rg3o6fk1"><rect x="410" y="88" width="214" height="170" rx="10" fill="#111a2e"/></g></g>
-<g id="k1"><clipPath id="rg3o6fk8"><rect class="a" x="424" y="104.8" width="0" height="18" style="animation-name:rg3o6fk8_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#rg3o6fk8)"><tspan x="424" y="118"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> switch -c feature</tspan></text></g>
-<g id="k2"><clipPath id="rg3o6fk10"><rect class="a" x="424" y="132.8" width="0" height="18" style="animation-name:rg3o6fk10_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#rg3o6fk10)"><tspan x="424" y="146"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> commit -m <tspan fill="#a6e3a1">&quot;login&quot;</tspan></tspan></text></g>
-<g id="k3"><clipPath id="rg3o6fk12"><rect class="a" x="424" y="160.8" width="0" height="18" style="animation-name:rg3o6fk12_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#rg3o6fk12)"><tspan x="424" y="174"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> commit -m <tspan fill="#a6e3a1">&quot;tests&quot;</tspan></tspan></text></g>
-<g id="k4"><clipPath id="rg3o6fk14"><rect class="a" x="424" y="188.8" width="0" height="18" style="animation-name:rg3o6fk14_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#rg3o6fk14)"><tspan x="424" y="202"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> switch main</tspan></text></g>
-<g id="k5"><clipPath id="rg3o6fk15"><rect class="a" x="424" y="216.8" width="0" height="18" style="animation-name:rg3o6fk15_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#rg3o6fk15)"><tspan x="424" y="230"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> merge feature</tspan></text></g>
-<g class="a sub" style="animation-name:rg3o6fu0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.60..3.06"><tspan x="320"><tspan class="a w" style="animation-name:rg3o6fu0w0">Main</tspan> <tspan class="a w" style="animation-name:rg3o6fu0w1">holds</tspan> <tspan class="a w" style="animation-name:rg3o6fu0w2">the</tspan> <tspan class="a w" style="animation-name:rg3o6fu0w3">work</tspan> <tspan class="a w" style="animation-name:rg3o6fu0w4">everyone</tspan> <tspan class="a w" style="animation-name:rg3o6fu0w5">shares.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rg3o6fu1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="3.40..7.25"><tspan x="320"><tspan class="a w" style="animation-name:rg3o6fu1w0">A</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w1">branch</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w2">starts</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w3">a</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w4">new</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w5">line</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w6">of</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w7">work</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w8">from</tspan> <tspan class="a w" style="animation-name:rg3o6fu1w9">here.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rg3o6fu2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="7.40..10.22"><tspan x="320"><tspan class="a w" style="animation-name:rg3o6fu2w0">Commits</tspan> <tspan class="a w" style="animation-name:rg3o6fu2w1">on</tspan> <tspan class="a w" style="animation-name:rg3o6fu2w2">the</tspan> <tspan class="a w" style="animation-name:rg3o6fu2w3">branch</tspan> <tspan class="a w" style="animation-name:rg3o6fu2w4">leave</tspan> <tspan class="a w" style="animation-name:rg3o6fu2w5">main</tspan> <tspan class="a w" style="animation-name:rg3o6fu2w6">alone.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rg3o6fu3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="10.60..12.34"><tspan x="320"><tspan class="a w" style="animation-name:rg3o6fu3w0">Meanwhile,</tspan> <tspan class="a w" style="animation-name:rg3o6fu3w1">main</tspan> <tspan class="a w" style="animation-name:rg3o6fu3w2">moves</tspan> <tspan class="a w" style="animation-name:rg3o6fu3w3">on.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rg3o6fu4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="13.00..16.90"><tspan x="320"><tspan class="a w" style="animation-name:rg3o6fu4w0">A</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w1">merge</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w2">brings</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w3">the</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w4">branch</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w5">back,</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w6">in</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w7">one</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w8">new</tspan> <tspan class="a w" style="animation-name:rg3o6fu4w9">commit.</tspan></tspan></text></g>
-<g class="a sub" style="animation-name:rg3o6fu5"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="17.60..20.06"><tspan x="320"><tspan class="a w" style="animation-name:rg3o6fu5w0">Two</tspan> <tspan class="a w" style="animation-name:rg3o6fu5w1">lines</tspan> <tspan class="a w" style="animation-name:rg3o6fu5w2">of</tspan> <tspan class="a w" style="animation-name:rg3o6fu5w3">work,</tspan> <tspan class="a w" style="animation-name:rg3o6fu5w4">one</tspan> <tspan class="a w" style="animation-name:rg3o6fu5w5">history.</tspan></tspan></text></g>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk0"><text x="320" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#e8eef7">Branch and merge</text></g></g>
+<g id="main"><line x1="40" y1="150" x2="390" y2="150" stroke="#82aaff" stroke-width="4" stroke-linecap="round" class="a" style="animation-name:r1t62pk2" pathLength="1" stroke-dasharray="1 2"/></g>
+<g id="lmain"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk5"><text x="40" y="130" text-anchor="start" font-size="14" font-weight="400" fill="#82aaff">main</text></g></g>
+<g id="out"><path d="M130 150 C165 150 165 230 200 230 L290 230" fill="none" stroke="#c792ea" stroke-width="4" stroke-linecap="round" class="a" style="animation-name:r1t62pk6" pathLength="1" stroke-dasharray="1 2"/></g>
+<g id="back"><path d="M290 230 C325 230 325 150 360 150" fill="none" stroke="#c792ea" stroke-width="4" stroke-linecap="round" class="a" style="animation-name:r1t62pk16" pathLength="1" stroke-dasharray="1 2"/></g>
+<g id="lfeat"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk7"><text x="200" y="258" text-anchor="start" font-size="14" font-weight="400" fill="#c792ea">feature</text></g></g>
+<g id="c1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk3"><circle cx="70" cy="150" r="9" fill="#82aaff"/></g></g>
+<g id="c2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk4"><circle cx="130" cy="150" r="9" fill="#82aaff"/></g></g>
+<g id="f1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk9"><circle cx="210" cy="230" r="9" fill="#c792ea"/></g></g>
+<g id="f2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk11"><circle cx="270" cy="230" r="9" fill="#c792ea"/></g></g>
+<g id="c3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk13"><circle cx="240" cy="150" r="9" fill="#82aaff"/></g></g>
+<g id="m"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk17"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk18"><circle cx="360" cy="150" r="12" fill="#3cff9a"/></g></g></g>
+<g id="panel"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:r1t62pk1"><rect x="410" y="88" width="214" height="170" rx="10" fill="#111a2e"/></g></g>
+<g id="k1"><clipPath id="r1t62pk8"><rect class="a" x="424" y="104.8" width="0" height="18" style="animation-name:r1t62pk8_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#r1t62pk8)"><tspan x="424" y="118"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> switch -c feature</tspan></text></g>
+<g id="k2"><clipPath id="r1t62pk10"><rect class="a" x="424" y="132.8" width="0" height="18" style="animation-name:r1t62pk10_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#r1t62pk10)"><tspan x="424" y="146"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> commit -m <tspan fill="#a6e3a1">&quot;login&quot;</tspan></tspan></text></g>
+<g id="k3"><clipPath id="r1t62pk12"><rect class="a" x="424" y="160.8" width="0" height="18" style="animation-name:r1t62pk12_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#r1t62pk12)"><tspan x="424" y="174"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> commit -m <tspan fill="#a6e3a1">&quot;tests&quot;</tspan></tspan></text></g>
+<g id="k4"><clipPath id="r1t62pk14"><rect class="a" x="424" y="188.8" width="0" height="18" style="animation-name:r1t62pk14_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#r1t62pk14)"><tspan x="424" y="202"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> switch main</tspan></text></g>
+<g id="k5"><clipPath id="r1t62pk15"><rect class="a" x="424" y="216.8" width="0" height="18" style="animation-name:r1t62pk15_0"/></clipPath><text font-size="12" fill="#d6deeb" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve" clip-path="url(#r1t62pk15)"><tspan x="424" y="230"><tspan fill="#c792ea">$</tspan> <tspan fill="#82aaff">git</tspan> merge feature</tspan></text></g>
+<g class="a sub" style="animation-name:r1t62pu0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.60..3.08"><tspan x="320"><tspan class="a w" style="animation-name:r1t62pu0w0">Main</tspan> <tspan class="a w" style="animation-name:r1t62pu0w1">holds</tspan> <tspan class="a w" style="animation-name:r1t62pu0w2">the</tspan> <tspan class="a w" style="animation-name:r1t62pu0w3">work</tspan> <tspan class="a w" style="animation-name:r1t62pu0w4">everyone</tspan> <tspan class="a w" style="animation-name:r1t62pu0w5">shares.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1t62pu1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="3.40..6.40"><tspan x="320"><tspan class="a w" style="animation-name:r1t62pu1w0">A</tspan> <tspan class="a w" style="animation-name:r1t62pu1w1">branch</tspan> <tspan class="a w" style="animation-name:r1t62pu1w2">starts</tspan> <tspan class="a w" style="animation-name:r1t62pu1w3">a</tspan> <tspan class="a w" style="animation-name:r1t62pu1w4">new</tspan> <tspan class="a w" style="animation-name:r1t62pu1w5">line</tspan> <tspan class="a w" style="animation-name:r1t62pu1w6">of</tspan> <tspan class="a w" style="animation-name:r1t62pu1w7">work</tspan> <tspan class="a w" style="animation-name:r1t62pu1w8">from</tspan> <tspan class="a w" style="animation-name:r1t62pu1w9">here.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1t62pu2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="7.40..10.06"><tspan x="320"><tspan class="a w" style="animation-name:r1t62pu2w0">Commits</tspan> <tspan class="a w" style="animation-name:r1t62pu2w1">on</tspan> <tspan class="a w" style="animation-name:r1t62pu2w2">the</tspan> <tspan class="a w" style="animation-name:r1t62pu2w3">branch</tspan> <tspan class="a w" style="animation-name:r1t62pu2w4">leave</tspan> <tspan class="a w" style="animation-name:r1t62pu2w5">main</tspan> <tspan class="a w" style="animation-name:r1t62pu2w6">alone.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1t62pu3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="10.60..12.69"><tspan x="320"><tspan class="a w" style="animation-name:r1t62pu3w0">Meanwhile,</tspan> <tspan class="a w" style="animation-name:r1t62pu3w1">main</tspan> <tspan class="a w" style="animation-name:r1t62pu3w2">moves</tspan> <tspan class="a w" style="animation-name:r1t62pu3w3">on.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1t62pu4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="13.00..16.55"><tspan x="320"><tspan class="a w" style="animation-name:r1t62pu4w0">A</tspan> <tspan class="a w" style="animation-name:r1t62pu4w1">merge</tspan> <tspan class="a w" style="animation-name:r1t62pu4w2">brings</tspan> <tspan class="a w" style="animation-name:r1t62pu4w3">the</tspan> <tspan class="a w" style="animation-name:r1t62pu4w4">branch</tspan> <tspan class="a w" style="animation-name:r1t62pu4w5">back,</tspan> <tspan class="a w" style="animation-name:r1t62pu4w6">in</tspan> <tspan class="a w" style="animation-name:r1t62pu4w7">one</tspan> <tspan class="a w" style="animation-name:r1t62pu4w8">new</tspan> <tspan class="a w" style="animation-name:r1t62pu4w9">commit.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:r1t62pu5"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="17.60..20.04"><tspan x="320"><tspan class="a w" style="animation-name:r1t62pu5w0">Two</tspan> <tspan class="a w" style="animation-name:r1t62pu5w1">lines</tspan> <tspan class="a w" style="animation-name:r1t62pu5w2">of</tspan> <tspan class="a w" style="animation-name:r1t62pu5w3">work,</tspan> <tspan class="a w" style="animation-name:r1t62pu5w4">one</tspan> <tspan class="a w" style="animation-name:r1t62pu5w5">history.</tspan></tspan></text></g>
 
 
 </svg>

@@ -13,8 +13,15 @@ import { didYouMean } from './near.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const EASE = { linear: 'linear', in: 'cubic-bezier(.55,0,.9,.3)', out: 'cubic-bezier(.2,.8,.2,1)', inout: 'cubic-bezier(.65,0,.35,1)', back: 'cubic-bezier(.34,1.56,.64,1)' };
-/** Rough speaking time when no voice engine is available. */
-export const estimateSpeech = (text) => 0.3 + text.split(/\s+/).length * 0.36;
+/**
+ * Speaking time when no voice engine is available (D-137): words, letters and pauses, fitted on the Piper voice over
+ * every `say` line in examples/ (tools/voice-estimate.mjs), then raised about 0.1 s so it runs long more often than short.
+ */
+export const estimateSpeech = (text) => {
+  const t = String(text).trim(), words = t ? t.split(/\s+/).length : 0;
+  const letters = t.replace(/\s/g, '').length, pauses = (t.match(/[,;:]/g) || []).length, stops = (t.match(/[.!?](?=\s|$)/g) || []).length;
+  return 0.18 + 0.057 * words + 0.059 * letters + 0.25 * pauses + 0.13 * stops;
+};
 
 function paint(kw) {
   const a = [];
