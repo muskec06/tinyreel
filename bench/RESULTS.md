@@ -25,12 +25,13 @@ Regenerate with `npm run bench`.
 | pendulum-clock.reel | 988 | 6911 | 7.0× | 358.0 KB |
 | projectile.reel | 745 | 5405 | 7.3× | 354.1 KB |
 | pythagoras.reel | 1103 | 6873 | 6.2× | 493.6 KB |
+| refraction.reel | 719 | 6101 | 8.5× | 423.0 KB |
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
 | seasons.reel | 612 | 5672 | 9.3× | 456.8 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
 | sound-waves.reel | 1067 | 7485 | 7.0× | 377.9 KB |
 | tides.reel | 699 | 7205 | 10.3× | 500.6 KB |
 | water-cycle.reel | 874 | 6576 | 7.5× | 290.7 KB |
-| **total** | **20651** | **142120** | **6.9×** | |
+| **total** | **21370** | **148221** | **6.9×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `refraction` (24.5 s): light entering water at 45° goes on at 32° and slows; a straw in a glass looks broken.
 
 ## 0.164.0 — 2026-12-19 (Clean without a voice)
 - eclipse and passwords compile without warnings when voices are only estimated (no voice engine); a test keeps every example that way.
