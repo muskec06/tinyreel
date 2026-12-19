@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `follow … turn`: the follower faces the way it goes (a car round a bend, a plane on its route).
 
 ## 0.146.0 — 2026-12-19 (Along a path)
 - `follow id 0s..2s path=road`: a shape runs along a path (with `ease=`, `repeat=`, `swing=`). water-cycle's river now carries a drop to the sea. The bench counts a follow as the hand-written `offset-path` it replaces.

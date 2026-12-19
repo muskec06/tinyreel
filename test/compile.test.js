@@ -576,3 +576,15 @@ test('follow moves a shape centre along a path: lines and arcs, repeat=, swing= 
   await assert.rejects(bad('follow b 0s..1s path=rod'), /^Error: line 5: follow: no shape "rod"/);
   await assert.rejects(bad('follow b 0s..1s path=r'), /^Error: line 5: follow: "r" is a rect; path= names a path/);
 });
+
+test('follow … turn faces the shape along the path: straight 0°, a quarter arc ends at 90°, a swing back faces 180° (phase 146)', async () => {
+  const degs = async (reel) => { const { svg, warnings } = await compileRaw(reel, { voice: null }); assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []); return [svg, [...svg.matchAll(/rotate\((-?[\d.]+)deg\)/g)].map((m) => +m[1])]; };
+  const [flat, a] = await degs('reel 320x180 2s\npath road "M0 50 h200"\nrect van 0,40 30x20\nfollow van 0s..1s path=road turn');
+  assert.ok(a.length > 8 && a.every((d) => d === 0));
+  assert.match(flat, /transform-box:view-box;transform-origin:15px 50px;/);
+  const [, q] = await degs('reel 320x180 2s\npath road "M0 0 A100 100 0 0 1 100 100"\nrect van -15,-10 30x20\nfollow van 0s..1s path=road turn');
+  assert.ok(Math.abs(q.at(-1) - 90) < 3 && Math.abs(q[0]) < 3, `${q[0]} … ${q.at(-1)}`);
+  const [, sw] = await degs('reel 320x180 4s\npath road "M0 50 h200"\nrect van 0,40 30x20\nfollow van 1s..2s path=road swing=2 turn');
+  assert.ok(sw.includes(0) && Math.abs(sw.at(-1)) === 180);
+  await assert.rejects(compileRaw('reel 320x180 2s\npath road "M0 0 h9"\ncircle b 0,0 5\nfollow b 0s..1s path=road spin', { voice: null }), /^Error: line 4: follow takes a span, path= and optionally the word turn/);
+});

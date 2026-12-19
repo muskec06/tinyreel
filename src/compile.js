@@ -381,20 +381,32 @@ function centreOf(o) {
  * comes back (D-125).
  */
 function followKf(name, m, obj, road, D, ease, n, back) {
-  const { ln } = m, [t0, t1] = span(m.args[0], ln), c = centreOf(obj);
+  const { ln } = m, [t0, t1] = span(m.args[0], ln), c = centreOf(obj), extra = m.args.slice(1).map(String);
   if (!c) throw new Error(`line ${ln}: follow moves a circle, ellipse, rect, line, poly, path, text or icon, not a ${obj.kind}`);
+  if (extra.some((w) => w !== 'turn')) throw new Error(`line ${ln}: follow takes a span, path= and optionally the word turn, e.g. follow ${m.id} 0s..2s path=road turn`);
+  const turn = extra.includes('turn');
   let pts;
   try { pts = flattenPath(road.args[0]); } catch (e) { throw new Error(`line ${ln}: path "${road.id}" cannot be followed: ${e.message}`); }
   const cum = [0];
   for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + (pts[k][2] ? 0 : Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])));
   const L = cum[cum.length - 1];
   if (!(L > 0)) throw new Error(`line ${ln}: path "${road.id}" has no length to follow`);
-  const at = (s) => {
-    const d = Math.max(0, Math.min(1, s)) * L; let k = 1;
+  const pos = (d) => {
+    d = Math.max(0, Math.min(L, d)); let k = 1;
     while (k < cum.length - 1 && cum[k] < d) k++;
     const f = cum[k] > cum[k - 1] ? (d - cum[k - 1]) / (cum[k] - cum[k - 1]) : 1, [x0, y0] = pts[k - 1], [x1, y1] = pts[k];
-    const r = (v) => +v.toFixed(2) || 0;
-    return `translate(${r(x0 + (x1 - x0) * f - c[0])}px,${r(y0 + (y1 - y0) * f - c[1])}px)`;
+    return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
+  };
+  const r = (v) => +v.toFixed(2) || 0;
+  let last = null; // the previous angle, so each one is the turn nearest to it (never the long way round)
+  const at = (s, rev = false) => {
+    const d = Math.max(0, Math.min(1, s)) * L, [x, y] = pos(d), tr = `translate(${r(x - c[0])}px,${r(y - c[1])}px)`;
+    if (!turn) return tr;
+    const h = Math.min(3, L / 4), [ax, ay] = pos(d - h), [bx, by] = pos(d + h); // direction over about 6 px: smooth at corners
+    let deg = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI + (rev ? 180 : 0);
+    if (last !== null) deg += 360 * Math.round((last - deg) / 360);
+    last = deg;
+    return `${tr} rotate(${r(deg)}deg)`;
   };
   const span1 = t1 - t0, N = Math.max(8, Math.min(800, Math.ceil(L / 2), Math.floor(span1 * 400)));
   const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, eps = Math.max(0.001, D / 50000);
@@ -404,11 +416,13 @@ function followKf(name, m, obj, road, D, ease, n, back) {
     if (k && !back) rows.push(`${pct(s0)}{transform:${at(1)}}`);
     for (let j = k && !back ? 0 : k ? 1 : 0; j <= N; j++) {
       const e = easeAt(ease, j / N), t = s0 + (span1 * j) / N + (k && !back && j === 0 ? eps : 0);
-      rows.push(`${pct(t)}{transform:${at(rev ? 1 - e : e)}}`);
+      // a swing's turn-around faces back from its first sample
+      rows.push(`${pct(t)}{transform:${at(rev ? 1 - e : e, rev)}}`);
     }
   }
-  rows.push(`100%{transform:${at(back && n % 2 === 0 ? 0 : 1)}}`);
-  return `@keyframes ${name}{${rows.join('')}}`;
+  const endRev = back && n % 2 === 0;
+  rows.push(`100%{transform:${at(endRev ? 0 : 1, endRev)}}`);
+  return { css: `@keyframes ${name}{${rows.join('')}}`, origin: turn ? `${r(c[0])},${r(c[1])}` : undefined, turn };
 }
 
 /**
@@ -505,7 +519,8 @@ function motionCss(m, name, D, obj = {}, byId = {}) {
       if (!road) throw new Error(`line ${ln}: follow: no shape "${kw.path}"${didYouMean(kw.path, Object.keys(byId))}`);
       if (road.kind !== 'path') throw new Error(`line ${ln}: follow: "${kw.path}" is a ${road.kind}; path= names a path`);
       if (kw.steps !== undefined) throw new Error(`line ${ln}: steps= adds up a move or a spin; on a follow use repeat= or swing=`);
-      return { wrap: true, css: followKf(name, m, obj, road, D, ease, n, back), follow: road.args[0] };
+      const f = followKf(name, m, obj, road, D, ease, n, back);
+      return { wrap: true, css: f.css, origin: f.origin, follow: road.args[0], turn: f.turn };
     }
     case 'move': {
       const [t0, t1] = span(a[0], ln), [fx, fy] = pair(kw.from ?? '0,0', ln), [tx, ty] = pair(kw.to ?? '0,0', ln);
@@ -954,7 +969,7 @@ async function compileOnce(src, opts = {}) {
     }
     const r = motionCss(m, name, D, byId[m.id], byId);
     css.push(r.css);
-    if (r.follow) follows.push({ name, d: r.follow });
+    if (r.follow) follows.push({ name, d: r.follow, turn: r.turn });
     if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin });
     else (shapeAnims[m.id] ||= []).push(name);
     if (r.draw) drawIds.add(m.id), (drawNames[m.id] ||= []).push(name);

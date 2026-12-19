@@ -332,6 +332,16 @@ follow ball 0.3s..2.3s path=road ease=inout
 ```
 ![follow](https://muskec06.github.io/tinyreel/media/lang/follow.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JY1BDoMgEEX3nGKi25bMAFo3HKGLHgFxrKREDNDY4zfq9v2X_zJzBK3wRwOCLjC-bYtMD9XDlkrlbElqsbm6QE5uguZpEMggvKhHuCsENZyggVJz-rBttTbUdbCHqS5WwxxitGtaWfiQfWQYXYxg8Ha8EF57OzvvqRNzijHtl4JSFymV1AWOvj377ArbsKZvFX8)
+Add the word `turn` and it also faces the way it goes (draw it facing right):
+
+```reel
+reel 320x180 4s bg=#0e1726 poster=1.6
+path road "M30 140 C120 140 90 40 170 40 S260 140 300 90" stroke=#334155 width=10 fill=none cap=round
+poly car "-14,-7 10,-7 16,0 10,7 -14,7" fill=#38bdf8
+follow car 0.2s..3.2s path=road turn ease=inout
+```
+![follow-turn](https://muskec06.github.io/tinyreel/media/lang/follow-turn.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JY6xjsMgGIP3PIWVrC36f6AhHZhuvqlPQBvSRkUQAVHv3r5KstjWZ1ly9j5ASfrjgaAL7k_bkWcjeyypVJ8ti75ZXH0hJzei_VUE1oQflke4EjSBzW432R9U0da0KDWnt7edUpovF3zmsb4sE6Y5BBtT9Hi4xea0xrFZUvjHw2W0Z9answHTrv2JtmiwYdMe204N93EamimFkD77jIQsQighC7bDdj9c1xzhXfF2jmmtzRc)
 
 ### repeat
 `repeat=3` on `move`, `fade`, `scale` or `spin` plays the span that many times back to back, each from its start; after
