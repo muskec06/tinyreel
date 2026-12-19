@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.151.0 — 2026-12-19 (Agents edit motion)
 - Edit eval: six motion edits (20 cases, 73 of 80 landed). Fix: a `words` cue list inside a `part` is shifted time by time.
 
 ## 0.150.0 — 2026-12-19 (Throw and catch)
