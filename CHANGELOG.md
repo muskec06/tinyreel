@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Eval: the six long briefs with the v20 guide: 17 of 24 compile, 10 clean (v13: 15 and 13).
 
 ## 0.155.0 — 2026-12-19 (The seasons)
 - New example `seasons` (27 s): why summer is warm; the Earth's tilted axis stays put while `follow` carries it round the Sun, and the Earth is closest in January.

@@ -1,0 +1,42 @@
+{
+ "model": "qwen/qwen3.8-flash",
+ "prompt": "0d64fe5b51d9",
+ "answers": {
+  "coffee": {
+   "prompt": 1487,
+   "completion": 16000,
+   "cost": 0.007743,
+   "finish": "length"
+  },
+  "photosynthesis": {
+   "prompt": 1489,
+   "completion": 16000,
+   "cost": 0.007743,
+   "finish": "length"
+  },
+  "launch": {
+   "prompt": 1491,
+   "completion": 14284,
+   "cost": 0.006937,
+   "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1512,
+   "completion": 16000,
+   "cost": 0.007747,
+   "finish": "length"
+  },
+  "lyric": {
+   "prompt": 1488,
+   "completion": 16000,
+   "cost": 0.007743,
+   "finish": "length"
+  },
+  "tutorial": {
+   "prompt": 1498,
+   "completion": 11242,
+   "cost": 0.005508,
+   "finish": "stop"
+  }
+ }
+}

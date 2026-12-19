@@ -1,0 +1,61 @@
+reel 640x360 auto bg=#151b22 poster=5 sub=words
+part 13s heat
+text step 44,43 "01 / HEAT THE WATER" size=17 weight=700 fill=#ffbd8a
+rect tank 65,102 132x153 r=16 fill=#273440 stroke=#607783 width=2
+rect water 75,168 112x77 r=9 fill=#58c3e8
+text tanklabel 131,284 "Reservoir" anchor=middle size=17 fill=#d9e5eb
+path pipe "M197 204 H271 Q291 204 291 184 V175 H352" fill=none stroke=#607783 width=10 cap=round
+path cold "M197 204 H271 Q291 204 291 184 V175 H352" fill=none stroke=#58c3e8 width=5 cap=round
+rect heater 352,103 220x152 r=18 fill=#352b29 stroke=#9e6853 width=2
+path coil "M383 177 H400 L414 148 L435 207 L456 148 L477 207 L498 148 L519 207 L533 177 H543" fill=none stroke=#ff9b72 width=5 cap=round
+text heaterlabel 462,284 "Heating element" anchor=middle size=17 fill=#d9e5eb
+draw cold 1.8s..4.4s
+draw coil 4.4s..6.2s
+pulse coil 6.2s..12.8s period=1.8 min=0.6
+say 0.5s "First, the machine draws water from its reservoir."
+say +0.4s "A heating element brings it close to ninety-three degrees Celsius, hot enough to extract flavor without boiling."
+
+part 14s pressure in=wipe
+text step 44,43 "02 / PUSH THROUGH THE COFFEE" size=17 weight=700 fill=#ffbd8a
+path pipe "M61 154 H387 Q418 154 418 185 V202" fill=none stroke=#607783 width=12 cap=round
+path flow "M61 154 H387 Q418 154 418 185 V202" fill=none stroke=#58c3e8 width=5 cap=round
+circle pump 166,154 39 fill=#253847 stroke=#7ccfe8 width=2
+poly arrow "153,137 181,154 153,171" fill=#7ccfe8
+text pumplabel 166,218 "Pump" anchor=middle size=17 fill=#d9e5eb
+path handle "M490 223 H571" fill=none stroke=#607783 width=14 cap=round
+path basket "M339 202 H497 L480 260 H356 Z" fill=#2b333b stroke=#a9bdc6 width=3
+poly puck "349,222 487,222 476,252 360,252" fill=#a96846
+text pucklabel 418,292 "Tamped coffee grounds" anchor=middle size=17 fill=#d9e5eb
+text gauge 273,118 "≈ 9 bar" size=22 weight=700 fill=#8cd9ed
+draw flow 1s..4.2s
+fade gauge 4.2s..5s
+pulse arrow 1s..7s period=1.1 min=0.45
+circle drop 418,265 5 fill=#d68b58
+fade drop 10s..10.4s
+move drop 10s..11s to=0,14
+say 0.5s "Next, a pump pushes the hot water into a basket of finely ground, tightly packed coffee."
+say +0.4s "At about nine bar, the water is forced through the grounds, picking up flavor and oils."
+
+part 13s fill in=wipe
+text step 44,43 "03 / FILL THE CUP" size=17 weight=700 fill=#ffbd8a
+rect spout 268,83 104x34 r=9 fill=#607783
+rect tip 307,109 26x22 r=5 fill=#91a5af
+path handle "M403 188 H429 C462 188 457 244 404 247" fill=none stroke=#a9bdc6 width=9 cap=round
+path cup "M220 174 H420 L402 254 Q396 279 367 279 H273 Q244 279 238 254 Z" fill=#293742 stroke=#a9bdc6 width=3
+path espresso "M235 202 H405 L394 252 Q389 269 366 269 H274 Q251 269 246 252 Z" fill=#a85b35
+ellipse crema 320,202 85,8 fill=#efb06e
+line stream 320,132 320,202 stroke=#cd8051 width=7 cap=round
+line saucer 211,289 429,289 stroke=#607783 width=5 cap=round
+draw stream 0.8s..1.8s
+fade stream 0.8s..1.1s
+fade stream 8.9s..9.2s 0
+scale espresso 1.6s..9s 0..1 axis=y origin=320,269
+move crema 1.6s..9s from=0,67
+scale crema 1.6s..9s 0.48..1 axis=x
+fade crema 2.1s..2.8s
+text done 453,147 "Crema" size=17 weight=700 fill=#ffbd8a
+line callout 449,154 402,198 stroke=#ffbd8a width=2 cap=round
+fade done 9s..9.6s
+draw callout 9s..9.6s
+say 0.5s "The espresso flows from the spout into the cup. A golden foam called crema forms on top."
+say +0.4s "When the shot is ready, the pump stops."

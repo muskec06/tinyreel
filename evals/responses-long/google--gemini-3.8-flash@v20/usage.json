@@ -1,0 +1,42 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "prompt": "0d64fe5b51d9",
+ "answers": {
+  "coffee": {
+   "prompt": 1444,
+   "completion": 3571,
+   "cost": 0.014474,
+   "finish": "stop"
+  },
+  "photosynthesis": {
+   "prompt": 1445,
+   "completion": 5223,
+   "cost": 0.02067,
+   "finish": "stop"
+  },
+  "launch": {
+   "prompt": 1448,
+   "completion": 5759,
+   "cost": 0.022682,
+   "finish": "stop"
+  },
+  "sales": {
+   "prompt": 1469,
+   "completion": 3315,
+   "cost": 0.013533,
+   "finish": "stop"
+  },
+  "lyric": {
+   "prompt": 1445,
+   "completion": 3882,
+   "cost": 0.015641,
+   "finish": "stop"
+  },
+  "tutorial": {
+   "prompt": 1455,
+   "completion": 7349,
+   "cost": 0.02865,
+   "finish": "stop"
+  }
+ }
+}

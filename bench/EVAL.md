@@ -71,7 +71,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v19 | 20/20 | 20 | 18 | 315 | 0.1 | $0.075 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 17 | 416 | 0.15 | $0.094 |
 | openai--gpt-6.2-sol@v20 | 20/20 | 20 | 19 | 293 | 0.05 | $0.067 |
-| openai--gpt-6.2-sol@v5 | 20/20 | 20 | 18 | 370 | 0.2 | $0.086 |
+| openai--gpt-6.2-sol@v5 | 20/20 | 20 | 17 | 370 | 0.25 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
 | openai--gpt-6.2-sol@v7 | 20/20 | 20 | 18 | 362 | 0.1 | $0.082 |
 | openai--gpt-6.2-sol@v8 | 20/20 | 20 | 19 | 386 | 0.1 | $0.085 |
@@ -108,14 +108,18 @@ Regenerate with `node tools/eval.mjs --write`.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic--claude-haiku-5.5 | 6/6 | 6 | 6 | 921 | 0 | $0.013 |
 | anthropic--claude-haiku-5.5@v13 | 6/6 | 5 | 5 | 919 | 0 | $0.012 |
+| anthropic--claude-haiku-5.5@v20 | 6/6 | 6 | 2 | 879 | 23 | $0.015 |
 | anthropic--claude-opus-5.5 | 6/6 | 6 | 6 | 2039 | 0 | $0.529 |
 | anthropic--claude-sonnet-5.5 | 6/6 | 6 | 5 | 2078 | 0.17 | $0.443 |
 | google--gemini-3.8-flash | 6/6 | 6 | 4 | 2368 | 0.5 | $0.175 |
 | google--gemini-3.8-flash@v13 | 6/6 | 3 | 1 | 2000 | 0.5 | $0.170 |
+| google--gemini-3.8-flash@v20 | 6/6 | 4 | 2 | 1821 | 0.67 | $0.116 |
 | openai--gpt-6.2-sol | 6/6 | 6 | 6 | 1693 | 0 | $0.114 |
 | openai--gpt-6.2-sol@v13 | 6/6 | 5 | 5 | 1432 | 0 | $0.095 |
+| openai--gpt-6.2-sol@v20 | 6/6 | 5 | 4 | 1304 | 0.17 | $0.088 |
 | qwen--qwen3.8-flash | 6/6 | 1 | 1 | 308 | 0 | $0.044 |
 | qwen--qwen3.8-flash@v13 | 6/6 | 2 | 2 | 466 | 0 | $0.043 |
+| qwen--qwen3.8-flash@v20 | 6/6 | 2 | 2 | 429 | 0 | $0.043 |
 
 ## Runs
 
@@ -320,6 +324,19 @@ stack ids, "Output only the code"; 1,299 tokens). Same four models and settings,
 - 8 answers use the new keys (16 `repeat=`, 10 `swing=`), 7 clean; the one warning is a voice overlap. None of the 10
   problems touches a new key or a trimmed line (one Qwen answer hit the token cap).
 
+## v20 (phase-148/01): `follow` in the guide
+A motion row "`follow id 0s..2s path=road turn to=40%` | along a path, `turn` faces ahead", paid for by shorter wording
+(the type of the first line, "Languages:", "Style that works", beat and melody notes, "check" among the icons, "(move,
+spin)", "words take turns", "stroke draws"; 1,299 tokens). Same four models and settings, $0.37 (short) and $0.11
+(four turns briefs, two of them new: a ball thrown in an arc, a car on a winding road).
+- Short briefs: 74 of 80 clean (Haiku 19, Gemini 18, GPT 19, Qwen 18), above v19's 70, so above the lower of any two
+  v19 runs: the guide is v20 (D-128). v19 was not run a second time; the result could not change.
+- 7 short answers use `follow` (6 clean; Haiku's planet answer fails on an unrelated made-up command). All 8 path
+  answers (`throw`, `road`) use `follow`, 7 clean; Qwen's throw fails on `ellipse … rx= ry=`.
+
+
+## Motions past the end (phase 151)
+- New warning (`motion-late` in bench/WARNINGS.md): a motion whose span ends after a fixed reel is cut off. 1 of the saved answers has it (a 9 s ticker in a 14 s reel starting at 6.9 s). Counting every `repeat=` past the end gave 17 hits in 7 answers, all loops meant to run to the end (current round a circuit), so repeats, swings and steps are left alone.
 
 ## First problem per answer
 
@@ -511,6 +528,7 @@ stack ids, "Output only the code"; 1,299 tokens). Same four models and settings,
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/error: line 4: text "mark" covers text "message" (line 5) at 0.97s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v20/request: line 32: voice starts at 6.05s while line 31 speaks until 6.85s; move it to 7.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v5/ohm: line 61: move "m" ends at 15.9s, past the end of the 14s reel, so it is cut off; make the reel 15.9s or longer, or end it sooner
 - openai--gpt-6.2-sol@v5/request: line 32: voice starts at 4.15s while line 31 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v5/steps: line 6: text "num1" covers text "title1" (line 7) at 1s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v6/request: line 44: voice starts at 4.00s while line 43 speaks until 4.75s; move it to 5.0s or later (or write say +0.2s)
@@ -576,6 +594,10 @@ stack ids, "Output only the code"; 1,299 tokens). Same four models and settings,
 - qwen--qwen3.8-flash@v9/steps: line 31: voice starts at 1.50s while line 30 speaks until 2.40s; move it to 2.6s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v9/error: line 3: icon "err" covers text "msg" (line 4) at 1.31s; text is centred on x: anchor=start after the icon, or move one
 - long: anthropic--claude-haiku-5.5@v13/lyric: line 33: duplicate id "sun": line 2 already has it; give each shape its own id, e.g. sun2
+- long: anthropic--claude-haiku-5.5@v20/coffee: line 30: 19s is after the end of part "pressure" (14s long)
+- long: anthropic--claude-haiku-5.5@v20/photosynthesis: line 30: 13s is after the end of part "roots" (11s long)
+- long: anthropic--claude-haiku-5.5@v20/lyric: line 14: 8.1s is after the end of part "steam" (7.5s long)
+- long: anthropic--claude-haiku-5.5@v20/tutorial: line 19: 11s is after the end of part "add" (10s long)
 - long: anthropic--claude-sonnet-5.5/lyric: line 8: "mug" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - long: google--gemini-3.8-flash/photosynthesis: line 110: text "wt1" covers text "wt2" (line 111) at 17.81s; both show at once; hide one first or move it (in part "roots", which starts at 10s)
 - long: google--gemini-3.8-flash/sales: line 41: voice starts at 5.80s while line 40 speaks until 8.00s; move it to 8.2s or later (or write say +0.2s) (in part "bars", which starts at 0s)
@@ -584,7 +606,13 @@ stack ids, "Output only the code"; 1,299 tokens). Same four models and settings,
 - long: google--gemini-3.8-flash@v13/launch: line 66: voice starts at 6.30s while line 34 speaks until 7.16s; move it to 7.4s or later (or write say +0.2s) (in part "showcase", which starts at 6s)
 - long: google--gemini-3.8-flash@v13/sales: line 40: trend= is for bars charts (a line chart is its own trend)
 - long: google--gemini-3.8-flash@v13/tutorial: line 61: text "l1_h" covers text "l1_t" (line 62) at 33s; both show at once; hide one first or move it (in part "step4", which starts at 30s)
+- long: google--gemini-3.8-flash@v20/photosynthesis: line 98: text "co2_at" covers text "co2_bt" (line 100) at 26s; both show at once; hide one first or move it (in part "co2", which starts at 22s)
+- long: google--gemini-3.8-flash@v20/launch: line 33: unknown icon "edit" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
+- long: google--gemini-3.8-flash@v20/lyric: line 22: use one of repeat=, swing= or steps= (swing=4 goes there and back twice, steps=4 adds up four times)
+- long: google--gemini-3.8-flash@v20/tutorial: line 70: text "p4_h1" covers text "p4_tag" (line 71) at 33s; both show at once; hide one first or move it (in part "log", which starts at 30s)
 - long: openai--gpt-6.2-sol@v13/launch: line 44: unknown icon "tag" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
+- long: openai--gpt-6.2-sol@v20/launch: line 53: unknown icon "zap" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
+- long: openai--gpt-6.2-sol@v20/tutorial: line 12: code "cmd" covers text "result" (line 14) at 4.21s; both show at once; hide one first or move it (in part "edit", which starts at 0s)
 - long: qwen--qwen3.8-flash/photosynthesis: line 7: expected an x,y pair, e.g. 120,80, got "34x17"
 - long: qwen--qwen3.8-flash/launch: no reel line in the answer
 - long: qwen--qwen3.8-flash/sales: no reel line in the answer
@@ -594,3 +622,7 @@ stack ids, "Output only the code"; 1,299 tokens). Same four models and settings,
 - long: qwen--qwen3.8-flash@v13/photosynthesis: no reel line in the answer
 - long: qwen--qwen3.8-flash@v13/sales: no reel line in the answer
 - long: qwen--qwen3.8-flash@v13/lyric: no reel line in the answer
+- long: qwen--qwen3.8-flash@v20/coffee: no reel line in the answer
+- long: qwen--qwen3.8-flash@v20/photosynthesis: no reel line in the answer
+- long: qwen--qwen3.8-flash@v20/sales: no reel line in the answer
+- long: qwen--qwen3.8-flash@v20/lyric: no reel line in the answer

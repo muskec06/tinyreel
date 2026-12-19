@@ -1,0 +1,144 @@
+```reel
+reel 640x360 auto bg=#120d0a sub=words
+
+# --- PART 1: HEATING THE WATER ---
+part 13s "1. Heating the Water" in=fade
+
+rect bg_card1 40,30 560x270 r=16 fill=#1c1410 stroke=#38241b width=2
+text p1_badge 70,65 "STEP 1" size=12 weight=bold fill=#e29d52
+text p1_title 70,88 "Precision Heating" size=22 weight=bold fill=#fbf5ef
+
+# Reservoir & Boiler layout
+rect tank 80,125 90x140 r=8 fill=#1a2332 stroke=#2d415e width=2
+text tank_lbl 125,145 "Reservoir" size=11 anchor=middle fill=#7b9fc2
+rect water_fill 82,165 86x98 r=6 fill=#2a486c op=0.8
+
+line pipe1 170,220 250,220 stroke=#3d5a80 width=8 cap=round
+line pipe_flow1 170,220 250,220 stroke=#68b0f8 width=4 cap=round dash=8,8
+
+rect boiler 250,135 150x130 r=14 fill=#2b1e17 stroke=#523424 width=2
+text boiler_lbl 325,160 "Thermoblock" size=13 weight=bold anchor=middle fill=#d1b19a
+
+# Heating Coil inside boiler
+path coil 275,185 "M0,15 Q15,-10 30,15 T60,15 T90,15" stroke=#663322 width=5 cap=round fill=none
+
+# Thermometer / Display
+rect gauge_bg 435,135 125x130 r=12 fill=#221711 stroke=#422a1e width=2
+text temp_val 497,195 "20°C" size=28 font=mono weight=bold anchor=middle fill=#4ecdc4
+text temp_lbl 497,225 "TARGET: 93°C" size=11 weight=bold anchor=middle fill=#a07a62
+
+# Animations Part 1
+fade bg_card1,p1_badge,p1_title 0s..0.5s
+move bg_card1 0s..0.5s from=0,15
+fade tank,boiler,gauge_bg 0.4s..0.8s
+move pipe_flow1 1s..12s from=0,0 to=-80,0 repeat=12 ease=linear
+
+# Coil turns red hot
+color coil 2.5s..5s #ff4500 prop=stroke
+color boiler 2.5s..5s #381e14
+color temp_val 3s..6.5s #ff6b4a
+words temp_val 2.5s..7s "20°C,42°C,65°C,81°C,93°C"
+
+sfx 0.5s whoosh
+say 0.6s "Fresh cold water is drawn from the reservoir into the heating system."
+sfx 2.5s chime
+say +0.4s "A high-powered thermoblock rapidly heats the water to ninety-three degrees Celsius, the ideal temperature for brewing."
+
+# --- PART 2: BUILDING PRESSURE ---
+part 14s "2. Building Pressure" in=slide
+
+rect bg_card2 40,30 560x270 r=16 fill=#1c1410 stroke=#38241b width=2
+text p2_badge 70,65 "STEP 2" size=12 weight=bold fill=#e29d52
+text p2_title 70,88 "Extraction Under 9 Bars" size=22 weight=bold fill=#fbf5ef
+
+# Pump
+rect pump 75,145 100x110 r=10 fill=#231c18 stroke=#4d3b32 width=2
+icon pump_ic 125,185 gear size=34 stroke=#a1785c
+text pump_lbl 125,235 "15-BAR PUMP" size=10 weight=bold anchor=middle fill=#c99a77
+
+# Pipe with high-pressure indicator
+line p_pipe 175,200 280,200 stroke=#a8321d width=10 cap=round
+line p_flow 175,200 280,200 stroke=#ff8d68 width=4 cap=round dash=6,6
+
+# Pressure Gauge
+circle gauge_circle 230,140 32 fill=#221711 stroke=#5e3c2c width=3
+line needle 230,140 230,118 stroke=#ff4d36 width=3 cap=round
+text bar_val 230,155 "9 BAR" size=11 weight=bold anchor=middle fill=#fbf5ef
+
+# Grouphead & Portafilter
+rect grouphead 280,120 120x35 r=4 fill=#423832 stroke=#6b584d width=2
+text gh_lbl 340,142 "GROUP HEAD" size=10 weight=bold anchor=middle fill=#d1b19a
+
+# Portafilter basket
+path basket 290,155 "M0,0 L100,0 L85,60 L15,60 Z" fill=#2b221c stroke=#5e4a3d width=2
+rect handle 390,165 95x18 r=6 fill=#150f0c stroke=#422f24 width=2
+
+# Coffee Puck (compressed ground coffee)
+rect puck 308,162 64x24 r=3 fill=#3b2212 stroke=#211208 width=1.5
+text puck_lbl 340,178 "COFFEE PUCK" size=9 weight=bold anchor=middle fill=#e0b68a
+
+# Hot water arrows pressing down
+line arr1 320,135 320,155 stroke=#ff7a52 width=3 cap=round
+line arr2 340,135 340,155 stroke=#ff7a52 width=3 cap=round
+line arr3 360,135 360,155 stroke=#ff7a52 width=3 cap=round
+
+fade bg_card2,p2_badge,p2_title 0s..0.4s
+fade pump,gauge_circle,grouphead,basket,handle,puck 0.3s..0.7s
+move needle 1s..2.5s from=-18,8 to=0,0 ease=out
+spin needle 1s..2.5s 65 ease=out
+move p_flow 1s..13s from=0,0 to=80,0 repeat=12 ease=linear
+pulse arr1,arr2,arr3 2s..13s period=0.8 min=0.3
+
+sfx 0.5s whoosh
+say 0.6s "Next, an electric pump generates massive hydraulic pressure."
+sfx 2s click
+say +0.4s "It forces hot water at nine bars of pressure directly against the finely ground, tightly tamped coffee puck."
+
+# --- PART 3: THE CUP FILLS ---
+part 13s "3. The Golden Pour" in=slide
+
+rect bg_card3 40,30 560x270 r=16 fill=#1c1410 stroke=#38241b width=2
+text p3_badge 70,65 "STEP 3" size=12 weight=bold fill=#e29d52
+text p3_title 70,88 "Extraction & Crema" size=22 weight=bold fill=#fbf5ef
+
+# Spout
+rect spout_top 220,115 80x20 r=2 fill=#423832 stroke=#6b584d width=2
+path spout 245,135 "M0,0 L5,25 L15,25 L10,0 Z" fill=#2e221b stroke=#543a2c width=1.5
+path spout2 265,135 "M0,0 L-5,25 L-15,25 L-10,0 Z" fill=#2e221b stroke=#543a2c width=1.5
+
+# Coffee Streams
+line stream1 252,160 252,225 stroke=#8c4a1e width=3 cap=round
+line stream2 258,160 258,225 stroke=#b5692d width=3 cap=round
+
+# Espresso Cup
+path cup 210,210 "M10,0 L90,0 L80,55 L20,55 Z" fill=#f4eee3 stroke=#cfc4b2 width=3
+path cup_handle 295,220 "M0,0 C18,0 18,30 0,32" fill=none stroke=#f4eee3 width=4 cap=round
+ellipse saucer 255,268 55,8 fill=#cfc4b2
+
+# Espresso liquid & crema layer in cup
+rect espresso_liquid 228,242 44x20 fill=#3d2010
+rect crema_layer 226,236 48x8 r=3 fill=#c98744
+
+# Info side cards
+rect info1 350,135 180x50 r=8 fill=#221711 stroke=#3b2519 width=1.5
+text info1_t 365,155 "Flow Time" size=11 weight=bold fill=#a67c60
+text info1_v 365,173 "25 - 30 Seconds" size=14 weight=bold fill=#fbf5ef
+
+rect info2 350,198 180x50 r=8 fill=#221711 stroke=#3b2519 width=1.5
+text info2_t 365,218 "Velvety Crema" size=11 weight=bold fill=#e29d52
+text info2_v 365,236 "Emulsified Coffee Oils" size=12 weight=bold fill=#fbf5ef
+
+fade bg_card3,p3_badge,p3_title 0s..0.4s
+fade spout_top,spout,spout2,cup,cup_handle,saucer 0.3s..0.7s
+fade info1,info2 0.8s..1.2s
+
+draw stream1,stream2 1s..2s
+scale espresso_liquid 1.5s..7s 0..1 axis=y origin=250,262
+scale crema_layer 3s..7s 0..1 axis=y origin=250,240
+color crema_layer 3s..6s #de9e58
+
+sfx 0.5s whoosh
+say 0.6s "Over twenty-five to thirty seconds, pressurized water extracts solubles and aromatic oils."
+sfx 3s success
+say +0.4s "Rich liquid pours into the cup, crowned with a thick, golden crema for the perfect espresso."
+```

@@ -214,3 +214,10 @@ spin)", "words take turns", "stroke draws"; 1,299 tokens). Same four models and 
 
 ## Motions past the end (phase 151)
 - New warning (`motion-late` in bench/WARNINGS.md): a motion whose span ends after a fixed reel is cut off. 1 of the saved answers has it (a 9 s ticker in a 14 s reel starting at 6.9 s). Counting every `repeat=` past the end gave 17 hits in 7 answers, all loops meant to run to the end (current round a circuit), so repeats, swings and steps are left alone.
+
+## Long videos, v20 (phase-155/01)
+Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v13: 15), clean 10 (13). Claude Haiku 5.5 6 / 2 (5 / 5), GPT-6.2 Sol 5 / 4 (5 / 5), Gemini 3.8 Flash 4 / 2 (3 / 1), Qwen 3.8 Flash 2 / 2 (2 / 2).
+- Haiku wrote whole-reel times inside parts in 4 of 6 (`count gval 13s..19s` in a part that starts at 13 s and is 14 s long), which is an error. Its v13 answers did not; v20 has the same part line. In all 84 saved long answers, 6 have a time inside a part that is past the part's length and at or after its start in the whole reel (4 of them this run).
+- The rest are one each: an unknown icon (`edit`, `zap`), `repeat=` with `swing=` on one line, texts covering texts (3, warnings), and Qwen answering nothing in 4 of 6 (it thinks to the cap, as before).
+- New motion in long answers: `repeat=` in 4, `swing=` in 1, no `follow` or `steps=`.
+- Next: a part time that is past the part and fits the part read as a whole-reel time is a clear slip, as fixable as `fade id 1s 0` (phase 156).

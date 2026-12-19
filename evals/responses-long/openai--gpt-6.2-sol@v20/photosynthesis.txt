@@ -1,0 +1,75 @@
+reel 640x360 auto bg=#0d2030 poster=3 sub=words
+rect soil 308,241 290x68 r=18 fill=#493832
+line stem 438,252 438,150 stroke=#8ddd79 width=9 cap=round
+path roots "M438 241 Q435 266 410 288 M437 254 Q454 267 470 291 M427 270 L402 274 M455 273 L479 276" fill=none stroke=#edc48d width=4 cap=round
+path leafL "M438 195 Q393 203 369 155 Q416 146 438 195 Z" fill=#57bf77
+path leafR "M438 166 Q460 118 518 127 Q494 174 438 166 Z" fill=#83e394
+path veins "M386 163 Q417 175 434 191 M447 162 Q471 148 501 134" fill=none stroke=#246749 width=3 cap=round
+
+part 11s sunlight
+text step1 40,36 "01 / 04   PHOTOSYNTHESIS" size=15 weight=700 fill=#ffd36b
+text title1 40,76 "First, catch sunlight" size=32 weight=700 fill=#ffffff
+circle sunHalo 232,142 39 fill=#ffd36b op=0.17
+circle sun 232,142 27 fill=#ffd36b
+path beams "M267 143 Q314 143 358 162 M277 165 Q317 169 352 181" fill=none stroke=#ffd36b width=4 cap=round dash=5,8
+poly lightTip "365,165 352,153 348,166" fill=#ffd36b
+text lightLabel 40,151 "Sunlight" size=24 weight=700 fill=#ffd36b
+text lightNote 40,178 "gives the plant energy" size=17 fill=#e3eef5
+scale sun 0s..0.7s 0..1 ease=back
+pulse sunHalo 0.7s..10s period=2 min=0.35
+draw beams 1.5s..2.8s
+fade lightTip 2.5s..2.8s 0..1
+say 0.7s "Plants make their own food. That’s called photosynthesis. It starts when a green pigment in the leaves catches energy from sunlight."
+
+part 11s water in=fade
+text step2 40,36 "02 / 04   PHOTOSYNTHESIS" size=15 weight=700 fill=#76d9ff
+text title2 40,76 "Roots take up water" size=32 weight=700 fill=#ffffff
+path drop "M225 114 Q219 129 210 141 C196 163 209 179 225 179 C241 179 254 163 240 141 Q231 129 225 114 Z" fill=#76d9ff
+text waterLabel 40,151 "Water" size=24 weight=700 fill=#76d9ff
+text waterNote 40,178 "travels up the stem" size=17 fill=#e3eef5
+path waterFlow "M391 292 Q417 292 431 266 L431 204 Q423 193 410 185" fill=none stroke=#76d9ff width=5 cap=round
+poly waterTip "405,182 410,196 419,185" fill=#76d9ff
+scale drop 0s..0.7s 0..1 ease=back
+draw waterFlow 1.5s..5s
+fade waterTip 4.7s..5s 0..1
+say 0.7s "The roots soak up water from the soil. The water moves up through tiny tubes in the stem and reaches the leaves."
+
+part 11s air in=fade
+text step3 40,36 "03 / 04   PHOTOSYNTHESIS" size=15 weight=700 fill=#d3bcff
+text title3 40,76 "Leaves take in carbon dioxide" size=32 weight=700 fill=#ffffff
+rect gasBadge 219,130 84x46 r=23 fill=#3b3160
+text gasSymbol 261,161 "CO₂" size=24 weight=700 anchor=middle fill=#e0cfff in=gasBadge
+text gasLabel 40,151 "Carbon dioxide" size=22 weight=700 fill=#d3bcff
+text gasNote 40,178 "a gas in the air" size=17 fill=#e3eef5
+path airFlow "M308 154 Q341 150 373 167" fill=none stroke=#d3bcff width=4 cap=round dash=5,7
+poly airTip "383,173 369,158 364,170" fill=#d3bcff
+scale gasBadge 0s..0.7s 0..1 ease=back
+draw airFlow 2s..4s
+fade airTip 3.7s..4s 0..1
+say 0.7s "The leaves take in a gas from the air called carbon dioxide, or C O two. It slips in through tiny openings."
+
+part 12s sugar_and_oxygen in=fade
+text step4 40,36 "04 / 04   PHOTOSYNTHESIS" size=15 weight=700 fill=#a8ee9c
+text title4 40,76 "Sugar made, oxygen released" size=32 weight=700 fill=#ffffff
+rect sugarCard 40,115 242x68 r=14 fill=#304334
+text sugarLabel 58,144 "Sugar" size=23 weight=700 fill=#ffe19a in=sugarCard
+text sugarNote 58,167 "Food for the plant" size=17 fill=#ffffff in=sugarCard
+rect oxygenCard 40,202 242x68 r=14 fill=#213e51
+text oxygenLabel 58,231 "Oxygen" size=23 weight=700 fill=#97e4ff in=oxygenCard
+text oxygenNote 58,254 "Released into the air" size=17 fill=#ffffff in=oxygenCard
+circle sugarDot 472,149 7 fill=#ffe19a
+circle sugarDot2 488,140 5 fill=#ffe19a
+circle sugarDot3 457,154 4 fill=#ffe19a
+path sugarLink "M282 149 Q326 119 453 149" fill=none stroke=#ffe19a width=2 dash=4,6
+path oxygenFlow "M394 185 Q363 224 296 235" fill=none stroke=#97e4ff width=4 cap=round
+poly oxygenTip "286,237 303,228 305,241" fill=#97e4ff
+fade sugarCard 0s..0.7s 0..1
+move sugarCard 0s..0.7s from=0,18
+fade sugarDot,sugarDot2,sugarDot3 3.4s..4.1s 0..1 stagger=0.2
+draw sugarLink 2.8s..4s
+fade sugarLink 2.8s..3s 0..1
+fade oxygenCard 6.8s..7.4s 0..1
+move oxygenCard 6.8s..7.4s from=0,18
+draw oxygenFlow 7s..8.1s
+fade oxygenTip 7.8s..8.1s 0..1
+say 0.7s "Using sunlight, the leaves turn water and carbon dioxide into sugar. The plant uses that sugar to grow. Oxygen goes back into the air."

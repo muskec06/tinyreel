@@ -1,0 +1,57 @@
+```
+reel 640x360 auto bg=#0e1726
+rect term 40,30 560x270 r=10 fill=#111a2b
+rect bar 40,30 560x26 r=10 fill=#1d2b4a
+text ttl 320,48 "terminal" size=12 anchor=middle fill=#8fa3c0
+
+part 10s edit
+code f1 70,90 "$ nano notes.txt" size=15 fill=#9be7a6
+type f1 1s..3s cursor
+code f2 70,140 "Teh report is ready." size=15 fill=#e6edf7
+fade f2 3s..3.2s
+fade f2 6s..6.2s 0
+code f3 70,140 "The report is ready." size=15 fill=#e6edf7
+fade f3 6s..6.2s
+say 0.5s "First, edit a file. Here we fix a typo."
+say +0.3s "Save it, and git sees the change."
+
+part 10s add
+code a1 70,90 "$ git status" size=15 fill=#9be7a6
+type a1 11s..12.5s cursor
+code a2 70,130 "modified:   notes.txt" size=15 fill=#f5c86b
+fade a2 13s..13.4s
+code a3 70,180 "$ git add notes.txt" size=15 fill=#9be7a6
+type a3 15s..16.5s cursor
+code a4 70,220 "staged: notes.txt" size=15 fill=#8fd6a0
+fade a4 18s..18.4s
+say 10.5s "Check what changed with git status."
+say +0.3s "Then stage the file with git add."
+
+part 10s commit
+code m1 70,90 "$ git commit -m 'Fix typo in report'" size=15 fill=#9be7a6
+type m1 21s..25s cursor
+code m2 70,140 "[main 3f9a1c2] Fix typo in report" size=15 fill=#e6edf7
+fade m2 26s..26.5s
+code m3 70,172 "1 file changed, 1 insertion(+)" size=15 fill=#8fa3c0
+fade m3 26.5s..27s
+say 20.5s "Now commit, with a message describing the change."
+say +0.3s "The commit is saved with its id."
+
+part 10s log
+code l1 70,90 "$ git log --oneline" size=15 fill=#9be7a6
+type l1 31s..33s cursor
+code l2 70,140 "3f9a1c2 Fix typo in report\n8b21e04 Add notes file" size=15 fill=#e6edf7
+fade l2 34s..34.5s
+say 30.5s "Git log lists the history, newest first."
+say +0.3s "Each line is one commit."
+
+part 10s push
+code p1 70,90 "$ git push origin main" size=15 fill=#9be7a6
+type p1 41s..43s cursor
+code p2 70,140 "To github.com:you/notes.git\n   8b21e04..3f9a1c2  main -> main" size=15 fill=#e6edf7
+fade p2 44s..44.5s
+icon p3 540,250 cloud size=48 stroke=#8fa3c0
+fade p3 44.5s..45s
+say 40.5s "Finally, push to send your commits to the remote."
+say +0.3s "Your work is now on the server."
+```

@@ -1,0 +1,89 @@
+reel 640x360 auto bg=#0e1726 poster=3 sub=words audio=music
+
+part 8s problem in=fade
+rect mess1 110,110 92x62 r=8 fill=#243453 stroke=#3b527f width=2
+rect mess2 252,88 104x72 r=8 fill=#243453 stroke=#3b527f width=2
+rect mess3 398,118 86x58 r=8 fill=#243453 stroke=#3b527f width=2
+line mess1a 124,132 188,132 stroke=#7c8ba1 width=3 cap=round
+line mess1b 124,146 170,146 stroke=#7c8ba1 width=3 cap=round
+line mess2a 266,112 342,112 stroke=#7c8ba1 width=3 cap=round
+line mess2b 266,128 330,128 stroke=#7c8ba1 width=3 cap=round
+line mess3a 412,140 470,140 stroke=#7c8ba1 width=3 cap=round
+text problem 320,215 "Your notes are scattered." size=26 anchor=middle fill=#e5edff
+text problem2 320,250 "Ideas get lost." size=20 anchor=middle fill=#9fb3d1
+move mess1 0s..0.7s from=-70,-40 ease=out
+move mess2 0s..0.7s from=0,-70 ease=out
+move mess3 0s..0.7s from=70,-30 ease=out
+fade mess1,mess2,mess3 0s..0.6s stagger=0.12
+fade mess1a,mess1b,mess2a,mess2b,mess3a 0.2s..0.8s stagger=0.12
+move problem 0.7s..1.3s from=0,30 ease=out
+fade problem 0.7s..1.2s
+move problem2 2.4s..3.0s from=0,20 ease=out
+fade problem2 2.4s..2.9s
+say 0.8s "Your notes are scattered."
+say +0.3s "Ideas get lost."
+sfx 3.6s error
+
+part 7s phone in=slide
+rect phone 250,70 140x230 r=22 fill=#0b1220 stroke=#7dd3fc width=3
+rect screen 258,78 124x214 r=16 fill=#111d33
+text appname 320,112 "Quill" size=28 anchor=middle fill=#7dd3fc weight=700
+rect note1 270,140 100x24 r=8 fill=#1d2b4a
+rect note2 270,170 100x24 r=8 fill=#1d2b4a
+rect note3 270,200 100x24 r=8 fill=#1d2b4a
+path check "M296 250 L312 266 L346 232" stroke=#4ade80 width=4 fill=none cap=round
+move phone 0s..0.9s from=0,80 ease=out
+fade phone 0s..0.7s
+scale appname 0.7s..1.3s 0..1 ease=back
+move note1 1.1s..1.6s from=-40,0 ease=out
+move note2 1.4s..1.9s from=-40,0 ease=out
+move note3 1.7s..2.2s from=-40,0 ease=out
+fade note1,note2,note3 1.1s..1.7s stagger=0.3
+draw check 2.4s..3.1s
+say 0.8s "Meet Quill."
+say +0.3s "One calm place for notes."
+sfx 2.4s success
+
+part 10s features in=wipe
+rect card1 80,120 150x140 r=16 fill=#1d2b4a stroke=#3b527f width=2
+rect card2 245,120 150x140 r=16 fill=#1d2b4a stroke=#3b527f width=2
+rect card3 410,120 150x140 r=16 fill=#1d2b4a stroke=#3b527f width=2
+icon cloud 155,170 cloud size=48 stroke=#7dd3fc
+icon database 320,170 database size=48 stroke=#a78bfa
+icon lock 485,170 lock size=48 stroke=#4ade80
+text f1 155,225 "Sync" size=22 anchor=middle fill=#e5edff
+text f2 320,225 "Organize" size=22 anchor=middle fill=#e5edff
+text f3 485,225 "Private" size=22 anchor=middle fill=#e5edff
+text f1s 155,245 "Across devices" size=13 anchor=middle fill=#9fb3d1
+text f2s 320,245 "Smart folders" size=13 anchor=middle fill=#9fb3d1
+text f3s 485,245 "Locked notes" size=13 anchor=middle fill=#9fb3d1
+move card1,card2,card3 0s..0.8s from=0,45 ease=out
+fade card1,card2,card3 0s..0.6s stagger=0.18
+scale cloud 0.4s..1.0s 0..1 ease=back
+scale database 0.7s..1.3s 0..1 ease=back
+scale lock 1.0s..1.6s 0..1 ease=back
+fade cloud,database,lock 0.4s..1.0s stagger=0.3
+move f1,f2,f3 0.8s..1.4s from=0,20 ease=out
+fade f1,f2,f3 0.8s..1.3s stagger=0.3
+move f1s,f2s,f3s 1.2s..1.8s from=0,16 ease=out
+fade f1s,f2s,f3s 1.2s..1.7s stagger=0.3
+say 0.8s "Sync across devices."
+say +0.3s "Organize instantly."
+say +0.3s "Keep notes private."
+sfx 1.2s pop
+sfx 2.8s pop
+sfx 4.1s pop
+
+part 5s cta in=fade
+rect card 150,110 340x140 r=20 fill=#1d2b4a stroke=#7dd3fc width=3
+text quill 320,160 "Quill" size=46 anchor=middle fill=#7dd3fc weight=700
+text cta 320,205 "Download today." size=24 anchor=middle fill=#e5edff
+scale card 0s..0.8s 0.9..1 ease=out
+fade card 0s..0.6s
+move quill 0.3s..0.9s from=0,20 ease=out
+fade quill 0.3s..0.8s
+move cta 0.7s..1.3s from=0,20 ease=out
+fade cta 0.7s..1.2s
+notes 0.2s C5,E5,G5,C6 0.18
+sfx 1.2s success
+say 1.4s "Quill. Download today."

@@ -1,0 +1,67 @@
+```reel
+reel 640x360 30s bg=#21130d poster=12 sub=words audio=music
+
+circle glow 320,120 110 fill=#f5a623 op=0.15
+circle sun_back 320,120 70 fill=#e07a1f op=0.4
+circle sun_core 320,120 42 fill=#ffd166 op=0.9
+pulse sun_core 1s..29s period=3 min=0.8
+pulse glow 1s..29s period=4 min=0.5
+
+rect table 0,250 640x110 fill=#140a06
+line table_rim 0,250 640,250 stroke=#422214 width=3
+
+ellipse saucer 320,240 85,15 fill=#3a1f13 stroke=#d4a373 width=3
+path cup "M260 160 C260 235 380 235 380 160 Z" fill=#fdf8f0 stroke=#d4a373 width=3
+path handle "M375 170 C412 170 412 215 370 220" fill=none stroke=#fdf8f0 width=8 cap=round
+ellipse coffee 320,163 50,11 fill=#2e150a
+ellipse crema 320,163 36,7 fill=#6b3a1f op=0.6
+
+path steam1 "M300 145 Q285 115 305 90 T300 55" fill=none stroke=#fdf8f0 width=3 op=0.5 cap=round
+path steam2 "M320 140 Q338 110 320 80 T325 45" fill=none stroke=#fdf8f0 width=3.5 op=0.6 cap=round
+path steam3 "M340 145 Q358 115 340 90 T345 55" fill=none stroke=#fdf8f0 width=3 op=0.5 cap=round
+
+move steam1 0s..4s from=0,15 to=0,-15 ease=inout repeat=7 swing=7
+move steam2 0.5s..4.5s from=0,18 to=0,-18 ease=inout repeat=7 swing=7
+move steam3 1s..5s from=0,15 to=0,-15 ease=inout repeat=7 swing=7
+fade steam1 0s..2s 0.2..0.7 repeat=14 swing=14
+fade steam2 0.5s..2.5s 0.3..0.8 repeat=14 swing=14
+fade steam3 1s..3s 0.2..0.7 repeat=14 swing=14
+
+scale cup 0.2s..1s 0..1 ease=back
+scale saucer 0.2s..1s 0..1 ease=back
+scale handle 0.2s..1s 0..1 ease=back
+
+text title 320,38 "☕ THE COFFEE SONG ☕" size=18 weight=bold fill=#ffd166 anchor=middle op=0
+fade title 0.5s..1.5s 0..1
+
+text note1 215,110 "♪" size=28 fill=#ffd166 op=0
+text note2 425,100 "♫" size=32 fill=#ffd166 op=0
+text note3 190,70 "♬" size=22 fill=#f5a623 op=0
+text note4 450,65 "♩" size=24 fill=#f5a623 op=0
+
+fade note1 2s..3s 0..0.8
+move note1 2s..8s from=0,25 to=0,-20 repeat=4
+fade note2 3s..4s 0..0.8
+move note2 3s..9s from=0,25 to=0,-25 repeat=4
+fade note3 5s..6s 0..0.8
+move note3 5s..11s from=0,20 to=0,-20 repeat=4
+fade note4 6s..7s 0..0.8
+move note4 6s..12s from=0,25 to=0,-25 repeat=4
+
+sfx 0.8s chime vol=0.35
+drums 1.5s..28.5s "k.h.s.h.k.k.s.h." bpm=104 vol=0.28
+
+notes 3.5s C4,E4,G4,A4,G4,E4,D4,C4 0.45 vol=0.32 wave=bell
+say 3.5s "Morning sun is shining bright,"
+
+notes 10.5s E4,G4,A4,B4,C5,B4,A4,G4 0.45 vol=0.32 wave=bell
+say 10.5s "Boil the water, grind the beans,"
+
+notes 17.5s A4,A4,G4,E4,F4,A4,G4,E4 0.45 vol=0.32 wave=bell
+say 17.5s "Pour the magic dark and sweet,"
+
+notes 24.5s C4,E4,G4,C5,B4,A4,G4,C5 0.45 vol=0.35 wave=bell
+say 24.5s "Best wake-up you've ever seen!"
+
+sfx 28.5s success vol=0.35
+```

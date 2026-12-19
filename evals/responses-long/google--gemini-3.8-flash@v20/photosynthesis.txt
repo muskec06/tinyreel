@@ -1,0 +1,156 @@
+```reel
+reel 640x360 auto bg=#061325 poster=3 sub=words audio=music
+
+# ==========================================
+# PART 1: SUNLIGHT (11s)
+# ==========================================
+part 11s sunlight in=fade
+
+rect bg1 0,0 640x360 fill=#0b1e36
+text title1 320,40 "STEP 1: SUNLIGHT" size=20 weight=bold fill=#fde047 anchor=middle
+
+# Golden Sun
+circle sun_glow 320,115 50 fill=#fbbf24 op=0.25
+circle sun 320,115 36 fill=#f59e0b stroke=#fef08a width=3
+pulse sun_glow 0s..10s period=1.8 min=0.15
+
+# Sun rays streaming down
+line ray1 320,155 320,205 stroke=#fde047 width=3 dash=6,6
+line ray2 300,145 270,195 stroke=#fde047 width=3 dash=6,6
+line ray3 340,145 370,195 stroke=#fde047 width=3 dash=6,6
+fade ray1,ray2,ray3 0.6s..1.2s
+pulse ray1,ray2,ray3 1.2s..10s period=1.2 min=0.3
+
+# Green Leaf receiving light
+path leaf1 "M250,255 C250,185 390,185 390,255 C390,290 250,290 250,255 Z" fill=#22c55e stroke=#15803d width=3
+line leaf1_vein 260,255 380,255 stroke=#16a34a width=2
+scale leaf1 0.4s..1.2s 0..1 ease=back
+scale leaf1_vein 0.6s..1.3s 0..1 ease=back
+
+# Energy sparkles
+text spk1 280,215 "✦" size=16 fill=#fef08a anchor=middle
+text spk2 360,210 "✦" size=20 fill=#fef08a anchor=middle
+fade spk1,spk2 1.5s..2s
+pulse spk1,spk2 2s..10s period=0.9 min=0.2
+
+sfx 0.5s chime
+say 0.5s "How do plants make their own food? It all starts with sunlight!"
+say +0.3s "Leaves act like tiny solar panels, catching bright energy from the sun."
+
+# ==========================================
+# PART 2: WATER FROM ROOTS (11s)
+# ==========================================
+part 11s water in=wipe
+
+rect bg2 0,0 640x360 fill=#0c2438
+text title2 320,38 "STEP 2: WATER FROM ROOTS" size=20 weight=bold fill=#38bdf8 anchor=middle
+
+# Underground Soil
+rect soil 0,210 640x150 fill=#271c14
+line ground 0,210 640,210 stroke=#15803d width=6
+
+# Stem & Roots
+line stem 320,70 320,215 stroke=#16a34a width=12 cap=round
+path root1 "M320,215 Q280,240 240,275" stroke=#a16207 width=4 cap=round
+path root2 "M320,215 Q360,245 400,280" stroke=#a16207 width=4 cap=round
+path root3 "M320,215 L320,290" stroke=#a16207 width=5 cap=round
+draw stem,root1,root2,root3 0s..0.8s
+
+# Water droplets moving up roots into stem
+circle drop1 245,270 7 fill=#38bdf8
+circle drop2 395,275 7 fill=#38bdf8
+circle drop3 320,250 8 fill=#38bdf8
+circle drop4 320,150 8 fill=#38bdf8
+fade drop1,drop2,drop3,drop4 0.8s..1.2s
+move drop1 1.2s..4.5s to=75,-55 repeat=2
+move drop2 1.2s..4.5s to=-75,-60 repeat=2
+move drop3 1.2s..4.5s to=0,-120 repeat=2
+move drop4 1.2s..4.5s to=0,-80 repeat=2
+
+# H2O Badge
+rect w_badge 440,110 110x44 r=8 fill=#0284c7 stroke=#bae6fd width=2
+text w_text 495,138 "H₂O Water" size=16 weight=bold fill=#ffffff anchor=middle
+scale w_badge,w_text 0.8s..1.4s 0..1 ease=back
+
+sfx 0.5s pop
+say 0.5s "Next, the plant gets thirsty! Deep underground, roots soak up fresh water."
+say +0.3s "Water travels up tiny tubes inside the stem, straight to the leaves!"
+
+# ==========================================
+# PART 3: CO2 FROM THE AIR (11s)
+# ==========================================
+part 11s co2 in=wipe
+
+rect bg3 0,0 640x360 fill=#0a2324
+text title3 320,38 "STEP 3: CARBON DIOXIDE" size=20 weight=bold fill=#a7f3d0 anchor=middle
+
+# Leaf Surface close up
+rect leaf_surface 120,75 400x200 r=24 fill=#15803d stroke=#22c55e width=4
+text leaf_label 320,105 "LEAF SURFACE" size=13 weight=bold fill=#86efac anchor=middle
+
+# Stoma (Pore) in the center
+ellipse stoma_outer 320,185 55,42 fill=#166534 stroke=#4ade80 width=3
+ellipse stoma_hole 320,185 24,32 fill=#052e16
+scale stoma_hole 1s..2.2s 0.2..1.1 ease=back
+text stoma_lbl 320,248 "Stoma (Tiny Pore)" size=14 fill=#bbf7d0 anchor=middle
+
+# CO2 bubbles floating into the pore
+rect co2_a 160,140 72x32 r=16 fill=#047857 stroke=#6ee7b7 width=2
+text co2_at 196,161 "CO₂" size=15 weight=bold fill=#ffffff anchor=middle
+rect co2_b 410,140 72x32 r=16 fill=#047857 stroke=#6ee7b7 width=2
+text co2_bt 446,161 "CO₂" size=15 weight=bold fill=#ffffff anchor=middle
+
+fade co2_a,co2_at,co2_b,co2_bt 0.5s..1s
+move co2_a,co2_at 1.5s..4s to=120,35 repeat=2
+move co2_b,co2_bt 1.5s..4s to=-120,35 repeat=2
+
+sfx 0.5s whoosh
+say 0.5s "Now, the plant breathes in invisible carbon dioxide gas from the air."
+say +0.3s "Leaves have tiny secret mouths called stomata that open up wide!"
+
+# ==========================================
+# PART 4: SUGAR & OXYGEN OUT (12s)
+# ==========================================
+part 12s output in=fade
+
+rect bg4 0,0 640x360 fill=#081e28
+text title4 320,36 "PHOTOSYNTHESIS COMPLETE!" size=20 weight=bold fill=#38bdf8 anchor=middle
+
+# Kitchen / Factory Leaf in center
+circle kitchen 320,165 52 fill=#15803d stroke=#4ade80 width=4
+text k_icon 320,160 "🌿" size=28 anchor=middle
+text k_lbl 320,188 "KITCHEN" size=11 weight=bold fill=#bbf7d0 anchor=middle
+pulse kitchen 0.5s..11s period=1.5 min=0.3
+
+# Output 1: Sugar (Food for the plant)
+rect sugar_card 80,135 150x65 r=12 fill=#b45309 stroke=#fde047 width=3
+text sugar_t1 155,163 "GLUCOSE" size=16 weight=bold fill=#fef08a anchor=middle
+text sugar_t2 155,185 "Sweet Plant Food" size=12 fill=#ffffff anchor=middle
+move sugar_card,sugar_t1,sugar_t2 1s..1.8s from=80,0 ease=back
+fade sugar_card,sugar_t1,sugar_t2 1s..1.6s
+
+# Output 2: Fresh Oxygen for us!
+rect oxy_card 410,135 150x65 r=12 fill=#0284c7 stroke=#67e8f9 width=3
+text oxy_t1 485,163 "OXYGEN (O₂)" size=16 weight=bold fill=#e0f2fe anchor=middle
+text oxy_t2 485,185 "Clean Air for Us!" size=12 fill=#ffffff anchor=middle
+move oxy_card,oxy_t1,oxy_t2 1.4s..2.2s from=-80,0 ease=back
+fade oxy_card,oxy_t1,oxy_t2 1.4s..2s
+
+# Floating Oxygen bubbles up to the sky
+circle bubble1 485,115 12 fill=#38bdf8 op=0.6
+circle bubble2 525,95 8 fill=#38bdf8 op=0.6
+circle bubble3 445,85 10 fill=#38bdf8 op=0.6
+fade bubble1,bubble2,bubble3 2s..2.6s
+move bubble1 2.6s..9s to=15,-60 repeat=2
+move bubble2 2.6s..9s to=-10,-50 repeat=2
+move bubble3 2.6s..9s to=10,-45 repeat=2
+
+# Bottom summary banner
+rect sum_box 140,240 360x36 r=18 fill=#0f172a stroke=#334155 width=2
+text sum_txt 320,263 "Sunlight + Water + CO₂ = Food & Air!" size=14 weight=bold fill=#f8fafc anchor=middle
+fade sum_box,sum_txt 3s..3.8s
+
+sfx 0.8s success
+say 0.5s "Inside the leaf kitchen, sunlight cooks water and carbon dioxide into sweet sugar!"
+say +0.3s "And the plant breathes out fresh oxygen into the air for you and me!"
+```

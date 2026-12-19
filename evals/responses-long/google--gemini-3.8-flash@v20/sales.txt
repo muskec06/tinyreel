@@ -1,0 +1,51 @@
+```reel
+reel 640x360 auto bg=#0a1124 sub=words
+
+rect card 35,25 570x285 r=14 fill=#101b38 stroke=#1e2f5c width=1
+text title 65,58 "H1 Revenue Trend" size=18 weight=bold fill=#f8fafc
+text subtitle 65,76 "Monthly sales in thousands ($K)" size=12 fill=#94a3b8
+
+part 11s part1 in=fade
+chart bchart1 65,100 510x170 bars 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun fill=#3b82f6
+scale bchart1-1 0.6s..1.2s 0..1 axis=y ease=out
+scale bchart1-2 1.0s..1.6s 0..1 axis=y ease=out
+scale bchart1-3 1.4s..2.0s 0..1 axis=y ease=out
+scale bchart1-4 1.8s..2.4s 0..1 axis=y ease=out
+scale bchart1-5 2.2s..2.8s 0..1 axis=y ease=out
+scale bchart1-6 2.6s..3.2s 0..1 axis=y ease=out
+sfx 0.6s chime
+say 0.5s "Over the first six months, our sales told a compelling story of growth."
+say +0.3s "Starting at forty thousand in January, we quickly climbed to fifty-two in February."
+
+part 12s part2 in=fade
+chart bchart2 65,100 510x170 bars 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun fill=#3b82f6
+color bchart2-3 0.6s #f59e0b
+rect dip_badge 205,105 85x26 r=6 fill=#ef4444 op=0.9
+text dip_txt 247,122 "-10% Dip" size=11 weight=bold fill=#ffffff anchor=middle in=dip_badge
+fade dip_badge 0.8s..1.3s
+move dip_badge 0.8s..1.3s from=0,10
+
+color bchart2-4 4.5s #10b981
+color bchart2-5 4.8s #10b981
+rect surge_badge 350,92 120x26 r=6 fill=#10b981 op=0.9
+text surge_txt 410,109 "+51% Rebound" size=11 weight=bold fill=#ffffff anchor=middle in=surge_badge
+fade surge_badge 4.8s..5.3s
+move surge_badge 4.8s..5.3s from=0,10
+sfx 4.8s pop
+say 0.5s "March saw a brief pullback to forty-seven thousand as inventory normalized."
+say +0.3s "Yet April sparked an aggressive rebound to sixty-three, continuing upward into May."
+
+part 12s part3 in=fade
+chart lchart 65,100 510x170 line 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun stroke=#38bdf8 width=3 fill=#38bdf8
+draw lchart 0.4s..2.2s ease=inout
+circle peak_dot 532,125 5 fill=#22c55e stroke=#ffffff width=2
+fade peak_dot 2.2s..2.6s
+scale peak_dot 2.2s..2.6s 0..1 ease=back
+rect peak_box 450,78 110x28 r=6 fill=#1e293b stroke=#334155 width=1
+text peak_txt 505,96 "Peak: $90K" size=12 weight=bold fill=#22c55e anchor=middle in=peak_box
+fade peak_box 2.4s..2.8s
+move peak_box 2.4s..2.8s from=0,8
+sfx 2.4s success
+say 0.4s "Mapping the numbers as a line highlights the powerful underlying momentum."
+say +0.3s "Finishing June at ninety thousand, monthly revenue more than doubled our start."
+```

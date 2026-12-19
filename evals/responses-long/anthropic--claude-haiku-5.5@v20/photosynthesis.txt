@@ -1,0 +1,81 @@
+```
+reel 640x360 auto bg=#0e1726 sub=words audio=music
+
+part 11s sunlight
+circle sun 120,130 36 fill=#ffd166
+line r1 120,80 120,60 stroke=#ffd166 width=4 cap=round
+line r2 170,130 190,130 stroke=#ffd166 width=4 cap=round
+line r3 70,130 50,130 stroke=#ffd166 width=4 cap=round
+line r4 153,163 167,177 stroke=#ffd166 width=4 cap=round
+ellipse leaf 420,170 70,40 fill=#3fb950
+line vein 370,190 470,150 stroke=#0e1726 width=2 cap=round
+text slabel 120,240 "Sunlight" size=22 anchor=middle fill=#fff
+scale sun 0s..0.6s 0..1 ease=back
+fade sun 0s..0.5s
+pulse sun 1s..11s period=2 min=0.6
+fade leaf 1s..2s
+move leaf 1s..2s from=0,30 ease=out
+fade slabel 2s..2.5s
+say 0.5s "Plants need sunlight to make their own food."
+say +0.3s "Sunlight gives them energy."
+
+part 11s roots
+rect ground 0,250 640x70 fill=#6b4423
+rect stem 306,170 8x80 fill=#3fb950
+ellipse lf 290,170 22,12 fill=#3fb950
+ellipse rf 326,160 22,12 fill=#3fb950
+path roots "M310 250 Q285 275 265 300 M310 250 Q335 275 355 300" stroke=#e0b25a width=3 cap=round fill=none
+circle d1 300,300 5 fill=#58a6ff
+circle d2 330,305 5 fill=#58a6ff
+text wl 150,230 "Water" size=22 anchor=middle fill=#fff
+draw roots 11s..13s
+fade ground 11s..11.5s
+move stem 11s..12s from=0,40 ease=out
+fade d1 12s..12.5s
+fade d2 12s..12.5s
+move d1 13s..16s to=0,-110 ease=inout
+move d2 14s..17s to=0,-120 ease=inout
+fade wl 11.5s..12s
+say 11.5s "Roots soak up water from the soil."
+say +0.3s "Water travels up the stem to the leaves."
+
+part 11s air
+ellipse leaf3 430,180 70,40 fill=#3fb950
+line vein3 380,200 480,160 stroke=#0e1726 width=2 cap=round
+text c1 60,120 "CO2" size=18 fill=#fff
+text c2 60,170 "CO2" size=18 fill=#fff
+text c3 60,220 "CO2" size=18 fill=#fff
+text airlab 320,60 "Carbon dioxide from air" size=20 anchor=middle fill=#fff
+fade leaf3 22s..23s
+move leaf3 22s..23s from=0,30 ease=out
+fade airlab 22s..22.5s
+move c1 23s..27s to=280,-10 ease=in
+move c2 23.5s..27.5s to=300,0 ease=in
+move c3 24s..28s to=260,20 ease=in
+say 22.5s "Leaves take in carbon dioxide, a gas, from the air."
+say +0.3s "It comes in through tiny pores on the leaf."
+
+part 12s sugar
+rect sugarbox 110,150 120x70 r=10 fill=#f472b6
+text sugart 170,192 "Sugar" size=20 anchor=middle fill=#0e1726
+ellipse leaf4 430,190 70,40 fill=#3fb950
+circle o1 430,150 12 fill=#58a6ff
+text ot1 430,154 "O2" size=10 anchor=middle fill=#fff
+circle o2 455,150 10 fill=#58a6ff
+text ot2 455,154 "O2" size=9 anchor=middle fill=#fff
+text eqlab 320,300 "Sunlight + water + air = sugar + oxygen" size=14 anchor=middle fill=#fff
+scale sugarbox 33s..34s 0..1 ease=back
+fade sugart 33.5s..34s
+fade leaf4 33s..34s
+fade o1 34s..34.5s
+fade ot1 34s..34.5s
+fade o2 35s..35.5s
+fade ot2 35s..35.5s
+move o1 35s..40s to=0,-110 ease=out
+move ot1 35s..40s to=0,-110 ease=out
+move o2 36s..41s to=0,-120 ease=out
+move ot2 36s..41s to=0,-120 ease=out
+say 33.5s "With sunlight, water and air, the plant makes sugar for food."
+say +0.3s "It lets out oxygen, the air we breathe."
+say +0.3s "That is photosynthesis!"
+```

@@ -1,0 +1,28 @@
+```
+reel 640x360 auto bg=#0e1726 audio=music
+text title 320,50 "Monthly sales" size=24 weight=bold anchor=middle fill=#e6edf7
+fade title 0s..0.6s
+
+part 12s bars
+chart sales 60,90 560x200 bars 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun
+scale sales-1,sales-2,sales-3,sales-4,sales-5,sales-6 0.5s..2.5s 0..1 axis=y ease=out
+say 0.5s "Monthly sales, January to June. Each bar is one month."
+say +0.3s "Sales started at 40 and reached 90 by June."
+
+part 11s line
+chart trend 60,90 560x200 line 40,52,47,63,71,90 labels=Jan,Feb,Mar,Apr,May,Jun stroke=#4fd1c5 width=3
+draw trend 0.3s..2.5s
+say 0.5s "The same numbers, as a line."
+say +0.3s "The line makes the direction easier to see."
+
+part 12s trend
+text p1 60,300 "1. Growth: up in 4 of 5 months" size=16 fill=#e6edf7
+fade p1 0.5s..1.2s
+text p2 60,320 "2. One dip: March fell from 52 to 47" size=16 fill=#e6edf7
+fade p2 4s..5s
+text p3 60,340 "3. Overall: 40 to 90, more than double" size=16 fill=#e6edf7
+fade p3 8s..9s
+say 0.5s "First, sales rose in most months."
+say +0.3s "Second, March dipped, then recovered quickly."
+say +0.3s "Third, June ended at 90, more than double January."
+```

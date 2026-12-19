@@ -1,0 +1,89 @@
+reel 640x360 auto bg=#111525 poster=18 sub=words audio=music
+part 6s scattered
+text eyebrow 48,48 "QUILL  /  PRODUCT LAUNCH" size=12 weight=700 fill=#A9EBD3
+text h1 48,111 "Great ideas." size=46 weight=800 fill=#FFF9ED
+text h2 48,161 "Hard to find." size=46 weight=800 fill=#FFF9ED
+text detail 50,210 "One in a chat. One on a scrap of paper." size=18 fill=#C4C9DA
+rect chat 419,69 153x58 r=12 fill=#C6BCFF
+text chatlabel 434,103 "Link for later" size=16 weight=700 fill=#191830 in=chat
+rect paper 456,139 139x67 r=7 fill=#FFE4A3
+text paperlabel 470,178 "Call Maya" size=16 weight=700 fill=#302219 in=paper
+rect draft 397,224 162x57 r=12 fill=#A9EBD3
+text draftlabel 412,258 "That good idea…" size=16 weight=700 fill=#142922 in=draft
+fade h1,h2,detail 0s..0.45s stagger=0.16
+move h1 0s..0.45s from=0,20 ease=out
+move h2 0.16s..0.61s from=0,20 ease=out
+fade chat,paper,draft 0.8s..1.2s stagger=0.45
+move chat 0.8s..1.2s from=36,0 ease=out
+move paper 1.25s..1.65s from=36,0 ease=out
+move draft 1.7s..2.1s from=36,0 ease=out
+say 0s "Great ideas are easy to lose when your notes are everywhere."
+
+part 7s meet in=wipe
+text eyebrow 48,66 "YOUR NOTES, TOGETHER" size=12 weight=700 fill=#A9EBD3
+text title 46,137 "Meet Quill." size=52 weight=800 fill=#FFF9ED
+text desc 49,180 "A home for everything" size=21 fill=#C4C9DA
+text desc2 49,207 "you want to remember." size=21 fill=#C4C9DA
+ellipse halo 468,165 122,132 fill=#292748
+rect phone 386,29 164x280 r=24 fill=#090B14 stroke=#C6BCFF width=2
+rect screen 394,38 148x262 r=18 fill=#FFF9ED in=phone
+rect notch 445,44 46x6 r=3 fill=#111525 in=phone
+text appname 408,82 "Quill" size=22 weight=800 fill=#191830 in=phone
+text noteslabel 409,104 "YOUR NOTES" size=10 weight=700 fill=#505470 in=phone
+rect noteone 406,116 124x40 r=8 fill=#D7F5E9 in=phone
+text note1 415,140 "Weekend ideas" size=12 weight=700 fill=#142922 in=phone
+rect notetwo 406,164 124x40 r=8 fill=#E9E3FF in=phone
+text note2 415,188 "Project kickoff" size=12 weight=700 fill=#252143 in=phone
+rect notethree 406,212 124x40 r=8 fill=#FFECC4 in=phone
+text note3 415,236 "Reading list" size=12 weight=700 fill=#302219 in=phone
+circle add 513,276 14 fill=#191830 in=phone
+line addh 507,276 519,276 stroke=#FFF9ED width=2 cap=round in=phone
+line addv 513,270 513,282 stroke=#FFF9ED width=2 cap=round in=phone
+fade halo 0s..0.65s
+fade phone 0s..0.6s
+move phone 0s..0.7s from=0,24 ease=out
+fade title,desc,desc2 0s..0.55s stagger=0.12
+move title 0s..0.55s from=0,20 ease=out
+say 0s "Meet Quill. Give everything you want to remember a home on your phone."
+
+part 11s features in=slide
+text eyebrow 40,46 "THE QUILL TOOLKIT" size=12 weight=700 fill=#A9EBD3
+text title 39,99 "From thought to found." size=39 weight=800 fill=#FFF9ED
+rect capture 40,131 176x151 r=16 fill=#D7F5E9
+icon bolt 69,167 zap size=28 stroke=#225E4D in=capture
+text capturelabel 56,213 "Capture fast" size=19 weight=800 fill=#142922 in=capture
+text captureline 56,241 "Jot it down before" size=14 fill=#284C41 in=capture
+text captureline2 56,260 "it slips away." size=14 fill=#284C41 in=capture
+rect organize 232,131 176x151 r=16 fill=#E9E3FF
+icon foldericon 261,167 folder size=28 stroke=#52428D in=organize
+text organizelabel 248,213 "Organize" size=19 weight=800 fill=#252143 in=organize
+text organizeline 248,241 "Group related notes" size=14 fill=#494167 in=organize
+text organizeline2 248,260 "in folders." size=14 fill=#494167 in=organize
+rect searchcard 424,131 176x151 r=16 fill=#FFECC4
+icon searchicon 453,167 search size=28 stroke=#80501D in=searchcard
+text searchlabel 440,213 "Find it again" size=19 weight=800 fill=#302219 in=searchcard
+text searchline 440,241 "Search for a word" size=14 fill=#5C452B in=searchcard
+text searchline2 440,260 "you remember." size=14 fill=#5C452B in=searchcard
+fade capture 0s..0.4s
+move capture 0s..0.5s from=0,20 ease=out
+fade organize 3.4s..3.8s
+move organize 3.4s..3.9s from=0,20 ease=out
+fade searchcard 6.8s..7.2s
+move searchcard 6.8s..7.3s from=0,20 ease=out
+say 0s "Capture an idea before it slips away."
+say 3.4s "Group related notes in folders."
+say 6.8s "Find any note by searching for a word."
+
+part 6s launch in=fade
+circle badge 320,79 33 fill=#A9EBD3
+path feather "M306 94 Q310 67 337 63 Q336 85 314 90 M306 94 L324 77" fill=none stroke=#142922 width=2.5 cap=round in=badge
+text brand 320,161 "Quill" anchor=middle size=55 weight=800 fill=#FFF9ED
+text promise 320,195 "Keep the good ideas." anchor=middle size=21 fill=#C4C9DA
+rect button 214,222 212x50 r=25 fill=#A9EBD3
+text cta 320,254 "Download Quill" anchor=middle size=19 weight=800 fill=#142922 in=button
+fade badge,brand,promise,button 0s..0.4s stagger=0.1
+scale badge 0s..0.6s 0..1 ease=back
+move button 0.3s..0.75s from=0,20 ease=out
+say 0.8s "Keep the good ideas. Download Quill today."
+notes 3.9s E5,G5,A5,-,C6 0.24 wave=bell vol=0.38
+tone 4.86s C4 0.48 wave=sine vol=0.13

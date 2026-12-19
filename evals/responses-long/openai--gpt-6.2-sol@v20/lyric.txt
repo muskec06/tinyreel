@@ -1,0 +1,48 @@
+reel 640x360 auto bg=#fff0d5 sub=dark,words audio=music
+circle sun 320,169 96 fill=#ffdc90
+ellipse saucer 320,246 104,12 fill=#e6b17b
+ellipse handle 385,196 25,22 fill=none stroke=#9c4333 width=10
+rect mug 248,159 141x82 r=23 fill=#b94f39
+ellipse rim 318,160 70,14 fill=#813829
+ellipse coffee 318,162 61,9 fill=#502d29
+text title 320,47 "THE MORNING COFFEE SONG" size=24 weight=700 anchor=middle fill=#60382d
+text prompt 320,282 "SING ALONG" size=15 weight=700 anchor=middle fill=#744635
+part 7.5s rise
+path steam1 "M296 147 C276 133 316 121 295 105 M335 145 C314 130 354 116 333 98" fill=none stroke=#9b5745 width=4 cap=round
+draw steam1 0.2s..1.3s
+text verse1 320,312 "01 / 04" size=14 anchor=middle fill=#744635
+notes 0s C5,E5,G5,-,E5,G5,A5,G5,E5,-,D5,E5,G5,-,- 0.5 wave=bell vol=0.18
+drums 0s..7.5s "khsh" bpm=120 vol=0.14
+say 1.5s "Good morning, coffee, warm and bright!" rate=112
+part 7.5s glow in=fade
+circle gleam 441,124 9 fill=#c66d29
+line ray1 441,106 441,96 stroke=#c66d29 width=3 cap=round
+line ray2 459,124 469,124 stroke=#c66d29 width=3 cap=round
+line ray3 454,111 461,104 stroke=#c66d29 width=3 cap=round
+fade gleam,ray1,ray2,ray3 0.1s..0.8s stagger=0.15
+text verse2 320,312 "02 / 04" size=14 anchor=middle fill=#744635
+notes 0s D5,F5,A5,-,F5,A5,B5,A5,F5,-,E5,F5,G5,-,- 0.5 wave=bell vol=0.18
+drums 0s..7.5s "khsh" bpm=120 vol=0.14
+say 1.5s "You make my sleepy kitchen light!" rate=112
+part 7.5s sip in=fade
+path steam3 "M317 145 C290 132 345 119 317 100" fill=none stroke=#9b5745 width=4 cap=round
+draw steam3 0.2s..1.4s
+circle beat1 196,204 6 fill=#be6a38
+circle beat2 444,204 6 fill=#be6a38
+pulse beat1 0s..7s period=1 min=0.25
+pulse beat2 0.5s..7.5s period=1 min=0.25
+text verse3 320,312 "03 / 04" size=14 anchor=middle fill=#744635
+notes 0s E5,G5,A5,-,G5,E5,D5,E5,G5,-,A5,G5,E5,-,- 0.5 wave=bell vol=0.18
+drums 0s..7.5s "khsh" bpm=120 vol=0.14
+say 1.5s "I take a sip and tap my toe." rate=112
+part 7.5s go in=fade
+poly star1 "199,130 204,142 216,147 204,152 199,164 194,152 182,147 194,142" fill=#bb602e
+poly star2 "433,108 437,118 447,122 437,126 433,136 429,126 419,122 429,118" fill=#bb602e
+poly star3 "458,188 461,195 468,198 461,201 458,208 455,201 448,198 455,195" fill=#bb602e
+scale star1 0.2s..0.8s 0..1 ease=back
+scale star2 0.5s..1.1s 0..1 ease=back
+scale star3 0.8s..1.4s 0..1 ease=back
+text verse4 320,312 "04 / 04" size=14 anchor=middle fill=#744635
+notes 0s G5,A5,G5,-,E5,G5,E5,D5,C5,-,E5,G5,C5+E5+G5,-,- 0.5 wave=bell vol=0.18
+drums 0s..7.5s "khsh" bpm=120 vol=0.14
+say 1.5s "Hello, new day! I'm set to go!" rate=112

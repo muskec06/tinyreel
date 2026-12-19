@@ -1,0 +1,101 @@
+reel 640x360 auto bg=#0d1117 poster=2 sub=words
+
+# Shared terminal frame
+rect term 40,20 560x260 r=10 fill=#161b22 stroke=#30363d width=1
+rect term_bar 40,20 560x30 r=10 fill=#21262d
+circle dot_r 60,35 5 fill=#ff5f56
+circle dot_y 76,35 5 fill=#ffbd2e
+circle dot_g 92,35 5 fill=#27c93f
+text term_title 320,40 "my-project — bash — 80x24" size=12 font=mono fill=#8b949e anchor=middle
+
+# Part 1: Edit a file
+part 10s edit in=fade
+text p1_step 570,40 "1/5 EDIT" size=11 font=mono fill=#58a6ff anchor=end weight=bold
+text p1_cmd1 60,75 "$ echo 'export const version = 2.0;' >> app.js" size=13 font=mono fill=#79c0ff
+type p1_cmd1 0.5s..2.6s cursor
+sfx 2.7s click
+text p1_cmd2 60,110 "$ git status -s" size=13 font=mono fill=#79c0ff
+type p1_cmd2 3.2s..4.2s cursor
+sfx 4.3s click
+text p1_out 60,140 " M app.js" size=13 font=mono fill=#f85149
+fade p1_out 4.5s..4.8s
+rect p1_badge 60,175 220x32 r=6 fill=#da3633 op=0.15 stroke=#f85149 width=1
+text p1_badgetxt 170,196 "Unstaged changes" size=12 font=mono fill=#f85149 anchor=middle weight=bold
+fade p1_badge,p1_badgetxt 4.8s..5.2s
+say 0.5s "Step one: make changes to your project files."
+say +0.5s "Git detects the modified file, but it is currently unstaged."
+
+# Part 2: git add
+part 10s stage in=fade
+text p2_step 570,40 "2/5 STAGE" size=11 font=mono fill=#3fb950 anchor=end weight=bold
+text p2_cmd1 60,75 "$ git add app.js" size=13 font=mono fill=#79c0ff
+type p2_cmd1 0.5s..2.2s cursor
+sfx 2.3s click
+text p2_cmd2 60,110 "$ git status -s" size=13 font=mono fill=#79c0ff
+type p2_cmd2 2.8s..3.8s cursor
+sfx 3.9s click
+text p2_out 60,140 "M  app.js" size=13 font=mono fill=#3fb950
+fade p2_out 4.1s..4.4s
+rect p2_badge 60,175 220x32 r=6 fill=#238636 op=0.15 stroke=#3fb950 width=1
+text p2_badgetxt 170,196 "Staged for commit" size=12 font=mono fill=#3fb950 anchor=middle weight=bold
+fade p2_badge,p2_badgetxt 4.4s..4.8s
+say 0.5s "Step two: stage your changes using git add."
+say +0.5s "This moves your file into the staging area, ready to commit."
+
+# Part 3: git commit
+part 10s commit in=fade
+text p3_step 570,40 "3/5 COMMIT" size=11 font=mono fill=#a371f7 anchor=end weight=bold
+text p3_cmd 60,75 "$ git commit -m 'Update app to version 2.0'" size=13 font=mono fill=#79c0ff
+type p3_cmd 0.5s..3.2s cursor
+sfx 3.3s pop
+text p3_out1 60,110 "[main 7a2f1c8] Update app to version 2.0" size=12 font=mono fill=#e6edf3
+text p3_out2 60,130 " 1 file changed, 1 insertion(+)" size=12 font=mono fill=#8b949e
+fade p3_out1,p3_out2 3.5s..3.9s
+circle p3_node1 240,210 12 fill=#21262d stroke=#8b949e width=2
+line p3_link 252,210 348,210 stroke=#8b949e width=2 dash=4,4
+circle p3_node2 360,210 14 fill=#238636 stroke=#3fb950 width=2
+text p3_lbl1 240,240 "c4d02e1" size=11 font=mono fill=#8b949e anchor=middle
+text p3_lbl2 360,240 "7a2f1c8" size=11 font=mono fill=#3fb950 anchor=middle weight=bold
+scale p3_node2 4.2s..4.6s 0..1 ease=back
+fade p3_lbl2 4.2s..4.6s
+say 0.5s "Step three: record your snapshot with git commit and a clear message."
+say +0.4s "Your changes are now safely saved in your local history."
+
+# Part 4: git log
+part 10s log in=fade
+text p4_step 570,40 "4/5 LOG" size=11 font=mono fill=#d29922 anchor=end weight=bold
+text p4_cmd 60,75 "$ git log --oneline -n 2" size=13 font=mono fill=#79c0ff
+type p4_cmd 0.5s..2.4s cursor
+sfx 2.5s click
+text p4_h1 60,110 "7a2f1c8" size=12 font=mono fill=#d29922
+text p4_tag 125,110 "(HEAD -> main)" size=12 font=mono fill=#58a6ff
+text p4_m1 240,110 "Update app to version 2.0" size=12 font=mono fill=#e6edf3
+text p4_h2 60,132 "c4d02e1" size=12 font=mono fill=#d29922
+text p4_m2 125,132 "Initial project setup" size=12 font=mono fill=#8b949e
+fade p4_h1,p4_tag,p4_m1,p4_h2,p4_m2 2.7s..3.1s
+rect p4_box 60,170 520,54 r=8 fill=#21262d stroke=#30363d width=1
+icon p4_icon 85,197 check size=20 stroke=#3fb950
+text p4_info 110,192 "HEAD points to your newly created commit." size=13 fill=#e6edf3
+text p4_sub 110,210 "Unique SHA hash 7a2f1c8 identifies this snapshot." size=11 fill=#8b949e
+fade p4_box,p4_icon,p4_info,p4_sub 3.5s..4.0s
+say 0.5s "Step four: verify your commit history with git log."
+say +0.4s "Your new commit appears right at the top as HEAD."
+
+# Part 5: git push
+part 10s push in=fade
+text p5_step 570,40 "5/5 PUSH" size=11 font=mono fill=#58a6ff anchor=end weight=bold
+text p5_cmd 60,75 "$ git push origin main" size=13 font=mono fill=#79c0ff
+type p5_cmd 0.5s..2.2s cursor
+sfx 2.3s click
+text p5_out1 60,105 "Enumerating objects: 5, done." size=11 font=mono fill=#8b949e
+text p5_out2 60,123 "Writing objects: 100% (3/3), done." size=11 font=mono fill=#8b949e
+text p5_out3 60,141 "To github.com:user/my-project.git" size=11 font=mono fill=#8b949e
+text p5_out4 60,159 "   c4d02e1..7a2f1c8  main -> main" size=11 font=mono fill=#3fb950
+fade p5_out1,p5_out2,p5_out3,p5_out4 2.5s..3.3s stagger=0.2
+rect p5_card 140,195 360,48 r=8 fill=#238636 op=0.15 stroke=#3fb950 width=1
+icon p5_check 170,219 check size=24 stroke=#3fb950
+text p5_done 200,224 "Remote repository updated successfully!" size=12 fill=#3fb950 weight=bold
+fade p5_card,p5_check,p5_done 4.0s..4.5s
+sfx 4.2s success
+say 0.5s "Finally, step five: upload your commit with git push."
+say +0.4s "Your changes are now published and shared with the remote repository."

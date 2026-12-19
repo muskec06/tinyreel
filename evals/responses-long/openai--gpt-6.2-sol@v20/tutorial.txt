@@ -1,0 +1,53 @@
+reel 640x360 auto bg=#0e1726 poster=25 sub=words
+rect terminal 32,94 576x198 r=14 fill=#09111e stroke=#344760 width=1
+line divider 32,132 608,132 stroke=#344760 width=1
+circle red 53,113 4 fill=#fb7185
+circle yellow 68,113 4 fill=#fbbf24
+circle green 83,113 4 fill=#34d399
+text shell 320,118 "~/demo · main" size=13 font=mono anchor=middle fill=#a6b8cf
+
+part 10s edit
+text title 32,62 "01 / Edit a file" size=28 weight=700 fill=#f1f5f9
+fade title 0s..0.4s
+code cmd 52,170 "$ printf '\\n## Setup\\n' >> README.md" size=19 fill=#dbeafe
+type cmd 0.6s..3.5s cursor
+text result 52,220 "README.md now has a Setup heading." size=17 fill=#6ee7b7
+fade result 3.8s..4.2s
+move result 3.8s..4.2s from=0,8
+say 0.6s "Start inside your Git repository. Here, printf appends a Setup heading to the readme without replacing what’s already there."
+
+part 10s stage in=fade
+text title 32,62 "02 / Stage the change" size=28 weight=700 fill=#f1f5f9
+code cmd 52,170 "$ git add README.md" size=19 fill=#dbeafe
+type cmd 0.6s..2.5s cursor
+text result 52,220 "Staged for the next commit" size=17 fill=#6ee7b7
+fade result 2.8s..3.2s
+move result 2.8s..3.2s from=0,8
+say 0.6s "Run git add with the file name. That stages the current version of the readme for your next commit."
+
+part 10s commit in=fade
+text title 32,62 "03 / Commit with a message" size=28 weight=700 fill=#f1f5f9
+code cmd 52,170 "$ git commit -m \"Add setup heading\"" size=19 fill=#dbeafe
+type cmd 0.6s..3.5s cursor
+code result 52,213 "[main 7c2e4af] Add setup heading" size=17 fill=#6ee7b7
+fade result 3.8s..4.2s
+move result 3.8s..4.2s from=0,8
+say 0.6s "Run git commit with dash m and a short message. Git records the staged change in your local history."
+
+part 10s log in=fade
+text title 32,62 "04 / Check the log" size=28 weight=700 fill=#f1f5f9
+code cmd 52,170 "$ git log -1 --oneline" size=19 fill=#dbeafe
+type cmd 0.6s..2.7s cursor
+code result 52,213 "7c2e4af (HEAD -> main) Add setup heading" size=17 fill=#6ee7b7
+fade result 3s..3.4s
+move result 3s..3.4s from=0,8
+say 0.6s "Use git log with dash one and double dash oneline. It shows the latest commit’s short ID and message."
+
+part 10s push in=fade
+text title 32,62 "05 / Push to the remote" size=28 weight=700 fill=#f1f5f9
+code cmd 52,170 "$ git push" size=19 fill=#dbeafe
+type cmd 0.6s..1.8s cursor
+code result 52,213 "To github.com:you/demo.git\n   1f52a90..7c2e4af  main -> main" size=17 fill=#6ee7b7
+fade result 2.8s..3.2s
+move result 2.8s..3.2s from=0,8
+say 0.6s "If your branch already tracks a remote branch, run git push. Now the commit is on the remote, not just your machine."

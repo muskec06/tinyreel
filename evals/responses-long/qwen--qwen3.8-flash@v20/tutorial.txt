@@ -1,0 +1,50 @@
+reel 640x360 auto bg=#0e1726 sub=words
+rect terminal 60,40 520x250 r=12 fill=#0b1220 stroke=#2a3b5c width=2
+text termTitle 80,58 "Terminal" size=14 fill=#8fa3c7 anchor=start
+line rule 80,76 560,76 stroke=#22345a width=1
+part 10s edit in=fade
+text label1 540,58 "1 Edit" size=16 fill=#ffd166 anchor=end
+fade label1 0s..0.5s 1
+say 0.5s "First, edit a file."
+code cmd1 100,110 "$ nano notes.txt" size=16 fill=#e6edf3
+type cmd1 0.5s..2.5s cursor
+text out1 120,145 "Saved notes.txt" size=16 fill=#7ee787 anchor=start
+fade out1 3s..3.5s 1
+say +0.3s "Create or change a file, then save it."
+part 10s add in=slide
+text label2 540,58 "2 Add" size=16 fill=#ffd166 anchor=end
+fade label2 0s..0.5s 1
+say 0.5s "Stage the change."
+code cmd2 100,110 "$ git add notes.txt" size=16 fill=#e6edf3
+type cmd2 0.5s..2.5s cursor
+text out2 120,145 "Staged notes.txt" size=16 fill=#7ee787 anchor=start
+fade out2 3s..3.5s 1
+say +0.3s "Git add tells Git which file to include."
+part 10s commit in=fade
+text label3 540,58 "3 Commit" size=16 fill=#ffd166 anchor=end
+fade label3 0s..0.5s 1
+say 0.5s "Commit it with a message."
+code cmd3 100,110 "$ git commit -m 'Initial commit'" size=16 fill=#e6edf3
+type cmd3 0.5s..3.5s cursor
+text out3 120,145 "[main 8f3a2c1] Initial commit" size=16 fill=#7ee787 anchor=start
+fade out3 4s..4.5s 1
+say +0.3s "This saves a snapshot in your history."
+part 10s log in=wipe
+text label4 540,58 "4 Log" size=16 fill=#ffd166 anchor=end
+fade label4 0s..0.5s 1
+say 0.5s "Check the log."
+code cmd4 100,110 "$ git log --oneline" size=16 fill=#e6edf3
+type cmd4 0.5s..2.5s cursor
+code out4 120,145 "8f3a2c1 Initial commit" size=16 fill=#7ee787
+fade out4 3s..3.5s 1
+say +0.3s "Git log shows your new commit."
+part 10s push in=slide
+text label5 540,58 "5 Push" size=16 fill=#ffd166 anchor=end
+fade label5 0s..0.5s 1
+say 0.5s "Push it to the remote."
+code cmd5 100,110 "$ git push origin main" size=16 fill=#e6edf3
+type cmd5 0.5s..3s cursor
+code out5 120,145 "To github.com:you/repo.git\n main -> main" size=14 fill=#7ee787
+fade out5 3.5s..4s 1
+say +0.3s "Your commit is now shared."
+sfx 9.5s success

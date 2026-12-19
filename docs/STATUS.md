@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-155/01-long-v20](steps/phase-155/01-long-v20.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-155/02-phase155-gate](steps/phase-155/02-phase155-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154
 
 ## Phases
@@ -177,7 +177,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-long-v20](steps/phase-155/01-long-v20.md) | pending | |
+| [01-long-v20](steps/phase-155/01-long-v20.md) | done | HASH |
 | [02-phase155-gate](steps/phase-155/02-phase155-gate.md) | pending | |
 
 ## Tried and rejected
@@ -190,6 +190,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-155/01-long-v20 — done (HASH)
+- What exists: evals/responses-long/*@v20 (24 answers, $0.26), bench/EVAL.md and WARNINGS.md rewritten; README long line + counts (1,902 answers, $19.32); evals/NOTES.md "Long videos, v20".
+- Result: valid 17/24, clean 10 (v13 15/13). Main cause: Haiku wrote whole-reel times inside parts (4 of 6).
+- Next step will use: the gate; phase 156 should accept (with a note) part times written for the whole reel. Left: none.
+
 ### phase-154/02-phase154-gate — done (d714647)
 - What exists: report docs/reports/2026-12-19-phase-154.md, 0.155.0, phase-155 step files (long briefs on v20, live; gate). README bench rows back in order (request-flow, seasons).
 - Next step will use: tools/eval.mjs --set long, evals/prompts-long.jsonl, evals/NOTES.md. Left: none.
@@ -198,7 +203,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: examples/seasons.reel (27 s, 655 tokens, 5 voices): an off-centre Sun, the Earth (axis and equator `in=earth`, so the tilt stays fixed) on two `follow` legs to June and back to December, sun rays hitting north of the equator in June, south in December; gallery cell, bench row (612 vs 5,672, 9.3×), stills 34.
 - Bench total: 24 scenes, 19,269 vs 126,781 (6.6×). Other scenes byte-identical.
 - Next step will use: the gate. Left: none.
-
-### phase-153/02-phase153-gate — done (5d4ce10)
-- What exists: report docs/reports/2026-12-19-phase-153.md, 0.154.0, phase-154 step files (seasons example; gate).
-- Next step will use: examples/orbits.reel as a model (follow on an orbit, in= children), the gallery routine. Left: none.

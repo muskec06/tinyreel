@@ -1,0 +1,28 @@
+reel 640x360 auto bg=#0d1726 poster=7 sub=words
+text series 40,38 "SALES REPORT  /  SIX MONTHS" size=13 weight=700 fill=#77dcca
+line rule 40,51 600,51 stroke=#31465d width=1
+part 12s bars
+text title1 40,88 "A rise, then a dip" size=30 weight=700 fill=#f4f8ff
+chart bars1 48,106 544x168 bars 40,52,47,63,71,90 labels=M1,M2,M3,M4,M5,M6 fill=#67d8be
+scale bars1-1 0.5s..1.2s 0..1 axis=y ease=out
+scale bars1-2 1.1s..1.8s 0..1 axis=y ease=out
+scale bars1-3 1.7s..2.4s 0..1 axis=y ease=out
+scale bars1-4 2.3s..3s 0..1 axis=y ease=out
+scale bars1-5 2.9s..3.6s 0..1 axis=y ease=out
+scale bars1-6 3.5s..4.2s 0..1 axis=y ease=out
+text detail1 40,309 "FIRST THREE MONTHS:  40  →  52  →  47" size=15 weight=700 fill=#b7cbe1
+fade detail1 2.4s..2.9s 0..1
+say 0.6s "Sales started at forty, climbed to fifty-two in month two, then slipped to forty-seven in month three. Even after that dip, sales were above where they started."
+part 12s line in=fade
+text title2 40,88 "Three months of gains" size=30 weight=700 fill=#f4f8ff
+chart line2 48,106 544x168 line 40,52,47,63,71,90 labels=M1,M2,M3,M4,M5,M6 stroke=#67d8be width=4
+fade line2 0s..0.6s 0..1
+text detail2 40,309 "AFTER THE DIP:  47  →  63  →  71  →  90" size=15 weight=700 fill=#b7cbe1
+fade detail2 2.5s..3s 0..1
+say 0.6s "Connect the same six numbers and the turnaround stands out. After month three, sales rose every month: first to sixty-three, then seventy-one, and finally ninety."
+part 11s takeaway in=fade
+text title3 40,88 "Sales more than doubled" size=30 weight=700 fill=#f4f8ff
+chart line3 48,106 544x168 line 40,52,47,63,71,90 labels=M1,M2,M3,M4,M5,M6 stroke=#67d8be width=4
+text detail3 40,309 "MONTH 1 → MONTH 6:  +50 SALES  /  +125%" size=15 weight=700 fill=#77dcca
+fade detail3 0s..0.6s 0..1
+say 0.6s "The biggest jump came in the final month, when sales rose by nineteen. From forty to ninety, that's fifty more sales, or a one hundred twenty-five percent increase."

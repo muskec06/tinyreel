@@ -1,0 +1,63 @@
+```
+reel 640x360 auto bg=#0e1726 poster=3 sub=words audio=music
+
+part 7s problem in=fade
+text h 320,60 "Your ideas are scattered" size=26 weight=700 anchor=middle fill=#e6edf7
+rect n1 90,120 140x90 r=10 fill=#f2c14e
+rect n2 250,140 140x90 r=10 fill=#ef6f6c
+rect n3 410,115 140x90 r=10 fill=#7ad7f0
+text t1 160,175 "Email" size=16 weight=700 anchor=middle fill=#0e1726
+text t2 320,195 "Chats" size=16 weight=700 anchor=middle fill=#0e1726
+text t3 480,170 "Paper" size=16 weight=700 anchor=middle fill=#0e1726
+fade n1,n2,n3 0s..0.5s stagger=0.3
+move n1,n2,n3 0s..0.8s from=0,40
+fade t1,t2,t3 0.4s..1.2s stagger=0.3
+say 0.5s "Ideas scatter across emails, chats, and paper."
+say +0.3s "Quill keeps them in one place."
+
+part 5s phone in=slide
+rect phone 230,30 180x290 r=24 fill=#1d2b4a stroke=#7ad7f0 width=3
+rect screen 244,50 152x250 r=12 fill=#0e1726
+text brand 320,82 "Quill" size=18 weight=700 anchor=middle fill=#f2c14e
+rect l1 260,100 120x10 r=5 fill=#f2c14e op=0.8
+rect l2 260,120 100x10 r=5 fill=#7ad7f0 op=0.6
+text w 262,160 "Ship the v2 draft" size=12 anchor=start fill=#e6edf7
+text w2 262,190 "Call Sam Friday" size=12 anchor=start fill=#e6edf7
+move phone 0s..0.8s from=0,40
+fade phone 0s..0.5s
+fade l1,l2 0.6s..1.0s stagger=0.2
+type w 1.0s..2.2s cursor
+fade w2 2.6s..3.0s
+say 0.6s "Meet Quill, the note app that just works."
+
+part 11s features in=fade
+text ft 320,50 "Three things, done well" size=24 weight=700 anchor=middle fill=#e6edf7
+rect c1 60,100 170x180 r=14 fill=#1d2b4a
+rect c2 235,100 170x180 r=14 fill=#1d2b4a
+rect c3 410,100 170x180 r=14 fill=#1d2b4a
+icon i1 145,160 cloud size=48 stroke=#7ad7f0
+icon i2 320,160 lock size=48 stroke=#f2c14e
+icon i3 495,160 database size=48 stroke=#ef6f6c
+text f1 145,245 "Sync everywhere" size=15 weight=700 anchor=middle fill=#e6edf7
+text f2 320,245 "Private by default" size=15 weight=700 anchor=middle fill=#e6edf7
+text f3 495,245 "Search it all" size=15 weight=700 anchor=middle fill=#e6edf7
+fade c1,c2,c3 0s..0.5s stagger=0.3
+fade i1,i2,i3 0.6s..1.1s stagger=0.3
+fade f1,f2,f3 1.2s..1.7s stagger=0.3
+say 0.5s "Sync keeps every device up to date."
+say +0.3s "Notes stay private, locked to you."
+say +0.3s "And search finds anything in seconds."
+
+part 7s cta in=wipe
+text q 320,120 "Quill" size=48 weight=700 anchor=middle fill=#f2c14e
+text s 320,170 "Write it down. Keep it forever." size=18 anchor=middle fill=#e6edf7
+rect b 240,205 160x44 r=22 fill=#f2c14e
+text bt 320,233 "Try it free" size=16 weight=700 anchor=middle fill=#0e1726 in=b
+scale q 0s..0.8s 0..1 ease=back
+fade s 0.6s..1.2s
+scale b 1s..1.6s 0..1 ease=back
+pulse bt 2s..6s period=1 min=0.5
+notes 5s C5,E5,G5,C6 0.2 wave=bell
+say 0.8s "Quill. Write it down, and keep it."
+say +0.3s "Try it free today."
+```

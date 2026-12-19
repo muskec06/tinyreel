@@ -1,0 +1,34 @@
+```
+reel 640x360 auto bg=#2a1a0a audio=music sub=words
+circle sun 560,60 28 fill=#ffb703
+spin sun 0s..30s 360
+drums 0s..30s "khsh" bpm=120
+part 7.5s wake in=fade
+text l1 320,170 "Good morning! Coffee's brewing!" size=26 anchor=middle fill=#fff
+fade l1 0s..0.6s
+move l1 0s..0.6s from=0,20
+words l1 0.5s..3.5s "Good,morning,Coffee's,brewing"
+notes 0s C5,E5,G5,E5,C5,-,A4,C5,E5,D5,C5,-,G4,A4,C5,E5,G5,- 0.4
+say 0.5s "Good morning! Coffee's brewing!"
+part 7.5s steam in=slide
+text l2 320,170 "Steam curls up, the sky is blue." size=26 anchor=middle fill=#fff
+fade l2 7.5s..8.1s
+move l2 7.5s..8.1s from=0,20
+words l2 8s..11s "Steam,curls,up,the,sky,is,blue"
+notes 7.5s F4,A4,C5,A4,F4,-,G4,B4,D5,B4,G4,-,A4,C5,E5,C5,A4,- 0.4
+say 8s "Steam curls up, the sky is blue."
+part 7.5s sip in=wipe
+text l3 320,170 "Sip it slow and sing along." size=26 anchor=middle fill=#fff
+fade l3 15s..15.6s
+move l3 15s..15.6s from=0,20
+words l3 15.5s..18.5s "Sip,it,slow,and,sing,along"
+notes 15s C5,D5,E5,G5,E5,D5,C5,-,E5,F5,G5,A5,G5,F5,E5,-,D5,C5 0.4
+say 15.5s "Sip it slow and sing along."
+part 7.5s sunny in=fade
+text l4 320,170 "Morning sunshine, hooray, hooray!" size=26 anchor=middle fill=#fff
+fade l4 22.5s..23.1s
+move l4 22.5s..23.1s from=0,20
+words l4 23s..26.5s "Morning,sunshine,hooray,hooray"
+notes 22.5s G4,C5,E5,G5,E5,C5,G4,-,A4,C5,E5,G5,F5,E5,D5,-,C5,G5 0.4
+say 23s "Morning sunshine, hooray, hooray!"
+```
