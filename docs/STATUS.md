@@ -158,7 +158,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-water-cycle](steps/phase-136/01-water-cycle.md) | done | HASH |
+| [01-water-cycle](steps/phase-136/01-water-cycle.md) | done | 0d41ebf |
 | [02-phase136-gate](steps/phase-136/02-phase136-gate.md) | pending | |
 
 ## Tried and rejected
@@ -171,7 +171,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-136/01-water-cycle — done (HASH)
+### phase-136/01-water-cycle — done (0d41ebf)
 - What exists: examples/water-cycle.reel (21 s, 954 tokens vs 6,733 for its SVG + CSS, 290 KB): sun, sea, mountain; vapour dots rise and fade, a cloud (rect + two circles `in=cloud`) grows, drifts and greys, two waves of rain, a river drawn down the slope; stage label with one `words` line; gallery cell beside moon-phases, bench, stills (27).
 - Hard: `words` only spaces changes evenly, so the narration was timed to its 3.5 s steps (fixed `say` times, not `+`); rain cannot repeat, so a second wave needs new drops (moves add up on one id).
 - Bench total seventeen scenes 13,415 vs 80,810 (6.0×).
