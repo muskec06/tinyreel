@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-171/02-phase171-gate](steps/phase-171/02-phase171-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170
+**Next step:** [phase-172/01-edit-doppler-dns](steps/phase-172/01-edit-doppler-dns.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171
 
 ## Phases
 
@@ -180,21 +180,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 168 | Doppler | 2 | done |
 | 169 | DNS lookup | 2 | done |
 | 170 | Moves that add up | 2 | done |
-| 171 | Off the frame on the way | 2 | active |
-
-## Phase 170 — Moves that add up
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-move-chain](steps/phase-170/01-move-chain.md) | done | acaddd3 |
-| [02-phase170-gate](steps/phase-170/02-phase170-gate.md) | done | ddc2780 |
+| 171 | Off the frame on the way | 2 | done |
+| 172 | Agents edit doppler and dns | 2 | active |
 
 ## Phase 171 — Off the frame on the way
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-off-on-the-way](steps/phase-171/01-off-on-the-way.md) | done | c6a3601 |
-| [02-phase171-gate](steps/phase-171/02-phase171-gate.md) | pending | |
+| [02-phase171-gate](steps/phase-171/02-phase171-gate.md) | done | HASH |
+
+## Phase 172 — Agents edit doppler and dns
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-edit-doppler-dns](steps/phase-172/01-edit-doppler-dns.md) | pending | |
+| [02-phase172-gate](steps/phase-172/02-phase172-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -206,6 +207,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-171/02-phase171-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-171.md, 0.172.0, phase-172 step files (edit cases on doppler and dns; gate).
+- Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.
+
 ### phase-171/01-off-on-the-way — done (c6a3601)
 - What exists: no code change. A check was built (centre more than 20 px out of the frame at a move edge while showing, inside at start and end) and counted: 0 of 1,818 saved answers, 0 gallery scenes, also with D-138 switched off (place-written chains end outside too, so they read as slide-outs). Reverted.
 - Decision: D-139, not worth the code; added to Tried and rejected.
@@ -214,10 +219,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-170/02-phase170-gate — done (ddc2780)
 - What exists: report docs/reports/2026-12-19-phase-170.md, 0.171.0, phase-171 step files (off the frame on the way; gate).
 - Next step will use: offFrame and moveChains in src/compile.js, tools/warning-counts.mjs. Left: none.
-
-### phase-170/01-move-chain — done (acaddd3)
-- What exists: moveChains() in src/compile.js (D-138): a later move whose from= equals the sum of the moves before it (not 0,0), starting after they end, becomes a step with a note; repeat/swing/steps left alone. Test added; LANGUAGE.md move.
-- Measured: 105 of 1,818 saved answers change (Haiku's shakes and circuit loops: electrons were off the frame, now on the wire; looked at v16 ohm before/after); no gallery scene changes.
-- Decision: read as places with a note rather than a warning (the picture is right, like D-132).
-- Open: eval and warning tables did not move: the old reading raised no warning (off-frame is checked where shapes rest, not on the way), so these answers already counted as clean.
-- Next step will use: the 170/02 gate (report, 0.171.0, plan phase 171). Left: none.
