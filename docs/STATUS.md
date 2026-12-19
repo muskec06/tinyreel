@@ -174,7 +174,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-tides](steps/phase-157/01-tides.md) | done | 54a196d |
-| [02-phase157-gate](steps/phase-157/02-phase157-gate.md) | done | HASH |
+| [02-phase157-gate](steps/phase-157/02-phase157-gate.md) | done | 384b7f9 |
 
 ## Phase 158 — Turn about the shape
 
@@ -193,7 +193,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-157/02-phase157-gate — done (HASH)
+### phase-157/02-phase157-gate — done (384b7f9)
 - What exists: report docs/reports/2026-12-19-phase-157.md, 0.158.0, phase-158 step files (spin/scale about the shape's own centre when it has children; gate).
 - Next step will use: motionCss spin/scale, centreOf, wraps in src/compile.js; examples/tides.reel. Left: none.
 
