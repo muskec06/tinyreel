@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.159.0 — 2026-12-19 (Turn about the shape)
 - `spin` on a shape with `in=` children turns about the shape's own centre, so a planet `in=` a pivot orbits it (26 saved answers drew orbits this way and wobbled). tides drops its origin=.
 
 ## 0.158.0 — 2026-12-19 (Tides)
