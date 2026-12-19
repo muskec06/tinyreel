@@ -191,7 +191,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-dns](steps/phase-169/01-dns.md) | done | HASH |
+| [01-dns](steps/phase-169/01-dns.md) | done | ca94964 |
 | [02-phase169-gate](steps/phase-169/02-phase169-gate.md) | pending | |
 
 ## Tried and rejected
@@ -204,7 +204,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-169/01-dns — done (HASH)
+### phase-169/01-dns — done (ca94964)
 - What exists: examples/dns.reel (27 s, 850 bench tokens): browser types example.com, one `msg` dot makes 8 trips with `move`, the resolver's label changes with one `words` line (cue times 14s,16.5s), the address lands in a cache; gallery, stills (40), bench row, README cell after lever.
 - Next step will use: the 169/02 gate (report, 0.170.0, plan phase 170).
 - Decision: each trip is a step (`to=dx,dy` from where the dot is), because moves on one id add up.
