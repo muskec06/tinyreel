@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-144/02-phase144-gate](steps/phase-144/02-phase144-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143
+**Next step:** [phase-145/01-follow](steps/phase-145/01-follow.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144
 
 ## Phases
 
@@ -153,21 +153,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 141 | The pendulum clock | 2 | done |
 | 142 | Steps that add up | 2 | done |
 | 143 | Repeats in the guide | 2 | done |
-| 144 | The heartbeat | 2 | active |
-
-## Phase 143 — Repeats in the guide
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-repeats-in-guide](steps/phase-143/01-repeats-in-guide.md) | done | a631b8e |
-| [02-phase143-gate](steps/phase-143/02-phase143-gate.md) | done | 2323143 |
+| 144 | The heartbeat | 2 | done |
+| 145 | Along a path | 2 | active |
 
 ## Phase 144 — The heartbeat
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-heartbeat](steps/phase-144/01-heartbeat.md) | done | 3d41454 |
-| [02-phase144-gate](steps/phase-144/02-phase144-gate.md) | pending | |
+| [02-phase144-gate](steps/phase-144/02-phase144-gate.md) | done | HASH |
+
+## Phase 145 — Along a path
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-follow](steps/phase-145/01-follow.md) | pending | |
+| [02-phase145-gate](steps/phase-145/02-phase145-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -179,6 +180,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-144/02-phase144-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-144.md, 0.145.0, phase-145 step files (`follow` along a path; gate).
+- Next step will use: motionCss, repeatKf and kf in src/compile.js, MOTIONS/EXAMPLE in src/parse.js, LANGUAGE motion section. Left: none.
+
 ### phase-144/01-heartbeat — done (3d41454)
 - What exists: examples/heartbeat.reel (22.5 s, 6 voice lines, `sub=words`): heart `scale … 1..0.88 swing=46` in time with `drums "k." bpm=75`, blood dots circling lungs and body (`spin … 360 repeat=7`/`repeat=5` about each loop's centre), a drawn monitor trace, `count` 0..75. 843 tokens (`tinyreel tokens`); gallery cell, bench row, stills (30); other scenes byte-identical.
 - Bench: twenty scenes 16,161 vs 104,113 (6.4×). Open: dots go round circles only (spin about a centre); a dot along any path would need motion on a path.
@@ -187,8 +192,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-143/02-phase143-gate — done (2323143)
 - What exists: report docs/reports/2026-12-19-phase-143.md, 0.144.0, phase-144 step files (heartbeat showcase; gate).
 - Next step will use: `swing=`/`repeat=`/`steps=` (LANGUAGE `### repeat`), `count`, `words` on cue, examples/pendulum-clock.reel as a model. Left: none.
-
-### phase-143/01-repeats-in-guide — done (a631b8e)
-- What exists: guide v19 (1,299 tokens) names `repeat=3`, `swing=4`, `steps=6 every=1s`, paid for by trims (icon names, join=, voice=, wave= on tone/notes, stack ids). Test asserts the three keys. D-124.
-- Eval: v19 70/80 clean; v18b (v18 again) 69, v18 72 → kept by D-119's rule. 8 answers use the keys, 7 clean. Spend $0.78, total $18.36. bench/EVAL.md, warning counts, README numbers updated; evals/NOTES.md v19.
-- Next step will use: phase-143/02 gate (0.144.0). Left: none.

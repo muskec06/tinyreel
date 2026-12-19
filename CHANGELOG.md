@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.145.0 — 2026-12-19 (The heartbeat)
 - New example `heartbeat` (22.5 s): a heart beats with one `swing=` line in time with a `drums` line, blood circles the lungs and the body (`spin … repeat=`), a monitor trace, `count` to 75 a minute.
 
 ## 0.144.0 — 2026-12-19 (Repeats in the guide)
