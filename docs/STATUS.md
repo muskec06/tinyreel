@@ -176,7 +176,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-relative-children](steps/phase-159/01-relative-children.md) | done | 2c3c342 |
-| [02-phase159-gate](steps/phase-159/02-phase159-gate.md) | done | HASH |
+| [02-phase159-gate](steps/phase-159/02-phase159-gate.md) | done | a20c784 |
 
 ## Phase 160 — Eclipse
 
@@ -195,7 +195,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-159/02-phase159-gate — done (HASH)
+### phase-159/02-phase159-gate — done (a20c784)
 - What exists: report docs/reports/2026-12-19-phase-159.md, 0.160.0, phase-160 step files (eclipse example in two parts; gate).
 - Next step will use: parts, color, move, fade stagger; examples/tides.reel and seasons.reel as models; the gallery routine. Left: none.
 
