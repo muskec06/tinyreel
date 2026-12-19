@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on the new scenes, refraction in glass and the lever with the weight at 3 m; 91 of 104 changes land.
 
 ## 0.166.0 — 2026-12-19 (The lever)
 - New example `lever` (25 s): a seesaw tips toward 2 kg until 1 kg moves out to twice the distance and balances it; a crowbar lifts a rock. Weights ride the beam with `in=`, so one `spin` tips everything.

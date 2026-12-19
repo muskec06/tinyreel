@@ -1,0 +1,48 @@
+reel 640x360 auto bg=#0b1222 poster=16 sub=words
+text title 320,38 "The lever" size=24 weight=700 anchor=middle fill=#e8eef7
+
+part 8s equal-distance
+poly pivot "302,264 338,264 320,234" fill=#9fb3c8
+rect beam 130,226 380x8 r=2 fill=#c8a46e
+rect hw 250,186 40x40 r=4 fill=#ff8a5b in=beam
+text hl 270,212 "2 kg" size=13 weight=700 anchor=middle fill=#0b1222 in=hw
+rect lw 355,200 30x26 r=4 fill=#4ea3ff in=beam
+text ll 370,218 "1 kg" size=11 weight=700 anchor=middle fill=#0b1222 in=lw
+text eq1 205,116 "2 kg × 1 m = 2 kg·m" size=16 anchor=middle fill=#ff8a5b
+text eq2 435,116 "1 kg × 1 m = 1 kg·m" size=16 anchor=middle fill=#4ea3ff
+fade title 0s..0.5s
+spin beam 2.2s..3.2s -10 origin=320,230 ease=inout
+fade eq1,eq2 3.2s..3.7s
+say 0.5s "At equal distances, the heavier side tips down."
+say +0.3s "Two kilograms at one metre outweighs one kilogram at the same distance."
+
+part 10s longer-arm in=fade
+poly pivot3 "302,264 338,264 320,234" fill=#9fb3c8
+rect beam3 130,226 380x8 r=2 fill=#c8a46e
+rect hw3 250,186 40x40 r=4 fill=#ff8a5b in=beam3
+text hl3 270,212 "2 kg" size=13 weight=700 anchor=middle fill=#0b1222 in=hw3
+rect lw3 355,200 30x26 r=4 fill=#4ea3ff in=beam3
+text ll3 370,218 "1 kg" size=11 weight=700 anchor=middle fill=#0b1222 in=lw3
+text left3 205,116 "2 kg × 1 m = 2 kg·m" size=16 anchor=middle fill=#ff8a5b
+text right1 435,116 "1 kg × 1 m = 1 kg·m" size=16 anchor=middle fill=#4ea3ff
+text right3 435,116 "1 kg × 3 m = 3 kg·m" size=16 anchor=middle fill=#4ea3ff
+text result 320,300 "The lighter side tips down." size=19 weight=700 anchor=middle fill=#e8eef7
+move lw3 0.8s..3s to=100,0 ease=inout
+hide right1 3s
+fade right3 3s..3.4s
+spin beam3 3s..4.2s 10 origin=320,230 ease=inout
+fade result 4.2s..4.7s
+say 0.5s "Now slide the one-kilogram weight out to three metres."
+say +0.3s "Weight times distance is greater on the right: three beats two, so the seesaw tips the other way."
+
+part 7s crowbar in=fade
+poly fulcrum "363,279 397,279 380,256" fill=#9fb3c8
+ellipse rock 460,235 34,24 fill=#6b7280
+line bar 158,198 460,258 stroke=#c8d1de width=5 cap=round
+line push 158,143 158,183 stroke=#ffd166 width=4 cap=round
+poly arrow "149,175 167,175 158,187" fill=#ffd166
+text label 158,126 "Small push" size=17 weight=700 anchor=middle fill=#ffd166
+fade push,arrow,label 0.9s..1.3s
+spin bar 3s..4.5s -8 origin=380,242 ease=inout
+move rock 3s..4.5s to=0,-11 ease=inout
+say 0.5s "A crowbar uses the same rule: a small push far from the pivot can lift a heavy rock."

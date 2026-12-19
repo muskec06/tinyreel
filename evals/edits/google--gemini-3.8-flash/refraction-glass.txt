@@ -1,0 +1,42 @@
+```reel
+# Refraction: light entering glass at 45 degrees goes on at about 28 (n = 1.5) and slows down; the same bend makes a pencil look broken.
+reel 640x360 24.5s bg=#0b1222 poster=21 sub=words
+
+text title 320,34 "Why light bends" size=22 weight=700 fill=#e8eef7
+rect glass 40,180 290x100 fill=#163d5c
+line surface 40,180 330,180 stroke=#7fb3e6 width=2
+text lair 52,168 "air" size=14 fill=#9fb3c8 anchor=start
+text lglass 52,200 "glass" size=14 fill=#9fb3c8 anchor=start
+line normal 185,70 185,284 stroke=#9fb3c8 width=1.5 dash=4,5 op=0
+line straight 185,180 275,270 stroke=#ffd166 width=1.5 dash=3,5 op=0
+path ray1 "M85 80 L185 180" stroke=#ffd166 width=3 fill=none
+path ray2 "M185 180 L237.2 277.6" stroke=#ffd166 width=3 fill=none
+circle photon 85,80 5 fill=#fff6d5
+text a1 160,112 "45°" size=15 fill=#ffd166
+text a2 198,252 "28°" size=15 fill=#ffd166
+
+rect gblock 420,170 130x110 fill=#163d5c stroke=#7fb3e6 width=2 op=0
+line pencil 440,80 490,170 stroke=#ff8a5b width=6 cap=round op=0
+line seen 508,170 534,242 stroke=#ff8a5b width=6 cap=round op=0
+line real 490,170 523,242 stroke=#ff8a5b width=2 dash=3,5 op=0
+
+fade title 0s..0.5s
+draw ray1 1s..2s
+follow photon 1s..2s path=ray1
+draw ray2 2s..3.3s
+follow photon 2s..3.3s path=ray2
+fade normal 5.2s..5.7s
+follow photon 6s..7s path=ray1 from=0%
+follow photon 7s..8.3s path=ray2 from=0%
+fade straight 10.2s..10.7s
+fade a1 11.2s..11.7s
+fade a2 13s..13.5s
+fade gblock,pencil,seen 14.9s..15.5s
+fade real 20s..20.5s
+
+say 0.5s "Light travels in straight lines, until it crosses from air into glass."
+say +0.3s "At the surface it bends toward this dashed line, because light is slower in glass."
+say +0.3s "Coming in at forty five degrees, it goes on at about twenty eight."
+say +0.3s "That is why a pencil viewed through a glass block looks broken at the edge."
+say +0.3s "Light from the part inside the glass bends on its way out, so you see it in the wrong place."
+```

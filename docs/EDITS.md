@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 85 of 92 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 91 of 100 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1446,6 +1446,317 @@ Qwen 3.8 Flash
 + move moon2 13s..17s to=150,20 ease=in
 + color sky 13s..16s #4a90d9
 + fade corona,s1,s2,s3,s4,s5 13s..14s 0
+```
+
+</details>
+
+### refraction-glass
+
+> Change the water to glass (n = 1.5).
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXLjuM2ELz7KwoaBEgQgSApUZIT6BDkOnsJAuRMSZRFjEwaJL2y81X5hnxZQEq2Z7y7wOZku13V1S92v-APNTrZB23NL5j1YQpQJiinzQGLDMpBBpQCgzo4pTwOVnlYE62ys-eAguNHgxaMFMVPkGaAn-3iMdjF_IowKXh5VOiUGXCUb8pDwgcnF8zWvqFz9k0ZsnNKzahKeikqCl4S4dEd2hfaMc45TtYH5VrO4M9du1g3-N0uqEtA0GFWKDjNixLZX9N1SyLq-Qxe_61azrGoaG1rSjHqeW5fVKPUWO-c6sOWZ0lz1lDwPb2wO4xVJa263ayNgj-7UfbqBiyK9dOHmEL7Uo9doSoseghTy9foZqkdBM9Z1SCT2m0BsXJzvx-7om8gTT9Z1_ogXdiIa0yC55xSZOnX95BToMa6o5zBGpHXNH3wprzHudHWOBkRGKSf2jIXsKeWbqkGJ1MZIzlVpRY5rx_JjuPAqurZSXFzcpJhgpNXhuxTI9BQvLJGgDU0-7qLYs3JWKPuZI7s08bCKy8rUoDXNam-w0WvXT8rnCYbrEEj8oZCbGUbx7EaxFpmycAqmjPGkZXi339uJX5go8CG5eCU51xwZAX_JnYdqcMsvUfJaR5niRX0ErO4B3jPoG8GNqjb0KzFWx1sQ8l5zvYUjFeXpvkwlE_tWlCWNOZZ7mmiPIrUSNFtEhV6eWqdPZvhPV8pA0GbxBNFmfOK_x--U3K-6wpefJvPnwZlN8pBbY-YekIoEX43xGzS9DBPCPe70c6zXW7tXI2IY9JG1B3PwT0hBSmeGTfzncNX3e2hCBIBgtTPvMoTUr9TwujssaU_PMFqT0jzwf0DGGUer4kmJUaTVPwrDiBbjexh5GBFNBWxGsmU5ilfhyJP7c5T01hJ9hEp7sjUCx5ryVMxd15eEb8he01BBCc_q9lDm0dgsYs-x9kEPUMH9M56r3xKA3GHaRPsuidJljz-TGPC2W9hXfHbatTb4kWwi3QDwqR96rgakkaOTvXy7NW2pbVP10JFga-5_90e4yHS6d6M1oUrRv1Z3a5RHgW_uEhh0hEYFvvR2Z-TTIrLdL3foOh5e6zxHPntHkVn7_L66GctYypNxJykCzibQbntkKwVsAY6eCzyCnsOObzF1Z7jU4tBa5O4i7PmgNO8avwH"><img src="https://muskec06.github.io/tinyreel/media/edits/refraction-glass-before.jpg" width="200" alt="refraction-glass: before"></a><br>[`refraction.reel`](../evals/edit-bases/refraction.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXBjuM2DL3nKx48KNCihiDJlu208KHodfZSFOhZtuVYGEcKJGWd9Kv6Df2yQrKTzGR3ge0pCcPHRz5S5Av-UKOTfdDW_IJZH6YAZYJy2hxwmKX3kAGlwKAOTimPg1Ue1kSr7Ow5gDf40aAFI-InSDPAz3bxGOxifkWYFLw8KnTKDDjKN-Uh4YOTC2Zr39A5-6YM2TmlZlQlvRQVBS-J8OgO7QvtGOccJ-uDci1n8OeuXawb_G4X1CUg6DArFJzmRYnsr-m61RD5fAav_1Yt51hUtLY1pRj1PLcvqlFqrHdO9QF-lh1KmrOGgu_phd29WFXSqtvN2ij4sxtlr26ORbF--hAraF_qsStUhUUPYWr5mtwstYPgOasaZFK7LR9WbuH3Y1f0DaTpJ-taH6QLG3BVXvCcU4os_foecErUWHeUM1gj8pqmD96U9zw32JonIwKD9FNb5gL21NKt1OBkUjGCkyq1yHn9KHYcB1ZVz0GKW5CTDBOcvDJknxqBhuKVNQKsodnXQxRrTcYadQdzZJ82FF55UZE9eF2T6jtC9Nr1s8JpssEaNCJvKMQm2ziO1SBWmSUDq2jOGEdWin__uUn88I0Emy8HpzzngiPjzTd914la21dymsdZYgW9xCruCd4r6JuBDeo2NKt4a4BFBuVQcp6zPQXj1aVpPgzlU7sWlCWNdZZ7miAPkRopuo2iQi9PrbNnM7zHK2UgaJNwoihzXvH_g3dKzndewYtv4_nToOxGOajtDVNPCCXC74ZYTZoe5gnhfjfaebbLrZ2rEXFM2uh19-fgnpCCFM-Im_mO4Svv9lAEiQ6C1M-4yhNSv2PC6OyxpT88udWekOZD-IdjpHm8JpqYGE1U8a84gGw1soeRgxXRVEQ1kinNU74ORZ7anaemsZLso6e4e6Ze8KglT2LuvLwifkP2mpIITn5Ws4c2j8RiF32Oswl6hg7onfVe-VQG4g7TJtg1CZKliD_TWHD2W1g3_LYa9bZ3Eewi3YAwaZ86robEkaNTvTx7tS1p7dOxUJHga-F_t8d4hnS6NqN14YpRf1a3W5RHwi_uUViUCVekhf8x3J-TTJzLdL0foRh7e652xPrq4mHy22WKcd-V-DHgqmhSKfqcpAs4m0G5LdAqhjXQwWORV9hzyOEtrvYcX13MX5uEXZw1B5zmleM_"><img src="https://muskec06.github.io/tinyreel/media/edits/refraction-glass-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +9 −9 · 1 warning | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVa7bus4EO39FQOlXF6CpKxXoWLLBZJ6y4ASR7EQWhRIOo73q7bb_n7ZghSlRL4PXNzKMDln5sxwzrEtoobyyN7zkoG8eAPdS_vAOi6EgNk4j7YVHNyla6_GKneYpfXAj7RwYHGwsvejmQ4e3z340WuEXDCS15D9fbqBHl9OHjqclINxghctncvAjf9gK0q4YrhuK8ZATv3J2PY8KqURhlHr9gFrxKE6WOz9goSGEV4zOJbsnfMihfEmH4rioMcJwV3sIHtcA4ti-XTemldsH2qlKqzgOip_asVCWsvRAmc14WUJmRxt4rfl71ifqzIFLzxCuGAVZMvXr__BBC1wWnyDbVAOYuE2GXuWOo6nLOOHaIqN2lIlUeO0ACXdqT2StTFvZZxlwMUZ8JqIqt7ww6BCA3f4nBSHWfoTWHnjkD0JwaBm8JgLBrxm2ffh-cJ-MhNuaAHZU0LBY14JegRR1b-QoB9trxHO0r6iBSEYCQ-T5jMMQ6mKZbaSg2hqwnkF2bH4-u86y3JdDpzUBgvFEkxAnhdElAwyUX8HttuphBykwrSuzFHKaOEOZ_N2fwaDNeeWES4OysrrMkVGS0cpp6Vb0qTOlmNGa3cYjNbmur8I8RCG2YYkWzoBPF7nlN_jPi42nNhVzKmIAaUDTilb7tKWBX3S0FU83LanoMdwTJt0ITk0MUuztSMFcB7PeOzRyVtsAbLHmMJpc3WgzHWC6wknGD3M0jlchgVBTePkzaJYmkX8H4zmDrK_Vivw5iqtAn_CuKaoIC75jHbGSY39RUsL3sSAJOl9pieU7mJRLTX9SfqYgcBgrL99GcY3BIUvFtFBh705owPZmYsHf8XJ375E56HZIdkZcyDnWVqc_LPC2Z9gnNowjmXH4tHzt_YW-FmjQBvzGgpN_rfMrdOmfwXOC8KLoGz2zo8MbLt3uJ-6WEzxrGWHGnheEF6t7vQzS8L32ThUIHhNqgpExSKDD003fZWnQiX0cm6tuUxqAa8D22B5wYgQxa_Ce3-Reg8uxSdwp5phbfLODbe30ihVUELJY-W8Fj9mwJNfbNg4rLxhROQMsq0dP873MxuGbpDyM-9d5VIslX9Ef62ckB91ywqyNIfvVlWDSrKO70s-vTJZ327xqk29axfJde6OE21yN4Rj1PuRVmt45ER2rZId_ZC83NvDnx82EzQRhKVvgOcOlUK1_fxDL6comKiXvawfP_1dkC5Yi0b5hi4KLaIJuMUW_Dgn2fXaOLy3i-AJ0ZssSq1vMAYr-h8"><img src="https://muskec06.github.io/tinyreel/media/edits/refraction-glass-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +45 −36 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXLbus2EN37Kw4UFGhRQSApUZJbaFF0m7spCnRNSyOLiEIaJB3F_ap-Q7-sICXbSe4NcLuyPT5nzrw484A_aHSqD9qaXzDr4xRAJpDT5ojjrLyHCqgkBjo6Io-jJQ9rolUd7DlAtPjRoAMv5E9QZoCf7eIx2MX8ijARvHomHMgMeFZP5KFwItPrGbO1Tzg4-0Sm2DmiGXXFXsuaQVSF9Dgcuwd24EIInKwP5DrB4c-HbrFu8LtdoNeAoMNMKAXLywrZX9NlSyIK-gxe_02dEFgoWruGMYx6nrsHaonGZueoD1ueFct5yyD27JXfYLwuB9nvZm0I_uxG1dMVWJbrpw8xhe6hGQ8l1Vj0EKZOrNHNSjtIkfO6Raa02wLi1eZ-Px7KvoUy_WRd54NyYSOuMUmRC8aQpV_fQ06BGuue1Qzeyrxh6UO01S3OjbbGyQuJQfmpq3IJe-rYlmpwKpUxklNVGpmL5p7sOA68rj86Ka9OTipMcOrCkX1pJVqGR95K8JZl33ZRrjkZa-hGFsi-bCw8irIpBETTFPV3uOi162fCabLBGrQybxnkVrZxHOtBrmVWHLxmOecCWSX__eda4js2CmxYAb5vcyEFMtF-it1G6jDb_gmVYDmPPSjZK-fvh-qTwXnThe2dVBWL8Vf71dc9-VbJw0ar0atT5-zZDG_bSGQgWZt4sqxyUYn_w3ek5puuFOXnfPFhAHajGmh7nMwXBSuk3w1OLetUcF8Uwu9GO892ubZpNSK2v4uoG15A-KIoi_Ij42q-ccSquz0AWUSALJqPvNoXRfNGCaOzzx374QOs8UXRvnN_B0aZ-ythSYmzJBX_ioPFVyO_GwV4GU1lrEYyrXOSr53OU794VewjSN5AqQ0illGkOu68uiB-Q_aY9INTLzR7aHOPKTbQ5ziboGfogN5Z78mnDBDXkjbBrquvyJLHn1nMNfstrGt723Z626UIdlFuQJi0T82mIWnkOFCvzp62xat9ugAUBb7l_nf7HG-LTidktC5cMOoXuh6YPAp-dWTCQiZckJb4e3d_TippLtPlflleNC0UQ3X2fJygtg2_vsl4dvx2d6JCTJaGI733uxY2FSsCTsoFaON1nOqJrg5TYayBDh6LusCeQw5vcbHn-PhiLtokwuKsOeI0qz4K_Qc"><img src="https://muskec06.github.io/tinyreel/media/edits/refraction-glass-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +15 −16 · 1 warning | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVVBjuM2ELz7FQUNAiSIQJCUKGkS6BDkOnsJAuRMWy2bGJk0SHo1zqvyhrwsICXbM95dYHOyTXdVdXU32U_4g0avd9E4-wsmsz9EkI3kjd1jP-kQoCNqhYH2nihg7yjA2XSqt-4cITv8aNFDMPUTtB0QJjcHDG62vyIeCEEfCVuyA476lQI0QvR6xuTcK7bevZJlG080oan5W9VwyJqpgO2-f-JbIaXEyYVIvpcC4bztZ-eHsNlEeouIJk6ESvKyqlH8dbisHpJeKBDM39RLiZnSad9yjtFMU_9EHdHYbjzt4mLzSIM5H1HzUnQc8pm_iVuwrKu6HuFOPWet2kzGEsLZj3pHV0BVLZ8hJkP9UztuK2owmyEeernkOmnjoWQpmg6FNn5NT9SrzPO4rXYdtN0dnO9D1D6uwKURSpaScxT51_eAc6LW-aOeIDpVtjx_yK6-5bnCljwFUxh0OPR1qbLb1Wr0Ohc1gXN1WlXK9m52HAfRNI8k1ZXkpOMBXl8Eik-dQsfxIjoF0fHi6xTV4sk6SzewRPFpReFFVi2TkG3Lmu-g2Bm_mwing4vOolNlx6HWso3j2AxqKbMWEA0vhZAoavXvP9cS32OTwBorIbkqpZIoZPet2Gs7jmYYJtq8GzfUkpdpwkTF35KnW7o3P7tuEANdR2gp5UJwZZCleOYQsnnrui9H9d68GXXNk-v6mWfIvWSdVttVosFOn3rvznZ4jyeyULzLOFXVpWzk_8F70tNNV8nq23j5MDabUQ-0XnAeGONMhc2Q3ORZEoExGTajmyY3X5u7HCINTZ-ibvESMjBWseoRcT2-YeSiu14bxVKAYu0jrgmMte-UMHp37PkPD2FtYKz7QH8PTDL3u8WzkuBZKv2VxlEsh-J-KCGqdFSlauSjPA3lMhRlbneZmyZq9pwi1S0y90KmWspczE3QF6RvKF5yEtHrzzQFGHtPLHUxlDjbaCaYiJ13IVDINpBeNGOjW5JgRWb8mSfDxW9xef7Xh9KsjzKim7UfEA8m5I7TkDVKbGmnz4HWF9yEvEkoCXyN_nd3TDvK5FU0Oh8vGM1nui6qMgl-saziTDZekLfBR7o_DzprzofLbUMl7vW6pmUV1m2V6N45-8izFDIXJ8WctI8424H8SrTUwFmYGDDrC9w5lggOF3dOly2lbWzGzt7ZPU7TovEf"><img src="https://muskec06.github.io/tinyreel/media/edits/refraction-glass-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +11 −11 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Refraction: light entering water at 45 degrees goes on at about 32 (n = 1.33) and slows down; the same bend makes a straw look broken.
+- rect water 40,180 290x100 fill=#16406b
+- text lwater 52,200 "water" size=14 fill=#9fb3c8 anchor=start
+- path ray2 "M185 180 L246.3 277.6" stroke=#ffd166 width=3 fill=none
+- text a2 202,252 "32°" size=15 fill=#ffd166
+- say 0.5s "Light travels in straight lines, until it crosses from air into water."
+- say +0.3s "At the surface it bends toward this dashed line, because light is slower in water."
+- say +0.3s "Coming in at forty five degrees, it goes on at about thirty two."
+- say +0.3s "That is why a straw in a glass looks broken at the surface."
++ # Refraction: light entering glass at 45 degrees goes on at about 28 (n = 1.5) and slows down; the same bend makes a straw look broken.
++ rect slab 40,180 290x100 fill=#16406b
++ text lglass 52,200 "glass" size=14 fill=#9fb3c8 anchor=start
++ path ray2 "M185 180 L236.9 277.6" stroke=#ffd166 width=3 fill=none
++ text a2 202,252 "28°" size=15 fill=#ffd166
++ say 0.5s "Light travels in straight lines, until it crosses from air into glass."
++ say +0.3s "At the surface it bends toward this dashed line, because light is slower in glass."
++ say +0.3s "Coming in at forty five degrees, it goes on at about twenty eight."
++ say +0.3s "That is why a straw in a glass of water looks broken at the surface."
+
+GPT-6.2 Sol
+- # Refraction: light entering water at 45 degrees goes on at about 32 (n = 1.33) and slows down; the same bend makes a straw look broken.
+- reel 640x360 24.5s bg=#0b1222 poster=21 sub=words
+- text title 320,34 "Why light bends" size=22 weight=700 fill=#e8eef7
+- rect water 40,180 290x100 fill=#16406b
+- line surface 40,180 330,180 stroke=#7fb3e6 width=2
+- text lair 52,168 "air" size=14 fill=#9fb3c8 anchor=start
+- text lwater 52,200 "water" size=14 fill=#9fb3c8 anchor=start
+- line normal 185,70 185,284 stroke=#9fb3c8 width=1.5 dash=4,5 op=0
+- line straight 185,180 275,270 stroke=#ffd166 width=1.5 dash=3,5 op=0
+- path ray1 "M85 80 L185 180" stroke=#ffd166 width=3 fill=none
+- path ray2 "M185 180 L246.3 277.6" stroke=#ffd166 width=3 fill=none
+- circle photon 85,80 5 fill=#fff6d5
+- text a1 160,112 "45°" size=15 fill=#ffd166
+- text a2 202,252 "32°" size=15 fill=#ffd166
+- rect glass 420,100 130x180 fill=none stroke=#c8d1de width=2 op=0
+- rect gwater 422,190 126x88 fill=#16406b op=0
+- line straw 440,80 490,190 stroke=#ff8a5b width=6 cap=round op=0
+- line seen 508,190 534,262 stroke=#ff8a5b width=6 cap=round op=0
+- line real 490,190 523,262 stroke=#ff8a5b width=2 dash=3,5 op=0
+- draw ray1 1s..2s
+- follow photon 1s..2s path=ray1
+- draw ray2 2s..3.3s
+- follow photon 2s..3.3s path=ray2
+- fade normal 5.2s..5.7s
+- follow photon 6s..7s path=ray1 from=0%
+- follow photon 7s..8.3s path=ray2 from=0%
+- fade straight 10.2s..10.7s
+- fade a1 11.2s..11.7s
+- fade a2 13s..13.5s
+- fade glass,gwater,straw,seen 14.9s..15.5s
+- fade real 20s..20.5s
+- say 0.5s "Light travels in straight lines, until it crosses from air into water."
+- say +0.3s "At the surface it bends toward this dashed line, because light is slower in water."
+- say +0.3s "Coming in at forty five degrees, it goes on at about thirty two."
+- say +0.3s "That is why a straw in a glass looks broken at the surface."
+- say +0.3s "Light from the part under water bends on its way out, so you see it in the wrong place."
++ reel 640x360 auto bg=#0b1222 poster=21 sub=words
++ part 14.5s refraction
++ text title 320,38 "Why light bends in glass" size=26 weight=700 anchor=middle fill=#e8eef7
++ rect glass 90,180 460x115 fill=#193f55
++ line surface 90,180 550,180 stroke=#8dd7e7 width=2
++ text lair 108,166 "air" size=15 fill=#b0c3d6
++ text lglass 108,207 "glass · n = 1.5" size=15 fill=#b9eaf2
++ line normal 320,66 320,295 stroke=#b0c3d6 width=1.5 dash=4,5
++ line straight 320,180 418,278 stroke=#ffd166 width=1.5 dash=3,5
++ path ray1 "M220 80 L320 180" stroke=#ffd166 width=3 fill=none
++ path ray2 "M320 180 L372.4 278" stroke=#ffd166 width=3 fill=none
++ circle marker 220,80 5 fill=#fff6d5
++ text a1 298,117 "45°" size=16 anchor=end fill=#ffd166
++ text a2 335,260 "28°" size=16 anchor=middle fill=#ffd166
++ move title 0s..0.5s from=0,12
++ draw ray1 0.6s..1.6s
++ fade marker 0.6s..0.8s
++ follow marker 0.6s..1.6s path=ray1
++ draw ray2 1.6s..3.1s
++ follow marker 1.6s..3.1s path=ray2
++ fade marker 3.2s..3.6s 1..0
++ fade normal 4.5s..5s
++ fade straight 5.4s..5.9s
++ fade a1 9.2s..9.6s
++ fade a2 11.2s..11.6s
++ say 0.6s "Light slows down when it passes from air into glass."
++ say +0.3s "It bends toward the dashed line perpendicular to the surface."
++ say +0.3s "Measured from that line, forty-five degrees becomes about twenty-eight."
++ part 10s apparent_depth in=fade
++ text depth_title 320,38 "Why the rod looks bent" size=26 weight=700 anchor=middle fill=#e8eef7
++ rect block 115,150 410x140 r=5 fill=#193f55 stroke=#8dd7e7 width=2
++ text block_label 135,177 "glass" size=15 fill=#b9eaf2
++ line exposed 218,77 270,150 stroke=#ff9c73 width=6 cap=round
++ line apparent 270,150 350,225 stroke=#ff9c73 width=6 cap=round
++ line actual 270,150 350,262 stroke=#ffbd9f width=2 dash=4,5
++ line apparent_leader 361,225 382,225 stroke=#ff9c73 width=1
++ text apparent_label 390,230 "apparent tip" size=15 fill=#ffbfaa
++ line actual_leader 361,262 382,262 stroke=#ffbd9f width=1
++ text actual_label 390,267 "actual tip" size=15 fill=#ffdfd0
++ fade block,block_label,exposed 0s..0.6s
++ fade apparent 0.6s..1s
++ fade apparent_leader,apparent_label 4.2s..4.7s
++ fade actual,actual_leader,actual_label 6s..6.6s
++ say 0.6s "A straight rod partly embedded in glass can look bent."
++ say +0.3s "Light bends as it leaves the glass, so the tip looks closer to the surface than it really is."
+
+Gemini 3.8 Flash
+- # Refraction: light entering water at 45 degrees goes on at about 32 (n = 1.33) and slows down; the same bend makes a straw look broken.
+- rect water 40,180 290x100 fill=#16406b
+- text lwater 52,200 "water" size=14 fill=#9fb3c8 anchor=start
+- path ray2 "M185 180 L246.3 277.6" stroke=#ffd166 width=3 fill=none
+- text a2 202,252 "32°" size=15 fill=#ffd166
+- rect glass 420,100 130x180 fill=none stroke=#c8d1de width=2 op=0
+- rect gwater 422,190 126x88 fill=#16406b op=0
+- line straw 440,80 490,190 stroke=#ff8a5b width=6 cap=round op=0
+- line seen 508,190 534,262 stroke=#ff8a5b width=6 cap=round op=0
+- line real 490,190 523,262 stroke=#ff8a5b width=2 dash=3,5 op=0
+- fade glass,gwater,straw,seen 14.9s..15.5s
+- say 0.5s "Light travels in straight lines, until it crosses from air into water."
+- say +0.3s "At the surface it bends toward this dashed line, because light is slower in water."
+- say +0.3s "Coming in at forty five degrees, it goes on at about thirty two."
+- say +0.3s "That is why a straw in a glass looks broken at the surface."
+- say +0.3s "Light from the part under water bends on its way out, so you see it in the wrong place."
++ # Refraction: light entering glass at 45 degrees goes on at about 28 (n = 1.5) and slows down; the same bend makes a pencil look broken.
++ rect glass 40,180 290x100 fill=#163d5c
++ text lglass 52,200 "glass" size=14 fill=#9fb3c8 anchor=start
++ path ray2 "M185 180 L237.2 277.6" stroke=#ffd166 width=3 fill=none
++ text a2 198,252 "28°" size=15 fill=#ffd166
++ rect gblock 420,170 130x110 fill=#163d5c stroke=#7fb3e6 width=2 op=0
++ line pencil 440,80 490,170 stroke=#ff8a5b width=6 cap=round op=0
++ line seen 508,170 534,242 stroke=#ff8a5b width=6 cap=round op=0
++ line real 490,170 523,242 stroke=#ff8a5b width=2 dash=3,5 op=0
++ fade gblock,pencil,seen 14.9s..15.5s
++ say 0.5s "Light travels in straight lines, until it crosses from air into glass."
++ say +0.3s "At the surface it bends toward this dashed line, because light is slower in glass."
++ say +0.3s "Coming in at forty five degrees, it goes on at about twenty eight."
++ say +0.3s "That is why a pencil viewed through a glass block looks broken at the edge."
++ say +0.3s "Light from the part inside the glass bends on its way out, so you see it in the wrong place."
+
+Qwen 3.8 Flash
+- # Refraction: light entering water at 45 degrees goes on at about 32 (n = 1.33) and slows down; the same bend makes a straw look broken.
+- rect water 40,180 290x100 fill=#16406b
+- text lwater 52,200 "water" size=14 fill=#9fb3c8 anchor=start
+- path ray2 "M185 180 L246.3 277.6" stroke=#ffd166 width=3 fill=none
+- text a2 202,252 "32°" size=15 fill=#ffd166
+- rect gwater 422,190 126x88 fill=#16406b op=0
+- fade glass,gwater,straw,seen 14.9s..15.5s
+- say 0.5s "Light travels in straight lines, until it crosses from air into water."
+- say +0.3s "At the surface it bends toward this dashed line, because light is slower in water."
+- say +0.3s "Coming in at forty five degrees, it goes on at about thirty two."
+- say +0.3s "Light from the part under water bends on its way out, so you see it in the wrong place."
++ # Refraction: light entering glass at 45 degrees goes on at about 28 (n = 1.5) and slows down; the same bend makes a straw look broken.
++ rect glassmedium 40,180 290x100 fill=#24344f op=0.75
++ text lglass 52,200 "glass" size=14 fill=#9fb3c8 anchor=start
++ path ray2 "M185 180 L237.2 277.6" stroke=#ffd166 width=3 fill=none
++ text a2 205,252 "28°" size=15 fill=#ffd166 anchor=middle
++ rect gglass 422,190 126x88 fill=#24344f op=0
++ fade glass,gglass,straw,seen 14.9s..15.5s
++ say 0.5s "Light travels in straight lines, until it crosses from air into glass."
++ say +0.3s "At the surface it bends toward this dashed line, because light is slower in glass."
++ say +0.3s "Coming in at forty five degrees, it goes on at about twenty eight."
++ say +0.3s "Light from the part under glass bends on its way out, so you see it in the wrong place."
+```
+
+</details>
+
+### lever-three-metres
+
+> Move the light weight out to 3 metres instead of 2, so the seesaw tips the other way.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXNcrM2FN3zFGfIsoSRxI9xOiy-XTfddaZrGS5GExkRSQSnL9IH6ot1hHBqp99kBRbnnHvuj6-e8MdI0PRO9gUrqfPo4dWFHHrlvJw6Qk-d6snBj4ST1OEsh8DrGdKD4wKvZgcJR-TkCnmWanLhyyfi1_AUATlSPN91HJTP8QOdNetJWixuj-PkhWAXTXliiTTqkl2LmkFUDqdz-8ROXAiB2ThPtuU13HJqV2N7lySeriEHrwmFYFlRIv3MMYVTf1ErxJ5re2AMg9K6faKGaDgks9EfmNW78UgFKzJRC4jiEJ-CZaIQ6c44DqeiaxJLnceJ5AUHlglRomDs2sC2Ysd1jSxrirhxBS9ZxpsSJbuWDLYtd9gwNLI6QU1tEItpjBq8ZpngDGko-e6fF__3v5dETe24xlh6hairjB8bFOwq6rtYJcliGB5jaQ3RhFg1Un4Xi38XS6-RTG8cvGIZZ7tT_PP3NhwtxE2oekzUzC27kQXEcSfzBzL_St6db-TYrGHRnV0uSCteZ6IRqMoyPgsW2valXaS1mh3Bmu4VVVNloqhRlJm41aY-HUTDEq2mMO8WZZBhDDULcjWct-aVQlt73hNW1fuxrdDJubVmmfpEdWbCvLgRpSgzXteQ1pr1uTfrFLMp2KfKMPQBEfMZZE_76DKX5yyvXOJmNcXx4nnl8lzklcMzZzBWndXUbkMpGpB01KrJLD7K0BvPQmGLjVW65GLeKczEMa9dnnOe1w7etDXL2D35Lh6PyMLh23Db_25rIo8Wo_bXTma332Ifi-hzKxQ_5iIQg7dkXrT7zz8vw4fGYSarTN8KXNTUsrzcnUoLwWJlhMNzczO6d__e6FaBre93DG9alj3zB2Di5AcCBOmP217btpw3q7T9tqJGku-KLJzqKU83xi8sLxzS38gS_GrwqrQ5W3lxcMrDTIQLeUsYrIm7cNszGeTUb19v-DuomTag8eNPQ_0eMgoAvW3ufYGbxcObzcKm4mKIbbHGZG7791Htz1F6dGaZvINyP78OXjbZeBZs0tsidXyNh341j6rfrfeXcG9cpNZxDAZpvxQHWg0-3C6h3B9b8_I0-Rc"><img src="https://muskec06.github.io/tinyreel/media/edits/lever-three-metres-before.jpg" width="200" alt="lever-three-metres: before"></a><br>[`lever.reel`](../evals/edit-bases/lever.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXLcqQ4ELzzFRn4OJiQxMPYGxzmNpe9bcSe1VA0CgvESMLY-yP7QftjG0K0t7tnwycFUmZlVpUoPeCPkaDpjewLNlLn0cOriRx65bycO0JPnerJwY-Ek9RhL4fA6xnSg2OCV4uDhCNycoM8SzW7cPKJ-C2sRUCOFPfN6ncxB-Uh5z7GCMfGj2SxyY8c39FZs52kxeoOfScngl015Ykl0qhL9l7UDKJyOJ3bB3biQggsxnmyLa_h1lO7Gdu7JPH0HnLzmlAIlhUl0s_cUzj1F7VCHDVonxjDoLRuH6ghGp6SxegPLOrNeKSCFZmoBUTxFFfBMlGI9GA8D6eiaxJLnceJ5IQnlglRoqjZewPbigPXNbKsKeLGDbxkGW9KlOy9ZLBtecCGoZHVCWpuQ7CYxqjBa5YJzpCGVhz-efGr_6Mkam7HLWrpDaKuMv7coGDvor7SKkkWw3CrpTVEE7RqpPxKi3-lpbdIpp8cvGIZZ4dT_PP3fmlaiEug6jZRs7TsQhYQzweZ35D5PflwvpNjs4ZVd3adkFa8zkQjUJVlXAsW2nbXLtJaLY5gTfeKqqkyUdQoykxcalOfnkTDEq3m8B9YlCEMY6hZCFfDeWteKbS15z1hU70f2wqdXFpr1rlPVGdmLKsbUYoy43UNaa3ZHnuzzTGbgn1GGYY-IGI-g-zpuLrM5TnLK5e4Rc3xevG8cnku8srhkTMYq85qbvdLKRqQdNSq2aw-hqGfPAuFLXZW6ZLJvFG4E8957fKc87x28KblgmXsmn0lyCO0cBBf6e0_3t5FHj3G4PetzC7fxf5dpNHoXin-nItADOaSZdXuvwR4GQ4ah4WsMn0rMKm5ZXl5OJUWgsXSCIfH5mL0aP-10b0Ee-OvGN60LHvkN8DEyQ8ECNLvl4EXR5fZpO33GTWSfFNk4VRPebozvrG8cEh_kCX4zeBVaXO2cnJwysPMhIm8JQzWxCG5D5psn4zh9IK_gpr5alz-KvV7yCgA9D7Sj8luVg9v4EdLRxwXRfbZep3OzSS-ifznKD06s87eQbn_fzNedqNxL4oph8mE7Ec57yWIh2a-8_3VzH8Jj8wktY5XY5D2rmDQavDhKQot-NgbmqfJvw"><img src="https://muskec06.github.io/tinyreel/media/edits/lever-three-metres-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +7 −7 | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVZLjuM2EN37FAXNMrLAj34eQIu5QDYZIGtaKllEU6KbpFrduUiOkn1ysYCkpLFnBmgP0CvCQtWrelXvkTaICsqcvPKSgJidhvOl-UTOlDEGV20dmoaWYOdzs2jT2YPDVwdOOoXAGUl5DcnXAUHhC5oErPwLG5bDgvIyuKYiBMTUDto0o-w6hdBLpZpPWCP21eFwFcZBbQGfZ6GOnbROTC0erlq9wVW-aAcJJyxlZQ6c1_FkJGU8T1akU3_mbX0w2Do4oxiBcpIyVgKvyWsNpmFrYFuLvMQYOCzACpLSuoScvOYETJOvYX1fi-IMcmo8WmQ7KGAVSRllkDB4uqw0KX-P5jpGOTXDEiurBXhRpIwQ4OSVlTeVcxS87-8rKwU8VK4hoTeV6eOV1RKh8JkCI0VKaRlZwH9_A4URGvC__v1n3MDLnyLGwWxYDHK-YtE7LPoIVqR66EWHq5SIzTKSFfZgr3KKi2QZs1nGM2bhSAloIy9yauL6CaCw2MhJzy7C4DNNfVt8zarswYo38JiQfHFRYbApzKbgBoQBxYtEA1aGRq4WOr1MWRJSfyMZt5B8XTQ8SaUvRowWhAM9IYzoDIKeXViDDd-2IB_jwa0YcS-YJavYKbGg9HRBcxRm9Avy7d8onv-y5PmDmucPip5vqucfIHu-6Z4_KHy-KZ9_gPQ3MOwd_zD1G1-efoQBvsHxH-F4gOO_DId2Vi7ezYSsl7Mv8ROdr6CnB6_rUb9g2CTJam8yC043lJD0zo6DL7LOiNvozpUjD9bMb1wev-Xe5O97fKWWB4vn9xb_XS9gVeA3oPfjcfdjJOfdCk6DGwyuBrb3Tv8zxjk5ot2NC9LCxaDw49NTAA9kPq9AZxTOglt0ClZH3yNascQxh17cgAYW8bbfAZWF1ujlLMy9__tZtWYeIeElT1l1An6q4lmTlBXldxcAKiWvFsHo9gny0s-sAJ6nbDNWea5YTQ5KTgi-GC3qlJ7qGFvUYJ3RT-iviY52CIvs3NAU0IprY_Q8dTHzOtshpuY8njXfU_u-o2W5puY3qYGQMEYvkND8lNKqAFpW8QwgVbJ7y2OsThVnVDGAlZD8MQqlQgebVqv3tLqiBcH4xDQ0kUZgkp1sltGMbxIUZhVgYeFY7wL0887ZrQCD9sOk93inG5IeKb0Nu3lz9h3PFu23F8HMCj-DALtTg14Y6I0eQ1D829OKCZTsHYjwSL2F0lly-B8"><img src="https://muskec06.github.io/tinyreel/media/edits/lever-three-metres-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +44 −29 · 1 warning | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXLcqQ2FN3zFafwcjAliYdpp1jMbjbZpSprdXNpVFYjRhLGzo_kg_JjKUm00-1JeUUhzrnn3AdXD_hjImh6JfuMjdR58vDqQg6Dcl7OJ8JAJzWQg58IR6nDWQmBlzOkB8cFXi0OEo7IyQ3yLNXswpcPxG_hWQXkROk8UpSPB8ZPZLHJ9xLfcbJmO0qL1e2KTl4IdtVUZpZIo63ZW9UyiMbheO4f2JELIbAY58n2vIVbj_1m7OCyzNNbyMZrQiVYUdXIP7LN4dRf1AuxZ90_MYZRad0_UEc0PmWL0e9Y1KvxyAWrCtEKiOopPQUrRCXynXEYj9WpyyydPI4kLxBNIUSN6sDeOthe7LhTJ-uWEm7awGtW8K5Gzd5qBtvXO2wcO9kcoeY-BEtpTBq8ZYXgDHko_u6fV7_630ui5n7akpbeINqm4IcOFXsT7Y1WTbIax3strSG6oNUi5zda_CstvSUy_eTgDSs4253in7_jmPQQ10DNfaJm6dmVLCAOO5nfkfln8u48klOzxlWf7HpB3vC2EJ1AU9fpWbHQtk_tIq3V4gjWnF7QdE0hqhZVXYhrbdrjk-hYptUcJt-iDmEYQ8tCuBbOW_NCoa0DHwibGvzUNzjJpbdmnYdMncyMZXUTalEXvG0hrTXb42C2OWVTsY8o4zgERMpnlAPto8tcWbKycZlb1JzGi5eNK0tRNg6PnMFYdVZzH4dSdCDpqFezWX0KQz95EQpbRVbtsot5pTATh7J1Zcl52Tp403PBCnbLvhHkCVo5iK_04o8Xu8iTxxT8cyuL63sV36s8GY2V4odSBGIwly2rdv8lwOvwoXNYyCoz9AIXNfesrHen0kKwVBrh8Nhdje7tvzUaSxAbf8PwpmfFI78DZk6-I0CQf7-uuLi9vNmkHeKOmki-KrJwaqAyj4xvrKwc8h9kCX4zeFHanK28ODjlYWbChbwljNaktRgXTQE5D_HrFX8DNfPNuvxV6veQUQDouMT3XW5WD2_gJ0t7HJdE4m69TeduE99F_nOSHiezzt5Buf-_JZ6j0XSWxI4kvYu5p1MzfzL81bJ_DvfJRWqdZmKU9lOloNXow60Tav8eO1nm2b8"><img src="https://muskec06.github.io/tinyreel/media/edits/lever-three-metres-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +7 −7 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXNcrQ2ELzzFF34GExJ4sesUxy-Wy65pSpn7TIsKmsRloSx8yJ5oLxYShLr7PpL-UQhTU93zwzDA_6YCJreyD5jI3WePLy6kMOgnJfziTDQSQ3k4CfCUepwVkLg5QzpwXGBV4uDhCNycoM8SzW7cPMZ8Wt4ViFyonQeIcrHA-MnstjkR4kfOFmzHaXF6nZGJy8Eu2oqM0uk0dbsvWoZRONwPPcP7MiFEFiM82R73sKtx34zdnBZ5uk9uPGaUAlWVDXyT7c5nPqLeiF21_0TYxiV1v0DdUTjU7YY_YFFvRmPXLCqEK2AqJ7SU7BCVCLfEYfxWJ26zNLJ40jygidWCFGjatl7B9uLPe7UybqlFDdt4DUreFejZu81g-3rPWwcO9kcoeY-JEs2Jg3eskJwhjwUf9fPq5_17yVRcz9tiUtvEG1T8EOHir2L9oarJlmN4z2X1hBd4GqR8xsu_h2X3hKYXjl4wwrOdqX45-84Jj3ENVFzb9QsPbuCBcRhB_M7MP8K3pVHcGrWuOqTXS_IG94WohNo6jo9Kxba9qVdpLVaHMGa0wuarilE1aKqC3GtTXt8Eh3LtJrD5FvUIQ1jaFlI18J5a14otHXgA2FTg5_6Bie59Nas85Cpk5mxrG5CLeqCty2ktWZ7HMw2JzcV-8wyjkOISH5GOdA-usyVJSsbl7lFzWm8eNm4shRl4_DIGYxVZzX3cShFB5KOejWb1ac09MqLUNgqomqXXcwbhZk4lK0rS87L1sGbngtWsFv0DSFPoZWD-I4vfnixizxp5FHk11YW1_cqvld5EhorxQ-lCMAgLltW7f4zwOtw0TksZJUZeoGLmntW1rtSaSFYKo1weOyuQvf23wqNJYiNv0F407Pikd8FZk5-gEUTP64rLm4vbzZph7ijJpJviiycGqjMI-IXVlYO-W9kCX4zeFHanK28ODjlYWbChbwljNaktRgXTQE5D_H2Gn8Tauabdfkz1e_BUQjQcYnvu9ysHt7AT5b2PC6RhOUbbdxt4LuMf_7f7-A52klnQRu9rlK7cFjguCZr6TZxXu_Dy33675b9c_ifXKTWaSZGab9UClqNPvx1Qu0_YifLPPsX"><img src="https://muskec06.github.io/tinyreel/media/edits/lever-three-metres-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +7 −7 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 2 m the 1 kg balances it. A crowbar uses the same rule.
+- rect beam 70,224 300x8 r=2 fill=#c8a46e
+- move lw 9.6s..11.6s to=60,0 ease=inout
+- spin beam 11.6s..13s 10 origin=220,228 ease=inout
+- words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 2 m = 2"
+- say +0.3s "Move the light weight out to two metres, and the seesaw balances."
+- say +0.3s "What counts is weight times distance: two times one equals one times two."
++ # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 3 m the 1 kg outweighs it and tips the other way. A crowbar uses the same rule.
++ rect beam 70,224 360x8 r=2 fill=#c8a46e
++ move lw 9.6s..11.6s to=120,0 ease=inout
++ spin beam 11.6s..13s 20 origin=220,228 ease=inout
++ words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 3 m = 3"
++ say +0.3s "Move the light weight out to three metres, and the seesaw tips the other way."
++ say +0.3s "What counts is weight times distance: one times three is more than two times one."
+
+GPT-6.2 Sol
+- # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 2 m the 1 kg balances it. A crowbar uses the same rule.
+- reel 640x360 25s bg=#0b1222 poster=16 sub=words
+- text title 320,34 "The lever" size=22 weight=700 fill=#e8eef7
+- poly pivot "203,262 237,262 220,232" fill=#9fb3c8
+- rect beam 70,224 300x8 r=2 fill=#c8a46e
+- rect hw 140,184 40x40 r=4 fill=#ff8a5b in=beam
+- text hl 160,210 "2 kg" size=13 weight=700 fill=#0b1222 in=hw
+- rect lw 265,198 30x26 r=4 fill=#4ea3ff in=beam
+- text ll 280,216 "1 kg" size=11 weight=700 fill=#0b1222 in=lw
+- text eq1 150,100 "2 kg × 1 m = 2" size=15 fill=#ff8a5b op=0
+- text eq2 290,100 "1 kg × 1 m = 1" size=15 fill=#4ea3ff op=0
+- poly fulcrum "516,282 544,282 530,262" fill=#9fb3c8
+- ellipse rock 585,236 34,24 fill=#6b7280
+- line bar 430,200 600,266 stroke=#c8d1de width=5 cap=round
+- icon push 424,166 arrow-down size=30 stroke=#ffd166 op=0
+- spin beam 1.5s..2.5s -10 origin=220,228 ease=inout
+- fade eq1,eq2 3.5s..4s
+- move lw 9.6s..11.6s to=60,0 ease=inout
+- spin beam 11.6s..13s 10 origin=220,228 ease=inout
+- words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 2 m = 2"
+- fade push 19.2s..19.6s
+- pulse eq1,eq2 14s..18s period=2 min=0.4
+- spin bar 20.5s..22s -8 origin=530,262 ease=inout
+- move rock 20.5s..22s to=0,-12 ease=inout
+- say 0.5s "A seesaw tips toward the heavier side."
+- say +0.3s "Here two kilograms sit one metre from the pivot, and one kilogram one metre on the other side."
+- say +0.3s "Move the light weight out to two metres, and the seesaw balances."
+- say +0.3s "What counts is weight times distance: two times one equals one times two."
+- say +0.3s "A crowbar uses the same rule: a small push far from the pivot lifts a heavy rock."
++ reel 640x360 auto bg=#0b1222 poster=16 sub=words
++ text title 320,38 "The lever" size=24 weight=700 anchor=middle fill=#e8eef7
++ part 8s equal-distance
++ poly pivot "302,264 338,264 320,234" fill=#9fb3c8
++ rect beam 130,226 380x8 r=2 fill=#c8a46e
++ rect hw 250,186 40x40 r=4 fill=#ff8a5b in=beam
++ text hl 270,212 "2 kg" size=13 weight=700 anchor=middle fill=#0b1222 in=hw
++ rect lw 355,200 30x26 r=4 fill=#4ea3ff in=beam
++ text ll 370,218 "1 kg" size=11 weight=700 anchor=middle fill=#0b1222 in=lw
++ text eq1 205,116 "2 kg × 1 m = 2 kg·m" size=16 anchor=middle fill=#ff8a5b
++ text eq2 435,116 "1 kg × 1 m = 1 kg·m" size=16 anchor=middle fill=#4ea3ff
++ spin beam 2.2s..3.2s -10 origin=320,230 ease=inout
++ fade eq1,eq2 3.2s..3.7s
++ say 0.5s "At equal distances, the heavier side tips down."
++ say +0.3s "Two kilograms at one metre outweighs one kilogram at the same distance."
++ part 10s longer-arm in=fade
++ poly pivot3 "302,264 338,264 320,234" fill=#9fb3c8
++ rect beam3 130,226 380x8 r=2 fill=#c8a46e
++ rect hw3 250,186 40x40 r=4 fill=#ff8a5b in=beam3
++ text hl3 270,212 "2 kg" size=13 weight=700 anchor=middle fill=#0b1222 in=hw3
++ rect lw3 355,200 30x26 r=4 fill=#4ea3ff in=beam3
++ text ll3 370,218 "1 kg" size=11 weight=700 anchor=middle fill=#0b1222 in=lw3
++ text left3 205,116 "2 kg × 1 m = 2 kg·m" size=16 anchor=middle fill=#ff8a5b
++ text right1 435,116 "1 kg × 1 m = 1 kg·m" size=16 anchor=middle fill=#4ea3ff
++ text right3 435,116 "1 kg × 3 m = 3 kg·m" size=16 anchor=middle fill=#4ea3ff
++ text result 320,300 "The lighter side tips down." size=19 weight=700 anchor=middle fill=#e8eef7
++ move lw3 0.8s..3s to=100,0 ease=inout
++ hide right1 3s
++ fade right3 3s..3.4s
++ spin beam3 3s..4.2s 10 origin=320,230 ease=inout
++ fade result 4.2s..4.7s
++ say 0.5s "Now slide the one-kilogram weight out to three metres."
++ say +0.3s "Weight times distance is greater on the right: three beats two, so the seesaw tips the other way."
++ part 7s crowbar in=fade
++ poly fulcrum "363,279 397,279 380,256" fill=#9fb3c8
++ ellipse rock 460,235 34,24 fill=#6b7280
++ line bar 158,198 460,258 stroke=#c8d1de width=5 cap=round
++ line push 158,143 158,183 stroke=#ffd166 width=4 cap=round
++ poly arrow "149,175 167,175 158,187" fill=#ffd166
++ text label 158,126 "Small push" size=17 weight=700 anchor=middle fill=#ffd166
++ fade push,arrow,label 0.9s..1.3s
++ spin bar 3s..4.5s -8 origin=380,242 ease=inout
++ move rock 3s..4.5s to=0,-11 ease=inout
++ say 0.5s "A crowbar uses the same rule: a small push far from the pivot can lift a heavy rock."
+
+Gemini 3.8 Flash
+- # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 2 m the 1 kg balances it. A crowbar uses the same rule.
+- rect beam 70,224 300x8 r=2 fill=#c8a46e
+- move lw 9.6s..11.6s to=60,0 ease=inout
+- spin beam 11.6s..13s 10 origin=220,228 ease=inout
+- words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 2 m = 2"
+- say +0.3s "Move the light weight out to two metres, and the seesaw balances."
+- say +0.3s "What counts is weight times distance: two times one equals one times two."
++ # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 3 m the 1 kg tips it the other way. A crowbar uses the same rule.
++ rect beam 25,224 390x8 r=2 fill=#c8a46e
++ move lw 9.6s..11.6s to=120,0 ease=inout
++ spin beam 11.6s..13s 20 origin=220,228 ease=inout
++ words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 3 m = 3"
++ say +0.3s "Move the light weight out to three metres, and the seesaw tips the other way."
++ say +0.3s "What counts is weight times distance: one times three beats two times one."
+
+Qwen 3.8 Flash
+- # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 2 m the 1 kg balances it. A crowbar uses the same rule.
+- rect beam 70,224 300x8 r=2 fill=#c8a46e
+- move lw 9.6s..11.6s to=60,0 ease=inout
+- spin beam 11.6s..13s 10 origin=220,228 ease=inout
+- words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 2 m = 2"
+- say +0.3s "Move the light weight out to two metres, and the seesaw balances."
+- say +0.3s "What counts is weight times distance: two times one equals one times two."
++ # The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 3 m the 1 kg tips it the other way. A crowbar uses the same rule.
++ rect beam 70,224 360x8 r=2 fill=#c8a46e
++ move lw 9.6s..11.6s to=120,0 ease=inout
++ spin beam 11.6s..13s 20 origin=220,228 ease=inout
++ words eq2 11.5s..12.5s "1 kg × 1 m = 1,1 kg × 3 m = 3"
++ say +0.3s "Move the light weight out to three metres, and it tips the other way."
++ say +0.3s "Weight times distance: two times one equals two, but one times three equals three."
 ```
 
 </details>

@@ -36,3 +36,10 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 - seasons-march: GPT-6.2 Sol rebuilt the trip from new paths (`to-march`, `to-june`) instead of a `to=25%` leg; it may work, but the check wants the leg.
 - tides-three-days is hard: the label's cue list has to grow from 7 to 11 times in step with the turn. Haiku wrote 12 times for 12 words (one too many: a clear compiler message); GPT split the Earth into three spinning copies.
 - eclipse-longer: all four landed, but every answer (and the base) warns with estimated voice lengths: part 1's second voice runs past its part by the 0.36 s-a-word estimate, not with the Piper voice. The gallery file is right; the frozen base keeps the case honest.
+
+## Refraction and lever (phase-166/01)
+- Two cases, bases frozen in evals/edit-bases/, four models, one pass, $0.11. 6 of 8 landed: refraction-glass 3/4, lever-three-metres 3/4. All answers: 91 of 104.
+- refraction-glass: Haiku, Gemini and Qwen all put the ray at 28° with the right end point (about 237,278) and changed the label and the voice lines. None made the photon slower in glass than in water; the request did not ask for it.
+- lever-three-metres: Haiku, Gemini and Qwen moved the weight to `to=120,0`, tipped the beam the other way (`spin … 20`) and lengthened the beam so the weight at 3 m still sits on it.
+- GPT-6.2 Sol rebuilt both scenes in `part`s with new ids. Both versions may be right (its ray ends at 28°, its weight moves 3 m on its own scale), but they are not edits, so the checks miss them.
+- Haiku's and Gemini's refraction answers warn only with estimated voices: the base's last voice already ends 4.6 s past the reel by the estimate (the `say +` grace is 5 s), and a few more words cross it. With the Piper voice both are clean.

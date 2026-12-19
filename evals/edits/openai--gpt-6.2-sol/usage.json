@@ -144,6 +144,18 @@
    "completion": 917,
    "cost": 0.011234,
    "finish": "stop"
+  },
+  "refraction-glass": {
+   "prompt": 2108,
+   "completion": 1177,
+   "cost": 0.017039,
+   "finish": "stop"
+  },
+  "lever-three-metres": {
+   "prompt": 2060,
+   "completion": 1390,
+   "cost": 0.015924,
+   "finish": "stop"
   }
  }
 }
