@@ -1,0 +1,35 @@
+```reel
+reel 640x360 7s bg=#0e1726 poster=3.5 sub=words
+
+rect card 140,40 360x265 r=16 fill=#182234 stroke=#2a3b5c width=1
+text title 320,74 "Monthly Performance" size=18 weight=bold anchor=middle fill=#f8fafc
+text subtitle 320,94 "Revenue in thousands" size=12 anchor=middle fill=#94a3b8
+
+chart c 170,120 300x150 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+rect badge 398,85 68x24 r=12 fill=#10b981 op=0
+text badge-txt 432,101 "Best: 24k" size=11 weight=bold anchor=middle fill=#ffffff op=0
+
+move card 0s..0.6s from=0,30 ease=out
+fade card,title,subtitle 0s..0.5s
+
+scale c-1 0.7s..1.2s 0..1 axis=y ease=out
+sfx 0.7s pop
+
+scale c-2 1.3s..1.8s 0..1 axis=y ease=out
+sfx 1.3s pop
+
+scale c-3 1.9s..2.4s 0..1 axis=y ease=out
+sfx 1.9s pop
+
+scale c-4 2.5s..3.2s 0..1 axis=y ease=back
+sfx 2.5s chime
+
+color c-4 3.2s..3.6s #38bdf8>#10b981
+fade badge,badge-txt 3.2s..3.5s
+scale badge,badge-txt 3.2s..3.6s 0..1 ease=back
+sfx 3.3s success
+
+say 0.5s "Comparing results across the four months..."
+say +0.4s "April was our best month by far!"
+```

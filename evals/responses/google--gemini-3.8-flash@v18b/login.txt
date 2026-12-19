@@ -1,0 +1,39 @@
+```reel
+reel 640x360 5.5s bg=#0b1120 poster=2.5
+
+rect card 204,74 232x194 r=14 fill=#1e293b stroke=#334155 width=1
+icon user_icon 320,112 user size=32 stroke=#60a5fa
+rect input 224,140 192x34 r=8 fill=#0f172a stroke=#334155 width=1
+text email 238,161 "alex.dev@acme.com" size=11 fill=#94a3b8
+rect btn 224,188 192x38 r=8 fill=#2563eb
+text btn_txt 320,211 "Sign In" size=13 weight=600 anchor=middle fill=#ffffff
+
+circle tap 320,207 12 fill=#ffffff op=0
+circle ripple 320,207 6 fill=#ffffff op=0
+
+rect toast 204,20 232x38 r=19 fill=#0f172a stroke=#22c55e width=1.5
+icon toast_ico 226,39 check size=16 stroke=#22c55e
+text toast_txt 244,44 "Welcome back, Alex!" size=12 weight=600 fill=#f1f5f9
+
+fade card,user_icon,input,email,btn,btn_txt 0s..0.5s
+move card,user_icon,input,email,btn,btn_txt 0s..0.6s from=0,20 ease=out
+
+fade tap 1.4s..1.8s 0..0.35
+scale tap 1.4s..1.8s 1.6..0.9
+fade tap 1.8s..2.0s 0.35..0
+
+sfx 1.8s click
+color btn 1.8s..2.0s #2563eb>#1d4ed8
+color btn 2.0s..2.3s #1d4ed8>#2563eb
+
+fade ripple 1.8s 0.6
+scale ripple 1.8s..2.4s 1..12
+fade ripple 1.8s..2.4s 0.6..0
+
+sfx 2.3s success
+fade toast,toast_ico,toast_txt 2.2s..2.5s
+move toast,toast_ico,toast_txt 2.2s..2.6s from=0,-24 ease=back
+
+say 0.4s "A single tap logs you in."
+say +0.6s "Welcome back!"
+```

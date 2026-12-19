@@ -1,0 +1,11 @@
+```
+reel 640x360 4s bg=#0e1726 poster=2
+rect card 200,130 240x100 r=12 fill=#1d2b4a
+text msg 320,190 "Incorrect password" size=24 anchor=middle fill=#fff in=card
+fade card 0s..0.4s
+move card 0s..0.4s from=0,20
+sfx 0.4s error
+move card 1s..1.6s from=-8,0 to=8,0 swing=4
+color card 1.6s..2.2s #1d2b4a>#b3261e
+say 0.5s "Check your password."
+```

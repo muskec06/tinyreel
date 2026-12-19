@@ -1,0 +1,27 @@
+```
+reel 640x360 12s bg=#0e1726 poster=3 sub=words
+rect cardA 60,90 240x190 r=12 fill=#1d2b4a
+text titleA 180,135 "Plan A" size=26 weight=bold anchor=middle in=cardA
+text a1 100,185 "Lower upfront cost" size=16 anchor=start in=cardA
+text a2 100,215 "Slower delivery" size=16 anchor=start in=cardA
+text a3 100,245 "Basic support" size=16 anchor=start in=cardA
+rect cardB 340,90 240x190 r=12 fill=#1d2b4a stroke=#6ea8ff width=3
+text titleB 460,135 "Plan B" size=26 weight=bold anchor=middle in=cardB
+text b1 380,185 "Faster delivery" size=16 anchor=start in=cardB
+text b2 380,215 "Full support included" size=16 anchor=start in=cardB
+text b3 380,245 "Pays off within a year" size=16 anchor=start in=cardB
+
+move cardA 0s..0.8s from=-40,0
+fade cardA 0s..0.5s
+move cardB 0.3s..1.1s from=40,0
+fade cardB 0.3s..0.8s
+fade a1,a2,a3 0.8s..1.4s stagger=0.3
+fade b1,b2,b3 1.2s..1.8s stagger=0.3
+color cardB 2s #1d2b4a>#24508f
+pulse cardB 3s..11s period=1 min=0.6
+
+say 0.8s "Here are two plans."
+say +0.3s "Plan B is the one we recommend."
+say +0.3s "It delivers faster and includes full support."
+say +0.3s "So it pays off within a year."
+```

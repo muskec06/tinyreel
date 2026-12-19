@@ -1,0 +1,20 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+
+line userServer 130,150 280,150 stroke=#475569 width=3 dash=6,6
+line serverDb 360,150 510,150 stroke=#475569 width=3 dash=6,6
+
+icon user 90,150 user size=56 stroke=#9be8ff
+icon server 320,150 server size=56 stroke=#a5b4fc
+icon database 550,150 database size=56 stroke=#34d399
+
+text userLabel 90,215 "User" size=18 anchor=middle fill=#cbd5e1
+text serverLabel 320,215 "Server" size=18 anchor=middle fill=#cbd5e1
+text databaseLabel 550,215 "Database" size=18 anchor=middle fill=#cbd5e1
+
+circle packet 90,150 r=8 fill=#f59e0b
+
+fade user 0s..0.4s
+move user 0s..0.6s from=0,20 ease=out
+fade server 0.2s..0.6s
+move server 0.2s..0.8s from=0,20 ease=out
+fade database 0.4s..0.8s

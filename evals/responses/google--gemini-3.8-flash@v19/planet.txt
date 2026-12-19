@@ -1,0 +1,35 @@
+```reel
+reel 640x360 8s bg=#060914 audio=music poster=4
+
+# Background stars
+circle s1 120,65 1.2 fill=#ffffff op=0.4
+circle s2 520,80 1.5 fill=#ffffff op=0.6
+circle s3 160,280 1.2 fill=#ffffff op=0.3
+circle s4 480,260 1.5 fill=#ffffff op=0.5
+circle s5 300,45 1 fill=#ffffff op=0.5
+circle s6 80,180 1.5 fill=#ffffff op=0.4
+circle s7 560,190 1.2 fill=#ffffff op=0.4
+pulse s2 0s..8s period=2.5 min=0.2
+pulse s4 1s..8s period=3 min=0.2
+
+# Orbit path
+circle orbit 320,180 110 fill=none stroke=#ffffff width=1 dash=4,8 op=0.18
+
+# Sun glow and core
+circle glow 320,180 48 fill=#f59e0b op=0.12
+circle corona 320,180 34 fill=#fbbf24 op=0.25
+circle sun 320,180 22 fill=#f59e0b
+circle sun-inner 320,180 16 fill=#fef08a
+pulse glow 0s..8s period=2 min=0.08
+pulse corona 0s..8s period=2 min=0.18
+
+# Orbiting system (centered at 320,180)
+rect system 210,70 220x220 op=0
+circle planet 110,0 7 fill=#38bdf8 in=system
+circle atmo 110,0 10 fill=none stroke=#38bdf8 op=0.35 width=1.5 in=system
+spin system 0s..8s 360 ease=linear
+
+# Soft celestial chimes
+notes 0.5s C4,G4,A4,E4,F4,C4,D4,E4 0.95 wave=sine vol=0.3
+notes 0.8s E5,B5,C6,G5,A5,E5,G5,C6 0.9 wave=bell vol=0.35
+```

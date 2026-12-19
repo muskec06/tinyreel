@@ -1,0 +1,19 @@
+```
+reel 640x360 6s bg=#0e1726 poster=1
+rect box 260,60 120x250 r=18 fill=#1d2b4a
+circle rd 320,105 30 fill=#3a1414
+circle yd 320,175 30 fill=#3a3414
+circle gd 320,245 30 fill=#143a1e
+circle red 320,105 30 fill=#ff3b30
+circle yel 320,175 30 fill=#ffcc00
+circle grn 320,245 30 fill=#34c759
+hide yel 0s
+hide grn 0s
+hide red 2s
+show yel 2s
+hide yel 4s
+show grn 4s
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

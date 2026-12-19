@@ -1,0 +1,13 @@
+reel 640x360 10s bg=#0e1726 poster=6 sub=dark,words
+rect editor 68,43 504x196 r=14 fill=#18263d stroke=#344661 width=1
+circle dot 91,65 4 fill=#77e6c3
+text language 105,70 "PYTHON" size=13 weight=700 fill=#a6b9d3
+line divider 68,85 572,85 stroke=#344661 width=1
+code script 94,121 "numbers = [2, 4, 6]\ntotal = sum(numbers)\nprint(total)" size=22 fill=#edf4ff
+type script 0.3s..3.7s cursor
+rect result 68,254 504x50 r=10 fill=#21413f
+text label 91,285 "OUTPUT" size=13 weight=700 fill=#a9d8ce
+text value 174,287 "12" size=26 font=mono fill=#77e6c3
+fade result,label,value 3.9s..4.2s 0..1
+sfx 3.9s click vol=0.2
+say 4.2s "Python adds two, four, and six, then prints the total: twelve."

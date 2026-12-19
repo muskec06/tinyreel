@@ -1,0 +1,8 @@
+reel 640x360 7s bg=#0e1726 poster=4
+text title 320,94 "What is freshwater used for?" size=29 weight=700 anchor=middle fill=#ffffff
+rect track 70,148 500x42 r=8 fill=#294057
+rect farming 70,148 350x42 r=8 fill=#48dbc1
+scale farming 0.7s..3.7s 0..1 axis=x origin=70,169 ease=out
+text label 320,237 "70% goes to farming" size=28 weight=700 anchor=middle fill=#48dbc1
+fade label 3.5s..4s 0..1
+say 0.7s "Farming accounts for about seventy percent of global freshwater withdrawals."

@@ -1,0 +1,35 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,50 "One request, three stops" size=20 anchor=middle fill=#e2e8f0
+icon user 100,160 user size=56 stroke=#7dd3fc
+icon server 320,160 server size=56 stroke=#7dd3fc
+icon database 540,160 database size=56 stroke=#7dd3fc
+text l1 100,235 "User" size=16 anchor=middle fill=#cbd5e1
+text l2 320,235 "Server" size=16 anchor=middle fill=#cbd5e1
+text l3 540,235 "Database" size=16 anchor=middle fill=#cbd5e1
+line a1 150,160 265,160 stroke=#334155 width=2
+line a2 375,160 490,160 stroke=#334155 width=2
+draw a1 0.5s..1s
+draw a2 0.8s..1.3s
+circle p1 100,160 7 fill=#fde68a
+show p1 1.2s
+move p1 1.2s..2.4s from=0,0 to=220,0 ease=inout
+hide p1 2.4s
+circle p2 320,160 7 fill=#fde68a
+show p2 2.4s
+move p2 2.4s..3.6s from=0,0 to=220,0 ease=inout
+hide p2 3.6s
+pulse database 3.6s..4.6s period=0.5 min=0.4
+circle p3 540,160 7 fill=#fde68a
+show p3 4.6s
+move p3 4.6s..5.8s from=0,0 to=-220,0 ease=inout
+hide p3 5.8s
+circle p4 320,160 7 fill=#fde68a
+show p4 5.8s
+move p4 5.8s..7s from=0,0 to=-220,0 ease=inout
+hide p4 7s
+say 0.5s "Your request leaves the user."
+say +0.3s "The server receives it."
+say 3.6s "The database looks up the answer."
+say +0.3s "The answer travels back to the user."
+```

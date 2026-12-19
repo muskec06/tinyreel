@@ -1,0 +1,18 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3 sub=words
+rect btn 240,150 160x50 r=25 fill=#3b82f6
+text label 320,182 "Log in" size=18 anchor=middle fill=#ffffff
+circle ripple 320,175 60 fill=#7dd3fc op=0.5
+rect toast 200,250 240x44 r=22 fill=#1d2b4a
+text toastmsg 320,278 "Welcome back" size=18 anchor=middle fill=#ffffff
+
+color btn 0.8s..1.2s #3b82f6>#22c55e
+scale ripple 1s..1.8s 0..1 ease=out
+fade ripple 1s..1.8s 0.5..0
+fade toast 2.6s..3.2s
+move toast 2.6s..3.2s from=0,20 ease=out
+fade toastmsg 2.6s..3.2s
+
+say 0.5s "Tap log in."
+say +0.3s "Welcome back."
+```

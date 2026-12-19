@@ -1,0 +1,12 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+text title 320,90 "Where our water goes" size=22 anchor=middle fill=#dbe7ff
+rect track 110,150 420x40 r=20 fill=#1d2b4a
+rect fill 110,150 294x40 r=20 fill=#3fb6a8
+scale fill 0.5s..2.5s 0..1 axis=x origin=110,170 ease=out
+text pct 320,215 "70%" size=34 anchor=middle fill=#ffffff
+fade pct 2s..2.5s
+text lbl 320,250 "of fresh water goes to farming" size=16 anchor=middle fill=#9fb3d1
+fade lbl 2.5s..3s
+say 0.5s "About seventy percent of the world's fresh water is used for farming."
+```

@@ -1,0 +1,11 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+text title 320,52 "Monthly Results" size=26 anchor=middle fill=#e6edf7
+chart chart 80,90 480x180 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#4f8cff stroke=#2a4d8f width=2
+move title 0s..0.6s from=0,20
+fade title 0s..0.5s
+fade chart 0.2s..0.8s
+scale chart-1,chart-2,chart-3,chart-4 0.8s..1.3s 0..1 axis=y ease=out stagger=0.5
+color chart-4 2.8s #4f8cff>#ffd166
+say 0.6s "Monthly results."
+say 2.9s "April is the best month, with twenty-four."
+sfx 2.8s chime

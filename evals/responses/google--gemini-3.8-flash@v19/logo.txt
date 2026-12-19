@@ -1,0 +1,30 @@
+```reel
+reel 640x360 6s bg=#0b0f19 poster=3
+
+# Background ambiance
+circle glow 240,180 80 fill=#38bdf8 op=0.08
+fade glow 0.8s..2.2s
+
+# Audio
+tone 0.5s D4 0.4 wave=sine vol=0.3
+tone 1.0s A4 0.4 wave=sine vol=0.3
+sfx 1.8s whoosh vol=0.5
+sfx 2.5s chime vol=0.7
+
+# Circle logo mark
+circle ring 240,180 38 fill=none stroke=#38bdf8 width=4 cap=round
+draw ring 0.5s..1.8s ease=inout
+
+circle dot 240,180 10 fill=#818cf8
+fade dot 1.3s..1.9s
+scale dot 1.3s..1.9s 0..1 ease=back
+
+# Brand typography
+text brand 298,196 "Nova" size=54 weight=700 fill=#ffffff anchor=start
+move brand 1.8s..2.7s from=-60,0 ease=out
+fade brand 1.8s..2.3s
+
+text tag 301,220 "INNOVATION LAB" size=10 weight=600 fill=#94a3b8 anchor=start
+fade tag 2.5s..3.2s
+move tag 2.5s..3.2s from=0,8 ease=out
+```

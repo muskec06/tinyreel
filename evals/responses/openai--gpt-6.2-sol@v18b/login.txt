@@ -1,0 +1,27 @@
+reel 640x360 5s bg=#0e1726 poster=3
+rect card 160,48 320x242 r=22 fill=#19263b stroke=#30415c width=1
+text title 320,104 "Sign in" size=30 weight=700 anchor=middle fill=#ffffff
+text hint 320,133 "Access your account" size=16 anchor=middle fill=#aabbd3
+rect login 220,158 200x54 r=27 fill=#635bff
+circle ripple 320,185 26 fill=none stroke=#b8b4ff width=3
+text label 320,192 "Log in" size=19 weight=700 anchor=middle fill=#ffffff
+circle tap 320,185 8 fill=#ffffff
+rect toast 218,231 204x43 r=12 fill=#133b34 stroke=#256653 width=1
+icon tick 243,252 check size=19 stroke=#68e6ac
+text welcome 264,258 "Welcome back" size=17 weight=700 fill=#ecfff5
+fade card 0s..0.35s 0..1
+fade title,hint,login,label 0.15s..0.5s 0..1
+fade tap 1.05s..1.22s 0..0.9
+move tap 1.05s..1.35s from=37,52 to=0,0 ease=out
+fade tap 1.35s..1.48s 0.9..0
+sfx 1.35s click vol=0.45
+color login 1.35s..1.5s #635bff>#4e46df
+color login 1.5s..1.67s #4e46df>#635bff
+scale ripple 1.35s..1.98s 0..2.4 ease=out
+show ripple 1.35s
+fade ripple 1.36s..1.98s 0.85..0
+fade toast,tick,welcome 2s..2.32s 0..1
+move toast 2s..2.32s from=0,12 ease=out
+move tick 2s..2.32s from=0,12 ease=out
+move welcome 2s..2.32s from=0,12 ease=out
+sfx 2.18s chime vol=0.4

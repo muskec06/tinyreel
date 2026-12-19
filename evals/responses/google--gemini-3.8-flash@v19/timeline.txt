@@ -1,0 +1,54 @@
+```reel
+reel 640x360 7s bg=#0b1120 poster=5
+
+text title 320,55 "Milestones" size=22 weight=700 fill=#f8fafc anchor=middle
+text subtitle 320,82 "From launch to global expansion" size=13 fill=#64748b anchor=middle
+
+line base 120,170 520,170 stroke=#1e293b width=4 cap=round
+line seg1 150,170 320,170 stroke=#38bdf8 width=4 cap=round
+line seg2 320,170 490,170 stroke=#38bdf8 width=4 cap=round
+
+circle dot1_ring 150,170 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot1 150,170 7 fill=#38bdf8
+text yr1 150,132 "2020" size=16 weight=700 fill=#38bdf8 anchor=middle
+text lbl1 150,212 "Launch" size=16 weight=600 fill=#f1f5f9 anchor=middle
+text desc1 150,232 "First release" size=12 fill=#64748b anchor=middle
+
+circle dot2_ring 320,170 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot2 320,170 7 fill=#38bdf8
+text yr2 320,132 "2022" size=16 weight=700 fill=#38bdf8 anchor=middle
+text lbl2 320,212 "Scale" size=16 weight=600 fill=#f1f5f9 anchor=middle
+text desc2 320,232 "1M users" size=12 fill=#64748b anchor=middle
+
+circle dot3_ring 490,170 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot3 490,170 7 fill=#38bdf8
+text yr3 490,132 "2024" size=16 weight=700 fill=#38bdf8 anchor=middle
+text lbl3 490,212 "Global" size=16 weight=600 fill=#f1f5f9 anchor=middle
+text desc3 490,232 "50+ countries" size=12 fill=#64748b anchor=middle
+
+fade title,subtitle,base 0.1s..0.5s
+move title,subtitle 0.1s..0.5s from=0,-10
+
+scale dot1_ring,dot1 0.7s..1s 0..1 ease=back
+fade yr1,lbl1,desc1 0.8s..1.1s
+move yr1,lbl1,desc1 0.8s..1.1s from=0,10
+sfx 0.7s pop
+say 0.7s "In 2020, we launched our first release."
+
+draw seg1 1.7s..2.5s ease=inout
+
+scale dot2_ring,dot2 2.6s..2.9s 0..1 ease=back
+fade yr2,lbl2,desc2 2.7s..3s
+move yr2,lbl2,desc2 2.7s..3s from=0,10
+sfx 2.6s pop
+say 2.6s "By 2022, we scaled to one million users."
+
+draw seg2 3.6s..4.4s ease=inout
+
+scale dot3_ring,dot3 4.5s..4.8s 0..1 ease=back
+fade yr3,lbl3,desc3 4.6s..4.9s
+move yr3,lbl3,desc3 4.6s..4.9s from=0,10
+sfx 4.5s pop
+sfx 5s chime
+say 4.5s "And in 2024, we expanded worldwide."
+```

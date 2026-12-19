@@ -1,0 +1,9 @@
+reel 640x360 5s bg=#0e1726 poster=3
+text status 320,130 "Uploading 0%" size=28 anchor=middle fill=#e6edf7
+line track 40,180 600,180 stroke=#1d2b4a width=10 cap=round
+line fill 40,180 600,180 stroke=#4f8cff width=10 cap=round
+fade status 0s..0.4s
+fade track 0s..0.4s
+fade fill 0s..0.4s
+count status 0s..5s 0..100 ease=linear
+draw fill 0s..5s ease=linear

@@ -1,0 +1,27 @@
+```reel
+reel 640x360 8s bg=#0f172a poster=4 sub=words
+
+rect win 140,48 360x240 r=10 fill=#1e293b stroke=#334155 width=1
+circle c1 160,65 4 fill=#ef4444
+circle c2 173,65 4 fill=#f59e0b
+circle c3 186,65 4 fill=#10b981
+text title 320,66 "main.py" size=11 anchor=middle fill=#94a3b8 font=mono
+line div 140,78 500,78 stroke=#334155 width=1
+
+code pycode 160,102 "text = \"python\"\nshout = text.upper()\nprint(f\"{shout}!\")" fill=#e2e8f0 size=13
+
+rect term 156,188 328x76 r=6 fill=#0b1120 stroke=#334155 width=1
+text term_lbl 172,208 "OUTPUT" size=10 fill=#64748b font=mono weight=bold
+text term_out 172,238 "PYTHON!" size=18 fill=#38bdf8 font=mono weight=bold
+
+fade win,c1,c2,c3,title,div 0s..0.3s
+move win,c1,c2,c3,title,div 0s..0.4s from=0,16 ease=out
+
+type pycode 0.5s..3.2s cursor
+
+fade term,term_lbl,term_out 3.4s..3.7s
+move term,term_lbl,term_out 3.4s..3.7s from=0,10 ease=out
+sfx 3.4s success
+
+say 3.6s "This code converts the string to uppercase, and prints: PYTHON!"
+```

@@ -1,0 +1,22 @@
+```reel
+reel 640x360 5s bg=#0f172a poster=2 sub=words
+
+# Weather card
+rect card 170,75 300x180 r=20 fill=#1e293b stroke=#334155 width=2
+text header 320,110 "TODAY" size=12 weight=bold fill=#64748b anchor=middle
+icon cloud 245,160 cloud size=52 stroke=#38bdf8 width=2.5
+text temp 305,174 "18°C" size=44 weight=bold fill=#f8fafc anchor=start
+text cond 320,220 "Mild & Overcast" size=14 fill=#94a3b8 anchor=middle
+
+# Entrance & animations
+fade card,header,cloud,temp,cond 0s..0.6s
+move card,header,cloud,temp,cond 0s..0.7s from=0,30 ease=back
+scale card 0s..0.7s 0.9..1 ease=back
+
+# Floating cloud effect
+move cloud 1.2s..4.2s from=0,0 to=6,-4 swing=2 ease=inout
+
+# Sound & Voice
+sfx 0.1s pop vol=0.4
+say 0.8s "Mild and cloudy today."
+```

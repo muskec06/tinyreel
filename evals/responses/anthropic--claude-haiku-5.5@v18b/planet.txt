@@ -1,0 +1,12 @@
+```
+reel 640x360 8s bg=#0e1726 audio=music
+circle orbit 320,180 120 fill=none stroke=#2a3c5c width=2 dash=4,6
+rect arm 200,179 240x2 fill=#0e1726
+spin arm 0s..8s 360 ease=linear
+circle sun 320,180 40 fill=#f5b942
+circle planet 440,180 12 fill=#4fc3f7 in=arm
+fade orbit 0s..0.6s
+fade sun 0s..0.6s
+fade planet 0s..0.6s
+notes 0s C5,E5,G5,-,A5,G5,E5,-,C5,D5,E5,-,G5,E5,D5,C5 0.5 wave=tri vol=0.3
+```

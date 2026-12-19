@@ -1,0 +1,47 @@
+```reel
+reel 640x360 6s bg=#0a0f1d poster=3 sub=words
+
+rect card 190,65 260x225 r=16 fill=#111c33 stroke=#1e2f56 width=1.5
+circle avatar 320,105 22 fill=#1a294b
+icon user_ico 320,105 user size=22 stroke=#60a5fa
+text title 320,146 "Account Login" size=14 weight=bold fill=#e2e8f0 anchor=middle
+
+rect input 210,162 220x34 r=8 fill=#0b1325 stroke=#1b2a4c width=1
+text email 225,183 "alex@company.com" size=12 fill=#94a3b8 anchor=start
+
+rect btn 210,212 220x40 r=8 fill=#2563eb
+text btn_txt 320,237 "Log In" size=14 weight=bold fill=#ffffff anchor=middle
+
+circle ripple 320,232 6 fill=#ffffff op=0
+circle touch 320,232 20 fill=#ffffff op=0
+
+rect toast 200,18 240x42 r=21 fill=#0c241a stroke=#10b981 width=1.5 op=0
+icon toast_ico 222,39 check size=18 stroke=#34d399 op=0
+text toast_txt 240,44 "Welcome back, Alex!" size=13 weight=bold fill=#ecfdf5 anchor=start op=0
+
+fade card,avatar,user_ico,title,input,email,btn,btn_txt 0s..0.6s
+move card,avatar,user_ico,title,input,email,btn,btn_txt 0s..0.6s from=0,20 ease=out
+
+say 0.5s "Tap to authenticate your session."
+
+fade touch 1.7s..1.95s 0..0.3
+scale touch 1.7s..1.95s 1.4..1 ease=out
+fade touch 1.95s..2.15s 0
+
+sfx 2.0s click
+scale btn 2.0s..2.12s 0.96 ease=out
+scale btn 2.12s..2.28s 1 ease=back
+
+fade ripple 2.0s..2.1s 0..0.4
+scale ripple 2.0s..2.65s 1..10 ease=out
+fade ripple 2.25s..2.65s 0
+
+color btn 2.0s..2.4s #2563eb>#059669
+words btn_txt 2.1s..2.4s "Authenticating...,Verified"
+
+sfx 2.8s success
+fade toast,toast_ico,toast_txt 2.8s..3.1s 0..1
+move toast,toast_ico,toast_txt 2.8s..3.2s from=0,-30 ease=back
+
+say +0.3s "Welcome back!"
+```

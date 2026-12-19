@@ -1,0 +1,23 @@
+reel 640x360 6s bg=#0e1726 poster=4
+text title 320,86 "Timeline" size=36 weight=700 anchor=middle fill=#f4f7ff
+line track 128,185 512,185 stroke=#405473 width=3 cap=round
+circle dot20 128,185 8 fill=#60e4d0
+circle dot22 320,185 8 fill=#60e4d0
+circle dot24 512,185 8 fill=#60e4d0
+text year20 128,158 "2020" size=24 weight=700 anchor=middle fill=#f4f7ff
+text year22 320,158 "2022" size=24 weight=700 anchor=middle fill=#f4f7ff
+text year24 512,158 "2024" size=24 weight=700 anchor=middle fill=#f4f7ff
+text label20 128,228 "Start" size=18 anchor=middle fill=#b7c7df
+text label22 320,228 "Midpoint" size=18 anchor=middle fill=#b7c7df
+text label24 512,228 "End" size=18 anchor=middle fill=#b7c7df
+fade title 0s..0.4s
+draw track 0.2s..0.8s
+scale dot20 0.9s..1.2s 0..1 ease=back
+fade year20,label20 0.9s..1.2s
+scale dot22 1.9s..2.2s 0..1 ease=back
+fade year22,label22 1.9s..2.2s
+scale dot24 2.9s..3.2s 0..1 ease=back
+fade year24,label24 2.9s..3.2s
+sfx 0.9s pop vol=0.25
+sfx 1.9s pop vol=0.25
+sfx 2.9s pop vol=0.25

@@ -1,0 +1,32 @@
+```reel
+reel 640x360 8s bg=#0d1117 poster=4 sub=words
+
+# Editor window
+rect win 110,35 420x210 r=10 fill=#161b22 stroke=#30363d width=1.5
+circle dot1 130,52 4 fill=#ff5f56
+circle dot2 142,52 4 fill=#ffbd2e
+circle dot3 154,52 4 fill=#27c93f
+text title 320,52 "main.py" size=11 fill=#8b949e anchor=middle font=mono
+
+# Code content (3 lines)
+code pycode 130,85 "nums = [1, 2, 3]\ndoubled = [x * 2 for x in nums]\nprint(doubled)" size=14 fill=#e6edf3
+
+# Terminal output panel
+rect term 110,210 420x70 r=8 fill=#0d1117 stroke=#30363d width=1.5
+text term_lbl 130,228 "OUTPUT" size=10 fill=#8b949e font=mono weight=bold
+text out 130,256 "[2, 4, 6]" size=16 fill=#58a6ff font=mono weight=bold
+
+# Animation
+fade win,dot1,dot2,dot3,title 0s..0.4s
+move win,dot1,dot2,dot3,title 0s..0.5s from=0,20 ease=out
+
+type pycode 0.6s..3.2s cursor
+
+fade term,term_lbl 3.4s..3.7s
+move term,term_lbl 3.4s..3.7s from=0,10 ease=out
+scale out 3.8s..4.1s 0..1 ease=back
+sfx 3.8s pop
+
+# Voice explanation
+say 3.9s "This list comprehension doubles each item, outputting two, four, six."
+```

@@ -1,0 +1,38 @@
+```tinyreel
+reel 640x360 4s bg=#0a0f1d audio=music poster=2.8
+
+# Ascending melody notes
+circle dot1 230,175 10 fill=#38bdf8
+circle dot2 290,150 12 fill=#60a5fa
+circle dot3 350,125 14 fill=#818cf8
+circle dot4 410,100 16 fill=#a78bfa
+
+scale dot1 0.35s..0.65s 0..1 ease=back
+scale dot2 0.70s..1.00s 0..1 ease=back
+scale dot3 1.05s..1.35s 0..1 ease=back
+scale dot4 1.40s..1.70s 0..1 ease=back
+fade dot1,dot2,dot3,dot4 1.8s..2.1s 1..0
+
+# Climax badge & checkmark
+circle ring 320,150 54 stroke=#34d399 width=2 fill=none
+circle badge 320,150 50 fill=#064e3b stroke=#10b981 width=4
+path check "M295 151 L313 169 L349 133" stroke=#4ade80 width=8 cap=round fill=none
+text done 320,238 "Complete!" size=22 weight=700 anchor=middle fill=#f8fafc
+
+scale ring 1.95s..2.7s 1..1.5 ease=out
+fade ring 1.95s..2.7s 0.8..0
+
+scale badge 1.9s..2.3s 0..1 ease=back
+fade badge 1.9s..2.1s 0..1
+
+show check 2.1s
+draw check 2.1s..2.7s ease=out
+
+fade done 2.3s..2.7s 0..1
+move done 2.3s..2.7s from=0,12
+
+# Audio
+notes 0.35s C4,E4,G4,B4 0.35 wave=bell
+tone 1.9s C5+E5 1.0 wave=bell
+sfx 2.1s success
+```

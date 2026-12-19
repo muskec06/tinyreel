@@ -1,0 +1,9 @@
+reel 640x360 9s bg=#0e1726 poster=5 sub=dark,words
+rect panel 72,52 496x192 r=16 fill=#1d2b4a
+text label 100,87 "PYTHON" size=16 weight=700 fill=#93b5ff
+code script 100,128 "apples = 3\noranges = 2\nprint(apples + oranges)" size=24 fill=#ffffff
+type script 0.5s..3.5s cursor
+rect output 72,258 496x50 r=12 fill=#133b38
+text result 100,290 "Output: 5" size=22 font=mono fill=#a7f3d0 in=output
+fade output 3.6s..4s
+say 4s "It prints five, the sum of three apples and two oranges."

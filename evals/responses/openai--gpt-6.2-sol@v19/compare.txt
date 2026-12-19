@@ -1,0 +1,16 @@
+reel 640x360 9s bg=#0e1726 poster=5
+text title 320,62 "Which plan fits best?" size=30 weight=700 anchor=middle fill=#f5f8ff
+rect a 40,105 268x176 r=16 fill=#1d2b42 stroke=#536781 width=2
+rect b 332,105 268x176 r=16 fill=#153937 stroke=#31877b width=2
+rect highlight 332,105 268x176 r=16 fill=none stroke=#64f5d4 width=4
+text at 174,158 "Plan A" size=29 weight=700 anchor=middle fill=#f5f8ff
+text bt 466,158 "Plan B" size=29 weight=700 anchor=middle fill=#f5f8ff
+text a1 174,203 "Lower upfront cost" size=17 anchor=middle fill=#d8e3f2
+text a2 174,235 "More manual work" size=17 anchor=middle fill=#afc0d6
+text b1 466,203 "Higher upfront cost" size=17 anchor=middle fill=#e0fff7
+text b2 466,235 "Less manual work" size=17 anchor=middle fill=#b5edde
+fade a,b,at,bt,a1,a2,b1,b2 0s..0.5s 0..1
+fade highlight 3.3s..3.6s 0..1
+pulse highlight 3.6s..9s period=1.3 min=0.3
+say 0.6s "Plan A costs less upfront."
+say 3.6s "Choose Plan B if this is a recurring task. It saves time by cutting manual work."

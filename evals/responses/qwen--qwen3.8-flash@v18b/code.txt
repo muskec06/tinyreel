@@ -1,0 +1,31 @@
+reel 640x360 12s bg=#0e1726 poster=3
+
+rect panel 40,40 560x240 r=12 fill=#101826 stroke=#27354f width=2
+text title 70,62 "Python" size=16 fill=#8ea2c0 anchor=start
+
+code l1 70,95 "print('Hello')" size=16 fill=#7ee787
+code l2 70,128 "name = 'Ada'" size=16 fill=#7ee787
+code l3 70,161 "print('Hi', name)" size=16 fill=#7ee787
+
+text out_label 70,200 "Output" size=14 fill=#8ea2c0 anchor=start
+text out1 150,200 "Hello" size=14 fill=#e6edf3 anchor=start
+text out2 150,225 "Hi Ada" size=14 fill=#e6edf3 anchor=start
+
+move panel 0s..0.8s from=0,30 ease=out
+fade panel 0s..0.5s
+fade title 0s..0.5s
+
+type l1 0.6s..1.8s cursor
+type l2 2.0s..3.2s cursor
+type l3 3.4s..4.8s cursor
+
+hide out_label 0s
+hide out1 0s
+hide out2 0s
+
+say 5.2s "This code prints Hello."
+show out_label 5.6s
+show out1 6.2s
+
+say +0.3s "Then it prints Hi Ada."
+show out2 8.2s

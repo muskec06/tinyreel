@@ -1,0 +1,10 @@
+reel 640x360 4s bg=#0e1726 poster=4 audio=music
+circle disc 320,180 74 fill=#10203a stroke=#22c55e width=4
+path check "M275 182 L307 216 L371 138" stroke=#22c55e width=10 cap=round join=round
+scale disc 0s..0.6s 0..1 ease=back
+fade disc 0s..0.4s
+notes 0s C4,D4,E4,F4,G4,A4,B4,C5,D5,E5 0.2 wave=bell vol=0.8
+hide check 0s
+show check 2s
+draw check 2s..3.8s ease=inout
+sfx 3.8s success vol=0.7

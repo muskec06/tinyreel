@@ -1,0 +1,19 @@
+reel 640x360 8s bg=#0e1726 poster=3
+rect card1 40,110 160x140 r=16 fill=#16223a stroke=#2b3f66 width=2
+text num1 120,165 "1" size=42 anchor=middle fill=#8ab4ff in=card1
+text sub1 120,205 "Create account" size=14 anchor=middle fill=#cdd8ff in=card1
+rect card2 240,110 160x140 r=16 fill=#16223a stroke=#2b3f66 width=2
+text num2 320,165 "2" size=42 anchor=middle fill=#8ab4ff in=card2
+text sub2 320,205 "Set preferences" size=14 anchor=middle fill=#cdd8ff in=card2
+rect card3 440,110 160x140 r=16 fill=#16223a stroke=#2b3f66 width=2
+text num3 520,165 "3" size=42 anchor=middle fill=#8ab4ff in=card3
+text sub3 520,205 "Invite team" size=14 anchor=middle fill=#cdd8ff in=card3
+move card1 0s..0.7s from=0,30 ease=out
+fade card1 0s..0.5s
+sfx 0.1s pop vol=0.45
+move card2 1.2s..1.9s from=0,30 ease=out
+fade card2 1.2s..1.7s
+sfx 1.3s pop vol=0.45
+move card3 2.4s..3.1s from=0,30 ease=out
+fade card3 2.4s..2.9s
+sfx 2.5s pop vol=0.45

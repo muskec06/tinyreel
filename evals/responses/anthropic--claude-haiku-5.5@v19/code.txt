@@ -1,0 +1,13 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=words
+rect editor 40,60 560x150 r=8 fill=#1d2b4a
+code src 60,100 "x = 3\ny = 4\nprint(x + y)" size=20 fill=#e6edf3 font=mono in=editor
+type src 0.5s..3.5s cursor
+text label 60,240 "Output:" size=16 fill=#8b98a9
+text out 150,240 "7" size=24 weight=bold fill=#7ee787
+fade label 4.5s..5s
+fade out 4.5s..5s
+say 4s "These three lines set x to 3 and y to 4."
+say +0.3s "Then print adds them together and shows the result."
+say +0.3s "So the program prints 7."
+```

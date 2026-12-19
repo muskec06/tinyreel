@@ -1,0 +1,6 @@
+```
+reel 640x360 4s bg=#0e1726
+notes 0s C4,E4,G4,C5,-,-,-,C5 0.5
+path tick "M270 185 L305 220 L370 150" stroke=#7CFFB2 width=14 cap=round
+draw tick 2.8s..3.8s
+```

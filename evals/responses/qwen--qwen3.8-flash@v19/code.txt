@@ -1,0 +1,12 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+rect card 30,40 580x200 r=12 fill=#1d2b4a stroke=#2b3d66 width=2
+text title 50,60 "Python" size=18 anchor=start fill=#89b4fa in=card
+code l1 50,90 "print('Hello')" size=20 fill=#e6edf3 in=card
+code l2 50,120 "x = 2 + 2" size=20 fill=#e6edf3 in=card
+code l3 50,150 "print(x)" size=20 fill=#e6edf3 in=card
+move card 0s..0.8s from=0,30
+fade card 0s..0.5s
+type l1 0.7s..1.5s cursor
+type l2 1.7s..2.5s cursor
+type l3 2.7s..3.5s cursor
+say 3.7s "This code prints Hello, then four."

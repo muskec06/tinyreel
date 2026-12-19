@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-143/01-repeats-in-guide](steps/phase-143/01-repeats-in-guide.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-143/02-phase143-gate](steps/phase-143/02-phase143-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142
 
 ## Phases
@@ -165,7 +165,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-repeats-in-guide](steps/phase-143/01-repeats-in-guide.md) | pending | |
+| [01-repeats-in-guide](steps/phase-143/01-repeats-in-guide.md) | done | HASH |
 | [02-phase143-gate](steps/phase-143/02-phase143-gate.md) | pending | |
 
 ## Tried and rejected
@@ -178,6 +178,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-143/01-repeats-in-guide — done (HASH)
+- What exists: guide v19 (1,299 tokens) names `repeat=3`, `swing=4`, `steps=6 every=1s`, paid for by trims (icon names, join=, voice=, wave= on tone/notes, stack ids). Test asserts the three keys. D-124.
+- Eval: v19 70/80 clean; v18b (v18 again) 69, v18 72 → kept by D-119's rule. 8 answers use the keys, 7 clean. Spend $0.78, total $18.36. bench/EVAL.md, warning counts, README numbers updated; evals/NOTES.md v19.
+- Next step will use: phase-143/02 gate (0.144.0). Left: none.
+
 ### phase-142/02-phase142-gate — done (3640236)
 - What exists: report docs/reports/2026-12-19-phase-142.md, 0.143.0, phase-143 step files (repeats in the guide, measured; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, tools/eval.mjs --live (tag v19, cap $4), D-119's keep rule (≥ 68/80). Left: none.
@@ -186,7 +191,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `steps=n [every=T]` on move/spin: n changes that add up, cycle k at t0 + k·T (T ≥ span, default the span), holds between and after; stepKf in src/compile.js; scale/fade, every= alone, every < span and mixing with repeat=/swing= are errors naming the line. Test; LANGUAGE `### repeat` + `steps` still. D-123.
 - pendulum-clock: `spin sec 13.3s..13.45s 6 steps=7 every=1s` ticks with the pendulum (was a sweep); 1,023 tokens. Other scenes byte-identical; stills 29 match. Bench 15,347 vs 94,880 (6.2×).
 - Next step will use: phase-142/02 gate (0.143.0). Open: repeat/swing/steps are not in the guide (1,299 tokens); an eval could show whether models find them from LANGUAGE.md. Left: none.
-
-### phase-141/02-phase141-gate — done (870daa7)
-- What exists: report docs/reports/2026-12-19-phase-141.md, 0.142.0, phase-142 step files (steps that add up; gate).
-- Next step will use: repeatKf and motionCss in src/compile.js, LANGUAGE `### repeat`, examples/pendulum-clock.reel. Left: none.

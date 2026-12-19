@@ -1,0 +1,90 @@
+```
+reel 640x360 7s bg=#0e1726 poster=1
+
+# Traffic light structure
+rect pole 216,255 12x50 fill=#334155 r=2
+line base 192,305 252,305 stroke=#334155 width=4 cap=round
+rect housing 175,30 94x225 r=22 fill=#1e293b stroke=#0f172a width=4
+
+# Visors
+path hood_r "M200 67 A22 22 0 0 1 244 67" stroke=#0f172a width=4 fill=none cap=round
+path hood_y "M200 137 A22 22 0 0 1 244 137" stroke=#0f172a width=4 fill=none cap=round
+path hood_g "M200 207 A22 22 0 0 1 244 207" stroke=#0f172a width=4 fill=none cap=round
+
+# Off lamps
+circle lamp_r_off 222,72 24 fill=#3b1414 stroke=#1f2937 width=2
+circle lamp_y_off 222,142 24 fill=#3a2e10 stroke=#1f2937 width=2
+circle lamp_g_off 222,212 24 fill=#103322 stroke=#1f2937 width=2
+
+# Glows
+circle glow_r 222,72 38 fill=#ef4444 op=0.35
+circle glow_y 222,142 38 fill=#facc15 op=0.35
+circle glow_g 222,212 38 fill=#22c55e op=0.35
+
+# Lit lamps
+circle lamp_r_on 222,72 24 fill=#ef4444 stroke=#fca5a5 width=2
+circle lamp_y_on 222,142 24 fill=#facc15 stroke=#fef08a width=2
+circle lamp_g_on 222,212 24 fill=#22c55e stroke=#86efac width=2
+
+# Glass highlights
+circle hl_r 216,66 6 fill=#ffffff op=0.35
+circle hl_y 216,136 6 fill=#ffffff op=0.35
+circle hl_g 216,206 6 fill=#ffffff op=0.35
+
+# Status cards (idle)
+rect card_r 340,50 240x54 r=12 fill=#1e293b stroke=#334155 width=2
+circle dot_r 368,77 9 fill=#451212
+text lbl_r 392,83 "RED · STOP" size=17 weight=bold fill=#64748b anchor=start
+
+rect card_y 340,120 240x54 r=12 fill=#1e293b stroke=#334155 width=2
+circle dot_y 368,147 9 fill=#42320e
+text lbl_y 392,153 "YELLOW · WAIT" size=17 weight=bold fill=#64748b anchor=start
+
+rect card_g 340,190 240x54 r=12 fill=#1e293b stroke=#334155 width=2
+circle dot_g 368,217 9 fill=#0f3822
+text lbl_g 392,223 "GREEN · GO" size=17 weight=bold fill=#64748b anchor=start
+
+# Status cards (active overlays)
+rect active_r 340,50 240x54 r=12 fill=#ef4444 op=0.12 stroke=#ef4444 width=2
+circle dot_r_lit 368,77 9 fill=#ef4444
+text lbl_r_lit 392,83 "RED · STOP" size=17 weight=bold fill=#ef4444 anchor=start
+
+rect active_y 340,120 240x54 r=12 fill=#facc15 op=0.12 stroke=#facc15 width=2
+circle dot_y_lit 368,147 9 fill=#facc15
+text lbl_y_lit 392,153 "YELLOW · WAIT" size=17 weight=bold fill=#facc15 anchor=start
+
+rect active_g 340,190 240x54 r=12 fill=#22c55e op=0.12 stroke=#22c55e width=2
+circle dot_g_lit 368,217 9 fill=#22c55e
+text lbl_g_lit 392,223 "GREEN · GO" size=17 weight=bold fill=#22c55e anchor=start
+
+# Entrance
+move housing,pole,base 0s..0.4s from=0,20
+fade housing,pole,base 0s..0.4s
+move card_r,card_y,card_g 0s..0.4s from=20,0
+fade card_r,card_y,card_g 0s..0.4s
+
+# Red light state (0.5s - 2.5s)
+hide glow_r,lamp_r_on,hl_r,active_r,dot_r_lit,lbl_r_lit 0s
+show glow_r,lamp_r_on,hl_r,active_r,dot_r_lit,lbl_r_lit 0.5s
+hide glow_r,lamp_r_on,hl_r,active_r,dot_r_lit,lbl_r_lit 2.5s
+
+# Yellow light state (2.5s - 4.5s)
+hide glow_y,lamp_y_on,hl_y,active_y,dot_y_lit,lbl_y_lit 0s
+show glow_y,lamp_y_on,hl_y,active_y,dot_y_lit,lbl_y_lit 2.5s
+hide glow_y,lamp_y_on,hl_y,active_y,dot_y_lit,lbl_y_lit 4.5s
+
+# Green light state (4.5s - 6.5s)
+hide glow_g,lamp_g_on,hl_g,active_g,dot_g_lit,lbl_g_lit 0s
+show glow_g,lamp_g_on,hl_g,active_g,dot_g_lit,lbl_g_lit 4.5s
+hide glow_g,lamp_g_on,hl_g,active_g,dot_g_lit,lbl_g_lit 6.5s
+
+# Audio & narration
+sfx 0.5s click
+say 0.5s "Red light: stop."
+
+sfx 2.5s click
+say 2.5s "Yellow light: wait."
+
+sfx 4.5s click
+say 4.5s "Green light: go!"
+```

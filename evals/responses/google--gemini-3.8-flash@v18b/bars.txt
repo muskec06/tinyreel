@@ -1,0 +1,39 @@
+```reel
+reel 640x360 6s bg=#0b1120 poster=3 audio=music
+
+# Container card
+rect card 100,45 440x250 r=16 fill=#111c33 stroke=#1e293b width=1
+fade card 0s..0.5s
+move card 0s..0.5s from=0,20 ease=out
+
+# Header
+text title 320,80 "Monthly Performance" size=16 weight=bold anchor=middle fill=#94a3b8
+fade title 0.2s..0.6s
+
+# Chart and bars
+chart sales 150,110 340x140 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+# Sequential bar growth
+scale sales-1 0.5s..1.0s 0..1 axis=y ease=out
+sfx 0.5s pop vol=0.4
+
+scale sales-2 0.9s..1.4s 0..1 axis=y ease=out
+sfx 0.9s pop vol=0.4
+
+scale sales-3 1.3s..1.8s 0..1 axis=y ease=out
+sfx 1.3s pop vol=0.4
+
+scale sales-4 1.7s..2.2s 0..1 axis=y ease=out
+sfx 1.7s pop vol=0.5
+
+# Highlight April as the winner
+color sales-4 2.5s..2.9s #38bdf8>#10b981
+rect badge 425,90 68x22 r=11 fill=#10b981
+text badge_t 459,105 "BEST: 24" size=10 weight=bold anchor=middle fill=#042f2e
+scale badge,badge_t 2.6s..2.9s 0..1 ease=back
+sfx 2.6s chime vol=0.6
+
+# Narration
+say 0.4s "Looking at the numbers across all four months..."
+say +0.3s "April easily takes the top spot with twenty-four!"
+```

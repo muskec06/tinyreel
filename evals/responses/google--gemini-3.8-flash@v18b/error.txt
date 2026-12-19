@@ -1,0 +1,31 @@
+```reel
+reel 640x360 4.5s bg=#0b111e poster=2 sub=words
+
+rect card 180,75 280x180 r=16 fill=#141e33 stroke=#22324e width=1.5
+icon lk 320,115 lock size=28 stroke=#94a3b8 width=2 in=card
+rect input 205,140 230x42 r=8 fill=#0b1220 stroke=#334155 width=2 in=card
+text dots 220,166 "••••••••••" size=20 fill=#94a3b8 font=mono in=card
+icon xmark 320,212 x size=16 stroke=#ef4444 width=2 op=0 in=card
+text errmsg 320,217 "Check your password" size=13 weight=bold fill=#ef4444 anchor=middle op=0 in=card
+
+scale card 0s..0.5s 0..1 ease=back
+fade card 0s..0.3s
+
+color input 1.2s #334155>#ef4444 prop=stroke
+color input 1.2s #0b1220>#2b1218
+color lk 1.2s #94a3b8>#ef4444 prop=stroke
+color dots 1.2s #94a3b8>#f87171
+
+fade errmsg 1.2s..1.4s 0..1
+move errmsg 1.2s..1.4s from=0,-6
+
+move card 1.2s..1.28s from=0,0 to=-14,0 ease=inout
+move card 1.28s..1.36s from=-14,0 to=14,0 ease=inout
+move card 1.36s..1.44s from=14,0 to=-10,0 ease=inout
+move card 1.44s..1.52s from=-10,0 to=10,0 ease=inout
+move card 1.52s..1.60s from=10,0 to=-5,0 ease=inout
+move card 1.60s..1.68s from=-5,0 to=0,0 ease=out
+
+sfx 1.2s error
+say 1.4s "Check your password."
+```

@@ -1,0 +1,50 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 poster=5 sub=words
+
+# Header
+text title 320,52 "Get started in 3 easy steps" size=20 weight=bold anchor=middle fill=#f8fafc
+fade title 0.2s..0.6s
+move title 0.2s..0.6s from=0,-10
+
+# Card 1: Account
+rect c1 40,82 166x200 r=14 fill=#1e293b stroke=#334155 width=1.5
+circle b1 123,124 22 fill=#3b82f6
+text num1 123,131 "1" size=18 weight=bold anchor=middle fill=#ffffff in=c1
+text h1 123,178 "Sign Up" size=16 weight=bold anchor=middle fill=#f1f5f9 in=c1
+text sub1 123,205 "Create your free" size=12 anchor=middle fill=#94a3b8 in=c1
+text sub1b 123,223 "account in seconds" size=12 anchor=middle fill=#94a3b8 in=c1
+icon ic1 123,254 user size=20 stroke=#60a5fa in=c1
+
+fade c1 0.5s..0.9s
+scale c1 0.5s..0.9s 0..1 ease=back
+sfx 0.5s pop
+say 0.6s "Step one: create your free account."
+
+# Card 2: Customize
+rect c2 237,82 166x200 r=14 fill=#1e293b stroke=#334155 width=1.5
+circle b2 320,124 22 fill=#8b5cf6
+text num2 320,131 "2" size=18 weight=bold anchor=middle fill=#ffffff in=c2
+text h2 320,178 "Customize" size=16 weight=bold anchor=middle fill=#f1f5f9 in=c2
+text sub2 320,205 "Set up and tailor" size=12 anchor=middle fill=#94a3b8 in=c2
+text sub2b 320,223 "your workspace" size=12 anchor=middle fill=#94a3b8 in=c2
+icon ic2 320,254 gear size=20 stroke=#a78bfa in=c2
+
+fade c2 2.5s..2.9s
+scale c2 2.5s..2.9s 0..1 ease=back
+sfx 2.5s pop
+say +0.4s "Step two: customize your workspace."
+
+# Card 3: Launch
+rect c3 434,82 166x200 r=14 fill=#1e293b stroke=#334155 width=1.5
+circle b3 517,124 22 fill=#10b981
+text num3 517,131 "3" size=18 weight=bold anchor=middle fill=#ffffff in=c3
+text h3 517,178 "Invite & Go" size=16 weight=bold anchor=middle fill=#f1f5f9 in=c3
+text sub3 517,205 "Bring your team" size=12 anchor=middle fill=#94a3b8 in=c3
+text sub3b 517,223 "and start building" size=12 anchor=middle fill=#94a3b8 in=c3
+icon ic3 517,254 check size=20 stroke=#34d399 in=c3
+
+fade c3 4.6s..5.0s
+scale c3 4.6s..5.0s 0..1 ease=back
+sfx 4.6s success
+say +0.4s "Step three: invite your team and launch."
+```

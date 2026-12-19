@@ -1,0 +1,29 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+line axis 80,280 560,280 stroke=#475569 width=2
+rect b1 100,184 80x96 r=6 fill=#4f8cff
+rect b2 220,136 80x144 r=6 fill=#4f8cff
+rect b3 340,208 80x72 r=6 fill=#4f8cff
+rect b4 460,88 80x192 r=6 fill=#4f8cff
+text l1 140,298 "Jan" size=16 anchor=middle fill=#94a3b8
+text l2 260,298 "Feb" size=16 anchor=middle fill=#94a3b8
+text l3 380,298 "Mar" size=16 anchor=middle fill=#94a3b8
+text l4 500,298 "Apr" size=16 anchor=middle fill=#94a3b8
+text v1 140,170 "12" size=18 anchor=middle fill=#e2e8f0
+text v2 260,122 "18" size=18 anchor=middle fill=#e2e8f0
+text v3 380,194 "9" size=18 anchor=middle fill=#e2e8f0
+text v4 500,74 "24" size=18 anchor=middle fill=#e2e8f0
+scale b1 0.5s..1.2s 0..1 axis=y origin=140,280 ease=out
+scale b2 1.3s..2.0s 0..1 axis=y origin=260,280 ease=out
+scale b3 2.1s..2.8s 0..1 axis=y origin=380,280 ease=out
+scale b4 2.9s..3.6s 0..1 axis=y origin=500,280 ease=back
+fade l1 0.5s..1.2s 0..1
+fade l2 1.3s..2.0s 0..1
+fade l3 2.1s..2.8s 0..1
+fade l4 2.9s..3.6s 0..1
+fade v1 0.9s..1.2s 0..1
+fade v2 1.7s..2.0s 0..1
+fade v3 2.5s..2.8s 0..1
+fade v4 3.3s..3.6s 0..1
+color b4 3.8s #4f8cff>#ffd166
+pulse b4 4.0s..6.5s period=0.8 min=0.7
+say 4.0s "The best month is April."

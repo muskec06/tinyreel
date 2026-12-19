@@ -1,0 +1,58 @@
+```reel
+reel 640x360 8.5s bg=#0a0f1d poster=4 sub=words
+
+# Header
+text title 320,38 "Compare Options" size=18 weight=bold anchor=middle fill=#94a3b8
+fade title 0s..0.4s
+move title 0s..0.4s from=0,-12
+
+# Plan A Card (Left)
+rect cardA 70,68 220,230 r=12 fill=#111827 stroke=#1f2937 width=1.5
+text titleA 180,100 "Plan A" size=18 weight=bold anchor=middle fill=#e2e8f0
+text priceA 180,124 "$19 / mo" size=13 fill=#64748b anchor=middle
+line divA 90,142 270,142 stroke=#1f2937 width=1
+icon checkA1 102,168 check size=14 stroke=#64748b
+text featA1 122,173 "10 GB Storage" size=12 fill=#94a3b8 anchor=start
+icon checkA2 102,198 check size=14 stroke=#64748b
+text featA2 122,203 "Standard Speed" size=12 fill=#94a3b8 anchor=start
+icon crossA 102,228 x size=14 stroke=#ef4444
+text featA3 122,233 "Manual Backups" size=12 fill=#64748b anchor=start
+icon crossA2 102,258 x size=14 stroke=#ef4444
+text featA2b 122,263 "Community Support" size=12 fill=#64748b anchor=start
+
+fade cardA,titleA,priceA,divA,checkA1,featA1,checkA2,featA2,crossA,featA3,crossA2,featA2b 0.2s..0.6s
+move cardA,titleA,priceA,divA,checkA1,featA1,checkA2,featA2,crossA,featA3,crossA2,featA2b 0.2s..0.6s from=-24,0
+
+# Plan B Glow & Card (Right)
+rect cardB_glow 344,62 232,242 r=16 fill=#0000 stroke=#38bdf8 width=3 op=0
+rect cardB 350,68 220,230 r=12 fill=#111c35 stroke=#38bdf8 width=2
+rect badgeB 420,56 80,22 r=11 fill=#0284c7
+text badgeB_t 460,71 "POPULAR" size=10 weight=bold anchor=middle fill=#ffffff
+text titleB 460,100 "Plan B" size=18 weight=bold anchor=middle fill=#38bdf8
+text priceB 460,124 "$49 / mo" size=13 fill=#94a3b8 anchor=middle
+line divB 370,142 550,142 stroke=#1e3a5f width=1
+icon checkB1 382,168 check size=14 stroke=#38bdf8
+text featB1 402,173 "Unlimited Storage" size=12 weight=bold fill=#f8fafc anchor=start
+icon checkB2 382,198 check size=14 stroke=#38bdf8
+text featB2 402,203 "10x Fast Speed" size=12 weight=bold fill=#f8fafc anchor=start
+icon checkB3 382,228 check size=14 stroke=#38bdf8
+text featB3 402,233 "Automated Backups" size=12 weight=bold fill=#f8fafc anchor=start
+icon checkB4 382,258 check size=14 stroke=#38bdf8
+text featB4 402,263 "24/7 Priority Support" size=12 weight=bold fill=#f8fafc anchor=start
+
+fade cardB,badgeB,badgeB_t,titleB,priceB,divB,checkB1,featB1,checkB2,featB2,checkB3,featB3,checkB4,featB4 0.4s..0.8s
+move cardB,badgeB,badgeB_t,titleB,priceB,divB,checkB1,featB1,checkB2,featB2,checkB3,featB3,checkB4,featB4 0.4s..0.8s from=24,0
+
+# Audio & Voiceover
+say 0.5s "Plan A covers only the basics."
+
+say +0.3s "Plan B unlocks unlimited scale, automated backups, and priority support."
+sfx 2.2s chime
+fade cardB_glow 2.2s..2.6s 0..0.9
+pulse cardB_glow 2.6s..8.2s period=1.1 min=0.25
+color cardB 2.2s..2.8s #111c35>#0f2942
+scale badgeB,badgeB_t 2.2s..2.5s 1..1.12 ease=back
+
+say +0.3s "Making Plan B the obvious choice."
+sfx 6.0s success
+```

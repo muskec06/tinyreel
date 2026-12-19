@@ -1,0 +1,62 @@
+```
+reel 640x360 12s bg=#0e1726 poster=3 sub=words
+
+text title 320,50 "Ohm's law: V = I × R" size=28 weight=bold anchor=middle
+fade title 0s..0.6s
+move title 0s..0.6s from=0,-15
+
+path loop "M120 100 L520 100 L520 260 L120 260 Z" stroke=#8aa4c8 width=4 join=round
+fade loop 0s..0.6s
+
+rect bat 100,150 40x60 r=6 fill=#1d2b4a stroke=#ffd166 width=2
+text vlab 120,135 "V" size=18 anchor=middle fill=#ffd166
+text vval 120,232 "9 V" size=16 anchor=middle
+fade bat 0.4s..1s
+fade vlab 0.4s..1s
+fade vval 0.4s..1s
+
+rect res 490,150 60x60 r=6 fill=#1d2b4a stroke=#ef476f width=2
+text rlab 520,186 "R" size=20 anchor=middle fill=#ef476f
+fade res 0.8s..1.4s
+fade rlab 0.8s..1.4s
+
+text ilab 320,84 "I flows around the loop" size=16 anchor=middle
+fade ilab 1.5s..2s
+
+circle a1 140,100 5 fill=#ffd166
+fade a1 0s..0.01s 0
+fade a1 2s..2.1s 1
+move a1 2s..5s from=0,0 to=370,0 ease=linear
+
+circle a2 140,100 5 fill=#ffd166
+fade a2 0s..0.01s 0
+fade a2 2.5s..2.6s 1
+move a2 2.5s..5.5s from=0,0 to=370,0 ease=linear
+
+circle a3 140,100 5 fill=#ffd166
+fade a3 0s..0.01s 0
+fade a3 3s..3.1s 1
+move a3 3s..6s from=0,0 to=370,0 ease=linear
+
+circle b1 500,260 5 fill=#ffd166
+fade b1 0s..0.01s 0
+fade b1 2s..2.1s 1
+move b1 2s..5s from=0,0 to=-370,0 ease=linear
+
+circle b2 500,260 5 fill=#ffd166
+fade b2 0s..0.01s 0
+fade b2 2.5s..2.6s 1
+move b2 2.5s..5.5s from=0,0 to=-370,0 ease=linear
+
+circle b3 500,260 5 fill=#ffd166
+fade b3 0s..0.01s 0
+fade b3 3s..3.1s 1
+move b3 3s..6s from=0,0 to=-370,0 ease=linear
+
+text law 320,320 "Double R, and I halves" size=20 anchor=middle
+fade law 7s..7.6s
+
+say 0.5s "Ohm's law says voltage equals current times resistance."
+say +0.4s "A battery pushes current around the loop."
+say 7s "Double the resistance, and the current halves."
+```

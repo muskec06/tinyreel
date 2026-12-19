@@ -1,0 +1,7 @@
+reel 640x360 4s bg=#0e1726 poster=2
+rect card 195,69 250x211 r=24 fill=#1d2b4a stroke=#334b70 width=1
+icon cloud 320,137 cloud size=72 stroke=#b9d8ff in=card
+text temp 320,232 "18°C" size=60 weight=700 anchor=middle fill=#ffffff in=card
+fade card 0s..0.45s 0..1
+move card 0s..0.55s from=0,18 ease=out
+say 0.55s "Mild and cloudy today"

@@ -1,0 +1,27 @@
+```reel
+reel 640x360 6.5s bg=#0b1526 poster=3 sub=words
+
+text title 320,55 "GLOBAL FRESHWATER USE" size=13 weight=bold fill=#64748b anchor=middle
+fade title 0.1s..0.5s
+
+text pct 320,115 "0%" size=44 weight=bold fill=#38bdf8 anchor=middle
+fade pct 0.2s..0.6s
+
+rect track 70,146 500x32 r=16 fill=#17253d stroke=#23385d width=2
+fade track 0.2s..0.6s
+
+rect fillbar 70,146 350x32 r=16 fill=#38bdf8
+scale fillbar 0.8s..3.2s 0..1 axis=x origin=70,162 ease=out
+count pct 0.8s..3.2s 0..70 ease=out
+
+text farm 320,222 "Agriculture & Farming" size=22 weight=bold fill=#f8fafc anchor=middle
+move farm 1.6s..2.2s from=0,15 ease=out
+fade farm 1.6s..2.2s
+
+text note 320,252 "More than domestic and industrial use combined" size=13 fill=#94a3b8 anchor=middle
+move note 2.0s..2.6s from=0,12 ease=out
+fade note 2.0s..2.6s
+
+say 0.5s "Roughly seventy percent of all freshwater is used just for agriculture."
+sfx 3.2s success vol=0.6
+```

@@ -16,6 +16,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v16b | 20/20 | 19 | 17 | 285 | 0.15 | $0.019 |
 | anthropic--claude-haiku-5.5@v17 | 20/20 | 20 | 17 | 250 | 0.15 | $0.017 |
 | anthropic--claude-haiku-5.5@v18 | 20/20 | 20 | 19 | 276 | 0.05 | $0.017 |
+| anthropic--claude-haiku-5.5@v18b | 20/20 | 20 | 18 | 272 | 0.15 | $0.018 |
+| anthropic--claude-haiku-5.5@v19 | 20/20 | 20 | 18 | 270 | 0.1 | $0.017 |
 | anthropic--claude-haiku-5.5@v2 | 20/20 | 20 | 20 | 359 | 0 | $0.023 |
 | anthropic--claude-haiku-5.5@v5 | 20/20 | 20 | 20 | 300 | 0 | $0.021 |
 | anthropic--claude-haiku-5.5@v6 | 20/20 | 20 | 20 | 311 | 0 | $0.020 |
@@ -40,6 +42,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v16b | 20/20 | 19 | 16 | 588 | 0.3 | $0.234 |
 | google--gemini-3.8-flash@v17 | 20/20 | 19 | 16 | 560 | 0.3 | $0.221 |
 | google--gemini-3.8-flash@v18 | 20/20 | 20 | 16 | 621 | 0.2 | $0.256 |
+| google--gemini-3.8-flash@v18b | 20/20 | 20 | 15 | 684 | 0.35 | $0.262 |
+| google--gemini-3.8-flash@v19 | 20/20 | 19 | 15 | 563 | 0.3 | $0.217 |
 | google--gemini-3.8-flash@v2 | 20/20 | 20 | 16 | 690 | 0.25 | $0.286 |
 | google--gemini-3.8-flash@v3 | 20/20 | 20 | 18 | 678 | 0.1 | $0.319 |
 | google--gemini-3.8-flash@v5 | 20/20 | 19 | 14 | 709 | 0.25 | $0.285 |
@@ -61,6 +65,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v16b | 20/20 | 20 | 19 | 344 | 0.05 | $0.079 |
 | openai--gpt-6.2-sol@v17 | 20/20 | 20 | 19 | 342 | 0.05 | $0.076 |
 | openai--gpt-6.2-sol@v18 | 20/20 | 20 | 19 | 323 | 0.05 | $0.075 |
+| openai--gpt-6.2-sol@v18b | 20/20 | 20 | 19 | 331 | 0.05 | $0.077 |
+| openai--gpt-6.2-sol@v19 | 20/20 | 20 | 18 | 315 | 0.1 | $0.075 |
 | openai--gpt-6.2-sol@v2 | 20/20 | 20 | 17 | 416 | 0.15 | $0.094 |
 | openai--gpt-6.2-sol@v5 | 20/20 | 20 | 18 | 370 | 0.2 | $0.086 |
 | openai--gpt-6.2-sol@v6 | 20/20 | 20 | 19 | 383 | 0.05 | $0.087 |
@@ -79,6 +85,8 @@ Regenerate with `node tools/eval.mjs --write`.
 | qwen--qwen3.8-flash@v16b | 20/20 | 18 | 16 | 365 | 0.15 | $0.055 |
 | qwen--qwen3.8-flash@v17 | 20/20 | 19 | 18 | 316 | 0.05 | $0.059 |
 | qwen--qwen3.8-flash@v18 | 20/20 | 19 | 18 | 402 | 0.05 | $0.060 |
+| qwen--qwen3.8-flash@v18b | 20/20 | 19 | 17 | 341 | 0.15 | $0.057 |
+| qwen--qwen3.8-flash@v19 | 20/20 | 19 | 19 | 261 | 0 | $0.059 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
@@ -323,6 +331,10 @@ is kept when it is at or above the lower run of the guide it replaces (68 for v1
 - anthropic--claude-haiku-5.5@v17/steps: line 26: voice starts at 4.60s while line 25 speaks until 5.31s; move it to 5.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v17/compare: line 23: voice starts at 2.20s while line 22 speaks until 3.22s; move it to 3.4s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v18/countdown: line 1: nothing is visible at the poster frame (3s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
+- anthropic--claude-haiku-5.5@v18b/code: line 9: voice ends at 11.34s, after the reel (9s)
+- anthropic--claude-haiku-5.5@v18b/steps: line 30: voice starts at 2.60s while line 29 speaks until 3.42s; move it to 3.6s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v19/request: line 32: voice starts at 3.60s while line 31 speaks until 4.64s; move it to 4.8s or later (or write say +0.2s)
+- anthropic--claude-haiku-5.5@v19/planet: line 4: "arm" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - anthropic--claude-haiku-5.5@v7/steps: line 30: voice starts at 5.70s while line 21 speaks until 6.75s; move it to 7.0s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v8/request: line 18: no object "u": write the shape first, e.g. rect u 20,20 120x60 (ids so far: user, server, database, tu, ts, td, l1, l2)
 - anthropic--claude-haiku-5.5@v8/steps: line 31: voice starts at 5.50s while line 30 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
@@ -390,6 +402,16 @@ is kept when it is at or above the lower run of the guide it replaces (68 for v1
 - google--gemini-3.8-flash@v18/planet: line 21: "arm" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
 - google--gemini-3.8-flash@v18/steps: line 29: voice starts at 2.60s while line 17 speaks until 3.16s; move it to 3.4s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v18/error: line 14: icon "badge" covers text "label" (line 15) at 1.21s; text is centred on x: anchor=start after the icon, or move one
+- google--gemini-3.8-flash@v18b/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
+- google--gemini-3.8-flash@v18b/traffic: line 36: text "lbl_r" covers text "lbl_r_lit" (line 49) at 0.51s; both show at once; hide one first or move it
+- google--gemini-3.8-flash@v18b/planet: line 22: "pivot" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- google--gemini-3.8-flash@v18b/steps: line 44: voice starts at 4.50s while line 31 speaks until 5.25s; move it to 5.5s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v18b/error: line 7: "xmark" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- google--gemini-3.8-flash@v19/countdown: line 4: "pulse_ring" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- google--gemini-3.8-flash@v19/ohm: line 67: voice starts at 7.30s while line 63 speaks until 8.09s; move it to 8.3s or later (or write say +0.2s)
+- google--gemini-3.8-flash@v19/planet: line 26: "system" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- google--gemini-3.8-flash@v19/progress: line 21: words needs two or more words with commas, e.g. words status 6s..6.05s "one,two,three"
+- google--gemini-3.8-flash@v19/timeline: line 43: voice starts at 2.60s while line 35 speaks until 3.52s; move it to 3.7s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/hello: line 3: "glow" is never visible: op=0.12 multiplies its fades (up to 0.12), so it shows at most 1.4 %; drop op= or fade to 1
 - google--gemini-3.8-flash@v2/request: line 94: voice starts at 2.60s while line 90 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v2/compare: line 61: voice starts at 2.20s while line 60 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
@@ -465,6 +487,9 @@ is kept when it is at or above the lower run of the guide it replaces (68 for v1
 - openai--gpt-6.2-sol@v16b/login: line 16: this color starts at 1.45s while line 15 is still changing "button" until 1.55s; start it later
 - openai--gpt-6.2-sol@v17/ohm: line 44: voice starts at 10.80s while line 43 speaks until 11.53s; move it to 11.7s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v18/request: line 29: voice starts at 5.90s while line 28 speaks until 6.49s; move it to 6.7s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v18b/request: line 37: voice starts at 6.10s while line 36 speaks until 6.69s; move it to 6.9s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v19/login: line 11: this color starts at 1.32s while line 10 is still changing "button" until 1.4s; start it later
+- openai--gpt-6.2-sol@v19/request: line 34: voice starts at 6.15s while line 33 speaks until 6.90s; move it to 7.1s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/request: line 33: voice starts at 4.40s while line 32 speaks until 5.11s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/compare: line 27: voice starts at 4.50s while line 25 speaks until 5.10s; move it to 5.3s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v2/error: line 4: text "mark" covers text "message" (line 5) at 0.97s; both show at once; hide one first or move it
@@ -505,6 +530,10 @@ is kept when it is at or above the lower run of the guide it replaces (68 for v1
 - qwen--qwen3.8-flash@v17/request: line 41: voice starts at 4.20s while line 37 speaks until 4.71s; move it to 4.9s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v18/login: no reel line in the answer
 - qwen--qwen3.8-flash@v18/compare: line 26: voice starts at 2.50s while line 25 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v18b/ohm: no reel line in the answer
+- qwen--qwen3.8-flash@v18b/login: line 7: text "btnTxt" covers text "toastTxt" (line 18) at 1.91s; both show at once; hide one first or move it
+- qwen--qwen3.8-flash@v18b/compare: line 33: voice starts at 2.50s while line 32 speaks until 3.16s; move it to 3.4s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v19/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position, e.g. line l 20,90 300,90 stroke=#ffffff
 - qwen--qwen3.8-flash@v2/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/request: no reel line in the answer

@@ -191,3 +191,13 @@ The v16 guide run a second time, same four models and settings, $0.39: 68 of 80 
 Qwen 16) against 75 the first time. Temperature 0 does not make the providers repeat themselves: one guide spans 68–75.
 v18 (72) is inside that span, so the guide is v18, with `words` and stacked bars (D-119). From now on a guide change
 is kept when it is at or above the lower run of the guide it replaces (68 for v16).
+
+## v19 (phase-143/01): repeats in the guide
+The Easing line became "`ease=…`. `repeat=3` again, `swing=4` back and forth, `steps=6 every=1s` adding up (move,
+spin)", paid for by shorter wording (one icon name and `x`, `join=round`, `voice=en-us`, `wave=` on tone and notes, the
+stack ids, "Output only the code"; 1,299 tokens). Same four models and settings, $0.37; v18 run again (v18b), $0.41.
+- Short briefs: v19 70 of 80 clean (Haiku 18, Gemini 15, GPT 18, Qwen 19); v18b 69 (Haiku 18, Gemini 15, GPT 19,
+  Qwen 17), v18 72. 70 is at or above v18's lower run (69): the guide is v19 (D-124).
+- 8 answers use the new keys (16 `repeat=`, 10 `swing=`), 7 clean; the one warning is a voice overlap. None of the 10
+  problems touches a new key or a trimmed line (one Qwen answer hit the token cap).
+

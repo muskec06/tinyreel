@@ -1,0 +1,40 @@
+```reel
+reel 640x360 6.5s bg=#0d1117 poster=1 sub=words
+
+rect pole 312,260 16x55 fill=#21262d r=3
+rect base 280,310 80x8 fill=#30363d r=4
+rect housing 270,35 100x225 r=22 fill=#161b22 stroke=#30363d width=3
+
+circle glow_r 320,75 36 fill=#ff3b30 op=0.25
+circle light_r 320,75 24 fill=#ff3b30 stroke=#401010 width=2
+
+circle glow_y 320,145 36 fill=#ffcc00 op=0
+circle light_y 320,145 24 fill=#3a3010 stroke=#201a08 width=2
+
+circle glow_g 320,215 36 fill=#34c759 op=0
+circle light_g 320,215 24 fill=#10381e stroke=#082010 width=2
+
+text status 440,152 "STOP" size=34 weight=bold fill=#ff3b30 anchor=middle
+words status 0s..6s "STOP,READY,GO"
+
+sfx 0s click
+say 0.2s "Red light. Stop."
+
+fade glow_r 2s..2.05s 0
+color light_r 2s #ff3b30>#381212
+
+fade glow_y 2s..2.05s 0.25
+color light_y 2s #3a3010>#ffcc00
+color status 2s #ff3b30>#ffcc00
+sfx 2s click
+say 2.2s "Yellow light. Get ready."
+
+fade glow_y 4s..4.05s 0
+color light_y 4s #ffcc00>#3a3010
+
+fade glow_g 4s..4.05s 0.25
+color light_g 4s #10381e>#34c759
+color status 4s #ffcc00>#34c759
+sfx 4s click
+say 4.2s "Green light. Go!"
+```

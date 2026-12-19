@@ -1,0 +1,28 @@
+reel 640x360 8s bg=#0e1726 poster=3
+rect screen 120,80 400x200 r=18 fill=#152238 stroke=#243b63 width=2 op=0
+text title 320,120 "Account" size=18 anchor=middle fill=#94a3b8 op=0
+rect btn 240,170 160x52 r=12 fill=#3b82f6 op=0
+text btnText 320,196 "Log in" size=20 weight=bold anchor=middle fill=#ffffff op=0
+circle ripple 320,196 r=10 fill=#93c5fd op=0
+rect toast 170,32 300x58 r=14 fill=#122b1f stroke=#22c55e width=2 op=0
+icon toastCheck 206,61 check size=26 stroke=#22c55e op=0
+text toastText 336,61 "Welcome back" size=22 weight=bold anchor=middle fill=#eafff3 op=0
+
+fade screen,title,btn,btnText 0s..0.5s 1
+move screen,title,btn,btnText 0s..0.5s from=0,24 to=0,0 ease=out
+
+scale btn 1.0s..1.12s 1..0.94 origin=320,196 ease=in
+scale btnText 1.0s..1.12s 1..0.94 origin=320,196 ease=in
+scale btn 1.12s..1.34s 0.94..1 origin=320,196 ease=back
+scale btnText 1.12s..1.34s 0.94..1 origin=320,196 ease=back
+
+sfx 1.0s click
+
+scale ripple 1.05s..2.0s 0..14 origin=320,196 ease=out
+fade ripple 1.05s..1.25s 0.45
+hide ripple 2.0s
+
+move toast,toastCheck,toastText 1.5s..1.9s from=0,-26 to=0,0 ease=out
+fade toast,toastCheck,toastText 1.5s..1.8s 1
+draw toastCheck 1.95s..2.25s
+sfx 1.55s success

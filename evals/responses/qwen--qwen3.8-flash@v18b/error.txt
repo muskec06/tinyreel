@@ -1,0 +1,15 @@
+reel 640x360 4s bg=#0e1726 poster=3 sub=dark,words
+rect card 150,145 340x70 r=12 fill=#1d2b4a stroke=#2b3b63 width=2
+text msg 320,180 "Check your password" size=28 anchor=middle fill=#e6edf3
+fade card 0s..0.4s
+fade msg 0s..0.45s
+move msg 0s..0.45s from=0,24 to=0,0 ease=out
+move msg 0.5s..0.56s from=0,0 to=12,0 ease=linear
+move msg 0.56s..0.62s from=12,0 to=-12,0 ease=linear
+move msg 0.62s..0.68s from=-12,0 to=8,0 ease=linear
+move msg 0.68s..0.74s from=8,0 to=-8,0 ease=linear
+move msg 0.74s..0.8s from=-8,0 to=0,0 ease=out
+color msg 0.8s..1.25s #e6edf3>#ff4d4d
+color card 0.8s..1.25s #2b3b63>#ff4d4d prop=stroke
+sfx 0.5s error vol=0.45
+say 1.35s "Check your password."

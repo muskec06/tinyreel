@@ -1,0 +1,12 @@
+reel 640x360 4s bg=#0e1726 poster=2 sub=words
+rect panel 123,111 394x98 r=16 fill=#1d2b40
+text message 320,170 "Incorrect password" size=30 weight=700 anchor=middle fill=#d6deea in=panel
+fade panel 0s..0.25s
+move panel 0.5s..0.56s from=0,0 to=-10,0
+move panel 0.56s..0.63s from=-10,0 to=10,0
+move panel 0.63s..0.7s from=10,0 to=-7,0
+move panel 0.7s..0.77s from=-7,0 to=5,0
+move panel 0.77s..0.85s from=5,0 to=0,0
+color message 0.5s..0.85s #d6deea>#ff656d
+sfx 0.5s error vol=0.35
+say 0.95s "Check your password"

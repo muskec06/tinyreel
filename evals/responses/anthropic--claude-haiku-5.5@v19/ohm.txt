@@ -1,0 +1,48 @@
+```
+reel 640x360 10s bg=#0e1726 poster=3 sub=words
+text title 320,40 "Ohm's law" size=26 weight=bold anchor=middle fill=#fff
+fade title 0s..0.6s
+text formula 320,72 "V = I × R" size=22 anchor=middle fill=#9fd3ff
+fade formula 0.4s..1s
+line wire_top 120,100 520,100 stroke=#9fb3c8 width=4 cap=round
+line wire_right 520,100 520,260 stroke=#9fb3c8 width=4 cap=round
+line wire_bot_a 520,260 380,260 stroke=#9fb3c8 width=4 cap=round
+line wire_bot_b 300,260 120,260 stroke=#9fb3c8 width=4 cap=round
+line wire_left_a 120,100 120,160 stroke=#9fb3c8 width=4 cap=round
+line wire_left_b 120,208 120,260 stroke=#9fb3c8 width=4 cap=round
+draw wire_top 0.3s..1s
+draw wire_right 0.8s..1.4s
+draw wire_bot_a 1.2s..1.6s
+draw wire_bot_b 1.4s..2s
+draw wire_left_a 0.2s..0.6s
+draw wire_left_b 1.8s..2.2s
+line plate_long1 104,160 136,160 stroke=#f2b24b width=4
+line plate_short1 114,176 126,176 stroke=#f2b24b width=4
+line plate_long2 104,192 136,192 stroke=#f2b24b width=4
+line plate_short2 114,208 126,208 stroke=#f2b24b width=4
+fade plate_long1 0.5s..1s
+fade plate_short1 0.5s..1s
+fade plate_long2 0.5s..1s
+fade plate_short2 0.5s..1s
+text plus 146,162 "+" size=16 fill=#f2b24b
+fade plus 0.8s..1.2s
+text v_lbl 82,186 "9 V" size=18 weight=bold anchor=end fill=#f2b24b
+fade v_lbl 0.8s..1.4s
+rect res 300,246 80x28 r=4 fill=#1d2b4a stroke=#f2b24b width=3
+text res_lbl 340,265 "R" size=16 anchor=middle fill=#fff in=res
+fade res 1.6s..2.2s
+text r_val 340,300 "R = 20 Ω" size=16 anchor=middle fill=#fff
+fade r_val 2s..2.5s
+circle d1 120,100 r=5 fill=#ffd166
+circle d2 120,100 r=5 fill=#ffd166
+circle d3 120,100 r=5 fill=#ffd166
+show d1 2.5s
+show d2 2.5s
+show d3 2.5s
+move d1 2.5s..4.5s from=0,0 to=400,0 ease=linear repeat=3
+move d2 3.2s..5.2s from=0,0 to=400,0 ease=linear repeat=3
+move d3 3.9s..5.9s from=0,0 to=400,0 ease=linear repeat=3
+say 0.5s "Battery pushes current around the loop."
+say +0.3s "Ohm's law: V equals I times R."
+say +0.3s "More resistance means less current."
+```

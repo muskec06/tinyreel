@@ -1,0 +1,45 @@
+reel 640x360 13s bg=#0e1726 poster=10 sub=words
+text title 320,42 "Ohm’s Law" size=30 weight=700 anchor=middle fill=#f4f8ff
+path wire "M150 142 V100 H270 M370 100 H500 V228 H150 V164" fill=none stroke=#849bb5 width=4 cap=round
+line positive 129,142 171,142 stroke=#ffc76a width=5 cap=round
+line negative 138,164 162,164 stroke=#ffc76a width=5 cap=round
+text plus 184,147 "+" size=19 fill=#ffc76a
+text minus 184,170 "−" size=19 fill=#ffc76a
+text battery 119,160 "Battery" size=16 anchor=end fill=#ffc76a
+rect resistor 270,84 100x32 r=5 fill=#202e48 stroke=#c0a5ff width=3
+text resistorLabel 320,73 "Resistor" size=16 anchor=middle fill=#c0a5ff
+text wireLabel 514,166 "Wire" size=16 fill=#a9bdd3
+text currentLabel 320,195 "Dots show current" size=17 anchor=middle fill=#55e6d1
+circle topA 154,100 4 fill=#55e6d1
+circle topB 374,100 4 fill=#55e6d1
+circle rightA 500,104 4 fill=#55e6d1
+circle bottomA 496,228 4 fill=#55e6d1
+circle bottomB 496,228 4 fill=#55e6d1
+circle bottomC 496,228 4 fill=#55e6d1
+circle leftA 150,224 4 fill=#55e6d1
+circle leftB 150,138 4 fill=#55e6d1
+show topA 4.6s
+show topB 5s
+show rightA 5.4s
+show bottomA 5.8s
+show bottomB 6.2s
+show bottomC 6.6s
+show leftA 7s
+show leftB 7.3s
+move topA 4.6s..5s from=0,0 to=111,0 ease=linear repeat=20
+move topB 5s..5.4s from=0,0 to=122,0 ease=linear repeat=19
+move rightA 5.4s..5.8s from=0,0 to=0,120 ease=linear repeat=18
+move bottomA 5.8s..7s from=0,0 to=-342,0 ease=linear repeat=6
+move bottomB 6.2s..7.4s from=0,0 to=-342,0 ease=linear repeat=6
+move bottomC 6.6s..7.8s from=0,0 to=-342,0 ease=linear repeat=5
+move leftA 7s..7.2s from=0,0 to=0,-55 ease=linear repeat=29
+move leftB 7.3s..7.43s from=0,0 to=0,-34 ease=linear repeat=43
+fade currentLabel 4.6s..5s
+text formula 320,277 "V = I × R" size=34 weight=700 anchor=middle fill=#f4f8ff
+text voltage 223,302 "voltage" size=15 anchor=middle fill=#ffc76a
+text current 320,302 "current" size=15 anchor=middle fill=#55e6d1
+text resistance 417,302 "resistance" size=15 anchor=middle fill=#c0a5ff
+fade formula,voltage,current,resistance 8.8s..9.2s
+say 0.4s "The battery provides voltage, which pushes charge around the loop."
+say 4.6s "The dots show current. The resistor limits that flow."
+say 8.8s "Ohm’s law says voltage equals current times resistance."

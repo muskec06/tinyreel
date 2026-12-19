@@ -1,0 +1,10 @@
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+rect card 220,110 200x140 r=24 fill=#1d2b4a stroke=#2f4b7c width=2
+icon check 320,180 check size=64 stroke=#4ade80 width=6
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20 ease=out
+notes 0s C4,E4,G4,C5 0.3
+notes 1.5s D5,F5,A5,D6 0.25
+draw check 2.5s..3s ease=inout
+tone 3s C6 0.5 wave=bell
+sfx 3.6s chime

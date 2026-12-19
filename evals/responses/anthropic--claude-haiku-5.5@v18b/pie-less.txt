@@ -1,0 +1,10 @@
+```
+reel 640x360 6s bg=#0e1726 poster=3
+text title 320,100 "Farming" size=28 weight=bold anchor=middle
+rect track 60,160 520x40 r=8 fill=#1d2b4a
+rect bar 60,160 364x40 r=8 fill=#38bdf8
+scale bar 0.4s..2.8s 0..1 axis=x origin=60,180 ease=out
+text pct 580,235 "0%" size=28 anchor=end
+count pct 0.4s..2.8s 0..70
+say 0.5s "Farming uses 70% of all fresh water."
+```

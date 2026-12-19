@@ -1,0 +1,19 @@
+reel 640x360 6s bg=#0e1726 poster=3
+rect box 280,60 80x180 r=16 fill=#1d2b4a stroke=#555 width=2
+circle red 320,90 r=28 fill=#3a0f12 stroke=#666 width=2
+circle yellow 320,150 r=28 fill=#3a2f0f stroke=#666 width=2
+circle green 320,210 r=28 fill=#0f3a18 stroke=#666 width=2
+fade box,red,yellow,green 0s..0.4s stagger=0.1
+scale red 0s..0.3s 0.7..1 ease=back
+scale red 2s..2.2s 1..0.7 ease=in
+scale yellow 2s..2.3s 0.7..1 ease=back
+scale yellow 4s..4.2s 1..0.7 ease=in
+scale green 4s..4.3s 0.7..1 ease=back
+color red 0s..0.2s #3a0f12>#ff3b30
+color red 2s..2.2s #ff3b30>#3a0f12
+color yellow 2s..2.2s #3a2f0f>#ffd60a
+color yellow 4s..4.2s #ffd60a>#3a2f0f
+color green 4s..4.2s #0f3a18>#34c759
+sfx 0s click vol=0.7
+sfx 2s click vol=0.7
+sfx 4s click vol=0.7

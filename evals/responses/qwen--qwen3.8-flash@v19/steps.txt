@@ -1,0 +1,34 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+rect card1 110,70 420x64 r=12 fill=#1d2b4a stroke=#2f456b width=2
+circle n1 140,102 18 fill=#4f8cff
+text t1 140,110 "1" size=22 anchor=middle weight=bold fill=#fff
+text h1 172,96 "Create account" size=20 anchor=start fill=#e6edf8
+text s1 172,120 "Sign up in seconds" size=14 anchor=start fill=#9fb3d9
+
+rect card2 110,146 420x64 r=12 fill=#1d2b4a stroke=#2f456b width=2
+circle n2 140,178 18 fill=#4f8cff
+text t2 140,186 "2" size=22 anchor=middle weight=bold fill=#fff
+text h2 172,172 "Connect tools" size=20 anchor=start fill=#e6edf8
+text s2 172,196 "Sync your apps" size=14 anchor=start fill=#9fb3d9
+
+rect card3 110,222 420x64 r=12 fill=#1d2b4a stroke=#2f456b width=2
+circle n3 140,254 18 fill=#4f8cff
+text t3 140,262 "3" size=22 anchor=middle weight=bold fill=#fff
+text h3 172,248 "Invite team" size=20 anchor=start fill=#e6edf8
+text s3 172,272 "Collaborate together" size=14 anchor=start fill=#9fb3d9
+
+fade card1,n1,t1,h1,s1 0.2s..0.7s
+move card1,n1,t1,h1,s1 0.2s..0.9s from=0,30 ease=back
+sfx 0.4s pop
+
+fade card2,n2,t2,h2,s2 2.8s..3.3s
+move card2,n2,t2,h2,s2 2.8s..3.5s from=0,30 ease=back
+sfx 3.0s pop
+
+fade card3,n3,t3,h3,s3 5.4s..5.9s
+move card3,n3,t3,h3,s3 5.4s..6.1s from=0,30 ease=back
+sfx 5.6s pop
+
+say 0.8s "Step one. Create your account."
+say +0.3s "Step two. Connect your tools."
+say +0.3s "Step three. Invite your team."

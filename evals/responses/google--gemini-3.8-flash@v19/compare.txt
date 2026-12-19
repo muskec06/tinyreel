@@ -1,0 +1,53 @@
+```reel
+reel 640x360 7.5s bg=#0b1120 sub=words
+
+text header 320,40 "Compare Options" size=18 weight=bold fill=#f8fafc anchor=middle
+fade header 0s..0.4s
+move header 0s..0.4s from=0,-10
+
+# Plan A (Standard)
+rect card_a 60,72 240x212 r=14 fill=#1e293b stroke=#334155 width=1.5
+text title_a 180,102 "PLAN A" size=13 weight=bold fill=#94a3b8 anchor=middle
+text price_a 180,132 "$19" size=28 weight=bold fill=#e2e8f0 anchor=middle
+text period_a 180,150 "/month" size=12 fill=#64748b anchor=middle
+line div_a 85,165 275,165 stroke=#334155 width=1
+icon ic_a1 98,188 check size=14 stroke=#64748b
+text feat_a1 114,192 "Standard Speed" size=13 fill=#94a3b8
+icon ic_a2 98,218 check size=14 stroke=#64748b
+text feat_a2 114,222 "5 GB Storage" size=13 fill=#94a3b8
+icon ic_a3 98,248 check size=14 stroke=#64748b
+text feat_a3 114,252 "Community Support" size=13 fill=#94a3b8
+
+move card_a 0.2s..0.7s from=0,25 ease=out
+fade card_a,title_a,price_a,period_a,div_a,ic_a1,feat_a1,ic_a2,feat_a2,ic_a3,feat_a3 0.2s..0.6s
+
+# Plan B (Highlighted)
+rect glow_b 336,68 248x220 r=18 fill=none stroke=#818cf8 width=3 op=0.3
+rect card_b 340,72 240x212 r=14 fill=#1e1b4b stroke=#6366f1 width=2
+
+rect badge_b 395,60 130x22 r=11 fill=#6366f1
+text badge_txt 460,75 "RECOMMENDED" size=10 weight=bold fill=#ffffff anchor=middle
+
+text title_b 460,102 "PLAN B" size=13 weight=bold fill=#a5b4fc anchor=middle
+text price_b 460,132 "$29" size=28 weight=bold fill=#ffffff anchor=middle
+text period_b 460,150 "/month" size=12 fill=#818cf8 anchor=middle
+line div_b 365,165 555,165 stroke=#4338ca width=1
+icon ic_b1 378,188 check size=14 stroke=#38bdf8
+text feat_b1 394,192 "10x Ultra Speed" size=13 weight=bold fill=#f8fafc
+icon ic_b2 378,218 check size=14 stroke=#38bdf8
+text feat_b2 394,222 "Unlimited Storage" size=13 weight=bold fill=#f8fafc
+icon ic_b3 378,248 check size=14 stroke=#38bdf8
+text feat_b3 394,252 "24/7 Dedicated VIP" size=13 weight=bold fill=#f8fafc
+
+move card_b 0.4s..0.9s from=0,25 ease=out
+fade card_b,glow_b,badge_b,badge_txt,title_b,price_b,period_b,div_b,ic_b1,feat_b1,ic_b2,feat_b2,ic_b3,feat_b3 0.4s..0.8s
+
+# Voice and Highlight Pulse
+sfx 0.2s whoosh
+say 0.5s "Plan A covers the essential basics."
+
+sfx 2.2s chime
+pulse glow_b 2.3s..7.5s period=1 min=0.15
+scale card_b 2.3s..2.7s 1..1.03 ease=back
+say +0.3s "But Plan B unlocks ten times faster speed and unlimited scale."
+```

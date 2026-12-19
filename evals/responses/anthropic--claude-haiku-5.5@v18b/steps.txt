@@ -1,0 +1,33 @@
+```
+reel 640x360 7s bg=#0e1726 poster=3 sub=dark,words
+text title 320,60 "Get started in three steps" size=24 weight=bold anchor=middle
+fade title 0s..0.5s
+
+rect c1 50,100 160x150 r=12 fill=#1d2b4a
+circle n1 130,130 18 fill=#4f8cff
+text num1 130,136 "1" size=18 weight=bold anchor=middle
+text h1 130,185 "Sign up" size=16 weight=bold anchor=middle
+text b1 130,212 "Create an account" size=12 anchor=middle
+fade c1,n1,num1,h1,b1 0.5s..1.2s
+move c1,n1,num1,h1,b1 0.5s..1.2s from=0,20
+
+rect c2 240,100 160x150 r=12 fill=#1d2b4a
+circle n2 320,130 18 fill=#4f8cff
+text num2 320,136 "2" size=18 weight=bold anchor=middle
+text h2 320,185 "Add items" size=16 weight=bold anchor=middle
+text b2 320,212 "Pick what you need" size=12 anchor=middle
+fade c2,n2,num2,h2,b2 2.5s..3.2s
+move c2,n2,num2,h2,b2 2.5s..3.2s from=0,20
+
+rect c3 430,100 160x150 r=12 fill=#1d2b4a
+circle n3 510,130 18 fill=#4f8cff
+text num3 510,136 "3" size=18 weight=bold anchor=middle
+text h3 510,185 "Check out" size=16 weight=bold anchor=middle
+text b3 510,212 "Confirm and go" size=12 anchor=middle
+fade c3,n3,num3,h3,b3 4.5s..5.2s
+move c3,n3,num3,h3,b3 4.5s..5.2s from=0,20
+
+say 0.6s "Step one: sign up for an account."
+say 2.6s "Step two: add the items you need."
+say 4.6s "Step three: check out and confirm."
+```

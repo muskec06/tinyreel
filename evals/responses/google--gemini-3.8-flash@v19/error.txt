@@ -1,0 +1,23 @@
+```reel
+reel 640x360 3.5s bg=#0e1726 poster=2 sub=words
+
+rect card 160,85 320x170 r=16 fill=#1e293b stroke=#334155 width=2
+text title 185,112 "Password" size=13 weight=600 fill=#94a3b8 in=card
+rect box 185,124 270x46 r=8 fill=#0f172a stroke=#475569 width=1.5 in=card
+icon icn 208,147 lock size=18 stroke=#64748b in=card
+text pwd 230,152 "••••••••••••" size=20 fill=#94a3b8 anchor=start in=card
+text msg 320,210 "Check your password" size=14 weight=600 fill=#64748b anchor=middle in=card
+
+fade card 0s..0.5s
+move card 0s..0.5s from=0,16 ease=out
+
+sfx 1s error
+move card 1s..1.4s from=-8,0 to=8,0 swing=5
+color card 1s..1.2s #334155>#dc2626 prop=stroke
+color box 1s..1.2s #475569>#ef4444 prop=stroke
+color box 1s..1.2s #0f172a>#2d1418
+color icn 1s..1.2s #64748b>#f87171 prop=stroke
+color msg 1s..1.2s #64748b>#ef4444
+
+say 1.2s "Check your password."
+```

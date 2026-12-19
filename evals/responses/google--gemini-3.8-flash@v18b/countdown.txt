@@ -1,0 +1,56 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=3.8
+
+circle ring 320,180 110 stroke=#1e293b width=8 fill=none
+
+circle wave3 320,180 110 stroke=#f43f5e width=4 fill=none op=0
+circle wave2 320,180 110 stroke=#f59e0b width=4 fill=none op=0
+circle wave1 320,180 110 stroke=#3b82f6 width=4 fill=none op=0
+circle wavego 320,180 110 stroke=#10b981 width=8 fill=none op=0
+
+text t3 320,215 "3" size=110 weight=bold anchor=middle fill=#f43f5e op=0
+text t2 320,215 "2" size=110 weight=bold anchor=middle fill=#f59e0b op=0
+text t1 320,215 "1" size=110 weight=bold anchor=middle fill=#3b82f6 op=0
+text tgo 320,222 "GO!" size=120 weight=bold anchor=middle fill=#10b981 op=0
+
+# Count 3
+sfx 0.5s beep
+fade t3 0.5s..0.7s 0..1
+scale t3 0.5s..0.8s 0.2..1 ease=back
+fade wave3 0.5s..0.7s 0..0.8
+scale wave3 0.5s..1.2s 0.8..1.35 ease=out
+fade wave3 0.8s..1.2s 0.8..0
+fade t3 1.2s..1.4s 1..0
+scale t3 1.2s..1.4s 1..1.3
+
+# Count 2
+sfx 1.5s beep
+fade t2 1.5s..1.7s 0..1
+scale t2 1.5s..1.8s 0.2..1 ease=back
+fade wave2 1.5s..1.7s 0..0.8
+scale wave2 1.5s..2.2s 0.8..1.35 ease=out
+fade wave2 1.8s..2.2s 0.8..0
+fade t2 2.2s..2.4s 1..0
+scale t2 2.2s..2.4s 1..1.3
+
+# Count 1
+sfx 2.5s beep
+fade t1 2.5s..2.7s 0..1
+scale t1 2.5s..2.8s 0.2..1 ease=back
+fade wave1 2.5s..2.7s 0..0.8
+scale wave1 2.5s..3.2s 0.8..1.35 ease=out
+fade wave1 2.8s..3.2s 0.8..0
+fade t1 3.2s..3.4s 1..0
+scale t1 3.2s..3.4s 1..1.3
+
+# GO!
+sfx 3.5s success
+sfx 3.5s chime
+fade tgo 3.5s..3.7s 0..1
+scale tgo 3.5s..3.9s 0..1.15 ease=back
+scale tgo 3.9s..4.2s 1.15..1 ease=out
+fade wavego 3.5s..3.7s 0..1
+scale wavego 3.5s..4.3s 0.9..1.5 ease=out
+fade wavego 3.8s..4.4s 1..0
+color ring 3.5s..3.7s #1e293b>#10b981 prop=stroke
+```

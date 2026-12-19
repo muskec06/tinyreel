@@ -1,0 +1,27 @@
+```
+reel 640x360 8s bg=#0e1726 poster=8
+rect c1 40,90 180x150 r=12 fill=#1d2b4a
+circle n1 130,130 22 fill=#4f8cff in=c1
+text k1 130,138 "1" size=22 weight=bold anchor=middle in=c1
+text h1 130,200 "Sign up" size=18 weight=bold anchor=middle in=c1
+text s1 130,224 "Takes 30 seconds" size=13 fill=#9fb3d1 anchor=middle in=c1
+fade c1 0.5s..1.1s 0..1
+move c1 0.5s..1.1s from=0,20
+say 0.6s "Step one. Create an account."
+rect c2 230,90 180x150 r=12 fill=#1d2b4a
+circle n2 320,130 22 fill=#4f8cff in=c2
+text k2 320,138 "2" size=22 weight=bold anchor=middle in=c2
+text h2 320,200 "Personalize" size=18 weight=bold anchor=middle in=c2
+text s2 320,224 "Tell us what you like" size=13 fill=#9fb3d1 anchor=middle in=c2
+fade c2 2.5s..3.1s 0..1
+move c2 2.5s..3.1s from=0,20
+say 2.6s "Step two. Pick your interests."
+rect c3 420,90 180x150 r=12 fill=#1d2b4a
+circle n3 510,130 22 fill=#4f8cff in=c3
+text k3 510,138 "3" size=22 weight=bold anchor=middle in=c3
+text h3 510,200 "Explore" size=18 weight=bold anchor=middle in=c3
+text s3 510,224 "Dive into your feed" size=13 fill=#9fb3d1 anchor=middle in=c3
+fade c3 4.5s..5.1s 0..1
+move c3 4.5s..5.1s from=0,20
+say 4.6s "Step three. Start exploring."
+```

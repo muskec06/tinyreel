@@ -44,6 +44,7 @@ test('eval: the system prompt stays under 1,300 tokens and states how long speec
   assert.ok(getEncoding('o200k_base').encode(p).length < 1300);
   assert.match(p, /0\.4 s per word/);
   assert.match(p, /part 8s name/);
+  for (const k of ['repeat=3', 'swing=4', 'steps=6 every=1s']) assert.ok(p.includes(k), k); // D-124
 });
 
 test('edit eval: checks fail on the unedited reel and pass on a hand edit; lines counted', async () => {

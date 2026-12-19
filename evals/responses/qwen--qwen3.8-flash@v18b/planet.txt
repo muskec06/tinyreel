@@ -1,0 +1,26 @@
+reel 640x360 8s bg=#050814 audio=music poster=3
+circle star1 70,60 2 fill=#ffffff op=0.7
+circle star2 540,90 2 fill=#ffffff op=0.6
+circle star3 110,280 2 fill=#ffffff op=0.5
+circle star4 480,250 2 fill=#ffffff op=0.7
+circle orbitpath 320,180 70 stroke=#9ad1ff width=1 op=0.18 dash=4,6
+circle planet 320,180 11 fill=#4ea8de stroke=#bfe8ff width=1
+circle glow 320,180 46 fill=#ffd166 op=0.18
+circle sun 320,180 28 fill=#ffd166 stroke=#fff3b0 width=2
+move planet 0s..0.5s from=70,0 to=65,27 ease=linear
+move planet 0.5s..1s from=65,27 to=49,49 ease=linear
+move planet 1s..1.5s from=49,49 to=27,65 ease=linear
+move planet 1.5s..2s from=27,65 to=0,70 ease=linear
+move planet 2s..2.5s from=0,70 to=-27,65 ease=linear
+move planet 2.5s..3s from=-27,65 to=-49,49 ease=linear
+move planet 3s..3.5s from=-49,49 to=-65,27 ease=linear
+move planet 3.5s..4s from=-65,27 to=-70,0 ease=linear
+move planet 4s..4.5s from=-70,0 to=-65,-27 ease=linear
+move planet 4.5s..5s from=-65,-27 to=-49,-49 ease=linear
+move planet 5s..5.5s from=-49,-49 to=-27,-65 ease=linear
+move planet 5.5s..6s from=-27,-65 to=0,-70 ease=linear
+move planet 6s..6.5s from=0,-70 to=27,-65 ease=linear
+move planet 6.5s..7s from=27,-65 to=49,-49 ease=linear
+move planet 7s..7.5s from=49,-49 to=65,-27 ease=linear
+move planet 7.5s..8s from=65,-27 to=70,0 ease=linear
+notes 0s C4,E4,G4,A4,C5,A4,G4,E4 1s wave=sine vol=0.25

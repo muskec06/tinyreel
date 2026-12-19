@@ -1,0 +1,9 @@
+reel 640x360 6s bg=#0e1726 poster=3
+text label 320,110 "Uploading" size=26 anchor=middle fill=#c9d7ff
+text pct 320,150 "0%" size=34 anchor=middle fill=#ffffff
+rect track 100,185 440x24 r=12 fill=#1d2b4a stroke=#2b3c63 width=1
+rect fill 100,185 440x24 r=12 fill=#4f8cff
+scale fill 0s..5s 0..1 axis=x origin=100,185 ease=linear
+count pct 0s..5s 0..100 ease=linear
+fade label,pct,track,fill 0s..0.5s
+sfx 5s success

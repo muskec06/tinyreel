@@ -1,0 +1,7 @@
+```
+reel 640x360 5s bg=#0e1726 poster=2 sub=dark,words
+text title 320,180 "Hello" size=48 weight=bold anchor=middle fill=#ffffff
+fade title 0s..1.2s
+move title 0s..1.2s from=0,20
+say 0.5s "Hello!"
+```

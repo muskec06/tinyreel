@@ -1,0 +1,45 @@
+```reel
+reel 640x360 4s bg=#0b1120 poster=2.8 audio=music
+
+# Ascending sound bars
+rect p1 273,160 16x40 r=8 fill=#38bdf8
+rect p2 299,140 16x60 r=8 fill=#60a5fa
+rect p3 325,120 16x80 r=8 fill=#818cf8
+rect p4 351,100 16x100 r=8 fill=#a855f7
+
+# Success check mark and badge
+circle glow 320,150 72 fill=#10b981 op=0.1
+circle circle_bg 320,150 50 fill=#10b981 op=0.2 stroke=#10b981 width=3
+path check "M302 150 L316 166 L344 134" stroke=#34d399 width=6 cap=round join=round fill=none
+text label 320,230 "APPROVED" size=18 weight=bold fill=#f1f5f9 anchor=middle
+
+# Melody notes and sound
+notes 0.4s C4,E4,G4,B4 0.35 wave=bell
+tone 2.0s C5 1.5 wave=bell
+sfx 2.0s success
+
+# Bars scale up with melody
+scale p1 0.4s..0.7s 0..1 axis=y origin=281,200 ease=back
+scale p2 0.75s..1.05s 0..1 axis=y origin=307,200 ease=back
+scale p3 1.1s..1.4s 0..1 axis=y origin=333,200 ease=back
+scale p4 1.45s..1.75s 0..1 axis=y origin=359,200 ease=back
+
+# Bars resolve out
+scale p1 1.8s..2.0s 0
+scale p2 1.8s..2.0s 0
+scale p3 1.8s..2.0s 0
+scale p4 1.8s..2.0s 0
+fade p1 1.8s..2.0s 0
+fade p2 1.8s..2.0s 0
+fade p3 1.8s..2.0s 0
+fade p4 1.8s..2.0s 0
+
+# Check badge resolves in and draws
+scale glow 1.95s..2.5s 0..1 ease=out
+scale circle_bg 1.95s..2.35s 0..1 ease=back
+fade circle_bg 1.95s..2.15s
+draw check 2.15s..2.85s ease=out
+
+fade label 2.4s..2.8s
+move label 2.4s..2.8s from=0,10
+```

@@ -1,0 +1,100 @@
+```reel
+reel 640x360 12s bg=#0c1222 poster=3
+
+# Title header
+text title 205,42 "Electric Circuit" size=18 fill=#94a3b8 weight=bold anchor=middle
+text eq_top 488,42 "Ohm's Law" size=18 fill=#f8fafc weight=bold anchor=middle
+fade title,eq_top 0s..0.5s
+
+# --- Circuit Elements (Left) ---
+# Wire segments
+line w_tl 100,145 100,95 stroke=#475569 width=3.5 cap=round
+line w_t1 100,95 165,95 stroke=#475569 width=3.5 cap=round
+line w_t2 245,95 310,95 stroke=#475569 width=3.5 cap=round
+line w_r 310,95 310,255 stroke=#475569 width=3.5 cap=round
+line w_b 310,255 100,255 stroke=#475569 width=3.5 cap=round
+line w_bl 100,255 100,195 stroke=#475569 width=3.5 cap=round
+fade w_tl,w_t1,w_t2,w_r,w_b,w_bl 0s..0.6s
+
+# Resistor (Zigzag path)
+path res "M165 95 L173 83 L183 107 L193 83 L203 107 L213 83 L223 107 L233 83 L241 107 L245 95" fill=none stroke=#f43f5e width=3.5 cap=round join=round
+text lblR 205,68 "R (Resistor)" size=14 fill=#f43f5e weight=bold anchor=middle
+fade res,lblR 0.2s..0.8s
+
+# Battery
+line bat_w1 100,145 100,155 stroke=#475569 width=3
+line bat_pos 82,155 118,155 stroke=#f59e0b width=5 cap=round
+line bat_neg 90,170 110,170 stroke=#f59e0b width=7 cap=round
+line bat_w2 100,170 100,180 stroke=#475569 width=3
+line bat_pos2 82,180 118,180 stroke=#f59e0b width=5 cap=round
+line bat_neg2 90,195 110,195 stroke=#f59e0b width=7 cap=round
+text bat_plus 68,153 "+" size=18 fill=#f59e0b weight=bold anchor=middle
+text bat_minus 68,200 "−" size=18 fill=#f59e0b weight=bold anchor=middle
+text bat_lbl 50,176 "V" size=22 fill=#f59e0b weight=bold anchor=middle
+fade bat_w1,bat_pos,bat_neg,bat_w2,bat_pos2,bat_neg2,bat_plus,bat_minus,bat_lbl 0.2s..0.8s
+
+# Current Flow Indicator
+text lblI 280,74 "I →" size=15 fill=#38bdf8 weight=bold anchor=middle
+fade lblI 5.5s..6s
+
+# Flowing Current Dots
+circle d1 115,95 4 fill=#38bdf8
+circle d2 255,95 4 fill=#38bdf8
+circle d3 310,120 4 fill=#38bdf8
+circle d4 310,185 4 fill=#38bdf8
+circle d5 285,255 4 fill=#38bdf8
+circle d6 205,255 4 fill=#38bdf8
+circle d7 125,255 4 fill=#38bdf8
+fade d1,d2,d3,d4,d5,d6,d7 5.2s..5.6s
+move d1 5.2s..11.8s to=45,0
+move d2 5.2s..11.8s to=50,0
+move d3 5.2s..11.8s to=0,60
+move d4 5.2s..11.8s to=0,60
+move d5 5.2s..11.8s to=-75,0
+move d6 5.2s..11.8s to=-75,0
+move d7 5.2s..11.8s to=-20,0
+
+# --- Explanation Card (Right) ---
+rect card 365,68 245,218 r=14 fill=#131f37 stroke=#1e293b width=1.5
+move card 2.4s..2.8s from=0,30
+fade card 2.4s..2.8s
+
+# Formula Header
+text fV 415,108 "V" size=32 fill=#f59e0b weight=bold anchor=middle in=card
+text fEq 443,108 "=" size=26 fill=#94a3b8 weight=bold anchor=middle in=card
+text fI 470,108 "I" size=32 fill=#38bdf8 weight=bold anchor=middle in=card
+text fMul 496,108 "×" size=24 fill=#94a3b8 weight=bold anchor=middle in=card
+text fR 523,108 "R" size=32 fill=#f43f5e weight=bold anchor=middle in=card
+
+# Voltage Item
+circle bV 390,146 5 fill=#f59e0b in=card
+text tV1 405,146 "Voltage (V)" size=14 fill=#f8fafc weight=bold anchor=start in=card
+text tV2 405,164 "Push / potential difference" size=12 fill=#94a3b8 anchor=start in=card
+fade bV,tV1,tV2 3.2s..3.6s
+
+# Current Item
+circle bI 390,188 5 fill=#38bdf8 in=card
+text tI1 405,188 "Current (I)" size=14 fill=#f8fafc weight=bold anchor=start in=card
+text tI2 405,206 "Flow rate of charge" size=12 fill=#94a3b8 anchor=start in=card
+fade bI,tI1,tI2 5.8s..6.2s
+
+# Resistance Item
+circle bR 390,230 5 fill=#f43f5e in=card
+text tR1 405,230 "Resistance (R)" size=14 fill=#f8fafc weight=bold anchor=start in=card
+text tR2 405,248 "Opposition to current" size=12 fill=#94a3b8 anchor=start in=card
+fade bR,tR1,tR2 8.5s..8.9s
+
+# Highlight pulses
+pulse bat_pos,bat_neg,bat_pos2,bat_neg2,bat_lbl 3.2s..5.2s period=0.6 min=0.4
+pulse res,lblR 8.6s..10.6s period=0.6 min=0.4
+
+# Audio & Voice
+sfx 0.2s whoosh
+say 0.4s "Ohm's law defines how electricity moves through a circuit."
+sfx 2.5s chime
+say +0.3s "Voltage, V, is the push that drives charges from the battery."
+sfx 5.8s pop
+say +0.4s "Current, I, is the flow of electric charges along the wire."
+sfx 8.5s pop
+say +0.3s "Resistance, R, opposes that flow, limiting the current."
+```

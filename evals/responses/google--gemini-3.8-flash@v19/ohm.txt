@@ -1,0 +1,76 @@
+```reel
+reel 640x360 12s bg=#0b1329 poster=2
+
+# Formula Card
+rect f_bg 210,14 220x44 r=22 fill=#1e293b stroke=#334155
+text f_v 250,42 "V" size=26 weight=bold fill=#f59e0b anchor=middle
+text f_eq 284,42 "=" size=22 fill=#94a3b8 anchor=middle
+text f_i 318,42 "I" size=26 weight=bold fill=#38bdf8 anchor=middle
+text f_mul 352,42 "×" size=22 fill=#94a3b8 anchor=middle
+text f_r 386,42 "R" size=26 weight=bold fill=#f43f5e anchor=middle
+scale f_bg,f_v,f_eq,f_i,f_mul,f_r 0.2s..0.7s 0..1 ease=back
+
+# Wires
+line w_tl 140,175 140,100 stroke=#475569 width=4 cap=round
+line w_t1 140,100 270,100 stroke=#475569 width=4 cap=round
+line w_t2 370,100 500,100 stroke=#475569 width=4 cap=round
+line w_r  500,100 500,260 stroke=#475569 width=4 cap=round
+line w_b  500,260 140,260 stroke=#475569 width=4 cap=round
+line w_bl 140,260 140,195 stroke=#475569 width=4 cap=round
+draw w_tl,w_t1,w_t2,w_r,w_b,w_bl 0.3s..1s
+
+# Battery
+line b_pos 124,175 156,175 stroke=#f59e0b width=5 cap=round
+line b_neg 132,195 148,195 stroke=#f59e0b width=3 cap=round
+text b_p 165,174 "+" size=15 weight=bold fill=#f59e0b anchor=middle
+text b_m 165,198 "−" size=15 weight=bold fill=#94a3b8 anchor=middle
+text lbl_v 140,225 "Voltage (V)" size=13 weight=bold fill=#f59e0b anchor=middle
+fade b_pos,b_neg,b_p,b_m,lbl_v 0.5s..1s
+
+# Resistor
+path res "M 270 100 L 282 86 L 298 114 L 314 86 L 330 114 L 346 86 L 362 114 L 370 100" fill=none stroke=#f43f5e width=4 cap=round
+text lbl_r 320,72 "Resistance (R)" size=13 weight=bold fill=#f43f5e anchor=middle
+draw res 0.6s..1.2s
+fade lbl_r 0.6s..1.2s
+
+# Current label
+text lbl_i 320,295 "Current Flow (I)" size=13 weight=bold fill=#38bdf8 anchor=middle
+fade lbl_i 0.8s..1.3s
+
+# Flowing Current Dots
+circle dot1 160,100 4 fill=#38bdf8
+circle dot2 220,100 4 fill=#38bdf8
+circle dot3 400,100 4 fill=#38bdf8
+circle dot4 460,100 4 fill=#38bdf8
+circle dot5 500,135 4 fill=#38bdf8
+circle dot6 500,205 4 fill=#38bdf8
+circle dot7 460,260 4 fill=#38bdf8
+circle dot8 380,260 4 fill=#38bdf8
+circle dot9 300,260 4 fill=#38bdf8
+circle dot10 220,260 4 fill=#38bdf8
+circle dot11 140,240 4 fill=#38bdf8
+circle dot12 140,135 4 fill=#38bdf8
+
+fade dot1,dot2,dot3,dot4,dot5,dot6,dot7,dot8,dot9,dot10,dot11,dot12 1s..1.4s
+move dot1,dot2,dot3,dot4 1s..3s to=60,0 repeat=5 ease=linear
+move dot5,dot6 1s..3s to=0,70 repeat=5 ease=linear
+move dot7,dot8,dot9,dot10 1s..3s to=-80,0 repeat=5 ease=linear
+move dot11 1s..3s to=0,-35 repeat=5 ease=linear
+move dot12 1s..3s to=0,-35 repeat=5 ease=linear
+
+# Emphases & Audio
+say 0.5s "Ohm's law defines how voltage, current, and resistance interact."
+
+say 3.8s "Voltage from the battery pushes electric charge through the circuit."
+sfx 3.8s pop
+scale b_pos,b_neg,lbl_v,f_v 3.8s..4.4s 1.2 swing=1 ease=out
+
+say 7.3s "The resistor opposes the flow, controlling the current."
+sfx 7.3s pop
+scale res,lbl_r,f_r 7.3s..7.9s 1.2 swing=1 ease=out
+
+say 9.6s "Together: V equals I times R."
+sfx 9.6s chime
+scale f_bg 9.6s..10.2s 1.08 swing=1 ease=out
+scale f_i,lbl_i 9.6s..10.2s 1.2 swing=1 ease=out
+```

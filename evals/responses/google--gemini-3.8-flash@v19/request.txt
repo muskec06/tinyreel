@@ -1,0 +1,64 @@
+```reel
+reel 640x360 8.2s bg=#0b1120 poster=4 sub=words
+
+# Nodes background cards
+rect card1 60,110 120x130 r=16 fill=#162238 stroke=#263859 width=1
+rect card2 260,110 120x130 r=16 fill=#162238 stroke=#263859 width=1
+rect card3 460,110 120x130 r=16 fill=#162238 stroke=#263859 width=1
+
+# Connecting lines
+line link1 180,175 260,175 stroke=#263859 width=3 dash=4,4
+line link2 380,175 460,175 stroke=#263859 width=3 dash=4,4
+
+# Icons
+icon u 120,160 user size=44 stroke=#38bdf8 width=2
+text u-txt 120,215 "Client" size=14 weight=bold fill=#e2e8f0 anchor=middle
+
+icon s 320,160 server size=44 stroke=#a78bfa width=2
+text s-txt 320,215 "Server" size=14 weight=bold fill=#e2e8f0 anchor=middle
+
+icon d 520,160 database size=44 stroke=#34d399 width=2
+text d-txt 520,215 "Database" size=14 weight=bold fill=#e2e8f0 anchor=middle
+
+# Packet / Request token
+circle pkt 120,175 7 fill=#38bdf8
+
+# Reveal cards & icons
+fade card1,card2,card3 0.1s..0.5s stagger=0.15
+fade u,s,d,u-txt,s-txt,d-txt 0.2s..0.6s stagger=0.15
+scale card1,card2,card3 0.1s..0.6s 0.8..1 ease=back stagger=0.15
+
+# Packet animation (Client -> Server -> Database -> Server -> Client)
+fade pkt 0s..1.0s 0
+fade pkt 1.0s..1.2s 1
+
+# 1. Client -> Server
+sfx 1.1s click
+move pkt 1.2s..2.2s to=200,0 ease=inout
+color pkt 2.1s..2.3s #38bdf8>#a78bfa
+sfx 2.2s beep
+
+# 2. Server -> Database
+move pkt 3.0s..4.0s from=200,0 to=400,0 ease=inout
+color pkt 3.8s..4.0s #a78bfa>#34d399
+sfx 4.0s pop
+
+# Pulse database on query
+scale d 4.0s..4.3s 1..1.15 ease=out swing=1
+
+# 3. Database -> Server
+move pkt 4.8s..5.8s from=400,0 to=200,0 ease=inout
+color pkt 5.6s..5.8s #34d399>#38bdf8
+sfx 5.8s click
+
+# 4. Server -> Client
+move pkt 6.0s..7.0s from=200,0 to=0,0 ease=inout
+sfx 7.0s chime
+scale u 7.0s..7.3s 1..1.15 ease=out swing=1
+
+# Narration
+say 0.4s "A user sends a request to the server."
+say +0.2s "The server queries the database for records."
+say +0.2s "The database returns the requested data..."
+say +0.2s "...and the server delivers the response back."
+```

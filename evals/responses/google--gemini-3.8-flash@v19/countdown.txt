@@ -1,0 +1,46 @@
+```reel
+reel 640x360 5s bg=#0b0f19 poster=3.8
+
+circle ring_bg 320,170 90 fill=#111827 stroke=#1e293b width=6
+circle pulse_ring 320,170 90 fill=none stroke=#38bdf8 width=4 op=0
+circle burst 320,170 20 fill=none stroke=#22c55e width=6 op=0
+
+text num3 320,202 "3" size=96 weight=bold anchor=middle fill=#f8fafc op=0
+text num2 320,202 "2" size=96 weight=bold anchor=middle fill=#f8fafc op=0
+text num1 320,202 "1" size=96 weight=bold anchor=middle fill=#f8fafc op=0
+text go 320,204 "GO!" size=104 weight=bold anchor=middle fill=#22c55e op=0
+
+# Countdown 3
+sfx 0.5s beep
+fade num3 0.5s..0.7s 0..1
+scale num3 0.5s..0.8s 0.3..1 ease=back
+fade num3 1.2s..1.4s 1..0
+scale num3 1.2s..1.4s 1..1.4
+
+# Countdown 2
+sfx 1.5s beep
+fade num2 1.5s..1.7s 0..1
+scale num2 1.5s..1.8s 0.3..1 ease=back
+fade num2 2.2s..2.4s 1..0
+scale num2 2.2s..2.4s 1..1.4
+
+# Countdown 1
+sfx 2.5s beep
+fade num1 2.5s..2.7s 0..1
+scale num1 2.5s..2.8s 0.3..1 ease=back
+fade num1 3.2s..3.4s 1..0
+scale num1 3.2s..3.4s 1..1.4
+
+# Go!
+sfx 3.5s success
+color ring_bg 3.5s #111827>#052e16
+color ring_bg 3.5s prop=stroke #1e293b>#22c55e
+
+fade burst 3.5s..3.6s 0..1
+scale burst 3.5s..4.3s 1..8 ease=out
+fade burst 3.8s..4.3s 1..0
+
+fade go 3.5s..3.7s 0..1
+scale go 3.5s..3.9s 0.2..1.15 ease=back
+scale go 3.9s..4.1s 1.15..1 ease=out
+```

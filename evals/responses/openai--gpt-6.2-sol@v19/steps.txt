@@ -1,0 +1,27 @@
+reel 640x360 7s bg=#0e1726 poster=5.5
+text title 32,76 "Get started" size=36 weight=700 fill=#f8fafc
+text eyebrow 34,37 "QUICK SETUP" size=13 weight=700 fill=#7dd3fc
+rect first 32,112 184x174 r=16 fill=#192840 stroke=#304866 width=1
+circle badge1 61,143 16 fill=#7dd3fc in=first
+text number1 61,149 "1" size=16 weight=700 anchor=middle fill=#0e1726 in=first
+text label1 49,205 "Create account" size=18 weight=700 fill=#f8fafc in=first
+text detail1 49,235 "Sign up with email." size=14 fill=#bbcbe0 in=first
+rect second 228,112 184x174 r=16 fill=#192840 stroke=#304866 width=1
+circle badge2 257,143 16 fill=#7dd3fc in=second
+text number2 257,149 "2" size=16 weight=700 anchor=middle fill=#0e1726 in=second
+text label2 245,205 "Set up profile" size=18 weight=700 fill=#f8fafc in=second
+text detail2 245,235 "Add a name and photo." size=14 fill=#bbcbe0 in=second
+rect third 424,112 184x174 r=16 fill=#192840 stroke=#304866 width=1
+circle badge3 453,143 16 fill=#7dd3fc in=third
+text number3 453,149 "3" size=16 weight=700 anchor=middle fill=#0e1726 in=third
+text label3 441,205 "Take the tour" size=18 weight=700 fill=#f8fafc in=third
+text detail3 441,235 "Find the key tools." size=14 fill=#bbcbe0 in=third
+fade first 0.4s..0.85s 0..1
+move first 0.4s..0.85s from=0,16 ease=out
+fade second 2.25s..2.7s 0..1
+move second 2.25s..2.7s from=0,16 ease=out
+fade third 4.1s..4.55s 0..1
+move third 4.1s..4.55s from=0,16 ease=out
+sfx 0.65s pop vol=0.25
+sfx 2.5s pop vol=0.25
+sfx 4.35s pop vol=0.25
