@@ -192,7 +192,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-leaf-market](steps/phase-175/01-edit-leaf-market.md) | done | e87577d |
-| [02-phase175-gate](steps/phase-175/02-phase175-gate.md) | done | HASH |
+| [02-phase175-gate](steps/phase-175/02-phase175-gate.md) | done | a041442 |
 
 ## Phase 176 — Edits keep the form
 
@@ -211,7 +211,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-175/02-phase175-gate — done (HASH)
+### phase-175/02-phase175-gate — done (a041442)
 - What exists: report docs/reports/2026-12-19-phase-175.md, 0.176.0, phase-176 step files (the guide's parts line and edits; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, tools/edit-eval.mjs, tools/eval.mjs --live (v21), the token check. Left: none.
 
