@@ -155,7 +155,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-repeat](steps/phase-138/01-repeat.md) | done | a4f0410 |
-| [02-phase138-gate](steps/phase-138/02-phase138-gate.md) | done | HASH |
+| [02-phase138-gate](steps/phase-138/02-phase138-gate.md) | done | 141898c |
 
 ## Phase 139 — How sound travels
 
@@ -174,7 +174,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-138/02-phase138-gate — done (HASH)
+### phase-138/02-phase138-gate — done (141898c)
 - What exists: report docs/reports/2026-12-19-phase-138.md, 0.139.0, phase-139 step files (sound-waves showcase; gate).
 - Next step will use: `repeat=` (LANGUAGE `### repeat`), `words` on cue, `say +…`, examples/water-cycle.reel as a model. Left: none.
 
