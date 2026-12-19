@@ -183,7 +183,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-skipped-words](steps/phase-161/01-skipped-words.md) | done | HASH |
+| [01-skipped-words](steps/phase-161/01-skipped-words.md) | done | e5f0aad |
 | [02-phase161-gate](steps/phase-161/02-phase161-gate.md) | pending | |
 
 ## Tried and rejected
@@ -196,7 +196,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-161/01-skipped-words — done (HASH)
+### phase-161/01-skipped-words — done (e5f0aad)
 - What exists: READS/FLAGS table and unreadWords() in src/compile.js (D-135), warning kind `unread-word`; test; LANGUAGE.md move line. Two old tests that used `move … 30,0` now say to=.
 - Counted: saved answers 6 lines in 2 answers (type with its text), no clean count changes; gallery 0.
 - Next step will use: the gate. Left: none.
