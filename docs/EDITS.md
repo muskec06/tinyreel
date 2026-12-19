@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 91 of 100 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 99 of 108 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1757,6 +1757,203 @@ Qwen 3.8 Flash
 + words eq2 11.5s..12.5s "1 kg × 1 m = 1,1 kg × 3 m = 3"
 + say +0.3s "Move the light weight out to three metres, and it tips the other way."
 + say +0.3s "Weight times distance: two times one equals two, but one times three equals three."
+```
+
+</details>
+
+### doppler-three-semitones
+
+> Make the pitch drop three semitones instead of two.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=nVbLjuM2ELz7KwqeYwSCpKhXAh12kcclx_wALbVGRGRRIKXxOF8fkJI99u6OgfXFBorVxWa1SNQL_ukJv9tpGsiBuo6a-VdoeONohLfL2Hr05rUnB-1hZjT2SB56bDHYEznYsaGA99pj0t5Tm-BAjV48Ye4JjXY4LGPTk8cyReik34JET7qNQn5ypFsf1o6wy4wD9WZs2c4RDcgVf09zDqk8Dq_1Cz8IKSUm62dytRDwy6E-Wdd66KU1tj4u3jS7md5nzGYeCKnkSaqw__6oe3jzH9VS4kTmtZ_rgnN0ZhjqFyqJumLnqJnhrG7BE5nx2I1SG0d0skqL3WBGwqBHCpxCBk7897Oz_1L9UnWHtClxMu3c1xKt9n0tVCLkzjR2xNkuUJwnUigsntzaU6qu9Vsr8URnuwyRLSqJ_dku2xFEuvW0brZrjGsGwkmg4onMJWSxnWy0I12li7ZNu2ZrLYWdan4tlRBp-WRtClHmT9YqyFQ9WZtBlvLJ2hxp-qxXBdLiWa9KKPmsVxVU8axXgiOTP2tWvA_hTodvPJPI-buUcHX2g2vT6AOyPJFKQZbvItDSOxrMWDfaXToa9HFCwROpBC5XrOsynekLMV6B3iDLeSIKjv36NF3uQP79Ne66VuT52nusHiyE3KrjC_agWJFOu24t7nRL23vCPWOcZX53tG_rA6c8Y6LwmG2dSZ5wkPZUh3dBu920DH473IU3kTO2rTnLcDRjzZlc9U8CimWeMcVyD86qnW_0cINXAeWCMXG3xaW4uJI2SCJjhWcsY-Wd3gUXnMlHkhLlLW9DU-Ss8owVd5oXVAimHmmmqG55G6pQMuEZK9eGrqoXXMjVks9UFYS4JW5whoqlwZO1p6vsBRfp6sxnshmEvCVucA7Bo9eCfzOpj5XskW4OkX7QNrAIZyhWa-7n9bGSPx5YAaFuiRtchmNE09M73Q-8eDy0EiK7JW5wFbaLrqtv5vaxUj4eXAVR3BIvHzMPO0bns29md7NUPZ5eYJa3zBXvDar4TWR-BcKjoC7j2I12Jg_l8VUlf6nkqV9wpmLQqWdn8GaHmjMhN2khg1lfVPKnSh7-fqLi9RnhI8P-b-NnGjHba2ZbU1rrTMhYk_YxMrB9rPmFs9Rj_4duejgzvsJ4hAc_7ADbrXkvgadxjjmsc_aIU0_uI8qdtIeeMfd6xtEeaZzvtb-EVJdc6U2vPYWOPOxpXJNfAm8D4bzmwpAKYwoMm29Z817za4yDyVqzhsXQXtT5UfwMm09mbnq0zk7-XiyEwNWpkd4odji-kv8NdhzON_E0ntBRsCoEtNay_e5_"><img src="https://muskec06.github.io/tinyreel/media/edits/doppler-three-semitones-before.jpg" width="200" alt="doppler-three-semitones: before"></a><br>[`doppler.reel`](../evals/edit-bases/doppler.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVbLjuM2ELz7KwqeYwSCpKhXAh2yyGIvOeYHaKk1IiKLAimNx_n6gJTssXd3HMQXGyhWF5vVIlEv-Ksn_GGnaSAH6jpq5l-h4Y2jEd4uY-vRm9eeHLSHmdHYI3noscVgT-Rgx4YC3muPSXtPbYIDNXrxhLknNNrhsIxNTx7LFKGTfgsSPek2CvnJkW59WDvCLjMO1JuxZTtHNCBX_D3NOaTyOLzWL_wgpJSYrJ_J1ULAL4f6ZF3roZfW2Pq4eNPsZnqfMZt5IKSSJ6nC_sej7uHNP1RLiROZ136uC87RmWGoX6gk6oqdo2aGs7oFT2TGYzdKbRzRySotdoMZCYMeKXAKGTjx38_O_k31S9Ud0qbEybRzX0u02ve1UImQO9PYEWe7QHGeSKGweHJrT6m61m-txBOd7TJEtqgk9me7bEcQ6dbTutmuMa4ZCCeBiicyl5DFdrLRjnSVLto27ZqttRR2qvm1VEKk5ZO1KUSZP1mrIFP1ZG0GWcona3Ok6bNeFUiLZ70qoeSzXlVQxbNeCY5M_l-z4n0Idzp845lEzt-lhKuzn1ybRh-Q5YlUCrJ8F4GW3tFgxrrR7tLRoI8TCp5IJXC5Yl2X6UxfiPEK9AZZzhNRcOzXp-lyB_Ifr3HXtSLP195j9WAh5FYdX7AHxYp02nVrcadb2t4T7hnjLPO7o31bHzjlGROFx2zrTPKEg7SnOrwL2u2mZfDb4S68iZyxbc1ZhqMZa87kqn8SUCzzjCmWe3BW7Xyjhxu8CigXjIm7LS7FxZW0QRIZKzxjGSvv9C644Ew-kpQob3kbmiJnlWesuNO8oEIw9UgzRXXL21CFkgnPWLk2dFW94EKulnymqiDELXGDM1QsDZ6sPV1lL7hIV2c-k80g5C1xg3MIHr0W_LtJfaxkj3RziPSDtoFFOEOxWnM_r4-V_PHACgh1S9zgMhwjmp7e6X7gxeOhlRDZLXGDq7BddF19N7ePlfLx4CqI4pZ4-Zh52DE6n303u5ul6vH0ArO8Za54b1DFbyLzKxAeBXUZx260M3kojy8q-aaSp37BmYpBp56dwZsdas6E3KSFDGZ9e1HJV5X8998nWl6fET417P80fqYRs70mtzWrtc6EpDVpH4MD28eaXzhLPfZfddPDmfEVxiM8-2EH2G5NfQk8jXNMY52zR5x6ch-B7qQ99Iy51zOO9kjjfK_9e8h2yZXe9NpT6MjDnsY1_yXwNhDOazoM2TBmwbD5ljjvNb_EUJisNWtkDO1FnZ-F0LD5ZOamR-vs5O_FQhRcnRrpjWKH4yv532DH4XwTUuMJHQWrQkxrLdvv_gU"><img src="https://muskec06.github.io/tinyreel/media/edits/doppler-three-semitones-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVbLjuM2ELz7KwqeYwSCpKgXAh2yyGIvOeYHaKk1IiKLAkmNx_n6gJLssScZL-KLBBSrq7urSYKOaECu-Huac0jlcXitX_hBSCkxWR_I1ULAz4f6ZF3roefW2Po4e9PsAr0HBBMGQip5kirs_-wJv9tpGsiBuo6asIc3f1MtJU5kXvtQF5yjM8NQv1BJ1BU7R02As7oFT2TGl2qU2jiik1Va7AYzEgY9UuQUMnKWvw_O_kX1S9Ud0qbEybShryVa7ftaqETInWnsiLOdoThPpFCYPbm1plRd47dSlo7Odh4Wtqgk9mc7by2IdKtpTbZrjGsGwkmg4onMJWSxdTbaka7SRdumXbOVlsJONb-GSoi0fDI2hSjzJ2MVZKqejM0gS_lkbI40fdarAmnxrFcllHzWqwqqeNYrwZHJ_2vWch4a7RD3eCaR83cp4ersP45Now_I8kQqBVm-i0hL72gwY91od6lo0McJBU-kErgcsa7LdKYvxOUI9AZZzhNRcOx789qTu5yB_N_HuOtakedr7Uv0YCHkFj3Y08NgRTrtujW40y1t9wn3jHGW-d3RvtFqhmdMFB7B1pnkCQdpT3W8F7TbTfPgt-YuvImcsW3NWYajGWvO5Kp_ElAs84wplntwVu18o4cbvIooF4yJuxSX4OJK2iCJjBWesYyVd3oXXHAmH0lKlLe8DU2Rs8ozVtxpXlAhmHqkmaK65W2oQsmEZ6xcC7qqXnAhV0u-UlUQ4pa4wRkqlkZP1pqushdcpKszX8lmEPKWuME5BF-8FvzTpD5Wske6OUT6QdvAIvZQrNbcz-tjJX88sAJC3RI3uIxtLKand7ofePF4aCVEdkvc4CqmW1xXn-b2sVI-HlwFUdwSL5uZx4yL89mn2d0sVY-nF5nlLXPFe4Nq2ROZX4F4KajLOHajDeShPL6p5IdKnvqCM4WTfqM6OIM3O9ScCblJCxnN-vGiku8q-fnvCy2vz4hbDfs_jA80IlhoeONohPYwAa0zb-Qxab88HNh-ifmFs9Rj_103PZwZX2E84rUfM8B28HYe2wSexgA7B3TOHnHqyRFCv953J-2hA0KvA472SGO41_6tJ90mV3rTa0-xIg97GpdEPoG3kXDGYR6bHvMEPbZrcqzX-r3mN-rNuIqe4SdHuo3lLTp2bCg23OulW09b8smEpkfr7OTvxeJTcHVqpDdaKhxfyf8KOw7nJXQpcu3QUbQqPtNay_a7fwA"><img src="https://muskec06.github.io/tinyreel/media/edits/doppler-three-semitones-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +1 −2 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVbLjuM2ELz7KwqeYwSCpKhXAh2yyGIvOeYHaKk1IiKLAimNx_n6gJTssXd3HMQXGyhWF5vVIlEv-Ksn_GGnaSAH6jpq5l-h4Y2jEd4uY-vRm9eeHLSHmdHYI3noscVgT-Rgx4YC3muPSXtPbYIDNXrxhLknNNrhsIxNTx7LFKGTfgsSPek2CvnJkW59WDvCLjMO1JuxZTtHNCBX_D3NOaTyOLzWL_wgpJSYrJ_J1ULAL4f6ZF3roZfW2Pq4eNPsZnqfMZt5IKSSJ6nC_sej7uHNP1RLiROZ136uC87RmWGoX6gk6oqdo2aGs7oFT2TGYzdKbRzRySotdoMZCYMeKXAKGTjx38_O_k31S9Ud0qbEybRzX0u02ve1UImQO9PYEWe7QHGeSKGweHJrT6m61m-txBOd7TJEtqgk9me7bEcQ6dbTutmuMa4ZCCeBiicyl5DFdrLRjnSVLto27ZqttRR2qvm1VEKk5ZO1KUSZP1mrIFP1ZG0GWcona3Ok6bNeFUiLZ70qoeSzXlVQxbNeCY5M_l-z4n0Idzp845lEzt-lhKuzn1ybRh-Q5YlUCrJ8F4GW3tFgxrrR7tLRoI8TCp5IJXC5Yl2X6UxfiPEK9AZZzhNRcOzXp-lyB_Ifr3HXtSLP195j9WAh5FYdX7AHxYp02nVrcadb2t4T7hnjLPO7o31bHzjlGROFx2zrTPKEg7SnOrwL2u2mZfDb4S68iZyxbc1ZhqMZa87kqn8SUCzzjCmWe3BW7Xyjhxu8CigXjIm7LS7FxZW0QRIZKzxjGSvv9C644Ew-kpQob3kbmiJnlWesuNO8oEIw9UgzRXXL21CFkgnPWLk2dFW94EKulnymqiDELXGDM1QsDZ6sPV1lL7hIV2c-k80g5C1xg3MIHr0W_LtJfaxkj3RziPSDtoFFOEOxWnM_r4-V_PHACgh1S9zgMhwjmp7e6X7gxeOhlRDZLXGDq7BddF19N7ePlfLx4CqI4pZ4-Zh52DE6n303u5ul6vH0ArO8Za54b1DFbyLzKxAeBXUZx260M3kojy8q-aaSp37BmYpBp56dwZsdas6E3KSFDGZ9e1HJV5X8998nWl6fET417P80fqYRs70mtzWrtc6EpDVpH4MD28eaXzhLPfZfddPDmfEVxiM8-2EH2G5NfQk8jXNMY52zR5x6ch-B7qQ99Iy51zOO9kjjfK_9e8h2yZXe9NpT6MjDnsY1_yXwNhDOazoM2TBmwbD5ljjvNb_EUJisNWtkDO1FnZ-F0LD5ZOamR-vs5O_FQhRcnRrpjWKH4yv532DH4XwTUuMJHQWrQkxrLdvv_gU"><img src="https://muskec06.github.io/tinyreel/media/edits/doppler-three-semitones-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVbLjuM2ELz7KwqeYwSCpKhXAh2yyGIvOeYHaKk1IiKLAimNx_n6gJTssXd3HMQXGyhWF5vVIlEv-Ksn_GGnaSAH6jpq5l-h4Y2jEd4uY-vRm9eeHLSHmdHYI3noscVgT-Rgx4YC3muPSXtPbYIDNXrxhLknNNrhsIxNTx7LFKGTfgsSPek2CvnJkW59WDvCLjMO1JuxZTtHNCBX_D3NOaTyOLzWL_wgpJSYrJ_J1ULAL4f6ZF3roZfW2Pq4eNPsZnqfMZt5IKSSJ6nC_sej7uHNP1RLiROZ136uC87RmWGoX6gk6oqdo2aGs7oFT2TGYzdKbRzRySotdoMZCYMeKXAKGTjx38_O_k31S9Ud0qbEybRzX0u02ve1UImQO9PYEWe7QHGeSKGweHJrT6m61m-txBOd7TJEtqgk9me7bEcQ6dbTutmuMa4ZCCeBiicyl5DFdrLRjnSVLto27ZqttRR2qvm1VEKk5ZO1KUSZP1mrIFP1ZG0GWcona3Ok6bNeFUiLZ70qoeSzXlVQxbNeCY5M_l-z4n0Idzp845lEzt-lhKuzn1ybRh-Q5YlUCrJ8F4GW3tFgxrrR7tLRoI8TCp5IJXC5Yl2X6UxfiPEK9AZZzhNRcOzXp-lyB_Ifr3HXtSLP195j9WAh5FYdX7AHxYp02nVrcadb2t4T7hnjLPO7o31bHzjlGROFx2zrTPKEg7SnOrwL2u2mZfDb4S68iZyxbc1ZhqMZa87kqn8SUCzzjCmWe3BW7Xyjhxu8CigXjIm7LS7FxZW0QRIZKzxjGSvv9C644Ew-kpQob3kbmiJnlWesuNO8oEIw9UgzRXXL21CFkgnPWLk2dFW94EKulnymqiDELXGDM1QsDZ6sPV1lL7hIV2c-k80g5C1xg3MIHr0W_LtJfaxkj3RziPSDtoFFOEOxWnM_r4-V_PHACgh1S9zgMhwjmp7e6X7gxeOhlRDZLXGDq7BddF19N7ePlfLx4CqI4pZ4-Zh52DE6n303u5ul6vH0ArO8Za54b1DFbyLzKxAeBXUZx260M3kojy8q-aaSp37BmYpBp56dwZsdas6E3KSFDGZ9e1HJV5X8998nWl6fET417P80fqYRs70mtzWrtc6EpDVpH4MD28eaXzhLPfZfddPDmfEVxiM8-2EH2G5NfQk8jXNMY52zR5x6ch-B7qQ99Iy51zOO9kjjfK_9e8h2yZXe9NpT6MjDnsY1_yXwNhDOazoM2TBmwbD5ljjvNb_EUJisNWtkDO1FnZ-F0LD5ZOamR-vs5O_FQhRcnRrpjWKH4yv532DH4XwTUuMJHQWrQkxrLdvv_gU"><img src="https://muskec06.github.io/tinyreel/media/edits/doppler-three-semitones-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +1 −1 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- notes 12.2s A4,F4,A4,F4,A4,F4,A4,F4,A4,F4,A4,F4 0.4 wave=tri vol=0.12
++ notes 12.2s G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4 0.4 wave=tri vol=0.12
+
+GPT-6.2 Sol
+- # The Doppler effect: a siren sounds higher as it comes and lower once it has passed, because the car bunches up the waves ahead and spreads them out behind.
+- notes 12.2s A4,F4,A4,F4,A4,F4,A4,F4,A4,F4,A4,F4 0.4 wave=tri vol=0.12
++ notes 12.2s G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4 0.4 wave=tri vol=0.12
+
+Gemini 3.8 Flash
+- notes 12.2s A4,F4,A4,F4,A4,F4,A4,F4,A4,F4,A4,F4 0.4 wave=tri vol=0.12
++ notes 12.2s G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4 0.4 wave=tri vol=0.12
+
+Qwen 3.8 Flash
+- notes 12.2s A4,F4,A4,F4,A4,F4,A4,F4,A4,F4,A4,F4 0.4 wave=tri vol=0.12
++ notes 12.2s G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4 0.4 wave=tri vol=0.12
+```
+
+</details>
+
+### dns-wikipedia
+
+> Look up wikipedia.org instead of example.com.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=nVa7kuM2EMz1FVPcwIG5KAAEHzoXMwd2comvyjFIDlcokQQLA60kf70LgB6rO90Gl7GAnu5G4zF8gT-__gOTtfvD-gU0LHpGmMweAU96XidkvZ2hw97OSGH-MHfoQA-DQyLozqBpb5Y38DsEZ63P41esInTv6Aj0MsRBMh5_I7DHJcmk-T_inF7oiA4MQa_7HQ4wWgcLnjx4MyPbOMQJKsVPRcVB1gTdW_vCOyGlhNWSR9eKCujQtUfrBtr4VOonhELyvFCQ_WWP1wWOZhkIjKfrQjIg8x-2UsIRzdvOtzXnMJppal-wQRzrjcPeQ-fskdBBwfNagqj5qanAtc0FKipZFBrIO7vH9kWhLsYRjmbwu1YmS90EQpT5toLsQnaRFsWFZDt2Rd8k9MEluCg4ZB825FpTf243RhnMSs6j25r_3G3SvbqFQdOuLXOVjPTJR0g7i6yfue7NmtClhGxbMNEoJkXJhLpWlT_6rhG5FmDXlifzDglkyXNRchCSn8oH74PslLp5H8dBVNVj0m6CQvBcNBwyh2Sn93vWT_QTRSrVC8VaWUjINO1vh_tarx6KPpq21oOqeV5xEIqf1CfHo2-0qvA709b6CUrF86aB7KNk-Wx_7RzFYkS_oNbbOYmJuoHs4539THWhKCrVr4kulDRl1UC2kGBPzrV6lO2N6yeEmd7SltYl1LcdGKuhTDsw6gEvd54TY5yVtPHnFdM1IsYkUwT9wZF1CRwYS9YQYxVtZvueRipirCYYnZ3bVyF4_lpxQE3YmsUe_B1YM0WMNYHV21ZUPH_dyqfIhgXSLasi8jVAH5HRTjh32wtyS5v4ksVBoSgXFSspHccQVR4-vosvf7xsd3kh4iKFZM3d6nOnoghAdff5E5hiEViy4sbYNM-hJSsDNPq_sr7-DBx9bpm8QH9MPyYVn5htjF9sWUP37Yy1cbQk4Jv1MBFeHkIpoxGpwtSKztihFTCbpeVMbUifgceI_93hAmd7gHh4nvREGGy8PHlAufC1Hjw6GI0jDwvipbmkZsmyyP07D1Flf_vQMUMrvT5KORx3pt8Bee1CR_K35-Z6G7-EkTOQPueh-Cr_SPxtd_N167yrNYsHbz9pv_mlPWsPdkF4M-9IEf7M_LfbOKQfgk73-8Afc7g0tMRoCPa4ejAL6JT_I9XXa2_PP_b_xEre6fA8xysYpyNBDkfjd7BY8M6sISg9TSzb_A8"><img src="https://muskec06.github.io/tinyreel/media/edits/dns-wikipedia-before.jpg" width="200" alt="dns-wikipedia: before"></a><br>[`dns.reel`](../evals/edit-bases/dns.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVY9b-M4EO39KwZKscUpBElRH96Duiv2mm1ugatpaWQTlkWBQ8fx_foDScuOEyfFdgL55r3HmSFHT_DXz39gtHZ_nL-DhkkfEEazRziZvZmxN5pZt4UNdvaAFBDHwwYd6L53SASbM2jam2kLfofgrPV5_IpRhO4FHYGe-rhIxuM3AnuaklDa_zPu6YlO6MAQdLrbYQ-DdTDhqwdvDshWDnGESvHXouIga4LNtn3iGyGlhNmSR9eKCui4aU_W9bTyKdSPCIXkeaEg-2FPyxEHM_UExtNykAzI_IetlHBCs935tuYcBjOO7RM2iEO9cth52Dh7InRQ8LyWIGr-2lTg2uYCFZUsCg3knd1j-6RQF8MAJ9P7XSuTpc0IQpT5uoLsQnaRFsWFZD1siq5J6KNLcFFwyO5KskTVXxuOyQx2JefRb80_95uUF7_Qa9q1Za6SlS45CfnOIutXvjszJ3QpIZO8YQ1nolRMSrWElR-N14hcC7Bzy5N7hwSy5LkoOQjJX8s7873cKHU1Pwy9qKr7ZLsRCsFz0XDIHJIdX27pfqCfKFKonijGykJCpml_7e8lXt0FvTVtrQdV87ziIBR_VV90SNdoVeE709b6EUrF86aB7K1k-ajA9hDFYop-Q62zhyQm6gayt9f2K9WJoqhUvyc6UdKUVQPZRJyF1j68b211L9wZ140IB9qmotYl1NcaDFVfphoMusfLxefEGGclrfx5xnSXiDHJFEF3dGRdAgfGkjXEWEWrg31JKxUxVhMMzh7aZyF4_lxxQE3Ymske_Q1YM0WMNYHV21ZUPH9ey4fIhgXSNasi8jlA75HRTui89QW5plV8zuKiUJSLipWUGjKkKg8fHxKYv7txNwdCxHMKyZqb28dmRRGA6mb1E5hiEViy4srYNI-hJSsDNB5hYX3-DBx9rpm8QD8WICYrPjTrWAGxZg3dKhpj42pJwFfzcSS8PIdSRiNSha0ZnbF9K-BgppYztSJ9Bh6z_O8OJzjbI8T-eTgdobceQsoDzoXbNB89OhiMIw8T4mXMpLHJssj-Bw_Jyv72YXaGobq8TTmcdqbbAXntwmzy11dnuZTfw8oZSJ_zELzI3xP_2uGycZ3BszWTB2-_GMT5ZVBrD3ZC2JoXpAh_ZP7XdR3Sr8FGd_vAH_NwGW2J0RDscfZgJtCpAvdUP5cpn7_9E0is5J0Or3S8h3E7EuRwMn4HkwXvzBwSpceRZav_AQ"><img src="https://muskec06.github.io/tinyreel/media/edits/dns-wikipedia-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +9 −9 | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVZNb-M2EL37VwyUQw-VCZL6TAEdCuyhe2kLtMCeaWlkEZZFg0PHSX99QUqyZcfJpttcBIjivHnkvDcai9hDnvLnJOegjs7AZls98I2QUsLBkENbiRzouKlOxja0eoAvv_8FvTG74-EXcB2CNcbBwejBETgDzNhtHJ6LxW96p_fYaPUTwaD2CIT2CS3FoIZmREEy_RNaqFXdIYU1NdAJLVs5fHbgtOsREsnjJIXoN3MCNUK1emgItCNQTWORKALS_2AlJZxQbztXFZxDq_u-esASsS1ADXVnbLXXTdPjymLtYGPNidBCwuNCgij4c5mDrcopUOQySRSQs2aH1UOKKmlbOOnGdZUcCW56ECKLH3OIJrCJiEgmkMd2k9Tlvezh0D635DwkL_jbySeYKTk0iroqi9ORRT2y8OWLAurHSVgkkBmPRcZBSP6cXXFo5CZNzxzathF5fn0BtodE8FiUHKK5nHP27HUtJoh7RLyi0oLHOQeR8uf0nUrUpUpzvCFijOshS3lclhD5twuN7-nA69anDpfwA7mN3Y6pRVFCFGwwaf3jHAYKFGT6YxQGGhnIvIRoIM5Os_s8nVs93KVxUNaB4BSucm2xRWtVP8IfbS-CxkTCIfLYh1vs4oPOC3iKdqHgXjsykRAp2p0by4yYvieaWtu6R9jTVowKLDIozgFt3mQr93LAkTlnGTEmCeqjJWNXrWqm0DR8SVlBq715ulrMWEbQWrOv1kLweJ1zcKbiMQdUhJUezNGNSPNpsimuXILlTBJjhc8ewDyAM5XIebx-lEusS0wZYh7PMfPm1_lJvYTTQfStwwFezBHCsb_NJYLGBIHG_ps9t7wBsSFQA3z9c26hLApoP3OWEES_Xrqzoh2BGh066jqGU6frbm722vl-78s3JZvlz6KLqtTRdcZqp5x-wvXY5s_ikp8sLs_hSltLsHd1NSMMdA3wpqc-gBbOeoGTvGQlZyJLmZTpO92yQORK3IOs9WG8Mpn9b8CLk-RbTpqVKScnibM1lmq-K2YJkiXEWOJVdRHzPS13evRSKB5L6GwuX4sJJKcFcsLKYN7yNZmyvE8mYzkxlrN8QaYs3yEzEPjdE5exkvkE8rgkUwSGJUuvyZx7x23TCEF-uw8qCPi4HCrrF7z_BU0GTwmiL5O3vj9hMfhjQDCtt-QeLLqjHd41-9_LYYxwnK1go-rdbOy5b_jRjdQThg16CCNYGDlmqxfTe3Nr8eQzLV7rQ_JZ-g-AnV78jMbJrNOLP9F_tdLELklvrRSK7LOJ0OO9k1aHY084nSmsJr7zH9Bq01QC9nqoOEvPsvG78hC7EKBffPSh1_Lj8brI72kvgbMr-eIv8jWIZirhrHdNQE73PbQWqYtvZ_cBLB4JvSJO2nXmGBqoHrbgOkNnVYLaKj2waPUv"><img src="https://muskec06.github.io/tinyreel/media/edits/dns-wikipedia-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +53 −35 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVY9j-M2EO39KwbaIkW0BElRH75AXYqkuSYHpKalkU1YFgUOvV7n1wckLXt963VxnUC-ee9xhsPRC_z5_R8Yrd0f52-gYdIHhNHsEU5mb2bsjWbWbWGDnT0gBcTxsEEHuu8dEsHmDJr2ZtqC3yE4a30ev2IUoXtDR6CnPi6S8fgbgT1NSSjt_xH39EQndGAIOt3tsIfBOpjw3YM3B2QrhzhCpfh7UXGQNcFm277wjZBSwmzJo2tFBXTctCfrelr5FOpHhELyvFCQ_WVPyxEHM_UExtNykAzI_IetlHBCs935tuYcBjOO7Qs2iEO9cth52Dh7InRQ8LyWIGr-3lTg2uYCFZUsCg3knd1j-6JQF8MAJ9P7XSuTpc0IQpT5uoLsQnaRFsWFZD1siq5J6KNLcFFwyO5KskTVzw3HZAa7kvPot-Zf-03Ki1_oNe3aMlfJSpechHxnkfWZ787MCV1KyCRvWMOZKBWTUi1h5WfjNSLXAuzc8uTeIYEseS5KDkLy9_LOfC83Sl3ND0Mvquo-2W6EQvBcNBwyh2THt1u6H-gnihSqJ4qxspCQadpf7_cSr-6CPpq21oOqeV5xEIq_qyc3pGu0qvAn09b6EUrF86aB7KNk-aDAoc-CWEzRL6hZt01iom4g-9i2z1QniqJS_ZroRElTVg1kEwn28Gqre-HOuG5EONA2FbUuob7WYKj6MtVg0D1eGp8TY5yVtPLnGVMvEWOSKYLu6Mi6BA6MJWuIsYpWB_uWVipirCYYnD20r0Lw_LXigJqwNZM9-huwZooYawKrt62oeP66lg-RDQuka1ZF5GuA3iOjnXDz1hfkmlbxOYuLQlEuKlZSupAhVXn4-JTA_KeOuzkQIp5TSNbc3D42K4oAVDerX8AUi8CSFVfGpnkMLVkZoPEIC-vrV-Doc83kBfq5ADFZ8aFZxwqINWvoVtEYG1dLAr6ajyPh5TmUMhqRKmzN6IztWwEHM7WcqRXpM_CY5X93OMHZHiHen4fTEXobeygPOAedPcxHjw4G48jDhHgZM2lssiyy_85DsrK_fZidYagub1MOp53pdkBeuzCb_PXVWZryW1g5A-lzHoIX-XviHztcNq4zeLZm8uDtk0GcXwa19mAnhK15Q4rwR-Z_XNch_RpsdLcP_DEPl9GWGA3BHmcPZgKdKnBP9X2Z8vnHP4HESt7p8ErHPozbkSCHk_E7mCx4Z-aQKD2OLFv9Dw"><img src="https://muskec06.github.io/tinyreel/media/edits/dns-wikipedia-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +10 −10 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVY9b-M4EO39KwZKscUpBElRH96Duiv2mm1ugatpaWQTlkWBQ8fx_foDScuOEyfFdgL55r3HmSFHT_DXz39gtHZ_nL-DhkkfEEazRziZvZmxN5pZt4UNdvaAFBDHwwYd6L53SASbM2jam2kLfofgrPV5_IpRhO4FHYGe-rhIxuM3AnuaklDa_zPu6YlO6MAQdLrbYQ-DdTDhqwdvDshWDnGESvHXouIga4LNtn3iGyGlhNmSR9eKCui4aU_W9bTyKdSPCIXkeaEg-2FPyxEHM_UExtNykAzI_IetlHBCs935tuYcBjOO7RM2iEO9cth52Dh7InRQ8LyWIGr-2lTg2uYCFZUsCg3knd1j-6RQF8MAJ9P7XSuTpc0IQpT5uoLsQnaRFsWFZD1siq5J6KNLcFFwyO5KskTVXxuOyQx2JefRb80_95uUF7_Qa9q1Za6SlS45CfnOIutXvjszJ3QpIZO8YQ1nolRMSrWElR-N14hcC7Bzy5N7hwSy5LkoOQjJX8s7873cKHU1Pwy9qKr7ZLsRCsFz0XDIHJIdX27pfqCfKFKonijGykJCpml_7e8lXt0FvTVtrQdV87ziIBR_VV90SNdoVeE709b6EUrF86aB7K1k-ajA9hDFYop-Q62zhyQm6gayt9f2K9WJoqhUvyc6UdKUVQPZRJyF1j68b211L9wZ140IB9qmotYl1NcaDFVfphoMusfLxefEGGclrfx5xnSXiDHJFEF3dGRdAgfGkjXEWEWrg31JKxUxVhMMzh7aZyF4_lxxQE3Ymske_Q1YM0WMNYHV21ZUPH9ey4fIhgXSNasi8jlA75HRTui89QW5plV8zuKiUJSLipWUGjKkKg8fHxKYv7txNwdCxHMKyZqb28dmRRGA6mb1E5hiEViy4srYNI-hJSsDNB5hYX3-DBx9rpm8QD8WICYrPjTrWAGxZg3dKhpj42pJwFfzcSS8PIdSRiNSha0ZnbF9K-BgppYztSJ9Bh6z_O8OJzjbI8T-eTgdobceQsoDzoXbNB89OhiMIw8T4mXMpLHJssj-Bw_Jyv72YXaGobq8TTmcdqbbAXntwmzy11dnuZTfw8oZSJ_zELzI3xP_2uGycZ3BszWTB2-_GMT5ZVBrD3ZC2JoXpAh_ZP7XdR3Sr8FGd_vAH_NwGW2J0RDscfZgJtCpAvdUP5cpn7_9E0is5J0Or3S8h3E7EuRwMn4HkwXvzBwSpceRZav_AQ"><img src="https://muskec06.github.io/tinyreel/media/edits/dns-wikipedia-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +9 −9 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # DNS lookup: a name like example.com becomes a number address by asking the root, the .com servers and the site's own name server; the answer is cached for next time.
+- text url 115,130 "example.com" size=17 weight=700 fill=#e8eef7
+- text cip 115,252 "93.184.215.14" size=15 weight=700 fill=#7ee0a1 op=0
+- text coml 540,178 ".com servers" size=15 fill=#e8eef7
+- text nsl 540,268 "ns1.example.com" size=14 fill=#e8eef7
+- words ans 14s,16.5s "ask .com,ask ns1.example.com,93.184.215.14"
+- say 0.5s "When you type a name like example dot com, your computer first needs its number."
+- say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot com."
+- say +0.3s "The dot com servers point to the site's own name server, and that one gives the number."
++ # DNS lookup: a name like wikipedia.org becomes a number address by asking the root, the .org servers and the site's own name server; the answer is cached for next time.
++ text url 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7
++ text cip 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 op=0
++ text coml 540,178 ".org servers" size=15 fill=#e8eef7
++ text nsl 540,268 "ns0.wikimedia.org" size=14 fill=#e8eef7
++ words ans 14s,16.5s "ask .org,ask ns0.wikimedia.org,208.80.154.224"
++ say 0.5s "When you type a name like wikipedia dot org, your computer first needs its number."
++ say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot org."
++ say +0.3s "The dot org servers point to the site's own name server, and that one gives the number."
+
+GPT-6.2 Sol
+- # DNS lookup: a name like example.com becomes a number address by asking the root, the .com servers and the site's own name server; the answer is cached for next time.
+- reel 640x360 27s bg=#0b1222 poster=16 sub=words
+- text title 320,34 "How a name finds its address" size=22 weight=700 fill=#e8eef7
+- text bl 115,96 "browser" size=13 fill=#9fb3c8
+- text url 115,130 "example.com" size=17 weight=700 fill=#e8eef7
+- text cl 115,222 "cache" size=13 fill=#9fb3c8
+- text cip 115,252 "93.184.215.14" size=15 weight=700 fill=#7ee0a1 op=0
+- text rl 310,180 "resolver" size=15 weight=700 fill=#ffd166
+- text ans 310,232 "ask the root" size=14 fill=#ffd166 op=0
+- text rootl 540,88 "root" size=15 fill=#e8eef7
+- rect com 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+- text coml 540,178 ".com servers" size=15 fill=#e8eef7
+- text nsl 540,268 "ns1.example.com" size=14 fill=#e8eef7
+- circle msg 310,175 7 fill=#fff6d5 op=0
+- fade title 0s..0.5s
+- type url 1s..2.4s cursor
+- fade msg 5.8s..6s
+- move msg 6s..7s from=-110,-60 ease=inout
+- move msg 7.4s..8.4s to=160,-92 ease=inout
+- move msg 8.6s..9.6s to=-160,92 ease=inout
+- fade ans 9.6s..9.9s
+- words ans 14s,16.5s "ask .com,ask ns1.example.com,93.184.215.14"
+- move msg 11.8s..12.8s to=160,-2 ease=inout
+- move msg 13s..14s to=-160,2 ease=inout
+- move msg 14.3s..15.3s to=160,88 ease=inout
+- move msg 15.5s..16.5s to=-160,-88 ease=inout
+- move msg 18s..19.2s to=-110,-60 ease=inout
+- fade cip 19.4s..19.8s
+- fade msg 19.2s..19.5s 0
+- pulse cache 22.5s..24.5s period=1 min=0.4
+- say 0.5s "When you type a name like example dot com, your computer first needs its number."
+- say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot com."
+- say +0.3s "The dot com servers point to the site's own name server, and that one gives the number."
+- say +0.3s "The number comes back to your browser, and is kept in a cache."
+- say +0.3s "Next time, the answer comes straight from the cache, with no trip at all."
++ reel 640x360 auto bg=#0b1222 poster=16 sub=words
++ # DNS lookup: the root points to .org, .org points to Wikimedia's name servers, and the resolver caches the answer.
++ text title 320,34 "How a name finds its address" size=22 weight=700 fill=#e8eef7 anchor=middle
++ text bl 115,96 "browser" size=13 fill=#9fb3c8 anchor=middle
++ text cl 115,222 "cache" size=13 fill=#9fb3c8 anchor=middle
++ text rl 310,180 "resolver" size=15 weight=700 fill=#ffd166 anchor=middle
++ text rootl 540,88 "root" size=15 fill=#e8eef7 anchor=middle
++ rect org 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
++ text orgl 540,178 ".org servers" size=15 fill=#e8eef7 anchor=middle
++ text nsl 540,268 "ns0.wikimedia.org" size=13 fill=#e8eef7 anchor=middle
++ part 10s root-referral
++ text url1 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7 anchor=middle
++ text askroot 310,232 "ask the root" size=14 fill=#ffd166 anchor=middle
++ circle msg1 310,175 7 fill=#fff6d5
++ type url1 0.5s..2s cursor
++ fade msg1 4.5s..4.7s
++ move msg1 4.5s..5.5s from=-110,-60 to=0,0 ease=inout
++ fade askroot 5.5s..5.8s
++ move msg1 6.2s..7.2s from=0,0 to=160,-92 ease=inout
++ move msg1 8.2s..9.2s from=160,-92 to=0,0 ease=inout
++ say 0.5s "When you type Wikipedia dot org, your browser needs an IP address."
++ say +0.3s "A resolver asks a root server, which points it to the dot org servers."
++ part 10s authoritative-answer
++ text url2 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7 anchor=middle
++ text askorg 310,232 "ask .org" size=14 fill=#ffd166 anchor=middle
++ text askns 310,232 "ask ns0.wikimedia.org" size=14 fill=#ffd166 anchor=middle
++ text answer 310,232 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 anchor=middle
++ text cip2 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 anchor=middle
++ circle msg2 310,175 7 fill=#fff6d5
++ move msg2 0.5s..1.5s from=0,0 to=160,-2 ease=inout
++ move msg2 2.3s..3.3s from=160,-2 to=0,0 ease=inout
++ hide askorg 3.3s
++ fade askns 3.3s..3.6s
++ move msg2 3.8s..4.8s from=0,0 to=160,88 ease=inout
++ move msg2 5.6s..6.6s from=160,88 to=0,0 ease=inout
++ hide askns 6.6s
++ fade answer 6.6s..6.9s
++ move msg2 7.3s..8.4s from=0,0 to=-110,-60 ease=inout
++ fade msg2 8.4s..8.7s 0
++ fade cip2 8.7s..9.1s
++ say 0.4s "Dot org points to Wikimedia's name servers. One of them returns an IP address."
++ say +0.3s "The resolver sends it back to the browser and saves it in its cache."
++ part 7s cached-answer
++ text url3 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7 anchor=middle
++ text cip3 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 anchor=middle
++ text hit 310,232 "cache hit" size=14 weight=700 fill=#7ee0a1 anchor=middle
++ circle msg3 115,234 7 fill=#fff6d5
++ fade hit 1.2s..1.5s
++ pulse cip3 1.2s..3.2s period=1 min=0.4
++ fade msg3 1.6s..1.9s
++ move msg3 1.9s..3s from=0,0 to=0,-76 ease=inout
++ fade msg3 3s..3.3s 0
++ say 0.5s "If the cached answer is still fresh, the resolver can reuse it without asking those servers again."
+
+Gemini 3.8 Flash
+- # DNS lookup: a name like example.com becomes a number address by asking the root, the .com servers and the site's own name server; the answer is cached for next time.
+- text url 115,130 "example.com" size=17 weight=700 fill=#e8eef7
+- text cip 115,252 "93.184.215.14" size=15 weight=700 fill=#7ee0a1 op=0
+- rect com 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+- text coml 540,178 ".com servers" size=15 fill=#e8eef7
+- text nsl 540,268 "ns1.example.com" size=14 fill=#e8eef7
+- words ans 14s,16.5s "ask .com,ask ns1.example.com,93.184.215.14"
+- say 0.5s "When you type a name like example dot com, your computer first needs its number."
+- say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot com."
+- say +0.3s "The dot com servers point to the site's own name server, and that one gives the number."
++ # DNS lookup: a name like wikipedia.org becomes a number address by asking the root, the .org servers and the site's own name server; the answer is cached for next time.
++ text url 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7
++ text cip 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 op=0
++ rect org 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
++ text orgl 540,178 ".org servers" size=15 fill=#e8eef7
++ text nsl 540,268 "ns1.wikipedia.org" size=14 fill=#e8eef7
++ words ans 14s,16.5s "ask .org,ask ns1.wikipedia.org,208.80.154.224"
++ say 0.5s "When you type a name like wikipedia dot org, your computer first needs its number."
++ say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot org."
++ say +0.3s "The dot org servers point to the site's own name server, and that one gives the number."
+
+Qwen 3.8 Flash
+- # DNS lookup: a name like example.com becomes a number address by asking the root, the .com servers and the site's own name server; the answer is cached for next time.
+- text url 115,130 "example.com" size=17 weight=700 fill=#e8eef7
+- text cip 115,252 "93.184.215.14" size=15 weight=700 fill=#7ee0a1 op=0
+- text coml 540,178 ".com servers" size=15 fill=#e8eef7
+- text nsl 540,268 "ns1.example.com" size=14 fill=#e8eef7
+- words ans 14s,16.5s "ask .com,ask ns1.example.com,93.184.215.14"
+- say 0.5s "When you type a name like example dot com, your computer first needs its number."
+- say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot com."
+- say +0.3s "The dot com servers point to the site's own name server, and that one gives the number."
++ # DNS lookup: a name like wikipedia.org becomes a number address by asking the root, the .org servers and the site's own name server; the answer is cached for next time.
++ text url 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7
++ text cip 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 op=0
++ text coml 540,178 ".org servers" size=15 fill=#e8eef7
++ text nsl 540,268 "ns0.wikimedia.org" size=14 fill=#e8eef7
++ words ans 14s,16.5s "ask .org,ask ns0.wikimedia.org,208.80.154.224"
++ say 0.5s "When you type a name like wikipedia dot org, your computer first needs its number."
++ say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot org."
++ say +0.3s "The dot org servers point to the site's own name server, and that one gives the number."
 ```
 
 </details>

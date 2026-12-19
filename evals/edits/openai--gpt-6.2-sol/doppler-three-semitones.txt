@@ -1,0 +1,64 @@
+# The Doppler effect: a siren sounds higher as it comes and lower once it has passed, because the car bunches up the waves ahead and spreads them out behind.
+reel 640x360 24s bg=#0b1222 poster=11 sub=words audio=music
+text title 320,34 "The Doppler effect" size=22 weight=700 fill=#e8eef7
+rect road 0,250 640x44 fill=#1f2937
+line lane 0,272 640,272 stroke=#9fb3c8 width=2 dash=14,12
+icon you 400,214 user size=34 stroke=#e8eef7
+text youl 400,192 "you" size=13 fill=#9fb3c8
+circle w1 90,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w2 138,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w3 186,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w4 234,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w5 282,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w6 330,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w7 378,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w8 426,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w9 474,262 270 fill=none stroke=#7dd3fc width=3 op=0
+circle w10 522,262 270 fill=none stroke=#7dd3fc width=3 op=0
+rect car 40,252 60x22 r=5 fill=#e8eef7
+rect cab 56,244 28x12 r=3 fill=#e8eef7 in=car
+circle lamp 70,241 4 fill=#ff5a5a in=car
+text hi 560,170 "higher" size=16 weight=700 fill=#ffd166 op=0
+text lo 120,170 "lower" size=16 weight=700 fill=#4ea3ff op=0
+fade title 0s..0.5s
+move car 4s..17s to=520,0 ease=linear
+pulse lamp 4s..17s period=0.5 min=0.2
+fade w1 4.5s..4.6s 0.9
+scale w1 4.5s..9s 0.01..1 ease=linear
+fade w1 7.5s..9s 0
+fade w2 5.7s..5.8s 0.9
+scale w2 5.7s..10.2s 0.01..1 ease=linear
+fade w2 8.7s..10.2s 0
+fade w3 6.9s..7s 0.9
+scale w3 6.9s..11.4s 0.01..1 ease=linear
+fade w3 9.9s..11.4s 0
+fade w4 8.1s..8.2s 0.9
+scale w4 8.1s..12.6s 0.01..1 ease=linear
+fade w4 11.1s..12.6s 0
+fade w5 9.3s..9.4s 0.9
+scale w5 9.3s..13.8s 0.01..1 ease=linear
+fade w5 12.3s..13.8s 0
+fade w6 10.5s..10.6s 0.9
+scale w6 10.5s..15s 0.01..1 ease=linear
+fade w6 13.5s..15s 0
+fade w7 11.7s..11.8s 0.9
+scale w7 11.7s..16.2s 0.01..1 ease=linear
+fade w7 14.7s..16.2s 0
+fade w8 12.9s..13s 0.9
+scale w8 12.9s..17.4s 0.01..1 ease=linear
+fade w8 15.9s..17.4s 0
+fade w9 14.1s..14.2s 0.9
+scale w9 14.1s..18.6s 0.01..1 ease=linear
+fade w9 17.1s..18.6s 0
+fade w10 15.3s..15.4s 0.9
+scale w10 15.3s..19.8s 0.01..1 ease=linear
+fade w10 18.3s..19.8s 0
+fade hi 9s..9.5s
+fade lo 14.5s..15s
+notes 4s B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4 0.4 wave=tri vol=0.12
+notes 12.2s G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4 0.4 wave=tri vol=0.12
+say 0.5s "Listen to a siren as it drives past you."
+say +0.3s "Each ring is one wave of sound, sent out from where the car was at that moment."
+say +0.3s "Ahead, the car chases its own waves, so they bunch up and sound higher."
+say +0.3s "Behind, they spread out, so once it has passed, the pitch drops."
+say +0.3s "The siren never changes; only the waves that reach you do."

@@ -1,0 +1,42 @@
+```reel
+# DNS lookup: a name like wikipedia.org becomes a number address by asking the root, the .org servers and the site's own name server; the answer is cached for next time.
+reel 640x360 27s bg=#0b1222 poster=16 sub=words
+text title 320,34 "How a name finds its address" size=22 weight=700 fill=#e8eef7
+rect browser 30,72 170x86 r=8 fill=#16233a stroke=#4ea3ff width=2
+text bl 115,96 "browser" size=13 fill=#9fb3c8
+text url 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7
+rect cache 30,200 170x70 r=8 fill=#16233a stroke=#9fb3c8 width=2 dash=5,4
+text cl 115,222 "cache" size=13 fill=#9fb3c8
+text cip 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 op=0
+rect res 250,150 120x50 r=8 fill=#1d2b44 stroke=#ffd166 width=2
+text rl 310,180 "resolver" size=15 weight=700 fill=#ffd166
+text ans 310,232 "ask the root" size=14 fill=#ffd166 op=0
+rect root 470,60 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+text rootl 540,88 "root" size=15 fill=#e8eef7
+rect org 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+text orgl 540,178 ".org servers" size=15 fill=#e8eef7
+rect ns 470,240 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+text nsl 540,268 "ns1.wikipedia.org" size=14 fill=#e8eef7
+circle msg 310,175 7 fill=#fff6d5 op=0
+fade title 0s..0.5s
+type url 1s..2.4s cursor
+fade msg 5.8s..6s
+move msg 6s..7s from=-110,-60 ease=inout
+move msg 7.4s..8.4s to=160,-92 ease=inout
+move msg 8.6s..9.6s to=-160,92 ease=inout
+fade ans 9.6s..9.9s
+words ans 14s,16.5s "ask .org,ask ns1.wikipedia.org,208.80.154.224"
+move msg 11.8s..12.8s to=160,-2 ease=inout
+move msg 13s..14s to=-160,2 ease=inout
+move msg 14.3s..15.3s to=160,88 ease=inout
+move msg 15.5s..16.5s to=-160,-88 ease=inout
+move msg 18s..19.2s to=-110,-60 ease=inout
+fade cip 19.4s..19.8s
+fade msg 19.2s..19.5s 0
+pulse cache 22.5s..24.5s period=1 min=0.4
+say 0.5s "When you type a name like wikipedia dot org, your computer first needs its number."
+say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot org."
+say +0.3s "The dot org servers point to the site's own name server, and that one gives the number."
+say +0.3s "The number comes back to your browser, and is kept in a cache."
+say +0.3s "Next time, the answer comes straight from the cache, with no trip at all."
+```

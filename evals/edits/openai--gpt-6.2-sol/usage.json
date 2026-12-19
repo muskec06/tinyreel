@@ -156,6 +156,18 @@
    "completion": 1390,
    "cost": 0.015924,
    "finish": "stop"
+  },
+  "doppler-three-semitones": {
+   "prompt": 2717,
+   "completion": 1433,
+   "cost": 0.021121,
+   "finish": "stop"
+  },
+  "dns-wikipedia": {
+   "prompt": 2234,
+   "completion": 1549,
+   "cost": 0.017949,
+   "finish": "stop"
   }
  }
 }

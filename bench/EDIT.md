@@ -6,14 +6,14 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 104 | 91 | 3 / 3 |
+| 112 | 99 | 3 / 3 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 26/26 | 24 | 22 | 22 | 3 / 2 | 1362 | 4.36 | 2 | $0.028 |
-| google/gemini-3.8-flash | 26/26 | 26 | 26 | 25 | 3 / 2 | 2681 | 4.36 | 3 | $0.430 |
-| openai/gpt-6.2-sol | 26/26 | 26 | 21 | 21 | 4 / 4 | 821.5 | 4.71 | 1 | $0.320 |
-| qwen/qwen3.8-flash | 26/26 | 22 | 22 | 22 | 2 / 3.5 | 5361 | 4.50 | 2 | $0.093 |
+| anthropic/claude-haiku-5.5 | 28/28 | 26 | 24 | 24 | 3 / 2 | 1525.5 | 4.36 | 2 | $0.031 |
+| google/gemini-3.8-flash | 28/28 | 28 | 28 | 27 | 3 / 2 | 2735 | 4.36 | 3 | $0.464 |
+| openai/gpt-6.2-sol | 28/28 | 28 | 23 | 23 | 4 / 4 | 871.5 | 4.71 | 1 | $0.359 |
+| qwen/qwen3.8-flash | 28/28 | 24 | 24 | 24 | 2 / 3.5 | 5361 | 4.50 | 2 | $0.099 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -43,6 +43,8 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | eclipse-longer | Make totality last two seconds longer. | 730 | 4/4 | 8 | – |
 | refraction-glass | Change the water to glass (n = 1.5). | 757 | 3/4 | 26.5 | – |
 | lever-three-metres | Move the light weight out to 3 metres instead of 2, so the seesaw tips the other way. | 699 | 3/4 | 14 | – |
+| doppler-three-semitones | Make the pitch drop three semitones instead of two. | 1367 | 4/4 | 2 | – |
+| dns-wikipedia | Look up wikipedia.org instead of example.com. | 887 | 4/4 | 19 | – |
 
 ## Not landed, or with warnings
 
@@ -63,7 +65,7 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 ## Does the rest of the scene follow?
 
-[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 56 of 104, $0.325. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 56 of 112, $0.325. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
 
 | cause (score below 5) | edits | of them ≤ 3 |
 | --- | ---: | ---: |
@@ -86,10 +88,10 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 14/26 | 14 | 14 | 14 | 445.5 | 22, 1362 | $0.008 |
-| google/gemini-3.8-flash | 14/26 | 14 | 14 | 14 | 1102 | 26, 2681 | $0.129 |
-| openai/gpt-6.2-sol | 14/26 | 2 | 2 | 2 | 100.5 | 21, 821.5 | $0.048 |
-| qwen/qwen3.8-flash | 14/26 | 14 | 14 | 14 | 731 | 22, 5361 | $0.018 |
+| anthropic/claude-haiku-5.5 | 14/28 | 14 | 14 | 14 | 445.5 | 24, 1525.5 | $0.008 |
+| google/gemini-3.8-flash | 14/28 | 14 | 14 | 14 | 1102 | 28, 2735 | $0.129 |
+| openai/gpt-6.2-sol | 14/28 | 2 | 2 | 2 | 100.5 | 23, 871.5 | $0.048 |
+| qwen/qwen3.8-flash | 14/28 | 14 | 14 | 14 | 731 | 24, 5361 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer
 - openai/gpt-6.2-sol · hello-led: no JSON list in the answer

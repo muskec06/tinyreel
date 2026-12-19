@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on doppler and dns (a pitch drop of three semitones, a lookup of wikipedia.org); 8 of 8 land, 99 of 112 overall.
 
 ## 0.172.0 — 2026-12-19 (Off the frame on the way)
 

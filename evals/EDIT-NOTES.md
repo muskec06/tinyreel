@@ -43,3 +43,8 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 - lever-three-metres: Haiku, Gemini and Qwen moved the weight to `to=120,0`, tipped the beam the other way (`spin … 20`) and lengthened the beam so the weight at 3 m still sits on it.
 - GPT-6.2 Sol rebuilt both scenes in `part`s with new ids. Both versions may be right (its ray ends at 28°, its weight moves 3 m on its own scale), but they are not edits, so the checks miss them.
 - Haiku's and Gemini's refraction answers warn only with estimated voices: the base's last voice already ends 4.6 s past the reel by the estimate (the `say +` grace is 5 s), and a few more words cross it. With the Piper voice both are clean.
+
+## Doppler and dns (phase-172/01)
+- Two cases, bases frozen, four models, one pass, $0.08. 8 of 8 landed: doppler-three-semitones 4/4, dns-wikipedia 4/4. All answers: 99 of 112.
+- doppler-three-semitones: every model changed only the second `notes` line (A4,F4 → G#4,E4): a sound edit is one line out, one line in.
+- dns-wikipedia: Haiku and Gemini changed the name, the .org box, the name server (ns0.wikimedia.org, ns1.wikipedia.org), a real Wikipedia address and the voice in about 20 lines; GPT-6.2 Sol rewrote the scene again (88 lines), still right.
