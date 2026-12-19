@@ -154,7 +154,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-words-on-cue](steps/phase-137/01-words-on-cue.md) | done | d7986a2 |
-| [02-phase137-gate](steps/phase-137/02-phase137-gate.md) | done | HASH |
+| [02-phase137-gate](steps/phase-137/02-phase137-gate.md) | done | 168200b |
 
 ## Phase 138 — Motion that repeats
 
@@ -173,7 +173,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-137/02-phase137-gate — done (HASH)
+### phase-137/02-phase137-gate — done (168200b)
 - What exists: report docs/reports/2026-12-19-phase-137.md, 0.138.0, phase-138 step files (`repeat=n` on move, fade, scale, spin; gate).
 - Next step will use: motionCss and kf in src/compile.js (move offsets add up: check how repeats meet the running sum), docs/LANGUAGE.md motion section, examples/water-cycle.reel. Left: none.
 
