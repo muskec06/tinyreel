@@ -164,7 +164,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-turn](steps/phase-146/01-turn.md) | done | a2320e8 |
 | [02-delivery-route](steps/phase-146/02-delivery-route.md) | done | f15fa46 |
-| [03-phase146-gate](steps/phase-146/03-phase146-gate.md) | done | HASH |
+| [03-phase146-gate](steps/phase-146/03-phase146-gate.md) | done | 14b74c4 |
 
 ## Phase 147 — Stops along the way
 
@@ -183,7 +183,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-146/03-phase146-gate — done (HASH)
+### phase-146/03-phase146-gate — done (14b74c4)
 - What exists: report docs/reports/2026-12-19-phase-146.md, 0.147.0, phase-147 step files (follow part of a path, follow chains; gate).
 - Next step will use: followKf in src/compile.js, the fade-chain code (chains, chainCss) as a model, tools/bench.mjs follow branch, examples/delivery-route.reel. Left: none.
 
