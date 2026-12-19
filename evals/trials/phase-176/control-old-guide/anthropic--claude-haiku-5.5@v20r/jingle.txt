@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726 audio=music
+notes 0.2s C4,E4,G4,C5,E5 0.4 wave=tri
+path check 320,180 "M-34 0 L-10 24 L34 -28" stroke=#7cf0b5 fill=none width=12 cap=round
+draw check 2.4s..3.4s
+sfx 2.4s success
+```

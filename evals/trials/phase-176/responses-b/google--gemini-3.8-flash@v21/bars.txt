@@ -1,0 +1,36 @@
+```reel
+reel 640x360 7.5s bg=#0f172a
+
+# Header
+text title 320,48 "Monthly Performance" size=20 weight=700 fill=#f8fafc anchor=middle
+text sub 320,72 "Revenue growth across four months" size=12 fill=#94a3b8 anchor=middle
+fade title,sub 0s..0.6s
+move title,sub 0s..0.6s from=0,-10
+
+# Chart
+chart sales 130,100 380x175 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#3b82f6
+fade sales 0.3s..0.8s
+
+# Bars reveal sequentially
+scale sales-1 0.6s..1.2s 0..1 axis=y ease=out
+sfx 0.6s pop
+scale sales-2 1.3s..1.9s 0..1 axis=y ease=out
+sfx 1.3s pop
+scale sales-3 2.0s..2.6s 0..1 axis=y ease=out
+sfx 2.0s pop
+scale sales-4 2.7s..3.4s 0..1 axis=y ease=out
+sfx 2.7s pop
+
+# Highlight top month
+color sales-4 3.6s..4.1s #3b82f6>#10b981
+sfx 3.6s chime
+
+rect badge 435,70 64x22 r=11 fill=#10b981
+text badge-txt 467,85 "BEST" size=11 weight=700 fill=#ffffff anchor=middle
+fade badge,badge-txt 3.6s..4.0s
+move badge,badge-txt 3.6s..4.0s from=0,10
+
+# Narration
+say 0.4s "Tracking our momentum month over month."
+say +0.4s "April takes the lead as our best month yet!"
+```

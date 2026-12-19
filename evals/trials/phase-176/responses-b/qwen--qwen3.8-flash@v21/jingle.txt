@@ -1,0 +1,4 @@
+reel 640x360 4s bg=#0e1726
+path check 220,120 "M0 0 L45 45 L135 -65" stroke=#7cffb2 width=18 cap=round
+draw check 3s..4s ease=inout
+notes 0s C5,D5,E5,G5,A5,C6,D6,E6 0.35

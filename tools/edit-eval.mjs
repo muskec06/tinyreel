@@ -8,6 +8,7 @@
 //   node tools/edit-eval.mjs --live --model a/b,c/d [--max-usd 1] [--max-tokens 16000]
 //       one pass through OpenRouter with ai/SYSTEM_PROMPT.md as the system prompt; answers + usage saved, spend limit kept.
 //   --edits (phase 90, with --live): the answer is a JSON list of {old, new} pairs instead of the whole scene
+//   --dir evals/edits-trial (phase 176): answers go to and are scored from that folder; prints a summary, bench/EDIT.md untouched
 //       (evals/edits-pairs/), applied with applyEdits and scored the same way; bench/EDIT.md compares the two.
 // Cases: evals/edits.jsonl — { id, file, request, must?: [regex], mustNot?: [regex], voices?: n } (regexes use the m flag).
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
@@ -71,12 +72,12 @@ export async function scoreEdit(c, src) {
   return r;
 }
 
-async function live(models, cases, maxUsd, maxTokens, pairs = false) {
+async function live(models, cases, maxUsd, maxTokens, pairs = false, base = pairs ? PAIRS : BASE) {
   const system = readFileSync(join(ROOT, 'ai/SYSTEM_PROMPT.md'), 'utf8');
   const key = process.env.OPENROUTER_API_KEY || 'proxy-injected';
   let spent = 0;
   for (const model of models) {
-    const dir = join(pairs ? PAIRS : BASE, modelDir(model)), uf = join(dir, 'usage.json');
+    const dir = join(base, modelDir(model)), uf = join(dir, 'usage.json');
     mkdirSync(dir, { recursive: true });
     const usage = existsSync(uf) ? JSON.parse(readFileSync(uf, 'utf8')) : { model, answers: {} };
     for (const c of cases) {
@@ -182,7 +183,7 @@ ${pairsMd}`;
 }
 
 async function main() {
-  const args = process.argv.slice(2), cases = loadCases();
+  const args = process.argv.slice(2), cases = loadCases(), di = args.indexOf('--dir');
   if (args.includes('--self')) {
     let bad = 0;
     for (const c of cases) { const s = await scoreEdit(c, readFileSync(join(ROOT, c.file), 'utf8')); if (s.landed || !s.valid) { bad++; console.log(`${c.id}: check ${s.landed ? 'passes on the unedited reel' : 'reel does not compile'}`); } }
@@ -192,8 +193,13 @@ async function main() {
   if (args.includes('--live')) {
     const mi = args.indexOf('--model'), ui = args.indexOf('--max-usd'), ti = args.indexOf('--max-tokens');
     if (mi < 0) throw new Error('--live needs --model <openrouter id>[,<id>...]');
-    const usd = await live(args[mi + 1].split(','), cases, ui < 0 ? 1 : +args[ui + 1], ti < 0 ? 16000 : +args[ti + 1], args.includes('--edits'));
+    const usd = await live(args[mi + 1].split(','), cases, ui < 0 ? 1 : +args[ui + 1], ti < 0 ? 16000 : +args[ti + 1], args.includes('--edits'), di < 0 ? undefined : join(ROOT, args[di + 1]));
     console.error(`spent $${usd.toFixed(3)}`);
+  }
+  if (di >= 0) { // phase 176: a trial folder is summed up, never written into bench/EDIT.md
+    for (const [m, rs] of Object.entries(Object.groupBy(await scoreAll(cases, join(ROOT, args[di + 1])), (r) => r.model)))
+      console.log(`${m}: ${rs.length} answers, ${rs.filter((r) => r.landed).length} landed, ${rs.filter((r) => r.landed && !r.warnings.length).length} without warnings, median lines +${median(rs.map((r) => r.added))}/-${median(rs.map((r) => r.removed))}, $${rs.reduce((t, r) => t + r.cost, 0).toFixed(3)}`);
+    return;
   }
   const md = await table();
   if (args.includes('--check')) { const ok = readFileSync(join(ROOT, 'bench/EDIT.md'), 'utf8') === md; console.log(ok ? 'bench/EDIT.md is current' : 'bench/EDIT.md is stale: node tools/edit-eval.mjs --write'); process.exit(ok ? 0 : 1); }

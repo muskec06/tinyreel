@@ -1,0 +1,73 @@
+```reel 640x360 8.2s bg=#0e1726 sub=words
+
+# Connector tracks
+line line1 160,170 270,170 stroke=#1e293b width=3 dash=4,4
+line line2 370,170 480,170 stroke=#1e293b width=3 dash=4,4
+
+# Nodes
+rect n1 60,110 100x116 r=16 fill=#18233a stroke=#2c3b5a width=2
+icon i1 110,152 user size=38 stroke=#38bdf8 width=2
+text t1 110,202 "Client" size=13 weight=bold fill=#94a3b8 anchor=middle
+
+rect n2 270,110 100x116 r=16 fill=#18233a stroke=#2c3b5a width=2
+icon i2 320,152 server size=38 stroke=#a855f7 width=2
+text t2 320,202 "Server" size=13 weight=bold fill=#94a3b8 anchor=middle
+
+rect n3 480,110 100x116 r=16 fill=#18233a stroke=#2c3b5a width=2
+icon i3 530,152 database size=38 stroke=#ec4899 width=2
+text t3 530,202 "Database" size=13 weight=bold fill=#94a3b8 anchor=middle
+
+# Packets
+circle req 110,170 7 fill=#38bdf8 op=0
+circle res 530,170 7 fill=#4ade80 op=0
+
+# Badges for status
+rect badge1 278,80 84x22 r=11 fill=#3b1f63 stroke=#a855f7 op=0
+text btxt1 320,95 "Process" size=10 fill=#e9d5ff anchor=middle op=0
+
+rect badge2 488,80 84x22 r=11 fill=#50133c stroke=#ec4899 op=0
+text btxt2 530,95 "Query" size=10 fill=#fbcfe8 anchor=middle op=0
+
+# Intro nodes
+fade n1,i1,t1 0s..0.5s
+scale n1 0s..0.5s 0..1 ease=back
+fade n2,i2,t2 0.2s..0.7s
+scale n2 0.2s..0.7s 0..1 ease=back
+fade n3,i3,t3 0.4s..0.9s
+scale n3 0.4s..0.9s 0..1 ease=back
+
+# Request leg 1: Client to Server
+fade req 1.0s..1.2s 0..1
+move req 1.2s..2.2s from=0,0 to=210,0 ease=inout
+sfx 1.2s whoosh
+fade badge1,btxt1 2.2s..2.4s 0..1
+scale n2 2.2s..2.5s 1..1.08 ease=back swing=1
+
+# Request leg 2: Server to Database
+fade badge1,btxt1 3.0s..3.2s 1..0
+move req 3.2s..4.2s from=210,0 to=420,0 ease=inout
+sfx 3.2s whoosh
+hide req 4.2s
+fade badge2,btxt2 4.2s..4.4s 0..1
+scale n3 4.2s..4.5s 1..1.08 ease=back swing=1
+sfx 4.4s chime
+
+# Response leg 1: Database to Server
+fade badge2,btxt2 4.8s..5.0s 1..0
+fade res 4.9s..5.1s 0..1
+move res 5.1s..5.9s from=0,0 to=-210,0 ease=inout
+sfx 5.1s whoosh
+scale n2 5.9s..6.1s 1..1.06 ease=back swing=1
+
+# Response leg 2: Server to Client
+move res 6.3s..7.1s from=-210,0 to=-420,0 ease=inout
+sfx 6.3s whoosh
+scale n1 7.1s..7.4s 1..1.08 ease=back swing=1
+color n1 7.1s..7.5s #2c3b5a>#22c55e prop=stroke
+sfx 7.2s success
+
+# Narration
+say 0.6s "When a user makes a request, it travels to the server."
+say 3.0s "The server queries the database for data."
+say 5.0s "And the database sends the result back to the user."
+```

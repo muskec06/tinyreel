@@ -1,0 +1,9 @@
+reel 640x360 5s bg=#0e1726
+text thanks 320,140 "Thanks for watching" size=34 anchor=middle weight=bold fill=#ffffff
+rect btn 260,190 120x44 r=22 fill=#ff0000
+text btnText 320,212 "Subscribe" size=18 anchor=middle weight=bold fill=#ffffff
+fade thanks 0s..0.6s
+move thanks 0s..0.6s from=0,20 to=0,0 ease=out
+scale btn 1s..1.5s 0..1 ease=back
+scale btnText 1s..1.5s 0..1 ease=back
+sfx 1s whoosh vol=0.7

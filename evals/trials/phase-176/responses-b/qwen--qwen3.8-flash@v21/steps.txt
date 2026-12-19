@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#0e1726
+
+rect card1 120,65 400x70 r=12 fill=#1d2b4a
+circle badge1 155,100 r=18 fill=#3b82f6 in=card1
+text n1 155,106 "1" size=18 anchor=middle fill=#fff in=card1
+text t1 190,90 "Create account" size=20 anchor=start fill=#fff in=card1
+text s1 190,112 "Start in seconds" size=14 anchor=start fill=#94a3b8 in=card1
+
+rect card2 120,150 400x70 r=12 fill=#1d2b4a
+circle badge2 155,185 r=18 fill=#22c55e in=card2
+text n2 155,191 "2" size=18 anchor=middle fill=#fff in=card2
+text t2 190,175 "Set up profile" size=20 anchor=start fill=#fff in=card2
+text s2 190,197 "Add your details" size=14 anchor=start fill=#94a3b8 in=card2
+
+rect card3 120,235 400x70 r=12 fill=#1d2b4a
+circle badge3 155,270 r=18 fill=#f59e0b in=card3
+text n3 155,276 "3" size=18 anchor=middle fill=#fff in=card3
+text t3 190,260 "Invite team" size=20 anchor=start fill=#fff in=card3
+text s3 190,282 "Collaborate instantly" size=14 anchor=start fill=#94a3b8 in=card3
+
+move card1 0s..0.6s from=0,20 ease=out
+fade card1 0s..0.5s
+
+move card2 1.2s..1.8s from=0,20 ease=out
+fade card2 1.2s..1.7s
+
+move card3 2.4s..3.0s from=0,20 ease=out
+fade card3 2.4s..2.9s
+
+sfx 0.1s pop
+sfx 1.3s pop
+sfx 2.5s pop

@@ -1,0 +1,76 @@
+```reel
+reel 640x360 10s bg=#0b1120 sub=words
+
+# Title
+text title 320,32 "Ohm's Law" size=22 weight=bold fill=#f8fafc anchor=middle
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+# Circuit loop wire
+path circuit "M 200,80 L 440,80 L 440,240 L 200,240 Z" fill=none stroke=#334155 width=3.5
+draw circuit 0.4s..1.4s
+sfx 0.4s whoosh
+
+# Battery (Voltage V) on left
+rect bat 180,125 40x70 r=6 fill=#1e293b stroke=#f59e0b width=2
+rect bat_cap 192,117 16x8 r=2 fill=#f59e0b
+text bat_p 200,146 "+" size=18 weight=bold fill=#f59e0b anchor=middle
+text bat_m 200,178 "-" size=20 weight=bold fill=#94a3b8 anchor=middle
+text lbl_v 152,165 "V" size=22 weight=bold fill=#f59e0b anchor=middle
+fade bat,bat_cap,bat_p,bat_m,lbl_v 1.2s..1.6s
+scale bat,bat_cap,bat_p,bat_m,lbl_v 1.2s..1.6s 0..1 ease=back
+sfx 1.3s pop
+
+# Resistor (Resistance R) on top
+rect res 290,68 60x24 r=4 fill=#1e293b stroke=#ef4444 width=2
+line b1 305,68 305,92 stroke=#f59e0b width=3
+line b2 320,68 320,92 stroke=#10b981 width=3
+line b3 335,68 335,92 stroke=#3b82f6 width=3
+text lbl_r 320,52 "R" size=22 weight=bold fill=#ef4444 anchor=middle
+fade res,b1,b2,b3,lbl_r 1.8s..2.2s
+scale res,b1,b2,b3,lbl_r 1.8s..2.2s 0..1 ease=back
+sfx 1.9s pop
+
+# Current label (I) & direction indicator on right
+text lbl_i 470,155 "I" size=22 weight=bold fill=#38bdf8 anchor=middle
+path arr_i "M 470,170 L 470,192 M 464,184 L 470,192 L 476,184" stroke=#38bdf8 width=2 cap=round fill=none
+fade lbl_i,arr_i 2.4s..2.8s
+move lbl_i,arr_i 2.4s..2.8s from=10,0
+
+# Current electron dots flowing along the circuit path
+circle d1 200,80 4.5 fill=#38bdf8
+circle d2 200,80 4.5 fill=#38bdf8
+circle d3 200,80 4.5 fill=#38bdf8
+circle d4 200,80 4.5 fill=#38bdf8
+circle d5 200,80 4.5 fill=#38bdf8
+
+fade d1,d2,d3,d4,d5 2.5s..2.9s
+follow d1 2.5s..5.5s path=circuit repeat=2 ease=linear
+follow d2 3.1s..6.1s path=circuit repeat=2 ease=linear
+follow d3 3.7s..6.7s path=circuit repeat=2 ease=linear
+follow d4 4.3s..7.3s path=circuit repeat=2 ease=linear
+follow d5 4.9s..7.9s path=circuit repeat=2 ease=linear
+
+# Formula card in center
+rect f_box 240,135 160x50 r=8 fill=#0f172a stroke=#334155 width=1.5
+text f_v 272,166 "V" size=24 weight=bold fill=#f59e0b anchor=middle
+text f_eq 294,165 "=" size=22 weight=bold fill=#94a3b8 anchor=middle
+text f_i 316,166 "I" size=24 weight=bold fill=#38bdf8 anchor=middle
+text f_mul 338,164 "×" size=20 weight=bold fill=#94a3b8 anchor=middle
+text f_r 362,166 "R" size=24 weight=bold fill=#ef4444 anchor=middle
+fade f_box,f_v,f_eq,f_i,f_mul,f_r 3.0s..3.5s
+scale f_box,f_v,f_eq,f_i,f_mul,f_r 3.0s..3.5s 0..1 ease=back
+sfx 3.1s chime
+
+# Legend at bottom
+text leg_v 180,285 "V = Voltage (push)" size=12 weight=bold fill=#f59e0b anchor=middle
+text leg_i 320,285 "I = Current (flow)" size=12 weight=bold fill=#38bdf8 anchor=middle
+text leg_r 460,285 "R = Resistance (friction)" size=12 weight=bold fill=#ef4444 anchor=middle
+fade leg_v,leg_i,leg_r 4.0s..4.5s
+
+# Narration
+say 0.4s "Ohm's law connects voltage, current, and resistance."
+say +0.3s "The battery's voltage V provides the electrical push."
+say +0.3s "Current I represents the rate of flowing electric charge."
+say +0.3s "While resistance R slows the current down."
+```

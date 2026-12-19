@@ -1,0 +1,24 @@
+```reel
+reel 640x360 5s bg=#0b0f19
+
+circle glow 320,180 130 fill=#e11d48 op=0.15
+fade glow 0s..1s
+pulse glow 1s..5s period=2.5 min=0.08
+
+text title 320,135 "Thanks for watching" size=28 weight=bold anchor=middle fill=#f8fafc
+fade title 0.2s..0.7s
+move title 0.2s..0.7s from=0,16
+
+text sub 320,168 "New videos every week" size=13 anchor=middle fill=#94a3b8
+fade sub 0.5s..1.0s
+move sub 0.5s..1.0s from=0,12
+
+rect btn 230,202 180x48 r=24 fill=#e11d48
+text btn-txt 90,29 "SUBSCRIBE" size=14 weight=bold anchor=middle fill=#ffffff in=btn
+fade btn 0.8s..1.2s
+move btn 0.8s..1.3s from=0,20 ease=out
+
+sfx 2.2s whoosh
+move btn 2.2s..2.7s to=0,-20 swing=1 ease=out
+scale btn 2.2s..2.7s 1..1.12 swing=1 ease=out
+```

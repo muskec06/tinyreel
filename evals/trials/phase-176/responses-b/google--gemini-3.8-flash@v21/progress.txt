@@ -1,0 +1,28 @@
+```reel
+reel 640x360 7s bg=#0b1120
+
+ellipse glow 320,180 200,100 fill=#0284c7 op=0.12
+rect card 110,85 420x190 r=16 fill=#0f172a stroke=#1e293b width=1.5
+
+icon up_icon 320,118 cloud size=26 stroke=#38bdf8 width=2
+text pct 320,152 "Uploading 0%" size=18 weight=bold fill=#f8fafc anchor=middle
+
+rect track 140,176 360x10 r=5 fill=#1e293b
+rect bar 140,176 360x10 r=5 fill=#38bdf8
+
+text subtext 320,212 "project_presentation_final.mp4" size=12 fill=#64748b anchor=middle
+
+fade card,glow 0s..0.5s
+move card 0s..0.6s from=0,20 ease=out
+fade up_icon,pct,track,bar,subtext 0.2s..0.6s
+
+scale bar 1s..6s 0..1 axis=x origin=140,181
+count pct 1s..6s 0..100
+
+color bar 6s #38bdf8>#10b981
+color pct 6s #f8fafc>#10b981
+color up_icon 6s #38bdf8>#10b981 prop=stroke
+
+sfx 1s pop
+sfx 6s success
+```

@@ -1,0 +1,35 @@
+# Tides: follow a harbour through three lunar days, each with two high tides and two low tides.
+reel 640x360 35s bg=#0b1222 poster=19 sub=words
+
+text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7
+path orbit "M393.1 226.8 A177 177 0 0 0 355.6 76.2" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+path route "M397 190 A177 177 0 0 0 357.55 78.61" stroke=none fill=none
+ellipse ocean 220,190 74,52 fill=#1f5fa8
+circle earth 220,190 44 fill=#2f7d5a
+circle cap 220,190 12 fill=#e8eef7 op=0.8 in=earth
+circle harbour 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth
+circle moon 397,190 13 fill=#c8d1de
+icon a1 312,140 arrow-right size=40 stroke=#ffd166
+icon a2 220,140 arrow-right size=26 stroke=#ffd166
+icon a3 140,140 arrow-right size=14 stroke=#ffd166
+text pull 220,108 "the Moon's pull: strong near, weak far" size=14 fill=#ffd166
+text day 466,224 "Day 1 of 3" size=14 weight=700 fill=#ffd166 anchor=start
+circle hk 452,246 5 fill=#ffd166
+text tide 466,251 "harbour: high tide" size=16 fill=#e8eef7 anchor=start
+
+fade title 0s..0.5s
+fade a1,a2,a3,pull 4.6s..5.1s
+hide a1,a2,a3,pull 10s
+pulse ocean 10.2s..12.2s period=1 min=0.6
+fade day,hk,tide 15.5s..16s
+spin earth 15.5s..34.16s -1119 ease=linear
+follow moon 15.5s..34.16s path=route ease=linear
+spin ocean 15.5s..34.16s -39 origin=220,190 ease=linear
+words day 21.72s,27.94s "Day 1 of 3,Day 2 of 3,Day 3 of 3"
+words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.83s,26.39s,27.94s,29.50s,31.05s,32.61s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+
+say 0.5s "The sea rises and falls twice a day, and the Moon is the reason."
+say +0.3s "It pulls hardest on the side of the Earth that faces it, and least on the far side."
+say +0.3s "So the ocean stretches into two bulges, one toward the Moon and one away from it."
+say +0.3s "Watch the harbour for three days. Each day, it passes through both bulges, with a low tide between each pair of highs."
+say +0.3s "The Moon moves on a little, so each high tide comes almost an hour later than the day before."

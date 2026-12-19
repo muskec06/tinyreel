@@ -1,0 +1,46 @@
+reel 640x360 26s bg=#0b1222 poster=19 sub=words
+# Photosynthesis: a leaf takes in carbon dioxide from the air and water from the roots, and with the energy of light makes sugar and gives out oxygen.
+text title 320,30 "How a leaf makes food" size=22 weight=700 fill=#e8eef7
+text eq 380,64 "6 CO2 + 6 H2O + light → sugar + 6 O2" size=15 fill=#ffd166 op=0
+icon sun 70,80 sun size=64 stroke=#ffd166
+rect soil 0,262 640x98 fill=#2b2118
+line stem 300,262 300,200 stroke=#4caf50 width=6 cap=round
+path roots "M300 262 L282 288 M300 262 L320 292 M300 262 L300 298" stroke=#a1887f width=3 fill=none
+ellipse leaf 380,180 96,46 fill=#2f9e44
+line vein 296,196 468,166 stroke=#8bd17c width=2
+path ray1 "M110 104 L330 160" stroke=#ffd166 width=3 fill=none
+path ray2 "M104 122 L360 196" stroke=#ffd166 width=3 fill=none
+circle c1 560,96 13 fill=#9fb3c8
+text c1t 560,100 "CO2" size=9 weight=700 fill=#0b1222 in=c1
+circle c2 600,140 13 fill=#9fb3c8
+text c2t 600,144 "CO2" size=9 weight=700 fill=#0b1222 in=c2
+circle c3 550,214 13 fill=#9fb3c8
+text c3t 550,218 "CO2" size=9 weight=700 fill=#0b1222 in=c3
+circle h1 300,284 13 fill=#4ea3ff
+text h1t 300,288 "H2O" size=9 weight=700 fill=#0b1222 in=h1
+text sugar 380,186 "sugar" size=16 weight=700 fill=#fff6d5 op=0
+circle o1 410,170 13 fill=#7ee0a1 op=0
+text o1t 410,174 "O2" size=9 weight=700 fill=#0b1222 in=o1
+circle o2 440,190 13 fill=#7ee0a1 op=0
+text o2t 440,194 "O2" size=9 weight=700 fill=#0b1222 in=o2
+fade title 0s..0.5s
+draw ray1 4.9s..5.9s
+draw ray2 5.2s..6.2s
+move c1 8.2s..10s to=-150,70 ease=inout
+move c2 8.6s..10.4s to=-160,46 ease=inout
+move c3 9s..10.8s to=-150,-14 ease=inout
+move h1 10.6s..11.8s to=0,-80 ease=inout
+move h1 11.8s..12.6s to=50,-14 ease=inout
+fade c1,c2,c3,h1 13.2s..13.7s 0
+scale sugar 13.4s..14s 0..1 ease=back
+fade sugar 13.4s..13.5s
+fade o1,o2 17.4s..17.7s
+move o1 17.6s..20s to=180,-90 ease=inout
+move o2 17.9s..20.3s to=170,-40 ease=inout
+fade eq 21.8s..22.4s
+say 0.5s "A leaf makes its own food, out of air, water and light."
+say +0.3s "Sunlight falls on the leaf and gives it energy."
+say +0.3s "Carbon dioxide comes in from the air, and water rises from the roots."
+say +0.3s "Inside the leaf, they become sugar, which feeds the plant."
+say +0.3s "Oxygen is left over, and goes out into the air we breathe."
+say +0.3s "Six of each go in, and six oxygen come out with the sugar."

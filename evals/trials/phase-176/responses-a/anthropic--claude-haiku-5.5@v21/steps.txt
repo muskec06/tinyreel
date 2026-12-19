@@ -1,0 +1,30 @@
+```
+reel 640x360 8s bg=#0e1726
+
+rect c1 50,100 180x120 r=12 fill=#1d2b4a
+text n1 140,150 "1" size=28 weight=bold anchor=middle fill=#fff in=c1
+text h1 140,185 "Sign up" size=18 weight=bold anchor=middle fill=#fff in=c1
+text s1 140,210 "Create an account" size=12 anchor=middle fill=#9fb3d1 in=c1
+
+rect c2 230,100 180x120 r=12 fill=#1d2b4a
+text n2 320,150 "2" size=28 weight=bold anchor=middle fill=#fff in=c2
+text h2 320,185 "Set up profile" size=18 weight=bold anchor=middle fill=#fff in=c2
+text s2 320,210 "Add your name and photo" size=12 anchor=middle fill=#9fb3d1 in=c2
+
+rect c3 410,100 180x120 r=12 fill=#1d2b4a
+text n3 500,150 "3" size=28 weight=bold anchor=middle fill=#fff in=c3
+text h3 500,185 "Go live" size=18 weight=bold anchor=middle fill=#fff in=c3
+text s3 500,210 "Start using the app" size=12 anchor=middle fill=#9fb3d1 in=c3
+
+move c1 0.5s..1.1s from=0,30 ease=back
+fade c1 0.5s..1s
+sfx 0.5s pop vol=0.5
+
+move c2 2.5s..3.1s from=0,30 ease=back
+fade c2 2.5s..3s
+sfx 2.5s pop vol=0.5
+
+move c3 4.5s..5.1s from=0,30 ease=back
+fade c3 4.5s..5s
+sfx 4.5s pop vol=0.5
+```

@@ -1,0 +1,29 @@
+```reel
+reel 640x360 8s bg=#0e131f
+
+rect win 100,45 440x155 r=10 fill=#161b22 stroke=#30363d
+circle b1 120,60 4 fill=#ff5f56
+circle b2 134,60 4 fill=#ffbd2e
+circle b3 148,60 4 fill=#27c93f
+text title 320,63 "main.py" size=11 fill=#8b949e anchor=middle font=mono
+
+code py 120,95 "numbers = [1, 2, 3]\ntotal = sum(numbers)\nprint(f\"Total: {total}\")" size=13 fill=#e6edf3
+
+rect term 100,215 440x65 r=8 fill=#0d1117 stroke=#30363d
+text cmd 120,237 "$ python main.py" size=12 font=mono fill=#8b949e
+text out 120,262 "Total: 6" size=13 weight=bold font=mono fill=#3fb950
+
+fade win,b1,b2,b3,title 0s..0.4s
+move win,b1,b2,b3,title 0s..0.5s from=0,15 ease=out
+
+type py 0.6s..4.0s cursor
+
+fade term,cmd 4.3s..4.6s
+move term,cmd 4.3s..4.6s from=0,10 ease=out
+sfx 4.4s click
+
+fade out 4.9s..5.1s
+sfx 4.9s chime
+
+say 4.9s "The sum function adds the three numbers, printing Total: 6."
+```

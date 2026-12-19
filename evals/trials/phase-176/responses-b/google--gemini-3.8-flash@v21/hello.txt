@@ -1,0 +1,15 @@
+```reel
+reel 640x360 5s bg=#0b1120
+
+text title 320,165 "Hello" size=64 weight=bold fill=#ffffff anchor=middle
+line line 270,195 370,195 stroke=#38bdf8 width=3 cap=round op=0.9
+
+fade title 0.5s..1.3s
+move title 0.5s..1.3s from=0,20 ease=out
+
+fade line 0.8s..1.2s
+draw line 0.8s..1.5s ease=out
+
+sfx 0.5s chime vol=0.4
+say 0.8s "Hello!"
+```

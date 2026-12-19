@@ -1,0 +1,43 @@
+```reel
+reel 640x360 6.5s bg=#0b0f17
+
+rect pole 212,270 16x50 fill=#1e293b
+rect housing 170,40 100x230 r=24 fill=#111827 stroke=#1e293b width=3
+
+circle glow_r 220,80 38 fill=#ef4444 op=0.3
+circle glow_y 220,155 38 fill=#eab308 op=0
+circle glow_g 220,230 38 fill=#22c55e op=0
+
+circle red 220,80 26 fill=#ef4444 stroke=#331111 width=2
+circle yellow 220,155 26 fill=#3a2e12 stroke=#221c0c width=2
+circle green 220,230 26 fill=#102c1c stroke=#0a1a11 width=2
+
+rect card 340,95 210x120 r=16 fill=#111827 stroke=#1e293b width=2
+text title 445,145 "STOP" size=34 weight=bold anchor=middle fill=#ef4444
+text desc 445,180 "Red signal" size=15 anchor=middle fill=#94a3b8
+
+color red 2s #ef4444>#3a1414
+fade glow_r 2s 0
+
+color yellow 2s #3a2e12>#eab308
+fade glow_y 2s 0.3
+color yellow 4s #eab308>#3a2e12
+fade glow_y 4s 0
+
+color green 4s #102c1c>#22c55e
+fade glow_g 4s 0.3
+
+words title 0s..6s "STOP,WAIT,GO"
+words desc 0s..6s "Red signal,Yellow signal,Green signal"
+color title 2s #ef4444>#eab308
+color title 4s #eab308>#22c55e
+
+sfx 0s click
+say 0.2s "Red light: stop."
+
+sfx 2s click
+say 2.2s "Yellow light: prepare."
+
+sfx 4s click
+say 4.2s "Green light: go."
+```

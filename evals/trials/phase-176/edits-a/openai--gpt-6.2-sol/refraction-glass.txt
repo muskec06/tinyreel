@@ -1,0 +1,42 @@
+reel 640x360 24.5s bg=#0b1222 poster=21 sub=words
+# A ray entering glass (n = 1.5) at 45 degrees refracts to about 28 degrees.
+
+text title 320,34 "Why light bends" size=22 weight=700 fill=#e8eef7
+rect water 40,180 290x100 fill=#16406b
+line surface 40,180 330,180 stroke=#7fb3e6 width=2
+text lair 52,168 "air" size=14 fill=#9fb3c8 anchor=start
+text lwater 52,200 "glass · n = 1.5" size=14 fill=#d0e4f8 anchor=start
+line normal 185,70 185,284 stroke=#9fb3c8 width=1.5 dash=4,5
+line straight 185,180 275,270 stroke=#ffd166 width=1.5 dash=3,5
+path ray1 "M85 80 L185 180" stroke=#ffd166 width=3 fill=none
+path ray2 "M185 180 L237.2 277.6" stroke=#ffd166 width=3 fill=none
+circle photon 85,80 5 fill=#fff6d5
+text a1 160,112 "45°" size=15 fill=#ffd166
+text a2 197,252 "28°" size=15 fill=#ffd166
+
+rect glass 420,190 130x90 fill=none stroke=#c8d1de width=2
+rect gwater 422,192 126x86 fill=#16406b
+line straw 440,81 490,190 stroke=#ff8a5b width=6 cap=round
+line seen 508,190 541,262 stroke=#ff8a5b width=6 cap=round
+line real 490,190 523,262 stroke=#ff8a5b width=2 dash=3,5
+text blocklabel 485,302 "Glass block" size=14 fill=#d0e4f8 anchor=middle
+
+fade title 0s..0.5s
+draw ray1 1s..2s
+follow photon 1s..2s path=ray1
+draw ray2 2s..3.3s
+follow photon 2s..3.3s path=ray2
+fade normal 5.2s..5.7s
+follow photon 6s..7s path=ray1
+follow photon 7s..8.3s path=ray2
+fade straight 10.2s..10.7s
+fade a1 10.2s..10.7s
+fade a2 12.8s..13.3s
+fade glass,gwater,straw,seen,blocklabel 14.9s..15.5s
+fade real 20s..20.5s
+
+say 0.5s "Watch what happens when light crosses from air into glass."
+say 5.2s "Light slows in glass and bends toward the dashed line."
+say 10.2s "Measured from that line, forty-five degrees becomes about twenty-eight."
+say 14.9s "Look through a glass block at an angle. The pencil looks offset."
+say 20s "The dashed segment shows where the pencil really is."

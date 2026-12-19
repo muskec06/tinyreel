@@ -1,0 +1,67 @@
+reel 640x360 11s bg=#0b1120 sub=words
+
+# Circuit wire
+path wire "M 120 70 L 520 70 L 520 270 L 120 270 Z" fill=none stroke=#334155 width=3 cap=round
+draw wire 0.2s..1.2s
+
+# Battery (Voltage source)
+rect bat 95,140 50x60 r=6 fill=#1e293b stroke=#38bdf8 width=2
+rect bat_top 112,134 16x6 r=2 fill=#38bdf8
+text bat_p 120,162 "+" size=18 weight=bold fill=#38bdf8 anchor=middle
+text bat_m 120,188 "−" size=18 weight=bold fill=#94a3b8 anchor=middle
+text bat_lbl 80,166 "V" size=22 weight=bold fill=#38bdf8 anchor=end
+text bat_sub 80,186 "Voltage" size=11 fill=#94a3b8 anchor=end
+fade bat,bat_top,bat_p,bat_m,bat_lbl,bat_sub 0.6s..1s
+scale bat 0.6s..1.1s 0..1 ease=back
+
+# Resistor (Resistance)
+path res "M 520 120 L 520 135 L 508 145 L 532 155 L 508 165 L 532 175 L 508 185 L 532 195 L 520 205 L 520 220" fill=none stroke=#f59e0b width=3 cap=round
+text res_lbl 546,166 "R" size=22 weight=bold fill=#f59e0b anchor=start
+text res_sub 546,186 "Resistance" size=11 fill=#94a3b8 anchor=start
+fade res,res_lbl,res_sub 0.8s..1.2s
+
+# Formula display in center
+rect formula_box 210,125 220x80 r=12 fill=#111827 stroke=#1e293b width=1.5
+text f_v 260,165 "V" size=34 weight=bold fill=#38bdf8 anchor=middle
+text f_eq 288,165 "=" size=30 weight=bold fill=#e2e8f0 anchor=middle
+text f_i 318,165 "I" size=34 weight=bold fill=#4ade80 anchor=middle
+text f_mul 346,165 "×" size=26 weight=bold fill=#94a3b8 anchor=middle
+text f_r 374,165 "R" size=34 weight=bold fill=#f59e0b anchor=middle
+text f_sub 320,192 "Volts = Amperes × Ohms" size=11 fill=#64748b anchor=middle
+fade formula_box,f_v,f_eq,f_i,f_mul,f_r,f_sub 1.2s..1.8s
+move formula_box,f_v,f_eq,f_i,f_mul,f_r,f_sub 1.2s..1.8s from=0,15 ease=out
+
+# Current indicator label
+text cur_lbl 320,52 "Current (I)" size=13 weight=bold fill=#4ade80 anchor=middle
+fade cur_lbl 2s..2.5s
+
+# Guide paths for circulating current dots
+path p1 "M 120 70 L 520 70 L 520 270 L 120 270 Z" op=0
+path p2 "M 520 70 L 520 270 L 120 270 L 120 70 Z" op=0
+path p3 "M 520 270 L 120 270 L 120 70 L 520 70 Z" op=0
+path p4 "M 120 270 L 120 70 L 520 70 L 520 270 Z" op=0
+
+# Flowing current dots
+circle d1 120,70 5 fill=#4ade80
+circle d2 520,70 5 fill=#4ade80
+circle d3 520,270 5 fill=#4ade80
+circle d4 120,270 5 fill=#4ade80
+fade d1,d2,d3,d4 2s..2.4s
+follow d1 2s..10s path=p1 repeat=2 ease=linear
+follow d2 2s..10s path=p2 repeat=2 ease=linear
+follow d3 2s..10s path=p3 repeat=2 ease=linear
+follow d4 2s..10s path=p4 repeat=2 ease=linear
+
+# Voiceover & effects
+sfx 0.4s chime
+say 0.5s "Ohm's law connects voltage, current, and resistance."
+
+say 3.8s "Voltage pushes electric charge through the circuit."
+sfx 4.1s pop
+scale f_v 4.1s..4.7s 1..1.25 ease=back swing=1
+scale bat 4.1s..4.7s 1..1.1 ease=back swing=1
+
+say 7.2s "While resistance restricts how much current can flow."
+sfx 7.5s click
+scale f_r 7.5s..8.1s 1..1.25 ease=back swing=1
+scale res 7.5s..8.1s 1..1.15 ease=back swing=1

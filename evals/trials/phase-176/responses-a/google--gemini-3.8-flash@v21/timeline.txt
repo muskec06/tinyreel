@@ -1,0 +1,54 @@
+```reel
+reel 640x360 8s bg=#0b1120 sub=words
+
+text title 320,60 "OUR JOURNEY" size=14 weight=bold anchor=middle fill=#38bdf8
+line track 140,180 500,180 stroke=#1e293b width=4 cap=round
+line seg1 140,180 320,180 stroke=#38bdf8 width=4 cap=round
+line seg2 320,180 500,180 stroke=#38bdf8 width=4 cap=round
+
+circle ring1 140,180 18 stroke=#38bdf8 width=2 fill=none op=0.3
+circle dot1 140,180 9 fill=#38bdf8
+text yr1 140,140 "2020" size=20 weight=bold anchor=middle fill=#f8fafc
+text lbl1 140,225 "Founded" size=13 weight=bold anchor=middle fill=#94a3b8
+
+circle ring2 320,180 18 stroke=#38bdf8 width=2 fill=none op=0.3
+circle dot2 320,180 9 fill=#38bdf8
+text yr2 320,140 "2022" size=20 weight=bold anchor=middle fill=#f8fafc
+text lbl2 320,225 "Expansion" size=13 weight=bold anchor=middle fill=#94a3b8
+
+circle ring3 500,180 18 stroke=#38bdf8 width=2 fill=none op=0.3
+circle dot3 500,180 9 fill=#38bdf8
+text yr3 500,140 "2024" size=20 weight=bold anchor=middle fill=#f8fafc
+text lbl3 500,225 "Global Scale" size=13 weight=bold anchor=middle fill=#94a3b8
+
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-10
+draw track 0.3s..1.0s
+
+scale dot1 0.8s..1.1s 0..1 ease=back
+scale ring1 0.8s..1.2s 0..1 ease=out
+fade yr1,lbl1 0.9s..1.3s
+move yr1 0.9s..1.3s from=0,10
+move lbl1 0.9s..1.3s from=0,-10
+
+draw seg1 2.3s..2.9s
+scale dot2 2.9s..3.2s 0..1 ease=back
+scale ring2 2.9s..3.3s 0..1 ease=out
+fade yr2,lbl2 3.0s..3.4s
+move yr2 3.0s..3.4s from=0,10
+move lbl2 3.0s..3.4s from=0,-10
+
+draw seg2 4.5s..5.1s
+scale dot3 5.1s..5.4s 0..1 ease=back
+scale ring3 5.1s..5.5s 0..1 ease=out
+fade yr3,lbl3 5.2s..5.6s
+move yr3 5.2s..5.6s from=0,10
+move lbl3 5.2s..5.6s from=0,-10
+
+sfx 0.8s pop
+say 0.9s "In 2020, our journey began."
+sfx 2.9s pop
+say +0.4s "By 2022, rapid expansion took off."
+sfx 5.1s pop
+say +0.4s "In 2024, we reached global scale."
+```

@@ -1,0 +1,11 @@
+```reel
+reel 640x360 4s bg=#0e1726 poster=2 sub=words
+rect card 170,145 300x80 r=14 fill=#1d2b4a stroke=#2a3b5f width=2
+text msg 320,190 "Check your password" size=26 anchor=middle fill=#ffffff op=0 in=card
+move card 0s..0.5s from=0,20 to=0,0 ease=out
+fade card 0s..0.4s
+fade msg 0.6s..0.7s
+move msg 0.6s..1.2s from=-10,0 to=10,0 ease=linear swing=6
+color msg 1.2s #ffffff>#ff4d4d
+say 1.2s "Check your password."
+```

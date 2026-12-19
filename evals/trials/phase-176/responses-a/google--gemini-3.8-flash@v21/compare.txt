@@ -1,0 +1,46 @@
+```reel
+reel 640x360 7.5s bg=#0b132b sub=words
+
+# Title
+text title 320,42 "Choose Your Plan" size=20 weight=bold anchor=middle fill=#f8fafc
+fade title 0s..0.4s
+move title 0s..0.4s from=0,-12
+
+# Plan A (Standard)
+rect cardA 70,75 230x205 r=14 fill=#1c2541 stroke=#334155 width=1.5
+text planA_title 185,110 "Plan A" size=18 weight=bold anchor=middle fill=#94a3b8 in=cardA
+text planA_price 185,145 "$19" size=26 weight=bold anchor=middle fill=#f8fafc in=cardA
+text planA_sub 185,165 "per month" size=11 anchor=middle fill=#64748b in=cardA
+text planA_f1 185,200 "Core features" size=12 anchor=middle fill=#94a3b8 in=cardA
+text planA_f2 185,225 "Email support" size=12 anchor=middle fill=#94a3b8 in=cardA
+text planA_f3 185,250 "Single workspace" size=12 anchor=middle fill=#64748b in=cardA
+
+fade cardA 0.3s..0.7s
+move cardA 0.3s..0.7s from=-25,0 ease=out
+
+# Plan B Glow & Card (Highlighted)
+rect glowB 334,69 242x217 r=18 fill=#38bdf8 op=0
+rect cardB 340,75 230x205 r=14 fill=#1e2c52 stroke=#38bdf8 width=2
+rect badgeB 405,65 100x20 r=10 fill=#38bdf8 in=cardB
+text badge_t 455,79 "BEST VALUE" size=10 weight=bold anchor=middle fill=#0b132b in=cardB
+text planB_title 455,110 "Plan B" size=18 weight=bold anchor=middle fill=#38bdf8 in=cardB
+text planB_price 455,145 "$29" size=26 weight=bold anchor=middle fill=#f8fafc in=cardB
+text planB_sub 455,165 "per month" size=11 anchor=middle fill=#93c5fd in=cardB
+text planB_f1 455,200 "Unlimited scale" size=12 weight=bold anchor=middle fill=#f8fafc in=cardB
+text planB_f2 455,225 "24/7 Priority support" size=12 weight=bold anchor=middle fill=#f8fafc in=cardB
+text planB_f3 455,250 "Unlimited workspaces" size=12 weight=bold anchor=middle fill=#f8fafc in=cardB
+
+fade cardB 0.4s..0.8s
+move cardB 0.4s..0.8s from=25,0 ease=out
+sfx 0.4s whoosh
+
+# Plan B Highlight & Pulse
+fade glowB 2.2s..2.5s 0..0.25
+scale cardB 2.2s..2.6s 1..1.04 ease=back
+pulse glowB 2.5s..7.2s period=1 min=0.08
+sfx 2.2s chime
+
+# Voiceover
+say 0.5s "While Plan A covers the basics..."
+say +0.3s "Plan B delivers unlimited scale and priority support for just ten dollars more."
+```

@@ -1,0 +1,11 @@
+```
+reel 640x360 8s bg=#0e1726 audio=music
+path orbit "M420 160 A100 100 0 1 1 220 160 A100 100 0 1 1 420 160" stroke=#334a6b width=1 dash=4,6
+circle glow 320,160 56 fill=#f5c542 op=0.2
+circle sun 320,160 36 fill=#f5c542
+circle planet 420,160 12 fill=#4fb3ff
+fade glow 0s..0.8s
+scale sun 0s..0.8s 0..1 ease=back
+follow planet 0s..8s path=orbit ease=linear
+notes 0s C4,E4,G4,C5,G4,E4,D4,C4 1 vol=0.4
+```

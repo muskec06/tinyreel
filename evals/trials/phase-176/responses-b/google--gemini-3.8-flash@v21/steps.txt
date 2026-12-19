@@ -1,0 +1,44 @@
+```reel
+reel 640x360 7.5s bg=#0b1120
+
+text header 320,52 "Get Started in 3 Steps" size=22 weight=bold anchor=middle fill=#f8fafc
+text subhead 320,76 "Quick onboarding to set up your workspace" size=13 anchor=middle fill=#64748b
+move header,subhead 0s..0.6s from=0,-20
+fade header,subhead 0s..0.5s
+
+rect c1 45,108 170x164 r=14 fill=#131c2e stroke=#1e293b width=1.5
+circle b1 75,142 15 fill=#0284c7 in=c1
+text num1 75,147 "1" size=14 weight=bold anchor=middle fill=#ffffff in=c1
+icon ic1 180,142 user size=22 stroke=#38bdf8 in=c1
+text t1 60,198 "Setup" size=18 weight=bold fill=#f8fafc in=c1
+text d1 60,228 "Create your profile" size=12 fill=#94a3b8 in=c1
+
+rect c2 235,108 170x164 r=14 fill=#131c2e stroke=#1e293b width=1.5
+circle b2 265,142 15 fill=#6366f1 in=c2
+text num2 265,147 "2" size=14 weight=bold anchor=middle fill=#ffffff in=c2
+icon ic2 370,142 database size=22 stroke=#818cf8 in=c2
+text t2 250,198 "Connect" size=18 weight=bold fill=#f8fafc in=c2
+text d2 250,228 "Link your accounts" size=12 fill=#94a3b8 in=c2
+
+rect c3 425,108 170x164 r=14 fill=#131c2e stroke=#1e293b width=1.5
+circle b3 455,142 15 fill=#059669 in=c3
+text num3 455,147 "3" size=14 weight=bold anchor=middle fill=#ffffff in=c3
+icon ic3 560,142 check size=22 stroke=#34d399 in=c3
+text t3 440,198 "Launch" size=18 weight=bold fill=#f8fafc in=c3
+text d3 440,228 "Invite your team" size=12 fill=#94a3b8 in=c3
+
+fade c1 0.6s..1s
+move c1 0.6s..1.1s from=0,35 ease=back
+sfx 0.6s pop
+say 0.8s "Step one: Setup. Create your profile."
+
+fade c2 2.6s..3s
+move c2 2.6s..3.1s from=0,35 ease=back
+sfx 2.6s pop
+say 2.8s "Step two: Connect. Link your accounts."
+
+fade c3 4.6s..5s
+move c3 4.6s..5.1s from=0,35 ease=back
+sfx 4.6s chime
+say 4.8s "Step three: Launch. Invite your team!"
+```

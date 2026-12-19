@@ -1,0 +1,9 @@
+reel 640x360 5s bg=#0e1726 langs=tr,de poster=2 sub=words
+rect card 180,115 280x130 r=16 fill=#1d2b4a stroke=#3b82f6 width=2
+text eng 320,155 "Hello!" size=36 anchor=middle in=card
+text tr 320,190 "Merhaba" size=22 anchor=middle in=card fill=#a5b4fc
+text de 320,220 "Hallo" size=22 anchor=middle in=card fill=#86efac
+fade card 0s..0.5s
+move card 0s..0.8s from=0,24 ease=out
+fade eng,tr,de 0.7s..1.3s stagger=0.2
+say 0.8s "Hello!" tr="Merhaba" de="Hallo"

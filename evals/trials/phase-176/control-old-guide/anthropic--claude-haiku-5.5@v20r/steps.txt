@@ -1,0 +1,24 @@
+```
+reel 640x360 7s bg=#0e1726 poster=6
+rect c1 40,90 180x120 r=12 fill=#1d2b4a
+text n1 130,140 "1" size=28 weight=bold anchor=middle fill=#4fd1c5 in=c1
+text h1 130,176 "Sign up" size=16 weight=bold anchor=middle in=c1
+text s1 130,196 "Create an account" size=12 anchor=middle fill=#9fb3d1 in=c1
+rect c2 230,90 180x120 r=12 fill=#1d2b4a
+text n2 320,140 "2" size=28 weight=bold anchor=middle fill=#4fd1c5 in=c2
+text h2 320,176 "Set up" size=16 weight=bold anchor=middle in=c2
+text s2 320,196 "Add your profile" size=12 anchor=middle fill=#9fb3d1 in=c2
+rect c3 420,90 180x120 r=12 fill=#1d2b4a
+text n3 510,140 "3" size=28 weight=bold anchor=middle fill=#4fd1c5 in=c3
+text h3 510,176 "Invite" size=16 weight=bold anchor=middle in=c3
+text s3 510,196 "Bring your team" size=12 anchor=middle fill=#9fb3d1 in=c3
+move c1 0.4s..1s from=0,30
+fade c1 0.4s..0.9s
+move c2 2.4s..3s from=0,30
+fade c2 2.4s..2.9s
+move c3 4.4s..5s from=0,30
+fade c3 4.4s..4.9s
+say 0.5s "Step one: sign up."
+say 2.4s "Step two: set up your profile."
+say 4.4s "Step three: invite your team."
+```

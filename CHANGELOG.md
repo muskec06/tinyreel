@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/edit-eval.mjs --dir <folder>`: a trial run answers into its own folder and is summed up there. Tried and not kept: an edit rule in the guide (D-140, evals/trials/phase-176); the recorded spend counts trial runs.
 
 ## 0.176.0 — 2026-12-19 (Agents edit photosynthesis and supply-demand)
 - Edit eval: two cases on photosynthesis and supply-demand (a third CO2 molecule, demand falling to $4); 7 of 8 land, 106 of 120 overall.

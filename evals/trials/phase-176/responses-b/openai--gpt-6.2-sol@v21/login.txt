@@ -1,0 +1,31 @@
+reel 640x360 5s bg=#0e1726 poster=3
+rect card 160,42 320x258 r=22 fill=#182640 stroke=#2c3d5b width=1
+icon lock 320,91 lock size=28 stroke=#9dbbff
+text title 320,140 "Sign in" size=26 weight=700 anchor=middle fill=#ffffff
+text hint 320,165 "Continue to your dashboard" size=14 anchor=middle fill=#a9b9d4
+rect login 228,188 184x48 r=12 fill=#365ed8
+text label 320,218 "Log in" size=16 weight=700 anchor=middle fill=#ffffff
+circle touch 320,212 5 fill=#ffffff
+circle ripple 320,212 23 fill=none stroke=#b9d5ff width=2
+circle ripple2 320,212 23 fill=none stroke=#b9d5ff width=1
+rect toast 219,250 202x38 r=10 fill=#173c36 stroke=#3f8a70 width=1
+path check "M239 269 L243 273 L250 265" fill=none stroke=#8af0be width=2 cap=round
+text welcome 263,274 "Welcome back" size=15 weight=700 fill=#e5fff1
+fade card 0s..0.35s 0..1
+fade lock,title,hint,login,label 0.1s..0.5s 0..1
+fade touch 1.15s..1.25s 0..1
+fade touch 1.25s..1.42s 1..0
+show ripple 1.25s
+hide ripple 0s
+scale ripple 1.25s..1.92s 0..1 ease=out
+fade ripple 1.25s..1.92s 1..0
+show ripple2 1.38s
+hide ripple2 0s
+scale ripple2 1.38s..2.1s 0..1 ease=out
+fade ripple2 1.38s..2.1s 0.65..0
+color login 1.25s #365ed8>#2948ae
+color login 1.4s..1.75s #2948ae>#365ed8
+sfx 1.25s click vol=0.4
+fade toast,check,welcome 1.95s..2.25s 0..1
+move toast,check,welcome 1.95s..2.3s from=0,12 ease=out
+sfx 2.15s chime vol=0.45

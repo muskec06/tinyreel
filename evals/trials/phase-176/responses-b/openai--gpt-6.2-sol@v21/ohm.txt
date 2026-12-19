@@ -1,0 +1,31 @@
+reel 640x360 14s bg=#0e1726 poster=8
+text title 32,49 "Ohm’s law" size=34 weight=700 fill=#f1f5ff
+path wire "M72 188 L72 125 L171 125 M247 125 L349 125 L349 253 L72 253 L72 204" fill=none stroke=#8296b1 width=4 cap=round
+line battery-plus 52,188 92,188 stroke=#ffcf70 width=4 cap=round
+line battery-minus 60,204 84,204 stroke=#ffcf70 width=4 cap=round
+text plus 43,193 "+" size=16 anchor=end fill=#ffcf70
+text minus 43,210 "−" size=16 anchor=end fill=#ffcf70
+text battery-label 103,203 "Battery" size=17 fill=#ffcf70
+path resistor "M171 125 L179 125 L187 113 L198 137 L209 113 L220 137 L231 113 L239 125 L247 125" fill=none stroke=#ff9b79 width=4 cap=round
+text resistor-label 209,95 "Resistor" size=17 anchor=middle fill=#ff9b79
+text current-label 213,284 "← Conventional current" size=16 anchor=middle fill=#65e5ff
+path outbound "M78 125 L165 125" fill=none stroke=#65e5ff op=0
+path returning "M338 253 L82 253" fill=none stroke=#65e5ff op=0
+circle dot1 0,0 5 fill=#65e5ff
+circle dot2 0,0 5 fill=#65e5ff
+circle dot3 0,0 5 fill=#65e5ff
+fade dot1,dot2,dot3 3s..3.4s
+follow dot1 3s..4.2s path=outbound ease=linear repeat=9
+follow dot2 3s..6s path=returning ease=linear repeat=3
+follow dot3 4s..7s path=returning ease=linear repeat=3
+rect card 382,96 226x197 r=16 fill=#192842
+text formula 495,153 "V = I × R" size=35 weight=700 anchor=middle fill=#f1f5ff
+text voltage 404,192 "V   Voltage (volts)" size=17 fill=#ffcf70
+text current 404,226 "I    Current (amps)" size=17 fill=#65e5ff
+text resistance 404,260 "R   Resistance (ohms)" size=17 fill=#ff9b79
+fade current-label 3s..3.5s
+fade card,formula,voltage,current,resistance 7s..7.5s
+move card,formula,voltage,current,resistance 7s..7.5s from=0,16 ease=out
+say 0.4s "The battery supplies voltage."
+say +0.3s "Current flows through the closed wire loop, and the resistor limits it."
+say +0.3s "Ohm’s law says the voltage across the resistor equals current times resistance."

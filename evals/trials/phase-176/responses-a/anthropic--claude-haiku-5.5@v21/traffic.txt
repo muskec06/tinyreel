@@ -1,0 +1,15 @@
+```
+reel 640x360 6s bg=#0e1726
+rect box 250,60 140x230 r=20 fill=#1d2b4a
+circle red 320,110 35 fill=#3a1414
+circle yellow 320,180 35 fill=#3a3414
+circle green 320,250 35 fill=#143a1e
+color red 0s..0.1s #3a1414>#ff3b3b
+color red 2s..2.1s #ff3b3b>#3a1414
+color yellow 2s..2.1s #3a3414>#ffd23b
+color yellow 4s..4.1s #ffd23b>#3a3414
+color green 4s..4.1s #143a1e>#3bff6a
+sfx 0s click
+sfx 2s click
+sfx 4s click
+```

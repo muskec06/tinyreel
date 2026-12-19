@@ -1,0 +1,12 @@
+reel 640x360 4s bg=#0e1726 poster=2
+rect card 120,110 400x104 r=16 fill=#1d2b4a
+text error 320,174 "Incorrect password" size=30 weight=700 anchor=middle fill=#e2e8f0
+fade card,error 0s..0.35s 0..1
+move error 0.75s..0.83s from=0,0 to=-9,0
+move error 0.83s..0.94s from=-9,0 to=9,0
+move error 0.94s..1.04s from=9,0 to=-6,0
+move error 1.04s..1.14s from=-6,0 to=4,0
+move error 1.14s..1.23s from=4,0 to=0,0 ease=out
+color error 0.75s..1.23s #e2e8f0>#ff596c
+sfx 0.75s error vol=0.25
+say 1.25s "Check your password."

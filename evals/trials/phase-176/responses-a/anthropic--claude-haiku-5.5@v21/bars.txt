@@ -1,0 +1,14 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3 sub=dark,words
+text title 320,40 "Monthly sales" size=22 weight=bold anchor=middle fill=#e6edf7
+chart sales 60,70 560x230 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#4aa3ff
+fade title 0s..0.6s
+fade sales 0.2s..0.6s
+scale sales-1 0.6s..1.2s 0..1 axis=y ease=out
+scale sales-2 1.3s..1.9s 0..1 axis=y ease=out
+scale sales-3 2.0s..2.6s 0..1 axis=y ease=out
+scale sales-4 2.7s..3.3s 0..1 axis=y ease=out
+color sales-4 4s..5s #4aa3ff>#ffb020
+say 0.5s "Here are four months of sales."
+say +0.3s "April was the best month, with 24 sales."
+```

@@ -1,0 +1,26 @@
+```reel
+reel 640x360 5s bg=#0b1120 sub=dark,words
+
+rect card 180,60 280x210 r=20 fill=#1e293b stroke=#334155 width=1.5
+rect card_glow 180,60 280x210 r=20 fill=#38bdf8 op=0.06
+
+text city 320,102 "TODAY" size=13 weight=bold fill=#38bdf8 anchor=middle
+icon cloud 260,155 cloud size=56 stroke=#94a3b8 width=3
+text temp 315,168 "18°C" size=48 weight=bold fill=#f8fafc anchor=start
+text desc 320,225 "Mild & Overcast" size=16 fill=#94a3b8 anchor=middle
+
+fade card,card_glow 0s..0.6s
+move card,card_glow 0s..0.7s from=0,25 ease=back
+
+fade city,desc 0.3s..0.7s
+move city,desc 0.3s..0.7s from=0,10
+
+scale cloud 0.2s..0.8s 0..1 ease=back
+scale temp 0.3s..0.9s 0..1 ease=back
+fade cloud,temp 0.2s..0.6s
+
+move cloud 1.2s..4.5s from=-4,0 to=4,0 swing=3 ease=inout
+
+sfx 0.3s chime
+say 0.6s "Mild and cloudy today."
+```

@@ -1,0 +1,9 @@
+```
+reel 640x360 4s bg=#0e1726
+circle ring 320,180 70 fill=none stroke=#1d2b4a width=8
+fade ring 0s..0.5s
+path check "M288 184 L312 208 L354 158" fill=none stroke=#4ade80 width=12 cap=round
+draw check 3s..4s
+notes 0.2s C4,E4,G4,C5,-,C5+G5 0.4 wave=bell
+sfx 3s success
+```

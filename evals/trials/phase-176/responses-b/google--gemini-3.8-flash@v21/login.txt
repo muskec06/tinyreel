@@ -1,0 +1,46 @@
+```reel
+reel 640x360 5s bg=#0b1120
+
+# Login card
+rect card 190,90 260x160 r=16 fill=#0f172a stroke=#1e293b
+rect inp 210,112 220x36 r=8 fill=#1e293b op=0.6
+text inp-val 224,135 "alex@company.com" size=12 fill=#94a3b8
+
+# Button
+rect btn 210,164 220x42 r=8 fill=#2563eb
+text btn-lbl 320,190 "Log In" size=14 weight=bold fill=#ffffff anchor=middle
+
+# Ripple effect
+circle rip 320,185 8 fill=#ffffff op=0.5
+hide rip 0s
+
+# Toast notification
+rect toast 220,26 200x40 r=20 fill=#0f172a stroke=#22c55e width=1.5
+icon toast-ic 244,46 check size=16 stroke=#22c55e width=2.5
+text toast-tx 262,51 "Welcome back" size=13 weight=bold fill=#f1f5f9
+hide toast,toast-ic,toast-tx 0s
+
+# Intro animation
+move card,inp,inp-val,btn,btn-lbl 0s..0.6s from=0,30 ease=out
+fade card,inp,inp-val,btn,btn-lbl 0s..0.5s
+
+# Tap interaction
+sfx 1.2s click
+scale btn,btn-lbl 1.2s..1.3s 0.95
+scale btn,btn-lbl 1.3s..1.45s 1 ease=out
+
+# Ripple expansion
+show rip 1.2s
+scale rip 1.2s..1.7s 6
+fade rip 1.2s..1.7s 0
+
+# Button confirms
+color btn 1.4s..1.7s #2563eb>#16a34a
+
+# Toast appears
+show toast,toast-ic,toast-tx 1.8s
+fade toast,toast-ic,toast-tx 1.8s..2.0s
+move toast,toast-ic,toast-tx 1.8s..2.2s from=0,-30 ease=back
+sfx 1.8s success
+say 2.0s "Welcome back."
+```

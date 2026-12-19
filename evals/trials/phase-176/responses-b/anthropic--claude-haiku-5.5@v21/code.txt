@@ -1,0 +1,9 @@
+```
+reel 640x360 10s bg=#0e1726
+rect win 60,70 520x170 r=10 fill=#1d2b4a
+code src 90,118 "x = 5\ny = x * 2\nprint(y)" size=20 fill=#e6edf7 in=win
+type src 0.5s..3.5s cursor
+text out 90,230 "> 10" size=22 fill=#7ee787 font=mono anchor=start in=win
+fade out 4s..4.6s
+say 4.2s "This code doubles five and prints ten."
+```

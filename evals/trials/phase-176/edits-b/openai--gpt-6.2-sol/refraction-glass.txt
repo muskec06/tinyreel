@@ -1,0 +1,42 @@
+reel 640x360 24.5s bg=#0b1222 poster=21 sub=words
+# From air into glass (n = 1.5), a 45° ray refracts to about 28° from the normal.
+
+text title 320,34 "Why light bends" size=22 weight=700 fill=#e8eef7
+rect water 40,180 290x100 fill=#16406b
+line surface 40,180 330,180 stroke=#7fb3e6 width=2
+text lair 52,168 "air" size=14 fill=#9fb3c8 anchor=start
+text lwater 52,200 "glass (n = 1.5)" size=14 fill=#c4ddf5 anchor=start
+line normal 185,70 185,284 stroke=#9fb3c8 width=1.5 dash=4,5 op=0
+line straight 185,180 275,270 stroke=#ffd166 width=1.5 dash=3,5 op=0
+path ray1 "M85 80 L185 180" stroke=#ffd166 width=3 fill=none
+path ray2 "M185 180 L237.2 277.6" stroke=#ffd166 width=3 fill=none
+circle photon 85,80 5 fill=#fff6d5
+text a1 160,112 "45°" size=15 fill=#ffd166
+text a2 202,252 "28°" size=15 fill=#ffd166
+
+rect glass 420,190 130x90 r=3 fill=none stroke=#c8d1de width=2 op=0
+rect gwater 422,192 126x86 fill=#16406b op=0
+line straw 440,80 490,190 stroke=#ff8a5b width=6 cap=round op=0
+line seen 508,190 534,262 stroke=#ff8a5b width=6 cap=round op=0
+line real 490,190 523,262 stroke=#ff8a5b width=2 dash=3,5 op=0
+text blockLabel 485,303 "Glass block" size=14 fill=#c4ddf5 anchor=middle
+
+fade title 0s..0.5s
+draw ray1 1s..2s
+follow photon 1s..2s path=ray1
+draw ray2 2s..3.3s
+follow photon 2s..3.3s path=ray2
+fade normal 5.2s..5.7s
+follow photon 6s..7s path=ray1 from=0%
+follow photon 7s..8.3s path=ray2 from=0%
+fade straight 10.2s..10.7s
+fade a1 11.2s..11.7s
+fade a2 13s..13.5s
+fade glass,gwater,straw,seen,blockLabel 14.9s..15.5s 0..1
+fade real 20s..20.5s 0..1
+
+say 0.5s "Light travels in a straight line until it crosses from air into glass."
+say +0.3s "Light slows down in glass, so the ray bends toward the dashed line."
+say +0.3s "An incoming angle of forty-five degrees becomes about twenty-eight degrees inside the glass."
+say +0.3s "That same bending can make a straight rod look kinked at the glass surface."
+say +0.3s "Light from the embedded end bends as it leaves the glass, shifting where that end appears."

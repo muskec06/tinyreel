@@ -1,0 +1,11 @@
+reel 640x360 8s bg=#0a0f1f audio=music
+circle sunGlow 320,180 r=46 fill=#ffd166 op=0.18
+circle sun 320,180 r=28 fill=#ffd166 stroke=#ff9f1c width=3
+path orbit "M320 100 A80 80 0 0 1 320 260 A80 80 0 0 1 320 100" stroke=#ffffff op=0.12 width=1
+circle planet 320,100 r=9 fill=#4cc9f0 stroke=#90e0ef width=2
+scale sunGlow 0s..0.8s 0..1 ease=back
+scale sun 0s..0.8s 0..1 ease=back
+fade orbit 0s..1s
+follow planet 0s..8s path=orbit turn ease=linear
+notes 0s C5,E5,G5,B5 1 wave=sine vol=0.22
+notes 4s B5,G5,E5,C5 1 wave=sine vol=0.22

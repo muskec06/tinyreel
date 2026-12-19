@@ -1,0 +1,10 @@
+```
+reel 640x360 8s bg=#0e1726 poster=7
+code src 60,100 "name = 'tiny'\nprint(f'hello {name}')\nprint(len(name) * 2)" size=18 fill=#9be7a6
+type src 0.5s..3.5s cursor
+text out1 60,220 "hello tiny" size=18 font=mono fill=#ffd166
+text out2 60,252 "8" size=18 font=mono fill=#ffd166
+fade out1 4s..4.5s
+fade out2 4.5s..5s
+say 4s "This code prints hello tiny, then the number eight."
+```

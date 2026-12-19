@@ -1,0 +1,27 @@
+```
+reel 640x360 8s bg=#0e1726
+
+line axis 80,180 560,180 stroke=#3a4a6b width=4 cap=round
+draw axis 0s..1s
+
+circle d1 160,180 12 fill=#4fc3f7
+text y1 160,140 "2020" size=26 weight=bold anchor=middle
+text l1 160,220 "Launch" size=16 anchor=middle
+scale d1 0.8s..1.4s 0..1 ease=back
+fade y1 0.8s..1.4s
+fade l1 1.2s..1.8s
+
+circle d2 320,180 12 fill=#4fc3f7
+text y2 320,140 "2022" size=26 weight=bold anchor=middle
+text l2 320,220 "Growth" size=16 anchor=middle
+scale d2 3s..3.6s 0..1 ease=back
+fade y2 3s..3.6s
+fade l2 3.4s..4s
+
+circle d3 480,180 12 fill=#4fc3f7
+text y3 480,140 "2024" size=26 weight=bold anchor=middle
+text l3 480,220 "Scale" size=16 anchor=middle
+scale d3 5.2s..5.8s 0..1 ease=back
+fade y3 5.2s..5.8s
+fade l3 5.6s..6.2s
+```

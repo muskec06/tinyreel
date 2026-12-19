@@ -1,0 +1,10 @@
+reel 640x360 10s bg=#0e1726
+text title 72,70 "Python in three lines" size=28 weight=700 fill=#f4f7ff
+rect editor 72,96 496x132 r=12 fill=#1d2b4a
+code example 96,130 "price = 8\nquantity = 3\nprint(price * quantity)" size=22 fill=#c4f5eb
+type example 0.4s..3.4s cursor
+rect output 72,244 496x54 r=10 fill=#18243b
+text label 96,277 "Output" size=17 fill=#b3c3dd
+text result 176,278 "24" size=22 font=mono fill=#8ef0cf
+fade output,label,result 3.5s..3.8s 0..1
+say 3.8s "Python multiplies the price, eight, by the quantity, three. Then it prints twenty-four."

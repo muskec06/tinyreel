@@ -1,0 +1,46 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=words
+text title 320,62 "A request’s round trip" size=29 weight=700 anchor=middle fill=#f1f5ff
+rect usercard 52,111 128x122 r=16 fill=#1a2941
+rect servercard 256,111 128x122 r=16 fill=#1a2941
+rect dbcard 460,111 128x122 r=16 fill=#1a2941
+icon user 116,158 user size=42 stroke=#b6d2ff
+icon server 320,158 server size=42 stroke=#b6d2ff
+icon db 524,158 database size=42 stroke=#b6d2ff
+text userlabel 116,207 "User" size=17 anchor=middle fill=#f1f5ff
+text serverlabel 320,207 "Server" size=17 anchor=middle fill=#f1f5ff
+text dblabel 524,207 "Database" size=17 anchor=middle fill=#f1f5ff
+line link1 180,172 256,172 stroke=#465b79 width=2 dash=4,6
+line link2 384,172 460,172 stroke=#465b79 width=2 dash=4,6
+fade title 0s..0.5s 0..1
+move title 0s..0.5s from=0,12 ease=out
+text request 320,279 "Request →" size=20 anchor=middle fill=#64d8ff
+text query 320,279 "Query →" size=20 anchor=middle fill=#64d8ff
+text data 320,279 "← Data" size=20 anchor=middle fill=#79e6a9
+text response 320,279 "← Response" size=20 anchor=middle fill=#79e6a9
+circle packet1 180,172 7 fill=#64d8ff
+circle packet2 384,172 7 fill=#64d8ff
+circle packet3 460,172 7 fill=#79e6a9
+circle packet4 256,172 7 fill=#79e6a9
+fade request 0.55s..0.75s 0..1
+hide request 2.25s
+show packet1 0.75s
+move packet1 0.75s..2.15s from=0,0 to=76,0 ease=inout
+hide packet1 2.2s
+fade query 2.25s..2.45s 0..1
+hide query 4.1s
+show packet2 2.45s
+move packet2 2.45s..3.95s from=0,0 to=76,0 ease=inout
+hide packet2 4s
+fade data 4.1s..4.3s 0..1
+hide data 5.95s
+show packet3 4.3s
+move packet3 4.3s..5.8s from=0,0 to=-76,0 ease=inout
+hide packet3 5.85s
+fade response 5.95s..6.15s 0..1
+show packet4 6.15s
+move packet4 6.15s..7.55s from=0,0 to=-76,0 ease=inout
+hide packet4 7.6s
+say 0.4s "The user sends a request."
+say 2.35s "The server queries the database."
+say 4.3s "The database returns the data."
+say 6.2s "The server answers the user."

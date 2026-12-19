@@ -1,0 +1,30 @@
+```reel
+reel 640x360 8s bg=#070b16 audio=music
+
+# Distant stars
+circle s1 80,70 1.5 fill=#ffffff op=0.3
+circle s2 530,85 2 fill=#ffffff op=0.45
+circle s3 130,270 1.5 fill=#ffffff op=0.3
+circle s4 510,265 2 fill=#ffffff op=0.4
+circle s5 240,45 1 fill=#ffffff op=0.25
+circle s6 400,310 1.5 fill=#ffffff op=0.35
+
+# Orbit line
+circle orbit_guide 320,180 110 fill=none stroke=#1e293b dash=4,6
+
+# Sun core and atmosphere
+circle sun_outer 320,180 44 fill=#f59e0b op=0.15
+circle sun_mid 320,180 28 fill=#fbbf24 op=0.35
+circle sun 320,180 18 fill=#fef08a
+pulse sun_outer 0s..8s period=2.5 min=0.08
+pulse sun_mid 0s..8s period=2 min=0.2
+
+# Orbit motion path and planet
+path orbit_path "M 320 70 A 110 110 0 1 1 319.9 70 Z" fill=none stroke=none
+circle planet 320,70 7 fill=#38bdf8 stroke=#bae6fd width=1.5
+follow planet 0s..8s path=orbit_path ease=linear
+
+# Soft ambient music notes
+notes 0s C4,E4,G4,B4 0.9 wave=bell vol=0.35
+notes 4s A4,G4,E4,C4 0.9 wave=bell vol=0.35
+```

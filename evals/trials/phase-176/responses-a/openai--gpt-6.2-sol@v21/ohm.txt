@@ -1,0 +1,35 @@
+reel 640x360 14s bg=#0e1726 poster=11 sub=words
+text title 320,46 "Ohm’s law" size=30 weight=700 anchor=middle fill=#ffffff
+text formula 320,90 "V = I × R" size=34 weight=700 anchor=middle fill=#ffffff
+text legend 320,116 "Voltage = Current × Resistance" size=16 anchor=middle fill=#b7c9df
+path wire "M155 200 V155 H485 V184 M485 242 V270 H155 V222" fill=none stroke=#8da5c1 width=4 cap=round
+line positive 132,200 178,200 stroke=#f8ce74 width=5 cap=round
+line negative 142,222 168,222 stroke=#f8ce74 width=5 cap=round
+text plus 118,204 "+" size=19 anchor=middle fill=#f8ce74
+text minus 118,228 "−" size=19 anchor=middle fill=#f8ce74
+text battery 105,252 "6 V battery" size=16 anchor=middle fill=#f8ce74
+rect resistor 473,184 24x58 r=4 fill=#413158 stroke=#d8afff width=3
+text resistance 515,210 "3 Ω" size=20 weight=700 fill=#d8afff
+text rlabel 515,230 "resistor" size=15 fill=#d8afff
+path route "M155 200 V155 H485 V270 H155 V222" fill=none stroke=none
+circle dot1 0,0 5 fill=#66f2d2
+circle dot2 0,0 5 fill=#66f2d2
+circle dot3 0,0 5 fill=#66f2d2
+circle dot4 0,0 5 fill=#66f2d2
+follow dot1 1.4s..5.4s path=route repeat=3 ease=linear
+follow dot2 2.4s..6.4s path=route repeat=3 ease=linear
+follow dot3 3.4s..7.4s path=route repeat=3 ease=linear
+follow dot4 4.4s..8.4s path=route repeat=3 ease=linear
+show dot1 1.4s
+show dot2 2.4s
+show dot3 3.4s
+show dot4 4.4s
+text example 320,226 "I = 6 V ÷ 3 Ω = 2 A" size=24 weight=700 anchor=middle fill=#66f2d2
+fade formula 0s..0.5s 0..1
+move formula 0s..0.5s from=0,12 ease=out
+fade legend 0.2s..0.7s 0..1
+fade example 9s..9.5s 0..1
+move example 9s..9.5s from=0,12 ease=out
+say 0.5s "The battery supplies voltage, driving current around the closed loop."
+say 4.9s "Voltage across the resistor equals current times resistance."
+say 9s "Divide six volts by three ohms to get two amps."

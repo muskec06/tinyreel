@@ -1,0 +1,8 @@
+reel 640x360 5s bg=#0e1726
+rect track 120,170 400x24 r=12 fill=#1d2b4a stroke=#2a3f66 width=2
+rect fill 120,170 400x24 r=12 fill=#4cc9f0
+text label 320,135 "Uploading" size=30 anchor=middle fill=#e6edf7
+text pct 320,215 "0%" size=28 anchor=middle fill=#4cc9f0
+fade label,pct 0s..0.5s
+scale fill 0s..5s 0..1 axis=x origin=120,182 ease=linear
+count pct 0s..5s 0..100 ease=linear

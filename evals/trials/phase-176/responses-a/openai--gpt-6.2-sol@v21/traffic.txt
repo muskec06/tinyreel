@@ -1,0 +1,16 @@
+reel 640x360 6s bg=#101827
+rect housing 263,24 114x270 r=26 fill=#202b3b stroke=#435169 width=3
+circle redOff 320,73 31 fill=#451e2a
+circle yellowOff 320,159 31 fill=#44391e
+circle greenOff 320,245 31 fill=#193d33
+circle red 320,73 31 fill=#ff435b
+circle yellow 320,159 31 fill=#ffd34e
+circle green 320,245 31 fill=#33e88a
+show red 0s
+hide red 2s
+show yellow 2s
+hide yellow 4s
+show green 4s
+sfx 0s click
+sfx 2s click
+sfx 4s click

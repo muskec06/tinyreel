@@ -5,3 +5,7 @@
 - Next step will use: the 174/02 gate (report, 0.175.0, plan phase 175).
 - Decision: new guides fade in at the new crossing instead of moving the old ones (a moved dashed line would keep its old length).
 - Left: none.
+
+### phase-174/02-phase174-gate — done (7e7e051)
+- What exists: report docs/reports/2026-12-19-phase-174.md, 0.175.0, phase-175 step files (edit cases on photosynthesis and supply-demand; gate).
+- Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.

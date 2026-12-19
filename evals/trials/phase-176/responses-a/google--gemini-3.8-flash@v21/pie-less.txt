@@ -1,0 +1,27 @@
+```reel
+reel 640x360 7.5s bg=#0b1329 sub=words
+
+text title 320,50 "GLOBAL FRESHWATER USE" size=14 weight=bold fill=#64748b anchor=middle
+text pct 320,120 "0%" size=64 weight=bold fill=#38bdf8 anchor=middle
+
+rect track 80,160 480x42 r=21 fill=#1e293b stroke=#334155 width=2
+rect bar 80,160 336x42 r=21 fill=#0284c7
+
+text label 320,235 "Agricultural & Farming Use" size=22 weight=bold fill=#f1f5f9 anchor=middle
+text sublabel 320,268 "Industry (19%)  •  Domestic (11%)" size=14 fill=#64748b anchor=middle
+
+fade title,track 0.2s..0.7s
+fade pct,label 0.5s..1s
+move label 0.5s..1s from=0,12
+
+scale bar 1s..3.8s 0..1 axis=x origin=80,181 ease=out
+count pct 1s..3.8s 0..70
+
+sfx 3.8s success vol=0.6
+
+fade sublabel 3.8s..4.5s
+move sublabel 3.8s..4.5s from=0,8
+
+say 0.8s "Roughly seventy percent of the world's freshwater is used for farming."
+say +0.4s "Making agriculture our planet's biggest consumer of water."
+```

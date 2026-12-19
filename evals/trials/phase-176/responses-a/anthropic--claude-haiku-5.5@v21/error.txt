@@ -1,0 +1,10 @@
+```
+reel 640x360 4s bg=#0e1726
+rect box 170,130 300x80 r=12 fill=#1d2b4a stroke=#1d2b4a width=2
+text msg 320,180 "Incorrect password" size=22 weight=600 anchor=middle fill=#e6edf3 in=box
+fade box 0s..0.5s
+move box 1s..1.8s from=8,0 swing=4
+color box 1s..1.8s #1d2b4a>#7a1f2b
+color box 1s..1.8s #1d2b4a>#e5484d prop=stroke
+say 0.5s "Check your password."
+```

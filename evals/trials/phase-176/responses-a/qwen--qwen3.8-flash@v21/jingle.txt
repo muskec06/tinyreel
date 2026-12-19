@@ -1,0 +1,10 @@
+reel 640x360 4s bg=#0e1726 audio=music
+circle badge 320,180 95 fill=#1d2b4a stroke=#22c55e width=4
+line c1 265,180 305,220 stroke=#22c55e width=14 cap=round
+line c2 305,220 385,135 stroke=#22c55e width=14 cap=round
+fade badge 0s..0.4s
+scale badge 0s..0.5s 0..1 ease=back
+notes 0.2s C4,E4,G4,C5,E5,G5,C6 0.18
+draw c1 2.8s..3.1s
+draw c2 3.1s..3.5s
+sfx 3.1s success

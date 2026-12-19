@@ -1,0 +1,40 @@
+reel 640x360 27s bg=#0b1222 poster=17 sub=words
+# The Earth's axis leans the same way all year. The Earth is closest to the Sun in early January, so distance is not the reason for the seasons.
+
+text title 320,34 "Why summer is warm" size=22 weight=700 fill=#e8eef7
+path orbit "M455 180 A185 62 0 0 0 85 180 A185 62 0 0 0 455 180" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+path toMarch "M455 180 A185 62 0 0 0 270 118" stroke=none fill=none
+path toJune "M270 118 A185 62 0 0 0 85 180" stroke=none fill=none
+path toDecember "M85 180 A185 62 0 0 0 455 180" stroke=none fill=none
+circle glow 290,180 30 fill=#ffc14d op=0.25
+circle sun 290,180 20 fill=#ffc14d
+text dec 455,268 "December" size=15 fill=#c8d1de
+text jun 85,268 "June" size=15 fill=#c8d1de
+text mar 270,66 "March" size=15 anchor=middle fill=#c8d1de
+text near 455,94 "closest: early January" size=14 fill=#ffd166
+line ray1 270,180 109,180 stroke=#ffd166 width=2 dash=5,5
+line ray2 310,180 431,180 stroke=#ffd166 width=2 dash=5,5
+circle earth 455,180 24 fill=#4ea3ff
+line axis 443,208 467,152 stroke=#e8eef7 width=2 in=earth
+line eq 435,171 475,189 stroke=#1d4f8a width=2 in=earth
+text n 471,143 "N" size=12 weight=700 fill=#e8eef7 in=earth
+text tilt 492,210 "23°" size=13 fill=#9fb3c8 op=0 in=earth
+
+fade title 0s..0.5s
+fade near 5.5s..6s
+hide near 10s
+pulse axis 10.4s..12.4s period=1 min=0.3
+fade tilt 10.4s..10.9s
+follow earth 11.5s..12.8s path=toMarch ease=inout
+fade mar 12.8s..13.1s
+follow earth 14s..15.3s path=toJune ease=inout
+fade ray1 15s..15.5s
+hide ray1 21s
+follow earth 21s..23.5s path=toDecember
+fade ray2 23.5s..24s
+
+say 0.5s "Why is summer warm? Many people think the Earth is closer to the Sun."
+say +0.3s "In fact, it is closest in early January, in the middle of northern winter."
+say +0.3s "The reason is the tilt: the Earth's axis leans the same way all year."
+say +0.3s "In June, the north leans toward the Sun, so its light falls steeply and days are long."
+say +0.3s "In December, the north leans away, and the same light arrives at a slant."

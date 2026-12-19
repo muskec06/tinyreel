@@ -1,0 +1,34 @@
+```reel
+reel 640x360 6.5s bg=#0b1120 langs=tr,de sub=words
+
+rect card 120,55 400x215 r=16 fill=#1e293b stroke=#334155 width=1.5
+rect tag 250,75 140x24 r=12 fill=#0284c7 op=0.25
+text tag_txt 320,91 "GLOBAL GREETING" tr="KÜRESEL SELAMLAMA" de="HERZLICHE GRÜSSE" size=11 weight=bold anchor=middle fill=#38bdf8
+
+text title 320,145 "Hello, welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo, willkommen!" size=28 weight=bold anchor=middle fill=#f8fafc
+text subtitle 320,180 "We are glad to connect with you." tr="Sizinle bağlantı kurmaktan mutluyuz." de="Wir freuen uns, mit Ihnen verbunden zu sein." size=14 anchor=middle fill=#94a3b8
+
+rect pill_en 155,215 96x32 r=8 fill=#0f172a stroke=#334155 width=1
+text txt_en 203,235 "English" size=12 weight=bold anchor=middle fill=#cbd5e1
+
+rect pill_tr 272,215 96x32 r=8 fill=#0f172a stroke=#334155 width=1
+text txt_tr 320,235 "Türkçe" size=12 weight=bold anchor=middle fill=#cbd5e1
+
+rect pill_de 389,215 96x32 r=8 fill=#0f172a stroke=#334155 width=1
+text txt_de 437,235 "Deutsch" size=12 weight=bold anchor=middle fill=#cbd5e1
+
+fade card 0s..0.5s
+scale card 0s..0.7s 0.95..1 ease=out
+move card 0s..0.7s from=0,20 ease=out
+
+fade tag,tag_txt,title,subtitle 0.2s..0.6s
+move title,subtitle 0.2s..0.6s from=0,10 ease=out
+
+fade pill_en,txt_en,pill_tr,txt_tr,pill_de,txt_de 0.5s..0.9s stagger=0.1
+move pill_en,txt_en,pill_tr,txt_tr,pill_de,txt_de 0.5s..0.9s from=0,10 ease=out stagger=0.1
+
+sfx 0.2s chime
+say 0.6s "Hello, and welcome!" tr="Merhaba ve hoş geldiniz!" de="Hallo und herzlich willkommen!"
+sfx +0.2s pop
+say +0.3s "We are glad to connect with you." tr="Sizinle bağlantı kurmaktan mutluyuz." de="Wir freuen uns, mit Ihnen verbunden zu sein."
+```

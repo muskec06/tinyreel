@@ -1,0 +1,26 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+text title 320,56 "Two plans, side by side" size=24 weight=bold anchor=middle
+rect a 120,100 200x170 r=12 fill=#1d2b4a
+text ah 220,135 "Plan A" size=22 weight=bold anchor=middle in=a
+text a1 144,180 "Lower upfront cost" size=15 anchor=start in=a
+text a2 144,208 "Slower rollout" size=15 anchor=start in=a
+text a3 144,236 "Higher long-term risk" size=15 anchor=start in=a
+rect b 320,100 200x170 r=12 fill=#1d2b4a
+text bh 420,135 "Plan B" size=22 weight=bold anchor=middle fill=#f5b942 in=b
+text b1 344,180 "Faster delivery" size=15 anchor=start in=b
+text b2 344,208 "Lower risk" size=15 anchor=start in=b
+text b3 344,236 "Room to grow" size=15 anchor=start in=b
+rect hl 314,94 212x182 r=16 stroke=#f5b942 width=3 fill=none
+move a 0s..0.6s from=0,30
+fade a 0s..0.5s
+move b 0.3s..0.9s from=0,30
+fade b 0.3s..0.8s
+fade ah,a1,a2,a3 0.4s..0.9s stagger=0.1
+fade bh,b1,b2,b3 0.7s..1.2s stagger=0.1
+show hl 2.5s
+pulse hl 2.5s..7.5s period=1 min=0.4
+say 0.5s "Plan A costs less up front."
+say +0.3s "But Plan B is the one I recommend."
+say +0.3s "It ships faster and carries less risk."
+```

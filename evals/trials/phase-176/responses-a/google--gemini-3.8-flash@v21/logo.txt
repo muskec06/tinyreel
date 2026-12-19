@@ -1,0 +1,23 @@
+```reel
+reel 640x360 6s bg=#0b0f19
+
+circle ring 240,170 32 stroke=#38bdf8 width=4 fill=none
+circle dot 240,170 10 fill=#818cf8
+text name 295,182 "Nova" size=48 weight=bold fill=#f8fafc anchor=start
+text sub 298,206 "CREATIVE LABS" size=11 weight=bold fill=#64748b anchor=start
+
+draw ring 0.5s..1.9s ease=inout
+sfx 0.5s whoosh
+
+scale dot 1.5s..2.1s 0..1 ease=back
+tone 1.7s E5 0.3 wave=sine
+
+fade name 2.0s..2.8s
+move name 2.0s..2.8s from=-35,0 ease=out
+sfx 2.2s chime
+
+fade sub 2.4s..3.1s
+move sub 2.4s..3.1s from=-20,0 ease=out
+
+pulse dot 3.2s..5.5s period=1.8 min=0.5
+```

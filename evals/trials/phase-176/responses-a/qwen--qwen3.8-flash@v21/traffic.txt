@@ -1,0 +1,13 @@
+reel 640x360 6s bg=#0e1726
+rect body 280,60 80x240 r=24 fill=#1d2b4a stroke=#2b3d63 width=4
+circle red 320,110 28 fill=#4a1114
+circle yellow 320,180 28 fill=#4a3f12
+circle green 320,250 28 fill=#153f20
+color red 0s #4a1114>#ff3b30
+color red 2s #ff3b30>#4a1114
+color yellow 2s #4a3f12>#ffd60a
+color yellow 4s #ffd60a>#4a3f12
+color green 4s #153f20>#34c759
+sfx 0s click
+sfx 2s click
+sfx 4s click

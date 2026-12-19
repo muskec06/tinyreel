@@ -1,0 +1,66 @@
+```reel
+reel 640x360 6s bg=#0b1120 sub=words
+
+# Background ambient glow
+circle glow 320,170 120 fill=#1d4ed8 op=0.15
+scale glow 0s..1.5s 0.5..1 ease=out
+
+# Login card container
+rect card 205,75 230x180 r=16 fill=#1e293b stroke=#334155 width=1
+fade card 0s..0.5s
+move card 0s..0.6s from=0,24 ease=out
+
+# Profile avatar header
+circle avatar 320,112 18 fill=#3b82f6 op=0.15
+icon user-ico 320,112 user size=18 stroke=#60a5fa
+fade avatar,user-ico 0.2s..0.6s
+
+# Mock user credential input
+rect input 225,142 190x32 r=6 fill=#0f172a stroke=#334155 width=1
+text input-val 237,162 "alex@example.com" size=12 fill=#94a3b8 anchor=start
+fade input,input-val 0.3s..0.7s
+
+# Login button & text
+rect btn 225,186 190x38 r=8 fill=#2563eb
+text btn-label 320,210 "Log in" size=14 weight=600 fill=#ffffff anchor=middle
+fade btn,btn-label 0.4s..0.8s
+
+# Tap ripple effect (triggers on tap at 1.8s)
+ellipse ripple 320,205 16,10 fill=#ffffff op=0
+scale ripple 1.8s..2.4s 0.2..6 ease=out
+fade ripple 1.8s..1.9s 0.45
+fade ripple 1.9s..2.4s 0
+
+# Pointer cursor
+path cursor "M0 0 L0 18 L5 14 L9 22 L12 21 L8 13 L14 13 Z" fill=#ffffff stroke=#0b1120 width=1.5
+move cursor 0s 360,260
+fade cursor 0.8s..1.1s
+move cursor 1.1s..1.75s to=320,208 ease=out
+scale cursor 1.8s..1.95s 0.85
+scale cursor 1.95s..2.1s 1
+fade cursor 2.4s..2.8s 0
+
+# Button interaction response
+scale btn 1.8s..1.95s 0.95
+scale btn 1.95s..2.2s 1
+color btn 1.8s..2.2s #2563eb>#059669
+hide btn-label 2.1s
+text btn-done 320,210 "Authenticated" size=13 weight=600 fill=#ffffff anchor=middle op=0
+show btn-done 2.1s
+fade btn-done 2.1s..2.3s
+
+# Success toast notification (slides down from top)
+rect toast 205,20 230x42 r=21 fill=#065f46 stroke=#34d399 width=1.5 op=0
+icon toast-ico 227,41 check size=18 stroke=#a7f3d0 op=0
+text toast-msg 245,46 "Welcome back, Alex!" size=13 weight=600 fill=#ffffff anchor=start op=0
+
+show toast,toast-ico,toast-msg 2.3s
+fade toast,toast-ico,toast-msg 2.3s..2.6s
+move toast,toast-ico,toast-msg 2.3s..2.7s from=0,-28 ease=back
+
+# Audio cues & voiceover
+say 0.4s "Tap to log in."
+sfx 1.8s click
+sfx 2.3s success
+say 2.4s "Welcome back!"
+```

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-176/01-keep-form](steps/phase-176/01-keep-form.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-176/02-phase176-gate](steps/phase-176/02-phase176-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175
 
 ## Phases
@@ -198,18 +198,25 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-keep-form](steps/phase-176/01-keep-form.md) | pending | |
+| [01-keep-form](steps/phase-176/01-keep-form.md) | done | HASH |
 | [02-phase176-gate](steps/phase-176/02-phase176-gate.md) | pending | |
 
 ## Tried and rejected
 
+- "Edits keep reel, parts, ids." in the guide: GPT stops splitting edits into parts (11 → 0), but short scenes 61–66 clean of 80 against 72 (D-140).
 - A warning for a shape that leaves the frame on the way and comes back: 0 of 1,818 saved answers and 0 gallery scenes, with or without D-138 (D-139).
 - A guide line that a row's boxes move alone (`move id-3`): v17 70 of 80 clean against 75, and few more moving-box answers used `row` (D-112).
 - `display:none` on parts outside their time to cut the first frame's layout: the layout is 2 ms of CPU, and it would cancel the CSS animations the player holds (D-107).
 - `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
-- Capping model thinking in live evals: Qwen 18 → 14 clean for 2 empty answers back (D-064).
 
 ## Handoff notes (last 3)
+
+### phase-176/01-keep-form — done (HASH)
+- What exists: `edit-eval --dir`; evals/trials/phase-176 (two guide wordings, GPT edits + short set, Haiku control); spend counts trials ($21.19).
+- Result: "Edits keep reel, parts, ids." fixed GPT's splitting (11 → 0, landed 24 → 27–28 of 30) but short scenes fell 72 → 61–66 clean; Haiku control on the old guide 20/20 → wording reverted (D-140).
+- Open: OpenRouter credit ran out (402) during the control; live evals wait for the owner to add credit.
+- Next step will use: the trial README's idea — put the keep-form rule in the edit request (MCP edit tool, edit eval message), not the system prompt.
+- Run: `node tools/edit-eval.mjs --live --model … --dir evals/trials/<x>`
 
 ### phase-175/02-phase175-gate — done (a041442)
 - What exists: report docs/reports/2026-12-19-phase-175.md, 0.176.0, phase-176 step files (the guide's parts line and edits; gate).
@@ -220,7 +227,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Next step will use: the 175/02 gate (report, 0.176.0, plan phase 176).
 - Decision: GPT's rebuilt scene (new id demand2) stays a miss, as for the earlier rebuilt answers.
 - Left: none.
-
-### phase-174/02-phase174-gate — done (7e7e051)
-- What exists: report docs/reports/2026-12-19-phase-174.md, 0.175.0, phase-175 step files (edit cases on photosynthesis and supply-demand; gate).
-- Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.

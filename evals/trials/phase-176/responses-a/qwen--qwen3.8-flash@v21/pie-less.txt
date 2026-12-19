@@ -1,0 +1,15 @@
+reel 640x360 6s bg=#0e1726 poster=5
+text title 320,70 "Water use" size=32 weight=bold anchor=middle fill=#e8f1ff
+rect barBg 80,180 480x44 r=22 fill=#1d2b4a stroke=#2b3f66 width=2
+line barFill 102,202 394,202 stroke=#35c28b width=44 cap=round
+text label 320,245 "Farming" size=20 anchor=middle fill=#9fb3d1
+text pct 320,155 "0%" size=28 weight=bold anchor=middle fill=#ffffff
+fade title,barBg,label,pct 0s..0.8s
+move title 0s..0.8s from=0,-20
+move barBg 0s..0.8s from=0,20
+move label 0s..0.8s from=0,20
+move pct 0s..0.8s from=0,20
+fade barFill 0.9s..1s 1
+draw barFill 1s..4s ease=out
+count pct 1s..4s 0..70
+say 1s "Seventy percent of water is used for farming."

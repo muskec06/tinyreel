@@ -1,0 +1,10 @@
+reel 640x360 6s bg=#0e1726 poster=5
+rect card 60,70 520x150 r=12 fill=#1d2b4a
+code c 80,95 "x = 5\ny = 3\nprint(x + y)" size=20 fill=#7dd3fc
+fade card 0s..0.4s
+type c 0.5s..3s cursor
+text out 80,235 "Output: 8" size=20 fill=#a7f3d0
+fade out 3.1s..3.5s
+move out 3.1s..3.5s from=0,10 to=0,0 ease=out
+sfx 3.1s pop
+say 3.6s "The code prints eight."

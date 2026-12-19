@@ -1,0 +1,16 @@
+reel 640x360 8s bg=#090f20 poster=3 audio=music
+circle star1 86,65 1.5 fill=#a4b7e1 op=0.7
+circle star2 173,103 1 fill=#fff op=0.5
+circle star3 490,55 1.5 fill=#c7d7ff op=0.7
+circle star4 557,125 1 fill=#fff op=0.6
+circle star5 89,258 1 fill=#c7d7ff op=0.6
+circle star6 537,275 1.5 fill=#a4b7e1 op=0.7
+circle star7 232,281 1 fill=#fff op=0.45
+path orbit "M510 160 C510 210 425 250 320 250 C215 250 130 210 130 160 C130 110 215 70 320 70 C425 70 510 110 510 160 Z" fill=none stroke=#394d73 width=1
+circle halo 320,160 63 fill=#ffb54a op=0.05
+circle glow 320,160 51 fill=#ffb54a op=0.12
+circle sun 320,160 38 fill=#ffc567
+circle planet 510,160 12 fill=#77cce9 stroke=#c1eeff width=2
+follow planet 0s..8s path=orbit to=100% ease=linear
+notes 0s C4+G4,-,E5,-,G5,-,E5,- 0.5 wave=sine vol=0.17
+notes 4s A3+E4,-,D5,-,G4,-,C5,- 0.5 wave=sine vol=0.15

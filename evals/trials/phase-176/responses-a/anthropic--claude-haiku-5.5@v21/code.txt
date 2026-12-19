@@ -1,0 +1,8 @@
+```
+reel 640x360 8s bg=#0e1726
+code py 60,110 "print('Hi')\nx = 2 + 3\nprint(x * 2)" size=18 fill=#e6edf3
+type py 0.5s..3.5s cursor
+say 3.8s "This prints Hi, then ten."
+code out 60,240 "Hi\n10" size=18 fill=#7ee787
+fade out 4.5s..5s
+```

@@ -1,0 +1,46 @@
+reel 640x360 8s bg=#0e1726 poster=3
+text title 320,66 "A request’s round trip" size=29 weight=700 anchor=middle fill=#f8fafc
+
+rect usercard 44,125 120x130 r=16 fill=#1b2940
+rect servercard 260,125 120x130 r=16 fill=#1b2940
+rect dbcard 476,125 120x130 r=16 fill=#1b2940
+icon usericon 104,174 user size=48 stroke=#7dd3fc
+icon servericon 320,174 server size=48 stroke=#7dd3fc
+icon dbicon 536,174 database size=48 stroke=#7dd3fc
+text userlabel 104,231 "User" size=18 anchor=middle fill=#f8fafc
+text serverlabel 320,231 "Server" size=18 anchor=middle fill=#f8fafc
+text dblabel 536,231 "Database" size=18 anchor=middle fill=#f8fafc
+
+path requestline "M164 163 H260 M380 163 H476" stroke=#35526c width=3
+path returnline "M164 194 H260 M380 194 H476" stroke=#35526c width=3
+path first "M170 163 H254" stroke=#38bdf8 width=3
+path second "M386 163 H470" stroke=#38bdf8 width=3
+path third "M470 194 H386" stroke=#34d399 width=3
+path fourth "M254 194 H170" stroke=#34d399 width=3
+
+circle request 170,163 6 fill=#7dd3fc
+follow request 0.6s..1.9s path=first
+hide request 1.9s
+circle query 386,163 6 fill=#7dd3fc
+show query 2.3s
+follow query 2.3s..3.7s path=second
+hide query 3.7s
+circle result 470,194 6 fill=#34d399
+show result 4.1s
+follow result 4.1s..5.4s path=third
+hide result 5.4s
+circle reply 254,194 6 fill=#34d399
+show reply 5.8s
+follow reply 5.8s..7.4s path=fourth
+hide reply 7.4s
+
+draw first 0.6s..1.9s
+draw second 2.3s..3.7s
+draw third 4.1s..5.4s
+draw fourth 5.8s..7.4s
+color usercard 7.4s..7.8s #1b2940>#164638
+
+say 0.35s "The user sends a request."
+say 2.3s "The server queries the database."
+say 4.3s "The database returns the data."
+say 6.25s "The server replies."

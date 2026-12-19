@@ -1,0 +1,45 @@
+```reel 640x360 7s bg=#0b1120 sub=words
+# Traffic light pole and housing
+rect pole 313,180 14x160 fill=#1e293b r=4
+rect housing 270,35 100x230 r=28 fill=#151c2c stroke=#334155 width=3
+
+# Light sockets (dark backing rings)
+circle sock_r 320,80 28 fill=#0b0f19 stroke=#242f44 width=2
+circle sock_y 320,150 28 fill=#0b0f19 stroke=#242f44 width=2
+circle sock_g 320,220 28 fill=#0b0f19 stroke=#242f44 width=2
+
+# Glow halos
+circle glow_r 320,80 40 fill=#ef4444 op=0.35
+circle glow_y 320,150 40 fill=#eab308 op=0
+circle glow_g 320,220 40 fill=#22c55e op=0
+
+# Signal lamps
+circle lamp_r 320,80 24 fill=#ef4444
+circle lamp_y 320,150 24 fill=#3f2f0c
+circle lamp_g 320,220 24 fill=#12311c
+
+# Status badge
+rect badge 400,135 110x32 r=16 fill=#1e293b stroke=#334155 width=1.5
+text label 455,152 "STOP" size=14 weight=700 fill=#ef4444 anchor=middle
+
+# Timing & transitions: 0s Red, 2s Yellow, 4s Green
+sfx 0.1s click
+
+# 2s: Red to Yellow
+sfx 2s click
+color lamp_r 2s #ef4444>#3f1414
+fade glow_r 2s 0
+color lamp_y 2s #3f2f0c>#eab308
+fade glow_y 2s 0.35
+color label 2s #ef4444>#eab308
+words label 2s..4s "READY"
+
+# 4s: Yellow to Green
+sfx 4s click
+color lamp_y 4s #eab308>#3f2f0c
+fade glow_y 4s 0
+color lamp_g 4s #12311c>#22c55e
+fade glow_g 4s 0.35
+color label 4s #eab308>#22c55e
+words label 4s..6s "GO"
+```

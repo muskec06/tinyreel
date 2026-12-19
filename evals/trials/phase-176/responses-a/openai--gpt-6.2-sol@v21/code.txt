@@ -1,0 +1,9 @@
+reel 640x360 9s bg=#0e1726 poster=5
+text title 72,69 "Python in three lines" size=28 weight=700 fill=#ffffff
+rect panel 72,96 496x139 r=14 fill=#1d2b4a
+code script 96,131 "price = 8\nquantity = 3\nprint(price * quantity)" size=21 fill=#bcecff
+type script 0.5s..3.6s cursor
+rect result 72,255 496x44 r=10 fill=#163b36
+text output 96,284 "Output: 24" size=20 font=mono fill=#a1f0cc
+fade result,output 3.8s..4.1s
+say 4.1s "This prints twenty-four because eight times three is twenty-four."

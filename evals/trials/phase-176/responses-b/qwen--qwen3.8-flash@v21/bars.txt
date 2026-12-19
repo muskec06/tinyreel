@@ -1,0 +1,13 @@
+reel 640x360 8s bg=#0e1726
+text title 320,36 "Monthly Results" size=22 weight=bold anchor=middle fill=#e8f0ff
+chart chart 80,70 480x190 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#4f8cff stroke=#9ecbff width=2
+fade title 0s..0.5s
+move title 0s..0.7s from=0,20 ease=out
+fade chart 0.1s..0.5s
+scale chart-1 0.2s..1.0s 0..1 axis=y ease=out
+scale chart-2 1.0s..1.8s 0..1 axis=y ease=out
+scale chart-3 1.8s..2.6s 0..1 axis=y ease=out
+scale chart-4 2.6s..3.4s 0..1 axis=y ease=out
+color chart-4 3.5s #4f8cff>#ffd166
+pulse chart-4 3.6s..5.2s period=0.7 min=0.75
+say 3.6s "The best month is April."

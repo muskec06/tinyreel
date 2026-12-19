@@ -1,0 +1,38 @@
+```reel
+reel 640x360 29s bg=#0b1222 poster=19 sub=words
+# Three tidal days, seen from above the North Pole.
+
+text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7
+path orbit "M393.1 226.8 A177 177 0 0 0 355.6 76.2" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+path route "M397 190 A177 177 0 0 0 379.1 112.4" stroke=none fill=none
+ellipse ocean 220,190 74,52 fill=#1f5fa8
+circle earth 220,190 44 fill=#2f7d5a
+circle cap 220,190 12 fill=#e8eef7 op=0.8 in=earth
+circle harbour 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth
+circle moon 397,190 13 fill=#c8d1de
+icon a1 312,140 arrow-right size=40 stroke=#ffd166
+icon a2 220,140 arrow-right size=26 stroke=#ffd166
+icon a3 140,140 arrow-right size=14 stroke=#ffd166
+text pull 220,108 "the Moon's pull: strong near, weak far" size=14 fill=#ffd166
+text day 466,225 "DAY 1 OF 3" size=13 weight=700 fill=#ffd166 anchor=start
+circle hk 452,246 5 fill=#ffd166
+text tide 466,251 "harbour: high tide" size=16 fill=#e8eef7 anchor=start
+
+fade title 0s..0.5s
+fade a1,a2,a3,pull 4.6s..5.1s
+hide a1,a2,a3,pull 10s
+pulse ocean 10.2s..12.2s period=1 min=0.6
+spin earth 15.5s..27.5s -1106 ease=linear
+follow moon 15.5s..27.5s path=route ease=linear
+spin ocean 15.5s..27.5s -26 origin=220,190 ease=linear
+fade day,hk,tide 15.5s..15.8s
+words day 15.5s..27.5s "DAY 1 OF 3,DAY 2 OF 3,DAY 3 OF 3"
+words tide 15.5s..27.5s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+fade hk,tide 27.2s..27.5s 1..0
+
+say 0.5s "The sea often rises and falls twice a day. The Moon helps explain why."
+say 4.7s "The Moon pulls hardest on Earth's near side and weakest on its far side."
+say 10.2s "The ocean forms two bulges: one toward the Moon and one away from it."
+say 15.5s "Watch the harbour pass through both bulges, with two high tides and two low tides each day."
+say +0.3s "As the Moon moves, the same high tide comes about fifty minutes later each day."
+```

@@ -1,0 +1,18 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=dark,words
+line tl 80,200 560,200 stroke=#4a6b9c width=6 cap=round
+circle d2020 120,200 10 fill=#5eead4 stroke=#0e1726 width=3
+circle d2022 320,200 10 fill=#93c5fd stroke=#0e1726 width=3
+circle d2024 520,200 10 fill=#fbbf24 stroke=#0e1726 width=3
+text l2020 120,158 "2020" size=22 anchor=middle fill=#e2e8f0
+text l2022 320,158 "2022" size=22 anchor=middle fill=#e2e8f0
+text l2024 520,158 "2024" size=22 anchor=middle fill=#e2e8f0
+draw tl 0s..0.8s
+scale d2020 0.8s..1.1s 0..1 ease=back
+fade l2020 1.1s..1.4s
+scale d2022 1.8s..2.1s 0..1 ease=back
+fade l2022 2.1s..2.4s
+scale d2024 2.8s..3.1s 0..1 ease=back
+fade l2024 3.1s..3.4s
+sfx 0.8s pop
+sfx 1.8s pop
+sfx 2.8s pop

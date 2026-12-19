@@ -1,0 +1,40 @@
+# Eclipse: from the side, the Moon passes between the Sun and the Earth and its shadow touches one small patch; from that patch, the Moon covers the Sun, the sky goes dark and the corona shows.
+reel 640x360 auto bg=#0b1222 poster=18.5 sub=words
+
+part 11s side in=fade
+text title 320,34 "A solar eclipse" size=22 weight=700 fill=#e8eef7
+circle sun 70,180 52 fill=#ffc14d
+circle earth 560,180 30 fill=#4ea3ff
+circle moon 470,96 9 fill=#c8d1de
+text ls 70,262 "Sun" size=15 fill=#c8d1de
+text le 560,236 "Earth" size=15 fill=#c8d1de
+text lm 470,76 "Moon" size=15 fill=#c8d1de in=moon
+poly shadow "479,173 479,187 531,182 531,178" fill=#05070d op=0
+circle spot 531,180 4 fill=#05070d op=0
+move moon 1.5s..5s to=0,84 ease=inout
+fade shadow,spot 5s..5.6s
+pulse spot 6s..10s period=1 min=0.3
+say 0.5s "A solar eclipse happens when the Moon passes exactly between the Sun and the Earth."
+say +0.3s "Its shadow falls on one small patch of the Earth, and only there does day turn to night."
+
+part 19s ground in=fade
+rect sky 0,0 640x360 fill=#4a90d9
+circle corona 320,160 66 fill=#fff8e0 op=0
+circle sun2 320,160 50 fill=#ffd34d
+circle moon2 170,140 51 fill=#1a2235
+circle s1 90,70 2 fill=#fff op=0
+circle s2 520,60 2.5 fill=#fff op=0
+circle s3 560,230 2 fill=#fff op=0
+circle s4 140,250 2 fill=#fff op=0
+circle s5 430,40 1.5 fill=#fff op=0
+rect hills 0,300 640x60 fill=#0d1a12
+move moon2 0.5s..6s to=150,20 ease=out
+color sky 4.5s..6s #05070d
+fade corona 5.8s..6.6s 0.55
+fade s1,s2,s3,s4,s5 6s..6.4s stagger=0.2
+move moon2 13s..17s to=150,20 ease=in
+color sky 13s..16s #4a90d9
+fade corona,s1,s2,s3,s4,s5 13s..14s 0
+say 0.4s "From that patch, the Moon slides across the Sun."
+say +0.3s "The sky goes dark, stars come out, and the Sun's glowing corona appears."
+say +0.3s "It is rare: the Moon's path is tilted, so most months it passes just above or below the Sun."

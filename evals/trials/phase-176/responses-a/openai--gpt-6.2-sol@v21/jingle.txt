@@ -1,0 +1,8 @@
+reel 640x360 4s bg=#0e1726 audio=music
+circle halo 320,155 76 fill=#162e38 stroke=#28505a width=2
+scale halo 0s..0.55s 0..1 ease=back
+fade halo 0s..0.35s
+path tick "M284 156 L309 181 L359 129" fill=none stroke=#69f5bb width=10 cap=round
+draw tick 2.75s..3.5s ease=inout
+notes 0.35s C5,D5,E5,F5,G5,A5 0.4 wave=bell vol=0.55
+tone 3.5s C6 0.45 wave=bell vol=0.65

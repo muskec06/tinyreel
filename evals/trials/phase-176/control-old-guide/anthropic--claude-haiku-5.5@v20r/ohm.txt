@@ -1,0 +1,37 @@
+```
+reel 640x360 14s bg=#0e1726 poster=3
+text title 320,50 "Ohm's law" size=28 weight=bold anchor=middle fill=#e6edf7
+path wire "M120 130 H520 V250 H120 Z" stroke=#7aa2f7 width=4 fill=none cap=round
+rect bat 104,170 32x40 r=4 fill=#1d2b4a stroke=#e6edf7 width=2
+text vlbl 92,196 "9 V" size=16 anchor=end fill=#e6edf7
+rect res 300,122 80x16 r=4 fill=#f5b942
+text rlbl 340,110 "R" size=18 weight=bold anchor=middle fill=#f5b942
+text ilbl 320,195 "I" size=22 weight=bold anchor=middle fill=#ffd166
+text eq 320,300 "V = I × R" size=30 weight=bold anchor=middle fill=#e6edf7
+circle d1 120,130 5 fill=#ffd166
+circle d2 120,130 5 fill=#ffd166
+circle d3 120,130 5 fill=#ffd166
+circle d4 120,130 5 fill=#ffd166
+fade title 0s..0.6s
+draw wire 0.3s..1.2s
+fade bat 0.2s..0.8s
+move bat 0.2s..0.8s from=0,20
+fade vlbl 0.4s..1s
+fade res 1.5s..2.2s
+fade rlbl 1.5s..2.2s
+fade ilbl 2.5s..3s
+fade d1 1.2s..1.3s
+follow d1 1.2s..4.2s path=wire repeat=3
+fade d2 1.6s..1.7s
+follow d2 1.6s..4.6s path=wire repeat=3
+fade d3 2s..2.1s
+follow d3 2s..5s path=wire repeat=3
+fade d4 2.4s..2.5s
+follow d4 2.4s..5.4s path=wire repeat=3
+fade eq 10s..11s
+move eq 10s..11s from=0,12
+say 0.4s "Ohm's law links voltage, current and resistance."
+say +0.3s "The battery pushes; the dots show current flowing."
+say +0.3s "The resistor slows it down."
+say +0.3s "So V equals I times R."
+```

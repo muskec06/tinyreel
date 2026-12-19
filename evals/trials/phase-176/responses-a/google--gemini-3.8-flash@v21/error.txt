@@ -1,0 +1,31 @@
+```reel
+reel 640x360 4.5s bg=#0b0f19
+
+rect card 170,80 300x180 r=14 fill=#111827 stroke=#1f293d width=2
+text title 200,118 "Account Login" size=16 weight=bold fill=#f1f5f9
+text label 200,148 "PASSWORD" size=11 weight=bold fill=#64748b
+
+rect input 200,158 240x44 r=8 fill=#1e293b stroke=#334155 width=2
+text dots 216,187 "••••••••••••" size=20 fill=#e2e8f0
+
+rect alert 200,214 240x32 r=6 fill=#450a0a stroke=#ef4444 width=1
+icon warn 216,230 lock size=16 stroke=#f87171
+text msg 232,234 "Incorrect password" size=12 weight=bold fill=#fca5a5
+
+fade card,title,label,input,dots 0s..0.4s
+scale card 0s..0.5s 0.9..1 ease=back
+move card 0s..0.5s from=0,20
+
+fade alert,warn,msg 1.3s..1.5s
+move alert,warn,msg 1.3s..1.6s from=0,-6
+
+color input 1.3s..1.5s prop=stroke #334155>#ef4444
+color input 1.3s..1.5s #1e293b>#2d1215
+color dots 1.3s..1.5s #e2e8f0>#fca5a5
+
+move input,dots 1.3s..1.7s from=-8,0 to=8,0 swing=4 ease=inout
+move alert,warn,msg 1.3s..1.7s from=-8,0 to=8,0 swing=4 ease=inout
+
+sfx 1.3s error
+say 1.5s "Check your password."
+```

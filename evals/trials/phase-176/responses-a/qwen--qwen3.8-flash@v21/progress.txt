@@ -1,0 +1,11 @@
+reel 640x360 5s bg=#0e1726
+
+rect track 100,180 440x24 r=12 fill=#1d2b4a stroke=#2f436f width=2
+rect fill 100,180 440x24 r=12 fill=#4cc9f0
+
+text status 320,120 "Uploading 0%" size=28 anchor=middle fill=#ffffff
+
+fade status 0s..0.5s
+move status 0s..0.5s from=0,20 to=0,0
+scale fill 0s..5s 0..1 axis=x origin=100,192 ease=linear
+count status 0s..5s 0..100

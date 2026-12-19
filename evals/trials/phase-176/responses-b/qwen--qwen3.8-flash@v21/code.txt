@@ -1,0 +1,11 @@
+reel 640x360 8s bg=#0e1726
+rect panel 40,40 560x220 r=12 fill=#141c2e stroke=#263555 width=2
+text title 320,68 "Python code" size=20 anchor=middle fill=#e5e7eb
+code py 70,100 "print('Hello')\nx = 5\nprint(x * 2)" size=18 fill=#7dd3fc
+text outLabel 70,185 "Output" size=14 fill=#94a3b8
+code out 70,205 "Hello\n10" size=18 fill=#86efac
+fade panel,title 0s..0.5s
+type py 0s..2.5s cursor ease=linear
+fade outLabel,out 2.8s..3.2s
+say 2.8s "The first line prints Hello."
+say +0.3s "The last line prints ten."

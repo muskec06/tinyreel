@@ -1,0 +1,13 @@
+```
+reel 640x360 8s bg=#0e1726 poster=0 audio=music
+circle sun 320,180 40 fill=#ffcc33
+text sunlabel 320,250 "Sun" size=14 fill=#ffcc33 anchor=middle
+path orbit "M200 180 A120 120 0 1 0 440 180 A120 120 0 1 0 200 180" stroke=#334766 width=1 dash=4,6
+circle planet 200,180 12 fill=#4fb3ff
+fade sun 0s..0.6s
+draw orbit 0s..1s
+fade planet 0.5s..1s
+follow planet 1s..9s path=orbit
+say 0.5s "A small planet orbits the sun."
+notes 1s..8s C4,E4,G4,A4,G4,E4,D4,-,C4,E4,G4,B4,A4,G4,E4,- 0.5 vol=0.3 wave=sine
+```

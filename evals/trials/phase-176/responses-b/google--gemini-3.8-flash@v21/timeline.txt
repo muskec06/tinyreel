@@ -1,0 +1,60 @@
+```reel
+reel 640x360 8s bg=#0b1120
+
+# Title
+text title 320,55 "OUR JOURNEY" size=14 weight=700 anchor=middle fill=#38bdf8
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-10
+
+# Base timeline track
+line track 120,170 520,170 stroke=#1e293b width=4 cap=round
+line progress 120,170 520,170 stroke=#38bdf8 width=4 cap=round
+draw progress 0.6s..5.2s
+
+# Milestone 1: 2020
+circle ring1 120,170 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot1 120,170 7 fill=#38bdf8
+text yr1 120,132 "2020" size=18 weight=700 anchor=middle fill=#f8fafc
+text desc1 120,212 "Launch" size=14 weight=500 anchor=middle fill=#94a3b8
+
+scale ring1 0.7s..1.1s 0..1 ease=back
+scale dot1 0.8s..1.2s 0..1 ease=back
+fade yr1 0.8s..1.3s
+move yr1 0.8s..1.3s from=0,10
+fade desc1 0.9s..1.4s
+move desc1 0.9s..1.4s from=0,-10
+sfx 0.8s pop
+
+# Milestone 2: 2022
+circle ring2 320,170 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot2 320,170 7 fill=#38bdf8
+text yr2 320,132 "2022" size=18 weight=700 anchor=middle fill=#f8fafc
+text desc2 320,212 "Expansion" size=14 weight=500 anchor=middle fill=#94a3b8
+
+scale ring2 2.7s..3.1s 0..1 ease=back
+scale dot2 2.8s..3.2s 0..1 ease=back
+fade yr2 2.8s..3.3s
+move yr2 2.8s..3.3s from=0,10
+fade desc2 2.9s..3.4s
+move desc2 2.9s..3.4s from=0,-10
+sfx 2.8s pop
+
+# Milestone 3: 2024
+circle ring3 520,170 16 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot3 520,170 7 fill=#38bdf8
+text yr3 520,132 "2024" size=18 weight=700 anchor=middle fill=#f8fafc
+text desc3 520,212 "Global Scale" size=14 weight=500 anchor=middle fill=#94a3b8
+
+scale ring3 4.7s..5.1s 0..1 ease=back
+scale dot3 4.8s..5.2s 0..1 ease=back
+fade yr3 4.8s..5.3s
+move yr3 4.8s..5.3s from=0,10
+fade desc3 4.9s..5.4s
+move desc3 4.9s..5.4s from=0,-10
+sfx 4.8s chime
+
+# Voiceover
+say 0.8s "Launched in twenty-twenty."
+say +0.4s "Rapid expansion in twenty twenty-two."
+say +0.4s "Reaching global scale by twenty twenty-four."
+```

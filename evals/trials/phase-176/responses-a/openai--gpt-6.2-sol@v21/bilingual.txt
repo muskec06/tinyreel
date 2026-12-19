@@ -1,0 +1,5 @@
+reel 640x360 5s bg=#0e1726 langs=tr,de
+text greeting 320,174 "Hello!" size=64 weight=bold anchor=middle fill=#ffffff tr="Merhaba!" de="Hallo!"
+fade greeting 0s..0.5s
+move greeting 0s..0.5s from=0,20 ease=out
+say 0.5s "Hello! It's nice to meet you." tr="Merhaba! Tanıştığımıza memnun oldum." de="Hallo! Schön, dich kennenzulernen."

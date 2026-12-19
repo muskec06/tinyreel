@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#0e1726
+
+text head 320,68 "Onboarding" size=26 anchor=middle fill=#e5edf7
+fade head 0.1s..0.6s
+move head 0.1s..0.6s from=0,-10 ease=out
+
+rect card1 70,120 150x140 r=16 fill=#1d2b4a stroke=#3b82f6 width=2
+circle num1 145,165 24 fill=#3b82f6
+text n1 145,165 "1" size=26 anchor=middle fill=#ffffff
+text t1 145,212 "Create account" size=18 anchor=middle fill=#e5edf7
+text s1 145,238 "Sign up in seconds" size=13 anchor=middle fill=#9fb0c8
+fade card1,num1,n1,t1,s1 0.4s..1.0s
+move card1,num1,n1,t1,s1 0.4s..1.0s from=0,20 ease=out
+sfx 0.4s pop
+
+rect card2 245,120 150x140 r=16 fill=#1d2b4a stroke=#22c55e width=2
+circle num2 320,165 24 fill=#22c55e
+text n2 320,165 "2" size=26 anchor=middle fill=#ffffff
+text t2 320,212 "Set preferences" size=18 anchor=middle fill=#e5edf7
+text s2 320,238 "Personalize your setup" size=13 anchor=middle fill=#9fb0c8
+fade card2,num2,n2,t2,s2 2.2s..2.8s
+move card2,num2,n2,t2,s2 2.2s..2.8s from=0,20 ease=out
+sfx 2.2s pop
+
+rect card3 420,120 150x140 r=16 fill=#1d2b4a stroke=#a855f7 width=2
+circle num3 495,165 24 fill=#a855f7
+text n3 495,165 "3" size=26 anchor=middle fill=#ffffff
+text t3 495,212 "Start exploring" size=18 anchor=middle fill=#e5edf7
+text s3 495,238 "Discover key features" size=13 anchor=middle fill=#9fb0c8
+fade card3,num3,n3,t3,s3 4.2s..4.8s
+move card3,num3,n3,t3,s3 4.2s..4.8s from=0,20 ease=out
+sfx 4.2s pop

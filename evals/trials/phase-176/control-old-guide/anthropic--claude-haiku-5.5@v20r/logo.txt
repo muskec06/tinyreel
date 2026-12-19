@@ -1,0 +1,8 @@
+```
+reel 640x360 6s bg=#0e1726
+circle logo 320,150 60 stroke=#5ec8ff width=6 fill=none
+draw logo 0s..1s
+text name 320,260 "Nova" size=56 weight=700 anchor=middle fill=#ffffff
+move name 1s..2s from=-200,0 to=0,0 ease=out
+fade name 1s..2s
+```

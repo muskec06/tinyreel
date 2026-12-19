@@ -1,0 +1,50 @@
+```
+reel 640x360 8s bg=#0e1726
+
+icon u 90,130 user size=56 stroke=#8ecae6
+icon s 320,130 gear size=56 stroke=#ffb703
+icon d 550,130 database size=56 stroke=#7bd389
+
+text lu 90,215 "User" size=16 anchor=middle fill=#e6edf7
+text ls 320,215 "Server" size=16 anchor=middle fill=#e6edf7
+text ld 550,215 "Database" size=16 anchor=middle fill=#e6edf7
+
+line c1 130,130 285,130 stroke=#8ecae6 width=2
+line c2 355,130 515,130 stroke=#8ecae6 width=2
+
+fade u 0s..0.5s
+fade lu 0s..0.5s
+fade s 0.8s..1.3s
+fade ls 0.8s..1.3s
+fade d 1.6s..2.1s
+fade ld 1.6s..2.1s
+
+draw c1 1s..1.5s
+draw c2 2.6s..3.1s
+
+circle r1 90,130 r=6 fill=#ffd166
+show r1 1s
+move r1 1s..2s from=0,0 to=230,0
+hide r1 2.05s
+
+circle r2 320,130 r=6 fill=#ffd166
+show r2 2.6s
+move r2 2.6s..3.6s from=0,0 to=230,0
+hide r2 3.65s
+
+pulse d 3.6s..4.2s period=0.3 min=0.4
+
+circle p1 550,130 r=6 fill=#7bd389
+show p1 4.2s
+move p1 4.2s..5.2s from=0,0 to=-230,0
+hide p1 5.25s
+
+circle p2 320,130 r=6 fill=#7bd389
+show p2 5.3s
+move p2 5.3s..6.3s from=0,0 to=-230,0
+hide p2 6.35s
+
+say 0.3s "A user sends a request."
+say +0.3s "The server asks the database."
+say +0.3s "The answer travels back."
+```

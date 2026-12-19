@@ -1,0 +1,10 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3
+rect box 170,130 300x90 r=12 fill=#1d2b4a stroke=#ff6b6b width=2
+text msg 320,185 "Error: wrong password" size=22 anchor=middle fill=#ffffff in=box
+fade box 0s..0.4s
+move box 0s..0.4s from=0,20
+move box 0.5s..1.1s from=-10,0 to=0,0 repeat=3 ease=linear
+color box 1s..1.5s #1d2b4a>#8b1e1e
+say 0.5s "Check your password."
+```

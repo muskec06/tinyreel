@@ -1,0 +1,23 @@
+```reel
+reel 640x360 5s bg=#0b0f19
+
+text title 320,120 "Thanks for watching" size=32 weight=700 anchor=middle fill=#ffffff
+text sub 320,155 "See you in the next video" size=15 anchor=middle fill=#94a3b8
+
+rect btn 230,195 180x48 r=24 fill=#ef4444
+text btn-txt 320,225 "SUBSCRIBE" size=15 weight=700 anchor=middle fill=#ffffff in=btn
+
+fade title,sub 0.2s..0.7s
+move title,sub 0.2s..0.7s from=0,-15 ease=out
+
+sfx 1s whoosh
+fade btn 1s..1.2s
+scale btn 1s..1.7s 0..1 ease=back
+
+sfx 2.6s pop
+scale btn 2.6s..3s 1.12 ease=inout swing=1
+color btn 2.6s #ef4444>#dc2626
+
+say 0.3s "Thanks for watching!"
+say +0.3s "Don't forget to subscribe."
+```

@@ -1,0 +1,38 @@
+```reel
+reel 640x360 7s bg=#0f172a sub=words
+
+text title 320,42 "Monthly Performance" size=20 weight=bold fill=#f8fafc anchor=middle
+move title 0s..0.5s from=0,-12
+fade title 0s..0.5s
+
+chart sales 140,85 360x185 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#38bdf8
+
+rect badge 405,48 100x26 r=13 fill=#064e3b stroke=#34d399 width=1.5
+text badge-t 455,65 "Best: 24k" size=12 fill=#34d399 weight=bold anchor=middle
+fade badge 0s..4.3s 0
+fade badge-t 0s..4.3s 0
+
+scale sales-1 0.5s..1.1s 0..1 axis=y ease=out
+sfx 0.5s pop
+
+scale sales-2 1.6s..2.2s 0..1 axis=y ease=out
+sfx 1.6s pop
+
+scale sales-3 2.7s..3.2s 0..1 axis=y ease=out
+sfx 2.7s pop
+
+scale sales-4 4.1s..4.8s 0..1 axis=y ease=back
+sfx 4.1s whoosh
+
+color sales-4 4.6s #38bdf8>#34d399
+sfx 4.6s chime
+
+scale badge 4.4s..4.8s 0..1 ease=back
+fade badge 4.4s..4.7s 0..1
+scale badge-t 4.4s..4.8s 0..1 ease=back
+fade badge-t 4.4s..4.7s 0..1
+
+say 0.4s "We opened at twelve in January and climbed to eighteen in February."
+say 2.6s "March dipped to nine,"
+say 3.9s "before April led the year with twenty-four!"
+```

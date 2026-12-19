@@ -1,0 +1,13 @@
+```
+reel 640x360 8s bg=#0e1726
+text head 60,110 "Water used for farming" size=20 weight=bold
+rect track 60,150 520x40 r=8 fill=#1d2b4a
+rect fill 60,150 364x40 r=8 fill=#3fbf8f
+text pct 60,250 "70%" size=48 weight=bold
+fade head 0s..0.6s
+fade track 0s..0.4s
+scale fill 0.5s..3s 0..1 axis=x origin=60,170 ease=out
+fade pct 0.5s..1s
+count pct 0.5s..3s 0..70
+say 0.5s "Seventy percent of the fresh water we use goes to farming."
+```

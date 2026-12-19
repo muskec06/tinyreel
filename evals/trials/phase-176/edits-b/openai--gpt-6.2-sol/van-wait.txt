@@ -1,0 +1,42 @@
+reel 640x360 20.5s bg=#0e1a2e poster=12 sub=words
+# The delivery route: a van leaves the depot, follows the road round its corners and stops to drop a parcel at each house.
+
+text title 320,34 "The delivery route" size=22 weight=700 fill=#e8eef7
+text stage 320,62 "depot" size=17 weight=600 fill=#82aaff
+rect k1 280,140 150x60 r=6 fill=#14213a
+rect k2 280,215 170x80 r=6 fill=#14213a
+rect k3 90,130 130x130 r=6 fill=#14213a
+path road "M60 290 H200 C240 290 250 270 250 240 V150 C250 120 270 110 300 110 H440 C470 110 480 130 480 160 V230 C480 260 500 270 530 270 H590" stroke=#2b3a55 width=16 fill=none join=round
+rect depot 26,266 34x48 r=4 fill=#4b5a73
+text dl 43,256 "depot" size=12 fill=#8a97ab
+icon a 216,200 home size=32 stroke=#8a97ab
+text al 216,228 "bakery" size=12 fill=#8a97ab
+icon b 370,82 home size=32 stroke=#8a97ab
+text bl 405,86 "school" size=12 fill=#8a97ab anchor=start
+icon c 514,195 home size=32 stroke=#8a97ab
+text cl 514,223 "library" size=12 fill=#8a97ab
+text n 585,180 "0" size=34 weight=700 fill=#ffd166
+text nl 585,204 "parcels" size=12 fill=#c8d1de
+poly van "-16,-9 8,-9 16,-3 16,9 -16,9" fill=#38bdf8
+
+fade title,stage 0s..0.5s
+words stage 4.7s,7.7s,11.5s,15.1s,17.7s "depot,route,bakery,school,library,done"
+follow van 4.6s..7.6s path=road to=33% turn ease=inout
+follow van 9.8s..11.4s path=road to=57% turn ease=inout
+follow van 13.6s..15s path=road to=79% turn ease=inout
+follow van 16.2s..17.6s path=road turn ease=inout
+color a 7.8s #8a97ab>#ffd166 prop=stroke
+color b 11.5s #8a97ab>#ffd166 prop=stroke
+color c 15.1s #8a97ab>#ffd166 prop=stroke
+words n 7.8s,11.5s,15.1s "0,1,2,3"
+sfx 7.8s pop
+sfx 11.5s pop
+sfx 15.1s pop
+sfx 17.7s success
+
+say 0.5s "Every morning, the van leaves the depot with three parcels."
+say +0.3s "It follows the road, turning at every corner."
+say 7.7s "First stop, the bakery."
+say 11.5s "Then the school."
+say 15.1s "And the library."
+say 17.7s "Three parcels delivered before lunch."

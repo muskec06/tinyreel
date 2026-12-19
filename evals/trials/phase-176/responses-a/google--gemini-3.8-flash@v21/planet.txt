@@ -1,0 +1,44 @@
+```reel
+reel 640x360 8s bg=#070b16 audio=music
+
+# Distant stars
+circle s1 70,60 1.5 fill=#ffffff op=0.3
+circle s2 190,45 1 fill=#ffffff op=0.25
+circle s3 560,80 1.5 fill=#ffffff op=0.4
+circle s4 90,260 1 fill=#ffffff op=0.2
+circle s5 540,250 2 fill=#ffffff op=0.35
+circle s6 420,50 1.5 fill=#ffffff op=0.3
+circle s7 250,280 1 fill=#ffffff op=0.25
+pulse s1 0s..8s period=2.5 min=0.1
+pulse s3 0s..8s period=3 min=0.15
+pulse s5 0s..8s period=2 min=0.1
+
+# Orbit track
+path orbit_path "M 150,160 a 170,75 0 1 0 340,0 a 170,75 0 1 0 -340,0" fill=none stroke=#334155 width=1 dash=4,6 op=0.45
+fade orbit_path 0s..1s
+
+# Central sun
+circle corona 320,160 44 fill=#f59e0b op=0.12
+circle glow 320,160 30 fill=#fbbf24 op=0.3
+circle sun 320,160 18 fill=#fef08a
+pulse corona 0s..8s period=2 min=0.08
+pulse glow 0s..8s period=1.5 min=0.2
+scale sun 0s..0.8s 0..1 ease=back
+scale glow 0s..0.9s 0..1 ease=back
+scale corona 0s..1.1s 0..1 ease=back
+
+# Orbiting planet
+circle planet 0,0 6 fill=#38bdf8
+fade planet 0s..0.6s
+follow planet 0s..8s path=orbit_path ease=linear
+
+# Ambient readout
+text tracker 320,310 "Orbit Period  ·  8.0s" size=13 fill=#64748b anchor=middle font=mono
+fade tracker 0.4s..1.2s
+
+# Music notes
+notes 0.5s C4,E4,G4,B4 0.25 wave=sine
+notes 2.5s D4,F4,A4,C5 0.25 wave=sine
+notes 4.5s E4,G4,B4,D5 0.25 wave=sine
+notes 6.5s C5,G4,E4,C4 0.2 wave=bell
+```

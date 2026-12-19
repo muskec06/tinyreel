@@ -1,0 +1,16 @@
+reel 640x360 8s bg=#0e1726 poster=5 sub=words
+text title 320,72 "Two plans, one goal" size=32 weight=700 anchor=middle fill=#f8fafc
+rect a 44,107 262x151 r=16 fill=#1d2b44
+rect b 334,107 262x151 r=16 fill=#17383a
+rect highlight 334,107 262x151 r=16 fill=none stroke=#5eead4 width=3
+text aTitle 175,158 "Plan A" size=28 weight=700 anchor=middle fill=#f8fafc
+text bTitle 465,158 "Plan B" size=28 weight=700 anchor=middle fill=#f8fafc
+text aDetail 175,210 "3 handoffs" size=24 anchor=middle fill=#cbd5e1
+text bDetail 465,210 "1 handoff" size=24 anchor=middle fill=#99f6e4
+fade title 0s..0.4s
+fade a,aTitle,aDetail,b,bTitle,bDetail 0.2s..0.7s
+move a,aTitle,aDetail,b,bTitle,bDetail 0.2s..0.7s from=0,20 ease=out
+fade highlight 3s..3.3s
+pulse highlight 3.3s..8s period=1.2 min=0.3
+say 0.7s "Both plans deliver the same work."
+say +0.3s "Plan B needs one handoff instead of three, so there are fewer chances for delays."

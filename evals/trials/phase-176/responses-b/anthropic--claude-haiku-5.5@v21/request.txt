@@ -1,0 +1,45 @@
+```
+reel 640x360 8s bg=#0e1726 langs=none
+text title 320,60 "One request, three hops" size=22 weight=600 anchor=middle fill=#e2e8f0
+icon user 110,140 user size=56 stroke=#7dd3fc
+icon srv 320,140 server size=56 stroke=#7dd3fc
+icon db 530,140 database size=56 stroke=#7dd3fc
+text lu 110,215 "User" size=16 anchor=middle fill=#cbd5e1
+text ls 320,215 "Server" size=16 anchor=middle fill=#cbd5e1
+text ld 530,215 "Database" size=16 anchor=middle fill=#cbd5e1
+fade user 0s..0.5s
+fade srv 0.4s..0.9s
+fade db 0.8s..1.3s
+line a1 146,140 284,140 stroke=#334155 width=3
+line a2 356,140 494,140 stroke=#334155 width=3
+line r2 494,172 356,172 stroke=#334155 width=3 dash=4,6
+line r1 284,172 146,172 stroke=#334155 width=3 dash=4,6
+draw a1 1.2s..1.8s
+draw a2 2.8s..3.4s
+draw r2 4.6s..5.2s
+draw r1 6s..6.6s
+circle pa 146,140 r=6 fill=#fbbf24
+circle pb 356,140 r=6 fill=#fbbf24
+circle pc 494,172 r=6 fill=#34d399
+circle pd 284,172 r=6 fill=#34d399
+show pa 1.5s
+move pa 1.5s..2.5s from=0,0 to=138,0 ease=inout
+hide pa 2.5s
+show pb 3s
+move pb 3s..4s from=0,0 to=138,0 ease=inout
+hide pb 4s
+show pc 4.8s
+move pc 4.8s..5.8s from=0,0 to=-138,0 ease=inout
+hide pc 5.8s
+show pd 6.2s
+move pd 6.2s..7.2s from=0,0 to=-138,0 ease=inout
+hide pd 7.2s
+color srv 3s..4s #7dd3fc>#fbbf24
+color db 3.9s..4.9s #7dd3fc>#fbbf24
+color db 4.9s..5.5s #fbbf24>#7dd3fc
+say 0.5s "A user sends a request to the server."
+say +0.3s "The server checks it, then asks the database."
+say +0.3s "The database finds the answer."
+say +0.3s "The answer travels back the same way."
+say +0.3s "And the user gets a response."
+```

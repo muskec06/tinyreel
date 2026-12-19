@@ -1,0 +1,10 @@
+reel 640x360 8s bg=#0e1726 poster=6 sub=dark,words
+text title 320,54 "Four months at a glance" size=30 weight=700 anchor=middle fill=#f4f7ff
+chart months 90,90 460x205 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#72a8ff
+scale months-1 0.7s..1.5s 0..1 axis=y ease=out
+scale months-2 1.6s..2.4s 0..1 axis=y ease=out
+scale months-3 2.5s..3.3s 0..1 axis=y ease=out
+scale months-4 3.4s..4.2s 0..1 axis=y ease=out
+color months-4 4.2s..4.5s #72a8ff>#5de2b5
+sfx 4.2s chime vol=0.25
+say 4.5s "April was the best month, at twenty-four."

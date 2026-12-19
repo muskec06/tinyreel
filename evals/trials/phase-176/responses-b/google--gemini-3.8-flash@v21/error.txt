@@ -1,0 +1,31 @@
+```
+reel 640x360 4s bg=#0b1120
+
+# UI Card and Input
+rect panel 170,95 300x140 r=12 fill=#131c2e stroke=#1e293b width=1
+text label 195,122 "Password" size=12 weight=bold fill=#64748b
+rect box 195,132 250x40 r=8 fill=#1e293b stroke=#334155 width=2
+text dots 210,157 "••••••••••••" size=18 fill=#cbd5e1
+icon lk 425,152 lock size=18 stroke=#64748b
+
+# Error Message underneath
+text err 195,198 "Check your password" size=13 weight=bold fill=#64748b
+
+# Entrance
+fade panel,label,box,dots,lk,err 0s..0.4s
+move panel,label,box,dots,lk,err 0s..0.5s from=0,20 ease=out
+
+# Error Trigger: Shake and Turn Red
+sfx 0.9s error
+color box 0.9s..1.2s #334155>#ef4444 prop=stroke
+color box 0.9s..1.2s #1e293b>#2a1215
+color err 0.9s..1.2s #64748b>#f87171
+color lk 0.9s..1.2s #64748b>#ef4444 prop=stroke
+
+move box 0.9s..1.3s from=-8,0 to=8,0 swing=5 ease=inout
+move dots 0.9s..1.3s from=-8,0 to=8,0 swing=5 ease=inout
+move lk 0.9s..1.3s from=-8,0 to=8,0 swing=5 ease=inout
+move err 0.9s..1.3s from=-8,0 to=8,0 swing=5 ease=inout
+
+say 1.2s "Check your password."
+```

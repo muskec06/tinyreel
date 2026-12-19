@@ -1,0 +1,47 @@
+```
+reel 640x360 12s bg=#0e1726 sub=words
+
+# wire loop
+path loop "M120 110 L520 110 L520 250 L120 250 Z" stroke=#8fa3bf width=4 fill=none
+draw loop 0s..1s
+
+# battery on the left side
+rect bat 104,160 32x40 r=4 fill=#f5c542
+fade bat 0s..0.6s
+text batlbl 120,285 "Battery  9 V" size=14 anchor=middle
+fade batlbl 0.4s..1s
+
+# resistor on the top wire
+rect res 280,96 80x28 r=6 fill=#e4572e
+scale res 0s..0.6s 0..1 ease=back
+text reslbl 320,80 "Resistor  3 Ω" size=14 anchor=middle
+fade reslbl 4s..4.8s
+
+# current dots flowing around the loop
+circle d1 120,110 5 fill=#7fd1ff
+circle d2 120,110 5 fill=#7fd1ff
+circle d3 120,110 5 fill=#7fd1ff
+circle d4 120,110 5 fill=#7fd1ff
+show d1 2s
+show d2 2.5s
+show d3 3s
+show d4 3.5s
+follow d1 2s..6s path=loop repeat=2
+follow d2 2.5s..6.5s path=loop repeat=2
+follow d3 3s..7s path=loop repeat=2
+follow d4 3.5s..7.5s path=loop repeat=2
+
+# formula
+text f1 320,190 "V = I × R" size=36 weight=bold anchor=middle
+fade f1 7s..8s
+text f2 320,222 "current = voltage ÷ resistance" size=14 anchor=middle
+fade f2 8.5s..9.5s
+
+# narration
+say 0.5s "Ohm's law links three things: voltage, current and resistance."
+say +0.3s "The battery pushes charge around the loop. That push is voltage."
+say +0.3s "Current, I, is the flow of charge along the wire."
+say +0.3s "The resistor slows that flow down."
+say +0.3s "Double the voltage and the current doubles. So V = I × R."
+say +0.3s "Or, current equals voltage divided by resistance."
+```

@@ -1,0 +1,18 @@
+```
+reel 640x360 5s bg=#0e1726 poster=3
+text three 320,190 "3" size=140 weight=bold anchor=middle fill=#ffffff
+text two 320,190 "2" size=140 weight=bold anchor=middle fill=#ffffff
+text one 320,190 "1" size=140 weight=bold anchor=middle fill=#ffffff
+text go 320,190 "Go!" size=120 weight=bold anchor=middle fill=#7ee787
+show three 0s
+hide three 1s
+show two 1s
+hide two 2s
+show one 2s
+hide one 3s
+scale go 3s..3.5s 0..1 ease=back
+sfx 0s beep
+sfx 1s beep
+sfx 2s beep
+sfx 3s chime
+```

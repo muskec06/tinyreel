@@ -1,0 +1,23 @@
+```
+reel 640x360 6s bg=#0e1726
+line axis 80,180 560,180 stroke=#3a4a6b width=3
+draw axis 0s..1s
+circle d1 120,180 10 fill=#4fc3f7
+circle d2 320,180 10 fill=#4fc3f7
+circle d3 520,180 10 fill=#4fc3f7
+text y1 120,140 "2020" size=24 weight=700 anchor=middle fill=#ffffff
+text y2 320,140 "2022" size=24 weight=700 anchor=middle fill=#ffffff
+text y3 520,140 "2024" size=24 weight=700 anchor=middle fill=#ffffff
+text l1 120,225 "Founded" size=16 anchor=middle fill=#cfd8e3
+text l2 320,225 "Growth" size=16 anchor=middle fill=#cfd8e3
+text l3 520,225 "Expansion" size=16 anchor=middle fill=#cfd8e3
+scale d1 0.4s..0.8s 0..1 ease=back
+scale d2 1.4s..1.8s 0..1 ease=back
+scale d3 2.4s..2.8s 0..1 ease=back
+fade y1 0.4s..0.8s
+fade l1 0.6s..1s
+fade y2 1.4s..1.8s
+fade l2 1.6s..2s
+fade y3 2.4s..2.8s
+fade l3 2.6s..3s
+```
