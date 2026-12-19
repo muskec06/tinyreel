@@ -195,7 +195,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-photosynthesis](steps/phase-173/01-photosynthesis.md) | done | HASH |
+| [01-photosynthesis](steps/phase-173/01-photosynthesis.md) | done | 7807c69 |
 | [02-phase173-gate](steps/phase-173/02-phase173-gate.md) | pending | |
 
 ## Tried and rejected
@@ -208,7 +208,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-173/01-photosynthesis — done (HASH)
+### phase-173/01-photosynthesis — done (7807c69)
 - What exists: examples/photosynthesis.reel (26 s, 896 bench tokens): sun rays drawn into a leaf, two CO2 dots in from the air, an H2O dot up the stem in two step moves, sugar pops in (`scale … ease=back`), two O2 dots leave, the equation fades in; gallery, stills (41), bench row, README cell next to dns.
 - Next step will use: the 173/02 gate (report, 0.174.0, plan phase 174).
 - Decision: the ground sits higher (y 262) so the root dot stays above the subtitles.
