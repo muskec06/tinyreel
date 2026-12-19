@@ -320,6 +320,19 @@ words s 0.5s..3s "draft,review,done"
 ![words](https://muskec06.github.io/tinyreel/media/lang/words.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=LctBCsMgEAXQfU7xMVuRUZvEjYdpcEwFaYojMfT03fTtX2Ou8I5uGwgPwX7EmdhubsXnlM4terNMne8OgV1JWyKo1J65K0j5cvQOg8vx6nEjQi61xtmHPeUwjbMlgYDMIsZ4-Ufd-Co8dDrfrKYf)
 
+### follow
+`follow id 0s..2s path=road` moves a shape so its centre runs along an earlier `path`, start to end, then holds there;
+`ease=`, `repeat=` and `swing=` work as on `move`.
+
+```reel
+reel 320x180 3s bg=#0e1726 poster=1.3
+path road "M40 140 Q160 -20 280 140" stroke=#334155 width=3 fill=none
+circle ball 40,140 10 fill=#facc15
+follow ball 0.3s..2.3s path=road ease=inout
+```
+![follow](https://muskec06.github.io/tinyreel/media/lang/follow.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JY1BDoMgEEX3nGKi25bMAFo3HKGLHgFxrKREDNDY4zfq9v2X_zJzBK3wRwOCLjC-bYtMD9XDlkrlbElqsbm6QE5uguZpEMggvKhHuCsENZyggVJz-rBttTbUdbCHqS5WwxxitGtaWfiQfWQYXYxg8Ha8EF57OzvvqRNzijHtl4JSFymV1AWOvj377ArbsKZvFX8)
+
 ### repeat
 `repeat=3` on `move`, `fade`, `scale` or `spin` plays the span that many times back to back, each from its start; after
 the last it holds the end. Rain, a bounce or a ticking hand is one line.

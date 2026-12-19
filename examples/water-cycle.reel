@@ -19,6 +19,7 @@ line d2 440,146 436,158 stroke=#9fd0ff width=3 cap=round
 line d3 470,152 466,164 stroke=#9fd0ff width=3 cap=round
 line d4 500,146 496,158 stroke=#9fd0ff width=3 cap=round
 path river "M448 200 C430 225 420 240 410 262 S372 284 350 292" stroke=#4ea3ff width=5 fill=none cap=round
+circle flow 448,200 5 fill=#e8eef7
 
 fade title,stage 0s..0.5s
 words stage 4.2s,7.5s,10.4s,12.3s "evaporation,condensation,wind,rain,collection"
@@ -33,6 +34,8 @@ fade d1,d2,d3,d4 10.2s..10.4s stagger=0.15
 move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=3 ease=in
 fade d1,d2,d3,d4 11.8s..12s 1..0 stagger=0.15
 draw river 12s..13.8s
+fade flow 13.8s..14s
+follow flow 13.8s..15s path=river repeat=3
 
 say 0.5s "The Sun warms the sea, and water rises as vapour."
 say +0.4s "High up it cools, and gathers into a cloud."

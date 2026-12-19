@@ -17,7 +17,13 @@ for (const f of readdirSync('examples').filter((f) => f.endsWith('.reel') && !/^
   const src = readFileSync(`examples/${f}`, 'utf8'), body = src.replace(/^#.*\n/gm, '');
   const r = await compile(src, { voice: null });
   // without the page-unique name prefix (D-093): a hand-written SVG would not need it
-  const visual = unprefixed(r.svg).match(/<style>[\s\S]*?(?=\n<audio-code|\n<script|\n<\/svg>)/)[0];
+  let visual = unprefixed(r.svg).match(/<style>[\s\S]*?(?=\n<audio-code|\n<script|\n<\/svg>)/)[0];
+  // a follow's sampled keyframes count as the hand-written form: offset-path plus one keyframe pair (D-125)
+  const P = (/^<svg [^>]* id="(r[0-9a-z]+)"/.exec(r.svg) || [])[1] ?? '';
+  for (const { name, d } of r.follows ?? []) {
+    const nm = P ? name.replaceAll(P, '') : name;
+    visual = visual.replace(new RegExp(`@keyframes ${nm}\\{.*?\\}\\}`), `@keyframes ${nm}{from{offset-distance:0%}to{offset-distance:100%}}.${nm}{offset-path:path('${d}')}`);
+  }
   const full = readFileSync(`docs/gallery/${f.replace('.reel', '.svg')}`, 'utf8');
   rows.push({ name: f, reel: tok(body), svg: tok(visual), file: full.length });
 }

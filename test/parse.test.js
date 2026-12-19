@@ -170,11 +170,11 @@ test('a motion span that ends before it starts is an error that shows the right 
 test('every example an error shows is a line that parses and compiles', async () => {
   const { EXAMPLE } = await import('../src/parse.js');
   const compile = plainCompile((await import('../src/index.js')).compile);
-  const holder = { draw: 'path p "M20 90 L300 90"', type: 'code c 20,20 "let x = 1"', count: 'text t 160,40 "0"', words: 'text t 160,40 "one"' };
+  const holder = { draw: 'path p "M20 90 L300 90"', type: 'code c 20,20 "let x = 1"', count: 'text t 160,40 "0"', words: 'text t 160,40 "one"', follow: 'path road "M20 90 L300 90"\ncircle ball 20,90 8' };
   const needsFile = new Set(['image', 'shot', 'clip']);
   for (const [cmd, line] of Object.entries(EXAMPLE)) {
     assert.ok(line.startsWith(`${cmd} `), cmd);
-    const head = /^(move|fade|scale|spin|color|pulse|draw|show|hide|type|count|words)$/.test(cmd) ? `${holder[cmd] ?? 'rect box 20,20 120x60'}\n` : '';
+    const head = /^(move|fade|scale|spin|color|pulse|draw|show|hide|type|count|words|follow)$/.test(cmd) ? `${holder[cmd] ?? 'rect box 20,20 120x60'}\n` : '';
     const src = `reel 320x180 4s\n${head}${line}\n`;
     const model = parse(src);
     assert.ok(model, cmd);

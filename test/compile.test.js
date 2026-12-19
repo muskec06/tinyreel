@@ -560,3 +560,19 @@ test('steps=n every=T adds a move or spin up n times, one step every T, and hold
   await assert.rejects(bad('move s 0s..1s to=5,0 every=2s'), /^Error: line 3: every= goes with steps=/);
   await assert.rejects(bad('move s 0s..1s to=5,0 steps=2 repeat=2'), /^Error: line 3: use one of repeat=, swing= or steps=/);
 });
+
+test('follow moves a shape centre along a path: lines and arcs, repeat=, swing= and clear errors (phase 145)', async () => {
+  const kfs = (svg) => [...svg.matchAll(/([\d.]+)%\{transform:translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g)].map((m) => [+m[1], +m[2], +m[3]]);
+  const one = async (reel) => { const { svg, warnings } = await compileRaw(reel, { voice: null }); assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []); return kfs(svg); };
+  const line = await one('reel 320x180 2s\npath road "M0 0 h100"\ncircle b 0,0 5\nfollow b 0s..1s path=road');
+  assert.ok(line.every(([, , y]) => y === 0) && line.at(-1)[1] === 100 && line.some(([p, x]) => p === 25 && x === 50));
+  const arc = await one('reel 320x180 2s\npath road "M100 50 A50 50 0 0 1 0 50"\nrect b 90,40 20x20\nfollow b 0s..1s path=road');
+  for (const [, x, y] of arc) assert.ok(Math.abs(Math.hypot(x + 100 - 50, y + 50 - 50) - 50) < 0.15, `${x},${y} is on the arc`);
+  assert.ok(arc.some(([, x, y]) => Math.hypot(x + 50, y - 50) < 1), 'passes the bottom (50,100)');
+  const sw = await one('reel 320x180 4s\npath road "M0 0 L40 0"\ncircle b 0,0 5\nfollow b 1s..2s path=road swing=2');
+  assert.deepEqual(sw.at(-1), [100, 0, 0]);
+  const bad = (l) => compileRaw(`reel 320x180 2s\npath road "M0 0 h100"\nrect r 0,0 10x10\ncircle b 0,0 5\n${l}`, { voice: null });
+  await assert.rejects(bad('follow b 0s..1s'), /^Error: line 5: follow needs path=/);
+  await assert.rejects(bad('follow b 0s..1s path=rod'), /^Error: line 5: follow: no shape "rod"/);
+  await assert.rejects(bad('follow b 0s..1s path=r'), /^Error: line 5: follow: "r" is a rect; path= names a path/);
+});

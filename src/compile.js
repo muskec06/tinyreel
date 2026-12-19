@@ -296,6 +296,122 @@ function shape(o, extra) {
 }
 
 /**
+ * A path's `d` flattened to points (M L H V C S Q T A Z, absolute and relative): curves in 32 pieces, arcs in pieces of
+ * at most 5°. Each subpath's points follow on (a move-to jumps). Used by `follow` (D-125).
+ */
+export function flattenPath(d) {
+  const tok = String(d).match(/[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g) || [];
+  const pts = []; let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0, cx = 0, cy = 0, qx = 0, qy = 0, prev = '';
+  const n = () => { const v = parseFloat(tok[i++]); if (!Number.isFinite(v)) throw new Error('bad number'); return v; };
+  const flag = () => { // arc flags may be written together ("011")
+    const t = tok[i]; if (t === undefined) throw new Error('bad arc');
+    if (t.length > 1 && /^[01]/.test(t)) { tok[i] = t.slice(1); return +t[0]; }
+    i++; return +t;
+  };
+  const curve = (f) => { for (let k = 1; k <= 32; k++) pts.push(f(k / 32)); };
+  while (i < tok.length) {
+    if (/[A-Za-z]/.test(tok[i])) cmd = tok[i++];
+    else if (!cmd) throw new Error('a path starts with M');
+    const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase(), ox = rel ? x : 0, oy = rel ? y : 0;
+    if (C === 'Z') { x = sx; y = sy; pts.push([x, y]); prev = 'Z'; continue; }
+    if (C === 'M') { x = ox + n(); y = oy + n(); sx = x; sy = y; pts.push([x, y, 1]); cmd = rel ? 'l' : 'L'; prev = 'M'; continue; }
+    if (C === 'L') { x = ox + n(); y = oy + n(); pts.push([x, y]); }
+    else if (C === 'H') { x = ox + n(); pts.push([x, y]); }
+    else if (C === 'V') { y = (rel ? y : 0) + n(); pts.push([x, y]); }
+    else if (C === 'C' || C === 'S') {
+      const [x1, y1] = C === 'S' ? (prev === 'C' ? [2 * x - cx, 2 * y - cy] : [x, y]) : [ox + n(), oy + n()];
+      const x2 = ox + n(), y2 = oy + n(), ex = ox + n(), ey = oy + n(), x0 = x, y0 = y;
+      curve((t) => { const u = 1 - t; return [u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * ex, u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * ey]; });
+      cx = x2; cy = y2; x = ex; y = ey; prev = 'C'; continue;
+    } else if (C === 'Q' || C === 'T') {
+      const [x1, y1] = C === 'T' ? (prev === 'Q' ? [2 * x - qx, 2 * y - qy] : [x, y]) : [ox + n(), oy + n()];
+      const ex = ox + n(), ey = oy + n(), x0 = x, y0 = y;
+      curve((t) => { const u = 1 - t; return [u * u * x0 + 2 * u * t * x1 + t * t * ex, u * u * y0 + 2 * u * t * y1 + t * t * ey]; });
+      qx = x1; qy = y1; x = ex; y = ey; prev = 'Q'; continue;
+    } else if (C === 'A') {
+      let rx = Math.abs(n()), ry = Math.abs(n()); const phi = (n() * Math.PI) / 180, fa = flag(), fs = flag(), ex = ox + n(), ey = oy + n();
+      if (!rx || !ry) pts.push([ex, ey]);
+      else if (ex !== x || ey !== y) { // endpoint to centre form (SVG 1.1 F.6.5)
+        const co = Math.cos(phi), si = Math.sin(phi), dx = (x - ex) / 2, dy = (y - ey) / 2, x1 = co * dx + si * dy, y1 = -si * dx + co * dy;
+        const lam = (x1 * x1) / (rx * rx) + (y1 * y1) / (ry * ry); if (lam > 1) { rx *= Math.sqrt(lam); ry *= Math.sqrt(lam); }
+        const num2 = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1, den = rx * rx * y1 * y1 + ry * ry * x1 * x1;
+        const c = (fa === fs ? -1 : 1) * Math.sqrt(Math.max(0, num2 / den)), cxp = (c * rx * y1) / ry, cyp = (-c * ry * x1) / rx;
+        const mx = co * cxp - si * cyp + (x + ex) / 2, my = si * cxp + co * cyp + (y + ey) / 2;
+        const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+        const t1 = ang(1, 0, (x1 - cxp) / rx, (y1 - cyp) / ry); let dt = ang((x1 - cxp) / rx, (y1 - cyp) / ry, (-x1 - cxp) / rx, (-y1 - cyp) / ry);
+        if (!fs && dt > 0) dt -= 2 * Math.PI; else if (fs && dt < 0) dt += 2 * Math.PI;
+        const k = Math.max(4, Math.ceil(Math.abs(dt) / (Math.PI / 36)));
+        for (let j = 1; j <= k; j++) { const t = t1 + (dt * j) / k; pts.push([mx + rx * Math.cos(t) * co - ry * Math.sin(t) * si, my + rx * Math.cos(t) * si + ry * Math.sin(t) * co]); }
+      }
+      x = ex; y = ey;
+    } else throw new Error(`unknown command ${cmd}`);
+    prev = C;
+  }
+  return pts;
+}
+
+/** Value of a CSS easing (linear or cubic-bezier(a,b,c,d)) at u in [0, 1]. */
+function easeAt(ease, u) {
+  const m = /cubic-bezier\(([^)]*)\)/.exec(ease || ''); if (!m) return u;
+  const [a, b, c, d] = m[1].split(',').map(Number), bz = (p1, p2, t) => 3 * (1 - t) * (1 - t) * t * p1 + 3 * (1 - t) * t * t * p2 + t * t * t;
+  let lo = 0, hi = 1;
+  for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (bz(a, c, mid) < u) lo = mid; else hi = mid; }
+  return bz(b, d, (lo + hi) / 2);
+}
+
+/** The centre `follow` puts on the path: a shape's own centre, from its geometry. */
+function centreOf(o) {
+  const a = o.args, ln = o.ln;
+  switch (o.kind) {
+    case 'circle': case 'ellipse': case 'icon': case 'text': return pair(a[0], ln);
+    case 'rect': { const [X, Y] = pair(a[0], ln), [w, h] = pair(String(a[1]).replace(/^([\d.]+),([\d.]+)$/, '$1x$2'), ln, 'x'); return [X + w / 2, Y + h / 2]; }
+    case 'line': { const [x1, y1] = pair(a[0], ln), [x2, y2] = pair(a[1], ln); return [(x1 + x2) / 2, (y1 + y2) / 2]; }
+    case 'poly': case 'path': {
+      const p = o.kind === 'poly' ? String(a[0]).trim().split(/\s+/).map((q) => q.split(',').map(Number)) : flattenPath(a[0]);
+      const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+      return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+    }
+    default: return null;
+  }
+}
+
+/**
+ * `follow id 0s..2s path=road`: translate keyframes that put the shape's centre on the path, sampled evenly in time
+ * (the ease applied to the distance along it), about every 2 px; with repeat= each cycle starts again, with swing= it
+ * comes back (D-125).
+ */
+function followKf(name, m, obj, road, D, ease, n, back) {
+  const { ln } = m, [t0, t1] = span(m.args[0], ln), c = centreOf(obj);
+  if (!c) throw new Error(`line ${ln}: follow moves a circle, ellipse, rect, line, poly, path, text or icon, not a ${obj.kind}`);
+  let pts;
+  try { pts = flattenPath(road.args[0]); } catch (e) { throw new Error(`line ${ln}: path "${road.id}" cannot be followed: ${e.message}`); }
+  const cum = [0];
+  for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + (pts[k][2] ? 0 : Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])));
+  const L = cum[cum.length - 1];
+  if (!(L > 0)) throw new Error(`line ${ln}: path "${road.id}" has no length to follow`);
+  const at = (s) => {
+    const d = Math.max(0, Math.min(1, s)) * L; let k = 1;
+    while (k < cum.length - 1 && cum[k] < d) k++;
+    const f = cum[k] > cum[k - 1] ? (d - cum[k - 1]) / (cum[k] - cum[k - 1]) : 1, [x0, y0] = pts[k - 1], [x1, y1] = pts[k];
+    const r = (v) => +v.toFixed(2) || 0;
+    return `translate(${r(x0 + (x1 - x0) * f - c[0])}px,${r(y0 + (y1 - y0) * f - c[1])}px)`;
+  };
+  const span1 = t1 - t0, N = Math.max(8, Math.min(800, Math.ceil(L / 2), Math.floor(span1 * 400)));
+  const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, eps = Math.max(0.001, D / 50000);
+  const rows = [`0%{transform:${at(0)}}`];
+  for (let k = 0; k < n; k++) {
+    const s0 = t0 + k * span1, rev = back && k % 2 === 1;
+    if (k && !back) rows.push(`${pct(s0)}{transform:${at(1)}}`);
+    for (let j = k && !back ? 0 : k ? 1 : 0; j <= N; j++) {
+      const e = easeAt(ease, j / N), t = s0 + (span1 * j) / N + (k && !back && j === 0 ? eps : 0);
+      rows.push(`${pct(t)}{transform:${at(rev ? 1 - e : e)}}`);
+    }
+  }
+  rows.push(`100%{transform:${at(back && n % 2 === 0 ? 0 : 1)}}`);
+  return `@keyframes ${name}{${rows.join('')}}`;
+}
+
+/**
  * Points at or after the reel's end all land on 100 %, where the last one would win and the switch before it would
  * become a fade over the whole reel (`show x 5s` in a 5 s reel); keep what lies before the end and end on the value
  * the shape has at the end. Numeric values only; others are returned as they are.
@@ -360,7 +476,7 @@ const when = (s, ln) => (String(s).includes('..') ? span(s, ln) : ((t) => [t, t 
 const level = (s, ln) => (s === undefined ? [0, 1] : String(s).includes('..') ? span(s, ln) : [1, num(s, ln)]);
 const levelOf = level;
 
-function motionCss(m, name, D, obj = {}) {
+function motionCss(m, name, D, obj = {}, byId = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
   if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}"${didYouMean(kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
   const at = () => num(a[0], ln, 'time');
@@ -370,7 +486,7 @@ function motionCss(m, name, D, obj = {}) {
   if (kw.steps !== undefined) {
     ns = num(kw.steps, ln, 'steps');
     if (!(ns >= 1 && ns <= 500 && ns === Math.floor(ns))) throw new Error(`line ${ln}: steps= is how many times the change happens and adds up, a whole number from 1 to 500, e.g. steps=5`);
-    if (m.kind !== 'move' && m.kind !== 'spin') throw new Error(`line ${ln}: steps= adds up a move or a spin; on a ${m.kind} use repeat= or swing=`);
+    if (m.kind !== 'move' && m.kind !== 'spin' && m.kind !== 'follow') throw new Error(`line ${ln}: steps= adds up a move or a spin; on a ${m.kind} use repeat= or swing=`);
   }
   // steps=n every=T: a move or spin whose change happens n times and adds up (D-123)
   const sk = (nm, prop, t0, t1, at, d, e) => {
@@ -383,6 +499,14 @@ function motionCss(m, name, D, obj = {}) {
   // one span, or the span n times back to back (repeat=, D-121), or there and back in turn (swing=, D-122)
   const rk = (nm, prop, pts, d, e) => (n > 1 ? repeatKf(nm, prop, pts[0][0], pts[1][0], pts[0][1], pts[1][1], n, d, e, back) : kf(nm, prop, pts, d, e));
   switch (m.kind) {
+    case 'follow': {
+      const road = byId[kw.path];
+      if (kw.path === undefined) throw new Error(`line ${ln}: follow needs path=, the id of a path to move along, e.g. follow ${m.id} 0s..2s path=road`);
+      if (!road) throw new Error(`line ${ln}: follow: no shape "${kw.path}"${didYouMean(kw.path, Object.keys(byId))}`);
+      if (road.kind !== 'path') throw new Error(`line ${ln}: follow: "${kw.path}" is a ${road.kind}; path= names a path`);
+      if (kw.steps !== undefined) throw new Error(`line ${ln}: steps= adds up a move or a spin; on a follow use repeat= or swing=`);
+      return { wrap: true, css: followKf(name, m, obj, road, D, ease, n, back), follow: road.args[0] };
+    }
     case 'move': {
       const [t0, t1] = span(a[0], ln), [fx, fy] = pair(kw.from ?? '0,0', ln), [tx, ty] = pair(kw.to ?? '0,0', ln);
       if (kw.steps !== undefined) return { wrap: true, css: sk(name, 'transform', t0, t1, (k) => `translate(${+(fx + k * (tx - fx)).toFixed(3)}px,${+(fy + k * (ty - fy)).toFixed(3)}px)`, D, ease) };
@@ -780,7 +904,7 @@ export async function compile(src, opts = {}) {
 async function compileOnce(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
-  const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set(), drawNames = {};
+  const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set(), drawNames = {}, follows = [];
   const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, counted = {}, colored = {};
   // several colors on one id and property become one animation, in time order (D-044)
   for (const m of ast.motions) if (m.kind === 'color') (colored[`${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`] ||= []).push(m);
@@ -828,8 +952,9 @@ async function compileOnce(src, opts = {}) {
       if (segs) (shapeAnims[m.id] ||= []).push(name), css.push(chainCss(name, segs.prop, segs.pts, D));
       return;
     }
-    const r = motionCss(m, name, D, byId[m.id]);
+    const r = motionCss(m, name, D, byId[m.id], byId);
     css.push(r.css);
+    if (r.follow) follows.push({ name, d: r.follow });
     if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin });
     else (shapeAnims[m.id] ||= []).push(name);
     if (r.draw) drawIds.add(m.id), (drawNames[m.id] ||= []).push(name);
@@ -1024,6 +1149,8 @@ ${audio}
   }
   return {
     svg, warnings, notes, late,
+    // follow keyframes and their path, so tools/bench.mjs can count what a hand-written offset-path would cost
+    follows,
     // voice times as the author wrote them (inside a part, from the part's start) and on the reel's clock (abs)
     voices: voices.map(({ ln, t0, t1 }) => { const p = partOf(ln), o = p ? p.t0 : 0; return { ln, t0: +(t0 - o).toFixed(2), t1: +(t1 - o).toFixed(2), ...(p ? { part: p.name } : {}), abs: [+t0.toFixed(2), +t1.toFixed(2)] }; }),
     stats: { bytes: svg.length, visualBytes: visual.length, audioBytes: audio.length, runtimeBytes: script.length, tracks: tracks.length, duration: D, sourceBytes: src.length },

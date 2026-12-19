@@ -6,13 +6,13 @@
 import { didYouMean } from './near.js';
 
 export const SHAPES = ['rect', 'circle', 'ellipse', 'line', 'path', 'poly', 'text', 'code', 'icon', 'image', 'shot', 'chart', 'row'];
-export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type', 'count', 'words'];
+export const MOTIONS = ['move', 'fade', 'scale', 'spin', 'color', 'pulse', 'draw', 'show', 'hide', 'type', 'count', 'words', 'follow'];
 export const SOUNDS = ['say', 'sfx', 'tone', 'notes', 'drums', 'clip'];
 export const COMMANDS = ['reel', 'part', ...SHAPES, ...MOTIONS, ...SOUNDS, 'sub'];
 /** Keys whose value is one of a few words: another value is a lint warning (the drawing falls back to the default). */
 export const VALUES = { anchor: ['start', 'middle', 'end'], cap: ['butt', 'round', 'square'], join: ['miter', 'round', 'bevel'], sub: ['dark', 'light', 'words'] };
 /** Every key= the compiler reads; others (except the scene's languages) are a lint warning. */
-export const KEYS = ['anchor', 'at', 'audio', 'axis', 'bg', 'bpm', 'cap', 'cursor', 'dash', 'ease', 'every', 'fill', 'fit', 'font', 'from', 'in', 'join', 'labels', 'lang', 'langs', 'lh', 'loop', 'min', 'nosub', 'op', 'origin', 'period', 'pop', 'poster', 'prop', 'r', 'rate', 'repeat', 'size', 'stagger', 'step', 'steps', 'stroke', 'sub', 'swing', 'title', 'to', 'trend', 'values', 'voice', 'vol', 'wave', 'weight', 'width'];
+export const KEYS = ['anchor', 'at', 'audio', 'axis', 'bg', 'bpm', 'cap', 'cursor', 'dash', 'ease', 'every', 'fill', 'fit', 'font', 'from', 'in', 'join', 'labels', 'lang', 'langs', 'lh', 'loop', 'min', 'nosub', 'op', 'origin', 'path', 'period', 'pop', 'poster', 'prop', 'r', 'rate', 'repeat', 'size', 'stagger', 'step', 'steps', 'stroke', 'sub', 'swing', 'title', 'to', 'trend', 'values', 'voice', 'vol', 'wave', 'weight', 'width'];
 /** One line that compiles, per command: error messages show it as the expected form. */
 export const EXAMPLE = {
   rect: 'rect box 20,20 120x60 fill=#38bdf8', circle: 'circle dot 160,90 20 fill=#f43f5e', ellipse: 'ellipse e 160,90 60,30',
@@ -21,7 +21,7 @@ export const EXAMPLE = {
   shot: 'shot s 20,20 320x180 atom.shot.svg', chart: 'chart q 20,20 280x140 bars 1,2,3', row: 'row a 20,140 36x46 labels=2,5,8',
   move: 'move box 0s..1s to=100,0', fade: 'fade box 0s..0.5s', scale: 'scale box 0s..0.5s 0..1', spin: 'spin box 0s..2s 360',
   color: 'color box 1s..2s #38bdf8>#f43f5e', pulse: 'pulse box 0s..3s period=0.8s', draw: 'draw p 0s..1s', show: 'show box 1s', hide: 'hide box 2s',
-  type: 'type c 0s..2s', count: 'count t 0s..2s 0..100', words: 'words t 0s..2s "one,two,three"',
+  type: 'type c 0s..2s', count: 'count t 0s..2s 0..100', words: 'words t 0s..2s "one,two,three"', follow: 'follow ball 0s..2s path=road',
   say: 'say 0.5s "Hello."', sfx: 'sfx 1s click', tone: 'tone 1s C4+E4+G4 0.5s', notes: 'notes 1s C5,E5,G5 0.2s', drums: 'drums 0s..2s "khsh" bpm=120', clip: 'clip 0s intro.wav',
   sub: 'sub 1s..3s "A caption"',
 };

@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-145/01-follow](steps/phase-145/01-follow.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-145/02-phase145-gate](steps/phase-145/02-phase145-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144
 
 ## Phases
@@ -167,7 +167,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-follow](steps/phase-145/01-follow.md) | pending | |
+| [01-follow](steps/phase-145/01-follow.md) | done | HASH |
 | [02-phase145-gate](steps/phase-145/02-phase145-gate.md) | pending | |
 
 ## Tried and rejected
@@ -180,6 +180,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-145/01-follow — done (HASH)
+- What exists: `follow id 0s..2s path=road` (D-125): flattenPath (M L H V C S Q T A Z, abs/rel, arcs via centre form), centreOf per shape kind, followKf (time-even samples, ease on distance, ~2 px, ≤800; repeat=/swing=). Errors: no path=, unknown id, not a path, no length, steps=. Tests (line, arc within 0.15 px, swing end); LANGUAGE `### follow` + still.
+- water-cycle: a drop follows the river (`follow flow 13.8s..15s path=river repeat=3`), 907 tokens. bench.mjs counts a follow as offset-path + one keyframe pair (else water-cycle read 12.3×); compile() returns `follows`. Bench 16,204 vs 104,282 (6.4×).
+- Next step will use: phase-145/02 gate (0.146.0). Open: follow is not in the guide; no rotation along the path. Left: none.
+
 ### phase-144/02-phase144-gate — done (368797d)
 - What exists: report docs/reports/2026-12-19-phase-144.md, 0.145.0, phase-145 step files (`follow` along a path; gate).
 - Next step will use: motionCss, repeatKf and kf in src/compile.js, MOTIONS/EXAMPLE in src/parse.js, LANGUAGE motion section. Left: none.
@@ -188,7 +193,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: examples/heartbeat.reel (22.5 s, 6 voice lines, `sub=words`): heart `scale … 1..0.88 swing=46` in time with `drums "k." bpm=75`, blood dots circling lungs and body (`spin … 360 repeat=7`/`repeat=5` about each loop's centre), a drawn monitor trace, `count` 0..75. 843 tokens (`tinyreel tokens`); gallery cell, bench row, stills (30); other scenes byte-identical.
 - Bench: twenty scenes 16,161 vs 104,113 (6.4×). Open: dots go round circles only (spin about a centre); a dot along any path would need motion on a path.
 - Next step will use: phase-144/02 gate (0.145.0). Left: none.
-
-### phase-143/02-phase143-gate — done (2323143)
-- What exists: report docs/reports/2026-12-19-phase-143.md, 0.144.0, phase-144 step files (heartbeat showcase; gate).
-- Next step will use: `swing=`/`repeat=`/`steps=` (LANGUAGE `### repeat`), `count`, `words` on cue, examples/pendulum-clock.reel as a model. Left: none.

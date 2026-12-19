@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `follow id 0s..2s path=road`: a shape runs along a path (with `ease=`, `repeat=`, `swing=`). water-cycle's river now carries a drop to the sea. The bench counts a follow as the hand-written `offset-path` it replaces.
 
 ## 0.145.0 — 2026-12-19 (The heartbeat)
 - New example `heartbeat` (22.5 s): a heart beats with one `swing=` line in time with a `drums` line, blood circles the lungs and the body (`spin … repeat=`), a monitor trace, `count` to 75 a minute.

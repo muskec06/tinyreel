@@ -24,7 +24,7 @@ Regenerate with `npm run bench`.
 | request-flow.reel | 514 | 2385 | 4.6× | 155.9 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
 | sound-waves.reel | 1067 | 7485 | 7.0× | 377.9 KB |
-| water-cycle.reel | 831 | 6407 | 7.7× | 288.6 KB |
-| **total** | **16161** | **104113** | **6.4×** | |
+| water-cycle.reel | 874 | 6576 | 7.5× | 298.9 KB |
+| **total** | **16204** | **104282** | **6.4×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).
