@@ -180,7 +180,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-clean-without-voice](steps/phase-163/01-clean-without-voice.md) | done | 2793f67 |
-| [02-phase163-gate](steps/phase-163/02-phase163-gate.md) | done | HASH |
+| [02-phase163-gate](steps/phase-163/02-phase163-gate.md) | done | 9d9272e |
 
 ## Phase 164 — Refraction
 
@@ -199,7 +199,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-163/02-phase163-gate — done (HASH)
+### phase-163/02-phase163-gate — done (9d9272e)
 - What exists: report docs/reports/2026-12-19-phase-163.md, 0.164.0, phase-164 step files (refraction example; gate).
 - Next step will use: draw, follow legs, examples/projectile.reel as a model, the gallery routine. Left: none.
 
