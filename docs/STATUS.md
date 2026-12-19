@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-140/02-phase140-gate](steps/phase-140/02-phase140-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139
+**Next step:** [phase-141/01-pendulum-clock](steps/phase-141/01-pendulum-clock.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140
 
 ## Phases
 
@@ -149,21 +149,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 137 | Words on cue | 2 | done |
 | 138 | Motion that repeats | 2 | done |
 | 139 | How sound travels | 2 | done |
-| 140 | Back and forth | 2 | active |
-
-## Phase 139 — How sound travels
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-sound-waves](steps/phase-139/01-sound-waves.md) | done | b3f6004 |
-| [02-phase139-gate](steps/phase-139/02-phase139-gate.md) | done | de33fb4 |
+| 140 | Back and forth | 2 | done |
+| 141 | The pendulum clock | 2 | active |
 
 ## Phase 140 — Back and forth
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-back-and-forth](steps/phase-140/01-back-and-forth.md) | done | 5548d3a |
-| [02-phase140-gate](steps/phase-140/02-phase140-gate.md) | pending | |
+| [02-phase140-gate](steps/phase-140/02-phase140-gate.md) | done | HASH |
+
+## Phase 141 — The pendulum clock
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-pendulum-clock](steps/phase-141/01-pendulum-clock.md) | pending | |
+| [02-phase141-gate](steps/phase-141/02-phase141-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -175,6 +176,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-140/02-phase140-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-140.md, 0.141.0, phase-141 step files (pendulum-clock showcase; gate).
+- Next step will use: `swing=`/`repeat=` (LANGUAGE `### repeat`), `words` on cue, examples/sound-waves.reel as a model. Left: none.
+
 ### phase-140/01-back-and-forth — done (5548d3a)
 - What exists: `swing=n` (1–500) on move/fade/scale/spin: cycles alternate start→end, end→start with no jump; holds where the last ends; with `repeat=` on one line it is an error; a swung fade must be its shape's only fade. repeatKf(…, back). Test; LANGUAGE `### repeat` gains a pendulum example and `swing` still. D-122.
 - sound-waves: `move cone 0.9s..1.1s to=6,0 swing=16` (was repeat=13, jumped back); same 1,098 tokens; other scenes byte-identical; stills 28 match.
@@ -183,8 +188,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-139/02-phase139-gate — done (de33fb4)
 - What exists: report docs/reports/2026-12-19-phase-139.md, 0.140.0, phase-140 step files (alternating repeat; gate).
 - Next step will use: repeatKf and motionCss in src/compile.js, LANGUAGE `### repeat`, examples/sound-waves.reel. Left: none.
-
-### phase-139/01-sound-waves — done (b3f6004)
-- What exists: examples/sound-waves.reel (23 s, 7 voice lines on `say +0.3s`, `sub=words`): cone shake (`move … repeat=13`), three rings (`scale`/`fade … repeat=3`), loud/soft and high/low waves drawn in turn, a wave reaching an ear; `words` on the voices' start times. 1,098 tokens (`tinyreel tokens`), bench 1,067 vs 7,569 (7.1×). Gallery cell, bench row, stills (28 scenes); other scenes byte-identical.
-- Bench: eighteen scenes 14,359 vs 88,053 (6.1×). Open: a back-and-forth move (a swing) still needs two lines per cycle; `repeat=` restarts from the start value.
-- Next step will use: phase-139/02 gate (0.140.0). Left: none.

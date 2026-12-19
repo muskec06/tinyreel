@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.141.0 — 2026-12-19 (Back and forth)
 - `swing=n` plays a move, fade, scale or spin span there and back in turn (a pendulum, a shake, a breath) in one line; sound-waves's cone shakes with it instead of jumping back.
 
 ## 0.140.0 — 2026-12-19 (How sound travels)
