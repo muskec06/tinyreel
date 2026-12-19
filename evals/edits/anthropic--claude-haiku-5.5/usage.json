@@ -168,6 +168,18 @@
    "completion": 1777,
    "cost": 0.00118,
    "finish": "stop"
+  },
+  "market-demand-falls": {
+   "prompt": 2761,
+   "completion": 2287,
+   "cost": 0.00142,
+   "finish": "stop"
+  },
+  "leaf-third-co2": {
+   "prompt": 2987,
+   "completion": 2072,
+   "cost": 0.001335,
+   "finish": "stop"
   }
  }
 }

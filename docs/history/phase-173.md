@@ -5,3 +5,7 @@
 - Next step will use: the 173/02 gate (report, 0.174.0, plan phase 174).
 - Decision: the ground sits higher (y 262) so the root dot stays above the subtitles.
 - Open: no icon for a leaf or a plant; drawn from an ellipse, a line and a path. Left: none.
+
+### phase-173/02-phase173-gate — done (00b1d39)
+- What exists: report docs/reports/2026-12-19-phase-173.md, 0.174.0, phase-174 step files (supply and demand example; gate).
+- Next step will use: draw, move steps, count or words, the gallery routine. Left: none.

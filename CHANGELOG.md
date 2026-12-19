@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on photosynthesis and supply-demand (a third CO2 molecule, demand falling to $4); 7 of 8 land, 106 of 120 overall.
 
 ## 0.175.0 — 2026-12-19 (Supply and demand)
 - New example `supply-demand` (26 s): the price settles where demand and supply cross; demand moves right and the price rises from $5 to $6.

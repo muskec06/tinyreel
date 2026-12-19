@@ -6,14 +6,14 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 112 | 99 | 3 / 3 |
+| 120 | 106 | 3.5 / 3 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 28/28 | 26 | 24 | 24 | 3 / 2 | 1525.5 | 4.36 | 2 | $0.031 |
-| google/gemini-3.8-flash | 28/28 | 28 | 28 | 27 | 3 / 2 | 2735 | 4.36 | 3 | $0.464 |
-| openai/gpt-6.2-sol | 28/28 | 28 | 23 | 23 | 4 / 4 | 871.5 | 4.71 | 1 | $0.359 |
-| qwen/qwen3.8-flash | 28/28 | 24 | 24 | 24 | 2 / 3.5 | 5361 | 4.50 | 2 | $0.099 |
+| anthropic/claude-haiku-5.5 | 30/30 | 28 | 26 | 26 | 3 / 2 | 1676 | 4.36 | 2 | $0.033 |
+| google/gemini-3.8-flash | 30/30 | 30 | 30 | 29 | 3.5 / 2 | 2748 | 4.36 | 3 | $0.489 |
+| openai/gpt-6.2-sol | 30/30 | 30 | 24 | 24 | 4 / 4 | 908 | 4.71 | 1 | $0.387 |
+| qwen/qwen3.8-flash | 30/30 | 26 | 26 | 26 | 2 / 3.5 | 5140.5 | 4.50 | 2 | $0.103 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -45,6 +45,8 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | lever-three-metres | Move the light weight out to 3 metres instead of 2, so the seesaw tips the other way. | 699 | 3/4 | 14 | – |
 | doppler-three-semitones | Make the pitch drop three semitones instead of two. | 1367 | 4/4 | 2 | – |
 | dns-wikipedia | Look up wikipedia.org instead of example.com. | 887 | 4/4 | 19 | – |
+| market-demand-falls | Make demand fall instead, so the price drops to four dollars. | 759 | 3/4 | 16 | – |
+| leaf-third-co2 | Add a third carbon dioxide molecule. | 928 | 4/4 | 5 | – |
 
 ## Not landed, or with warnings
 
@@ -58,6 +60,7 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 - openai/gpt-6.2-sol · tides-three-days: missing /^spin\s+earth\s+\S+\s+-360\s+repeat=3\b/; missing /^words\s+tide\s+([\d.]+s,){10}/; 6 voices, want 5; line 39: text "high1" covers text "low1" (line 40) at 21s; both show at once; hide one fi
 - openai/gpt-6.2-sol · refraction-glass: missing /^path\s+ray2\s+"M185 180 L2(3\d|4[0-2])(\.\d+)?[ ,]/
 - openai/gpt-6.2-sol · lever-three-metres: missing /^move\s+lw\s+\S+\s+to=120,0\b/; missing /^spin\s+beam\s+\S+\s+(1[1-9]|20)(\.\d+)?\b/; missing /^words\s+eq2\s.*3 m/; line 48: voice starts at 18.50s while line 36 speaks until 19.11s; move it
+- openai/gpt-6.2-sol · market-demand-falls: missing /^move\s+demand\s+\S+\s+(from=\S+\s+)?to=-\d/
 - qwen/qwen3.8-flash · water-rain: no reel in the answer
 - qwen/qwen3.8-flash · throw-no60: no reel in the answer
 - qwen/qwen3.8-flash · orbits-10s: no reel in the answer
@@ -65,7 +68,7 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 ## Does the rest of the scene follow?
 
-[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 56 of 112, $0.325. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 56 of 120, $0.325. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
 
 | cause (score below 5) | edits | of them ≤ 3 |
 | --- | ---: | ---: |
@@ -88,10 +91,10 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 14/28 | 14 | 14 | 14 | 445.5 | 24, 1525.5 | $0.008 |
-| google/gemini-3.8-flash | 14/28 | 14 | 14 | 14 | 1102 | 28, 2735 | $0.129 |
-| openai/gpt-6.2-sol | 14/28 | 2 | 2 | 2 | 100.5 | 23, 871.5 | $0.048 |
-| qwen/qwen3.8-flash | 14/28 | 14 | 14 | 14 | 731 | 24, 5361 | $0.018 |
+| anthropic/claude-haiku-5.5 | 14/30 | 14 | 14 | 14 | 445.5 | 26, 1676 | $0.008 |
+| google/gemini-3.8-flash | 14/30 | 14 | 14 | 14 | 1102 | 30, 2748 | $0.129 |
+| openai/gpt-6.2-sol | 14/30 | 2 | 2 | 2 | 100.5 | 24, 908 | $0.048 |
+| qwen/qwen3.8-flash | 14/30 | 14 | 14 | 14 | 731 | 26, 5140.5 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer
 - openai/gpt-6.2-sol · hello-led: no JSON list in the answer

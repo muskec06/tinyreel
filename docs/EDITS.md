@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 99 of 108 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 106 of 116 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1954,6 +1954,173 @@ Qwen 3.8 Flash
 + say 0.5s "When you type a name like wikipedia dot org, your computer first needs its number."
 + say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot org."
 + say +0.3s "The dot org servers point to the site's own name server, and that one gives the number."
+```
+
+</details>
+
+### market-demand-falls
+
+> Make demand fall instead, so the price drops to four dollars.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=lVVLk6M2EL77V3QxuYWoJIEAT4pD7kku2ao9y6YxqmWAqOXB3l-_pQceO7Ob2jmpSvr6e9BC_QT_nJdlvIKeOujwRU_dM7gBYbHmiEDo3IgE64AWw36vx9FMp4SF0UwIL4iOwqk15A8pcvrD333ttMFPdl4pD9BYOb8igTWnwQUHb8rWEBLbWcQRqpJfioqDrAgOp_aJH4SUEpaZHNpWFkDnQ7vOtqOdw4sDZ9yIUEieFxyydwEzIPMVWylhRa_c1pxDb8axfcIGsa93wdtVXwzBnuey5n5RFZCz8xdsn_b9oTg2sJrODa2M8Ms9XFVx_UFBcHkd9QH2Va4kZCFz8iWKZCYV6ek4zLYlp62LlRdfqVSVyz2H7N-znpxx1_8vx6nbLdoNWyeyv0TBoVHwZ1lzkEplN7Ml6qLvk9kysk3zhFG88-Jl3eRSccgevuhNOjE8OA_i6WJEcamSenMn3veNVocfidMm7oNHsv9qJ4IH7dCgQfjuiJpDweO6acauJ03BFHSahrbMFcxLy2P1q7iV-VX-fPnR2OMYf5IbRXMz24mqirgQcBHQyFzUCrJf1BZNvb-oqfCtuXdWBxmCKg5FGdcPBZW3Mr9-IGgMIEMA5QNUHw_Q6w7T_8uJMc4U7Tqr1-3alqwixiomKELDbVSsCZsyYdMtE55BCE8RsOHyCMFk3K7SdmiMKFntt9WNeRD5q8gXAULFCsXqd0d7VvqjPWsIOJNq5x-0zavYB7NSMEHg5rbhOQfUhK2Z5rNL2GDqZ5DBp-TBzA1Z8vw3-YCNDmX-KvNFQgAGfEU70lfwXxSyP777vq-DdrDgvIwIq55cetjDNuE4oiWY-x4tywLXr5wVBNmnAR_GgR8RFKfIYE4D2rdnPT39SLTpHM7X92x38yMOgmfQG1c0frBmOhG8zH4szcHdI83nbWJd4WhnSkPnRdsv6LbYOQSQdtAb34p5HLWlR56_5zWq3H8X4563xHcTLP_eCAvuzIVlu28"><img src="https://muskec06.github.io/tinyreel/media/edits/market-demand-falls-before.jpg" width="200" alt="market-demand-falls: before"></a><br>[`supply-demand.reel`](../evals/edit-bases/supply-demand.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXJjtw2EL33VxQ0vkUhSErUMoEOvju5JEDO7FapJYxGklnsUbe_3uCiXjJ24DkRIF-9hVs9wd-nZRkvoKcWWnzVU_sMtkdYzHBAILR2RIK1R4N-vtPjOEzHiIVxmBBeES35VTOQW6TA6Rb_cLXTBqfeDNMLpR4cauc3JBixs97CTbo180JsZxBHKHJ-zgoOsiDYH5snvhdSSlhmsmgamQGd9s06m5Z2Fs8W7GBHhEzyNOOQvEuYAA3fsJESVhyOvW1KzqEbxrF5wgqxK3fe2kWfB4Kap7LkblAFkDXzCzZPdbfPDhWsQ2v7Rgb4-R6uijD-pMC7vIx6D3WRKgmJzxx9iSyaiUV6OvSzachqY0Pl2VUqVaSy5pB8PenJDvby_-U4tbtF2347iuRPkXGoFHzJSw5SqeRqNkeddV00mwe2aZ4wiLdOPC-rVCoOycOOXqUjw4NzLx5vRhCXKqpXd-JdV2m1_5k4beIueCD7r3YkeND2B9QLdzqi5JDxMG6a4dSjpmAKWk19k6cK5qXhofpNXMvcKH-9_DCYwxheyZWiupptRVEEnA-4CKhkKkoFySe1RVPvL2osvB3undVe-qC1ezBh_FBQeS2TxYeChgDSB6hdgPzjATrdYny_nBjjTNGuNXrdrm3OCmKsYIIC1N9GxSo_KSM23jLhGIRwFB7rL48QTIbpIk77gxE5K920ujL3In0T6SJAqFChWPluqWa5W6pZRcCZVDv3n21eRe3NSsEEgZ2b3yueckBN2AzTfLIR7F39EtQ7ldzbuUFznsoHbPAo0zeZLhI80OML2pG-gNtTSD7_8Itfe21hwXkZEVY92fi3-2nCcURDMHcdGpZ4rt84ywiSf3p86AiuS1BoJP1w7NHcPvb49yPRprM_Xd6z3bUQ11WQnkFvXMH43gzTkeB1dp1p9u4eaf7dmtYFDmam2HVetXlBu8VOwYO0hW5wZzGPozb0yPPXvEKHqxO-25jBPm-Rbz0s_VETc-66-eS27Ds"><img src="https://muskec06.github.io/tinyreel/media/edits/market-demand-falls-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +8 −8 | <a href="https://muskec06.github.io/tinyreel/playground/#z=pVRNj9s2EL37Vwy0PSoESYmSHED_oNtLA_RMW6MVEVpUOfRXf31BUnbsFAk23RMFaua9N8OZ5xEtNDW_VA0HfQwOdm_9C98JKSUsjgL6XlZAx11_dn6gTcBLgGCCRagkLysOxZ_HZbFX0PMAAx70PBRA5h_spYQzmrcp9C3nMBpr-xfsEMcW9LyfnO8PZhgsbqyZEa76Ygi2vJQtj4dqgIJ3X7F_2Y67at_B2Qxh6mUOvzyGqyafP0hImq9W72DblEpCsXizx1WlqFZpa9IqjYL2IWdeYqZSTSm3HIq_j3oOJlx_no7zsBn1gGurODHGmaLNon0AUTNFsD_6E8abMK19g-JVtBwEV_B73XKQShX3mmrU1TiuNdWZdHYzZo1D1Fi3XSkVh-LpGe4KV4SnAhM75QcsXkWVSDN790A-jp1Wux-R04089ieDfc-9AjxxD16fb5XXrCHGGiYoty3Vo1iXLiXl2FXnlm2JMSFYvQYnfiGYyNeKNqSvEPsNxav2XzFAenGCARecB3AznCcdYHe8oic46zmk8SW0Nl64cUTPigRTs5ag-DLhTWoav1FbS58hTAiTeZvQp8_EUqZPi0SwoFssRpoVLErPYGstCcwbQvoM-gaVYGDnzfxGcHAeIbikjRXrAMUiwboz-k9Z1eMYyQ_OkfzgIMmPTZL8H6OU2jiJ6Aex8orn80a6uk4mFUzBoGnq61LlxJO4Z8RTvisz6V0EdLIUrYLiN3UTqv5re-M4iKZ5NIesWCbFWw6yyed7Fct7hmx-TbFMirdRcf1LivfG7y3CATHc29U9RedtTAGcyWR5zbqikyhPolwEcNbGLY07_fyjTlutWEUxWW0O7oT3gVZptxvWEATXf-p4yQE1YW9mdwxrbJqd90Qmhd8F1ryUT5FZnSxPslwkNMmf2uhP2VskQfHXhHE347abGQn23hGV35wACEOwSKADjCZKdNZqT0_O8oe7m2AyFQZfVkCgyYyBwOIYyuRP35AH75YoHEZ39A-4_wI"><img src="https://muskec06.github.io/tinyreel/media/edits/market-demand-falls-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +30 −25 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXJjuM2EL37Kwrq3KIQJCVq6UCH3JNcEiBn2ipZwqhFhUW37Xx9wEVe0jPB9IkA-eot3OoF_jit63wFvfTQ45te-ldwI8JqpwMCoXMzEpxHtBjmBz3P03JMWJinBeEN0VFYtRP5RYqcfvFnX7tscF9NeYDGSvOOBDMOLhi4C_fWrMR2FnGGquSXouIgK4L9sXvheyGlhNWQQ9vJAui0787G9rRzeHHgJjcjFJLnBYfsQ74MaPoHOynhjNNxdF3NOQzTPHcv2CAO9S5Yu-rLRNDyXNbcD6oCctZ8we6lHfbFoYHz1LuxkxF-eYSrKo7fKAgur7PeQ1vlSkIWMidfokhmUpFeDqOxHTltXay8-Eqlqly2HLK_T3pxk7v-fzku_W7VbtwOIvtNFBwaBb-WNQepVHYzW6IuhiGZLSPbYhaM4r0XL-sml4pD9rSjN-nE8OQ8iKd7EcWlSurNg_gwNFrtvyVOm7gPHsn-q50InrTDAY3Cn46oORQ8jptmPPWkKZiCXtPYlbkCs3Y8Vr-LW5kf5feXHyZ7mOMbuVE0N7O9qKqICwFXAY3MRa0g-0Ft0dTHi5oK74f7YHWUIWjrH0wcPxVU3spk9amgMYAMAVofoPx8gEH3mN4vJ8Y4U7TrrT5v17ZkFTFWMUERGm6jYk2YlAmbbpnwDEJ4ioANl0cIJuN0labDwYiS1X5a3ZhHkb-LfBUgVKxQrP6w1LLSL7WsIeBMqp3_zzavog1mpWCCwJnup4bnHFATdtNiTi6Bg6vvggankgc7d2jJc_mEjR5l_i7zVUIABnxFO9JX8HsK2S9f_eDPo3awollnhLNeXPrZwzThPKMlMMOAlmWB60fOCoLszxGf-kH45WMbGafjiPb-sae_H4k2nf3p-pHtoYH4noL0Cnrjisb3dlqOBG_G9yUT3D3T_LW1rCscrKHUdd60_YJui51DAGkHw-TPwsyztvTM87s5w4BnL_ywMZN73SLfe1j-tSbm3Q3m5LfsXw"><img src="https://muskec06.github.io/tinyreel/media/edits/market-demand-falls-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +8 −8 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVVLk6M2EL77V3QxuYWoJIEwTIrD3pNckqqcZdMYahnEquXBzq9P6YHH3tnd2jmpSvpeTQv1E_x9XpbpCnruoMMXPXfP4AaExY5HBELnJiRYB7QY9ns9TeN8SliYxhnhBdFROLUj-UOKmv7wd8-dN7hnUx6gkWlekWDC3oUAb8adNQuxnUWcoCr5pag4yIrgcGqf-EFIKWEx5NC2sgA6H9rV2I52Di8O3OgmhELyvOCQvasvAxr_w1ZKWHE8Da7dcw79OE3tE9aI_X4Xol31ZSRoeC733C-qAnLWfMb2qekPxbGGdezc0MoIv9zDVRXX7xBCyuukD9BUuZKQhZpTLlGkMImk5-NgbEtOWxeZF89UqsplwyH7ctazG931x3Scu92i3bA1IvtTFBxqBX-Uew5SqewWtkRd9H0KW0a12cwYzTtvXu7rXCoO2cMXvVknhYfkwTzdi2guVXKv78z7vtbq8D1z2sx94VHsa-8k8OAdGjQI3x2x51DwuG6esevJUzAFnaahLXMFZml5ZL-KG82v8ufpx9Eep_iP3CTqW9hOVFXEhQIXAbXMxV5B9ovaSlPvL2oivjX3LuogQ6GN_2Hi-qFC5Y0mqw8VGguQoYDGF1B-vIBed5j-X06McaZo11m9bte2ZBUxVjFBERpuo2J12JQJm26Z8ApCeImADZdHCCbjdpW2Q2NEyfZ-W92UB5G_inwRIFRkKLZ_d9Sw0h81rCbgTKqdf8-2rKIJYaVggsCZ9rea5xxQE7bjbM4ugUOqn4KGpJKHOG_QkufyARszyvxV5ouEAAz4inakr-C_KWSfvvnAr4N2sKBZJoRVzy697GGbcJrQEpi-R8uyoPUrZwVB9s-AD_MgvPJxjAzjaUD79rCntx-JNp_D-fpe7W6A-JmC9Ax604rBD3acTwQvxs8lE9I9yvy7jawrHK2hNHVetP2Mbis7hwDSDvrR98JMk7b0qPOXWaHH1RvffZjRPX81074xv3yw3pztnfD_"><img src="https://muskec06.github.io/tinyreel/media/edits/market-demand-falls-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +8 −8 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand grows, the line moves right and the price rises.
+- line h2 90,150 340,150 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- line v2 340,150 340,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- text p2 82,155 "$6" size=15 weight=700 fill=#ffd166 anchor=end op=0
+- move demand 19.6s..21.1s to=80,0 ease=inout
+- move dlab 19.6s..21.1s to=80,0 ease=inout
+- move meet 20.2s..21.1s to=40,-20 ease=inout
+- say +0.3s "Now more people want it: demand moves right, and the price rises to six."
++ # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand shrinks, the line moves left and the price drops.
++ line h2 90,190 260,190 stroke=#e8eef7 width=1.5 dash=4,5 op=0
++ line v2 260,190 260,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
++ text p2 82,195 "$4" size=15 weight=700 fill=#ffd166 anchor=end op=0
++ move demand 19.6s..21.1s to=-80,0 ease=inout
++ move dlab 19.6s..21.1s to=-80,0 ease=inout
++ move meet 20.2s..21.1s to=-40,20 ease=inout
++ say +0.3s "Now fewer people want it: demand moves left, and the price drops to four."
+
+GPT-6.2 Sol
+- # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand grows, the line moves right and the price rises.
+- reel 640x360 26s bg=#0b1222 poster=23 sub=words
+- text title 320,30 "Supply and demand" size=22 weight=700 fill=#e8eef7
+- path demand "M130 85 L470 255" stroke=#4ea3ff width=4 fill=none
+- line h1 90,170 300,170 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- line v1 300,170 300,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- circle meet 300,170 8 fill=#ffd166 op=0
+- text p1 82,175 "$5" size=15 weight=700 fill=#ffd166 anchor=end op=0
+- line h2 90,150 340,150 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- line v2 340,150 340,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- text p2 82,155 "$6" size=15 weight=700 fill=#ffd166 anchor=end op=0
+- draw supply 10s..11.5s
+- fade slab 11.2s..11.6s
+- fade meet 14.7s..15.1s
+- fade h1,v1,p1 15.2s..15.7s
+- fade h1,v1,p1 19.4s..19.8s 0.25
+- move demand 19.6s..21.1s to=80,0 ease=inout
+- move dlab 19.6s..21.1s to=80,0 ease=inout
+- move meet 20.2s..21.1s to=40,-20 ease=inout
+- fade h2,v2,p2 21.1s..21.6s
+- say 0.5s "A price settles where what people want meets what sellers offer."
+- say +0.3s "The demand line falls: the higher the price, the less people buy."
+- say +0.3s "The supply line rises: a higher price brings more to sell."
+- say +0.3s "Where they cross, the market settles, here at five dollars."
+- say +0.3s "Now more people want it: demand moves right, and the price rises to six."
++ reel 640x360 auto bg=#0b1222 poster=23 sub=words
++ text title 320,30 "Supply and demand" size=22 weight=700 fill=#e8eef7 anchor=middle
++ part 14.5s curves
++ path demand "M170 105 L470 255" stroke=#4ea3ff width=4 fill=none
++ draw supply 9.9s..11.4s
++ fade slab 11.1s..11.5s
++ say 0.5s "Market prices depend on what buyers want and sellers offer."
++ say 4.7s "The demand line falls: the higher the price, the less people buy."
++ say 9.9s "The supply line rises: a higher price brings more to sell."
++ part 11.5s lower-demand
++ path demand2 "M170 105 L470 255" stroke=#4ea3ff width=4 fill=none
++ text dlab2 478,250 "demand" size=13 fill=#4ea3ff anchor=start
++ path supply2 "M130 255 L470 85" stroke=#ff8a5b width=4 fill=none
++ text slab2 478,90 "supply" size=13 fill=#ff8a5b anchor=start
++ line h1 90,170 300,170 stroke=#e8eef7 width=1.5 dash=4,5
++ line v1 300,170 300,270 stroke=#e8eef7 width=1.5 dash=4,5
++ text p1 82,175 "$5" size=15 weight=700 fill=#ffd166 anchor=end
++ line h2 90,190 260,190 stroke=#e8eef7 width=1.5 dash=4,5
++ line v2 260,190 260,270 stroke=#e8eef7 width=1.5 dash=4,5
++ text p2 82,195 "$4" size=15 weight=700 fill=#ffd166 anchor=end
++ circle meet 300,170 8 fill=#ffd166
++ fade meet 0.2s..0.6s
++ fade h1,v1,p1 0.7s..1.2s
++ fade h1,v1,p1 4.9s..5.3s 0.25
++ move demand2 5.1s..6.6s to=-80,0 ease=inout
++ move dlab2 5.1s..6.6s to=-80,0 ease=inout
++ move meet 5.1s..6.6s to=-40,20 ease=inout
++ fade h2,v2,p2 6.6s..7.1s
++ say 0.2s "Where the lines cross, the price settles at five dollars."
++ say 4.7s "Now demand falls. The line shifts left, and the price drops to four dollars."
+
+Gemini 3.8 Flash
+- # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand grows, the line moves right and the price rises.
+- line h2 90,150 340,150 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- line v2 340,150 340,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- text p2 82,155 "$6" size=15 weight=700 fill=#ffd166 anchor=end op=0
+- move demand 19.6s..21.1s to=80,0 ease=inout
+- move dlab 19.6s..21.1s to=80,0 ease=inout
+- move meet 20.2s..21.1s to=40,-20 ease=inout
+- say +0.3s "Now more people want it: demand moves right, and the price rises to six."
++ # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand falls, the line moves left and the price drops.
++ line h2 90,190 260,190 stroke=#e8eef7 width=1.5 dash=4,5 op=0
++ line v2 260,190 260,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
++ text p2 82,195 "$4" size=15 weight=700 fill=#ffd166 anchor=end op=0
++ move demand 19.6s..21.1s to=-80,0 ease=inout
++ move dlab 19.6s..21.1s to=-80,0 ease=inout
++ move meet 20.2s..21.1s to=-40,20 ease=inout
++ say +0.3s "Now fewer people want it: demand moves left, and the price drops to four."
+
+Qwen 3.8 Flash
+- # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand grows, the line moves right and the price rises.
+- line h2 90,150 340,150 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- line v2 340,150 340,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+- text p2 82,155 "$6" size=15 weight=700 fill=#ffd166 anchor=end op=0
+- move demand 19.6s..21.1s to=80,0 ease=inout
+- move dlab 19.6s..21.1s to=80,0 ease=inout
+- move meet 20.2s..21.1s to=40,-20 ease=inout
+- say +0.3s "Now more people want it: demand moves right, and the price rises to six."
++ # Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand falls, the line moves left and the price drops.
++ line h2 90,190 260,190 stroke=#e8eef7 width=1.5 dash=4,5 op=0
++ line v2 260,190 260,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
++ text p2 82,195 "$4" size=15 weight=700 fill=#ffd166 anchor=end op=0
++ move demand 19.6s..21.1s to=-80,0 ease=inout
++ move dlab 19.6s..21.1s to=-80,0 ease=inout
++ move meet 20.2s..21.1s to=-40,20 ease=inout
++ say +0.3s "Now fewer people want it: demand falls, and the price drops to four dollars."
+```
+
+</details>
+
+### leaf-third-co2
+
+> Add a third carbon dioxide molecule.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZbbus2EP3XKgbKZxhiSNGUVEAfRX5S4F6kQFdAS5RFRBF9RTqOu4AuoEvsSgo-7DjJbZEvy8PDM3OGQx3dwO-T9dadFj9pZ9wvoGDWagSvnrQDs0Cv1q1dYDD21QwaxtU-g580KLOCWgY4Kq_Xt_BqrXckrRg_xZhe9Lo7gR1hNrvJw3PkdoedShQ786Id2IMH-3ra6YUWq9YzSIGvlUTg0sF2193glnHOYW-d12vHWnCHbXe06-AKr189eONnDRVHUiGUD_Z41pLyjdYOJTjzp-44h6MOpXQ1Ioxmnrsb3Wg91olJ_4CqQSIFlBLuHzncgoQH_gi3WcE_f_2d6w8rjzzzsk0mG8eBSQl232FheruAOyxQI2kwPkWwFOD8ap_0GV6suvfgrJkBCZc8NqBtMiXfcsaaYjaLBuf1M1SYUPEX8UImejVuEI5m8FMnoVf7brWHZSj2yk_pfKD8XmFoLIdvvOHAmwbeIhVH4C2_joSHtikvORRrmnrMOapU4WIXXeh5NnunU99DD1mD0Eoi5FnG2GohkowXbRbgrSSslSBkQ0LPzima7cDqPqfguXh1YlB-ZwyBoYBvVYXAJJYfGvmTus7bediOAhgPsiQCa-UXtvdm7WcNPYONRNJKYHn1ph23Vd-ksemZj-sMEcr7y1S0n4ctj7JZup5dyDlIRMIE_gc79xkgvs7Oz-wTS4PSiDd2oVU1jol9Yj4DGigf-ONX2CeW9qabkE5bQhn_nm-E_EwwjqMcNuly5OosA8GQsPpKe601KpZgMY1lPqMElF_Tby_dtRyEQMLa_83AfUZ9PQMvRjXo_PJBRynSjSuGVR3TuAraOko3tH0LcthQ7iiVlLvi2b7EwWpiiKEDb7s7tkFSI2jldGcWe_AZx6GhMuKoyEiJ4XZ9RE4MGCYoo02EIrlr8KfAgKCUcSojcIPkjolrZJTYM9JzEvBVqrWitQMsXK9mnYeAVVSEJeEAKWWJY6v6p0TxHlSFTsW4ZcRyYHWK17TOfbEsBIMKnhrDGiR37WcVaXcbgbRK0BrJncBPMvQP4Ekw51S4wqkThDOD8tdruzDegT0u0TZIMqcxmB7JjheMK5oBLSPFbcxb_nFYkkWMap4d2CU6YOR9szrjsye-33v_3mp7-5ws-NpzyZXprsYFX3tnve8Zf1tcYDqXQMLTCbY6UKfDIHCcTD_BqPXgInA_q-WDqMdoy2AczHr0YF90rmNns3GbxdvLZ8FRw3bVyk_6Q2_Ma2iiVv0EOwtmSSQuhFOGWFfgu3w7xCJpWfwL"><img src="https://muskec06.github.io/tinyreel/media/edits/leaf-third-co2-before.jpg" width="200" alt="leaf-third-co2: before"></a><br>[`photosynthesis.reel`](../evals/edit-bases/photosynthesis.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=lZZNbus2EMf3OsVAWYYhhhRNSQW8KLJJgfeQAj0BLVEWEUX0E-k47gF6gB6xJyn4YceJ84p0FWX4528-OPTwBn4frbfuOPtRO-N-AQWTVgN49aQdmBk6tWzsDL2xr6bXMCz2GfyoQZkF1NzDQXm9vJkXa70jacX4Mdr0rJftEewAk9mOHp4j2-23KiG25kU7sHsP9vW41TMtFq0nkAJfK4nApYPNdn2DG8Y5h511Xi9r1oLbb9YHu_Su8PrVgzd-0lBxJBVC-WAPp1ySv8HavgRn_tRrzuGgQyjrGhEGM03rG91oPdSJpH9A1SCRAkoJ948cbkHCA3-E25zBP3_9neMPK488c9kqw4ahZ1KC3a2xMJ2dwe1nqJE0GL-iWApwfrFP-iQvFt15cNZMgIRLHgvQNhnJN5yxppjMrMF5_QwVJlX8i3iGiU4NK4SD6f24ltCp3Xqx-7kvdsqP6Xyg_F5hKCyHb7zhwJsG3iwVR-Atv7SEj7Ypzz4Ua5p6yD6qFOFsZ13oaTI7p1PdQw1Zg9BKIuQpjaHVQqQ0XrSZgbeSsFaCkA0JNTu5aDY9q7vsgufg1ZFB-Z0xBIYCvlUVApNYfijkJ3GdtvOwHQUwHtKSCKyVX9jemaWbNHQMVhJJK4Hl1Zt22FRdk9qmYz6uM0Qo789d0V43W25lM687doZzkIiECfwJnfssEF-n8zO9gpVIjfI5vfJZ8D_o1Yk-stSGjXijC62qYUj0kfksaKB84I9foY8s7U33LPWShDL-e7pv8howDIPsV-nq5egsA8GQsPoi91prVCzJohvLfFYJKL-Wvz2fneUgBBLW_qcH7rPq6x54Mahe5582dJQiXbmiX9QhXQZBW0fpirZvRg4ryh2lknJXPNuX2LZNNDF04O36jq2Q1AhaOb02s937rOPQUBl1VGSlxHB3r5QVNNEzQ9pkJUdyx66hIwOGicqyFsld87kwKChlnMooXAWkuFTGanSMdJx0FQlbqpRZRWsHWLhOTTq3DKuoCEvCAVLKEmajuqdEeS-qQl2j3TJiObA62Wta5ypaFowhEZ7KyBokd-11Iml3G4W0StIayZ3Aq0z0D-ApZ86pcIVTRwgnDOWvl6PLeAf2MMcRRtKgHMIAJnn6hiEaBxMtI-I2-i3_2M9pXA1qmhzYOU7jyH0bu8bn-fx-7_37sd_Z5_QcuJz_5OIBsBgXZuy7Z8B74m-zC6RTCCR8HWGjAzodBoHDaLoRBq17F4W7Sc0fknqMTwQwDiY9eLAvOsextfkRYWZvz0-Ug4bNopUf9YfamNdQRK26EbYWzJwgLpiThxhX4J3fMTFIWhb_Ag"><img src="https://muskec06.github.io/tinyreel/media/edits/leaf-third-co2-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +4 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lZZbbuM2FIbftYoD5TEMcUjRlFTAD0VepsAMUqAroCXKIqKIHpGO4y6gC-gSu5KCF9txPFOkT1EOf37nItK_Fq0nkALfKonApYPNdn2HG8Y5h511Xi9r1oLbb9YHu_SuuIPfR-utO85-1M64X0DBpNUAXj1rB2aGTi0bO0Nv7JvpNQyLfQE_alBmATX3cFBeL5fwYq13JK0YP8aYnvWyPYIdYDLb0cNLZLv9ViXE1rxqB3bvwb4dt3qmhddvHrzxk4aKI6kQyi_2cKot7R-s7Utw5k-95hwOOqDXNSIMZprWd7rReqgTSX-HqkEiBZQSHp843IOEL_wJ7nNF__z1d64nrDzxzGWrDBuGnkkJdrfGwnR2BrefoUbSYHyKYinA-cU-65O8WHTnwVkzARIueXwvbZORfMMZa4rJzBqc1y9QYVLFv4hnmOjUsEI4mN6Pawmd2q0Xu5_7Yqf8mOYN5bcKw_vm8JU3HHjTwCVScQTe8veR8NA25TmHYk1TDzlHlSqc7awLPU1m53Sae5ghaxBaSYQ8tTG0WojUxqs2M_BWEtZKELIhYWanFM2mZ3WXU_BcvDoyKL8xhsBQwNeqQmASyw-D_EFdp-08bEcBjIe2JAJr5Se2d2bpJg0dg5VE0kpgefWuHTZV16Rj0zEf1xkilI_nU9HeHrZ8w8y87tgZzkEiEibwJ3Tus0B8ns7P9ApWsiGc_Yxe-Sz4H_TqRB9ZOoaNuNCFVtUwJPrIfBY0UH7hT5-hjyztTfcsnSUJZfz3dN_kLWAYBtmv0tXL1VkGgiFh9bvea61RsSSLaSzzWSWg_Fz_9vzuLAchkLD2PzNwn1Wfz8CLQfU6_7ShoxTpyhX9og7pMgjaOkpXtL0EOawod5RKyl3xYl_jsW1iiKEDb9cPbIWkRtDK6bWZ7d5nHYeGyqijIislhrt7o6ygTbrmonsQN7qRAcOEZFmK5KHBHwqDglLGqYzCFZIHdoWMo-gY6TjpKhK2VKmtitYOsHCdmnQ-L6yiIiwJB0gpS5iN6p4T5VpUhaHGuGXEcmB1ite0ziO0LARDIzzNkDVIHtrbRtLuNgpplaR1mA3edKK_A089c06FK5w6Qni9UP763reMd2APc_QvklxvCG5KspUGR4yuRMuIuI95yz_2c_KqQU2TAztHa43ci4can832eu_jtYd39iV5-3szJ-_cfDEuGOyVp18Tf5tdIJ1KIOHpCBsd0OllEDiMphth0Lp3Ubib1Pyhqafo92AcTHrwYF91rmNr8xeBmb09f28cNGwWrfyoP8zGvIUhatWNsLVg5gRxIZwyxLoC7_xREoukZfEv"><img src="https://muskec06.github.io/tinyreel/media/edits/leaf-third-co2-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lZZdbuM2EMffdYqB8hiGGFI0JRXwQ5GXLbCLFOgJaImyiCiiV6TjuAfoAXrEnqTghz8S7xbpU5Thn7_54NDDO_h9tN664-xH7Yz7BRRMWg3g1bN2YGbo1LKxM_TGvplew7DYF_CjBmUWUHMPB-X1cjEv1npH0orxY7TpWS_bI9gBJrMdPbxEtttvVUJszat2YPce7Ntxq2daLFpPIAW-VRKBSweb7foON4xzDjvrvF7WrAW336wPduld4fWbB2_8pKHiSCqE8os9nHJJ_gZr-xKc-VOvOYeDDqGsa0QYzDSt73Sj9VAnkv4OVYNECiglPD5xuAcJX_gT3OcM_vnr7xx_WHnimctWGTYMPZMS7G6NhensDG4_Q42kwfgVxVKA84t91id5sejOg7NmAiRc8liAtslIvuGMNcVkZg3O6xeoMKniX8QzTHRqWCEcTO_HtYRO7daL3c99sVN-TOcD5bcKQ2E5fOUNB940cLFUHIG3_NoSPtqmPPtQrGnqIfuoUoSznXWhp8nsnE51DzVkDUIriZCnNIZWC5HSeNVmBt5KwloJQjYk1Ozkotn0rO6yC56DV0cG5TfGEBgK-FpVCExi-aGQP4jrtJ2H7SiA8ZCWRGCt_MT2zizdpKFjsJJIWgksr961w6bqmtQ2HfNxnSFC-Xjuiva22XIrm3ndsTOcg0QkTOBP6Nxngfg8nZ_pFaw4EsZ_Rq98FvwPenWijyy1YSMudKFVNQyJPjKfBQ2UX_jTZ-gjS3vTPUu9JKGM_57um7wFDMMg-1W6ejk6y0AwJKy-yr3WGhVLsujGMp9VAsrP5W_PZ2c5CIGEtf_pgfus-rwHXgyq1_mnDR2lSFeu6Bd1SJdB0NZRuqLtxchhRbmjVFLuihf7Gtu2iSaGDrxdP7AVkhpBK6fXZrZ7n3UcGiqjjoqslBju7o2ygiZ6ZkjrC1OsbpQjA4YJymgTpUgeGvyhMCgoZZzKKFwheWDiWhmL0THScdJVJGypUmJVCAML16lJ545hFRVhSThASlnCbFT3nCjvRVUoa7RbRiwHVid7TetcRMuCMSTCUxVZg-ShvU0k7W6jkFZJWiN5EHiTif4OPOXMORWucOoI4YCh_PV6chnvwB7mOMFImpNDmL8kD98wQ-NcomVE3Ee_5R_7OU2rQU2TAzvHYRy5l6lrfB7P7_c-vp_6nX1Jr4Hr8U-u5v9iXBix714B74m_zS6QTiGQ8HWEjQ7odBgEDqPpRhi07l0U7iY1f0jqKb4QwDiY9ODBvuocx9bmN4SZvT2_UA4aNotWftQfamPeQhG16kbYWjBzgrhgTh5iXIF3fsbEIGlZ_As"><img src="https://muskec06.github.io/tinyreel/media/edits/leaf-third-co2-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +4 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lZZdbuM2EMffdYqB8hiGGFI0JRXQQ5GXLbCLFOgJaImyiCiiV6TjpAfoAXrEnqTghx0n3i3SpyjDP3_zwaGHN_D7ZL11r4uftDPuF1AwazWCV4_agVmgV-vWLjAY-2IGDeNqn8BPGpRZQS0DHJXX65t5tdY7klaMn6JNL3rdvYIdYTa7ycNTZLvDTiXEzjxrB_bgwb687vRCi1XrGaTAl0oicOlgu-tucMs457C3zuu1Yy24w7Y72nVwhdcvHrzxs4aKI6kQyi_2eMol-RutHUpw5k_dcQ5HHULpakQYzTx3N7rReqwTSX-HqkEiBZQS7h843IKEL_wBbnMG__z1d44_rDzwzGWbDBvHgUkJdt9hYXq7gDssUCNpMH5FsRTg_Gof9UlerLr34KyZAQmXPBagbTKSbzljTTGbRYPz-gkqTKr4F_EME70aNwhHM_ipk9CrfbfawzIUe-WndD5QfqswFJbDV95w4E0Db5aKI_CWX1rCR9uUZx-KNU09Zh9VinCxiy70PJu906nuoYasQWglEfKUxthqIVIaz9oswFtJWCtByIaEmp1cNNuB1X12wXPw6pVB-Y0xBIYCvlYVApNYfijkD-I6bedhOwpgPKQlEVgrP7G9N2s_a-gZbCSSVgLLqzftuK36JrVNz3xcZ4hQ3p-7or1uttzKZul6doZzkIiECfwJnfssEJ-n8zO9gg1HwvjP6JXPgv9Br070iaU2bMQbXWhVjWOiT8xnQQPlF_7wGfrE0t50z1IvSSjjv6f7Jq8B4zjKYZOuXo7OMhAMCasvcq-1RsWSLLqxzGeVgPJz-dvz2VkOQiBh7X964D6rPu-BF6MadP5pQ0cp0o0rhlUd02UQtHWUbmj7ZuSwodxRKil3xZN9jm3bRBNDB952d2yDpEbQyunOLPbgs45DQ2XUUZGVEsPdvVJW0FCRlDwrOZLNNXNiwDBBGW2iFMld82NhUFDKOJVRuEFyx8SlMhajZ6TnpK9I2FKlxCpaO8DC9WrWuWNYlSIUDpBSljBb1T8myntRFcoa7ZYRy4HVyV7TOhfRsmAMifBURdYguWuvE0m72yikVZLWSO4EXmWivwNPOXNOhSuceoVwwFD-ejm5jHdgj0ucYCTNyTHMX5KHb5ihcS7RMiJuo9_yj8OSptWo5tmBXeIwjty3qWt8Hs_v996_n_q9fUqvgcvxTy7m_2pcGLHvXgHvib8tLpBOIZDw9QpbHdDpMAgcJ9NPMGo9uCjcz2r5kNRDfCGAcTDr0YN91jmOnc1vCLN4e36hHDVsV638pD_UxryEImrVT7CzYJYEccGcPMS4Au_8jIlB0rL4Fw"><img src="https://muskec06.github.io/tinyreel/media/edits/leaf-third-co2-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +4 −1 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- fade c1,c2,h1 13.2s..13.7s 0
++ circle c3 540,200 13 fill=#9fb3c8
++ text c3t 540,204 "CO2" size=9 weight=700 fill=#0b1222 in=c3
++ move c3 8.9s..10.8s to=-120,-10 ease=inout
++ fade c1,c2,c3,h1 13.2s..13.7s 0
+
+GPT-6.2 Sol
+- fade c1,c2,h1 13.2s..13.7s 0
++ circle c3 568,210 13 fill=#9fb3c8
++ text c3t 568,214 "CO2" size=9 weight=700 fill=#0b1222 in=c3
++ move c3 9s..10.8s to=-160,-4 ease=inout
++ fade c1,c2,c3,h1 13.2s..13.7s 0
+
+Gemini 3.8 Flash
+- fade c1,c2,h1 13.2s..13.7s 0
++ circle c3 520,120 13 fill=#9fb3c8
++ text c3t 520,124 "CO2" size=9 weight=700 fill=#0b1222 in=c3
++ move c3 8.9s..10.7s to=-150,45 ease=inout
++ fade c1,c2,c3,h1 13.2s..13.7s 0
+
+Qwen 3.8 Flash
+- fade c1,c2,h1 13.2s..13.7s 0
++ circle c3 520,120 13 fill=#9fb3c8
++ text c3t 520,124 "CO2" size=9 weight=700 fill=#0b1222 in=c3
++ move c3 8.4s..10.2s to=-120,50 ease=inout
++ fade c1,c2,c3,h1 13.2s..13.7s 0
 ```
 
 </details>

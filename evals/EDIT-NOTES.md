@@ -48,3 +48,7 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 - Two cases, bases frozen, four models, one pass, $0.08. 8 of 8 landed: doppler-three-semitones 4/4, dns-wikipedia 4/4. All answers: 99 of 112.
 - doppler-three-semitones: every model changed only the second `notes` line (A4,F4 → G#4,E4): a sound edit is one line out, one line in.
 - dns-wikipedia: Haiku and Gemini changed the name, the .org box, the name server (ns0.wikimedia.org, ns1.wikipedia.org), a real Wikipedia address and the voice in about 20 lines; GPT-6.2 Sol rewrote the scene again (88 lines), still right.
+
+## Photosynthesis and supply-demand (phase-175/01)
+- Two cases, bases frozen, four models, one pass, $0.06. 7 of 8 landed: leaf-third-co2 4/4 (median 5 lines changed), market-demand-falls 3/4. All answers: 106 of 120.
+- market-demand-falls: GPT-6.2 Sol rebuilt the scene in parts with a new line `demand2` moved left; right, but not an edit, so the check misses it (as before).
