@@ -190,7 +190,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-doppler](steps/phase-168/01-doppler.md) | done | HASH |
+| [01-doppler](steps/phase-168/01-doppler.md) | done | d1a446c |
 | [02-phase168-gate](steps/phase-168/02-phase168-gate.md) | pending | |
 
 ## Tried and rejected
@@ -203,7 +203,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-168/01-doppler — done (HASH)
+### phase-168/01-doppler — done (d1a446c)
 - What exists: examples/doppler.reel (24 s, 1,331 bench tokens): car `move`s at a steady 40 px/s (`ease=linear`), 10 rings (scale 0.01..1 at 60 px/s, fade in/out) left from where the car was; siren `notes` B4/G4 then A4/F4 after the pass at 12.2 s (checked in the WAV); gallery, stills (39), bench row, README cell next to lever.
 - Next step will use: the 168/02 gate (report, 0.169.0, plan phase 169).
 - Decision: the move needs `ease=linear` (the default eased move put the car ahead of its own rings).
