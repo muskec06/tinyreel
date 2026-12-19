@@ -7,10 +7,10 @@
 | off-frame | 0 | 0.0 % |
 | empty-poster | 4 | 0.2 % |
 | voice-overlap | 124 | 6.5 % |
-| voice-late | 18 | 0.9 % |
-| motion-late | 5 | 0.3 % |
+| voice-late | 14 | 0.7 % |
+| motion-late | 1 | 0.1 % |
 | second-color | 4 | 0.2 % |
-| never-seen | 25 | 1.3 % |
+| never-seen | 21 | 1.1 % |
 | covers-text | 40 | 2.1 % |
 | unknown-key | 5 | 0.3 % |
-| other | 5 | 0.3 % |
+| other | 1 | 0.1 % |

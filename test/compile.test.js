@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { compile as compileRaw, voiceCache, runtimeSource, noteHz, estimateSpeech } from '../src/index.js';
+import { compile as compileRaw, voiceCache, runtimeSource, noteHz, estimateSpeech, unprefixed } from '../src/index.js';
 import { plainCompile } from './plain.js';
 
 const compile = plainCompile(compileRaw);
@@ -624,4 +624,15 @@ test('follow keeps only the rows it needs: on a circle every moment stays within
     const want = -90 - (a * 180) / Math.PI, diff = (((d - want) % 360) + 540) % 360 - 180;
     assert.ok(Math.abs(diff) < 3.5, `${t.toFixed(2)}s: ${d.toFixed(1)}° vs ${want.toFixed(1)}°`);
   }
+});
+
+test('a part whose times were written from the reel start is read that way, with a note; a mixed part warns with a hint (phase 156)', async () => {
+  const whole = 'reel 320x180 auto\npart 3s a\nrect r 0,0 10x10\npart 5s b\ncircle c 50,50 10\nfade c 3.5s..4s\nmove c 4s..7.5s 30,0\nsay 3.2s "Hi there."';
+  const local = 'reel 320x180 auto\npart 3s a\nrect r 0,0 10x10\npart 5s b\ncircle c 50,50 10\nfade c 0.5s..1s\nmove c 1s..4.5s 30,0\nsay 0.2s "Hi there."';
+  const a = await compile(whole, { voice: null }), b = await compile(local, { voice: null });
+  assert.equal(unprefixed(a.svg), unprefixed(b.svg));
+  assert.match(a.notes[0], /^line 4: part "b" starts at 3s and its times were written from the reel's start \(3.2s..7.5s\); they are read that way/);
+  assert.deepEqual(a.warnings.filter((w) => !/no voice/.test(w)), []);
+  const mixed = await compile(local.replace('move c 1s..4.5s', 'move c 1s..7.5s'), { voice: null });
+  assert.ok(mixed.warnings.some((w) => /^line 7: 7.5s is after the end of part "b" \(5s long\); times in a part start at 0 at the part's start, so did you mean 4.5s\?/.test(w)));
 });

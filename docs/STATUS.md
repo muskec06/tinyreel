@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-156/01-reel-times-in-parts](steps/phase-156/01-reel-times-in-parts.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-156/02-phase156-gate](steps/phase-156/02-phase156-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155
 
 ## Phases
@@ -178,7 +178,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-reel-times-in-parts](steps/phase-156/01-reel-times-in-parts.md) | pending | |
+| [01-reel-times-in-parts](steps/phase-156/01-reel-times-in-parts.md) | done | HASH |
 | [02-phase156-gate](steps/phase-156/02-phase156-gate.md) | pending | |
 
 ## Tried and rejected
@@ -191,6 +191,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-156/01-reel-times-in-parts — done (HASH)
+- What exists: parse.js `wholeReelParts` pre-pass; such parts read from the reel start with a note (parse returns `notes`, compile merges them); mixed parts' warning hints the local time (D-132). Test: whole vs local SVG identical.
+- Rescored: long v20 17 valid / 14 clean (was 10); WARNINGS voice-late 14, motion-late 1, never-seen 21. README, LANGUAGE.md parts, evals/NOTES.md.
+- Next step will use: the gate. Left: none.
+
 ### phase-155/02-phase155-gate — done (435dc8a)
 - What exists: report docs/reports/2026-12-19-phase-155.md, 0.156.0, phase-156 step files (whole-reel times inside parts read with a note; gate).
 - Next step will use: src/parse.js parts (`local`, `shift`), test/parse.test.js, tools/eval.mjs --write. Left: none.
@@ -199,7 +204,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: evals/responses-long/*@v20 (24 answers, $0.26), bench/EVAL.md and WARNINGS.md rewritten; README long line + counts (1,902 answers, $19.32); evals/NOTES.md "Long videos, v20".
 - Result: valid 17/24, clean 10 (v13 15/13). Main cause: Haiku wrote whole-reel times inside parts (4 of 6).
 - Next step will use: the gate; phase 156 should accept (with a note) part times written for the whole reel. Left: none.
-
-### phase-154/02-phase154-gate — done (d714647)
-- What exists: report docs/reports/2026-12-19-phase-154.md, 0.155.0, phase-155 step files (long briefs on v20, live; gate). README bench rows back in order (request-flow, seasons).
-- Next step will use: tools/eval.mjs --set long, evals/prompts-long.jsonl, evals/NOTES.md. Left: none.

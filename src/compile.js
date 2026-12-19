@@ -989,7 +989,7 @@ async function compileOnce(src, opts = {}) {
     const segs = colorChain(list, byId[list[0].id], warnings);
     list.forEach((m, i) => chained.set(m, i === 0 ? segs : null));
   }
-  const notes = [];
+  const notes = [...(ast.notes ?? [])];
   // fade, show and hide lines on one id are one opacity timeline (D-048); op=0 on the shape means "hidden until the
   // first of them" (or until a pulse), not a factor that keeps it hidden for the whole reel (D-047)
   const chains = opacityChains(ast, warnings);

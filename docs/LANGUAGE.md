@@ -463,6 +463,7 @@ Over about 15 s, write `reel … auto` and split it into `part Ns name [in=fade|
 start at 0 and its shapes show only in that part; shapes before the first part are shared. An id from an earlier
 part may be used again for a new shape. In the player each part is a chapter: a tick on the progress bar, and
 PageUp/PageDown jump between them; `tinyreel vtt --chapters` writes them as WebVTT chapters.
+A part whose times were all written from the reel's start (some past the part's length, all inside the part when read that way) is read that way, with a note.
 
 ```reel
 reel 320x180 auto bg=#0e1726 poster=2.3

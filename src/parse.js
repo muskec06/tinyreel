@@ -132,15 +132,56 @@ function rowParts(id, pos, kw, ln) {
   return out;
 }
 
+/**
+ * Parts whose times were written from the reel's start (phase 156): some time is past the part's length, and every
+ * time in the part (spans, cue lists, sounds, subtitles, at=; never `say +…`) lies inside the part when read from the
+ * reel's start. Returns Map(part index -> "first..last"). A rough pre-pass: lines it cannot read are left to parse().
+ */
+function wholeReelParts(src) {
+  const out = new Map(), times = [];
+  let t0 = 0, len = null, k = -1;
+  const close = () => {
+    if (k > 0 && times.length && times.some((t) => t > len + 1e-6) && times.every((t) => t >= t0 - 1e-6 && t <= t0 + len + 1e-6)) out.set(k, `${Math.min(...times)}s..${Math.max(...times)}s`);
+    times.length = 0;
+  };
+  const read = (v) => { for (const x of String(v ?? '').split(/\.\.|,/)) { const n = /^(\d+(?:\.\d+)?)s?$/.exec(x.trim()); if (n) times.push(+n[1]); } };
+  for (const raw of src.split(/\r?\n/)) {
+    const line = stripComment(raw).trim();
+    if (!line) continue;
+    let toks;
+    try { toks = tokenize(line, 0); } catch { continue; }
+    const cmd = toks[0].val, pos = toks.slice(1).filter((t) => !t.key).map((t) => t.val), kw = Object.fromEntries(toks.slice(1).filter((t) => t.key).map((t) => [t.key, t.val]));
+    if (cmd === 'part') {
+      const n = parseFloat(pos[0]);
+      if (!(n > 0)) return out;
+      close();
+      if (len !== null) t0 += len;
+      len = n; k++;
+    } else if (k < 0) continue;
+    else if (MOTIONS.includes(cmd)) read(pos[1]);
+    else if (SOUNDS.includes(cmd)) { if (!String(pos[0]).startsWith('+')) read(/^\d/.test(String(pos[0])) ? pos[0] : pos[1]); }
+    else if (cmd === 'sub') read(pos[0]);
+    else if (SHAPES.includes(cmd) && kw.at !== undefined) read(kw.at);
+  }
+  close();
+  return out;
+}
+
 /** Parse .reel source into { scene, objects, motions, sounds, subs, parts, warnings }. */
 export function parse(src) {
   let scene = null, part = null;
   const objects = [], motions = [], sounds = [], subs = [], ids = new Set(), parts = [], warnings = [];
   const alias = new Map(), owner = new Map(); // id as written -> id in the output; output id -> its part (null: shared)
   // Inside a part every time is local: shift it by the part's start and warn when it runs past the part's end.
+  const notes = [], whole = wholeReelParts(src);
+  // a part whose times were all written from the reel's start (phase 156) is read that way, with a note
   const local = (t, ln) => {
     if (!part) return t;
-    if (t > part.len + 1e-6 && !warnings.at(-1)?.startsWith(`line ${ln}:`)) warnings.push(`line ${ln}: ${t}s is after the end of part "${part.name}" (${part.len}s long)`);
+    if (whole.has(parts.length - 1)) {
+      if (!part.noted) part.noted = notes.push(`line ${part.ln}: part "${part.name}" starts at ${part.t0}s and its times were written from the reel's start (${whole.get(parts.length - 1)}); they are read that way. In a part, times start at 0`);
+      t = r6(t - part.t0);
+    }
+    if (t > part.len + 1e-6 && !warnings.at(-1)?.startsWith(`line ${ln}:`)) warnings.push(`line ${ln}: ${t}s is after the end of part "${part.name}" (${part.len}s long)${t >= part.t0 - 1e-6 && t <= part.t0 + part.len + 1e-6 ? `; times in a part start at 0 at the part's start, so did you mean ${r6(t - part.t0)}s?` : ''}`);
     return r6(t + part.t0);
   };
   // `part … in=fade|slide|wipe`: the part's own shapes come in over 0.4 s (wipe: a cover in the background colour slides away)
@@ -246,5 +287,5 @@ export function parse(src) {
     if (p !== parts.at(-1) || p.t0 + p.len < scene.dur - 1e-6) motions.push({ kind: 'hide', id, args: [`${r6(p.t0 + p.len)}s`], kw: {}, ln: p.ln, part: true });
   }
   for (const m of motions) if (!ids.has(m.id)) throw new Error(`line ${m.ln}: no object "${m.id}"${didYouMean(m.id, [...ids].filter((i) => !i.startsWith('_')))}${didYouMean(m.id, [...ids].filter((i) => !i.startsWith('_'))) ? ' Or' : ':'} write the shape first, e.g. rect ${/^[A-Za-z_][\w-]*$/.test(m.id) ? m.id : 'box'} 20,20 120x60${ids.size ? ` (ids so far: ${[...ids].filter((i) => !i.startsWith('_')).slice(0, 8).join(', ')})` : ''}`);
-  return { scene, objects, motions, sounds, subs, parts, warnings };
+  return { scene, objects, motions, sounds, subs, parts, warnings, notes };
 }

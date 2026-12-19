@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A part whose times were written from the reel's start is read that way, with a note; a part with one such time gets a hint (`did you mean 4.5s?`). Long v20 answers: 14 of 24 clean (was 10).
 
 ## 0.156.0 — 2026-12-19 (Long scenes on v20)
 - Eval: the six long briefs with the v20 guide: 17 of 24 compile, 10 clean (v13: 15 and 13).

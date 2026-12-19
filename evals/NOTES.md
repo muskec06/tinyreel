@@ -221,3 +221,4 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - The rest are one each: an unknown icon (`edit`, `zap`), `repeat=` with `swing=` on one line, texts covering texts (3, warnings), and Qwen answering nothing in 4 of 6 (it thinks to the cap, as before).
 - New motion in long answers: `repeat=` in 4, `swing=` in 1, no `follow` or `steps=`.
 - Next: a part time that is past the part and fits the part read as a whole-reel time is a clear slip, as fixable as `fade id 1s 0` (phase 156).
+- Phase 156: such parts are now read from the reel's start with a note (D-132). Rescored: Haiku v20 long 6 / 6 clean, all four models 17 valid / 14 clean (v13 15 / 13). Across saved answers: voice-late 18 → 14, motion-late 5 → 1, never-seen 25 → 21 (bench/WARNINGS.md).
