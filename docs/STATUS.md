@@ -158,7 +158,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-pendulum-clock](steps/phase-141/01-pendulum-clock.md) | done | 72221a7 |
-| [02-phase141-gate](steps/phase-141/02-phase141-gate.md) | done | HASH |
+| [02-phase141-gate](steps/phase-141/02-phase141-gate.md) | done | 870daa7 |
 
 ## Phase 142 — Steps that add up
 
@@ -177,7 +177,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-141/02-phase141-gate — done (HASH)
+### phase-141/02-phase141-gate — done (870daa7)
 - What exists: report docs/reports/2026-12-19-phase-141.md, 0.142.0, phase-142 step files (steps that add up; gate).
 - Next step will use: repeatKf and motionCss in src/compile.js, LANGUAGE `### repeat`, examples/pendulum-clock.reel. Left: none.
 
