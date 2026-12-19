@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.158.0 — 2026-12-19 (Tides)
 - New example `tides` (29 s): the Moon stretches the ocean into two bulges; a harbour on the turning Earth passes two high and two low tides a day.
 
 ## 0.157.0 — 2026-12-19 (Reel times in parts)
