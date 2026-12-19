@@ -161,7 +161,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-heartbeat](steps/phase-144/01-heartbeat.md) | done | 3d41454 |
-| [02-phase144-gate](steps/phase-144/02-phase144-gate.md) | done | HASH |
+| [02-phase144-gate](steps/phase-144/02-phase144-gate.md) | done | 368797d |
 
 ## Phase 145 — Along a path
 
@@ -180,7 +180,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-144/02-phase144-gate — done (HASH)
+### phase-144/02-phase144-gate — done (368797d)
 - What exists: report docs/reports/2026-12-19-phase-144.md, 0.145.0, phase-145 step files (`follow` along a path; gate).
 - Next step will use: motionCss, repeatKf and kf in src/compile.js, MOTIONS/EXAMPLE in src/parse.js, LANGUAGE motion section. Left: none.
 
