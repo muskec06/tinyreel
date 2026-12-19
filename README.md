@@ -150,9 +150,9 @@ What a model has to write for the same scene. The right column is the compiler's
 | seasons (27 s, `sub=words`) | 612 | 5,672 | 9.3× | 456.8 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
 | sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
-| tides (29 s, `sub=words`) | 704 | 7,205 | 10.2× | 500.6 KB |
+| tides (29 s, `sub=words`) | 699 | 7,205 | 10.3× | 500.6 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,576 | 7.5× | 290.7 KB |
-| **total** | **19,973** | **133,986** | **6.7×** | |
+| **total** | **19,968** | **133,986** | **6.7×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

@@ -636,3 +636,12 @@ test('a part whose times were written from the reel start is read that way, with
   const mixed = await compile(local.replace('move c 1s..4.5s', 'move c 1s..7.5s'), { voice: null });
   assert.ok(mixed.warnings.some((w) => /^line 7: 7.5s is after the end of part "b" \(5s long\); times in a part start at 0 at the part's start, so did you mean 4.5s\?/.test(w)));
 });
+
+test('a spin on a shape with children turns about the shape, so an orbit made with a pivot keeps its centre (phase 158)', async () => {
+  const { svg } = await compile('reel 320x180 2s\ncircle pivot 160,90 1 fill=#fff\ncircle planet 260,90 8 fill=#4ea3ff in=pivot\nspin pivot 0s..2s 360', { voice: null });
+  assert.match(svg, /transform-box:view-box;transform-origin:160px 90px;/);
+  const lone = await compile('reel 320x180 2s\ncircle sun 160,90 10\nspin sun 0s..2s 360', { voice: null });
+  assert.match(lone.svg, /transform-box:fill-box;transform-origin:center;/);
+  const cloud = await compile('reel 320x180 2s\nrect c 100,100 80x20\ncircle p 120,95 15 in=c\nscale c 0s..1s 0.5..1', { voice: null });
+  assert.match(cloud.svg, /transform-box:fill-box;transform-origin:center;/, 'a scale keeps the box');
+});

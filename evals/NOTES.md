@@ -222,3 +222,6 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - New motion in long answers: `repeat=` in 4, `swing=` in 1, no `follow` or `steps=`.
 - Next: a part time that is past the part and fits the part read as a whole-reel time is a clear slip, as fixable as `fade id 1s 0` (phase 156).
 - Phase 156: such parts are now read from the reel's start with a note (D-132). Rescored: Haiku v20 long 6 / 6 clean, all four models 17 valid / 14 clean (v13 15 / 13). Across saved answers: voice-late 18 → 14, motion-late 5 → 1, never-seen 25 → 21 (bench/WARNINGS.md).
+
+## Spin about the shape (phase 158)
+- 26 saved answers (35 lines) spin a shape that has `in=` children without origin=, nearly all an orbit: a small or invisible pivot (or the sun) with the planet `in=` it. The spin turned about the box of pivot and planet, so the sun wobbled and the planet left its ring. It now turns about the pivot (D-133); scores do not change (no warning was involved). Some answers also place the child at relative coordinates (`circle planet 120,0 in=orbit`); in= children use reel coordinates, so those stay wrong.

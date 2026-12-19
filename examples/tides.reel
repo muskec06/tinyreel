@@ -20,7 +20,7 @@ fade title 0s..0.5s
 fade a1,a2,a3,pull 4.6s..5.1s
 hide a1,a2,a3,pull 10s
 pulse ocean 10.2s..12.2s period=1 min=0.6
-spin earth 15.5s..21.5s -360 repeat=2 origin=220,190
+spin earth 15.5s..21.5s -360 repeat=2
 fade hk,tide 15.6s..16.1s
 words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.84s,26.39s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
 follow moon 15.5s..27.5s path=route

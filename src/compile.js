@@ -981,7 +981,7 @@ async function compileOnce(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
   const css = [], wraps = {}, shapeAnims = {}, drawIds = new Set(), drawNames = {}, follows = [];
-  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), typed = {}, counted = {}, colored = {};
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), parents = new Set(ast.objects.map((o) => o.kw.in).filter(Boolean)), typed = {}, counted = {}, colored = {};
   // several colors on one id and property become one animation, in time order (D-044)
   for (const m of ast.motions) if (m.kind === 'color') (colored[`${m.id}|${m.kw.prop === 'stroke' ? 'stroke' : 'fill'}`] ||= []).push(m);
   const chained = new Map();
@@ -1039,7 +1039,10 @@ async function compileOnce(src, opts = {}) {
     const r = motionCss(m, name, D, byId[m.id], byId);
     css.push(r.css);
     if (r.follow) follows.push({ name, d: r.follow, turn: r.turn, legs: r.legs });
-    if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin });
+    // a spin on a shape with children turns about the shape itself, not the box around it and its children (a harbour
+    // on the Earth's edge made it wobble, phase 158); a scale keeps the box: a cloud of a rect and circles grows as one
+    const own = !r.origin && m.kind === 'spin' && parents.has(m.id) && byId[m.id]?.kind !== 'text' ? centreOf(byId[m.id]) : null;
+    if (r.wrap) (wraps[m.id] ||= []).push({ name, origin: r.origin ?? (own ? `${+own[0].toFixed(2)},${+own[1].toFixed(2)}` : undefined) });
     else (shapeAnims[m.id] ||= []).push(name);
     if (r.draw) drawIds.add(m.id), (drawNames[m.id] ||= []).push(name);
   });

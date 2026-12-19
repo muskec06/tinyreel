@@ -219,7 +219,7 @@ scale bar 0s..0.8s 0..1 axis=x origin=180,90
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=Vc3BDoIwEIThe59iEq6m2VKscOjDLHUhjY2YLoc-PkE96Pn_MlNFCnxPzY2EXjGvsSNxtz7gtekuNZIdTJW0gxHoEgiBWiAsuZTYLZySu376zBVufBNHP8YPdz9NRhMXAYPUWrKjgqx1EFaJM6fHt58j_4Jb1tiw1bzmZzwPJjIH)
 
 ### spin
-`spin id 0s..2s 360 [origin=x,y]`, in degrees.
+`spin id 0s..2s 360 [origin=x,y]`, in degrees, about the shape's centre; its `in=` children turn with it, so a planet `in=` a small pivot circle orbits the pivot.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=0.3

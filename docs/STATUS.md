@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-158/01-turn-about-the-shape](steps/phase-158/01-turn-about-the-shape.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-158/02-phase158-gate](steps/phase-158/02-phase158-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157
 
 ## Phases
@@ -180,7 +180,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-turn-about-the-shape](steps/phase-158/01-turn-about-the-shape.md) | pending | |
+| [01-turn-about-the-shape](steps/phase-158/01-turn-about-the-shape.md) | done | HASH |
 | [02-phase158-gate](steps/phase-158/02-phase158-gate.md) | pending | |
 
 ## Tried and rejected
@@ -193,6 +193,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-158/01-turn-about-the-shape — done (HASH)
+- What exists: spin without origin= on a parent (not text) gets origin = centreOf(shape) (`parents` set in compileOnce; D-133); scale keeps the group box (water-cycle's cloud). Test; LANGUAGE.md spin line; tides.reel drops origin= (same SVG).
+- Counted: gallery 0 scenes change; saved answers 26 (35 lines), mostly pivot orbits; a Qwen planet answer now keeps its sun centred and the planet on its ring (looked at).
+- Next step will use: the gate. Left: none.
+
 ### phase-157/02-phase157-gate — done (384b7f9)
 - What exists: report docs/reports/2026-12-19-phase-157.md, 0.158.0, phase-158 step files (spin/scale about the shape's own centre when it has children; gate).
 - Next step will use: motionCss spin/scale, centreOf, wraps in src/compile.js; examples/tides.reel. Left: none.
@@ -201,7 +206,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: examples/tides.reel (29 s, 744 tokens, 5 voices): ocean ellipse turning with the Moon (`spin` + `follow` on one span), Earth `spin … repeat=2` with a harbour `in=earth`, `words` label at each quarter of the relative turn; gallery cell, bench row (704 vs 7,205, 10.2×), stills 35. Total 25 scenes 19,973 vs 133,986 (6.7×).
 - Learned: spinning a shape with a child at its edge needs `origin=` (the default centre is the group's box, so it wobbles). Possible fix: spin's default origin = the shape's own centre.
 - Next step will use: the gate. Left: none.
-
-### phase-156/02-phase156-gate — done (bdad15e)
-- What exists: report docs/reports/2026-12-19-phase-156.md, 0.157.0, phase-157 step files (tides example; gate).
-- Next step will use: examples/seasons.reel and orbits.reel as models, spin/follow/words, the gallery routine. Left: none.
