@@ -184,7 +184,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-estimate](steps/phase-167/01-voice-estimate.md) | done | 71b21b2 |
-| [02-phase167-gate](steps/phase-167/02-phase167-gate.md) | done | HASH |
+| [02-phase167-gate](steps/phase-167/02-phase167-gate.md) | done | 0d08ad9 |
 
 ## Phase 168 — Doppler
 
@@ -203,7 +203,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-167/02-phase167-gate — done (HASH)
+### phase-167/02-phase167-gate — done (0d08ad9)
 - What exists: report docs/reports/2026-12-19-phase-167.md, 0.168.0, phase-168 step files (Doppler example with a siren; gate).
 - Next step will use: notes/tone, move, scale+fade rings, the gallery routine. Left: none.
 
