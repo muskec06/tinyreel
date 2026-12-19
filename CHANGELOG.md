@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.174.0 — 2026-12-19 (Photosynthesis)
 - New example `photosynthesis` (26 s): light, carbon dioxide and water go into a leaf; sugar forms and oxygen leaves.
 
 ## 0.173.0 — 2026-12-19 (Agents edit doppler and dns)
