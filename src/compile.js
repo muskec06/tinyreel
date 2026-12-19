@@ -66,6 +66,24 @@ function relativeChildren(ast, S, warnings) {
   }
 }
 
+/** Positional words each motion reads after its time, and the flag words it takes (phase 161, D-135). */
+const READS = { move: [0, 'a span and from=/to='], fade: [1, 'a span and one level, e.g. 0..1'], scale: [1, 'a span and one size, e.g. 0..1'], spin: [1, 'a span and degrees'], color: [1, 'a span and a color'], pulse: [0, 'a span, period= and min='], draw: [0, 'a span'], show: [0, 'a time'], hide: [0, 'a time'], type: [0, 'a span and the word cursor'], count: [1, 'a span, a range and the word pop'], words: [1, 'times and "one,two,…"'] };
+const FLAGS = { count: ['pop'], type: ['cursor'] };
+
+/** A positional word that no motion reads is a warning: the line looks right and does nothing (phase 161). */
+function unreadWords(ast, warnings) {
+  const seen = new Set();
+  for (const m of ast.motions) {
+    const r = READS[m.kind];
+    if (!r || seen.has(m.ln)) continue;
+    const extra = m.args.slice(1 + r[0]).filter((w) => !(FLAGS[m.kind] ?? []).includes(w));
+    if (!extra.length) continue;
+    seen.add(m.ln);
+    const hint = m.kind === 'move' && extra.length === 1 && /^-?[\d.]+,-?[\d.]+$/.test(extra[0]) ? `: did you mean to=${extra[0]}?` : m.kind === 'type' ? ': the text goes on the text or code line, type reveals it' : '';
+    warnings.push(`line ${m.ln}: ${m.kind} reads ${r[1]}; ${extra.map((w) => `"${w}"`).join(' ')} ${extra.length > 1 ? 'are' : 'is'} not read${hint}`);
+  }
+}
+
 /**
  * Warn when a text or code block runs past the frame at its own place (where it rests unless a move sends it elsewhere);
  * a centred text that fits when anchored at that side is anchored there instead, with a note (D-040).
@@ -1029,6 +1047,7 @@ async function compileOnce(src, opts = {}) {
   }
   offFrame(ast, S, warnings, notes);
   relativeChildren(ast, S, warnings);
+  unreadWords(ast, warnings);
   const shown = showing(ast, chains);
   if (emptyPoster(ast, S, warnings, notes, shown)) neverSeen(ast, S, warnings, shown, chains);
   besideIcon(ast, S, notes, shown);

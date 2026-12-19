@@ -14,7 +14,7 @@ import { extractReel } from './eval.mjs';
 
 export const KINDS = [
   ['off-frame', /" runs (off|above|below) /], ['empty-poster', /nothing is visible at (the poster|any time)|has no shapes/], ['voice-overlap', /voice starts at .* while line/],
-  ['voice-late', /after the reel/], ['motion-late', /so it is cut off/], ['relative-child', /in= children use reel coordinates/], ['second-color', /a second color|still changing/], ['never-seen', /is never visible/], ['covers-text', /covers (text|code) "/], ['unknown-key', /unknown key \w+=|is not one of/], ['other', /./],
+  ['voice-late', /after the reel/], ['motion-late', /so it is cut off/], ['relative-child', /in= children use reel coordinates/], ['unread-word', /is not read|are not read/], ['second-color', /a second color|still changing/], ['never-seen', /is never visible/], ['covers-text', /covers (text|code) "/], ['unknown-key', /unknown key \w+=|is not one of/], ['other', /./],
 ];
 export const kindOf = (w) => KINDS.find(([, re]) => re.test(w))[0];
 

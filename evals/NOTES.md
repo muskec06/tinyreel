@@ -228,3 +228,6 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 
 ## Children written relative to the parent (phase 159)
 - 10 saved answers (20 children) placed `in=` children as offsets from the parent: labels at `100,30` in a button at 220,150, a toast's icon and texts, a car's wheels at `8,14`, a planet at `120,0` in a pivot. They now warn with the reel position they may mean (D-134; `relative-child` in bench/WARNINGS.md, 8 answers with today's scoring). Clean counts: v11 72 → 71, v13 74 → 73 (Gemini's login toast). bench/REPAIR.md stays the record of its run (74 then).
+
+## Words a line does not read (phase 161)
+- A positional word that no motion reads is now a warning (D-135). In saved answers: 6 lines in 2 answers (`type id 0.5s..2s print('Hello,')`: the text written on the type line, where it is not read); those answers already had other warnings, so no clean count changes. My own `move moon 1.5s..5s 0,84` in phase 160 was the case that showed it.

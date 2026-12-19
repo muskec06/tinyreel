@@ -181,7 +181,7 @@ A motion holds its first value before its span and its last after it (`fade id 1
 (move and scale default to `out`, the rest to `linear`).
 
 ### move
-Offset from the shape's place: `move id 0s..1s from=dx,dy to=dx,dy` (`to=0,0` by default).
+Offset from the shape's place: `move id 0s..1s from=dx,dy to=dx,dy` (`to=0,0` by default). A word a motion line does not read (`move id 0s..1s 30,0`) is a warning.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=0.4

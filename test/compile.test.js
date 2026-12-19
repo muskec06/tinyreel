@@ -604,7 +604,7 @@ test('several follows on one shape are one timeline of legs, with to=/from= and 
 });
 
 test('a motion that ends past the reel is a warning; a loop that runs to the end is not (phase 151)', async () => {
-  const r = await compile('reel 320x180 2s\ncircle a 10,10 5\nmove a 1s..3s 50,0\nspin a 0.5s..1s 30 repeat=9\ntext t 50,50 "a"\nwords t 1s,2.5s "a,b,c"', { voice: null });
+  const r = await compile('reel 320x180 2s\ncircle a 10,10 5\nmove a 1s..3s to=50,0\nspin a 0.5s..1s 30 repeat=9\ntext t 50,50 "a"\nwords t 1s,2.5s "a,b,c"', { voice: null });
   const w = r.warnings.filter((x) => /cut off/.test(x));
   assert.equal(w.length, 2);
   assert.match(w[0], /^line 3: move "a" ends at 3s, past the end of the 2s reel, so it is cut off; make the reel 3s or longer/);
@@ -627,13 +627,13 @@ test('follow keeps only the rows it needs: on a circle every moment stays within
 });
 
 test('a part whose times were written from the reel start is read that way, with a note; a mixed part warns with a hint (phase 156)', async () => {
-  const whole = 'reel 320x180 auto\npart 3s a\nrect r 0,0 10x10\npart 5s b\ncircle c 50,50 10\nfade c 3.5s..4s\nmove c 4s..7.5s 30,0\nsay 3.2s "Hi there."';
-  const local = 'reel 320x180 auto\npart 3s a\nrect r 0,0 10x10\npart 5s b\ncircle c 50,50 10\nfade c 0.5s..1s\nmove c 1s..4.5s 30,0\nsay 0.2s "Hi there."';
+  const whole = 'reel 320x180 auto\npart 3s a\nrect r 0,0 10x10\npart 5s b\ncircle c 50,50 10\nfade c 3.5s..4s\nmove c 4s..7.5s to=30,0\nsay 3.2s "Hi there."';
+  const local = 'reel 320x180 auto\npart 3s a\nrect r 0,0 10x10\npart 5s b\ncircle c 50,50 10\nfade c 0.5s..1s\nmove c 1s..4.5s to=30,0\nsay 0.2s "Hi there."';
   const a = await compile(whole, { voice: null }), b = await compile(local, { voice: null });
   assert.equal(unprefixed(a.svg), unprefixed(b.svg));
   assert.match(a.notes[0], /^line 4: part "b" starts at 3s and its times were written from the reel's start \(3.2s..7.5s\); they are read that way/);
   assert.deepEqual(a.warnings.filter((w) => !/no voice/.test(w)), []);
-  const mixed = await compile(local.replace('move c 1s..4.5s', 'move c 1s..7.5s'), { voice: null });
+  const mixed = await compile(local.replace('move c 1s..4.5s to', 'move c 1s..7.5s to'), { voice: null });
   assert.ok(mixed.warnings.some((w) => /^line 7: 7.5s is after the end of part "b" \(5s long\); times in a part start at 0 at the part's start, so did you mean 4.5s\?/.test(w)));
 });
 
@@ -652,4 +652,11 @@ test('an in= child written relative to its parent is a warning with the reel pos
   assert.match((await w('rect btn 220,150 200x60\ntext label 100,30 "Go" in=btn'))[0], /did you mean 320,180 \(100,30 from its top-left corner\)/);
   assert.deepEqual(await w('rect btn 220,150 200x60\ntext label 320,186 "Go" in=btn'), []);
   assert.deepEqual(await w('rect corner 10,10 60x30\ntext c 20,15 "x" in=corner'), []);
+});
+
+test('a word a motion line does not read is a warning, with to= for a move (phase 161)', async () => {
+  const w = async (l) => (await compile(`reel 320x180 2s\ncircle a 10,10 5\ntext t 50,50 "x"\n${l}`, { lint: true, voice: null })).warnings.filter((x) => /not read/.test(x));
+  assert.match((await w('move a 0s..1s 50,0'))[0], /^line 4: move reads a span and from=\/to=; "50,0" is not read: did you mean to=50,0\?/);
+  assert.match((await w("type t 0s..1s print('hi')"))[0], /type reveals it/);
+  assert.deepEqual(await w('type t 0s..1s cursor\nspin a 0s..1s 90\ntext n 90,50 "0"\ncount n 0s..1s 1..3 pop'), []);
 });
