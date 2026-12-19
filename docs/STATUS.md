@@ -179,7 +179,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-new-scenes](steps/phase-162/01-edit-new-scenes.md) | done | 0c386d8 |
-| [02-phase162-gate](steps/phase-162/02-phase162-gate.md) | done | HASH |
+| [02-phase162-gate](steps/phase-162/02-phase162-gate.md) | done | ae226cc |
 
 ## Phase 163 — Clean without a voice
 
@@ -198,7 +198,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-162/02-phase162-gate — done (HASH)
+### phase-162/02-phase162-gate — done (ae226cc)
 - What exists: report docs/reports/2026-12-19-phase-162.md, 0.163.0, phase-163 step files (eclipse and passwords clean with estimated voices, plus a check; gate).
 - Next step will use: examples/eclipse.reel, examples/passwords.reel, the gallery routine, test/ or scripts/check.sh. Left: none.
 
