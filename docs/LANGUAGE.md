@@ -345,6 +345,18 @@ spin rod 0.6s..1.2s 60 swing=4 ease=inout origin=160,20
 ![swing](https://muskec06.github.io/tinyreel/media/lang/swing.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=XY1LjsIwEAX3OcWTsh2stg0mLPow-TShhWUjd1Dm-CMxLBCr2lS910QyYqBfPxCiYVq5J_HnkPCotklj70KXtQhaXeAT_QR6wQeCba3ehfvLcYzTgF2X7caxm7XNWTDV6W0O8AFXzZn76zjP_gQt3OrS2UPLa5jMOXLJcIiE2nTVwv9nH45L5px3wZAItmtZ-QgZTVhLfW5f3R8)
 
+`steps=5` on a `move` or `spin` makes the change happen five times and add up, one step every `every=` (the span's
+length by default): a ticking hand or stairs climbed.
+
+```reel
+reel 320x180 4s bg=#0e1726 poster=3.6
+circle face 160,90 70 fill=none stroke=#94a3b8 width=3
+line hand 160,90 160,30 stroke=#f87171 width=3 cap=round
+spin hand 0.5s..0.65s 30 steps=6 every=0.5s origin=160,90
+```
+![steps](https://muskec06.github.io/tinyreel/media/lang/steps.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=PY1LDoQgEAX3nqITtxPSiIIu-jCIrZIhYMD53X7iGGf1FlWVl5kDqAbfskdoC4wL1cjSNBq2VHbOpISunM8uMMzWMUiNtwHBIMw-BIopMpQ9pztTPbRWjT28_LSvpKrgI8Nq43RFxyj863NvpJGXDs5ulNMjTlXZfDxDFF0RAoXuCvxK3gpp4CfnDx0QUvaLj3Q-VF8)
+
 ### Many shapes, one line: stagger
 Give several ids with commas; `stagger=` starts each next one that much later.
 

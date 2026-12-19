@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-142/01-steps](steps/phase-142/01-steps.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-142/02-phase142-gate](steps/phase-142/02-phase142-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141
 
 ## Phases
@@ -164,7 +164,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-steps](steps/phase-142/01-steps.md) | pending | |
+| [01-steps](steps/phase-142/01-steps.md) | done | HASH |
 | [02-phase142-gate](steps/phase-142/02-phase142-gate.md) | pending | |
 
 ## Tried and rejected
@@ -177,6 +177,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-142/01-steps — done (HASH)
+- What exists: `steps=n [every=T]` on move/spin: n changes that add up, cycle k at t0 + k·T (T ≥ span, default the span), holds between and after; stepKf in src/compile.js; scale/fade, every= alone, every < span and mixing with repeat=/swing= are errors naming the line. Test; LANGUAGE `### repeat` + `steps` still. D-123.
+- pendulum-clock: `spin sec 13.3s..13.45s 6 steps=7 every=1s` ticks with the pendulum (was a sweep); 1,023 tokens. Other scenes byte-identical; stills 29 match. Bench 15,347 vs 94,880 (6.2×).
+- Next step will use: phase-142/02 gate (0.143.0). Open: repeat/swing/steps are not in the guide (1,299 tokens); an eval could show whether models find them from LANGUAGE.md. Left: none.
+
 ### phase-141/02-phase141-gate — done (870daa7)
 - What exists: report docs/reports/2026-12-19-phase-141.md, 0.142.0, phase-142 step files (steps that add up; gate).
 - Next step will use: repeatKf and motionCss in src/compile.js, LANGUAGE `### repeat`, examples/pendulum-clock.reel. Left: none.
@@ -185,7 +190,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: examples/pendulum-clock.reel (21 s, 5 voice lines, `sub=words`): pendulum `spin … swing=19`, escape wheel (an 8-tooth poly) `spin … 45 repeat=12 ease=out` in step with the swings, ticks as `drums "h." bpm=60`, a second gear, hands. 1,019 tokens (`tinyreel tokens`), bench 984 vs 6,767 (6.9×). Gallery cell, bench row, stills (29); other scenes byte-identical.
 - Bench: nineteen scenes 15,343 vs 94,736 (6.2×). Open: a hand that ticks round (a turn in steps that add up) needs a line per step; the second hand sweeps instead. Repeat only fakes it on symmetric shapes.
 - Next step will use: phase-141/02 gate (0.142.0). Left: none.
-
-### phase-140/02-phase140-gate — done (9867b65)
-- What exists: report docs/reports/2026-12-19-phase-140.md, 0.141.0, phase-141 step files (pendulum-clock showcase; gate).
-- Next step will use: `swing=`/`repeat=` (LANGUAGE `### repeat`), `words` on cue, examples/sound-waves.reel as a model. Left: none.

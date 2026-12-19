@@ -340,6 +340,21 @@ function repeatKf(name, prop, t0, t1, v0, v1, n, D, ease, back = false) {
   return `@keyframes ${name}{${rows.join('')}}`;
 }
 
+/**
+ * `steps=n [every=T]`: the span's change happens n times and adds up, cycle k from t0 + k·T (T defaults to the span's
+ * length); `at(k)` is the value after k steps, held between steps and after the last (D-123).
+ */
+function stepKf(name, prop, t0, t1, T, n, at, D, ease) {
+  const L = t1 - t0, tf = ease && ease !== 'linear' ? `;animation-timing-function:${ease}` : '';
+  const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, rows = [`0%{${prop}:${at(0)}}`];
+  for (let k = 0; k < n; k++) {
+    rows.push(`${pct(t0 + k * T)}{${prop}:${at(k)}${tf}}`);
+    if (k === n - 1 || T > L) rows.push(`${pct(t0 + k * T + L)}{${prop}:${at(k + 1)}}`);
+  }
+  rows.push(`100%{${prop}:${at(n)}}`);
+  return `@keyframes ${name}{${rows.join('')}}`;
+}
+
 // Lenient forms models often write (phase-3/01 eval): one time = an instant change; one value = from 1 (normal) to it.
 const when = (s, ln) => (String(s).includes('..') ? span(s, ln) : ((t) => [t, t + 0.001])(num(s, ln, 'time')));
 const level = (s, ln) => (s === undefined ? [0, 1] : String(s).includes('..') ? span(s, ln) : [1, num(s, ln)]);
@@ -349,7 +364,20 @@ function motionCss(m, name, D, obj = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
   if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}"${didYouMean(kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
   const at = () => num(a[0], ln, 'time');
-  if (kw.repeat !== undefined && kw.swing !== undefined) throw new Error(`line ${ln}: use repeat= or swing=, not both (swing=4 goes there and back twice)`);
+  if ([kw.repeat, kw.swing, kw.steps].filter((v) => v !== undefined).length > 1) throw new Error(`line ${ln}: use one of repeat=, swing= or steps= (swing=4 goes there and back twice, steps=4 adds up four times)`);
+  if (kw.every !== undefined && kw.steps === undefined) throw new Error(`line ${ln}: every= goes with steps=, e.g. steps=5 every=1s`);
+  let ns = 1;
+  if (kw.steps !== undefined) {
+    ns = num(kw.steps, ln, 'steps');
+    if (!(ns >= 1 && ns <= 500 && ns === Math.floor(ns))) throw new Error(`line ${ln}: steps= is how many times the change happens and adds up, a whole number from 1 to 500, e.g. steps=5`);
+    if (m.kind !== 'move' && m.kind !== 'spin') throw new Error(`line ${ln}: steps= adds up a move or a spin; on a ${m.kind} use repeat= or swing=`);
+  }
+  // steps=n every=T: a move or spin whose change happens n times and adds up (D-123)
+  const sk = (nm, prop, t0, t1, at, d, e) => {
+    const L = t1 - t0, T = kw.every === undefined ? L : num(kw.every, ln, 'duration');
+    if (!(T >= L)) throw new Error(`line ${ln}: every= is the time from one step's start to the next, at least the span (${+L.toFixed(3)}s)`);
+    return stepKf(nm, prop, t0, t1, T, ns, at, d, e);
+  };
   const back = kw.swing !== undefined, key = back ? 'swing' : 'repeat', n = kw[key] === undefined ? 1 : num(kw[key], ln, key);
   if (!(n >= 1 && n <= 500 && n === Math.floor(n))) throw new Error(back ? `line ${ln}: swing= is how many times the span plays, there and back in turn, a whole number from 1 to 500, e.g. swing=4` : `line ${ln}: repeat= is how many times the span plays, a whole number from 1 to 500, e.g. repeat=3`);
   // one span, or the span n times back to back (repeat=, D-121), or there and back in turn (swing=, D-122)
@@ -357,6 +385,7 @@ function motionCss(m, name, D, obj = {}) {
   switch (m.kind) {
     case 'move': {
       const [t0, t1] = span(a[0], ln), [fx, fy] = pair(kw.from ?? '0,0', ln), [tx, ty] = pair(kw.to ?? '0,0', ln);
+      if (kw.steps !== undefined) return { wrap: true, css: sk(name, 'transform', t0, t1, (k) => `translate(${+(fx + k * (tx - fx)).toFixed(3)}px,${+(fy + k * (ty - fy)).toFixed(3)}px)`, D, ease) };
       return { wrap: true, css: rk(name, 'transform', [[t0, `translate(${fx}px,${fy}px)`], [t1, `translate(${tx}px,${ty}px)`]], D, ease) };
     }
     case 'fade': { const [t0, t1] = when(a[0], ln), [o0, o1] = level(a[1], ln); return { wrap: true, css: rk(name, 'opacity', [[t0, o0], [t1, o1]], D, ease) }; }
@@ -365,7 +394,7 @@ function motionCss(m, name, D, obj = {}) {
       const axis = kw.axis ?? obj.kw?._axis, f = (s) => (axis === 'x' ? `scale(${s},1)` : axis === 'y' ? `scale(1,${s})` : `scale(${s})`);
       return { wrap: true, origin: kw.origin ?? obj.kw?._origin, css: rk(name, 'transform', [[t0, f(s0)], [t1, f(s1)]], D, ease) };
     }
-    case 'spin': { const [t0, t1] = span(a[0], ln), deg = num(a[1] ?? 360, ln); return { wrap: true, origin: kw.origin, css: rk(name, 'transform', [[t0, 'rotate(0deg)'], [t1, `rotate(${deg}deg)`]], D, ease) }; }
+    case 'spin': { const [t0, t1] = span(a[0], ln), deg = num(a[1] ?? 360, ln); if (kw.steps !== undefined) return { wrap: true, origin: kw.origin, css: sk(name, 'transform', t0, t1, (k) => `rotate(${+(k * deg).toFixed(3)}deg)`, D, ease) }; return { wrap: true, origin: kw.origin, css: rk(name, 'transform', [[t0, 'rotate(0deg)'], [t1, `rotate(${deg}deg)`]], D, ease) }; }
     case 'color': {
       const t = String(a[0]).includes('..') ? span(a[0], ln) : [at(), at() + 0.2];
       const prop = kw.prop === 'stroke' ? 'stroke' : 'fill', own = obj.kw && obj.kw[prop];

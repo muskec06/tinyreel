@@ -543,7 +543,20 @@ test('swing=n plays a span there and back in turn and holds where the last cycle
   assert.match(svg, /\{0%\{transform:rotate\(0deg\)\}25\.000%\{transform:rotate\(0deg\);animation-timing-function:[^}]+\}37\.500%\{transform:rotate\(30deg\);animation-timing-function:[^}]+\}50\.000%\{transform:rotate\(0deg\);animation-timing-function:[^}]+\}62\.500%\{transform:rotate\(30deg\)\}100%\{transform:rotate\(30deg\)\}\}/);
   const even = (await compileRaw('reel 320x180 4s\ncircle d 100,40 5\nfade d 1s..2s 0..1 swing=2', { voice: null })).svg;
   assert.match(even, /75\.000%\{opacity:0\}100%\{opacity:0\}\}/);
-  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=6,0 swing=2 repeat=2', { voice: null }), /^Error: line 3: use repeat= or swing=, not both/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=6,0 swing=2 repeat=2', { voice: null }), /^Error: line 3: use one of repeat=, swing= or steps=/);
   await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=6,0 swing=1.5', { voice: null }), /^Error: line 3: swing= is how many times/);
   await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nfade d 0s..1s\nhide d 3s\nfade d 1s..2s 1..0.3 swing=2', { voice: null }), /swing= on a fade needs it to be the only fade/);
+});
+
+test('steps=n every=T adds a move or spin up n times, one step every T, and holds the total (phase 142)', async () => {
+  const { svg, warnings } = await compileRaw('reel 320x180 4s\nline h 160,90 160,30\nspin h 1s..1.2s 6 steps=3 every=1s origin=160,90', { voice: null });
+  assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []);
+  assert.match(svg, /\{0%\{transform:rotate\(0deg\)\}25\.000%\{transform:rotate\(0deg\)\}30\.000%\{transform:rotate\(6deg\)\}50\.000%\{transform:rotate\(6deg\)\}55\.000%\{transform:rotate\(12deg\)\}75\.000%\{transform:rotate\(12deg\)\}80\.000%\{transform:rotate\(18deg\)\}100%\{transform:rotate\(18deg\)\}\}/);
+  const back = (await compileRaw('reel 320x180 4s\nrect s 0,100 20x20\nmove s 0s..1s to=20,-10 steps=3', { voice: null })).svg;
+  assert.match(back, /25\.000%\{transform:translate\(20px,-10px\)[^}]*\}50\.000%\{transform:translate\(40px,-20px\)[^}]*\}75\.000%\{transform:translate\(60px,-30px\)\}100%\{transform:translate\(60px,-30px\)\}/);
+  const bad = (line) => compileRaw(`reel 320x180 4s\nrect s 0,100 20x20\n${line}`, { voice: null });
+  await assert.rejects(bad('fade s 0s..1s steps=2'), /^Error: line 3: steps= adds up a move or a spin; on a fade use repeat= or swing=/);
+  await assert.rejects(bad('move s 0s..1s to=5,0 steps=2 every=0.5s'), /^Error: line 3: every= is the time from one step's start to the next, at least the span \(1s\)/);
+  await assert.rejects(bad('move s 0s..1s to=5,0 every=2s'), /^Error: line 3: every= goes with steps=/);
+  await assert.rejects(bad('move s 0s..1s to=5,0 steps=2 repeat=2'), /^Error: line 3: use one of repeat=, swing= or steps=/);
 });

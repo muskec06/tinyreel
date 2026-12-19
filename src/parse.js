@@ -12,7 +12,7 @@ export const COMMANDS = ['reel', 'part', ...SHAPES, ...MOTIONS, ...SOUNDS, 'sub'
 /** Keys whose value is one of a few words: another value is a lint warning (the drawing falls back to the default). */
 export const VALUES = { anchor: ['start', 'middle', 'end'], cap: ['butt', 'round', 'square'], join: ['miter', 'round', 'bevel'], sub: ['dark', 'light', 'words'] };
 /** Every key= the compiler reads; others (except the scene's languages) are a lint warning. */
-export const KEYS = ['anchor', 'at', 'audio', 'axis', 'bg', 'bpm', 'cap', 'cursor', 'dash', 'ease', 'fill', 'fit', 'font', 'from', 'in', 'join', 'labels', 'lang', 'langs', 'lh', 'loop', 'min', 'nosub', 'op', 'origin', 'period', 'pop', 'poster', 'prop', 'r', 'rate', 'repeat', 'size', 'stagger', 'step', 'stroke', 'sub', 'swing', 'title', 'to', 'trend', 'values', 'voice', 'vol', 'wave', 'weight', 'width'];
+export const KEYS = ['anchor', 'at', 'audio', 'axis', 'bg', 'bpm', 'cap', 'cursor', 'dash', 'ease', 'every', 'fill', 'fit', 'font', 'from', 'in', 'join', 'labels', 'lang', 'langs', 'lh', 'loop', 'min', 'nosub', 'op', 'origin', 'period', 'pop', 'poster', 'prop', 'r', 'rate', 'repeat', 'size', 'stagger', 'step', 'steps', 'stroke', 'sub', 'swing', 'title', 'to', 'trend', 'values', 'voice', 'vol', 'wave', 'weight', 'width'];
 /** One line that compiles, per command: error messages show it as the expected form. */
 export const EXAMPLE = {
   rect: 'rect box 20,20 120x60 fill=#38bdf8', circle: 'circle dot 160,90 20 fill=#f43f5e', ellipse: 'ellipse e 160,90 60,30',

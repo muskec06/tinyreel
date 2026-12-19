@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `steps=n every=1s` on a `move` or `spin`: the change happens n times and adds up, one step every `every=` (a ticking hand, stairs). pendulum-clock's second hand now ticks in step with the pendulum.
 
 ## 0.142.0 — 2026-12-19 (The pendulum clock)
 - New example `pendulum-clock` (21 s): a pendulum swings (`swing=`), the escape wheel steps a tooth a tick (`repeat=`), the ticks are one `drums` line and gears turn the hands.

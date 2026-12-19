@@ -255,13 +255,13 @@
  {
   "name": "pendulum-clock",
   "title": "The pendulum clock: a pendulum swings in equal times, each swing lets the escape wheel turn one tooth with a tick, gears pass it on to the hands.",
-  "bytes": 366183,
-  "visualBytes": 18045,
+  "bytes": 366565,
+  "visualBytes": 18427,
   "audioBytes": 332864,
   "runtimeBytes": 14636,
   "tracks": 8,
   "duration": 21,
-  "sourceBytes": 2376
+  "sourceBytes": 2381
  },
  {
   "name": "pythagoras",
