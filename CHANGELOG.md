@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.176.0 — 2026-12-19 (Agents edit photosynthesis and supply-demand)
 - Edit eval: two cases on photosynthesis and supply-demand (a third CO2 molecule, demand falling to $4); 7 of 8 land, 106 of 120 overall.
 
 ## 0.175.0 — 2026-12-19 (Supply and demand)
