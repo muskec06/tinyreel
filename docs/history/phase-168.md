@@ -6,3 +6,7 @@
 - Decision: the move needs `ease=linear` (the default eased move put the car ahead of its own rings).
 - Open: the rings are 30 of the 65 lines; a way to send out rings from a moving shape (or a pitch glide) is missing from the language.
 - Left: none.
+
+### phase-168/02-phase168-gate — done (5ae5b60)
+- What exists: report docs/reports/2026-12-19-phase-168.md, 0.169.0, phase-169 step files (DNS lookup example; gate).
+- Next step will use: type, move/follow, the gallery routine. Left: none.

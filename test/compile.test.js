@@ -665,3 +665,17 @@ test('a word a motion line does not read is a warning, with to= for a move (phas
   assert.match((await w("type t 0s..1s print('hi')"))[0], /type reveals it/);
   assert.deepEqual(await w('type t 0s..1s cursor\nspin a 0s..1s 90\ntext n 90,50 "0"\ncount n 0s..1s 1..3 pop'), []);
 });
+
+test('a move written as places after the moves before it is read as a step (note); steps and overlapping moves stay as they are (D-138)', async () => {
+  const r = await compile('reel 320x180 4s\ncircle d 40,40 5\nmove d 1s..2s to=100,0\nmove d 2s..3s from=100,0 to=100,80\nmove d 3s..3.5s from=100,80', { voice: null });
+  assert.deepEqual(r.notes, [
+    'line 4: moves on "d" add up and it is already at 100,0, so from=100,0 to=100,80 is read as places: a step of to=0,80',
+    'line 5: moves on "d" add up and it is already at 100,80, so from=100,80 to=0,0 is read as places: a step of to=-100,-80',
+  ]);
+  assert.match(r.svg, /translate\(0px,80px\)/);
+  assert.match(r.svg, /translate\(-100px,-80px\)/);
+  const steps = await compile('reel 320x180 4s\ncircle d 40,40 5\nmove d 1s..2s to=100,0\nmove d 2s..3s to=0,80', { voice: null });
+  assert.deepEqual(steps.notes, []);
+  const both = await compile('reel 320x180 4s\ncircle d 40,40 5\nmove d 1s..3s to=100,0\nmove d 2s..3s from=100,0 to=0,0', { voice: null });
+  assert.deepEqual(both.notes, []);
+});

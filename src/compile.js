@@ -1032,6 +1032,41 @@ export async function compile(src, opts = {}) {
   return r2;
 }
 
+
+/**
+ * Moves on one id add up (each holds its end). A later move whose from= is exactly where the moves before left the
+ * shape (not 0,0), and that starts after they end, was written as places, not steps: read it as the step it means
+ * and say so (D-138). Moves with repeat=, swing= or steps= are left alone.
+ */
+function moveChains(ast, notes) {
+  const ofId = {}, r = (x) => +x.toFixed(3);
+  for (const m of ast.motions) if (m.kind === 'move' && m.kw.repeat === undefined && m.kw.swing === undefined && m.kw.steps === undefined) (ofId[m.id] ||= []).push(m);
+  for (const list of Object.values(ofId)) {
+    if (list.length < 2) continue;
+    let acc = [0, 0], end = -Infinity;
+    try {
+      const at = list.map((m) => [m, ...String(m.args[0]).split('..').map((x) => num(x, m.ln, 'time'))]).sort((p, q) => p[1] - q[1] || p[0].ln - q[0].ln);
+      for (const [m, t0, t1] of at) {
+        const to = pair(m.kw.to ?? '0,0', m.ln);
+        if (m.kw.from !== undefined && (acc[0] || acc[1]) && t0 >= end - 1e-6) {
+          const from = pair(m.kw.from, m.ln);
+          if (Math.abs(from[0] - acc[0]) < 1e-6 && Math.abs(from[1] - acc[1]) < 1e-6) {
+            const step = `${r(to[0] - acc[0])},${r(to[1] - acc[1])}`;
+            notes.push(`line ${m.ln}: moves on "${m.id}" add up and it is already at ${r(acc[0])},${r(acc[1])}, so from=${m.kw.from} to=${m.kw.to ?? '0,0'} is read as places: a step of to=${step}`);
+            m.kw.from = '0,0';
+            m.kw.to = step;
+            to[0] -= acc[0];
+            to[1] -= acc[1];
+          }
+        }
+        acc = [acc[0] + to[0], acc[1] + to[1]];
+        end = Math.max(end, t1 ?? t0);
+      }
+    } catch {
+      // a bad time or pair is reported where the move is compiled
+    }
+  }
+}
 async function compileOnce(src, opts = {}) {
   const ast = parse(src), { scene: S } = ast, D = S.dur, warnings = [...ast.warnings];
   localize(ast, opts.lang ?? S.lang, opts.voiceFor);
@@ -1045,6 +1080,7 @@ async function compileOnce(src, opts = {}) {
     list.forEach((m, i) => chained.set(m, i === 0 ? segs : null));
   }
   const notes = [...(ast.notes ?? [])];
+  moveChains(ast, notes);
   // fade, show and hide lines on one id are one opacity timeline (D-048); op=0 on the shape means "hidden until the
   // first of them" (or until a pulse), not a factor that keeps it hidden for the whole reel (D-047)
   const chains = opacityChains(ast, warnings);
