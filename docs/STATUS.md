@@ -178,7 +178,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-skipped-words](steps/phase-161/01-skipped-words.md) | done | e5f0aad |
-| [02-phase161-gate](steps/phase-161/02-phase161-gate.md) | done | HASH |
+| [02-phase161-gate](steps/phase-161/02-phase161-gate.md) | done | d0b3cdc |
 
 ## Phase 162 — Agents edit the new scenes
 
@@ -197,7 +197,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-161/02-phase161-gate — done (HASH)
+### phase-161/02-phase161-gate — done (d0b3cdc)
 - What exists: report docs/reports/2026-12-19-phase-161.md, 0.162.0, phase-162 step files (edit cases on orbits, seasons, tides, eclipse; live; gate).
 - Next step will use: tools/edit-eval.mjs (--self, --live, --write), evals/edits.jsonl, evals/edit-bases/, tools/edits-page.mjs. Left: none.
 
