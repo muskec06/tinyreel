@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-167/02-phase167-gate](steps/phase-167/02-phase167-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166
+**Next step:** [phase-168/01-doppler](steps/phase-168/01-doppler.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167
 
 ## Phases
 
@@ -176,21 +176,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 164 | Refraction | 2 | done |
 | 165 | The lever | 2 | done |
 | 166 | Agents edit refraction and lever | 2 | done |
-| 167 | A closer voice estimate | 2 | active |
-
-## Phase 166 — Agents edit refraction and lever
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-edit-new-scenes](steps/phase-166/01-edit-new-scenes.md) | done | 7c0af4d |
-| [02-phase166-gate](steps/phase-166/02-phase166-gate.md) | done | 9ef5513 |
+| 167 | A closer voice estimate | 2 | done |
+| 168 | Doppler | 2 | active |
 
 ## Phase 167 — A closer voice estimate
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-voice-estimate](steps/phase-167/01-voice-estimate.md) | done | 71b21b2 |
-| [02-phase167-gate](steps/phase-167/02-phase167-gate.md) | pending | |
+| [02-phase167-gate](steps/phase-167/02-phase167-gate.md) | done | HASH |
+
+## Phase 168 — Doppler
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-doppler](steps/phase-168/01-doppler.md) | pending | |
+| [02-phase168-gate](steps/phase-168/02-phase168-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -201,6 +202,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - The prompt's tables as lists (64 tokens shorter): v14 71 of 80 clean against 72–74, answers longer (D-067).
 
 ## Handoff notes (last 3)
+
+### phase-167/02-phase167-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-167.md, 0.168.0, phase-168 step files (Doppler example with a siren; gate).
+- Next step will use: notes/tone, move, scale+fade rings, the gallery routine. Left: none.
 
 ### phase-167/01-voice-estimate — done (71b21b2)
 - What exists: estimateSpeech (src/compile.js) = 0.18 + 0.057/word + 0.059/letter + 0.25/pause + 0.13/stop (D-137); tools/voice-estimate.mjs [--check] reads the Piper tracks of docs/gallery: mean error 0.499 → 0.249 s, most short −1.01 → −0.66 s.
@@ -213,11 +218,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-166/02-phase166-gate — done (9ef5513)
 - What exists: report docs/reports/2026-12-19-phase-166.md, 0.167.0, phase-167 step files (voice estimate against Piper; gate).
 - Next step will use: estimateSpeech in src/compile.js, the Piper voice, tools/eval.mjs and edit-eval.mjs --write. Left: none.
-
-### phase-166/01-edit-new-scenes — done (7c0af4d)
-- What exists: edit cases refraction-glass and lever-three-metres (bases in evals/edit-bases/), live answers from four models ($0.11): 3/4 each; all answers 91 of 104, median 3 out / 3 in. bench/EDIT.md, docs/EDITS.md, README and show-hn numbers updated; notes in evals/EDIT-NOTES.md.
-- Next step will use: the 166/02 gate (report, 0.167.0, plan phase 167).
-- Run: node tools/edit-eval.mjs --self · node tools/readme-numbers.mjs --check
-- Decision: the label check takes any text id that reads "glass" (Haiku renamed lwater → lglass, a fair edit).
-- Open: refraction's last voice sits 4.6 s past the reel by the estimate (5 s grace), so small edits there warn without Piper.
-- Left: none.

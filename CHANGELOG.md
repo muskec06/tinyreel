@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.168.0 — 2026-12-19 (A closer voice estimate)
 - Closer voice estimate without a voice engine: words, letters and pauses instead of 0.36 s a word; mean error against Piper 0.50 → 0.25 s (`tools/voice-estimate.mjs`). Saved answers rescored.
 
 ## 0.167.0 — 2026-12-19 (Agents edit refraction and lever)
