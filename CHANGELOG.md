@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `follow … to=40%`: a leg of a path; several `follow` lines on one shape now make one trip that waits between legs (they used to add up). delivery-route's van stops at each house.
 
 ## 0.147.0 — 2026-12-19 (Facing the way)
 - New example `delivery-route` (17 s): a van drives a small map with one `follow … turn` line; the stops light up and a parcel counter rolls on the voice.

@@ -588,3 +588,17 @@ test('follow … turn faces the shape along the path: straight 0°, a quarter ar
   assert.ok(sw.includes(0) && Math.abs(sw.at(-1)) === 180);
   await assert.rejects(compileRaw('reel 320x180 2s\npath road "M0 0 h9"\ncircle b 0,0 5\nfollow b 0s..1s path=road spin', { voice: null }), /^Error: line 4: follow takes a span, path= and optionally the word turn/);
 });
+
+test('several follows on one shape are one timeline of legs, with to=/from= and holds between them (phase 147)', async () => {
+  const { svg, warnings } = await compileRaw('reel 320x180 4s\npath road "M0 0 h100"\ncircle b 0,0 5\nfollow b 0s..1s path=road to=40%\nfollow b 2s..3s path=road', { voice: null });
+  assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []);
+  assert.equal((svg.match(/@keyframes/g) || []).length, 1 + (svg.match(/@keyframes [^{]*\{0%\{opacity/g) || []).length);
+  const kf = [...svg.matchAll(/([\d.]+)%\{transform:translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g)].map((m) => [+m[1], +m[2]]);
+  assert.ok(kf.some(([p, x]) => p === 25 && x === 40), 'reaches 40% at 1 s');
+  assert.ok(kf.every(([p, x]) => !(p > 25 && p < 50) || x === 40), 'holds between the legs');
+  assert.deepEqual(kf.at(-1), [100, 100]);
+  const bad = (l) => compileRaw(`reel 320x180 4s\npath road "M0 0 h100"\ncircle b 0,0 5\n${l}`, { voice: null });
+  await assert.rejects(bad('follow b 0s..2s path=road to=50%\nfollow b 1s..3s path=road'), /^Error: line 5: this follow starts at 1s while line 4 still moves "b" until 2s/);
+  await assert.rejects(bad('follow b 0s..1s path=road to=150%'), /^Error: line 4: to= is how far along the path, from 0% to 100%/);
+  await assert.rejects(bad('follow b 0s..1s path=road to=50% repeat=2'), /^Error: line 4: repeat= and swing= on follow need it to be the only follow/);
+});

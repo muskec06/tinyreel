@@ -1,5 +1,5 @@
-# The delivery route: a van leaves the depot, follows the road round its corners and drops a parcel at each stop.
-reel 640x360 17s bg=#0e1a2e poster=11 sub=words
+# The delivery route: a van leaves the depot, follows the road round its corners and stops to drop a parcel at each house.
+reel 640x360 19.5s bg=#0e1a2e poster=12 sub=words
 
 text title 320,34 "The delivery route" size=22 weight=700 fill=#e8eef7
 text stage 320,62 "depot" size=17 weight=600 fill=#82aaff
@@ -20,20 +20,23 @@ text nl 585,204 "parcels" size=12 fill=#c8d1de
 poly van "-16,-9 8,-9 16,-3 16,9 -16,9" fill=#38bdf8
 
 fade title,stage 0s..0.5s
-words stage 4.7s,8.2s,10.3s,12.8s,14.6s "depot,route,bakery,school,library,done"
-follow van 4.6s..15.6s path=road turn
-color a 8.2s #8a97ab>#ffd166 prop=stroke
-color b 10.3s #8a97ab>#ffd166 prop=stroke
-color c 12.8s #8a97ab>#ffd166 prop=stroke
-words n 8.2s,10.3s,12.8s "0,1,2,3"
-sfx 8.2s pop
-sfx 10.3s pop
-sfx 12.8s pop
-sfx 14.6s success
+words stage 4.7s,7.7s,11.5s,14.1s,16.7s "depot,route,bakery,school,library,done"
+follow van 4.6s..7.6s path=road to=33% turn ease=inout
+follow van 9.8s..11.4s path=road to=57% turn ease=inout
+follow van 12.6s..14s path=road to=79% turn ease=inout
+follow van 15.2s..16.6s path=road turn ease=inout
+color a 7.8s #8a97ab>#ffd166 prop=stroke
+color b 11.5s #8a97ab>#ffd166 prop=stroke
+color c 14.1s #8a97ab>#ffd166 prop=stroke
+words n 7.8s,11.5s,14.1s "0,1,2,3"
+sfx 7.8s pop
+sfx 11.5s pop
+sfx 14.1s pop
+sfx 16.7s success
 
 say 0.5s "Every morning, the van leaves the depot with three parcels."
 say +0.3s "It follows the road, turning at every corner."
 say 7.7s "First stop, the bakery."
-say 10s "Then the school."
-say 12.6s "And the library."
-say 14.6s "Three parcels delivered before lunch."
+say 11.5s "Then the school."
+say 14.1s "And the library."
+say 16.7s "Three parcels delivered before lunch."

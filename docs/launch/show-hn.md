@@ -8,7 +8,7 @@ I wanted AI-made explainer videos that live in git like code: one file, readable
 
 tinyreel is a small scene language. A model writes lines like `move board 0s..0.9s from=0,70` and `say 0.4s "Hello."`; the compiler emits one SVG with CSS keyframes on a single timeline, subtitles timed to the real voice, and the sound itself as text: `<cosine>` lines of MDCT coefficients quantised to digits −9…9. A 14 KB player inside the file plays it in any browser, and a renderer makes frame-exact MP4s.
 
-Numbers (from `npm run bench`, o200k_base): 21 hand-written scenes take 16,914 tokens of .reel versus 108,818 tokens of the equivalent SVG + CSS for picture and motion alone, 6.4× fewer. The language guide is about 1,300 tokens.
+Numbers (from `npm run bench`, o200k_base): 21 hand-written scenes take 16,991 tokens of .reel versus 108,892 tokens of the equivalent SVG + CSS for picture and motion alone, 6.4× fewer. The language guide is about 1,300 tokens.
 
 Models: eight models each wrote 20 scenes from one-line briefs, given only that guide; 155 of 160 answers compile. The four I rerun on every prompt change give 74 of 80 answers with no warning at all. Sent back once with the compiler's messages, 11 of 11 failed or warned answers then compile and 9 have no warning; so write, check, fix once gives 78 of 80 clean answers. Agents edit a scene like code: in 56 of 56 requested changes the edit landed, with a median diff of 2 lines out and 2 in. A counter or a countdown is one line: `count n 0.4s..3.4s 3..1 pop`.
 

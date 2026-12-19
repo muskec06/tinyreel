@@ -342,6 +342,8 @@ follow car 0.2s..3.2s path=road turn ease=inout
 ```
 ![follow-turn](https://muskec06.github.io/tinyreel/media/lang/follow-turn.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=JY6xjsMgGIP3PIWVrC36f6AhHZhuvqlPQBvSRkUQAVHv3r5KstjWZ1ly9j5ASfrjgaAL7k_bkWcjeyypVJ8ti75ZXH0hJzei_VUE1oQflke4EjSBzW432R9U0da0KDWnt7edUpovF3zmsb4sE6Y5BBtT9Hi4xea0xrFZUvjHw2W0Z9answHTrv2JtmiwYdMe204N93EamimFkD77jIQsQighC7bDdj9c1xzhXfF2jmmtzRc)
+`to=40%` stops it part of the way; the next `follow` on that shape goes on from there (`from=` to choose), and it
+waits in between: one line per leg of a trip.
 
 ### repeat
 `repeat=3` on `move`, `fade`, `scale` or `spin` plays the span that many times back to back, each from its start; after
