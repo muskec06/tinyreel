@@ -166,7 +166,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-projectile](steps/phase-149/01-projectile.md) | done | fd0f9ab |
-| [02-phase149-gate](steps/phase-149/02-phase149-gate.md) | done | HASH |
+| [02-phase149-gate](steps/phase-149/02-phase149-gate.md) | done | a147455 |
 
 ## Phase 150 — Agents edit motion
 
@@ -185,7 +185,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-149/02-phase149-gate — done (HASH)
+### phase-149/02-phase149-gate — done (a147455)
 - What exists: report docs/reports/2026-12-19-phase-149.md, 0.150.0, phase-150 step files (edit-eval cases on repeat/swing/follow, live; gate).
 - Next step will use: tools/edit-eval.mjs (--self, --live, --write), evals/edits.jsonl, evals/edit-bases/, evals/EDIT-NOTES.md. Left: none.
 
