@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.150.0 — 2026-12-19 (Throw and catch)
 - New example `projectile` (19.5 s): one throw at 30°, 60° and 45° on real parabolas; the ball and its arrow follow each arc with `follow … turn`.
 
 ## 0.149.0 — 2026-12-19 (Follow in the guide)

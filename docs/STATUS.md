@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-149/02-phase149-gate](steps/phase-149/02-phase149-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148
+**Next step:** [phase-150/01-edit-motion](steps/phase-150/01-edit-motion.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149
 
 ## Phases
 
@@ -158,21 +158,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 146 | Facing the way | 3 | done |
 | 147 | Stops along the way | 2 | done |
 | 148 | Follow in the guide | 2 | done |
-| 149 | Throw and catch | 2 | active |
-
-## Phase 148 — Follow in the guide
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-follow-in-guide](steps/phase-148/01-follow-in-guide.md) | done | 3261188 |
-| [02-phase148-gate](steps/phase-148/02-phase148-gate.md) | done | d2185b5 |
+| 149 | Throw and catch | 2 | done |
+| 150 | Agents edit motion | 2 | active |
 
 ## Phase 149 — Throw and catch
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-projectile](steps/phase-149/01-projectile.md) | done | fd0f9ab |
-| [02-phase149-gate](steps/phase-149/02-phase149-gate.md) | pending | |
+| [02-phase149-gate](steps/phase-149/02-phase149-gate.md) | done | HASH |
+
+## Phase 150 — Agents edit motion
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-edit-motion](steps/phase-150/01-edit-motion.md) | pending | |
+| [02-phase150-gate](steps/phase-150/02-phase150-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -184,6 +185,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-149/02-phase149-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-149.md, 0.150.0, phase-150 step files (edit-eval cases on repeat/swing/follow, live; gate).
+- Next step will use: tools/edit-eval.mjs (--self, --live, --write), evals/edits.jsonl, evals/edit-bases/, evals/EDIT-NOTES.md. Left: none.
+
 ### phase-149/01-projectile — done (fd0f9ab)
 - What exists: examples/projectile.reel (19.5 s, 5 voice lines, `sub=words`): three quadratic parabolas for one speed (30°/60° land at 381 px, 45° at 440 px), drawn with `draw` while the ball follows each (three `follow … turn` legs on three paths, one timeline), an arrow `in=ball` turning with it, a gravity arrow, marks and a label that changes with `words`. 784 tokens; bench 745 vs 5,405 (7.3×). Gallery cell, bench row, stills (32); others byte-identical.
 - Bench: 22 scenes 17,736 vs 114,297 (6.4×). Open: between legs the ball jumps back to the hand (fine here); a ball that stays hidden between throws needs a fade chain.
@@ -192,8 +197,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-148/02-phase148-gate — done (d2185b5)
 - What exists: report docs/reports/2026-12-19-phase-148.md, 0.149.0, phase-149 step files (projectile showcase; gate).
 - Next step will use: `follow` (LANGUAGE `### follow`), `words` on cue, examples/delivery-route.reel as a model. Left: none.
-
-### phase-148/01-follow-in-guide — done (3261188)
-- What exists: guide v20 (1,299 tokens) with a `follow id 0s..2s path=road turn to=40%` row, paid for by wording trims; test asserts it. Two path briefs (throw, road) in evals/prompts-turns.jsonl. D-128.
-- Eval: v20 74/80 clean (v19 70) → kept; v19b skipped (could not change the result). Turns: 8/8 path answers use follow, 7 clean. Spend $0.48, total $18.84. bench/EVAL.md, warning counts, README numbers, evals/NOTES.md updated.
-- Next step will use: phase-148/02 gate (0.149.0). Left: none.
