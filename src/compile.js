@@ -417,35 +417,66 @@ function followKf(name, segs, obj, D, n, back) {
     return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
   };
   let last = null; // the previous angle, so each one is the turn nearest to it (never the long way round)
+  // a position (and angle with turn) as numbers: [dx, dy, deg]; rows are written from these
   const at = (g, s, rev = false) => {
-    const d = Math.max(0, Math.min(1, s)) * g.L, [x, y] = pos(g, d), tr = `translate(${r(x - c[0])}px,${r(y - c[1])}px)`;
-    if (!turn) return tr;
+    const d = Math.max(0, Math.min(1, s)) * g.L, [x, y] = pos(g, d), v = [x - c[0], y - c[1], 0];
+    if (!turn) return v;
     const h = Math.min(3, g.L / 4), [ax, ay] = pos(g, d - h), [bx, by] = pos(g, d + h); // direction over about 6 px: smooth at corners
     let deg = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI + (rev ? 180 : 0);
     if (last !== null) deg += 360 * Math.round((last - deg) / 360);
     last = deg;
-    return `${tr} rotate(${r(deg)}deg)`;
+    v[2] = deg;
+    return v;
   };
-  const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, eps = Math.max(0.001, D / 50000);
-  const g0 = legs[0], rows = [`0%{transform:${at(g0, g0.f0 > g0.f1 ? g0.f0 : g0.f0, g0.f1 < g0.f0)}}`];
+  const fmt = (v) => `translate(${r(v[0])}px,${r(v[1])}px)${turn ? ` rotate(${r(v[2])}deg)` : ''}`;
+  // keep a sample only where the straight line between its neighbours would miss it by more than 0.25 px (or 2° with
+  // turn): a circle needs tens of rows a cycle, a straight leg two (phase 153; positions within 0.3 px of every sample)
+  const thin = (pts) => {
+    const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      const [i, j] = stack.pop(); let worst = -1, w = 0;
+      for (let k = i + 1; k < j; k++) {
+        const f = (pts[k].t - pts[i].t) / (pts[j].t - pts[i].t || 1), A = pts[i].v, B = pts[j].v, V = pts[k].v;
+        const e = Math.max(Math.hypot(A[0] + (B[0] - A[0]) * f - V[0], A[1] + (B[1] - A[1]) * f - V[1]) / 0.25, Math.abs(A[2] + (B[2] - A[2]) * f - V[2]) / 2);
+        if (e > w) w = e, worst = k;
+      }
+      if (w > 1) keep[worst] = 1, stack.push([i, worst], [worst, j]);
+    }
+    return pts.filter((_, k) => keep[k]);
+  };
+  const eps = Math.max(0.001, D / 50000), g0 = legs[0], start = at(g0, g0.f0, g0.f1 < g0.f0), pts = [];
   let end = null;
   legs.forEach((g, li) => {
     const span1 = g.t1 - g.t0, back1 = g.f1 < g.f0, N = Math.max(8, Math.min(800, Math.ceil((Math.abs(g.f1 - g.f0) * g.L) / 2), Math.floor(span1 * 400)));
     const val = (e, rev) => at(g, rev ? g.f1 + (g.f0 - g.f1) * e : g.f0 + (g.f1 - g.f0) * e, rev !== back1);
-    if (li) { const st = val(0, false); if (st !== end) rows.push(`${pct(g.t0 - eps)}{transform:${end}}`); }
-    for (let k = 0; k < n; k++) {
-      const s0 = g.t0 + k * span1, rev = back && k % 2 === 1;
-      if (k && !back) rows.push(`${pct(s0)}{transform:${val(1, false)}}`);
+    if (li) { const st = val(0, false); if (fmt(st) !== fmt(end)) pts.push({ t: g.t0 - eps, v: end }); }
+    for (let k = 0; k < n && g.t0 + k * span1 < D; k++) {
+      const s0 = g.t0 + k * span1, rev = back && k % 2 === 1, run = [];
+      if (k && !back) pts.push({ t: s0, v: val(1, false) });
       for (let j = k && !back ? 0 : k ? 1 : 0; j <= N; j++) {
         const e = easeAt(g.ease, j / N), t = s0 + (span1 * j) / N + (k && !back && j === 0 ? eps : 0);
         // a swing's turn-around faces back from its first sample
-        rows.push(`${pct(t)}{transform:${val(e, rev)}}`);
+        run.push({ t, v: val(e, rev) });
       }
+      pts.push(...thin(run));
     }
     const endRev = back && n % 2 === 0;
     end = val(1, endRev);
   });
-  rows.push(`100%{transform:${end}}`);
+  // nothing after the reel's end: the last row is where the shape is at the end
+  const cut = pts.findIndex((q) => q.t > D + 1e-9);
+  if (cut === 0) pts.length = 0, end = start;
+  else if (cut > 0) {
+    const A = pts[cut - 1], B = pts[cut], f = (D - A.t) / (B.t - A.t || 1);
+    pts.length = cut;
+    end = A.v.map((x, i) => x + (B.v[i] - x) * f);
+    if (D - A.t > 1e-9) pts.push({ t: D, v: end });
+  }
+  const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`;
+  const rows = pts.map((q) => `${pct(q.t)}{transform:${fmt(q.v)}}`);
+  rows.unshift(`0%{transform:${fmt(start)}}`);
+  rows.push(`100%{transform:${fmt(end)}}`);
   return { css: `@keyframes ${name}{${rows.join('')}}`, origin: turn ? `${r(c[0])},${r(c[1])}` : undefined, turn };
 }
 

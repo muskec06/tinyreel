@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `follow` writes far fewer keyframes for the same motion (within 0.25 px), and none after the reel ends: orbits 667 → 524 KB, projectile 394 → 354 KB.
 
 ## 0.153.0 — 2026-12-19 (Orbits)
 - New example `orbits` (25.5 s): Mercury, Venus, Earth and Mars round the Sun at their real period ratios with `follow … repeat=`, the Moon round the Earth, a count of Earth years.

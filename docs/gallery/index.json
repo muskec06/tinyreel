@@ -101,8 +101,8 @@
  {
   "name": "delivery-route",
   "title": "The delivery route: a van leaves the depot, follows the road round its corners and stops to drop a parcel at each house.",
-  "bytes": 303581,
-  "visualBytes": 35507,
+  "bytes": 288883,
+  "visualBytes": 20809,
   "audioBytes": 252851,
   "runtimeBytes": 14636,
   "tracks": 10,
@@ -266,8 +266,8 @@
  {
   "name": "orbits",
   "title": "Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 8 s), the Moon round the Earth.",
-  "bytes": 683158,
-  "visualBytes": 251802,
+  "bytes": 536407,
+  "visualBytes": 105051,
   "audioBytes": 416002,
   "runtimeBytes": 14636,
   "tracks": 5,
@@ -299,8 +299,8 @@
  {
   "name": "projectile",
   "title": "Throw and catch: the same throw at 30, 60 and 45 degrees; real parabolas, so 30 and 60 land together and 45 goes furthest.",
-  "bytes": 402980,
-  "visualBytes": 59974,
+  "bytes": 362563,
+  "visualBytes": 19557,
   "audioBytes": 327740,
   "runtimeBytes": 14636,
   "tracks": 9,
@@ -354,8 +354,8 @@
  {
   "name": "water-cycle",
   "title": "The water cycle: the Sun lifts vapour from the sea, a cloud forms, the wind brings it over the mountain, rain, a river runs back.",
-  "bytes": 306048,
-  "visualBytes": 27608,
+  "bytes": 297702,
+  "visualBytes": 19262,
   "audioBytes": 263199,
   "runtimeBytes": 14636,
   "tracks": 6,

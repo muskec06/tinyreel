@@ -565,7 +565,7 @@ test('follow moves a shape centre along a path: lines and arcs, repeat=, swing= 
   const kfs = (svg) => [...svg.matchAll(/([\d.]+)%\{transform:translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g)].map((m) => [+m[1], +m[2], +m[3]]);
   const one = async (reel) => { const { svg, warnings } = await compileRaw(reel, { voice: null }); assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []); return kfs(svg); };
   const line = await one('reel 320x180 2s\npath road "M0 0 h100"\ncircle b 0,0 5\nfollow b 0s..1s path=road');
-  assert.ok(line.every(([, , y]) => y === 0) && line.at(-1)[1] === 100 && line.some(([p, x]) => p === 25 && x === 50));
+  assert.ok(line.every(([, , y]) => y === 0) && line.at(-1)[1] === 100 && line.length <= 4, 'a straight leg is its two ends (phase 153)');
   const arc = await one('reel 320x180 2s\npath road "M100 50 A50 50 0 0 1 0 50"\nrect b 90,40 20x20\nfollow b 0s..1s path=road');
   for (const [, x, y] of arc) assert.ok(Math.abs(Math.hypot(x + 100 - 50, y + 50 - 50) - 50) < 0.15, `${x},${y} is on the arc`);
   assert.ok(arc.some(([, x, y]) => Math.hypot(x + 50, y - 50) < 1), 'passes the bottom (50,100)');
@@ -580,7 +580,7 @@ test('follow moves a shape centre along a path: lines and arcs, repeat=, swing= 
 test('follow … turn faces the shape along the path: straight 0°, a quarter arc ends at 90°, a swing back faces 180° (phase 146)', async () => {
   const degs = async (reel) => { const { svg, warnings } = await compileRaw(reel, { voice: null }); assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []); return [svg, [...svg.matchAll(/rotate\((-?[\d.]+)deg\)/g)].map((m) => +m[1])]; };
   const [flat, a] = await degs('reel 320x180 2s\npath road "M0 50 h200"\nrect van 0,40 30x20\nfollow van 0s..1s path=road turn');
-  assert.ok(a.length > 8 && a.every((d) => d === 0));
+  assert.ok(a.length >= 2 && a.every((d) => d === 0));
   assert.match(flat, /transform-box:view-box;transform-origin:15px 50px;/);
   const [, q] = await degs('reel 320x180 2s\npath road "M0 0 A100 100 0 0 1 100 100"\nrect van -15,-10 30x20\nfollow van 0s..1s path=road turn');
   assert.ok(Math.abs(q.at(-1) - 90) < 3 && Math.abs(q[0]) < 3, `${q[0]} … ${q.at(-1)}`);
@@ -609,4 +609,19 @@ test('a motion that ends past the reel is a warning; a loop that runs to the end
   assert.equal(w.length, 2);
   assert.match(w[0], /^line 3: move "a" ends at 3s, past the end of the 2s reel, so it is cut off; make the reel 3s or longer/);
   assert.match(w[1], /^line 6: words "t" ends at 2.5s/);
+});
+
+test('follow keeps only the rows it needs: on a circle every moment stays within 0.3 px and 3.5° of the path (the direction is read over 6 px), nothing after the end (phase 153)', async () => {
+  const { svg } = await compileRaw('reel 320x180 5s\npath o "M200 100 A50 50 0 1 0 100 100 A50 50 0 1 0 200 100"\nrect p 190,95 20x10\nfollow p 0.5s..2s path=o repeat=9 turn', { voice: null });
+  const rows = [...svg.matchAll(/([\d.]+)%\{transform:translate\((-?[\d.]+)px,(-?[\d.]+)px\) rotate\((-?[\d.]+)deg\)/g)].map((m) => [(+m[1] * 5) / 100, +m[2], +m[3], +m[4]]);
+  assert.ok(rows.length < 160, `${rows.length} rows for three turns (one row per 2 px was 471)`);
+  assert.ok(rows.every(([t]) => t <= 5), 'no row after the end');
+  for (let t = 0.5; t <= 5; t += 0.01) {
+    const k = rows.findIndex(([u]) => u >= t), [t1, x1, y1, d1] = rows[k], [t0, x0, y0, d0] = rows[k - 1] ?? rows[k], f = t1 > t0 ? (t - t0) / (t1 - t0) : 0;
+    const x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f, d = d0 + (d1 - d0) * f;
+    const a = (2 * Math.PI * (((t - 0.5) / 1.5) % 1)), ex = 50 * Math.cos(a) - 50, ey = -50 * Math.sin(a);
+    assert.ok(Math.hypot(x - ex, y - ey) < 0.3, `${t.toFixed(2)}s: ${x.toFixed(2)},${y.toFixed(2)} vs ${ex.toFixed(2)},${ey.toFixed(2)}`);
+    const want = -90 - (a * 180) / Math.PI, diff = (((d - want) % 360) + 540) % 360 - 180;
+    assert.ok(Math.abs(diff) < 3.5, `${t.toFixed(2)}s: ${d.toFixed(1)}° vs ${want.toFixed(1)}°`);
+  }
 });
