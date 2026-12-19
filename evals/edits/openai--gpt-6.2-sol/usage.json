@@ -84,6 +84,42 @@
    "completion": 402,
    "cost": 0.005281,
    "finish": "stop"
+  },
+  "water-rain": {
+   "prompt": 2267,
+   "completion": 1223,
+   "cost": 0.017896,
+   "finish": "stop"
+  },
+  "water-river": {
+   "prompt": 2259,
+   "completion": 1025,
+   "cost": 0.012771,
+   "finish": "stop"
+  },
+  "pendulum-wide": {
+   "prompt": 2385,
+   "completion": 1152,
+   "cost": 0.014356,
+   "finish": "stop"
+  },
+  "van-wait": {
+   "prompt": 2171,
+   "completion": 899,
+   "cost": 0.011291,
+   "finish": "stop"
+  },
+  "throw-no60": {
+   "prompt": 2150,
+   "completion": 1059,
+   "cost": 0.012839,
+   "finish": "stop"
+  },
+  "heart-100": {
+   "prompt": 2205,
+   "completion": 2351,
+   "cost": 0.025896,
+   "finish": "stop"
   }
  }
 }

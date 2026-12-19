@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: six motion edits (20 cases, 73 of 80 landed). Fix: a `words` cue list inside a `part` is shifted time by time.
 
 ## 0.150.0 — 2026-12-19 (Throw and catch)
 - New example `projectile` (19.5 s): one throw at 30°, 60° and 45° on real parabolas; the ball and its arrow follow each arc with `follow … turn`.

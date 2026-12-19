@@ -267,3 +267,8 @@ test('chart: bars in parts stack on one scale, each part with its own id, color 
   assert.throws(() => parse('reel 1x1 1s\nchart s 0,0 9x9 bars 3/1,2'), /line 2: bar 2 has 1 parts but bar 1 has 2/);
   assert.throws(() => parse('reel 1x1 1s\nchart s 0,0 9x9 line 3/1,2/2'), /values in parts \(a\/b\) are for bars charts/);
 });
+
+test('in a part, a list of change times shifts every time (words on cue, phase 150)', () => {
+  const a = parse('reel 640x360 auto\npart 3s a\ntext q 10,10 "q"\npart 5s b\ntext t 10,10 "x"\nwords t 1s,2s "a,b,c"');
+  assert.deepEqual(a.motions.filter((m) => m.kind === 'words').map((m) => m.args[0]), ['4s,5s']);
+});

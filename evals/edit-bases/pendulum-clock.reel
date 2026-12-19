@@ -1,0 +1,41 @@
+# The pendulum clock: a pendulum swings in equal times, each swing lets the escape wheel turn one tooth with a tick, gears pass it on to the hands.
+reel 640x360 21s bg=#0e1a2e poster=13.6 sub=words audio=music
+
+text title 320,34 "The pendulum clock" size=22 weight=700 fill=#e8eef7
+text stage 320,62 "pendulum" size=17 weight=600 fill=#82aaff
+circle face 170,205 95 fill=#16233a stroke=#8a97ab width=4
+line m12 170,118 170,132 stroke=#8a97ab width=4
+line m3 257,205 243,205 stroke=#8a97ab width=4
+line m6 170,292 170,278 stroke=#8a97ab width=4
+line m9 83,205 97,205 stroke=#8a97ab width=4
+line hour 170,205 205,180 stroke=#e8eef7 width=7 cap=round
+line minute 170,205 170,135 stroke=#e8eef7 width=5 cap=round
+line sec 170,220 170,122 stroke=#ff6b6b width=2 cap=round
+circle hub 170,205 6 fill=#ff6b6b
+poly esc "463,73 465,62 475,62 477,73 484,76 493,70 500,77 494,86 497,93 508,95 508,105 497,107 494,114 500,123 493,130 484,124 477,127 475,138 465,138 463,127 456,124 447,130 440,123 446,114 443,107 432,105 432,95 443,93 446,86 440,77 447,70 456,76" fill=#ffd166
+poly g2 "388,117 389,108 395,108 396,117 401,119 408,114 412,118 407,125 409,130 418,131 418,137 409,138 407,143 412,150 408,154 401,149 396,151 395,160 389,160 388,151 383,149 376,154 372,150 377,143 375,138 366,137 366,131 375,130 377,125 372,118 376,114 383,119" fill=#8a97ab
+line rod 470,100 470,262 stroke=#c8d1de width=4
+circle bob 470,272 18 fill=#ffd166 in=rod
+text each 560,200 "1 s a swing" size=15 fill=#c8d1de
+
+fade title,stage 0s..0.5s
+words stage 3.7s,8.1s,12.9s,16s "pendulum,same time,tick,gears,minutes"
+fade rod,bob 0.3s..0.8s
+spin rod 0.8s..1.3s -18 origin=470,100 ease=out
+spin rod 1.3s..2.3s 36 swing=19 ease=inout origin=470,100
+fade each 4s..4.4s
+hide each 8s
+fade esc 8s..8.3s
+spin esc 8.3s..9.3s 45 repeat=12 ease=out
+drums 8.3s..20.3s "h." bpm=60 vol=0.5
+fade g2 12.9s..13.2s
+spin g2 13.3s..14.3s -45 repeat=7 ease=out
+spin sec 13.3s..13.45s 6 steps=7 every=1s origin=170,205
+spin minute 16s..20.3s 30 ease=inout origin=170,205
+spin hour 16s..20.3s 3 ease=inout origin=170,205
+
+say 0.5s "A pendulum clock keeps time with a swing."
+say +0.3s "Every swing takes the same time, again and again."
+say +0.3s "Each swing lets the escape wheel turn one tooth, and you hear a tick."
+say +0.3s "Gears pass every step on to the hands."
+say +0.3s "Sixty swings make a minute, and the hands go round."

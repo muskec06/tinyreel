@@ -10,7 +10,7 @@ tinyreel is a small scene language. A model writes lines like `move board 0s..0.
 
 Numbers (from `npm run bench`, o200k_base): 22 hand-written scenes take 17,736 tokens of .reel versus 114,297 tokens of the equivalent SVG + CSS for picture and motion alone, 6.4× fewer. The language guide is about 1,300 tokens.
 
-Models: eight models each wrote 20 scenes from one-line briefs, given only that guide; 155 of 160 answers compile. The four I rerun on every prompt change give 74 of 80 answers with no warning at all. Sent back once with the compiler's messages, 11 of 11 failed or warned answers then compile and 9 have no warning; so write, check, fix once gives 78 of 80 clean answers. Agents edit a scene like code: in 56 of 56 requested changes the edit landed, with a median diff of 2 lines out and 2 in. A counter or a countdown is one line: `count n 0.4s..3.4s 3..1 pop`.
+Models: eight models each wrote 20 scenes from one-line briefs, given only that guide; 155 of 160 answers compile. The four I rerun on every prompt change give 74 of 80 answers with no warning at all. Sent back once with the compiler's messages, 11 of 11 failed or warned answers then compile and 9 have no warning; so write, check, fix once gives 78 of 80 clean answers. Agents edit a scene like code: in 73 of 80 requested changes the edit landed, with a median diff of 2 lines out and 2 in. A counter or a countdown is one line: `count n 0.4s..3.4s 3..1 pop`.
 
 The subtitles also leave as a `.vtt` beside every MP4, and screen readers get the scene's title and voice script.
 

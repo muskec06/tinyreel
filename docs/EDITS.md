@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 56 of 56 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 73 of 78 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -601,6 +601,450 @@ Qwen 3.8 Flash
 - color q-v4 3.6s..4s #3cff9a
 + color q-4 3.6s..4s #ff8a3d
 + color q-v4 3.6s..4s #ff8a3d
+```
+
+</details>
+
+### water-rain
+
+> Make the rain fall in five waves instead of three, and keep the drops visible until the last wave lands.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXBbuM2EL3rKwbOsVyCHFKUXEB72UsvvXT3BxiJsolVRIND20m_viApp3GTLnIxQOq9eTPDGb8H-HF0cLXJRRhfxsX9Duno4Pt5hcXPieBiT-EcYY7hqXwhZxlYGJdwnmAO8YlYub_6dYLH6NcDgU8QLi6W-6dwXpP1K4NYfi1En7_F80rwaMefvInOLWC0eFZGgOwJHg_Dg3DSooNToOTiICXQ-XG4hjhR0yT3nCD5tDhQKJjSsPtPFTsg_7cbEOHq_OGYhk4ImP2yDA-ud27uagxK9lBjGISdy7VGm3xYN77sbnzzyu_R2nluRh_HxQGdVzCadRrQbIB5nqQxTXRjyt0CwbAVoDp87m4xpGut7ZtTWF5qg2CnWsEUCtCdYNIIMKKcdxtDKd2rsTJoDVfY3YBa90zusRJ7DXqP-by7L3dL9yKhEwy1Ab1938-T-LecC4JUvwQokPtfAjRg-yGgNKTODQrBpNAgpXhGA3GQ6sN0RwmosEAR7xDg16HEeoUioOnZvgfs_we5-NXBJEFLwWQrQAvDpEGgFMNPd8sTrn5Kx0HBaE9DDOf1RkTQWjCZC1OGybb_LFHVt2kRtMmK-rNEDa3YFPefVDzZdNw2bPen1n1uNXzTSgBiCxoFoBa5A4AG4bvqELDXoFoBmIfmJqCdVa8CbW3oGlb3Rmpr_LyEaxnCrNTeP2Mz28nVTWV11wRxLnhLTVnlbQE1R2Idb4lJwTUxiVzR3T6yMayTW6ke8n8NK38nY1gWN5aNrVoXyS7ILopdNEiOxLnkpuocXBwEV81TuHyEy0lACoMR7ItU4i0FnCU35Dex8b2M4oY4V3xPIDm_I1ZwnfkMyCotNTTa5f7aEAjeci6rVDinmmbF5NZwvudtSVD2gomK82tGjmEJsULZKNmIsOcyVy64JNje4utDb_edfawpTZJNyCbFJg1S1D7l1r9JXrY1hY-hfUnlS8-MuONAdCdn06BuCX6gJ3mfg-C7fsm2maK9bvMri5TiPdUYZdDKmXOpqZnDkm_urluCvAHD5jFbLk1D9iU3mKpRZHe72vhEbxxtnTb_iJ4cgb05H98V8m-lO7s__OEI51N2uDGEhSrxYNPRRQK_pnDzxnvej5tDjjZG76pwfdx3TvmOGV3Wm-2ylLziO8xfuVoqsV-qGZdKsrtCCvdF-uJ6MRHYwxZofq4PC9djCHSES1jK8P4D"><img src="https://muskec06.github.io/tinyreel/media/edits/water-rain-before.jpg" width="200" alt="water-rain: before"></a><br>[`water-cycle.reel`](../evals/edit-bases/water-cycle.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVVNb-M2EL3rVzw4x3IJfksuoF566aWX7v4BRqJsYRXRIGk76a8vSMppvMkucjFA6r15M8MZvwd8OzpcbXIBw8uwuN-Rjg5fzyuWeUoRF3vy54Ap-KfyJTpLYDEs_jxi8uEpknJ_ndcRj2FeDxFzgr-4UO6f_HlNdl4JQvm1CHP-Fs5rxKMdvtMmOLfAKPYsDQPvIh4P_QNz3AqHk4_JhZ5zxPNjf_VhjE2T3HNCmtPiIAUjUmH3QxU7xPlf1wuBq5sPx9S3jGGal6V_cJ1zU1tjxGQPNYYR2Llca7Bp9uvG5-2Nb175nbB2mpphDsPiEM8rjCKtgjAbYJpGbkwT3JByt8CI0AyyFc_tLQZ32tquOfnlpTYIO6kZkYJBtYxww2BYOe82hpSqk0NlxNVfsbsBleoI34tK7BTUXuTz7r7cLd0LR8uIUAZq-76fRvZ_ORcBLn8JkOD7XwIUhP4QUBpS50YwRjhT4Jw9C4PQc_lhugOHkKJAhbhDYF77EusVKiBMR_YdRPcT5DKvDiOH4oxwzaCYIdwIxBT8d3fLE9d5TMdeYrCnPvjzeiMKKMUIz4VJQ7juPkuU9W20gDJZUX2WqKDZprj_pOLJpuO2Ybu_lepyq_GnkgxCaCjBIBTLHYAwAl9lKyA6BakZRB6am4ByVr4K6NrQ1a_ujdTW-Gnx1zKEWUnfP2Mz2dHVTSV111iklFEdm7LK2wIqKiJpqY6EM6oi4YLKeLePZPDr6NZYD_m_hpS_k8EvixvKxlatCycXQS6SXBQ4FZFSTk3VObjQMyqbJ3_5CJeTQPK9YeQLl-wtBc5G1-c3seG9jKQmUirpPoJTekes4DrzGZBVdGziYJf7axPBqKaUVyl_TjXNismtoXRPdUmQd4ywipvXjBz84kOFkoGTQWBPea6cUR6xvcUfD53dt_axpjRyMgoySjIqcFb7lFv_JnmuawofQ7uSypeOGHbHQXAnZ1Ovbwl-oCdrEJn1fugY180Y7HWbYL7hulijlFErZ0q5is3kl3xzd60j8g70m8vUbGTTRPuSWxyrVWR_u9rwFN942jpuDhLm6CLszfvorpB_K_3Z_TUfjjifsscN3i-xEg82HV2ImNfkb-54z_t288jBhjC7Klyf951XvmMGl_Umuywlr_AO80-uNpbYL9WOSyXZX5H8fZFz8b2QIuxhCzQ916fF9eh9POLilzK-_wE"><img src="https://muskec06.github.io/tinyreel/media/edits/water-rain-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +2 −2 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVbBkuMmEL3rK7o8xzAUNAjJB-WSSy65ZPMDjIQsajXCBdiaydenANk7ykw2Pnb7vX6vuxHYGzODkuxNKAb6Eh28nLonZrhGA2cXovEd5xAuL93q_BCqs_YReBtg1dH45_69n00VzVuEaONsQCAjQsLhr8kUCGTIAYL923SIsBp7mmLXMAajnefuybTGjE2pEaI-lRoK4WCu-uy8jtYtG583N76681vUehwLv3fLYJaQKfcyH5MP1lntMtz5KXiQ57X9oZuCh33Ps-n_5fqW-v8avfX9bCBcFlCSNBJQbYBxHLhSlTd9hGA0MII1A9HgW3OrwU2tdVud3fwOr-6yRDiImhGBDGTDCFcMFMvxYWMIIVvRF0ZY3AqHG1DKlvAjFmIrQR4xxYf9qje7Vw4NIygVyO334ziwH-1cEbj4KUAAP_4UIAHrLwF5IP3sLgMgY4QzCZyzN1TgOy6-tNtzQIEZirhDgF26XOsORUDVkmML2P4HcraLgYGD5IzwmoFkinCFEKJ3383NJ6x2iFMnoNfnzrvLciMiSMkIT40JRXjdPkoUZTc1glRJUT5KlFCzTfH4oOJZxwm8vRoPhz-kbNOo4TcpGCDWIJEBSpYmAKgQvokGAVsJomaA6dDcBKTR4i5Ql4EubjEfpLbBj7Nb8yFMSvV-jdWoB1NuKVLuGRYoZbQO1WQHs909kmKowuTW_V2S0xm2SzeJndH5xmjuxXLI2b1YvhhKnH8vMVJxF7tfACWbzV45uSK5CnKVwCkGSjlVITs9Gd8xKqpXd_0Kl_xCdJ1i5JkL9pECRgfTpaVq_1lGUBUoFfQYgFO6IxZw-WgSIKmk9ns979MqAKM1pbxIuUssNgsmDYnSI62zQd4ywgrOLgnZu9n5AiU9Jz3CkfLUOaM8wLbMX59afWz0S7E0cDIgGQQZZJlxRsuPg-J1sfA1tFh5boliOw54czY6dvXN4Bd6SHnqJ28tj6wavF63Y5-zlHJB222l-YTmmFIuQzW6OWV26TpA-nS6UmPzIKoq6HfIZvPr-u2ywKr9a4A4mXS5E9DLsD263gYTQAdIT-jF00Mm_5Kncvjdnia4nMGmh8fNoRBPOk7GB7BLdKDLBva8_Kang91r760pwmWpLjlNYX5BtF0-Mb1JeqOe5-zLf8L8mboNufZ7LlU6edH9d4hu36TNfxV8DKBPW6HxrSwU1sm5MMHVzfnQ_gM"><img src="https://muskec06.github.io/tinyreel/media/edits/water-rain-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +17 −6 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVVNb-M2EL3rVwycY7kEOfyQXEC99NJLL939A4xE2cIqosGh7aS_viApp_Emu8jFAKn35s08znge4NvRw9UlH2F4GRb_O6Sjh6_nFZZ5SgQXdwrnCFMMT-ULecfAwbCE8whTiE_Eyv11Xkd4jPN6IJgThIuP5f4pnNfk5pVBLL8O4py_xfNK8OiG77yJ3i9gtXhWVoDsCB4P_YPw0qGHU6DkYy8l0Pmxv4Y4UtMk_5wgzWnxoFAwpWH3QxU7oPlf3yPC1c-HY-pbIWCal6V_8J33U1tjUHKHGsMi7HyuNbo0h3Xjy_bGt6_8Dp2bpmaY47B4oPMKVrNWA9oNME2jtLaJfkjZLRAMjQDV4nN7iyG9ca5rTmF5qQbBThnBFArQrWDSCrCinHcbQyndqaEyaA1X2N2AWndM7rESOw16j_m8uy93S_cioRUMtQW9fd9Po_i_nAuCVL8EKJD7XwI0oPkQUAypfYNCMCk0SCme0ULspfow3UECKixQxDsEzGtfYr1CEdB2bN8Bdj9BLvPqYZSgpWDSCNDCMmkRKMXw3d_yhOs8pmOvYHCnPobzeiMiaC2YzIUpy6TpPktU9W0MgrZZUX-WqMGITXH_ScWTS8dtwnZ_a91lq-FPrQQgGtAoALXIDgBahK-qRcBOgzICMDfNTUB7p14FTDV0Dat_I7UZPy3hWpowK5n7Z2wmN_o6qazOmiDOBTfUlFHeBlBzJNZyQ0wKrolJ5Iru5pENYR39SvWQ_2tY-TsZwrL4oUxs1bpIdkF2UeyiQXIkziW3VefgYy-4ap7C5SNcTgJS6K1gX6QSbyngHfk-v4mL72UUt8S54nsCyfkdsYJrz2dAVjHU0OCW-2tLILjhXFapcE41zYrJ1nC-56YkKDvBRMXNa0YOYQmxQtkg2YCw5zJXLrgk2N7ij4fO7Vv3WFMaJRuRjYqNGqSoPmXr3yQvTU3hY2hXUvnSMSvuOBD9ybvUm1uCH-ipHEJlu3_wS5pmjO669a_EiuuoxiiNVs6cS03NFJZ8c3dtCPIE9NuOqbmopiH3kg2muijydru6-ERvNto6bvsjzuQJ3G3z8V0h_1bc2f01H45wPuUNN4SwUCUeXDr6SDCvKdx24z3v221DDi7G2Vfh-rjvNuU7ZvRZb3LLUvKK7zD_5GqpxH6py7hUkrcrpHBf5Fy2XkwE7rAFmp7rw8L1GAId4RKW0rz_AQ"><img src="https://muskec06.github.io/tinyreel/media/edits/water-rain-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +2 −2 | no answer |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=3 ease=in
+- fade d1,d2,d3,d4 11.8s..12s 1..0 stagger=0.15
++ move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=5 ease=in
++ fade d1,d2,d3,d4 13.2s..13.4s 1..0 stagger=0.15
+
+GPT-6.2 Sol
+- # The water cycle: the Sun lifts vapour from the sea, a cloud forms, the wind brings it over the mountain, rain, a river runs back.
+- reel 640x360 18s bg=#0e1a2e poster=11 sub=words
+- words stage 4.2s,7.5s,10.4s,12.3s "evaporation,condensation,wind,rain,collection"
+- move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=3 ease=in
+- fade d1,d2,d3,d4 11.8s..12s 1..0 stagger=0.15
+- draw river 12s..13.8s
++ reel 640x360 auto bg=#0e1a2e poster=11 sub=words
++ part 18s water-cycle
++ text condensation 320,62 "condensation" size=17 weight=600 fill=#82aaff
++ text wind 320,62 "wind" size=17 weight=600 fill=#82aaff
++ text rain 320,62 "rain" size=17 weight=600 fill=#82aaff
++ text collection 320,62 "collection" size=17 weight=600 fill=#82aaff
++ hide stage 4.2s
++ show condensation 4.2s
++ hide condensation 7.5s
++ show wind 7.5s
++ hide wind 10.2s
++ show rain 10.2s
++ hide rain 12.3s
++ show collection 12.3s
++ move d1,d2,d3,d4 10.2s..10.5s to=-8,60 stagger=0.15 repeat=5 ease=in
++ fade d1,d2,d3,d4 12.15s..12.3s 1..0
++ draw river 12.3s..13.8s
+
+Gemini 3.8 Flash
+- move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=3 ease=in
+- fade d1,d2,d3,d4 11.8s..12s 1..0 stagger=0.15
++ move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=5 ease=in
++ fade d1,d2,d3,d4 13s..13.2s 1..0 stagger=0.15
+```
+
+</details>
+
+### water-river
+
+> Make the white drop run down the river six times instead of three.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXBbuM2EL3rKwbOsVyCHFKUXEB72UsvvXT3BxiJsolVRIND20m_viApp3GTLnIxQOq9eTPDGb8H-HF0cLXJRRhfxsX9Duno4Pt5hcXPieBiT-EcYY7hqXwhZxlYGJdwnmAO8YlYub_6dYLH6NcDgU8QLi6W-6dwXpP1K4NYfi1En7_F80rwaMefvInOLWC0eFZGgOwJHg_Dg3DSooNToOTiICXQ-XG4hjhR0yT3nCD5tDhQKJjSsPtPFTsg_7cbEOHq_OGYhk4ImP2yDA-ud27uagxK9lBjGISdy7VGm3xYN77sbnzzyu_R2nluRh_HxQGdVzCadRrQbIB5nqQxTXRjyt0CwbAVoDp87m4xpGut7ZtTWF5qg2CnWsEUCtCdYNIIMKKcdxtDKd2rsTJoDVfY3YBa90zusRJ7DXqP-by7L3dL9yKhEwy1Ab1938-T-LecC4JUvwQokPtfAjRg-yGgNKTODQrBpNAgpXhGA3GQ6sN0RwmosEAR7xDg16HEeoUioOnZvgfs_we5-NXBJEFLwWQrQAvDpEGgFMNPd8sTrn5Kx0HBaE9DDOf1RkTQWjCZC1OGybb_LFHVt2kRtMmK-rNEDa3YFPefVDzZdNw2bPen1n1uNXzTSgBiCxoFoBa5A4AG4bvqELDXoFoBmIfmJqCdVa8CbW3oGlb3Rmpr_LyEaxnCrNTeP2Mz28nVTWV11wRxLnhLTVnlbQE1R2Idb4lJwTUxiVzR3T6yMayTW6ke8n8NK38nY1gWN5aNrVoXyS7ILopdNEiOxLnkpuocXBwEV81TuHyEy0lACoMR7ItU4i0FnCU35Dex8b2M4oY4V3xPIDm_I1ZwnfkMyCotNTTa5f7aEAjeci6rVDinmmbF5NZwvudtSVD2gomK82tGjmEJsULZKNmIsOcyVy64JNje4utDb_edfawpTZJNyCbFJg1S1D7l1r9JXrY1hY-hfUnlS8-MuONAdCdn06BuCX6gJ3mfg-C7fsm2maK9bvMri5TiPdUYZdDKmXOpqZnDkm_urluCvAHD5jFbLk1D9iU3mKpRZHe72vhEbxxtnTb_iJ4cgb05H98V8m-lO7s__OEI51N2uDGEhSrxYNPRRQK_pnDzxnvej5tDjjZG76pwfdx3TvmOGV3Wm-2ylLziO8xfuVoqsV-qGZdKsrtCCvdF-uJ6MRHYwxZofq4PC9djCHSES1jK8P4D"><img src="https://muskec06.github.io/tinyreel/media/edits/water-river-before.jpg" width="200" alt="water-river: before"></a><br>[`water-cycle.reel`](../evals/edit-bases/water-cycle.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXBbuM2EL3rKwbOsVyCHFKUXEB72UsvvXT3BxiJsolVRIND20m_viApp3GTLnIxQOq9eTPDGb8H-HF0cLXJRRhfxsX9Duno4Pt5hcXPieBiT-EcYY7hqXwhZxlYGJdwnmAO8YlYub_6dYLH6NcDgU8QLi6W-6dwXpP1K4NYfi1En7_F80rwaMefvInOLWC0eFZGgOwJHg_Dg3DSooNToOTiICXQ-XG4hjhR0yT3nCD5tDhQKJjSsPtPFTsg_7cbEOHq_OGYhk4ImP2yDA-ud27uagxK9lBjGISdy7VGm3xYN77sbnzzyu_R2nluRh_HxQGdVzCadRrQbIB5nqQxTXRjyt0CwbAVoDp87m4xpGut7ZtTWF5qg2CnWsEUCtCdYNIIMKKcdxtDKd2rsTJoDVfY3YBa90zusRJ7DXqP-by7L3dL9yKhEwy1Ab1938-T-LecC4JUvwQokPtfAjRg-yGgNKTODQrBpNAgpXhGA3GQ6sN0RwmosEAR7xDg16HEeoUioOnZvgfs_we5-NXBJEFLwWQrQAvDpEGgFMNPd8sTrn5Kx0HBaE9DDOf1RkTQWjCZC1OGybb_LFHVt2kRtMmK-rNEDa3YFPefVDzZdNw2bPen1n1uNXzTSgBiCxoFoBa5A4AG4bvqELDXoFoBmIfmJqCdVa8CbW3oGlb3Rmpr_LyEaxnCrNTeP2Mz28nVTWV11wRxLnhLTVnlbQE1R2Idb4lJwTUxiVzR3T6yMayTW6ke8n8NK38nY1gWN5aNrVoXyS7ILopdNEiOxLnkpuocXBwEV81TuHyEy0lACoMR7ItU4i0FnCU35Dex8b2M4oY4V3xPIDm_I1ZwnfkMyCotNTTa5f7aEAjeci6rVDinmmbF5NZwvudtSVD2gomK82tGjmEJsULZKNmIsOcyVy64JNje4utDb_edfawpTZJNyCbFJg1S1D7l1r9JXrY1hY-hfUnlS8-MuONAdCdn06BuCX6gJ3mfg-C7fsm2maK9bvMri5TiPdUYZdDKmXOpqZnDkm_urluCvAHD5jE1F9M0ZF9yg6kaRXa3q41P9MbR1mnzj-jJEdib8_FdIf9WurP7wx-OcD5lhxtDWKgSDzYdXSTwawo3b7zn_bg55Ghj9K4K18d955TvmNFlvdkuS8krvsP8laulEvulmnGpJLsrpHBfpC-uFxOBPWyB5uf6sHA9hkBHuISlDO8_"><img src="https://muskec06.github.io/tinyreel/media/edits/water-river-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXBcuMoEL3rK7qc4zIU3SAkb5XmMpe97GVnfoBIyKZGES7AdrJfvwXI2XiTncpFVcB7_V43jTpYu4BW4llqAdhHeDwMD8KiIQsnH5MNAyLE8-Nw9WGKzQP8OFq4mmQDjC_jYn-HdLTw_bzC4uYU4WJO_hxgDv6pnERrGBgYF3-eYPbhKbKyf3XrBI_BrYcILoG_2FD2n_x5TcatDEL5Gggun4XzGuHRjD950yT7nCC5tFiQJJhUsPuPqx1E97cdiOBq3eGYhk4ImN2yDA-2t3buaoyYzKHG0AQ7m70Hk5xfNz52N75-5fdkzDw3owvjYiGeV9CKdQpIb4B5nlDrJtgx5exBMGoFyI6eu1sMtK0xfXPyy0tNGHayFUySANUJhlqAFmW92xhSql6OlRFXf4XdDahUz3BPldgrUHvK6919upvdC0InGCkNajvfz5P4N50LAcpfAiTg_pcABdR-CCgFqX1AQjAUChDFM2kIA8oP7Y4IJKlAie4Q4NahxHqFEpDu2b4H6v8HubjVwoSgUDBsBSihGWqCmIL_aW8-4eqmdBwkjOY0BH9eb0QCpQTDnJjUDNv-s0RZ76YlUDorqs8SFbRiU9x_UvFk0nF7Mbs_lepzqeGbkgKIWlAkgJTIFQDSBN9lR0C9AtkKoNw0NwFljXwVaGtBV7_aN1Jb4efFX0sTZqX2_hqb2Uy2vlRW35qInAvexqb8TrYHqDhF1vE2MhRcRYbEZbx7j2z062TXWBf538HK72H0y2LH8mKr1gXZhdhFsosC5BQ5R66rzsGGQXDZPPnLR7hsApIftGBfUIq3FLAm2iHfiQnvZSTXkXPJ9xGQ8ztiBdeez4Cs0sYmjma539YRBG85xyrlz6narJhcGs73vC0GsRdMVJxbM3L0iw8VykZkI8GeY85ccIyw3cXXh97sO_NYLU3IJmKTZJMCFLVOufRvzGNbLXwM7YuVLz3T4o4DwZ6sSYO8GfxAD3mfg9C7emHbTMFct_7FIiV5H2uM0mhlzTmq2Mx-yTv32zmH_AaGbWpUN7pponnJJY51VOR5dTXhKb6ZUeu0TZDgoo1gbrOM7wr5t1Kf3R_ucITzKc-s0fslVuLBpKMNEdya_G3a3fN-3GbeaEJwtgrX6303-94xg816s1mW4iu8w_yVs40l9ksdryWTPC8h-fskXZl7IUUwhy3Q_FyvFq5H7-MRLn4p7fsP"><img src="https://muskec06.github.io/tinyreel/media/edits/water-river-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXBbuM2EL3rKwbOsVyCHFKUXEB72UsvvXT3BxiJsolVRIND20m_viApp3GTLnIxQOq9eTPDGb8H-HF0cLXJRRhfxsX9Duno4Pt5hcXPieBiT-EcYY7hqXwhZxlYGJdwnmAO8YlYub_6dYLH6NcDgU8QLi6W-6dwXpP1K4NYfi1En7_F80rwaMefvInOLWC0eFZGgOwJHg_Dg3DSooNToOTiICXQ-XG4hjhR0yT3nCD5tDhQKJjSsPtPFTsg_7cbEOHq_OGYhk4ImP2yDA-ud27uagxK9lBjGISdy7VGm3xYN77sbnzzyu_R2nluRh_HxQGdVzCadRrQbIB5nqQxTXRjyt0CwbAVoDp87m4xpGut7ZtTWF5qg2CnWsEUCtCdYNIIMKKcdxtDKd2rsTJoDVfY3YBa90zusRJ7DXqP-by7L3dL9yKhEwy1Ab1938-T-LecC4JUvwQokPtfAjRg-yGgNKTODQrBpNAgpXhGA3GQ6sN0RwmosEAR7xDg16HEeoUioOnZvgfs_we5-NXBJEFLwWQrQAvDpEGgFMNPd8sTrn5Kx0HBaE9DDOf1RkTQWjCZC1OGybb_LFHVt2kRtMmK-rNEDa3YFPefVDzZdNw2bPen1n1uNXzTSgBiCxoFoBa5A4AG4bvqELDXoFoBmIfmJqCdVa8CbW3oGlb3Rmpr_LyEaxnCrNTeP2Mz28nVTWV11wRxLnhLTVnlbQE1R2Idb4lJwTUxiVzR3T6yMayTW6ke8n8NK38nY1gWN5aNrVoXyS7ILopdNEiOxLnkpuocXBwEV81TuHyEy0lACoMR7ItU4i0FnCU35Dex8b2M4oY4V3xPIDm_I1ZwnfkMyCotNTTa5f7aEAjeci6rVDinmmbF5NZwvudtSVD2gomK82tGjmEJsULZKNmIsOcyVy64JNje4utDb_edfawpTZJNyCbFJg1S1D7l1r9JXrY1hY-hfUnlS8-MuONAdCdn06BuCX6gJ3mfg-C7fsm2maK9bvMri5TiPdUYZdDKmXOpqZnDkm_urluCvAHD5jE1F9M0ZF9yg6kaRXa3q41P9MbR1mnzj-jJEdib8_FdIf9WurP7wx-OcD5lhxtDWKgSDzYdXSTwawo3b7zn_bg55Ghj9K4K18d955TvmNFlvdkuS8krvsP8laulEvulmnGpJLsrpHBfpC-uFxOBPWyB5uf6sHA9hkBHuISlDO8_"><img src="https://muskec06.github.io/tinyreel/media/edits/water-river-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXBbuM2EL3rKwbOsVyCHFKUXEB72UsvvXT3BxiJsolVRIND20m_viApp3GTLnIxQOq9eTPDGb8H-HF0cLXJRRhfxsX9Duno4Pt5hcXPieBiT-EcYY7hqXwhZxlYGJdwnmAO8YlYub_6dYLH6NcDgU8QLi6W-6dwXpP1K4NYfi1En7_F80rwaMefvInOLWC0eFZGgOwJHg_Dg3DSooNToOTiICXQ-XG4hjhR0yT3nCD5tDhQKJjSsPtPFTsg_7cbEOHq_OGYhk4ImP2yDA-ud27uagxK9lBjGISdy7VGm3xYN77sbnzzyu_R2nluRh_HxQGdVzCadRrQbIB5nqQxTXRjyt0CwbAVoDp87m4xpGut7ZtTWF5qg2CnWsEUCtCdYNIIMKKcdxtDKd2rsTJoDVfY3YBa90zusRJ7DXqP-by7L3dL9yKhEwy1Ab1938-T-LecC4JUvwQokPtfAjRg-yGgNKTODQrBpNAgpXhGA3GQ6sN0RwmosEAR7xDg16HEeoUioOnZvgfs_we5-NXBJEFLwWQrQAvDpEGgFMNPd8sTrn5Kx0HBaE9DDOf1RkTQWjCZC1OGybb_LFHVt2kRtMmK-rNEDa3YFPefVDzZdNw2bPen1n1uNXzTSgBiCxoFoBa5A4AG4bvqELDXoFoBmIfmJqCdVa8CbW3oGlb3Rmpr_LyEaxnCrNTeP2Mz28nVTWV11wRxLnhLTVnlbQE1R2Idb4lJwTUxiVzR3T6yMayTW6ke8n8NK38nY1gWN5aNrVoXyS7ILopdNEiOxLnkpuocXBwEV81TuHyEy0lACoMR7ItU4i0FnCU35Dex8b2M4oY4V3xPIDm_I1ZwnfkMyCotNTTa5f7aEAjeci6rVDinmmbF5NZwvudtSVD2gomK82tGjmEJsULZKNmIsOcyVy64JNje4utDb_edfawpTZJNyCbFJg1S1D7l1r9JXrY1hY-hfUnlS8-MuONAdCdn06BuCX6gJ3mfg-C7fsm2maK9bvMri5TiPdUYZdDKmXOpqZnDkm_urluCvAHD5jE1F9M0ZF9yg6kaRXa3q41P9MbR1mnzj-jJEdib8_FdIf9WurP7wx-OcD5lhxtDWKgSDzYdXSTwawo3b7zn_bg55Ghj9K4K18d955TvmNFlvdkuS8krvsP8laulEvulmnGpJLsrpHBfpC-uFxOBPWyB5uf6sHA9hkBHuISlDO8_"><img src="https://muskec06.github.io/tinyreel/media/edits/water-river-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +1 −1 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- follow flow 13.8s..15s path=river repeat=3
++ follow flow 13.8s..15s path=river repeat=6
+
+GPT-6.2 Sol
+- follow flow 13.8s..15s path=river repeat=3
++ follow flow 13.8s..14.4s path=river repeat=6
+
+Gemini 3.8 Flash
+- follow flow 13.8s..15s path=river repeat=3
++ follow flow 13.8s..15s path=river repeat=6
+
+Qwen 3.8 Flash
+- follow flow 13.8s..15s path=river repeat=3
++ follow flow 13.8s..15s path=river repeat=6
+```
+
+</details>
+
+### pendulum-wide
+
+> Make the pendulum swing a wider arc: 30 degrees to each side instead of 18, keeping its timing.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbBkqQ2DL3zFSrmGIeybGObVHHIIZUPSH7ADe6GahoINjs7-foUlrt7Z3ZrtnJSt9B7TxJC9gv8PXhY_dzv036Dblq662_gnp7wOs6XAOMM_p_dTRDHmw8MvOsGegaTjwHi4MGHzq0eXgfvJ4j7NsMye4jLEgd4HeMADuLYXRlcvNsCrC4EGCMsM8QlEQxu7kNVbAdeK_5Vag4CA5wu7Qv36ISHdQnRby3KSkPYT-3rsvUB3N6PS3vbw9gVRfRfI8QxTh6k4EwqKL-vsYQw_utbIeDVj5chtoZzOI_T1L546_3ZEE2I7kI0WkB5p8hgNHewfoCtcO58Lrpx6yYPZ9d5QMOZ4DU0dY5BLaR0EOK2XH37Yl1j3Alexz4OrSqmcfZwQ5FwiJasFJ_HSxC1STJCyWQ_DdeUVUMqwtjPwxuwRNqYn3IPy749aha8Zmj5A0C9zQADnVvbbdnnPuuM8x6fDaPC6x-D64_g4DtCCk5I8WzZ-axP-p6n-AaZ39Ownx6qOr8lwhTrMr0dkw2l0pIZCUrXxzAok41JTquY0aAayQyHmnNmDKhGMXs4DWsk1Nyypk4GeZ28yCkIUSUMCpkoUPLEiEIlARQm6aG0SZ6sJH-tKU4ZwqnMo3TiVUqSjhSkK8WRxuFuKOpIUVHCyhzpH5RGl48-9Kg19eEioJTWMkQD0jYMuQXZ1Nnq5FccGWID6ij0SABFGmPFj0JqULyhRNEylJityf4cpyThak48tSJe1ZBOjaSrOeWRrCW_lRRndMJJQzzSEK_MjZRaJ12ymP05TtSEQ0s8qIgXm3tbaPRp9LalB3WMHOfJCv0cvc722PvHJ5IH7rScKNIIQPuu0zDO7bb0tH_Smq31MZkcSoQAjrbufQXddwrJFMXZ9Z6WH6PdxUNV8aoOBW3KvNAqE5itMDAUVRMY6vDcbiy4m097nqV1nbY1o28zlKSwLT07auCVTPw2FGEd59SJ419VYSUD_IoWlm28jHN77493wbfLHp_xmDjEES81VddiQ4HjvOzxAwVlkDqjQlWpSoViGO8uG_Lz0MGRh61kzi15klZzaKkaNr96F1sUz6z6bb-FHCaO6qAcqhJO663VHL4sU8urmhQuAlL3qgplJbLI4ZQJjSp14CljPtSeFlaOlZWqA2gI0a_hiPzit7cWw730vJwIeF-T-pGj5D9o1zsMbeVvEJ8AiuDe4JgZKH__cGzC1fs1pOG4H-nphVVlAv1CHfvjyD7fDqK7eroePMcK3MWNM7i5p18f0P_vasESz9uyw-Ddlu8Y7xn_fN43PKUW_frdveMd5K_xa3y7X35u7urB5b6T3gMGlwXSWVKVxX8"><img src="https://muskec06.github.io/tinyreel/media/edits/pendulum-wide-before.jpg" width="200" alt="pendulum-wide: before"></a><br>[`pendulum-clock.reel`](../evals/edit-bases/pendulum-clock.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbNjuM2DL77KQjPsaqgP0tyAR96KPoA7QsothILcWzXknd2-vSFRSXZmV3MoicmNL_vI2ma0gv8PXpY_Tzs036Dflr662_gnp74GuZLhDCD_2d3E6Rw85GAd_2Iz2DyKUIaPfjYu9XD6-j9BGnfZlhmD2lZ0givIY3gIIX-SuDi3RZhdTFCSLDMkJZMMLp5iLTaDrxW7KvUDASPcLp0L8xzJzysS0x-67ikGuJ-6l6XbYjg9iEs3W2Poa-q5L8mSCFNHqRgRCqov6-xhhj-9Z0Q8OrDZUydYQzOYZq6F2-9PxukicldkEYLqO8UBczNHawfYCucO5-rPmz95OHseg_cMCJYA21TYrgWUjqIaVuuvnuxrjXuBK9hSGOnqinMHm5cZBznFq0Un8dLEI3JMkLJbD8N15hViyrC2M_DW7BI2pqfco_Lvj1qFqwh3LIHAHtbAAZ6t3bbss9D0Qnznp4Nw8KbH4Obj-Doe0QKhkjxbNn5rE_6nqf4Blne07ifHqq6vCXEVOsyvR2TDbXSkhgJSjfHMChTjMlOq4jRoFpJDIOGMWIMqFYRezgNaSU0zJK2yYazJns5wyDOVcZwITMFlywzcqGyABcm63Fpszxaif5GY5wyiFOFR-nMq5REHSlQV4ojjcPdYtSRosKElTnSPyiNrh99GLjW2IeLgFpaSzg3IG1LOLMg26ZYnf2KccJ5C-oo9EiAizzGih2FNKBYi4lyS7jkxZriL3FKIq5hyNMo5FUt6jQcdTXDPLK16LcS44zOOGmQRxrklaWRUuusi5YXf4kTDeK4RR6ukJe397bg6OPobcsA6hg5xrIV-jl6vR344B-fSBm403LCSCOA23edhjB32zLg_slrttHHZDKoOURwuHXvK-i-U1Cmqs5u8Lj8CO4uFilltIkVbsqy0KiJxFIeCRe0jYTr-NxuJLqbz3ue5HWdtzXBbzPWqLAtAzlqYFRmfhuruIY5d-L4RymnMsKvksGyhUuYu3t_vIu-W_b0jOeZQxzxmmF1HW8xMMzLnj5QYAa5MypSqqiK1RjuLhvL89jDkYelsuSWPVmrPbRUA5tfvUsdF8-shm2_xRImjuqgHmkNp_XWaQZflqljtEGFi4DcPUq5pKKIHE6Z0VzlDjxlzIfa88IqsZKqJoKGmPwaj8gvfnvreLyXXpYTAu9rUj9ylOwH7XqHwa38DeITQBXdGxwzA_XvH45NuHq_xjwc9yM9vzBaZ9Av2LE_juzL7SC5q8frwXOswF1cmMHNA_76gP5_VwuSed6WHUbvtnLHeM_45_O-4TG15Nfv7h3vIH-Fr-ntfvm5uasHV_qOeg8YXBbIZwmtq_8A"><img src="https://muskec06.github.io/tinyreel/media/edits/pendulum-wide-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +2 −2 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbNjuM2DL77KQjPsVpBf5bkAj70UPQB2hdQbCUW4tiuJe_s9OkLi0qyM7uYoicmDL8f0QzlzfsJtGLfpGbg9rTA6dK9MM-d8LAuMfmt45JqiPupe122IYLbh7B0tz2GvnqBv0YPq5-Hfdpv0E9Lf_0V3DMTX8N8iRBm8H_vboIUbj4S8K4f8TeYfIqQRg8-9m718DoeltK-zbDMHtKypBFeQxrBQQr9lcDFuy3C6mKEkGCZIS2ZYHTzEGm1ui2B4PFh4ku2VVXJf0uQQpo8SMGIVFD_6L6GGP7xnRDw6sNlTJ1hDM5hmroXb70_G6SJyV2QRguo7xQFzM0drB9gK5w7n6s-bP3k4ex6D9wwIlgDbVNquBZSOohpW66-e7GuNe4Er2FIY6eqKcweblxkHOcWoxSf10sQjckyQskcPy3X6KpFFWHs5-UtWCRtzX9yj8u-Pc4sWEO4ZQ8A9rYADPRu7bZln4eiE-Y9PRuGB29-Dm4-gqPvESkYIsWzZeezPum7T_EdsjyncT89VHV5Soip1mV6O2YWaqUlMRKUbo5hUKYEk5NWEaNBtZIYBg1jxBhQrSL2SBrSSmiYJW2TA2dNznKGRZyrjOFCZgouWWbkQmUBLkzW49JmeYwS843GOmUQpwqP0plXKYk6UqCuFIeNI91i1WFRoWFlDvsHpdH1ow8D1xr7cBFQS2sJ5wakbQlnFmTblKhzXjFOOG9BHQc9DHCRx1ix4yANKNaiUW4Jl7xEU_KlTknENQx5GoW8qkWdhqOuZugjR4t5K7HO6IyTBnmkQV5ZGim1zroYecmXOtEgjlvk4Qp5eXtvC44-jt62DKCOkWMsR6Gfo9fbgQ_-8RcpA3daTlhpBHD7rtMQ5m5bBtw_eYE2-phMBjWHCA736X0F3XcKylTV2Q0elx_B3cUipYw2scKtXhYaNZFYyiPhgraRcB2f241Ed_N5g5O8iPMeJvjfjDUqbMtAjjMwKjO_jVVcw5w7cXyjlFMZ4YtksGzhEubu3h_vou-WPT3reeYQR71meLqOt1gY5mVPHyjQQe6MipQqqmI1hnvKxvJ77OHwYaks3nIma7WHlmpg86t3qePi6WrY9lssZeI4HdQjreG03jrN4OsydYw2qHARkLtHKZdUFJEjKTOaq9yBp4z5cPa8sEqtpKqJoCEmv8aj8qvf3joe70cvywmB9zWpHx4l-0m73mFwK3-H-ARQRfcGx8xA_duHaxOu3q8xD8f9ss4PjNYZ9At27PfDfbn3k7t6vPifYwXu4sIMbh7w0wf0_3tpIJnnbdlh9G4rbw_vGf94vkl4tJb8-sMbxTvIn-Fberu_1tzc1YMrfUe9BwwuC-S7hNbVvw"><img src="https://muskec06.github.io/tinyreel/media/edits/pendulum-wide-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −3 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbNjuM2DL77KQjPsaqgP0tyAR96KPoA7QsothILcWzXknd2-vSFRSXZmV3MoicmNL_vI2ma0gv8PXpY_Tzs036Dflr662_gnp74GuZLhDCD_2d3E6Rw85GAd_2Iz2DyKUIaPfjYu9XD6-j9BGnfZlhmD2lZ0givIY3gIIX-SuDi3RZhdTFCSLDMkJZMMLp5iLTaDrxW7KvUDASPcLp0L8xzJzysS0x-67ikGuJ-6l6XbYjg9iEs3W2Poa-q5L8mSCFNHqRgRCqov6-xhhj-9Z0Q8OrDZUydYQzOYZq6F2-9PxukicldkEYLqO8UBczNHawfYCucO5-rPmz95OHseg_cMCJYA21TYrgWUjqIaVuuvnuxrjXuBK9hSGOnqinMHm5cZBznFq0Un8dLEI3JMkLJbD8N15hViyrC2M_DW7BI2pqfco_Lvj1qFqwh3LIHAHtbAAZ6t3bbss9D0Qnznp4Nw8KbH4Obj-Doe0QKhkjxbNn5rE_6nqf4Blne07ifHqq6vCXEVOsyvR2TDbXSkhgJSjfHMChTjMlOq4jRoFpJDIOGMWIMqFYRezgNaSU0zJK2yYazJns5wyDOVcZwITMFlywzcqGyABcm63Fpszxaif5GY5wyiFOFR-nMq5REHSlQV4ojjcPdYtSRosKElTnSPyiNrh99GLjW2IeLgFpaSzg3IG1LOLMg26ZYnf2KccJ5C-oo9EiAizzGih2FNKBYi4lyS7jkxZriL3FKIq5hyNMo5FUt6jQcdTXDPLK16LcS44zOOGmQRxrklaWRUuusi5YXf4kTDeK4RR6ukJe397bg6OPobcsA6hg5xrIV-jl6vR344B-fSBm403LCSCOA23edhjB32zLg_slrttHHZDKoOURwuHXvK-i-U1Cmqs5u8Lj8CO4uFilltIkVbsqy0KiJxFIeCRe0jYTr-NxuJLqbz3ue5HWdtzXBbzPWqLAtAzlqYFRmfhuruIY5d-L4RymnMsKvksGyhUuYu3t_vIu-W_b0jOeZQxzxmmF1HW8xMMzLnj5QYAa5MypSqqiK1RjuLhvL89jDkYelsuSWPVmrPbRUA5tfvUsdF8-shm2_xRImjuqgHmkNp_XWaQZflqljtEGFi4DcPUq5pKKIHE6Z0VzlDjxlzIfa88IqsZKqJoKGmPwaj8gvfnvreLyXXpYTAu9rUj9ylOwH7XqHwa38DeITQBXdGxwzA_XvH45NuHq_xjwc9yM9vzBaZ9Av2LE_juzL7SC5q8frwXOswF1cmMHNA_76gP5_VwuSed6WHUbvtnLHeM_45_O-4TG15Nfv7h3vIH-Fr-ntfvm5uasHV_qOeg8YXBbIZwmtq_8A"><img src="https://muskec06.github.io/tinyreel/media/edits/pendulum-wide-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +2 −2 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbNjuM2DL77KQjPsaqgP0tyAR96KPoA7QsothILcWzXknd2-vSFRSXZmV3MoicmNL_vI2ma0gv8PXpY_Tzs036Dflr662_gnp74GuZLhDCD_2d3E6Rw85GAd_2Iz2DyKUIaPfjYu9XD6-j9BGnfZlhmD2lZ0givIY3gIIX-SuDi3RZhdTFCSLDMkJZMMLp5iLTaDrxW7KvUDASPcLp0L8xzJzysS0x-67ikGuJ-6l6XbYjg9iEs3W2Poa-q5L8mSCFNHqRgRCqov6-xhhj-9Z0Q8OrDZUydYQzOYZq6F2-9PxukicldkEYLqO8UBczNHawfYCucO5-rPmz95OHseg_cMCJYA21TYrgWUjqIaVuuvnuxrjXuBK9hSGOnqinMHm5cZBznFq0Un8dLEI3JMkLJbD8N15hViyrC2M_DW7BI2pqfco_Lvj1qFqwh3LIHAHtbAAZ6t3bbss9D0Qnznp4Nw8KbH4Obj-Doe0QKhkjxbNn5rE_6nqf4Blne07ifHqq6vCXEVOsyvR2TDbXSkhgJSjfHMChTjMlOq4jRoFpJDIOGMWIMqFYRezgNaSU0zJK2yYazJns5wyDOVcZwITMFlywzcqGyABcm63Fpszxaif5GY5wyiFOFR-nMq5REHSlQV4ojjcPdYtSRosKElTnSPyiNrh99GLjW2IeLgFpaSzg3IG1LOLMg26ZYnf2KccJ5C-oo9EiAizzGih2FNKBYi4lyS7jkxZriL3FKIq5hyNMo5FUt6jQcdTXDPLK16LcS44zOOGmQRxrklaWRUuusi5YXf4kTDeK4RR6ukJe397bg6OPobcsA6hg5xrIV-jl6vR344B-fSBm403LCSCOA23edhjB32zLg_slrttHHZDKoOURwuHXvK-i-U1Cmqs5u8Lj8CO4uFilltIkVbsqy0KiJxFIeCRe0jYTr-NxuJLqbz3ue5HWdtzXBbzPWqLAtAzlqYFRmfhuruIY5d-L4RymnMsKvksGyhUuYu3t_vIu-W_b0jOeZQxzxmmF1HW8xMMzLnj5QYAa5MypSqqiK1RjuLhvL89jDkYelsuSWPVmrPbRUA5tfvUsdF8-shm2_xRImjuqgHmkNp_XWaQZflqljtEGFi4DcPUq5pKKIHE6Z0VzlDjxlzIfa88IqsZKqJoKGmPwaj8gvfnvreLyXXpYTAu9rUj9ylOwH7XqHwa38DeITQBXdGxwzA_XvH45NuHq_xjwc9yM9vzBaZ9Av2LE_juzL7SC5q8frwXOswF1cmMHNA_76gP5_VwuSed6WHUbvtnLHeM_45_O-4TG15Nfv7h3vIH-Fr-ntfvm5uasHV_qOeg8YXBbIZwmtq_8A"><img src="https://muskec06.github.io/tinyreel/media/edits/pendulum-wide-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +2 −2 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- spin rod 0.8s..1.3s -18 origin=470,100 ease=out
+- spin rod 1.3s..2.3s 36 swing=19 ease=inout origin=470,100
++ spin rod 0.8s..1.3s -30 origin=470,100 ease=out
++ spin rod 1.3s..2.3s 60 swing=19 ease=inout origin=470,100
+
+GPT-6.2 Sol
+- reel 640x360 21s bg=#0e1a2e poster=13.6 sub=words audio=music
+- spin rod 0.8s..1.3s -18 origin=470,100 ease=out
+- spin rod 1.3s..2.3s 36 swing=19 ease=inout origin=470,100
++ reel 640x360 auto bg=#0e1a2e poster=13.6 sub=words audio=music
++ part 21s pendulum-clock
++ spin rod 0.8s..1.3s -30 origin=470,100 ease=out
++ spin rod 1.3s..2.3s 60 swing=19 ease=inout origin=470,100
+
+Gemini 3.8 Flash
+- spin rod 0.8s..1.3s -18 origin=470,100 ease=out
+- spin rod 1.3s..2.3s 36 swing=19 ease=inout origin=470,100
++ spin rod 0.8s..1.3s -30 origin=470,100 ease=out
++ spin rod 1.3s..2.3s 60 swing=19 ease=inout origin=470,100
+
+Qwen 3.8 Flash
+- spin rod 0.8s..1.3s -18 origin=470,100 ease=out
+- spin rod 1.3s..2.3s 36 swing=19 ease=inout origin=470,100
++ spin rod 0.8s..1.3s -30 origin=470,100 ease=out
++ spin rod 1.3s..2.3s 60 swing=19 ease=inout origin=470,100
+```
+
+</details>
+
+### van-wait
+
+> Make the van wait one second longer at the school; everything after that happens one second later.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXLbt02EN3rKw5kZFVG4FtSARUoghTuorsge0qiLNWKeEHy2tf9-kKkbBjXiZONKHLOmRnOg3ODL7PFaNflwfoneHeO9ncYPJgNqzUPNiAmwMlFgsmtq3vMR96ZccdvI5YYMDi_WR9gthEhulNAdBi9O8HgZPxgV5gIa4YZszsHWxXe2hVa0ovQFKytVEB_191Qywy3OLkQre8YRzj33aPzYyiKaC8RcYmrheCUCInyrfslwvKf7TjHo13u5tjVlGJa1rW7sY21U53VhGjushrNUaYLHkxWPzP1C7PhxkxT4e0Qcc_AG0qYpGCKXjSF7_SBY5IzYQ4cTzjOFFhNL80PcQItJUxQMEEv-_oGdzJxzhEv_9EUvKW45ZTiE5d5xxUFr49VUnxlapcqCsazhDEKQfN6KyXFJ3mcyiZZzqum-MrFLm0ouKZQNPOVyOutammJEL27t90N74VRCo_LGOeOHV5vbrP41y1bl-oj3zJFGFwTrjWEvMgGvpPHNWWvTC1yYsYVUhCu9FVW-HMqTFubvlgGt8GAM032SMzum81AwV-8O6BJrVkzljcoe3Nv_dN7inuImpKG_1xvv0JSRRqNMgyzc-v31cJsw-x8F6LxMdsYoJgkrFU_NzKsCcu5QLkuvTc_9D7BN6hGEdZQlPTACfm2HaZpZFoflDVxOJUoc7-GawtDM7LRFie3PqX3ofzINPnYotk_-6_Yvy3247Y8SKLpx6kpismMNrcuyZ1HQ1XRSoUi9fbRjrKqA6n3D2OVCoTJigXCdFWHoxpI6nGSM0hyxMkREjK6zZZFfqWSi7LSoarqSgfsLdSlFoquE-ID4tlvsCbYbtncOb6mtVUTqoqxSl7xVP0uj_Fkj13T6vZ9mqr4TtNXfl4xBrc6D4O6agKOfP9xJBEn705dLp0D2CPF8BeQA1Kc30XmLG3J-OvkoKSEEU5EWYTpkn07uVPaZPsvuwR_2aWchvMw2BCKIpgn7NWA8nN6yb85vy3bHUmj5nvDCI9LnBFnb-0xX0JVJjW_0UoElH_HN-OKpJAu210aRclOHlsHs05l9tfiQ0wzLFvPpXZA8pX2qbMlYS7AZ2EOyJ_bmGRHVT4LcxF_ee3x8-SyI3o7OW-xnrdhrsrifw"><img src="https://muskec06.github.io/tinyreel/media/edits/van-wait-before.jpg" width="200" alt="van-wait: before"></a><br>[`delivery-route.reel`](../evals/edit-bases/delivery-route.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXLbt02EN3rKw5kZFVG4FOPAipQBCncRXdB9pREXalWRIHk9b3u1xciZcO4TpxsRJFzzsxwHpw7fJkMBrPMj8Y9wdlzML9D41GvWIx-NB4hAjYbCEa7LPaSjpzVw45fB8zBo7duNc5DrwN8sJtHsBic3aCxadebBTrA6H7CZM_eFJkzZkEp6VWUFKwplEd3au-oYZobbNYH41rG4c9de7Fu8FkWzDUgzGExEJwSIZG_dT-Hn_8zLee4mPk0hbaiFOO8LO2dqY0Zq6TGB31KakqOPF7wYLLqmVm-MGuu9ThmzvQBDwy8poRJCqbotaRwbXngmORM6APHI44zBVbRa_1DnEBDCRMUTNDrvr7BbTpMKeL5PyUFbyjuOaX4xGXacUXBq2OVFF-Z2qWKgvEkYYxC0LTeS0nxSR6nso6W01pSfOVil9YUvKRQNPGVSOu9amgOH5x9MO0d74RWCpd5CFPLDq9Xuxr8a-e1jfWRbhkjDF4SXpYQ8ipruFYe15Sd0pVIiRkWSEG4Km-ywp9ToZtKd9nc2xUanJVkj8Rkv5kEFPzFuwMa1eolYXmNvNMPxj29p7iDqCip-c_1dgskVaQukft-snb5vlrotZ-sa33QLiQbPRSThDXq50b6JWI5F8iXuXP6h95H-ApVK8JqipweOCHftsM4DqwsD8oSOZxK5Klf_a2Fvh7YYLLNLk_xfcg_spJ8bFDvn_1X7N8G-3GTHyRRd8NYZ9moB5Nal6TOo74oaKF8Fnv7aEdZVJ5U-4exQnnCVME8YfvJUQ0k9jhJGSQp4uQICRnsavIsvVLRRVmUviiqovTYW6iNLRRsK8QHhLNbYbQ37bzac3hNa4raFwVjhbzhqepdHhPRHlM3tKp5n1YWfKfd-nnD6O1iHTSqovY48v3HkURszm5tKp0D2CHG8BeQPWKc30WmLK3R-OvkIKeEEU5Envnxmnzb7BY3yf7LLsJfdjGn_tz3xvss8_oJezUg_xxf8m_WrfN6InHUfG8Y4TKHCWFyxhzzxRd5VPMbLYRH_nd4M65IDOm8nuIoinbS2DqYqcz-mp0PcYYl66nUDki60j511ihMBfgsTAH5cx2i7KjKZ2HS_uW1x8-TywzozGidwXJe-6nIs_8B"><img src="https://muskec06.github.io/tinyreel/media/edits/van-wait-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>not landed · +9 −9 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVVNb9w2EL3rVzzI6KmMwG9pDypQBC3cQ29G7pRErVQrokBy7XV_fSFSNoxN4vQiipz3ZobzwfHWLtCSXoWmMJfo0J3bO2qZ4RabC9H6lnGES9c-Oz-EYjM-gtNKBQx2mZ-sfymKOzxMFk9mxWLNkw2Ik8VgNxdh1gGDd1uAwWZ8bxeYCGv6CSG6rSqivUbEOS4WglMiJMqHxM7K4d0l2hJh_te2nOPZzucptjWlGOdlae9sY-1YZzUhmnNWoznK5MDBZPUrU78xG27MOBbe9hGPDLyhhEkKpuhVU_hWHzgmORPmwPGE40yB1fTa_BAncKKECQom6HVfv8FtJk7wzgwo_9YU_ERxzynFZy7zjisKXh-rpPjC1C5VFIxnCWMUgub1XkqKz_I4lU2ynFdN8YWLXdpQcE2haOYrkdd7daIlQvTu0bZ3vBNGKTzPQ5xadni9utXiHzevrXeXdci3zCnmmnCtIeRVNvCtPK4pO2VqkRMzLJCCcKVvssJfU2FOtemKuXcrDDjTZI_E5L7aDBT8zbsDmtSaJWN5g7Izj9a_fKS4g6gpafjP9XYLJFWk0ShDPzm3fF8tzNpPzrchGh-zjR6KScJO6udG-iVhORcol7nz5ofeJ_gK1SjCGoqSHjghv22HcRyY1gdlSRxOJcrce-HWQt8MbLDF5paX1L_lJ6bJpxOa_bP_iv17wn58Kg-SaLphbIpiNIPNrUty59FQVfvTUKS34mhHWdWB1PuHsUoFwlTFAmH7yVENJPU4yRkkOeLkCAkZ3GrLYnTL4p6Ti7LSoarqSgfsLdSmFoquFeIXxItfYU2w7by6S3xPO1VNqCrGKnnDU_WHPCaSPaZuaPXpY5qu-E679fOG0bvFeRjUVRNw5Pu3I4nYvNvaXDoHsEOK4f9A9khx_hCZs7Qm4--Tg5ISRjgRZRHGa_Ztc1vaZPtvuwR_26Wchkvf2xCKIpgXpEFR_pFe8q_Or_N6Jmk6fHdYPM9xQpy8tcesCFWZ1PxKKxFQ_hWRQ5xJe0RJCum8ntNYSXZ651frD2Yusz9nH2IaONl6LrUDkq-0T501CXMBvgpzQH5fhyQ7qvJVmLU_vPf4dXLZAZ0dnbdYLms_VWXxHw"><img src="https://muskec06.github.io/tinyreel/media/edits/van-wait-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +12 −11 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXLbt02EN3rKw5kZFVG4FPSLaACRZDCXXQXZE9JlKVaEQWS177u1xciacO4TpxsRJFzzsxwHpwbfJkNRrMuD8Y9wdlzML9D40FvWI1-MB4hAnYbCCa7rvYxHTmrxwO_jViCx2DdZpyH3kb4YHePYDE6u0Nj124wK3SA0cOM2Z69qQpnzIpa0ouoKTitlEd_191QwzQ32K0PxnWMw5_77tG60RdFMJeAsITVQHBKhET51v0SfvnPdJzj0Sx3c-gaSjEt69rdmNaYqUlqfNB3SU3NUcYLZiZrnpn1C7PlWk9T4cwQcM_AW0qYpGCKXmoK19UZxyRnQmccjzjOFFhDL-0PcQInSpigYIJejvUNbtdhThEv_zmidaK45ZTiE5dpxxUFb_IqKb4ydUgVBeNJwhiFoGm9lZLik8ynso2W01pTfOXikLYUvKZQNPGVSOutOtESPjh7b7ob3gutFB6XMcwdy15vdjP41y5bF-sj3TJGGLwmvK4h5EW2cJ3M15S90o1IiRlXSEG4qq-ywp9ToU-N7otlsBs0OKvJEYnZfjMJKPiLdxka1eo1YXmLstf3xj29p7iHaChp-c_19iskVaStUfphtnb9vlrobZit63zQLiQbAxSThJ3Uz40Ma8RyLlCuS-_0D72P8A2qVYS1FCXNOCHftsM0jayuM2WNHE4lytSv_trC0I5sNMVu16f4PpQfWU0-ntAen-NXHN8TjuNTmUmi7cepLYpJjya1LkmdR31VHU1fxN7O7SirxpPm-DBWKU-Yqpgn7DjJ1UBij5OUQZIiTnJIyGg3UxbplYouyqr2VdVUtcfRQl1soWA7IT4gnN0Go73pls2ew2vaqWp9VTFWySueat7lMRHtMXVFa07v0-qKH7RrP68Yg12tg0ZTtR4533_kJGJ3du9S6WRgjxjDX0AOiHF-F5mytEXjr5ODkhJGOBFl4adL8m23e9wk-y-7CH_ZxZz68zAY74vC6yfEEVB-ji_5N-u2ZbsjcdR8bxjhcQkzwuyMyfPFV2VU8xuthEf5d3gzrkgM6bLdxVEU7aSxlZmpzP5anA9xhiXrqdQyJF3pmDpbFKYCfBamgPy5jVGWq_JZmLR_ee3x8-QyI3ozWWewnrdhrsrifw"><img src="https://muskec06.github.io/tinyreel/media/edits/van-wait-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +10 −10 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVXLbt02EN3rKw5kZFVG4FPSLaACRZDCXXQXZE9JlKVaEQWS177u1xciacO4TpxsRJFzzsxwHpwbfJkNRrMuD8Y9wdlzML9D40FvWI1-MB4hAnYbCCa7rvYxHTmrxwO_jViCx2DdZpyH3kb4YHePYDE6u0Nj124wK3SA0cOM2Z69qQpnzIpa0ouoKTitlEd_191QwzQ32K0PxnWMw5_77tG60RdFMJeAsITVQHBKhET51v0SfvnPdJzj0Sx3c-gaSjEt69rdmNaYqUlqfNB3SU3NUcYLZiZrnpn1C7PlWk9T4cwQcM_AW0qYpGCKXmoK19UZxyRnQmccjzjOFFhDL-0PcQInSpigYIJejvUNbtdhThEv_zmidaK45ZTiE5dpxxUFb_IqKb4ydUgVBeNJwhiFoGm9lZLik8ynso2W01pTfOXikLYUvKZQNPGVSOutOtESPjh7b7ob3gutFB6XMcwdy15vdjP41y5bF-sj3TJGGLwmvK4h5EW2cJ3M15S90o1IiRlXSEG4qq-ywp9ToU-N7otlsBs0OKvJEYnZfjMJKPiLdxka1eo1YXmLstf3xj29p7iHaChp-c_19iskVaStUfphtnb9vlrobZit63zQLiQbAxSThJ3Uz40Ma8RyLlCuS-_0D72P8A2qVYS1FCXNOCHftsM0jayuM2WNHE4lytSv_trC0I5sNMVu16f4PpQfWU0-ntAen-NXHN8TjuNTmUmi7cepLYpJjya1LkmdR31VHU1fxN7O7SirxpPm-DBWKU-Yqpgn7DjJ1UBij5OUQZIiTnJIyGg3UxbplYouyqr2VdVUtcfRQl1soWA7IT4gnN0Go73pls2ew2vaqWp9VTFWySueat7lMRHtMXVFa07v0-qKH7RrP68Yg12tg0ZTtR4533_kJGJ3du9S6WRgjxjDX0AOiHF-F5mytEXjr5ODkhJGOBFl4adL8m23e9wk-y-7CH_ZxZz68zAY74vC6yfEEVB-ji_5N-u2ZbsjcdR8bxjhcQkzwuyMyfPFV2VU8xuthEf5d3gzrkgM6bLdxVEU7aSxlZmpzP5anA9xhiXrqdQyJF3pmDpbFKYCfBamgPy5jVGWq_JZmLR_ee3x8-QyI3ozWWewnrdhrsrifw"><img src="https://muskec06.github.io/tinyreel/media/edits/van-wait-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +10 −10 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- words stage 4.7s,7.7s,11.5s,14.1s,16.7s "depot,route,bakery,school,library,done"
+- follow van 12.6s..14s path=road to=79% turn ease=inout
+- follow van 15.2s..16.6s path=road turn ease=inout
+- color c 14.1s #8a97ab>#ffd166 prop=stroke
+- words n 7.8s,11.5s,14.1s "0,1,2,3"
+- sfx 14.1s pop
+- sfx 16.7s success
+- say 14.1s "And the library."
+- say 16.7s "Three parcels delivered before lunch."
++ words stage 4.7s,7.7s,11.5s,15.1s,17.7s "depot,route,bakery,school,library,done"
++ follow van 13.6s..15s path=road to=79% turn ease=inout
++ follow van 16.2s..17.6s path=road turn ease=inout
++ color c 15.1s #8a97ab>#ffd166 prop=stroke
++ words n 7.8s,11.5s,15.1s "0,1,2,3"
++ sfx 15.1s pop
++ sfx 17.7s success
++ say 15.1s "And the library."
++ say 17.7s "Three parcels delivered before lunch."
+
+GPT-6.2 Sol
+- # The delivery route: a van leaves the depot, follows the road round its corners and stops to drop a parcel at each house.
+- reel 640x360 19.5s bg=#0e1a2e poster=12 sub=words
+- words stage 4.7s,7.7s,11.5s,14.1s,16.7s "depot,route,bakery,school,library,done"
+- follow van 12.6s..14s path=road to=79% turn ease=inout
+- follow van 15.2s..16.6s path=road turn ease=inout
+- color c 14.1s #8a97ab>#ffd166 prop=stroke
+- words n 7.8s,11.5s,14.1s "0,1,2,3"
+- sfx 14.1s pop
+- sfx 16.7s success
+- say 14.1s "And the library."
+- say 16.7s "Three parcels delivered before lunch."
++ reel 640x360 auto bg=#0e1a2e poster=12 sub=words
++ part 20.5s delivery
++ # The van leaves the depot and drops a parcel at each stop.
++ words stage 4.7s,7.7s,11.5s,15.1s,17.7s "depot,route,bakery,school,library,done"
++ follow van 13.6s..15s path=road to=79% turn ease=inout
++ follow van 16.2s..17.6s path=road turn ease=inout
++ color c 15.1s #8a97ab>#ffd166 prop=stroke
++ words n 7.8s,11.5s,15.1s "0,1,2,3"
++ sfx 15.1s pop
++ sfx 17.7s success
++ say 15.1s "And the library."
++ say 17.7s "Three parcels delivered before lunch."
+
+Gemini 3.8 Flash
+- reel 640x360 19.5s bg=#0e1a2e poster=12 sub=words
+- words stage 4.7s,7.7s,11.5s,14.1s,16.7s "depot,route,bakery,school,library,done"
+- follow van 12.6s..14s path=road to=79% turn ease=inout
+- follow van 15.2s..16.6s path=road turn ease=inout
+- color c 14.1s #8a97ab>#ffd166 prop=stroke
+- words n 7.8s,11.5s,14.1s "0,1,2,3"
+- sfx 14.1s pop
+- sfx 16.7s success
+- say 14.1s "And the library."
+- say 16.7s "Three parcels delivered before lunch."
++ reel 640x360 20.5s bg=#0e1a2e poster=12 sub=words
++ words stage 4.7s,7.7s,11.5s,15.1s,17.7s "depot,route,bakery,school,library,done"
++ follow van 13.6s..15s path=road to=79% turn ease=inout
++ follow van 16.2s..17.6s path=road turn ease=inout
++ color c 15.1s #8a97ab>#ffd166 prop=stroke
++ words n 7.8s,11.5s,15.1s "0,1,2,3"
++ sfx 15.1s pop
++ sfx 17.7s success
++ say 15.1s "And the library."
++ say 17.7s "Three parcels delivered before lunch."
+
+Qwen 3.8 Flash
+- reel 640x360 19.5s bg=#0e1a2e poster=12 sub=words
+- words stage 4.7s,7.7s,11.5s,14.1s,16.7s "depot,route,bakery,school,library,done"
+- follow van 12.6s..14s path=road to=79% turn ease=inout
+- follow van 15.2s..16.6s path=road turn ease=inout
+- color c 14.1s #8a97ab>#ffd166 prop=stroke
+- words n 7.8s,11.5s,14.1s "0,1,2,3"
+- sfx 14.1s pop
+- sfx 16.7s success
+- say 14.1s "And the library."
+- say 16.7s "Three parcels delivered before lunch."
++ reel 640x360 20.5s bg=#0e1a2e poster=12 sub=words
++ words stage 4.7s,7.7s,11.5s,15.1s,17.7s "depot,route,bakery,school,library,done"
++ follow van 13.6s..15s path=road to=79% turn ease=inout
++ follow van 16.2s..17.6s path=road turn ease=inout
++ color c 15.1s #8a97ab>#ffd166 prop=stroke
++ words n 7.8s,11.5s,15.1s "0,1,2,3"
++ sfx 15.1s pop
++ sfx 17.7s success
++ say 15.1s "And the library."
++ say 17.7s "Three parcels delivered before lunch."
+```
+
+</details>
+
+### throw-no60
+
+> Remove the 60° throw: its arc, the ball's flight on it, and every mention of sixty in the labels and narration.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVVLjuM2EN3rFAX1MhyCP8nSBFpkk6yyCDAXoKXSB2GLBkm32jlVn2FOFpCU3bbTi6xos-q9evWh6gV-zM5uoNcBeh36-TuEGcHrV4SQLQEkI1Cz5KMqGHByiP5XcKgNnLTTR2u0J-AtyOxVMzDxDHbCMKO7QieLHsazCzP6QAuHaKBW7F3WDHhLKw_HqXthyLVAOFkf0HW8oTX487HbrBt8UQR8DxCWYBCkYEQqKJ9SKMEv_2AnBGy4THPoDozBuBjTvWCDOB4yhw96yhy1gPKaxw7mhyu4voEbofU4Fg77AJOz53UARkTbpBTU7iSlamRfLL1dcwHRQc2IqGs4e3SZvRLgg7N_Y_fSNwMfsDjpMIOWDMo_WwaiZfCXaBitgDcM1IHHq_IGUqjlOMK2DGHuRI682hVh0H7uKlLvfPV_-b6pL_iOqun_D5-q7vgkZ3BgUEn2SDaOA6_rnUx-RWaWFeGVRx1ENCqdktVPNbnKyd0yHFStiOQHKCX7-bHP2c-Pa8P2SFewXvvZug7XYQ8notIULp734R4EX8MJqCpBRMOgVNXPj--3sX2Ot6P3eD5oF3L3p1gWwlsG2jm7fRvstmasUrfY7TiwcSz6xfUG4aiNgTYOFYPmxt_o6licrLlkIig5i4kcgHN1dwrgQiVo-t82-ykh-beyfGCEZe1ivKIY9YD5RZH8JpinlNHKF-nJ7Q9F0caTA1WecEZbT3hFa__5bsjk9NsSLiQ2h8TGkFi3shic3tJkc1p5SiWVvhitMXbL6X5eQxyyLrqGs1sLP74nI2yztX6GN2s6RlWWOyU9lFZU-GJe0s0h_k7WV04Mh0PyaOJtTsRw4JIKnyeIPI7RLjR-iWJ-lHJJ-ZPUO8Mutr4XG83PajOrqiDVi1J-oPUT651hZ1XVHWuq81c1eBXECEi4BG99BiQif-579L4ovL5AbObtM5mikpT4EmA0C3pYVtDQn90bQq-NwQH07ctOy8TxC4stKv_IbYbT2RgfCdJYx52xzdYgbPryCPhx3SJhXly4XNfHTUBcFB5mdPiI-y2AX94_AZ9i52Wa0RE4nq_oJSt4Q3fJq8ufbHik-93G4OPyhjfCh20EdgRtDC2LfwE"><img src="https://muskec06.github.io/tinyreel/media/edits/throw-no60-before.jpg" width="200" alt="throw-no60: before"></a><br>[`projectile.reel`](../evals/edit-bases/projectile.reel) | does not compile | <a href="https://muskec06.github.io/tinyreel/playground/#z=nZVNjuM2EIX3OkVBvYyG4J9keQBt06sACZIL0GLJEkKLBklZ7ZwqZ8jJApKy22709GJWtIt836tikZRDNNBI-iYaCqz2cDh2LxSZ4ghn6wO6jknSgl8O3Wqd9sUL_KlOCEYtcz-CPyPq7xBGBFn_9y-E0dkVjJq1h0G5MKKDMKo5rRD0toIURcC3AGEKBkFwWgkJ5V9JrGYNvQr9WIKf_sGOc1hxOo6h21EKw2RM94It4rADNfejdd1p0tpgJvqgjpnYcCh_V04drFEbiu1uqOaOarlSw_BD1Oud9erUZQrXn0cJemfFnfgCJFGJL0CyvoPipn8BGgbNmuYDyGEf4OjsMmugFd-36QDITSKEbEVfTL2dc6_QQUMr3jSweHTZq-bgg7N_Y_fSt5ppLM4qjKAEhfK3PQW-p_AHbympgbUU5I7FUHkXbQWukw5jx7PzbGcErfzY1VWz8WT9wBOMwo5CLegzbCsyw8RnMDPNCCcW86h4K9MoaPODdPJOGwaykZVgu-d2iU97hLPeXHhMMLnE8dHlKc-bC4e65hVvae7ldxiWeGt8-Oj33EoflAu5Sce4GxXbU1DO2fWbtuuctVLevfeDpsNQ9JPrDcJBGQP72HsK7Z3fqvpQnK25ZhCUjMZCdsCYfBg5MC6TNP3ft9soIK3fi_KJCNPcRb-iGJTGfOOrfEupJ4SS2hcne_l8BgZnTx2tOC20U2s6YIzUnhBBhC8Ga4xdcznvYYhnp4tLw-Lmwg9vaRLW0Vo_wsWajhJZjJPG7bmoSeNzevnOV8cUIjH8vuwVWrLbAsf8-10jaHVilWEpTsiesEdpTJsT_iiQdQ4Rwnj0yfU9RGVa_1jhw8RWo6wfaozTH4tMfideGQ5Jl-S1z4IE8kvfo_dF4dUV0p7f3uHkWqX3eAowmAk9TDMo6Bd3QeiVMahBwXl7ZEmZGL_Q2IPbcwnnxRgfAelcxs_AOlqDsKrrs2BzDRDGyYUraDw6RH9PIH9URnT4rPvVunD9NkwXvEngaNHfLxLYAZQxpCz-Bw"><img src="https://muskec06.github.io/tinyreel/media/edits/throw-no60-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +23 −22 | <a href="https://muskec06.github.io/tinyreel/playground/#z=bVRLjts4EN3zFAX1MhqCP_0SaJusshhgLkBLJYkIWzRIutXOqXKGnGxASnbsRla0i_U-fCzxBf5bvNtAryMMOg7LZ4ipEEBHkCzXVQUjzh4xfAGP2sJZe31yVocSNhOX1DA7s84wXXxcMERKPKKFWrF3WTPgVYDT3L8w5FognF2I6HuuIFxO_eb8GAiJ-B4hmmgRpGClVFB8cFZAMD-xFwI2NPMS-4YxmIy1_Qu2iFOzc4So552jFlDcrB5g3tzA9R3cCq2niXgcIszeXdYRWCm6NttXR5OUqpUDMYNb94DQQ81KUddwCeh39kpAiN79wP5laEc-IjnruICWDIrvHQPRMfhXtIxWwFsGquGpVNxBCrWcJtjMGJde7MqrWxFGHZa-KuuDT1UPfJIzaBhUkj2TTdPI6_ogk38js2ZFeOXJRylalVfJ6g9nuNnZ07UcVK1KyRsoJPv965brIXDD6HVYnO9xHQ8VkQxmlbQ-qjz5vKkIqCpRipZBoarfvz7fJ-uj3oE-9ELUPu6XNKc0St4x0N677Z_RbeuOVequ3U0jmyYyGD9YhJO2Frp09wzaO3-rqxM5O3vdiaDgLB2kAc7VwyqAC5Wh-X_XHquE3N_J4okRzNonPUImPeI--OU-uixQymgVSP4yjnlWtA1lQ1UoOaNd-DPY5ez1m4nXMt1GmcIqyOj1lqeO0ypQKqkMZHLWum0_458ypIHqU2u8-JWE6T1vwrY4FxZ4c7ZnVO0e52yC0oqKQBaTK036nXdfeWk5NLmjTdXdhKogG6aUC9p9sPGwcRhR1YORfNC_OXkVpU1573CZ1DIgE4XLMGAIhAR9hZTj_SHJqmV-UEyEyRoMYFbQMFz8G8KgrcUR9P15o0Xm-MRSUMW3PWc4X6wNiSBPVFwwWbQIm74-Aw7VCHExPl5vb-jdgNXrGGBBj8-4ry51T-YNbxCYHYb7JwBuAm0tLcj_"><img src="https://muskec06.github.io/tinyreel/media/edits/throw-no60-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +8 −14 | no answer |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Throw and catch: the same throw at 30, 60 and 45 degrees; real parabolas, so 30 and 60 land together and 45 goes furthest.
+- path a60 "M90 290 Q280.5 -40 471 290" stroke=#b48cff width=2 fill=none dash=5,6
+- text l1 464,317 "30° and 60°" size=13 fill=#c8d1de anchor=end
+- words stage 4.8s,7.4s,10.9s,15.6s "parabola,gravity,30°,60°,45°"
+- words l1 13.2s "30°,30° and 60°"
+- draw a60 10.9s..13.1s
+- follow ball 10.9s..13.1s path=a60 turn
+- sfx 10.9s whoosh vol=0.4
+- say +0.3s "At sixty degrees it flies higher, but lands in the very same spot."
++ # Throw and catch: the same throw at 30 and 45 degrees; real parabolas, so 45 goes furthest.
++ text l1 464,317 "30°" size=13 fill=#c8d1de anchor=end
++ words stage 4.8s,7.4s,10.9s,15.6s "parabola,gravity,30°,45°"
+
+GPT-6.2 Sol
+- # Throw and catch: the same throw at 30, 60 and 45 degrees; real parabolas, so 30 and 60 land together and 45 goes furthest.
+- reel 640x360 19.5s bg=#0e1a2e poster=18.6 sub=words
+- text title 320,34 "Throw and catch" size=22 weight=700 fill=#e8eef7
+- text stage 320,62 "parabola" size=17 weight=600 fill=#82aaff
+- path a60 "M90 290 Q280.5 -40 471 290" stroke=#b48cff width=2 fill=none dash=5,6
+- line m1 471,284 471,306 stroke=#c8d1de width=2
+- text l1 464,317 "30° and 60°" size=13 fill=#c8d1de anchor=end
+- words stage 4.8s,7.4s,10.9s,15.6s "parabola,gravity,30°,60°,45°"
+- fade g 4.8s..5.2s
+- hide g 7.2s
+- fade m1,l1 7.8s..8.2s
+- words l1 13.2s "30°,30° and 60°"
+- draw a60 10.9s..13.1s
+- follow ball 10.9s..13.1s path=a60 turn
+- sfx 10.9s whoosh vol=0.4
+- draw a45 15.6s..17.6s
+- follow ball 15.6s..17.6s path=a45 turn
+- sfx 15.6s whoosh vol=0.4
+- fade m2,l2 17.6s..17.9s
+- sfx 17.6s success
+- say +0.3s "At sixty degrees it flies higher, but lands in the very same spot."
+- say +0.3s "Forty five degrees goes furthest of all."
++ reel 640x360 15s bg=#0e1a2e poster=14.8 sub=words
++ # Same launch speed: the 45° throw lands farther than the 30° throw.
++ text title 320,34 "Throw and catch" size=22 weight=700 fill=#e8eef7 anchor=middle
++ text stage 320,62 "Parabola" size=17 weight=600 fill=#82aaff anchor=middle
++ text stageG 320,62 "Gravity" size=17 weight=600 fill=#82aaff anchor=middle
++ text stage30 320,62 "30°" size=17 weight=600 fill=#4ea3ff anchor=middle
++ text stage45 320,62 "45°" size=17 weight=600 fill=#ffd166 anchor=middle
++ line m1 471,284 471,306 stroke=#4ea3ff width=2
++ text l1 464,317 "30°" size=13 fill=#4ea3ff anchor=end
++ move title,stage 0s..0.5s from=0,20
++ hide stage 5.6s
++ fade stageG,g 5.6s..6s
++ hide stageG 8.7s
++ hide g 8.7s
++ fade stage30,m1,l1 8.7s..9.1s
++ hide stage30 12.2s
++ fade stage45 12.2s..12.6s
++ draw a45 12.2s..14.2s
++ follow ball 12.2s..14.2s path=a45 turn
++ sfx 12.2s whoosh vol=0.4
++ fade m2,l2 14.2s..14.5s
++ sfx 14.2s success
++ say +0.3s "Forty-five degrees goes furthest of all."
+
+Gemini 3.8 Flash
+- # Throw and catch: the same throw at 30, 60 and 45 degrees; real parabolas, so 30 and 60 land together and 45 goes furthest.
+- reel 640x360 19.5s bg=#0e1a2e poster=18.6 sub=words
+- path a60 "M90 290 Q280.5 -40 471 290" stroke=#b48cff width=2 fill=none dash=5,6
+- text l1 464,317 "30° and 60°" size=13 fill=#c8d1de anchor=end
+- words stage 4.8s,7.4s,10.9s,15.6s "parabola,gravity,30°,60°,45°"
+- words l1 13.2s "30°,30° and 60°"
+- draw a60 10.9s..13.1s
+- follow ball 10.9s..13.1s path=a60 turn
+- draw a45 15.6s..17.6s
+- follow ball 15.6s..17.6s path=a45 turn
+- sfx 15.6s whoosh vol=0.4
+- fade m2,l2 17.6s..17.9s
+- sfx 17.6s success
+- say +0.3s "At sixty degrees it flies higher, but lands in the very same spot."
++ # Throw and catch: throws at 30 and 45 degrees; real parabolas, with 45 going furthest.
++ reel 640x360 15s bg=#0e1a2e poster=14 sub=words
++ text l1 464,317 "30°" size=13 fill=#c8d1de anchor=end
++ words stage 4.8s,7.4s,10.9s "parabola,gravity,30°,45°"
++ draw a45 10.9s..12.9s
++ follow ball 10.9s..12.9s path=a45 turn
++ fade m2,l2 12.9s..13.2s
++ sfx 12.9s success
+```
+
+</details>
+
+### heart-100
+
+> Make the heart beat faster, 100 beats a minute: the squeeze, the drum and the counter should all match.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=rVU9k-M2DO31KzDaMjwOSX3RN6PiZidFiuvSJB0lQRazsqiI1Hp9vz7DD3nPe7NdGsuk8B4eAAF4gj8nhAnV5jpU7isoWPfLCm5SDuy_O-IPtKCWATac1RtaAt1szACb2ZcB3IQw78s5mvhTZ4YbAQUXs2hnNnCb6pGAJ7f-Wi-7Q5ptiDPUJXsragZC0MpCd26fGHIlEFZjHW6tYGD3rr2abbCg9kGb9rJb3WeZwzcHTrsZoRCMFCXkD3HkYPUPbIWAK-rz5NqGMRj1PLdPKBHHJjJYp86RoRaQ-8ATkDcHsL4DpVBqHLNVuSk6gvy7YAxExeCZCwb-4J-8YMDrCriQ8MxlDVw08WWZjKoKnu8XvIwGRUIIGSn8M_AnH3_nRwRVKcshRtCtF29A-IlBzo6w5a9hj-MYEStuASG4gPwoyBG2uFsPp-GU9Xrr56PCZcOI11XKaLSYBcG6zbxg-1SiKsYRrnpwU1vAoOzUlqQ-GPxXEQhE-QlBDOpXgqB5nqGqvfcS8iDm0FslvadxYOMIaukns7XWqc2l_ESkKEvIvYiPwHHsiq54BCbNigfFUkCdjGOQ9_cipqSRnxh0kYCf3hlS6Q6DyCCk_GgQPrLQOpB_9x1yqmEqGMw1fKn9bw2ThLmCL0Xpj5UIBy5hEv-rVX4vUIXIpLoX6L2C_xi9tHEc9GqN_7JsVAPGDiWxy5illNHKZrGdU-vRkyXSEs5pbQkvKbeEN34ahG4kvpdJqDgJgyVNFbIph3lmezWnpgdGi-DgZIFRygGVxbZT_QuYTZ_10qYueQB595SWtLDAPVhKsFe9nNuyjgR6Mbv7yDBs-8UmrBAenL_Q3Ldi21TwauaW0TomIEqfZ6I4UQKkpVTS0mZ21QukOyospZxRYcEPww1XVK5tooBZL6i2Q0FqwcgdEtLNpOOkExAySCkXifx-633ygsoH9uozdlH6-NQ1fXyhIpTy2pfkJ0hSsF6IHyehYpTyhkqb9WZf4lziTZR08mBGaVNlmVU3YKG-f5l9S2XQNq0dAqrzCfeLxPcpmBFu3m7U1tE8oH9jIeN_vK8n4u2X9wWlzspndxniv0fc76qfwjYCi8tg0zZz02b28_TTPnMGVt2_wL6CebudcSEPNGndLeDlqvdleJ1MGnePbr-lUI-16HNsAV9xu0U1yufArvoFPwAdbGgdiRvZZypkyOIrLu4Go37Fj8s1z_4D"><img src="https://muskec06.github.io/tinyreel/media/edits/heart-100-before.jpg" width="200" alt="heart-100: before"></a><br>[`heartbeat.reel`](../evals/edit-bases/heartbeat.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVVNj6Q2EL3zK0rMMV7LNh_tjsQhWkVKDnvLJbkZKBpnaJvYZntmf31kbHq2ZzW3vQCGeq9eVVFVT_DXjDCjcqFHFX4FBet2XSHMKoD_b0P8hh6UGcHhol7QE-gXa0dwdjMjhBlh2cwlmcRTb8dXAgqu1uhgHQSnBiQQyT1wxuInbbaAtHCIC7Q1e6laBkLQxkN_6Z4YciUQVusDuk4w8Fvf3awbPaht1La7bl4PRRHwJUDQYUGoBCNVDeVDLCV4_Q07IeCG-jKH7sQYTHpZuieUiNMpMfigLomhFVDG4DOQnw5gewdKodQ0FasKc3IE5RfBGIiGwWcuGMRDvPOKAW8b4ELCZy5b4OKUPtbZqGng8_0Fr5NBlRFCJop43_mzj3_KI4KmlvWYIujXazQg_MygZEfY8sewp2lKiBXdjhBcQHkU5Ahb3K3H83guBu2G5ahyfWIk6qplMjLWIPjg7DN2TzWqaprgpscwdxWMys9dTdqDIf4ZO4GoPyBIQf1IsGteFmja6L2Gchdz6G2y3vM0smkCZYbZus4H5ULOT0KKuoYyingPnKa-6qtHYNas-K5YCmizcQry_l2klJzkBwZ9IuDnN4ZcusMgMQgp3xvsP9nePlB-iR1ybmGuGCwtfGrjtYVZwtLAp6qOx0bsBy5hFj_VqrwXqEFkUt0L9FbBf602XRoJg1rTU1FMasTUoSR1GfOUMtr4IrVzbj169kR6wjltPeE15Z7wU5wGezeS2MtkrzjZh0ueLMSpgGXhB7XkpgdGq93B2QOjlAMqj12vhmewTl-06XKXPICie0qFoJUHHtFSgr9pc-lalhi0sVt4TzG67eofwOUzLWMvdnHKfbVLx2ibUpDELwtRnCgB0lMqae0Lv2oD-R0VnlLOqPAQx6HDFVXoTknBog0qd0jITZi495T0C-k56QXsOaSUi0x-fxt98orKB_bmI3ZRxwDVLf9-e00o5W0syneQrGC9kjhQ9ppRyk9U-mKwm0mTiZ-SpHMEx7IwVhRevQLbS_y33VyuhPZ5-xBQfUx53CexVcFO8BrtJu0DLXf0L2zP-Z9vW4pEe_O2p9RFxfSaMT094n5Xw7wvJfBoRp-XWpid3S7zd2stWFj18AzbCvbl9YKGPNDkrWcgylVvO_E22zzxHt3-lkM9tmNMsgf8iu41qVExB37Vz_gI_AMdEtAhL9KUn9h582ZGhyMEfY2L-liuZfE_"><img src="https://muskec06.github.io/tinyreel/media/edits/heart-100-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>not landed · +5 −5 | <a href="https://muskec06.github.io/tinyreel/playground/#z=1VZLj6Q2EL7zK0rMMYxlm0fTkTgkq0jJYU_JJbmZxjTWACa22ZnZXx-VbejHZhLtZi65NO1y1VdP6sNIOUJV0Je8oiBWp6E9Nw9UMsElLNo6aRpOwa5t86xNZ0GsndLNtFp1Spx8ceCUGyXknGZ5Aelvg4RBCuNaKVwKVn2WDefwLNV5cM2BUujVODYPspayP4CYT4M2zaS6bpRJLzoZ8aglhJLSJskijAPGyMHCsk7Lo5i7x3Gdzza4R5n3XnFI8RCdssPmtNqd1lyIvr9z6lEw2h3lKvSvQ_Fh_erEWe5YXvS1YItwQ6gipB85pcBLCh8Yp4AHfLKcAqtKYLyGD6yugPFDuCyiUlnCh13AiqCQRwteBwh8evzo4490a09Z1EWXnJQ5jTLkBcWBZmhU1EFp1rME64x-ks1DIUXe9_CsOjc0OXTCDk2RVbEuI5QVGhd3BSmju2Pf0UsVrBPGbb4F845rDlVUDq72ex4CO9T3CmGc_Hzs0zSoTZSTow0aoffkaAkpCI86XlhHjau-1paQmhTxIvSIktzj1zaZ9Kd76dFCb_TU0IxTkMLKRq8ueYCfxGkIbpQFSiqw8qTnzn6PluA02D9XKT9LEHO3iYwcxQtJ7EmMm5tL4MB8EDXYZzWfG14Fb2rWqwNt1FnNDac0Y0eadGadbLQN71b6RFJol6lhlMInPTaUVFfZZ-OYCZYJfqmAXdQMUUY4AlGMAheJkYsUrmEhglHNUpgthDhGSWLFK2BTIP1dryamoywI36AMRIuBu0H6YQHdwyvq9co6koIRDjcL9TDfYbEh_cVtRbMZGs6hYHgSZ4HRzl34twGwW4AfR607WNTpycK6gH55PcsZhAXlYBHWSgtuMHo9Dz4uX5k9Fkq3ZYWjAK3uXv2ywtu4ZXT3erseUPJNq2bSs3La3KJF4TcBYpS3aCj5326uUO9lgjjxkNKNjeov2aj_-5os0nh7ziIr4HBOal4vheE7Qnfsjncg_319RgQcEw_AizcAQtrvuX9DBYMlL4rbWS33tNu8zd95cW9JBwB2vCDc0lIbEHhd3yv4MXRGnCSkHysK_FjBkFMYK3is8LeCoYaxhMe8wGPJ_YHVMPB31Ur3BpVS0lrsDbp08CSWxuh17iJhXZZEYK18Y6Rdznf-udkCKCaEk0M0uLksyUZmlxcdZYRUhNkbRtnc3vFJ_u98QgMJ1P_EJphG1o5Zy7KWR18bmUSZJxN-xyXFW1zCC3QvnmO_QxUKDOLKIPpepgzf6avET3qdw6KoLCEHNKOYxMZP1n_Szn7dh_IgOSENCHw7kC6E757XwOSu-eCKWn6I5rErYAf9jCFuHwECd4td1JN8A-BnaWR2FUfYRzhBwzp3Rnbg1CQvG2qnuJomfwE"><img src="https://muskec06.github.io/tinyreel/media/edits/heart-100-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +48 −24 | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVU9k-M2DO31KzDaMjwOSX2YzoyKzE6KFNelSTpKgixmZVEhqfPu_foMP-Q97812aSyTwnt4AATgCf6cEWZU1veo_K-gYNuvG_hZeXD_7ojf0YFaR7C4qFd0BPrFmBGs2dcR_Iyw7OslmYRTb8Y3AgquZtXeWPBWDUggkLtwrdfdIy0s4gJtzV6rloEQtHHQX7onhlwJhM04j7YTDNzedzdjRwdqH7XprrvTQ1F4fPXgtV8QKsFIVUP5EEcJTn_HTgi4ob7MvjsxBpNelu4JJeJ0SgzOq0tiaAWUIfAM5KcD2N6BUig1TcWm_JwcQflVMAaiYfDMBYNwCE9eMeBtA1xIeOayBS5O6WWdjZoGnu8XvE4GVUYImSjCM_JnH3-XRwRNLesxRdBv12BA-JlByY6w5c9hT9OUEBvaiBBcQHkU5Ahb3K3H83guBm2H5ahwfWIk6KplMlrNiuC8NS_YPdWoqmmCmx793FUwKjd3NWkPhvBVRAJRf0KQgvqZIGpeFmja4L2GMoo59DZZ73ka2TSBWofZ2M55ZX3OT0KKuoYyiPgInKa-6qtHYNaseFQsBbTZOAV5fy9SSk7yE4M-EfDzO0Mu3WGQGISUHw3iRxZbB8qvoUPOLcwVg6WFL234bWGWsDTwparDsRHxwCXM4n-1Ku8FahCZVPcCvVfwH6PXLo2DQW3pX1FMasTUoSR1GXOUMtq4IrVzbj16dkQ6wjltHeE15Y7wU5gGsRtJ6GUSK07iYMlThVjlsSzcoJbc9MBoFR2cHTBKOaBy2PVqeAFj9UWvXe6SB1BwT2lNhQMewFKCu-n10rWZQK9m9x8ZRrtfXcYKQSsH5QstQyt2nDH4ZpaO0TZlIGlfFqI4UQKko1TS2hVu0yvkOyocpZwFFWEaWtxQ-e6UFCx6RWUPCbkHE3fMSL-QnpNeQEwhpVxk8vtt8MkrKh_Ym8_YRR0CVLf89cWSUMrbUJMfIFnBdiVhnsSSUcpPVLpiMPuaBhM_JUnnAA5VYawonHoDFiv8l9ltLoR2efEQUH1IeVgloVPBTPAW7CbtPC0j-hcWc_7H-4IiwX59X1HqokJ61zH9e8T9roY57iNwuI4u7zM_W7Nf5h82mjew6eEF9g3M69sFV_JAkxfeCkGuel-Ht9nkgffo9rcc6rEYQ5Id4De0b0mNCjlwm37BD0APFp0naSeHTMUMhdab93W0OH7crmXxHw"><img src="https://muskec06.github.io/tinyreel/media/edits/heart-100-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVU9k-M2DO31KzDaMjwOSX2YzoyKzE6KFNelSTpKgixmZVIhqfPu_foMRcp73pvt0lgmhffwAAjAE_w5I8yoXOhRhV9BwbpdVwizCuD_3RC_owdlRnC4qFf0BPrF2hGc3cwIYUZYNnNJJvHU2_GNgIKrNTpYB8GpAQlEch-vtdkC0sIhLtDW7LVqGQhBGw_9pXtiyJVAWK0P6DrBwG99d7Nu9KC2Udvuunk9FEXA1wBBhwWhEoxUNZQPcZTg9XfshIAb6sscuhNjMOll6Z5QIk6nxOCDuiSGVkAZA89AfjqA7R0ohVLTVKwqzMkRlF8FYyAaBs9cMIiH-OQVA942wIWEZy5b4OKUXtbZqGng-X7B62RQZYSQiSI-d_7s4-_yiKCpZT2mCPr1Gg0IPzMo2RG2_DnsaZoSYkW3IwQXUB4FOcIWd-vxPJ6LQbthOSpcnxiJumqZjIw1CD44-4LdU42qmia46THMXQWj8nNXk_ZgiF_FTiDqTwhSUD8T7JqXBZo2eq-h3MUcepus9zyNbJpAmWG2rvNBuZDzk5CirqGMIj4Cp6mv-uoRmDUrviuWAtpsnIK8vxcpJSf5iUGfCPj5nSGX7jBIDELKjwb7R7a3DpRfY4ecW5grBksLX9r428IsYWngS1XHYyP2A5cwi__VqrwXqEFkUt0L9F7Bf6w2XRoHg1rTv6KY1IipQ0nqMuYpZbTxRWrn3Hr07In0hHPaesJryj3hpzgN9m4ksZfJXnGyD5Y8VYhTAcvCD2rJTQ-MVruDswdGKQdUHrteDS9gnb5o0-UueQBF95TWVHjgESwl-Js2l64ViUAbu4WPDKPbrj5j0-gqX2gZW7HjjME3u3SMtikDSfuyEMWJEiA9pZLWvvCrNpDvqPCUchZVxGnocEUVulNSsGiDyh0Scg8m7j0j_UJ6TnoBewop5SKT32-jT15R-cDefMYu6higuuWvby8JpbyNYf4AyQrWK4nzZC8ZpfxEpS8Gu5k0mPgpSTpHcKwKY0Xh1RuwPWl_2c3lQmifFw8B1ceUx1USOxXsBG_RbtI-0HJH_xJrDeUf7wuKRHvzvqLURcX0mjH9e8T9roZ530fg0Yw-77MwO7td5h82WrCw6uEFthXs69sFDXmgyQvPQJSr3tfhbbZ54D26_S2HeizGmGQP-A3dW1KjYg78ql_wAzCAQx9I2skxU3uGYuvNmxkdjh-3a1n8Bw"><img src="https://muskec06.github.io/tinyreel/media/edits/heart-100-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +4 −4 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # The heartbeat: a pump that squeezes and relaxes, blood round the lungs and the body, a monitor trace, beats a minute.
+- scale heart 3.9s..4.3s 1..0.88 swing=46 ease=inout origin=200,190
+- drums 3.9s..22.3s "k." bpm=75 vol=0.6
+- count bpm 17.6s..19.5s 0..75
+- say +0.3s "At rest, that is about seventy five beats a minute."
++ # The heartbeat: a pump that squeezes and relaxes, blood round the lungs and the body, a monitor trace, beats 100 a minute.
++ scale heart 3.9s..22.3s 1..0.88 swing=60 ease=inout origin=200,190
++ drums 3.9s..22.3s "k." bpm=100 vol=0.6
++ count bpm 17.6s..19.5s 0..100
++ say +0.3s "Here, it beats about one hundred times a minute."
+
+GPT-6.2 Sol
+- # The heartbeat: a pump that squeezes and relaxes, blood round the lungs and the body, a monitor trace, beats a minute.
+- reel 640x360 22.5s bg=#0e1a2e poster=20 sub=words audio=music
+- text title 320,34 "The heartbeat" size=22 weight=700 fill=#e8eef7
+- text stage 320,62 "pump" size=17 weight=600 fill=#82aaff
+- text bpm 200,190 "0" size=28 weight=700 fill=#fff
+- text per 200,212 "a minute" size=12 fill=#ffd9d9
+- path trace "M60 296 h30 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20" stroke=#5ee08a width=3 fill=none join=round cap=round
+- fade title,stage 0s..0.5s
+- words stage 3.9s,8s,11.6s,14.1s,17.5s "pump,beat,lungs,body,monitor,rate"
+- scale heart 0.3s..0.9s 0..1 ease=back origin=200,190
+- scale heart 3.9s..4.3s 1..0.88 swing=46 ease=inout origin=200,190
+- drums 3.9s..22.3s "k." bpm=75 vol=0.6
+- spin a1,a2 8.2s..10.2s 360 repeat=7 ease=linear origin=470,130
+- fade body,bl,b1,b2 11.6s..12s
+- spin b1,b2 11.8s..13.8s 360 repeat=5 ease=linear origin=470,240
+- draw trace 14.1s..16.5s ease=linear
+- fade bpm,per 17.5s..17.8s
+- count bpm 17.6s..19.5s 0..75
+- say 0.5s "Your heart is a pump, about the size of your fist."
+- say +0.3s "It squeezes, then relaxes, again and again."
+- say +0.3s "Each beat sends blood through the lungs to pick up oxygen,"
+- say +0.3s "and then out around the whole body."
+- say +0.3s "A heart monitor draws every beat as a spike."
+- say +0.3s "At rest, that is about seventy five beats a minute."
++ reel 640x360 auto bg=#0e1a2e poster=20 sub=words audio=music
++ text title 320,34 "The heartbeat" size=22 weight=700 fill=#e8eef7 anchor=middle
++ fade title 0s..0.5s
++ part 11.7s pump-and-lungs
++ text pump 320,62 "pump" size=17 weight=600 fill=#82aaff anchor=middle
++ text beat 320,62 "beat" size=17 weight=600 fill=#82aaff anchor=middle
++ text lungsStage 320,62 "lungs" size=17 weight=600 fill=#82aaff anchor=middle
++ fade pump 0s..0.5s
++ hide pump 3.9s
++ fade beat 3.9s..4.2s
++ hide beat 8s
++ fade lungsStage 8s..8.4s
++ fade heart 0.3s..0.8s
++ move heart 0.3s..0.9s from=0,20 ease=out
++ # Each beat is 0.6 seconds: 0.3 to squeeze and 0.3 to relax.
++ scale heart 3.9s..4.2s 1..0.88 swing=26 ease=inout origin=200,190
++ drums 3.9s..11.7s "k." bpm=100 vol=0.6
++ spin a1,a2 8.2s..10.2s 360 repeat=1 ease=linear origin=470,130
++ say 0.5s "Your heart is a pump, about the size of your fist." rate=220
++ say +0.3s "It squeezes, then relaxes, again and again." rate=120
++ say +0.3s "Blood picks up oxygen as it passes through the lungs." rate=200
++ part 10.8s body-and-rate
++ text bodyStage 320,62 "body" size=17 weight=600 fill=#82aaff anchor=middle
++ text monitorStage 320,62 "monitor" size=17 weight=600 fill=#82aaff anchor=middle
++ text rateStage 320,62 "rate" size=17 weight=600 fill=#82aaff anchor=middle
++ path heart "M200 250 C120 200 120 130 165 128 C186 127 200 140 200 155 C200 140 214 127 235 128 C280 130 280 200 200 250 Z" fill=#e5484d
++ text bpm 200,190 "0" size=28 weight=700 fill=#fff anchor=middle
++ text per 200,212 "beats a minute" size=12 fill=#ffd9d9 anchor=middle
++ circle lungs 470,130 48 fill=none stroke=#4ea3ff width=3 dash=4,6
++ text ll 560,134 "lungs" size=15 fill=#9fd0ff anchor=start
++ circle a1 470,82 6 fill=#4ea3ff
++ circle a2 470,178 6 fill=#4ea3ff
++ path trace "M60 296 h30 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20" stroke=#5ee08a width=3 fill=none cap=round
++ fade bodyStage 0s..0.3s
++ hide bodyStage 2.4s
++ fade monitorStage 2.4s..2.7s
++ hide monitorStage 5.8s
++ fade rateStage 5.8s..6.1s
++ scale heart 0s..0.3s 1..0.88 swing=36 ease=inout origin=200,190
++ drums 0s..10.8s "k." bpm=100 vol=0.6
++ fade body,bl,b1,b2 0s..0.4s
++ spin b1,b2 0.2s..2.2s 360 repeat=4 ease=linear origin=470,240
++ draw trace 2.4s..4.8s ease=linear
++ fade bpm,per 5.8s..6.1s
++ count bpm 6s..7.8s 0..100
++ say 0s "Then the heart pumps that blood around the body." rate=200
++ say +0.3s "A heart monitor shows each beat as a spike." rate=200
++ say +0.3s "Here, the heart beats one hundred times a minute." rate=180
+
+Gemini 3.8 Flash
+- scale heart 3.9s..4.3s 1..0.88 swing=46 ease=inout origin=200,190
+- drums 3.9s..22.3s "k." bpm=75 vol=0.6
+- count bpm 17.6s..19.5s 0..75
+- say +0.3s "At rest, that is about seventy five beats a minute."
++ scale heart 3.9s..4.2s 1..0.88 swing=61 ease=inout origin=200,190
++ drums 3.9s..22.3s "k." bpm=100 vol=0.6
++ count bpm 17.6s..19.5s 0..100
++ say +0.3s "At rest, that is about one hundred beats a minute."
+
+Qwen 3.8 Flash
+- scale heart 3.9s..4.3s 1..0.88 swing=46 ease=inout origin=200,190
+- drums 3.9s..22.3s "k." bpm=75 vol=0.6
+- count bpm 17.6s..19.5s 0..75
+- say +0.3s "At rest, that is about seventy five beats a minute."
++ scale heart 3.9s..4.2s 1..0.88 swing=62 ease=inout origin=200,190
++ drums 3.9s..22.5s "k." bpm=100 vol=0.6
++ count bpm 17.6s..19.5s 0..100
++ say +0.3s "At rest, that is about one hundred beats a minute."
 ```
 
 </details>

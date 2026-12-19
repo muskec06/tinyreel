@@ -59,6 +59,10 @@ test('edit eval: checks fail on the unedited reel and pass on a hand edit; lines
   assert.ok(s.landed && s.valid, s.failed.join());
   assert.deepEqual([s.added, s.removed], [2, 2]);
   assert.deepEqual(lineDiff('a\nb\n\nb', 'b\nc\na'), { added: 1, removed: 1 });
+  const w = cases.find((x) => x.id === 'pendulum-wide'); // phase 150: a swing edit lands in two lines
+  const ws = await scoreEdit(w, readFileSync(w.file, 'utf8').replace('1.3s -18 ', '1.3s -30 ').replace('2.3s 36 swing=19', '2.3s 60 swing=19'));
+  assert.ok(ws.landed && ws.valid, ws.failed.join());
+  assert.deepEqual([ws.added, ws.removed], [2, 2]);
 });
 
 test('svg-check names what a gallery SVG lacks for screen readers and reduced motion', async () => {

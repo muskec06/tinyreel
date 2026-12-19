@@ -158,7 +158,8 @@ export function parse(src) {
       if (part.in === 'slide') add('move', id, [T(0, 0.4)], { from: `${Math.round(scene.w / 10)},0` });
     }
   };
-  const shift = (s, ln) => (!part ? s : String(s).includes('..') ? span(s, ln).map((t) => `${local(t, ln)}s`).join('..') : `${local(num(s, ln, 'time'), ln)}s`);
+  // a span, a list of times (`words id 4.2s,7.5s`, phase 150) or one time
+  const shift = (s, ln) => (!part ? s : String(s).includes('..') ? span(s, ln).map((t) => `${local(t, ln)}s`).join('..') : String(s).split(',').map((x) => `${local(num(x, ln, 'time'), ln)}s`).join(','));
   src.split(/\r?\n/).forEach((raw, i) => {
     const ln = i + 1, line = stripComment(raw).trim();
     if (!line) return;
