@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.143.0 — 2026-12-19 (Steps that add up)
 - `steps=n every=1s` on a `move` or `spin`: the change happens n times and adds up, one step every `every=` (a ticking hand, stairs). pendulum-clock's second hand now ticks in step with the pendulum.
 
 ## 0.142.0 — 2026-12-19 (The pendulum clock)
