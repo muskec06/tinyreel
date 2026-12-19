@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.163.0 — 2026-12-19 (Agents edit the new scenes)
 - Edit eval: four cases on orbits, seasons, tides and eclipse (24 cases, 85 of 96 landed).
 
 ## 0.162.0 — 2026-12-19 (Words the compiler skips)
