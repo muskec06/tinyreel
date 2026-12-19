@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `sound-waves` (23 s): how sound travels, from a shaking speaker cone to an ear; rings and the cone use `repeat=`, the label follows the voice.
 
 ## 0.139.0 — 2026-12-19 (Motion that repeats)
 - `repeat=n` plays a move, fade, scale or spin span n times (rain, a blink, a bounce) without copying lines. water-cycle's rain uses it: 4 drops instead of 7, 1,011 → 864 tokens.

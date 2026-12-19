@@ -1,0 +1,43 @@
+# How sound travels: a speaker shakes the air, the waves spread out, tall waves are loud, close waves are high, an ear catches them.
+reel 640x360 23s bg=#0e1a2e poster=7 sub=words
+
+text title 320,34 "How sound travels" size=22 weight=700 fill=#e8eef7
+text stage 320,62 "vibration" size=17 weight=600 fill=#82aaff
+rect box 40,140 40x80 r=4 fill=#4b5a73
+poly cone "80,160 112,128 112,232 80,200" fill=#8a97ab
+circle r1 112,180 150 stroke=#82aaff width=3 fill=none
+circle r2 112,180 150 stroke=#82aaff width=3 fill=none
+circle r3 112,180 150 stroke=#82aaff width=3 fill=none
+path loud "M200 220 q15 -60 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke=#ffd166 width=4 fill=none cap=round
+path soft "M200 220 q15 -16 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke=#ffd166 width=4 fill=none cap=round
+path high "M200 220 q7.5 -36 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" stroke=#4ea3ff width=4 fill=none cap=round
+path low "M200 220 q30 -36 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke=#4ea3ff width=4 fill=none cap=round
+path hear "M130 195 q20 -24 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke=#82aaff width=4 fill=none cap=round
+path ear "M555 150 C585 140 605 175 577 205 C565 218 571 236 553 240" stroke=#f4a582 width=8 fill=none cap=round
+path inner "M559 172 C571 168 577 184 565 194" stroke=#f4a582 width=5 fill=none cap=round
+
+fade title,stage 0s..0.5s
+words stage 4.5s,9.3s,11.5s,13.8s,16.4s,18.7s "vibration,waves,loud,soft,high,low,hearing"
+fade box,cone 0.2s..0.6s
+move cone 0.9s..1.15s to=6,0 repeat=13 ease=inout
+scale r1,r2,r3 4.6s..6.1s 0..1 stagger=0.5 repeat=3 ease=out
+fade r1,r2,r3 4.6s..6.1s 1..0 stagger=0.5 repeat=3
+draw loud 9.3s..10.1s
+hide loud 11.4s
+draw soft 11.5s..12.1s
+hide soft 13.7s
+draw high 13.8s..14.6s
+hide high 16.3s
+draw low 16.4s..17s
+hide low 18.6s
+draw hear 18.7s..19.7s
+fade ear,inner 19.2s..19.6s
+pulse ear,inner 20s..21.6s period=0.4 min=0.4
+
+say 0.5s "A speaker's cone shakes back and forth, very fast."
+say +0.3s "Each push squeezes the air, and the squeeze spreads out as a wave."
+say +0.3s "Tall waves sound loud."
+say +0.3s "Short waves sound soft."
+say +0.3s "Waves packed close sound high."
+say +0.3s "Waves far apart sound low."
+say +0.3s "When the waves reach your ear, you hear the sound."
