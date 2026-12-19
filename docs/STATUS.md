@@ -190,7 +190,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-photosynthesis](steps/phase-173/01-photosynthesis.md) | done | 7807c69 |
-| [02-phase173-gate](steps/phase-173/02-phase173-gate.md) | done | HASH |
+| [02-phase173-gate](steps/phase-173/02-phase173-gate.md) | done | 00b1d39 |
 
 ## Phase 174 — Supply and demand
 
@@ -209,7 +209,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-173/02-phase173-gate — done (HASH)
+### phase-173/02-phase173-gate — done (00b1d39)
 - What exists: report docs/reports/2026-12-19-phase-173.md, 0.174.0, phase-174 step files (supply and demand example; gate).
 - Next step will use: draw, move steps, count or words, the gallery routine. Left: none.
 
