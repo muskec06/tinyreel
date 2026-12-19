@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.169.0 — 2026-12-19 (Doppler)
 - New example `doppler` (24 s): a siren drives past a listener; wave rings bunch up ahead and spread out behind, and the two-tone siren (`notes`) drops two semitones as the car passes.
 
 ## 0.168.0 — 2026-12-19 (A closer voice estimate)
