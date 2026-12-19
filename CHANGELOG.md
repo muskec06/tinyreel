@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.170.0 — 2026-12-19 (DNS lookup)
 - New example `dns` (27 s): a name becomes an address; one message dot asks the resolver, the root, the .com servers and the name server, and the answer lands in a cache.
 
 ## 0.169.0 — 2026-12-19 (Doppler)
