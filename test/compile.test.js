@@ -602,3 +602,11 @@ test('several follows on one shape are one timeline of legs, with to=/from= and 
   await assert.rejects(bad('follow b 0s..1s path=road to=150%'), /^Error: line 4: to= is how far along the path, from 0% to 100%/);
   await assert.rejects(bad('follow b 0s..1s path=road to=50% repeat=2'), /^Error: line 4: repeat= and swing= on follow need it to be the only follow/);
 });
+
+test('a motion that ends past the reel is a warning; a loop that runs to the end is not (phase 151)', async () => {
+  const r = await compile('reel 320x180 2s\ncircle a 10,10 5\nmove a 1s..3s 50,0\nspin a 0.5s..1s 30 repeat=9\ntext t 50,50 "a"\nwords t 1s,2.5s "a,b,c"', { voice: null });
+  const w = r.warnings.filter((x) => /cut off/.test(x));
+  assert.equal(w.length, 2);
+  assert.match(w[0], /^line 3: move "a" ends at 3s, past the end of the 2s reel, so it is cut off; make the reel 3s or longer/);
+  assert.match(w[1], /^line 6: words "t" ends at 2.5s/);
+});

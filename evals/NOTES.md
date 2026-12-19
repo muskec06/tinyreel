@@ -211,3 +211,6 @@ spin)", "words take turns", "stroke draws"; 1,299 tokens). Same four models and 
 - 7 short answers use `follow` (6 clean; Haiku's planet answer fails on an unrelated made-up command). All 8 path
   answers (`throw`, `road`) use `follow`, 7 clean; Qwen's throw fails on `ellipse … rx= ry=`.
 
+
+## Motions past the end (phase 151)
+- New warning (`motion-late` in bench/WARNINGS.md): a motion whose span ends after a fixed reel is cut off. 1 of the saved answers has it (a 9 s ticker in a 14 s reel starting at 6.9 s). Counting every `repeat=` past the end gave 17 hits in 7 answers, all loops meant to run to the end (current round a circuit), so repeats, swings and steps are left alone.

@@ -36,7 +36,7 @@ The sound aims to stay close to its source, not to be small: voices are kept at 
 
 Because the video is source code, an agent edits it like code: "make the button orange and call it Ready" is two changed lines; over MCP the agent sends just those as one `tinyreel_build` call with two `{old, new}` edits, and the same call rebuilds. Voices whose text did not change are reused byte for byte. [▶ MP4](https://muskec06.github.io/tinyreel/media/agent-edit.mp4) · [`agent-edit.reel`](examples/agent-edit.reel)
 
-Measured: four models got 20 change requests on twelve example scenes, one pass each ("add a fifth quarter", "add French", "make the electrons twice as slow"). 73 of 80 changes landed; the median edit took out 2 lines and put in 2. Every edit, before and after: [docs/EDITS.md](docs/EDITS.md) · scores: [`bench/EDIT.md`](bench/EDIT.md).
+Measured: four models got 20 change requests on twelve example scenes, one pass each ("add a fifth quarter", "add French", "make the electrons twice as slow"). 74 of 80 changes landed; the median edit took out 2 lines and put in 2. Every edit, before and after: [docs/EDITS.md](docs/EDITS.md) · scores: [`bench/EDIT.md`](bench/EDIT.md).
 
 ### Picture
 

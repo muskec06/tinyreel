@@ -6,13 +6,13 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 80 | 73 | 2 / 2 |
+| 80 | 74 | 2 / 2 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic/claude-haiku-5.5 | 20/20 | 19 | 17 | 17 | 2 / 2 | 1195 | 4.36 | 2 | $0.018 |
 | google/gemini-3.8-flash | 20/20 | 20 | 20 | 19 | 2 / 2 | 1929.5 | 4.36 | 3 | $0.230 |
-| openai/gpt-6.2-sol | 20/20 | 20 | 18 | 18 | 3 / 2.5 | 727.5 | 4.71 | 1 | $0.209 |
+| openai/gpt-6.2-sol | 20/20 | 20 | 19 | 19 | 3 / 2.5 | 727.5 | 4.71 | 1 | $0.209 |
 | qwen/qwen3.8-flash | 20/20 | 18 | 18 | 18 | 2 / 2 | 2074 | 4.50 | 2 | $0.055 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
@@ -34,18 +34,17 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | water-rain | Make the rain fall in five waves instead of three, and keep the drops visible until the last wave lands. | 907 | 2/4 | 13.5 | – |
 | water-river | Make the white drop run down the river six times instead of three. | 907 | 4/4 | 2 | – |
 | pendulum-wide | Make the pendulum swing a wider arc: 30 degrees to each side instead of 18, keeping its timing. | 1023 | 4/4 | 4 | – |
-| van-wait | Make the van wait one second longer at the school; everything after that happens one second later. | 814 | 2/4 | 20 | – |
+| van-wait | Make the van wait one second longer at the school; everything after that happens one second later. | 814 | 3/4 | 20 | – |
 | throw-no60 | Remove the 60° throw: its arc, the ball's flight on it, and every mention of sixty in the labels and narration. | 784 | 2/4 | 30 | – |
 | heart-100 | Make the heart beat faster, 100 beats a minute: the squeeze, the drum and the counter should all match. | 843 | 3/4 | 9 | – |
 
 ## Not landed, or with warnings
 
-- anthropic/claude-haiku-5.5 · van-wait: missing /^reel\s+640x360\s+20\.5s\b/
+- anthropic/claude-haiku-5.5 · van-wait: missing /^(reel\s+640x360\s+20\.5s\b|part\s+20\.5s\b)/
 - anthropic/claude-haiku-5.5 · throw-no60: line 19: words has 4 words, so it needs 3 change times (one per word after the first), not 4
 - anthropic/claude-haiku-5.5 · heart-100: missing /^scale\s+heart\s+3\.9s\.\.4\.2s\s.*swing=/
 - google/gemini-3.8-flash · flow-voice: line 34: voice starts at 6.20s while line 33 speaks until 7.63s; move it to 7.8s or later (or write say +0.2s)
 - openai/gpt-6.2-sol · water-rain: missing /^fade\s+d1,d2,d3,d4\s+1[3-9](\.\d+)?s\.\./
-- openai/gpt-6.2-sol · van-wait: missing /^reel\s+640x360\s+20\.5s\b/
 - qwen/qwen3.8-flash · water-rain: no reel in the answer
 - qwen/qwen3.8-flash · throw-no60: no reel in the answer
 
@@ -76,7 +75,7 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | anthropic/claude-haiku-5.5 | 14/20 | 14 | 14 | 14 | 445.5 | 17, 1195 | $0.008 |
 | google/gemini-3.8-flash | 14/20 | 14 | 14 | 14 | 1102 | 20, 1929.5 | $0.129 |
-| openai/gpt-6.2-sol | 14/20 | 2 | 2 | 2 | 100.5 | 18, 727.5 | $0.048 |
+| openai/gpt-6.2-sol | 14/20 | 2 | 2 | 2 | 100.5 | 19, 727.5 | $0.048 |
 | qwen/qwen3.8-flash | 14/20 | 14 | 14 | 14 | 731 | 18, 2074 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer

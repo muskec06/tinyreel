@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A motion that ends after the reel is a warning (it would be cut off); a loop with `repeat=`, `swing=` or `steps=` may run on to the end.
 
 ## 0.151.0 — 2026-12-19 (Agents edit motion)
 - Edit eval: six motion edits (20 cases, 73 of 80 landed). Fix: a `words` cue list inside a `part` is shifted time by time.

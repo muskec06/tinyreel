@@ -1013,6 +1013,15 @@ async function compileOnce(src, opts = {}) {
     if (r.draw) drawIds.add(m.id), (drawNames[m.id] ||= []).push(name);
   });
 
+  // a motion whose span ends after the reel is cut off before it is done (phase 151); repeat=, swing= and steps=
+  // past the end are left alone: a loop that runs to the end is what models mean by them
+  for (const m of ast.motions) {
+    const a = String(m.args[0] ?? '');
+    if (!/^[\d.]+s?(\.\.[\d.]+s?|(,[\d.]+s?)+)$/.test(a)) continue;
+    const end = Math.max(...a.split(/\.\.|,/).map(parseFloat));
+    if (end > D + 0.05) warnings.push(`line ${m.ln}: ${m.kind} "${m.id}" ends at ${+end.toFixed(2)}s, past the end of the ${D}s reel, so it is cut off; make the reel ${+(Math.ceil(end * 10) / 10).toFixed(1)}s or longer${ast.parts.length ? ' (or the last part longer)' : ''}, or end it sooner`);
+  }
+
   // sound tracks + subtitles
   const tracks = [], subs = ast.subs.map((s) => ({ ...s }));
   let soundBytes = 0;
