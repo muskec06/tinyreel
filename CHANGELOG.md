@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.147.0 — 2026-12-19 (Facing the way)
 - New example `delivery-route` (17 s): a van drives a small map with one `follow … turn` line; the stops light up and a parcel counter rolls on the voice.
 - `follow … turn`: the follower faces the way it goes (a car round a bend, a plane on its route).
 
