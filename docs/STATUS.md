@@ -188,7 +188,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-off-on-the-way](steps/phase-171/01-off-on-the-way.md) | done | c6a3601 |
-| [02-phase171-gate](steps/phase-171/02-phase171-gate.md) | done | HASH |
+| [02-phase171-gate](steps/phase-171/02-phase171-gate.md) | done | c92c581 |
 
 ## Phase 172 — Agents edit doppler and dns
 
@@ -207,7 +207,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-171/02-phase171-gate — done (HASH)
+### phase-171/02-phase171-gate — done (c92c581)
 - What exists: report docs/reports/2026-12-19-phase-171.md, 0.172.0, phase-172 step files (edit cases on doppler and dns; gate).
 - Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.
 
