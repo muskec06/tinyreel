@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.175.0 — 2026-12-19 (Supply and demand)
 - New example `supply-demand` (26 s): the price settles where demand and supply cross; demand moves right and the price rises from $5 to $6.
 
 ## 0.174.0 — 2026-12-19 (Photosynthesis)
