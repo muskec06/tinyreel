@@ -186,7 +186,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-dns](steps/phase-169/01-dns.md) | done | ca94964 |
-| [02-phase169-gate](steps/phase-169/02-phase169-gate.md) | done | HASH |
+| [02-phase169-gate](steps/phase-169/02-phase169-gate.md) | done | 81be743 |
 
 ## Phase 170 — Moves that add up
 
@@ -205,7 +205,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-169/02-phase169-gate — done (HASH)
+### phase-169/02-phase169-gate — done (81be743)
 - What exists: report docs/reports/2026-12-19-phase-169.md, 0.170.0, phase-170 step files (moves that add up; gate).
 - Next step will use: move compilation in src/compile.js, tools/warning-counts.mjs, the stills tools. Left: none.
 
