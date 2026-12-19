@@ -169,7 +169,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-turn](steps/phase-146/01-turn.md) | done | a2320e8 |
-| [02-delivery-route](steps/phase-146/02-delivery-route.md) | done | HASH |
+| [02-delivery-route](steps/phase-146/02-delivery-route.md) | done | f15fa46 |
 | [03-phase146-gate](steps/phase-146/03-phase146-gate.md) | pending | |
 
 ## Tried and rejected
@@ -182,7 +182,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-146/02-delivery-route — done (HASH)
+### phase-146/02-delivery-route — done (f15fa46)
 - What exists: examples/delivery-route.reel (17 s, 6 voice lines, `sub=words`): a map with a road path, a van `follow van 4.6s..15.6s path=road turn`, stops lit with `color … prop=stroke` as it passes, parcels `words n 8.2s,10.3s,12.8s "0,1,2,3"`, pops. 735 tokens (`tinyreel tokens`), bench 710 vs 4,536 (6.4×). Gallery cell, bench row, stills (31); others byte-identical.
 - Bench: 21 scenes 16,914 vs 108,818 (6.4×). Open: several `follow` lines on one shape add up (nested wrappers), so a van cannot stop and go on along legs; stop times were worked out from distances.
 - Next step will use: phase-146/03 gate (0.147.0). Left: none.
