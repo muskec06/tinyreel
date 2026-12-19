@@ -157,7 +157,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-back-and-forth](steps/phase-140/01-back-and-forth.md) | done | 5548d3a |
-| [02-phase140-gate](steps/phase-140/02-phase140-gate.md) | done | HASH |
+| [02-phase140-gate](steps/phase-140/02-phase140-gate.md) | done | 9867b65 |
 
 ## Phase 141 — The pendulum clock
 
@@ -176,7 +176,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-140/02-phase140-gate — done (HASH)
+### phase-140/02-phase140-gate — done (9867b65)
 - What exists: report docs/reports/2026-12-19-phase-140.md, 0.141.0, phase-141 step files (pendulum-clock showcase; gate).
 - Next step will use: `swing=`/`repeat=` (LANGUAGE `### repeat`), `words` on cue, examples/sound-waves.reel as a model. Left: none.
 
