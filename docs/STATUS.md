@@ -169,7 +169,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-orbits](steps/phase-152/01-orbits.md) | done | 3653170 |
-| [02-phase152-gate](steps/phase-152/02-phase152-gate.md) | done | HASH |
+| [02-phase152-gate](steps/phase-152/02-phase152-gate.md) | done | 985754d |
 
 ## Phase 153 — Lighter follow
 
@@ -188,7 +188,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-152/02-phase152-gate — done (HASH)
+### phase-152/02-phase152-gate — done (985754d)
 - What exists: report docs/reports/2026-12-19-phase-152.md, 0.153.0, phase-153 step files (fewer follow keyframe rows; gate).
 - Next step will use: followKf and clipEnd in src/compile.js, tools/stills-check.mjs, the gallery routine. Left: none.
 
