@@ -162,7 +162,7 @@ move a-6 1s..1.4s to=0,40
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=BcExDoMwDAXQPaf4Emuw7MQFOqR3MSV0oUoVo5bj971e64Gc-JKFkRzrqwxcZU4TPs3P2ovQPfT2g0E5zow8Xco4bK2HlxyXKDkmiVnj7RZ22yoM7ERM6uHZjtZho4JpcQyypVXtMcg-m27h3b4VNk4QJxJSx9kKR-XwBw)
 
 ### in= (groups)
-`in=parent` nests a shape in an earlier one: it moves, fades and scales with it.
+`in=parent` nests a shape in an earlier one: it moves, fades and scales with it. Its position is still in reel coordinates (a label in a button at 220,150 is written at about 320,186, not 100,36); a child far from its parent that would sit near it read from the parent is a warning.
 
 ```reel
 reel 320x180 2s bg=#0e1726 poster=1.5

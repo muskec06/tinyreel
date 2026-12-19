@@ -37,6 +37,36 @@ function textLines(o) {
 }
 
 /**
+ * An `in=` child far from its parent (150 px or more from its box) that would sit near it if its position were read
+ * from the parent's centre (or a rect's top-left corner) was most likely written relative to the parent; children use
+ * reel coordinates (phase 159, D-134). A warning with the position it may mean, never a move.
+ */
+function relativeChildren(ast, S, warnings) {
+  const byId = Object.fromEntries(ast.objects.map((o) => [o.id, o])), P = (v) => String(v).split(',').map(Number);
+  const box = (o) => {
+    const [x, y] = P(o.args[0]);
+    if (o.kind === 'rect') { const [w, h] = String(o.args[1]).split(/[x,]/).map(Number); return [x, y, x + w, y + h]; }
+    const [rx, ry] = o.kind === 'circle' ? [+o.args[1], +o.args[1]] : P(o.args[1]);
+    return [x - rx, y - ry, x + rx, y + ry];
+  };
+  const dist = (b, x, y) => Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3]));
+  for (const o of ast.objects) {
+    const p = byId[o.kw.in];
+    if (!p || !['circle', 'ellipse', 'icon', 'text', 'rect'].includes(o.kind) || !['circle', 'ellipse', 'rect'].includes(p.kind)) continue;
+    const b = box(p), [x, y] = P(o.args[0]);
+    if ([...b, x, y].some((v) => !Number.isFinite(v))) continue;
+    const far = dist(b, x, y);
+    if (far < 150) continue;
+    const anchors = p.kind === 'rect' ? [['top-left corner', b[0], b[1]], ['centre', (b[0] + b[2]) / 2, (b[1] + b[3]) / 2]] : [['centre', ...P(p.args[0])]];
+    const best = anchors.map(([name, ax, ay]) => [name, ax + x, ay + y]).filter(([, gx, gy]) => gx >= 0 && gy >= 0 && gx <= S.w && gy <= S.h)
+      .map((q) => [...q, dist(b, q[1], q[2])]).sort((u, v) => u[3] - v[3])[0];
+    if (!best || best[3] > far / 2) continue;
+    const r = (v) => +v.toFixed(1);
+    warnings.push(`line ${o.ln}: ${o.kind} "${o.id}" is at ${o.args[0]}, far from "${p.id}" (line ${p.ln}); in= children use reel coordinates, so did you mean ${r(best[1])},${r(best[2])} (${o.args[0]} from its ${best[0]})?`);
+  }
+}
+
+/**
  * Warn when a text or code block runs past the frame at its own place (where it rests unless a move sends it elsewhere);
  * a centred text that fits when anchored at that side is anchored there instead, with a note (D-040).
  * Widths use a low estimate (0.5 em a character, 0.6 for mono) so only clear cases warn: models often place a
@@ -998,6 +1028,7 @@ async function compileOnce(src, opts = {}) {
     if (m) { notes.push(`line ${o.ln}: "${o.id}" has op=${o.kw.op}, so it is hidden until line ${m.ln} (${m.kind} at ${parseFloat(m.args[0])}s) brings it in`); delete o.kw.op; }
   }
   offFrame(ast, S, warnings, notes);
+  relativeChildren(ast, S, warnings);
   const shown = showing(ast, chains);
   if (emptyPoster(ast, S, warnings, notes, shown)) neverSeen(ast, S, warnings, shown, chains);
   besideIcon(ast, S, notes, shown);

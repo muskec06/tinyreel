@@ -645,3 +645,11 @@ test('a spin on a shape with children turns about the shape, so an orbit made wi
   const cloud = await compile('reel 320x180 2s\nrect c 100,100 80x20\ncircle p 120,95 15 in=c\nscale c 0s..1s 0.5..1', { voice: null });
   assert.match(cloud.svg, /transform-box:fill-box;transform-origin:center;/, 'a scale keeps the box');
 });
+
+test('an in= child written relative to its parent is a warning with the reel position it may mean (phase 159)', async () => {
+  const w = async (src) => (await compile(`reel 640x360 4s\n${src}`, { lint: true, voice: null })).warnings.filter((x) => /reel coordinates/.test(x));
+  assert.match((await w('circle orbit 320,180 1\ncircle planet 120,0 12 in=orbit'))[0], /^line 3: circle "planet" is at 120,0, far from "orbit" \(line 2\); in= children use reel coordinates, so did you mean 440,180 \(120,0 from its centre\)\?/);
+  assert.match((await w('rect btn 220,150 200x60\ntext label 100,30 "Go" in=btn'))[0], /did you mean 320,180 \(100,30 from its top-left corner\)/);
+  assert.deepEqual(await w('rect btn 220,150 200x60\ntext label 320,186 "Go" in=btn'), []);
+  assert.deepEqual(await w('rect corner 10,10 60x30\ntext c 20,15 "x" in=corner'), []);
+});

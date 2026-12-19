@@ -225,3 +225,6 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 
 ## Spin about the shape (phase 158)
 - 26 saved answers (35 lines) spin a shape that has `in=` children without origin=, nearly all an orbit: a small or invisible pivot (or the sun) with the planet `in=` it. The spin turned about the box of pivot and planet, so the sun wobbled and the planet left its ring. It now turns about the pivot (D-133); scores do not change (no warning was involved). Some answers also place the child at relative coordinates (`circle planet 120,0 in=orbit`); in= children use reel coordinates, so those stay wrong.
+
+## Children written relative to the parent (phase 159)
+- 10 saved answers (20 children) placed `in=` children as offsets from the parent: labels at `100,30` in a button at 220,150, a toast's icon and texts, a car's wheels at `8,14`, a planet at `120,0` in a pivot. They now warn with the reel position they may mean (D-134; `relative-child` in bench/WARNINGS.md, 8 answers with today's scoring). Clean counts: v11 72 → 71, v13 74 → 73 (Gemini's login toast). bench/REPAIR.md stays the record of its run (74 then).

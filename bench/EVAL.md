@@ -12,9 +12,9 @@ Regenerate with `node tools/eval.mjs --write`.
 | anthropic--claude-haiku-5.5@v13 | 20/20 | 20 | 18 | 267 | 0.2 | $0.018 |
 | anthropic--claude-haiku-5.5@v14 | 20/20 | 19 | 19 | 297 | 0 | $0.019 |
 | anthropic--claude-haiku-5.5@v15 | 20/20 | 20 | 19 | 281 | 0.05 | $0.018 |
-| anthropic--claude-haiku-5.5@v16 | 20/20 | 20 | 18 | 272 | 0.15 | $0.016 |
+| anthropic--claude-haiku-5.5@v16 | 20/20 | 20 | 18 | 272 | 0.2 | $0.016 |
 | anthropic--claude-haiku-5.5@v16b | 20/20 | 19 | 17 | 285 | 0.15 | $0.019 |
-| anthropic--claude-haiku-5.5@v17 | 20/20 | 20 | 17 | 250 | 0.15 | $0.017 |
+| anthropic--claude-haiku-5.5@v17 | 20/20 | 20 | 16 | 250 | 0.2 | $0.017 |
 | anthropic--claude-haiku-5.5@v18 | 20/20 | 20 | 19 | 276 | 0.05 | $0.017 |
 | anthropic--claude-haiku-5.5@v18b | 20/20 | 20 | 18 | 272 | 0.15 | $0.018 |
 | anthropic--claude-haiku-5.5@v19 | 20/20 | 20 | 18 | 270 | 0.1 | $0.017 |
@@ -36,7 +36,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | google--gemini-3.8-flash@v10 | 20/20 | 20 | 14 | 670 | 0.85 | $0.273 |
 | google--gemini-3.8-flash@v11 | 20/20 | 20 | 16 | 657 | 0.3 | $0.302 |
 | google--gemini-3.8-flash@v12 | 20/20 | 20 | 15 | 612 | 0.4 | $0.239 |
-| google--gemini-3.8-flash@v13 | 20/20 | 20 | 19 | 629 | 0.05 | $0.255 |
+| google--gemini-3.8-flash@v13 | 20/20 | 20 | 18 | 629 | 0.2 | $0.255 |
 | google--gemini-3.8-flash@v14 | 20/20 | 20 | 16 | 716 | 0.25 | $0.265 |
 | google--gemini-3.8-flash@v15 | 20/20 | 20 | 14 | 627 | 0.5 | $0.248 |
 | google--gemini-3.8-flash@v16 | 20/20 | 19 | 18 | 632 | 0.05 | $0.261 |
@@ -63,7 +63,7 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v13 | 20/20 | 20 | 19 | 319 | 0.05 | $0.073 |
 | openai--gpt-6.2-sol@v14 | 20/20 | 20 | 18 | 314 | 0.15 | $0.072 |
 | openai--gpt-6.2-sol@v15 | 20/20 | 20 | 19 | 338 | 0.05 | $0.080 |
-| openai--gpt-6.2-sol@v16 | 20/20 | 20 | 19 | 330 | 0.05 | $0.073 |
+| openai--gpt-6.2-sol@v16 | 20/20 | 20 | 18 | 330 | 0.1 | $0.073 |
 | openai--gpt-6.2-sol@v16b | 20/20 | 20 | 19 | 344 | 0.05 | $0.079 |
 | openai--gpt-6.2-sol@v17 | 20/20 | 20 | 19 | 342 | 0.05 | $0.076 |
 | openai--gpt-6.2-sol@v18 | 20/20 | 20 | 19 | 323 | 0.05 | $0.075 |
@@ -78,20 +78,20 @@ Regenerate with `node tools/eval.mjs --write`.
 | openai--gpt-6.2-sol@v9 | 20/20 | 20 | 18 | 423 | 0.1 | $0.095 |
 | qwen--qwen3.8-flash | 20/20 | 18 | 17 | 310 | 0.05 | $0.045 |
 | qwen--qwen3.8-flash@v10 | 20/20 | 19 | 19 | 306 | 0 | $0.050 |
-| qwen--qwen3.8-flash@v11 | 20/20 | 18 | 18 | 312 | 0 | $0.059 |
+| qwen--qwen3.8-flash@v11 | 20/20 | 18 | 17 | 312 | 0.05 | $0.059 |
 | qwen--qwen3.8-flash@v12 | 20/20 | 19 | 19 | 320 | 0 | $0.059 |
 | qwen--qwen3.8-flash@v13 | 20/20 | 18 | 18 | 300 | 0 | $0.063 |
 | qwen--qwen3.8-flash@v13b | 20/20 | 18 | 14 | 461 | 0.35 | $0.020 |
 | qwen--qwen3.8-flash@v14 | 20/20 | 19 | 18 | 323 | 0.05 | $0.049 |
 | qwen--qwen3.8-flash@v15 | 20/20 | 19 | 16 | 292 | 0.15 | $0.059 |
-| qwen--qwen3.8-flash@v16 | 20/20 | 20 | 20 | 415 | 0 | $0.060 |
+| qwen--qwen3.8-flash@v16 | 20/20 | 20 | 19 | 415 | 0.1 | $0.060 |
 | qwen--qwen3.8-flash@v16b | 20/20 | 18 | 16 | 365 | 0.15 | $0.055 |
 | qwen--qwen3.8-flash@v17 | 20/20 | 19 | 18 | 316 | 0.05 | $0.059 |
 | qwen--qwen3.8-flash@v18 | 20/20 | 19 | 18 | 402 | 0.05 | $0.060 |
-| qwen--qwen3.8-flash@v18b | 20/20 | 19 | 17 | 341 | 0.15 | $0.057 |
+| qwen--qwen3.8-flash@v18b | 20/20 | 19 | 17 | 341 | 0.25 | $0.057 |
 | qwen--qwen3.8-flash@v19 | 20/20 | 19 | 19 | 261 | 0 | $0.059 |
 | qwen--qwen3.8-flash@v2 | 20/20 | 15 | 14 | 227 | 0.15 | $0.052 |
-| qwen--qwen3.8-flash@v20 | 20/20 | 19 | 18 | 261 | 0.05 | $0.060 |
+| qwen--qwen3.8-flash@v20 | 20/20 | 19 | 18 | 261 | 0.1 | $0.060 |
 | qwen--qwen3.8-flash@v3 | 20/20 | 20 | 20 | 494 | 0 | $0.062 |
 | qwen--qwen3.8-flash@v4 | 20/20 | 19 | 18 | 346 | 0.1 | $0.063 |
 | qwen--qwen3.8-flash@v5 | 19/20 | 18 | 16 | 314 | 0.11 | $0.065 |
@@ -344,6 +344,10 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - The rest are one each: an unknown icon (`edit`, `zap`), `repeat=` with `swing=` on one line, texts covering texts (3, warnings), and Qwen answering nothing in 4 of 6 (it thinks to the cap, as before).
 - New motion in long answers: `repeat=` in 4, `swing=` in 1, no `follow` or `steps=`.
 - Next: a part time that is past the part and fits the part read as a whole-reel time is a clear slip, as fixable as `fade id 1s 0` (phase 156).
+- Phase 156: such parts are now read from the reel's start with a note (D-132). Rescored: Haiku v20 long 6 / 6 clean, all four models 17 valid / 14 clean (v13 15 / 13). Across saved answers: voice-late 18 → 14, motion-late 5 → 1, never-seen 25 → 21 (bench/WARNINGS.md).
+
+## Spin about the shape (phase 158)
+- 26 saved answers (35 lines) spin a shape that has `in=` children without origin=, nearly all an orbit: a small or invisible pivot (or the sun) with the planet `in=` it. The spin turned about the box of pivot and planet, so the sun wobbled and the planet left its ring. It now turns about the pivot (D-133); scores do not change (no warning was involved). Some answers also place the child at relative coordinates (`circle planet 120,0 in=orbit`); in= children use reel coordinates, so those stay wrong.
 
 ## First problem per answer
 
@@ -361,11 +365,12 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - anthropic--claude-haiku-5.5@v14/weather: line 7: no object "icon": write the shape first, e.g. rect icon 20,20 120x60 (ids so far: card, cloud, temp)
 - anthropic--claude-haiku-5.5@v15/bars: line 13: voice starts at 3.60s while line 12 speaks until 4.56s; move it to 4.8s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v16/request: line 41: voice starts at 5.60s while line 40 speaks until 6.54s; move it to 6.7s or later (or write say +0.2s)
-- anthropic--claude-haiku-5.5@v16/planet: line 6: "pivot" is never visible: it has op=0 and nothing fades it in; remove op= or add a fade
+- anthropic--claude-haiku-5.5@v16/planet: line 7: circle "planet" is at 110,0, far from "pivot" (line 6); in= children use reel coordinates, so did you mean 430,180 (110,0 from its centre)?
 - anthropic--claude-haiku-5.5@v16b/login: line 22: unknown sfx "tap" (chime, beep, pop, click, whoosh, success, error)
 - anthropic--claude-haiku-5.5@v16b/request: line 51: voice starts at 3.80s while line 50 speaks until 4.64s; move it to 4.8s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v16b/steps: line 29: voice starts at 5.50s while line 28 speaks until 6.29s; move it to 6.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v17/code: line 10: voice ends at 9.98s, after the reel (8s)
+- anthropic--claude-haiku-5.5@v17/planet: line 6: circle "planet" is at 120,0, far from "orbit" (line 5); in= children use reel coordinates, so did you mean 440,180 (120,0 from its centre)?
 - anthropic--claude-haiku-5.5@v17/steps: line 26: voice starts at 4.60s while line 25 speaks until 5.31s; move it to 5.5s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v17/compare: line 23: voice starts at 2.20s while line 22 speaks until 3.22s; move it to 3.4s or later (or write say +0.2s)
 - anthropic--claude-haiku-5.5@v18/countdown: line 1: nothing is visible at the poster frame (3s): every shape is faded, hidden or scaled to 0 then; most shapes are on screen at 2.5s (poster=2.5)
@@ -416,6 +421,7 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - google--gemini-3.8-flash@v12/ohm: line 43: voice starts at 2.80s while line 39 speaks until 3.58s; move it to 3.8s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v12/code: line 33: text "pmt" covers text "res" (line 34) at 4.75s; both show at once; hide one first or move it
 - google--gemini-3.8-flash@v12/outro: line 4: "glow1" is never visible: op=0.07 multiplies its fades (up to 0.07), so it shows at most 0.5 %; drop op= or fade to 1
+- google--gemini-3.8-flash@v13/login: line 18: icon "toast_ico" is at 22,22, far from "toast" (line 17); in= children use reel coordinates, so did you mean 222,38 (22,22 from its top-left corner)?
 - google--gemini-3.8-flash@v13/steps: line 56: voice starts at 4.70s while line 42 speaks until 5.77s; move it to 6.0s or later (or write say +0.2s)
 - google--gemini-3.8-flash@v14/pie-less: line 10: text "label" covers text "other" (line 11) at 3.71s; both show at once; hide one first or move it
 - google--gemini-3.8-flash@v14/login: line 60: voice starts at 2.20s while line 59 speaks until 2.86s; move it to 3.1s or later (or write say +0.2s)
@@ -525,6 +531,7 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - openai--gpt-6.2-sol@v14/ohm: line 8: text "plus" covers text "batteryLabel" (line 10) at 0.01s; both show at once; hide one first or move it
 - openai--gpt-6.2-sol@v15/login: line 13: this color starts at 1.56s while line 12 is still changing "login" until 1.65s; start it later
 - openai--gpt-6.2-sol@v16/request: line 23: voice starts at 3.95s while line 22 speaks until 4.80s; move it to 5.0s or later (or write say +0.2s)
+- openai--gpt-6.2-sol@v16/outro: line 4: text "label" is at 98,37, far from "button" (line 3); in= children use reel coordinates, so did you mean 320,220 (98,37 from its top-left corner)?
 - openai--gpt-6.2-sol@v16b/login: line 16: this color starts at 1.45s while line 15 is still changing "button" until 1.55s; start it later
 - openai--gpt-6.2-sol@v17/ohm: line 44: voice starts at 10.80s while line 43 speaks until 11.53s; move it to 11.7s or later (or write say +0.2s)
 - openai--gpt-6.2-sol@v18/request: line 29: voice starts at 5.90s while line 28 speaks until 6.49s; move it to 6.7s or later (or write say +0.2s)
@@ -550,6 +557,7 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - qwen--qwen3.8-flash@v10/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v11/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v11/request: line 34: 4.4s..1.0s ends before it starts; a span is start..end (4.4s..5.4s lasts 1 s)
+- qwen--qwen3.8-flash@v11/outro: line 4: text "sub" is at 95,29, far from "btn" (line 3); in= children use reel coordinates, so did you mean 320,239 (95,29 from its top-left corner)?
 - qwen--qwen3.8-flash@v12/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v13/traffic: no reel line in the answer
 - qwen--qwen3.8-flash@v13/ohm: no reel line in the answer
@@ -565,6 +573,7 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - qwen--qwen3.8-flash@v15/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v15/request: line 44: voice starts at 5.00s while line 43 speaks until 5.66s; move it to 5.9s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v15/compare: line 21: voice starts at 5.80s while line 20 speaks until 6.48s; move it to 6.7s or later (or write say +0.2s)
+- qwen--qwen3.8-flash@v16/planet: line 9: circle "planetGlow" is at 70,0, far from "pivot" (line 8); in= children use reel coordinates, so did you mean 390,180 (70,0 from its centre)?
 - qwen--qwen3.8-flash@v16b/bars: line 33: voice starts at 1.30s while line 32 speaks until 1.82s; move it to 2.0s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v16b/login: line 12: unknown icon "undefined" (check x plus minus arrow-right arrow-left arrow-up arrow-down play pause user phone laptop server cloud database lock key mail chat bell star heart home gear search clock chart battery wifi bolt file folder code cpu globe sun moon camera cart flag pin warning info)
 - qwen--qwen3.8-flash@v16b/request: line 29: voice starts at 4.00s while line 28 speaks until 4.79s; move it to 5.0s or later (or write say +0.2s)
@@ -574,7 +583,7 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - qwen--qwen3.8-flash@v18/login: no reel line in the answer
 - qwen--qwen3.8-flash@v18/compare: line 26: voice starts at 2.50s while line 25 speaks until 3.06s; move it to 3.3s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v18b/ohm: no reel line in the answer
-- qwen--qwen3.8-flash@v18b/login: line 7: text "btnTxt" covers text "toastTxt" (line 18) at 1.91s; both show at once; hide one first or move it
+- qwen--qwen3.8-flash@v18b/login: line 7: text "btnTxt" is at 60,24, far from "button" (line 6); in= children use reel coordinates, so did you mean 320,174 (60,24 from its top-left corner)?
 - qwen--qwen3.8-flash@v18b/compare: line 33: voice starts at 2.50s while line 32 speaks until 3.16s; move it to 3.4s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v19/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v2/bars: line 12: line needs an id and a position, e.g. line l 20,90 300,90 stroke=#ffffff
@@ -584,7 +593,7 @@ Four rerun models, `--set long --tag v20`, $0.26. Against v13: valid 17 of 24 (v
 - qwen--qwen3.8-flash@v2/bilingual: no reel line in the answer
 - qwen--qwen3.8-flash@v2/error: no reel line in the answer
 - qwen--qwen3.8-flash@v20/ohm: no reel line in the answer
-- qwen--qwen3.8-flash@v20/login: line 3: text "label" covers text "toastText" (line 7) at 3s; both show at once; hide one first or move it
+- qwen--qwen3.8-flash@v20/login: line 3: text "label" is at 100,30, far from "btn" (line 2); in= children use reel coordinates, so did you mean 320,180 (100,30 from its top-left corner)?
 - qwen--qwen3.8-flash@v4/ohm: no reel line in the answer
 - qwen--qwen3.8-flash@v4/request: line 67: voice starts at 2.60s while line 66 speaks until 3.22s; move it to 3.4s or later (or write say +0.2s)
 - qwen--qwen3.8-flash@v5/ohm: no reel line in the answer

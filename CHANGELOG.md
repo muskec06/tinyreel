@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Warning: an `in=` child placed as an offset from its parent (`text label 100,30 in=btn`), with the reel position it may mean.
 
 ## 0.159.0 — 2026-12-19 (Turn about the shape)
 - `spin` on a shape with `in=` children turns about the shape's own centre, so a planet `in=` a pivot orbits it (26 saved answers drew orbits this way and wobbled). tides drops its origin=.
