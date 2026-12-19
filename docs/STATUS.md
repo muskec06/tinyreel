@@ -183,7 +183,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-new-scenes](steps/phase-166/01-edit-new-scenes.md) | done | 7c0af4d |
-| [02-phase166-gate](steps/phase-166/02-phase166-gate.md) | done | HASH |
+| [02-phase166-gate](steps/phase-166/02-phase166-gate.md) | done | 9ef5513 |
 
 ## Phase 167 — A closer voice estimate
 
@@ -202,7 +202,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-166/02-phase166-gate — done (HASH)
+### phase-166/02-phase166-gate — done (9ef5513)
 - What exists: report docs/reports/2026-12-19-phase-166.md, 0.167.0, phase-167 step files (voice estimate against Piper; gate).
 - Next step will use: estimateSpeech in src/compile.js, the Piper voice, tools/eval.mjs and edit-eval.mjs --write. Left: none.
 
