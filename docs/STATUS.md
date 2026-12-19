@@ -180,7 +180,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-turn-about-the-shape](steps/phase-158/01-turn-about-the-shape.md) | done | HASH |
+| [01-turn-about-the-shape](steps/phase-158/01-turn-about-the-shape.md) | done | 775eb79 |
 | [02-phase158-gate](steps/phase-158/02-phase158-gate.md) | pending | |
 
 ## Tried and rejected
@@ -193,7 +193,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-158/01-turn-about-the-shape — done (HASH)
+### phase-158/01-turn-about-the-shape — done (775eb79)
 - What exists: spin without origin= on a parent (not text) gets origin = centreOf(shape) (`parents` set in compileOnce; D-133); scale keeps the group box (water-cycle's cloud). Test; LANGUAGE.md spin line; tides.reel drops origin= (same SVG).
 - Counted: gallery 0 scenes change; saved answers 26 (35 lines), mostly pivot orbits; a Qwen planet answer now keeps its sun centred and the planet on its ring (looked at).
 - Next step will use: the gate. Left: none.
