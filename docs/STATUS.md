@@ -191,7 +191,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-supply-demand](steps/phase-174/01-supply-demand.md) | done | ba404de |
-| [02-phase174-gate](steps/phase-174/02-phase174-gate.md) | done | HASH |
+| [02-phase174-gate](steps/phase-174/02-phase174-gate.md) | done | 7e7e051 |
 
 ## Phase 175 — Agents edit photosynthesis and supply-demand
 
@@ -210,7 +210,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-174/02-phase174-gate — done (HASH)
+### phase-174/02-phase174-gate — done (7e7e051)
 - What exists: report docs/reports/2026-12-19-phase-174.md, 0.175.0, phase-175 step files (edit cases on photosynthesis and supply-demand; gate).
 - Next step will use: tools/edit-eval.mjs (--self, --live --max-usd 1, --write), evals/edit-bases/. Left: none.
 
