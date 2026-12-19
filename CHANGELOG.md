@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.156.0 — 2026-12-19 (Long scenes on v20)
 - Eval: the six long briefs with the v20 guide: 17 of 24 compile, 10 clean (v13: 15 and 13).
 
 ## 0.155.0 — 2026-12-19 (The seasons)
