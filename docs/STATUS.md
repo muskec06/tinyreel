@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-152/01-orbits](steps/phase-152/01-orbits.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-152/02-phase152-gate](steps/phase-152/02-phase152-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151
 
 ## Phases
@@ -174,7 +174,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-orbits](steps/phase-152/01-orbits.md) | pending | |
+| [01-orbits](steps/phase-152/01-orbits.md) | done | HASH |
 | [02-phase152-gate](steps/phase-152/02-phase152-gate.md) | pending | |
 
 ## Tried and rejected
@@ -187,6 +187,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-152/01-orbits — done (HASH)
+- What exists: examples/orbits.reel (25.5 s, 5 voices; follow repeat= on circle arcs, moon in=earth, count of years); gallery cell, bench row (921 vs 6,812, 7.4×), stills 33; total 23 scenes 18,657 vs 121,109 (6.5×).
+- Open: follow keyframes are heavy (one row per 2 px a cycle, rows past the reel end kept): orbits picture 246 KB, a planet 40–80 KB. Phase 153 should sample by error and drop rows after the end.
+- Next step will use: the gate. Left: none.
+
 ### phase-151/02-phase151-gate — done (ac171b0)
 - What exists: report docs/reports/2026-12-19-phase-151.md, 0.152.0, phase-152 step files (orbits example; gate).
 - Next step will use: follow/repeat (compile.js), examples/delivery-route.reel and projectile.reel as models, the gallery routine. Left: none.
@@ -195,7 +200,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: warning `<kind> "id" ends at Xs, past the end of the Ds reel, so it is cut off` (compile.js, before sound tracks); repeats/swings/steps exempt (D-130). Test in compile.test.js; LANGUAGE.md line.
 - bench/WARNINGS.md has `motion-late` (1 answer). van-wait check takes an auto reel with a 20.5 s part: edit eval 74/80.
 - Next step will use: the gate. Run: `node tools/warning-counts.mjs --write`. Left: none.
-
-### phase-150/02-phase150-gate — done (c172135)
-- What exists: report docs/reports/2026-12-19-phase-150.md, 0.151.0, phase-151 step files (warning for anything past a fixed reel length; gate).
-- Next step will use: src/compile.js warnings, tools/warning-counts.mjs, evals/edits.jsonl van-wait. Left: none.

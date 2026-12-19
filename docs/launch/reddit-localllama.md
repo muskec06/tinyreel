@@ -5,7 +5,7 @@
 I built tinyreel, a tiny language for short narrated videos aimed at LLM output. A scene is 20–40 lines; the compiler turns it into one SVG with animation, subtitles and the voice embedded as text.
 
 Why it may interest this sub:
-- Token budget: 22 hand-written scenes are 17,736 tokens of .reel vs 114,297 for the same picture and motion in SVG + CSS (6.4×, o200k_base, `npm run bench`). The whole system prompt is ~1,300 tokens, so it fits small context windows.
+- Token budget: 23 hand-written scenes are 18,657 tokens of .reel vs 121,109 for the same picture and motion in SVG + CSS (6.5×, o200k_base, `npm run bench`). The whole system prompt is ~1,300 tokens, so it fits small context windows.
 - Fully local: voices come from Piper (offline neural TTS) or espeak-ng; no cloud service anywhere in the pipeline.
 - Errors come back as `file:line: message`, plus timing hints like "voice starts at 3.40s while line 29 speaks until 3.94s", which agents can fix without looking at pixels.
 
