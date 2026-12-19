@@ -172,7 +172,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-long-v20](steps/phase-155/01-long-v20.md) | done | 93dacfe |
-| [02-phase155-gate](steps/phase-155/02-phase155-gate.md) | done | HASH |
+| [02-phase155-gate](steps/phase-155/02-phase155-gate.md) | done | 435dc8a |
 
 ## Phase 156 — Reel times in parts
 
@@ -191,7 +191,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-155/02-phase155-gate — done (HASH)
+### phase-155/02-phase155-gate — done (435dc8a)
 - What exists: report docs/reports/2026-12-19-phase-155.md, 0.156.0, phase-156 step files (whole-reel times inside parts read with a note; gate).
 - Next step will use: src/parse.js parts (`local`, `shift`), test/parse.test.js, tools/eval.mjs --write. Left: none.
 
