@@ -164,7 +164,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-stops](steps/phase-147/01-stops.md) | done | 26492d2 |
-| [02-phase147-gate](steps/phase-147/02-phase147-gate.md) | done | HASH |
+| [02-phase147-gate](steps/phase-147/02-phase147-gate.md) | done | b545a8f |
 
 ## Phase 148 — Follow in the guide
 
@@ -183,7 +183,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-147/02-phase147-gate — done (HASH)
+### phase-147/02-phase147-gate — done (b545a8f)
 - What exists: report docs/reports/2026-12-19-phase-147.md, 0.148.0, phase-148 step files (follow in the guide, measured; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, evals/prompts-turns.jsonl, tools/eval.mjs --live (v20, v19b), D-124's rule. Left: none.
 
