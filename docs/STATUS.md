@@ -160,7 +160,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-repeats-in-guide](steps/phase-143/01-repeats-in-guide.md) | done | a631b8e |
-| [02-phase143-gate](steps/phase-143/02-phase143-gate.md) | done | HASH |
+| [02-phase143-gate](steps/phase-143/02-phase143-gate.md) | done | 2323143 |
 
 ## Phase 144 — The heartbeat
 
@@ -179,7 +179,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-143/02-phase143-gate — done (HASH)
+### phase-143/02-phase143-gate — done (2323143)
 - What exists: report docs/reports/2026-12-19-phase-143.md, 0.144.0, phase-144 step files (heartbeat showcase; gate).
 - Next step will use: `swing=`/`repeat=`/`steps=` (LANGUAGE `### repeat`), `count`, `words` on cue, examples/pendulum-clock.reel as a model. Left: none.
 
