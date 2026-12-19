@@ -186,7 +186,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-refraction](steps/phase-164/01-refraction.md) | done | HASH |
+| [01-refraction](steps/phase-164/01-refraction.md) | done | 93549dd |
 | [02-phase164-gate](steps/phase-164/02-phase164-gate.md) | pending | |
 
 ## Tried and rejected
@@ -199,7 +199,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-164/01-refraction — done (HASH)
+### phase-164/01-refraction — done (93549dd)
 - What exists: examples/refraction.reel (24.5 s, 757 tokens, 5 voices, clean with estimated voices): a ray drawn in two pieces (45° → 32°, n = 1.33), a photon on two follow legs (slower in water), run twice; a glass with a straw whose underwater part is seen shifted, the real line dashed. Gallery cell, bench row (719 vs 6,101, 8.5×), stills 37. Total 27 scenes 21,370 vs 148,221 (6.9×).
 - Next step will use: the gate. Left: none.
 
