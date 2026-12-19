@@ -170,7 +170,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-lighter-follow](steps/phase-153/01-lighter-follow.md) | done | 2844e5c |
-| [02-phase153-gate](steps/phase-153/02-phase153-gate.md) | done | HASH |
+| [02-phase153-gate](steps/phase-153/02-phase153-gate.md) | done | 5d4ce10 |
 
 ## Phase 154 — The seasons
 
@@ -189,7 +189,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-153/02-phase153-gate — done (HASH)
+### phase-153/02-phase153-gate — done (5d4ce10)
 - What exists: report docs/reports/2026-12-19-phase-153.md, 0.154.0, phase-154 step files (seasons example; gate).
 - Next step will use: examples/orbits.reel as a model (follow on an orbit, in= children), the gallery routine. Left: none.
 
