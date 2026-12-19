@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="26" data-poster="23" id="rxpxl1" role="img" aria-labelledby="rxpxl1_title rxpxl1_desc">
+<title id="rxpxl1_title">Supply and demand</title><desc id="rxpxl1_desc">A price settles where what people want meets what sellers offer. The demand line falls: the higher the price, the less people buy. The supply line rises: a higher price brings more to sell. Where they cross, the market settles, here at five dollars. Now more people want it: demand moves right, and the price rises to six.</desc>
+<!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
+<style>#rxpxl1 .a{animation-duration:26s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#rxpxl1 .a{animation-play-state:paused;animation-delay:-23s}}
+@keyframes rxpxl1k0{0%{opacity:0}0.000%{opacity:0}1.923%{opacity:1}100%{opacity:1}}
+@keyframes rxpxl1k1{0%{stroke-dashoffset:1.5}17.692%{stroke-dashoffset:1}23.462%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes rxpxl1k2{0%{opacity:0}22.308%{opacity:0}23.846%{opacity:1}100%{opacity:1}}
+@keyframes rxpxl1k3{0%{stroke-dashoffset:1.5}38.462%{stroke-dashoffset:1}44.231%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes rxpxl1k4{0%{opacity:0}43.077%{opacity:0}44.615%{opacity:1}100%{opacity:1}}
+@keyframes rxpxl1k5{0%{opacity:0}56.538%{opacity:0}58.077%{opacity:1}100%{opacity:1}}
+@keyframes rxpxl1k6{0%{opacity:0}58.462%{opacity:0}60.385%{opacity:1}74.615%{opacity:1}76.154%{opacity:0.25}100%{opacity:0.25}}
+@keyframes rxpxl1k7{0%{opacity:0}58.462%{opacity:0}60.385%{opacity:1}74.615%{opacity:1}76.154%{opacity:0.25}100%{opacity:0.25}}
+@keyframes rxpxl1k8{0%{opacity:0}58.462%{opacity:0}60.385%{opacity:1}74.615%{opacity:1}76.154%{opacity:0.25}100%{opacity:0.25}}
+@keyframes rxpxl1k12{0%{transform:translate(0px,0px)}75.385%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}81.154%{transform:translate(80px,0px)}100%{transform:translate(80px,0px)}}
+@keyframes rxpxl1k13{0%{transform:translate(0px,0px)}75.385%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}81.154%{transform:translate(80px,0px)}100%{transform:translate(80px,0px)}}
+@keyframes rxpxl1k14{0%{transform:translate(0px,0px)}77.692%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.65,0,.35,1)}81.154%{transform:translate(40px,-20px)}100%{transform:translate(40px,-20px)}}
+@keyframes rxpxl1k15{0%{opacity:0}81.154%{opacity:0}83.077%{opacity:1}100%{opacity:1}}
+@keyframes rxpxl1k16{0%{opacity:0}81.154%{opacity:0}83.077%{opacity:1}100%{opacity:1}}
+@keyframes rxpxl1k17{0%{opacity:0}81.154%{opacity:0}83.077%{opacity:1}100%{opacity:1}}
+#rxpxl1 .w{animation-timing-function:step-end}
+@keyframes rxpxl1u0{0%{opacity:0}1.923%{opacity:0}2.385%{opacity:1}17.781%{opacity:1}18.358%{opacity:0}100%{opacity:0}}
+@keyframes rxpxl1u0w0{0%,2.93%{fill:#fff}1.92%{fill:#ffd166}}
+@keyframes rxpxl1u0w1{0%,4.66%{fill:#fff}2.93%{fill:#ffd166}}
+@keyframes rxpxl1u0w2{0%,6.39%{fill:#fff}4.66%{fill:#ffd166}}
+@keyframes rxpxl1u0w3{0%,8.12%{fill:#fff}6.39%{fill:#ffd166}}
+@keyframes rxpxl1u0w4{0%,9.13%{fill:#fff}8.12%{fill:#ffd166}}
+@keyframes rxpxl1u0w5{0%,10.86%{fill:#fff}9.13%{fill:#ffd166}}
+@keyframes rxpxl1u0w6{0%,11.87%{fill:#fff}10.86%{fill:#ffd166}}
+@keyframes rxpxl1u0w7{0%,12.88%{fill:#fff}11.87%{fill:#ffd166}}
+@keyframes rxpxl1u0w8{0%,13.89%{fill:#fff}12.88%{fill:#ffd166}}
+@keyframes rxpxl1u0w9{0%,15.62%{fill:#fff}13.89%{fill:#ffd166}}
+@keyframes rxpxl1u0w10{0%,17.78%{fill:#fff}15.62%{fill:#ffd166}}
+@keyframes rxpxl1u1{0%{opacity:0}18.935%{opacity:0}19.396%{opacity:1}36.935%{opacity:1}37.512%{opacity:0}100%{opacity:0}}
+@keyframes rxpxl1u1w0{0%,20%{fill:#fff}18.93%{fill:#ffd166}}
+@keyframes rxpxl1u1w1{0%,21.83%{fill:#fff}20%{fill:#ffd166}}
+@keyframes rxpxl1u1w2{0%,23.66%{fill:#fff}21.83%{fill:#ffd166}}
+@keyframes rxpxl1u1w3{0%,25.19%{fill:#fff}23.66%{fill:#ffd166}}
+@keyframes rxpxl1u1w4{0%,26.26%{fill:#fff}25.19%{fill:#ffd166}}
+@keyframes rxpxl1u1w5{0%,28.09%{fill:#fff}26.26%{fill:#ffd166}}
+@keyframes rxpxl1u1w6{0%,29.15%{fill:#fff}28.09%{fill:#ffd166}}
+@keyframes rxpxl1u1w7{0%,31.44%{fill:#fff}29.15%{fill:#ffd166}}
+@keyframes rxpxl1u1w8{0%,32.51%{fill:#fff}31.44%{fill:#ffd166}}
+@keyframes rxpxl1u1w9{0%,33.58%{fill:#fff}32.51%{fill:#ffd166}}
+@keyframes rxpxl1u1w10{0%,35.41%{fill:#fff}33.58%{fill:#ffd166}}
+@keyframes rxpxl1u1w11{0%,36.93%{fill:#fff}35.41%{fill:#ffd166}}
+@keyframes rxpxl1u2{0%{opacity:0}38.088%{opacity:0}38.550%{opacity:1}53.546%{opacity:1}54.123%{opacity:0}100%{opacity:0}}
+@keyframes rxpxl1u2w0{0%,39.05%{fill:#fff}38.09%{fill:#ffd166}}
+@keyframes rxpxl1u2w1{0%,40.69%{fill:#fff}39.05%{fill:#ffd166}}
+@keyframes rxpxl1u2w2{0%,42.33%{fill:#fff}40.69%{fill:#ffd166}}
+@keyframes rxpxl1u2w3{0%,44.38%{fill:#fff}42.33%{fill:#ffd166}}
+@keyframes rxpxl1u2w4{0%,45.34%{fill:#fff}44.38%{fill:#ffd166}}
+@keyframes rxpxl1u2w5{0%,46.98%{fill:#fff}45.34%{fill:#ffd166}}
+@keyframes rxpxl1u2w6{0%,48.62%{fill:#fff}46.98%{fill:#ffd166}}
+@keyframes rxpxl1u2w7{0%,49.58%{fill:#fff}48.62%{fill:#ffd166}}
+@keyframes rxpxl1u2w8{0%,51.22%{fill:#fff}49.58%{fill:#ffd166}}
+@keyframes rxpxl1u2w9{0%,52.18%{fill:#fff}51.22%{fill:#ffd166}}
+@keyframes rxpxl1u2w10{0%,53.55%{fill:#fff}52.18%{fill:#ffd166}}
+@keyframes rxpxl1u3{0%{opacity:0}54.700%{opacity:0}55.162%{opacity:1}71.354%{opacity:1}71.931%{opacity:0}100%{opacity:0}}
+@keyframes rxpxl1u3w0{0%,56.53%{fill:#fff}54.7%{fill:#ffd166}}
+@keyframes rxpxl1u3w1{0%,57.6%{fill:#fff}56.53%{fill:#ffd166}}
+@keyframes rxpxl1u3w2{0%,59.13%{fill:#fff}57.6%{fill:#ffd166}}
+@keyframes rxpxl1u3w3{0%,60.2%{fill:#fff}59.13%{fill:#ffd166}}
+@keyframes rxpxl1u3w4{0%,62.03%{fill:#fff}60.2%{fill:#ffd166}}
+@keyframes rxpxl1u3w5{0%,64.33%{fill:#fff}62.03%{fill:#ffd166}}
+@keyframes rxpxl1u3w6{0%,66.16%{fill:#fff}64.33%{fill:#ffd166}}
+@keyframes rxpxl1u3w7{0%,67.23%{fill:#fff}66.16%{fill:#ffd166}}
+@keyframes rxpxl1u3w8{0%,69.06%{fill:#fff}67.23%{fill:#ffd166}}
+@keyframes rxpxl1u3w9{0%,71.35%{fill:#fff}69.06%{fill:#ffd166}}
+@keyframes rxpxl1u4{0%{opacity:0}72.508%{opacity:0}72.969%{opacity:1}92.081%{opacity:1}92.658%{opacity:0}100%{opacity:0}}
+@keyframes rxpxl1u4w0{0%,73.51%{fill:#fff}72.51%{fill:#ffd166}}
+@keyframes rxpxl1u4w1{0%,75.22%{fill:#fff}73.51%{fill:#ffd166}}
+@keyframes rxpxl1u4w2{0%,76.94%{fill:#fff}75.22%{fill:#ffd166}}
+@keyframes rxpxl1u4w3{0%,77.94%{fill:#fff}76.94%{fill:#ffd166}}
+@keyframes rxpxl1u4w4{0%,79.37%{fill:#fff}77.94%{fill:#ffd166}}
+@keyframes rxpxl1u4w5{0%,81.08%{fill:#fff}79.37%{fill:#ffd166}}
+@keyframes rxpxl1u4w6{0%,82.79%{fill:#fff}81.08%{fill:#ffd166}}
+@keyframes rxpxl1u4w7{0%,84.22%{fill:#fff}82.79%{fill:#ffd166}}
+@keyframes rxpxl1u4w8{0%,85.22%{fill:#fff}84.22%{fill:#ffd166}}
+@keyframes rxpxl1u4w9{0%,86.22%{fill:#fff}85.22%{fill:#ffd166}}
+@keyframes rxpxl1u4w10{0%,87.94%{fill:#fff}86.22%{fill:#ffd166}}
+@keyframes rxpxl1u4w11{0%,89.65%{fill:#fff}87.94%{fill:#ffd166}}
+@keyframes rxpxl1u4w12{0%,90.65%{fill:#fff}89.65%{fill:#ffd166}}
+@keyframes rxpxl1u4w13{0%,92.08%{fill:#fff}90.65%{fill:#ffd166}}</style>
+<rect width="640" height="360" fill="#0b1222"/>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k0"><text x="320" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eef7">Supply and demand</text></g></g>
+<g id="yaxis"><line x1="90" y1="270" x2="90" y2="56" stroke="#9fb3c8" stroke-width="2"/></g>
+<g id="xaxis"><line x1="90" y1="270" x2="560" y2="270" stroke="#9fb3c8" stroke-width="2"/></g>
+<g id="ylab"><text x="96" y="52" text-anchor="start" font-size="13" font-weight="400" fill="#9fb3c8">price</text></g>
+<g id="xlab"><text x="556" y="290" text-anchor="end" font-size="13" font-weight="400" fill="#9fb3c8">quantity</text></g>
+<g id="demand"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k12"><path d="M130 85 L470 255" fill="none" stroke="#4ea3ff" stroke-width="4" class="a" style="animation-name:rxpxl1k1" pathLength="1" stroke-dasharray="1 2"/></g></g>
+<g id="dlab"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k13"><text x="478" y="250" text-anchor="start" font-size="13" font-weight="400" fill="#4ea3ff">demand</text></g></g></g>
+<g id="supply"><path d="M130 255 L470 85" fill="none" stroke="#ff8a5b" stroke-width="4" class="a" style="animation-name:rxpxl1k3" pathLength="1" stroke-dasharray="1 2"/></g>
+<g id="slab"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k4"><text x="478" y="90" text-anchor="start" font-size="13" font-weight="400" fill="#ff8a5b">supply</text></g></g>
+<g id="h1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k6"><line x1="90" y1="170" x2="300" y2="170" stroke="#e8eef7" stroke-width="1.5" stroke-dasharray="4 5"/></g></g>
+<g id="v1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k7"><line x1="300" y1="170" x2="300" y2="270" stroke="#e8eef7" stroke-width="1.5" stroke-dasharray="4 5"/></g></g>
+<g id="meet"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k14"><circle cx="300" cy="170" r="8" fill="#ffd166"/></g></g></g>
+<g id="p1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k8"><text x="82" y="175" text-anchor="end" font-size="15" font-weight="700" fill="#ffd166">$5</text></g></g>
+<g id="h2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k15"><line x1="90" y1="150" x2="340" y2="150" stroke="#e8eef7" stroke-width="1.5" stroke-dasharray="4 5"/></g></g>
+<g id="v2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k16"><line x1="340" y1="150" x2="340" y2="270" stroke="#e8eef7" stroke-width="1.5" stroke-dasharray="4 5"/></g></g>
+<g id="p2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rxpxl1k17"><text x="82" y="155" text-anchor="end" font-size="15" font-weight="700" fill="#ffd166">$6</text></g></g>
+<g class="a sub" style="animation-name:rxpxl1u0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.50..4.62"><tspan x="320"><tspan class="a w" style="animation-name:rxpxl1u0w0">A</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w1">price</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w2">settles</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w3">where</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w4">what</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w5">people</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w6">want</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w7">meets</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w8">what</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w9">sellers</tspan> <tspan class="a w" style="animation-name:rxpxl1u0w10">offer.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxpxl1u1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="4.92..9.60"><tspan x="320"><tspan class="a w" style="animation-name:rxpxl1u1w0">The</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w1">demand</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w2">line</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w3">falls:</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w4">the</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w5">higher</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w6">the</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w7">price,</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w8">the</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w9">less</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w10">people</tspan> <tspan class="a w" style="animation-name:rxpxl1u1w11">buy.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxpxl1u2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="9.90..13.92"><tspan x="320"><tspan class="a w" style="animation-name:rxpxl1u2w0">The</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w1">supply</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w2">line</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w3">rises:</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w4">a</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w5">higher</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w6">price</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w7">brings</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w8">more</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w9">to</tspan> <tspan class="a w" style="animation-name:rxpxl1u2w10">sell.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxpxl1u3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="14.22..18.55"><tspan x="320"><tspan class="a w" style="animation-name:rxpxl1u3w0">Where</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w1">they</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w2">cross,</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w3">the</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w4">market</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w5">settles,</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w6">here</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w7">at</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w8">five</tspan> <tspan class="a w" style="animation-name:rxpxl1u3w9">dollars.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rxpxl1u4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="18.85..23.94"><tspan x="320"><tspan class="a w" style="animation-name:rxpxl1u4w0">Now</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w1">more</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w2">people</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w3">want</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w4">it:</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w5">demand</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w6">moves</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w7">right,</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w8">and</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w9">the</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w10">price</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w11">rises</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w12">to</tspan> <tspan class="a w" style="animation-name:rxpxl1u4w13">six.</tspan></tspan></text></g>
+
+
+</svg>

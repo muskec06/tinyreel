@@ -429,6 +429,17 @@
   "sourceBytes": 2423
  },
  {
+  "name": "supply-demand",
+  "title": "Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand grows, the line moves right and the price rises.",
+  "bytes": 440342,
+  "visualBytes": 14718,
+  "audioBytes": 410283,
+  "runtimeBytes": 14636,
+  "tracks": 5,
+  "duration": 26,
+  "sourceBytes": 1899
+ },
+ {
   "name": "tides",
   "title": "Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides.",
   "bytes": 512651,

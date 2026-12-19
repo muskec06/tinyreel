@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `supply-demand` (26 s): the price settles where demand and supply cross; demand moves right and the price rises from $5 to $6.
 
 ## 0.174.0 — 2026-12-19 (Photosynthesis)
 - New example `photosynthesis` (26 s): light, carbon dioxide and water go into a leaf; sugar forms and oxygen leaves.

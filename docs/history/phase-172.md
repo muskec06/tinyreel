@@ -5,3 +5,7 @@
 - Next step will use: the 172/02 gate (report, 0.173.0, plan phase 173).
 - Decision: dns check refuses any text still naming example (mustNot), so a half relabel does not land.
 - Left: none.
+
+### phase-172/02-phase172-gate — done (4871458)
+- What exists: report docs/reports/2026-12-19-phase-172.md, 0.173.0, phase-173 step files (photosynthesis example; gate).
+- Next step will use: draw, move steps, fade, the gallery routine. Left: none.
