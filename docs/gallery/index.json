@@ -363,6 +363,17 @@
   "sourceBytes": 2423
  },
  {
+  "name": "tides",
+  "title": "Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides.",
+  "bytes": 512651,
+  "visualBytes": 19047,
+  "audioBytes": 478168,
+  "runtimeBytes": 14636,
+  "tracks": 5,
+  "duration": 29,
+  "sourceBytes": 1996
+ },
+ {
   "name": "water-cycle",
   "title": "The water cycle: the Sun lifts vapour from the sea, a cloud forms, the wind brings it over the mountain, rain, a river runs back.",
   "bytes": 297702,

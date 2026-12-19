@@ -28,7 +28,8 @@ Regenerate with `npm run bench`.
 | seasons.reel | 612 | 5672 | 9.3× | 456.8 KB |
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
 | sound-waves.reel | 1067 | 7485 | 7.0× | 377.9 KB |
+| tides.reel | 704 | 7205 | 10.2× | 500.6 KB |
 | water-cycle.reel | 874 | 6576 | 7.5× | 290.7 KB |
-| **total** | **19269** | **126781** | **6.6×** | |
+| **total** | **19973** | **133986** | **6.7×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).
