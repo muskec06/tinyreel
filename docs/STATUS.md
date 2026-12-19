@@ -185,7 +185,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-clean-without-voice](steps/phase-163/01-clean-without-voice.md) | done | HASH |
+| [01-clean-without-voice](steps/phase-163/01-clean-without-voice.md) | done | 2793f67 |
 | [02-phase163-gate](steps/phase-163/02-phase163-gate.md) | pending | |
 
 ## Tried and rejected
@@ -198,7 +198,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-163/01-clean-without-voice — done (HASH)
+### phase-163/01-clean-without-voice — done (2793f67)
 - What exists: eclipse (two shorter voice lines) and passwords (`say +0.3s` for the hash part's 2nd and 3rd lines) are warning-free with estimated voices; with Piper their timing moved by at most 0.2 s. The "every example compiles" test now also asserts no warnings with estimated voices.
 - Gallery: only eclipse and passwords changed; stills match; bench total 20,651 vs 142,120 (6.9×).
 - Next step will use: the gate. Left: none.
