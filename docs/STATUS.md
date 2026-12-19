@@ -153,7 +153,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-water-cycle](steps/phase-136/01-water-cycle.md) | done | 0d41ebf |
-| [02-phase136-gate](steps/phase-136/02-phase136-gate.md) | done | HASH |
+| [02-phase136-gate](steps/phase-136/02-phase136-gate.md) | done | 4e00c7d |
 
 ## Phase 137 — Words on cue
 
@@ -172,7 +172,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-136/02-phase136-gate — done (HASH)
+### phase-136/02-phase136-gate — done (4e00c7d)
 - What exists: report docs/reports/2026-12-19-phase-136.md, 0.137.0, phase-137 step files (`words` with its own change times; gate).
 - Next step will use: wordsMotion in src/compile.js, `### words` in docs/LANGUAGE.md, examples/water-cycle.reel, `tinyreel vtt`. Left: none.
 
