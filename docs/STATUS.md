@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-151/02-phase151-gate](steps/phase-151/02-phase151-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150
+**Next step:** [phase-152/01-orbits](steps/phase-152/01-orbits.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151
 
 ## Phases
 
@@ -160,21 +160,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 148 | Follow in the guide | 2 | done |
 | 149 | Throw and catch | 2 | done |
 | 150 | Agents edit motion | 2 | done |
-| 151 | Past the end | 2 | active |
-
-## Phase 150 — Agents edit motion
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-edit-motion](steps/phase-150/01-edit-motion.md) | done | 82f5de6 |
-| [02-phase150-gate](steps/phase-150/02-phase150-gate.md) | done | c172135 |
+| 151 | Past the end | 2 | done |
+| 152 | Orbits | 2 | active |
 
 ## Phase 151 — Past the end
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-past-the-end](steps/phase-151/01-past-the-end.md) | done | 41b00fe |
-| [02-phase151-gate](steps/phase-151/02-phase151-gate.md) | pending | |
+| [02-phase151-gate](steps/phase-151/02-phase151-gate.md) | done | HASH |
+
+## Phase 152 — Orbits
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-orbits](steps/phase-152/01-orbits.md) | pending | |
+| [02-phase152-gate](steps/phase-152/02-phase152-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -186,6 +187,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-151/02-phase151-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-151.md, 0.152.0, phase-152 step files (orbits example; gate).
+- Next step will use: follow/repeat (compile.js), examples/delivery-route.reel and projectile.reel as models, the gallery routine. Left: none.
+
 ### phase-151/01-past-the-end — done (41b00fe)
 - What exists: warning `<kind> "id" ends at Xs, past the end of the Ds reel, so it is cut off` (compile.js, before sound tracks); repeats/swings/steps exempt (D-130). Test in compile.test.js; LANGUAGE.md line.
 - bench/WARNINGS.md has `motion-late` (1 answer). van-wait check takes an auto reel with a 20.5 s part: edit eval 74/80.
@@ -194,9 +199,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-150/02-phase150-gate — done (c172135)
 - What exists: report docs/reports/2026-12-19-phase-150.md, 0.151.0, phase-151 step files (warning for anything past a fixed reel length; gate).
 - Next step will use: src/compile.js warnings, tools/warning-counts.mjs, evals/edits.jsonl van-wait. Left: none.
-
-### phase-150/01-edit-motion — done (82f5de6)
-- What exists: 6 motion edit cases (water-rain/river, pendulum-wide, van-wait, throw-no60, heart-100) on 5 new frozen bases; bench/EDIT.md 73/80 landed, median 2/2.
-- Fix: `words` cue lists inside a `part` shift each time (parse.js `shift`), test added.
-- Next step will use: bench/EDIT.md, evals/EDIT-NOTES.md "Motion edits". Run: `node tools/edit-eval.mjs --write`. Decision: D-129. Spend $19.06.
-- Open: misses are reel length not raised (2), cue count, Qwen empty answers. Left: none.

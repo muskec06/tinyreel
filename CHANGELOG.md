@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.152.0 — 2026-12-19 (Past the end)
 - A motion that ends after the reel is a warning (it would be cut off); a loop with `repeat=`, `swing=` or `steps=` may run on to the end.
 
 ## 0.151.0 — 2026-12-19 (Agents edit motion)
