@@ -157,7 +157,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-eval-noise](steps/phase-135/01-eval-noise.md) | done | HASH |
+| [01-eval-noise](steps/phase-135/01-eval-noise.md) | done | 56242bb |
 | [02-phase135-gate](steps/phase-135/02-phase135-gate.md) | pending | |
 
 ## Tried and rejected
@@ -170,7 +170,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-135/01-eval-noise — done (HASH)
+### phase-135/01-eval-noise — done (56242bb)
 - What exists: v16b = the v16 guide again ($0.39; recorded total $17.58): 68 of 80 clean (Haiku 17, Gemini 16, GPT 19, Qwen 16) against 75 first time, so one guide spans 7 answers.
 - The guide is now v18 (1,299 tokens; `words`, stacked bars; text checked against the v18 answers' prompt hash cfbee84f2379) (D-119, replaces D-118).
 - Rule for later guide changes: kept when clean short answers are at or above the lower of two runs of the guide they replace (68 now).
