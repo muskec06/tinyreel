@@ -7,3 +7,7 @@
 - Decision: the label check takes any text id that reads "glass" (Haiku renamed lwater → lglass, a fair edit).
 - Open: refraction's last voice sits 4.6 s past the reel by the estimate (5 s grace), so small edits there warn without Piper.
 - Left: none.
+
+### phase-166/02-phase166-gate — done (9ef5513)
+- What exists: report docs/reports/2026-12-19-phase-166.md, 0.167.0, phase-167 step files (voice estimate against Piper; gate).
+- Next step will use: estimateSpeech in src/compile.js, the Piper voice, tools/eval.mjs and edit-eval.mjs --write. Left: none.

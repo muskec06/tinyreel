@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `doppler` (24 s): a siren drives past a listener; wave rings bunch up ahead and spread out behind, and the two-tone siren (`notes`) drops two semitones as the car passes.
 
 ## 0.168.0 — 2026-12-19 (A closer voice estimate)
 - Closer voice estimate without a voice engine: words, letters and pauses instead of 0.36 s a word; mean error against Piper 0.50 → 0.25 s (`tools/voice-estimate.mjs`). Saved answers rescored.

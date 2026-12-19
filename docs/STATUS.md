@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-168/01-doppler](steps/phase-168/01-doppler.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-168/02-phase168-gate](steps/phase-168/02-phase168-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167
 
 ## Phases
@@ -190,7 +190,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-doppler](steps/phase-168/01-doppler.md) | pending | |
+| [01-doppler](steps/phase-168/01-doppler.md) | done | HASH |
 | [02-phase168-gate](steps/phase-168/02-phase168-gate.md) | pending | |
 
 ## Tried and rejected
@@ -203,6 +203,13 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-168/01-doppler — done (HASH)
+- What exists: examples/doppler.reel (24 s, 1,331 bench tokens): car `move`s at a steady 40 px/s (`ease=linear`), 10 rings (scale 0.01..1 at 60 px/s, fade in/out) left from where the car was; siren `notes` B4/G4 then A4/F4 after the pass at 12.2 s (checked in the WAV); gallery, stills (39), bench row, README cell next to lever.
+- Next step will use: the 168/02 gate (report, 0.169.0, plan phase 169).
+- Decision: the move needs `ease=linear` (the default eased move put the car ahead of its own rings).
+- Open: the rings are 30 of the 65 lines; a way to send out rings from a moving shape (or a pitch glide) is missing from the language.
+- Left: none.
+
 ### phase-167/02-phase167-gate — done (0d08ad9)
 - What exists: report docs/reports/2026-12-19-phase-167.md, 0.168.0, phase-168 step files (Doppler example with a siren; gate).
 - Next step will use: notes/tone, move, scale+fade rings, the gallery routine. Left: none.
@@ -214,7 +221,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Decision: the step's "never 0.5 s short" bar is relaxed to "less short than before" (4 lines, was 8); noted in D-137.
 - Next step will use: the 167/02 gate (report, 0.168.0, plan phase 168).
 - Left: none.
-
-### phase-166/02-phase166-gate — done (9ef5513)
-- What exists: report docs/reports/2026-12-19-phase-166.md, 0.167.0, phase-167 step files (voice estimate against Piper; gate).
-- Next step will use: estimateSpeech in src/compile.js, the Piper voice, tools/eval.mjs and edit-eval.mjs --write. Left: none.

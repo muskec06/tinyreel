@@ -110,6 +110,17 @@
   "sourceBytes": 1944
  },
  {
+  "name": "doppler",
+  "title": "The Doppler effect: a siren sounds higher as it comes and lower once it has passed, because the car bunches up the waves ahead and spreads them out behind.",
+  "bytes": 562863,
+  "visualBytes": 18905,
+  "audioBytes": 528622,
+  "runtimeBytes": 14636,
+  "tracks": 7,
+  "duration": 24,
+  "sourceBytes": 2862
+ },
+ {
   "name": "eclipse",
   "title": "Eclipse: from the side, the Moon passes between the Sun and the Earth and its shadow touches one small patch; from that patch, the Moon covers the Sun, the sky goes dark and the corona shows.",
   "bytes": 459189,
