@@ -192,7 +192,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-move-chain](steps/phase-170/01-move-chain.md) | done | HASH |
+| [01-move-chain](steps/phase-170/01-move-chain.md) | done | acaddd3 |
 | [02-phase170-gate](steps/phase-170/02-phase170-gate.md) | pending | |
 
 ## Tried and rejected
@@ -205,7 +205,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-170/01-move-chain — done (HASH)
+### phase-170/01-move-chain — done (acaddd3)
 - What exists: moveChains() in src/compile.js (D-138): a later move whose from= equals the sum of the moves before it (not 0,0), starting after they end, becomes a step with a note; repeat/swing/steps left alone. Test added; LANGUAGE.md move.
 - Measured: 105 of 1,818 saved answers change (Haiku's shakes and circuit loops: electrons were off the frame, now on the wire; looked at v16 ohm before/after); no gallery scene changes.
 - Decision: read as places with a note rather than a warning (the picture is right, like D-132).
