@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-160/01-eclipse](steps/phase-160/01-eclipse.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-160/02-phase160-gate](steps/phase-160/02-phase160-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159
 
 ## Phases
@@ -182,7 +182,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-eclipse](steps/phase-160/01-eclipse.md) | pending | |
+| [01-eclipse](steps/phase-160/01-eclipse.md) | done | HASH |
 | [02-phase160-gate](steps/phase-160/02-phase160-gate.md) | pending | |
 
 ## Tried and rejected
@@ -195,6 +195,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-160/01-eclipse — done (HASH)
+- What exists: examples/eclipse.reel (28 s, 2 parts, 730 tokens, 5 voices): side view (Moon moves into line, shadow cone and pulsing spot), ground view (Moon slides over the Sun, `color sky` to night and back, corona and stars fade in and out); gallery cell, bench row (687 vs 8,625, 12.6×), stills 36. Total 26 scenes 20,655 vs 142,611 (6.9×).
+- Found: `move id 0s..1s 0,84` (a position without to=) is ignored with no warning; saved answers almost never write it (0 of 4,678 move lines), but nothing tells the author.
+- Next step will use: the gate. Left: none.
+
 ### phase-159/02-phase159-gate — done (a20c784)
 - What exists: report docs/reports/2026-12-19-phase-159.md, 0.160.0, phase-160 step files (eclipse example in two parts; gate).
 - Next step will use: parts, color, move, fade stagger; examples/tides.reel and seasons.reel as models; the gallery routine. Left: none.
@@ -203,7 +208,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: relativeChildren() in src/compile.js after offFrame (D-134): far child (≥150 px from parent box) whose offset reading lands within half that distance warns with the reel position; test; LANGUAGE.md in=; warning kind `relative-child`.
 - Counted: 10 saved answers, 20 children (buttons, toasts, car wheels, pivot planets); gallery 0. Rescored: v13 clean 74 → 73, v11 72 → 71 (README, launch posts).
 - Next step will use: the gate. Left: none.
-
-### phase-158/02-phase158-gate — done (8625efe)
-- What exists: report docs/reports/2026-12-19-phase-158.md, 0.159.0, phase-159 step files (warn on in= children placed relative to the parent; gate).
-- Next step will use: offFrame/centreOf in src/compile.js, tools/warning-counts.mjs, evals/responses*/. Left: none.

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `eclipse` (28 s, two parts): the Moon's shadow on a small patch of the Earth, then the same eclipse from the ground with the sky darkening and the corona.
 
 ## 0.160.0 — 2026-12-19 (Children placed as if relative)
 - Warning: an `in=` child placed as an offset from its parent (`text label 100,30 in=btn`), with the reel position it may mean.

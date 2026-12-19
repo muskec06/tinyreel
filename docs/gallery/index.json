@@ -110,6 +110,17 @@
   "sourceBytes": 1944
  },
  {
+  "name": "eclipse",
+  "title": "Eclipse: from the side, the Moon passes between the Sun and the Earth and its shadow touches one small patch; from that patch, the Moon covers the Sun, the sky goes dark and the corona shows.",
+  "bytes": 479048,
+  "visualBytes": 23284,
+  "audioBytes": 440328,
+  "runtimeBytes": 14636,
+  "tracks": 5,
+  "duration": 28,
+  "sourceBytes": 1854
+ },
+ {
   "name": "explain-attacks",
   "title": "Codec 5: attacks. A snare hit coded with one long window and with eight short ones; the faint copy before the hit is pre-echo.",
   "bytes": 315811,
