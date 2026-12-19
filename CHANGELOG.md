@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.148.0 — 2026-12-19 (Stops along the way)
 - `follow … to=40%`: a leg of a path; several `follow` lines on one shape now make one trip that waits between legs (they used to add up). delivery-route's van stops at each house.
 
 ## 0.147.0 — 2026-12-19 (Facing the way)
