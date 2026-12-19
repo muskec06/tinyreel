@@ -181,7 +181,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-relative-children](steps/phase-159/01-relative-children.md) | done | HASH |
+| [01-relative-children](steps/phase-159/01-relative-children.md) | done | 2c3c342 |
 | [02-phase159-gate](steps/phase-159/02-phase159-gate.md) | pending | |
 
 ## Tried and rejected
@@ -194,7 +194,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-159/01-relative-children — done (HASH)
+### phase-159/01-relative-children — done (2c3c342)
 - What exists: relativeChildren() in src/compile.js after offFrame (D-134): far child (≥150 px from parent box) whose offset reading lands within half that distance warns with the reel position; test; LANGUAGE.md in=; warning kind `relative-child`.
 - Counted: 10 saved answers, 20 children (buttons, toasts, car wheels, pivot planets); gallery 0. Rescored: v13 clean 74 → 73, v11 72 → 71 (README, launch posts).
 - Next step will use: the gate. Left: none.
