@@ -152,7 +152,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-eval-noise](steps/phase-135/01-eval-noise.md) | done | 56242bb |
-| [02-phase135-gate](steps/phase-135/02-phase135-gate.md) | done | HASH |
+| [02-phase135-gate](steps/phase-135/02-phase135-gate.md) | done | 2230b76 |
 
 ## Phase 136 — The water cycle
 
@@ -171,7 +171,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-135/02-phase135-gate — done (HASH)
+### phase-135/02-phase135-gate — done (2230b76)
 - What exists: report docs/reports/2026-12-19-phase-135.md, 0.136.0, phase-136 step files (a water-cycle science explainer; gate).
 - Next step will use: `icon`, `path`, `draw`, `words`, `scale`, `color` in docs/LANGUAGE.md; examples/moon-phases.reel as a model; Piper voices; tools/stills-check.mjs. Left: none.
 
