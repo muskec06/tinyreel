@@ -168,7 +168,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-past-the-end](steps/phase-151/01-past-the-end.md) | done | 41b00fe |
-| [02-phase151-gate](steps/phase-151/02-phase151-gate.md) | done | HASH |
+| [02-phase151-gate](steps/phase-151/02-phase151-gate.md) | done | ac171b0 |
 
 ## Phase 152 — Orbits
 
@@ -187,7 +187,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-151/02-phase151-gate — done (HASH)
+### phase-151/02-phase151-gate — done (ac171b0)
 - What exists: report docs/reports/2026-12-19-phase-151.md, 0.152.0, phase-152 step files (orbits example; gate).
 - Next step will use: follow/repeat (compile.js), examples/delivery-route.reel and projectile.reel as models, the gallery routine. Left: none.
 
