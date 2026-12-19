@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.157.0 — 2026-12-19 (Reel times in parts)
 - A part whose times were written from the reel's start is read that way, with a note; a part with one such time gets a hint (`did you mean 4.5s?`). Long v20 answers: 14 of 24 clean (was 10).
 
 ## 0.156.0 — 2026-12-19 (Long scenes on v20)
