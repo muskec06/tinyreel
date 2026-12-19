@@ -319,11 +319,18 @@ function kf(name, prop, pts, D, ease) {
 
 /**
  * `repeat=n`: the span [t0, t1] plays n times back to back, each from v0 (a jump back that lasts D/50000 s, at least
- * 1 ms, so it is its own keyframe); after the last it holds v1 (D-121).
+ * 1 ms, so it is its own keyframe); after the last it holds v1 (D-121). `swing=n` (back = true): the cycles alternate,
+ * v0→v1, v1→v0, …, with no jump; after the last it holds where that cycle ends (D-122).
  */
-function repeatKf(name, prop, t0, t1, v0, v1, n, D, ease) {
+function repeatKf(name, prop, t0, t1, v0, v1, n, D, ease, back = false) {
   const L = t1 - t0, eps = Math.max(0.001, D / 50000), tf = ease && ease !== 'linear' ? `;animation-timing-function:${ease}` : '';
   const pct = (t) => `${Math.max(0, Math.min(100, (100 * t) / D)).toFixed(3)}%`, rows = [`0%{${prop}:${v0}}`];
+  if (back) {
+    for (let i = 0; i < n; i++) rows.push(`${pct(t0 + i * L)}{${prop}:${i % 2 ? v1 : v0}${tf}}`);
+    const end = n % 2 ? v1 : v0;
+    rows.push(`${pct(t0 + n * L)}{${prop}:${end}}`, `100%{${prop}:${end}}`);
+    return `@keyframes ${name}{${rows.join('')}}`;
+  }
   for (let i = 0; i < n; i++) {
     const s = t0 + i * L;
     if (i) rows.push(`${pct(s)}{${prop}:${v1}}`);
@@ -342,10 +349,11 @@ function motionCss(m, name, D, obj = {}) {
   const { args: a, kw, ln } = m, ease = EASE[kw.ease ?? (m.kind === 'move' || m.kind === 'scale' ? 'out' : 'linear')];
   if (!ease) throw new Error(`line ${ln}: unknown ease "${kw.ease}"${didYouMean(kw.ease, Object.keys(EASE))} (${Object.keys(EASE).join(', ')})`);
   const at = () => num(a[0], ln, 'time');
-  const n = kw.repeat === undefined ? 1 : num(kw.repeat, ln, 'repeat');
-  if (!(n >= 1 && n <= 500 && n === Math.floor(n))) throw new Error(`line ${ln}: repeat= is how many times the span plays, a whole number from 1 to 500, e.g. repeat=3`);
-  // one span, or the span n times back to back (repeat=, D-121)
-  const rk = (nm, prop, pts, d, e) => (n > 1 ? repeatKf(nm, prop, pts[0][0], pts[1][0], pts[0][1], pts[1][1], n, d, e) : kf(nm, prop, pts, d, e));
+  if (kw.repeat !== undefined && kw.swing !== undefined) throw new Error(`line ${ln}: use repeat= or swing=, not both (swing=4 goes there and back twice)`);
+  const back = kw.swing !== undefined, key = back ? 'swing' : 'repeat', n = kw[key] === undefined ? 1 : num(kw[key], ln, key);
+  if (!(n >= 1 && n <= 500 && n === Math.floor(n))) throw new Error(back ? `line ${ln}: swing= is how many times the span plays, there and back in turn, a whole number from 1 to 500, e.g. swing=4` : `line ${ln}: repeat= is how many times the span plays, a whole number from 1 to 500, e.g. repeat=3`);
+  // one span, or the span n times back to back (repeat=, D-121), or there and back in turn (swing=, D-122)
+  const rk = (nm, prop, pts, d, e) => (n > 1 ? repeatKf(nm, prop, pts[0][0], pts[1][0], pts[0][1], pts[1][1], n, d, e, back) : kf(nm, prop, pts, d, e));
   switch (m.kind) {
     case 'move': {
       const [t0, t1] = span(a[0], ln), [fx, fy] = pair(kw.from ?? '0,0', ln), [tx, ty] = pair(kw.to ?? '0,0', ln);
@@ -781,7 +789,7 @@ async function compileOnce(src, opts = {}) {
       return;
     }
     const c = (m.kind === 'fade' || m.kind === 'show' || m.kind === 'hide') && !m.part ? chains[m.id] : null;
-    if (c && (c.n > 1 || c.op0) && m.kw.repeat !== undefined) throw new Error(`line ${m.ln}: repeat= on a fade needs it to be the only fade, show or hide on "${m.id}" (and no op=0 on it)`);
+    if (c && (c.n > 1 || c.op0) && (m.kw.repeat ?? m.kw.swing) !== undefined) throw new Error(`line ${m.ln}: ${m.kw.repeat !== undefined ? 'repeat' : 'swing'}= on a fade needs it to be the only fade, show or hide on "${m.id}" (and no op=0 on it)`);
     if (c && (c.n > 1 || c.op0)) {
       if (c.first === i) css.push(chainCss(name, 'opacity', c.pts, D)), (wraps[m.id] ||= []).push({ name });
       return;

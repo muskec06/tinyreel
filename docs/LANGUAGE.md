@@ -332,6 +332,19 @@ move drop 0.2s..0.8s to=-8,110 repeat=4 ease=in
 ![repeat](https://muskec06.github.io/tinyreel/media/lang/repeat.png)
 [Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=Lcs9EsIgEAbQnlN8M2mR2YUYY7GHQdloxhgYwJ_j2_j6V1U3BE9fngmh4XKTgZRPfkLJrWsVdsFs665INRfwRDYQ-DjZcUTrNT9UhvOSaFnwWVO_S8A1Fqn5tSfzzO9_JOebc-Tmhp7lMFtmQtWiscsIjU1l3c0P)
 
+`swing=4` plays it there and back in turn (start→end, end→start, …) with no jump, and holds where the last ends: a
+pendulum, a shake or a breath is one line.
+
+```reel
+reel 320x180 3s bg=#0e1726 poster=1.2
+line rod 160,20 160,120 stroke=#94a3b8 width=3
+circle bob 160,128 12 fill=#facc15 in=rod
+spin rod 0s..0.6s -30 origin=160,20
+spin rod 0.6s..1.2s 60 swing=4 ease=inout origin=160,20
+```
+![swing](https://muskec06.github.io/tinyreel/media/lang/swing.png)
+[Open in the playground](https://muskec06.github.io/tinyreel/playground/#z=XY1LjsIwEAX3OcWTsh2stg0mLPow-TShhWUjd1Dm-CMxLBCr2lS910QyYqBfPxCiYVq5J_HnkPCotklj70KXtQhaXeAT_QR6wQeCba3ehfvLcYzTgF2X7caxm7XNWTDV6W0O8AFXzZn76zjP_gQt3OrS2UPLa5jMOXLJcIiE2nTVwv9nH45L5px3wZAItmtZ-QgZTVhLfW5f3R8)
+
 ### Many shapes, one line: stagger
 Give several ids with commas; `stagger=` starts each next one that much later.
 

@@ -19,7 +19,7 @@ path inner "M559 172 C571 168 577 184 565 194" stroke=#f4a582 width=5 fill=none 
 fade title,stage 0s..0.5s
 words stage 4.5s,9.3s,11.5s,13.8s,16.4s,18.7s "vibration,waves,loud,soft,high,low,hearing"
 fade box,cone 0.2s..0.6s
-move cone 0.9s..1.15s to=6,0 repeat=13 ease=inout
+move cone 0.9s..1.1s to=6,0 swing=16 ease=inout
 scale r1,r2,r3 4.6s..6.1s 0..1 stagger=0.5 repeat=3 ease=out
 fade r1,r2,r3 4.6s..6.1s 1..0 stagger=0.5 repeat=3
 draw loud 9.3s..10.1s

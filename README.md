@@ -140,9 +140,9 @@ What a model has to write for the same scene. The right column is the compiler's
 | pythagoras (29 s, `sub=words`) | 1,103 | 6,873 | 6.2× | 493.6 KB |
 | request-flow | 514 | 2,385 | 4.6× | 155.9 KB |
 | sound-check | 819 | 2,575 | 3.1× | 151.1 KB |
-| sound-waves (23 s, `sub=words`) | 1,067 | 7,569 | 7.1× | 378.0 KB |
+| sound-waves (23 s, `sub=words`) | 1,067 | 7,485 | 7.0× | 377.9 KB |
 | water-cycle (18 s, `sub=words`) | 831 | 6,407 | 7.7× | 288.6 KB |
-| **total** | **14,359** | **88,053** | **6.1×** | |
+| **total** | **14,359** | **87,969** | **6.1×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

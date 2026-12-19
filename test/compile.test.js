@@ -536,3 +536,14 @@ test('repeat=n plays a move, fade, scale or spin span n times back to back, each
   await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=0,6 repeat=0', { voice: null }), /^Error: line 3: repeat= is how many times the span plays/);
   await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nfade d 0s..1s\nfade d 2s..3s 1..0 repeat=2', { voice: null }), /^Error: line 4: repeat= on a fade needs it to be the only fade/);
 });
+
+test('swing=n plays a span there and back in turn and holds where the last cycle ends (phase 140)', async () => {
+  const { svg, warnings } = await compileRaw('reel 320x180 4s\nrect p 150,20 4x80\nspin p 1s..1.5s 30 swing=3 ease=inout origin=152,20', { voice: null });
+  assert.deepEqual(warnings.filter((w) => !/no voice/.test(w)), []);
+  assert.match(svg, /\{0%\{transform:rotate\(0deg\)\}25\.000%\{transform:rotate\(0deg\);animation-timing-function:[^}]+\}37\.500%\{transform:rotate\(30deg\);animation-timing-function:[^}]+\}50\.000%\{transform:rotate\(0deg\);animation-timing-function:[^}]+\}62\.500%\{transform:rotate\(30deg\)\}100%\{transform:rotate\(30deg\)\}\}/);
+  const even = (await compileRaw('reel 320x180 4s\ncircle d 100,40 5\nfade d 1s..2s 0..1 swing=2', { voice: null })).svg;
+  assert.match(even, /75\.000%\{opacity:0\}100%\{opacity:0\}\}/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=6,0 swing=2 repeat=2', { voice: null }), /^Error: line 3: use repeat= or swing=, not both/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nmove d 1s..2s to=6,0 swing=1.5', { voice: null }), /^Error: line 3: swing= is how many times/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ncircle d 100,40 5\nfade d 0s..1s\nhide d 3s\nfade d 1s..2s 1..0.3 swing=2', { voice: null }), /swing= on a fade needs it to be the only fade/);
+});

@@ -288,13 +288,13 @@
  {
   "name": "sound-waves",
   "title": "How sound travels: a speaker shakes the air, the waves spread out, tall waves are loud, close waves are high, an ear catches them.",
-  "bytes": 387093,
-  "visualBytes": 19864,
+  "bytes": 386920,
+  "visualBytes": 19691,
   "audioBytes": 351938,
   "runtimeBytes": 14636,
   "tracks": 7,
   "duration": 23,
-  "sourceBytes": 2425
+  "sourceBytes": 2423
  },
  {
   "name": "water-cycle",
