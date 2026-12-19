@@ -1,0 +1,18 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+path road "M80 250 C150 250 170 140 240 140 C310 140 330 250 400 210 C470 170 520 110 560 120" stroke=#f2c14e width=10 cap=round
+draw road 0s..1.2s ease=inout
+rect sign1 30,205 90x36 r=8 fill=#1d2b4a stroke=#31456b width=2
+rect sign2 510,75 90x36 r=8 fill=#1d2b4a stroke=#31456b width=2
+text label1 75,228 "West Town" size=15 anchor=middle fill=#cfe2ff
+text label2 555,98 "East Town" size=15 anchor=middle fill=#cfe2ff
+move sign1,sign2,label1,label2 0s..0.6s from=0,20
+fade sign1,sign2,label1,label2 0s..0.6s stagger=0.15
+rect car 80,250 32x14 r=5 fill=#e8575a stroke=#0b1220 width=2
+rect car-top 10,2 12x6 r=2 fill=#9fd3ff in=car
+circle wheel1 8,14 3 fill=#0b1220 in=car
+circle wheel2 24,14 3 fill=#0b1220 in=car
+fade car,car-top,wheel1,wheel2 0.6s..1s
+follow car 1.5s..7s path=road turn to=100% ease=inout
+say 0.7s "A car drives along a winding road."
+say +0.3s "It turns smoothly between the towns."
+sfx 1.5s whoosh vol=0.25

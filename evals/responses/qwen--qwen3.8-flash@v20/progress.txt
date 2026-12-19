@@ -1,0 +1,9 @@
+reel 640x360 6s bg=#0e1726 poster=3
+rect card 120,120 400x140 r=16 fill=#1d2b4a
+text title 320,165 "Uploading" size=28 anchor=middle fill=#ffffff
+rect track 160,210 320x16 r=8 fill=#263452
+rect fillbar 160,210 320x16 r=8 fill=#4da3ff
+text pct 320,250 "0%" size=22 anchor=middle fill=#d7e4ff
+
+scale fillbar 0s..5s 0..1 axis=x origin=160,210 ease=linear
+count pct 0s..5s 0..100 ease=linear

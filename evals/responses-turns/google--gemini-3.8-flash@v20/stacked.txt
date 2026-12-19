@@ -1,0 +1,40 @@
+```reel
+reel 640x360 8.5s bg=#0f172a poster=3 sub=words
+
+text title 320,38 "ANNUAL ENERGY GENERATION (TWh)" size=15 weight=700 anchor=middle fill=#f8fafc
+text subtitle 320,58 "Four-year transition breakdown" size=12 fill=#94a3b8 anchor=middle
+
+circle leg_c 190,82 5 fill=#64748b
+text leg_ct 202,86 "Coal" size=11 fill=#cbd5e1 anchor=start
+
+circle leg_g 290,82 5 fill=#38bdf8
+text leg_gt 302,86 "Gas" size=11 fill=#cbd5e1 anchor=start
+
+circle leg_s 380,82 5 fill=#eab308
+text leg_st 392,86 "Solar" size=11 fill=#cbd5e1 anchor=start
+
+line grid1 90,140 550,140 stroke=#1e293b width=1 dash=4,4
+line grid2 90,200 550,200 stroke=#1e293b width=1 dash=4,4
+line axis 90,260 550,260 stroke=#334155 width=1.5
+
+chart mix 110,105 420x155 bars 4.5/3.0/0.8,3.6/3.2/1.8,2.4/3.0/3.4,1.2/2.4/5.6 labels=2021,2022,2023,2024
+
+rect badge 435,112 82x26 r=13 fill=#eab308 op=0
+text badge_t 476,129 "▲ +600%" size=11 weight=700 fill=#0f172a anchor=middle in=badge
+
+fade title,subtitle 0s..0.6s
+move title,subtitle 0s..0.6s from=0,-10
+fade leg_c,leg_ct,leg_g,leg_gt,leg_s,leg_st 0.3s..0.8s
+
+scale mix 0.4s..1.8s 0..1 axis=y origin=320,260 ease=out
+sfx 0.5s whoosh
+
+say 0.5s "Over the last four years, the energy mix shifted dramatically."
+
+fade badge 4.2s..4.7s 0..1
+scale badge 4.2s..4.7s 0..1 ease=back
+pulse badge 5.2s..7.2s min=0.85 period=0.8
+sfx 4.2s chime
+
+say +0.3s "As coal collapsed, solar generation surged to lead the clean transition."
+```

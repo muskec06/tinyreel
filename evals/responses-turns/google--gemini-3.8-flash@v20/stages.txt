@@ -1,0 +1,54 @@
+```reel
+reel 640x360 7.5s bg=#0b0f19 poster=3
+
+rect card 170,35 300x250 r=20 fill=#111827 stroke=#1f2937 width=1.5
+text title 320,68 "ORDER TRACKER" size=11 weight=bold anchor=middle fill=#6b7280
+text id_txt 320,84 "#TK-8492" size=12 font=mono anchor=middle fill=#9ca3af
+
+circle iconbg 320,142 36 fill=#1f2937 stroke=#374151 width=1
+icon pkg 320,142 box size=38 stroke=#818cf8 width=2
+
+rect badge 220,192 200x32 r=16 fill=#1e1b4b
+text status 320,213 "Ordered" size=15 weight=bold anchor=middle fill=#e0e7ff
+
+line seg1 230,250 290,250 stroke=#334155 width=3 cap=round
+line seg2 290,250 350,250 stroke=#334155 width=3 cap=round
+line seg3 350,250 410,250 stroke=#334155 width=3 cap=round
+
+circle dot1 230,250 5 fill=#6366f1
+circle dot2 290,250 5 fill=#334155
+circle dot3 350,250 5 fill=#334155
+circle dot4 410,250 5 fill=#334155
+
+fade card 0s..0.4s
+scale card 0s..0.5s 0.92..1 ease=out
+fade title,id_txt,badge,status,dot1,dot2,dot3,dot4 0.2s..0.5s
+scale iconbg,pkg 0.2s..0.6s 0..1 ease=back
+
+words status 0.5s..6.9s "Ordered,Packed,Shipped,Delivered"
+
+sfx 0.5s pop
+say 0.5s "Order confirmed."
+
+sfx 2.1s click
+move pkg 2.1s..2.4s from=0,-8 ease=back
+color badge 2.1s #1e1b4b>#0c4a6e
+color seg1 2.1s #334155>#6366f1 prop=stroke
+color dot2 2.1s #334155>#38bdf8
+say 2.1s "Packed and ready."
+
+sfx 3.7s whoosh
+move pkg 3.7s..4.0s from=0,-8 ease=back
+color badge 3.7s #0c4a6e>#451a03
+color seg2 3.7s #334155>#38bdf8 prop=stroke
+color dot3 3.7s #334155>#f59e0b
+say 3.7s "Shipped and on its way."
+
+sfx 5.3s success
+scale pkg 5.3s..5.7s 1..1.15 swing=2
+color pkg 5.3s #818cf8>#34d399 prop=stroke
+color badge 5.3s #451a03>#064e3b
+color seg3 5.3s #334155>#10b981 prop=stroke
+color dot4 5.3s #334155>#34d399
+say 5.3s "Delivered to your door!"
+```

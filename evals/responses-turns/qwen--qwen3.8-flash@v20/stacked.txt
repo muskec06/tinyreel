@@ -1,0 +1,46 @@
+reel 640x360 10s bg=#0e1726 poster=6
+text title 320,32 "Energy Use by Source" size=22 weight=bold anchor=middle fill=#e5e7eb
+line axis 40,260 600,260 stroke=#334155 width=2
+rect lc 40,60 12x12 fill=#475569
+text lct 58,69 "Coal" size=12 anchor=start fill=#cbd5e1
+rect lg 110,60 12x12 fill=#f97316
+text lgt 128,69 "Gas" size=12 anchor=start fill=#cbd5e1
+rect ls 180,60 12x12 fill=#22c55e
+text lst 198,69 "Solar" size=12 anchor=start fill=#cbd5e1
+rect c21 80,152 70x108 fill=#475569
+rect g21 80,98 70x54 fill=#f97316
+rect s21 80,80 70x18 fill=#22c55e
+rect c22 210,161 70x99 fill=#475569
+rect g22 210,107 70x54 fill=#f97316
+rect s22 210,80 70x27 fill=#22c55e
+rect c23 340,179 70x81 fill=#475569
+rect g23 340,125 70x54 fill=#f97316
+rect s23 340,80 70x45 fill=#22c55e
+rect c24 470,197 70x63 fill=#475569
+rect g24 470,143 70x54 fill=#f97316
+rect s24 470,80 70x63 fill=#22c55e
+text y21 115,280 "2021" size=14 anchor=middle fill=#94a3b8
+text y22 245,280 "2022" size=14 anchor=middle fill=#94a3b8
+text y23 375,280 "2023" size=14 anchor=middle fill=#94a3b8
+text y24 505,280 "2024" size=14 anchor=middle fill=#94a3b8
+move title 0s..0.6s from=0,-20
+fade title 0s..0.5s
+fade axis 0.2s..0.6s
+fade lc,lg,ls 0.3s..0.8s stagger=0.15
+fade lct,lgt,lst 0.3s..0.8s stagger=0.15
+fade y21,y22,y23,y24 0.4s..0.9s stagger=0.2
+scale c21 0.6s..1.2s 0..1 axis=y origin=115,260 ease=out
+scale g21 1.2s..1.7s 0..1 axis=y origin=115,152 ease=out
+scale s21 1.7s..2.1s 0..1 axis=y origin=115,98 ease=out
+scale c22 1.2s..1.8s 0..1 axis=y origin=245,260 ease=out
+scale g22 1.8s..2.3s 0..1 axis=y origin=245,161 ease=out
+scale s22 2.3s..2.7s 0..1 axis=y origin=245,107 ease=out
+scale c23 1.8s..2.4s 0..1 axis=y origin=375,260 ease=out
+scale g23 2.4s..2.9s 0..1 axis=y origin=375,179 ease=out
+scale s23 2.9s..3.3s 0..1 axis=y origin=375,125 ease=out
+scale c24 2.4s..3.0s 0..1 axis=y origin=505,260 ease=out
+scale g24 3.0s..3.5s 0..1 axis=y origin=505,197 ease=out
+scale s24 3.5s..4.0s 0..1 axis=y origin=505,143 ease=out
+say 0.4s "Energy use by source."
+say +0.3s "Coal falls, gas holds steady, and solar grows."
+say +0.3s "By 2024, solar reaches its largest share."

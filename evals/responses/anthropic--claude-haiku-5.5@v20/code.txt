@@ -1,0 +1,15 @@
+```
+reel 640x360 10s bg=#0e1726 poster=4 sub=words audio=music
+text l1 60,90 "x = 3" size=22 font=mono anchor=start fill=#e6edf3
+text l2 60,130 "y = 4" size=22 font=mono anchor=start fill=#e6edf3
+text l3 60,170 "print(x + y)" size=22 font=mono anchor=start fill=#e6edf3
+type l1 0.5s..1.4s cursor
+type l2 1.6s..2.5s cursor
+type l3 2.7s..4.2s cursor
+text out 60,240 "7" size=28 font=mono anchor=start fill=#7ee787
+fade out 0s..0.01s 0
+fade out 5s..5.6s
+say 0.5s "Here is a three line Python program."
+say +0.3s "It stores three in x, four in y, then prints their sum."
+say +0.3s "The output is seven."
+```

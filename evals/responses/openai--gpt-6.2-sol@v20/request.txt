@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#0e1726 poster=4
+text title 320,58 "A request’s round trip" size=30 weight=700 anchor=middle fill=#f1f5ff
+line rail 116,160 524,160 stroke=#34445e width=3
+circle userbg 116,160 36 fill=#192942
+circle serverbg 320,160 36 fill=#192942
+circle dbbg 524,160 36 fill=#192942
+icon user 116,160 user size=38 stroke=#f1f5ff
+icon server 320,160 server size=38 stroke=#f1f5ff
+icon db 524,160 database size=38 stroke=#f1f5ff
+text ul 116,224 "User" size=18 anchor=middle fill=#b8c7de
+text sl 320,224 "Server" size=18 anchor=middle fill=#b8c7de
+text dl 524,224 "Database" size=18 anchor=middle fill=#b8c7de
+circle outbound 116,160 7 fill=#55dfff
+circle inbound 524,160 7 fill=#83efa9
+text req 320,282 "REQUEST  →" size=16 weight=700 anchor=middle fill=#55dfff
+text res 320,282 "←  RESPONSE" size=16 weight=700 anchor=middle fill=#83efa9
+fade title 0s..0.4s
+fade outbound 0.35s..0.55s
+move outbound 0.55s..2.05s from=0,0 to=204,0 ease=inout
+move outbound 2.5s..3.9s from=204,0 to=408,0 ease=inout
+fade outbound 3.9s..4.15s 1..0
+fade req 0.35s..0.55s
+fade req 3.9s..4.15s 1..0
+fade inbound 4.15s..4.35s
+move inbound 4.35s..5.45s from=0,0 to=-204,0 ease=inout
+move inbound 5.75s..7.25s from=-204,0 to=-408,0 ease=inout
+fade inbound 7.25s..7.55s 1..0
+fade res 4.15s..4.35s
+say 0.4s "The user sends a request."
+say 2.5s "The server queries the database."
+say 4.35s "The database returns the data."
+say 6.05s "The server replies."

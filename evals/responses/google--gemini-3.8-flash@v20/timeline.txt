@@ -1,0 +1,55 @@
+```reel
+reel 640x360 8s bg=#0b1120 poster=4 sub=words
+
+text title 320,55 "OUR MILESTONES" size=14 weight=bold anchor=middle fill=#38bdf8
+fade title 0s..0.5s
+move title 0s..0.5s from=0,-10
+
+line track 120,170 520,170 stroke=#1e293b width=4 cap=round
+draw track 0.2s..1s
+
+line seg1 120,170 320,170 stroke=#38bdf8 width=4 cap=round
+draw seg1 2.3s..2.8s
+
+line seg2 320,170 520,170 stroke=#38bdf8 width=4 cap=round
+draw seg2 4.5s..5s
+
+circle ring1 140,170 18 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot1 140,170 8 fill=#38bdf8
+text yr1 140,130 "2020" size=22 weight=bold anchor=middle fill=#f8fafc
+text lbl1 140,215 "Launch" size=15 weight=medium anchor=middle fill=#94a3b8
+scale ring1 0.5s..0.8s 0..1 ease=back
+scale dot1 0.5s..0.8s 0..1 ease=back
+fade yr1 0.6s..0.9s
+move yr1 0.6s..0.9s from=0,10
+fade lbl1 0.7s..1s
+move lbl1 0.7s..1s from=0,10
+sfx 0.5s pop
+say 0.5s "In 2020, we launched our vision."
+
+circle ring2 320,170 18 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot2 320,170 8 fill=#38bdf8
+text yr2 320,130 "2022" size=22 weight=bold anchor=middle fill=#f8fafc
+text lbl2 320,215 "Global Scale" size=15 weight=medium anchor=middle fill=#94a3b8
+scale ring2 2.8s..3.1s 0..1 ease=back
+scale dot2 2.8s..3.1s 0..1 ease=back
+fade yr2 2.9s..3.2s
+move yr2 2.9s..3.2s from=0,10
+fade lbl2 3s..3.3s
+move lbl2 3s..3.3s from=0,10
+sfx 2.8s pop
+say +0.3s "By 2022, we scaled across the globe."
+
+circle ring3 500,170 18 fill=#0b1120 stroke=#38bdf8 width=3
+circle dot3 500,170 8 fill=#38bdf8
+text yr3 500,130 "2024" size=22 weight=bold anchor=middle fill=#f8fafc
+text lbl3 500,215 "AI Era" size=15 weight=medium anchor=middle fill=#94a3b8
+scale ring3 5s..5.3s 0..1 ease=back
+scale dot3 5s..5.3s 0..1 ease=back
+fade yr3 5.1s..5.4s
+move yr3 5.1s..5.4s from=0,10
+fade lbl3 5.2s..5.5s
+move lbl3 5.2s..5.5s from=0,10
+sfx 5s chime
+say +0.3s "And in 2024, we stepped into the AI era."
+```

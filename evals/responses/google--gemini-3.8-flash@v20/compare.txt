@@ -1,0 +1,50 @@
+```reel
+reel 640x360 8.5s bg=#0b1120 poster=4 sub=words audio=music
+
+# Title
+text title 320,48 "Compare Your Options" size=20 weight=bold fill=#f8fafc anchor=middle
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-15 ease=out
+
+# Plan A (Standard)
+rect cardA 70,80 220,210 r=14 fill=#131c31 stroke=#1e293b width=2
+text tagA 95,112 "PLAN A" size=12 weight=bold fill=#64748b font=mono
+text priceA 95,145 "$29" size=28 weight=bold fill=#cbd5e1
+text perA 152,142 "/mo" size=13 fill=#64748b
+text featA1 95,182 "• Basic analytics" size=13 fill=#94a3b8
+text featA2 95,208 "• 5 team members" size=13 fill=#94a3b8
+text featA3 95,234 "• Standard support" size=13 fill=#94a3b8
+
+# Plan B (Pro / Recommended)
+rect cardB 350,80 220,210 r=14 fill=#18233c stroke=#6366f1 width=2.5
+rect badgeB 440,68 110,24 r=12 fill=#6366f1
+text badgeText 495,84 "BEST VALUE" size=10 weight=bold fill=#ffffff anchor=middle
+text tagB 375,112 "PLAN B" size=12 weight=bold fill=#a5b4fc font=mono
+text priceB 375,145 "$49" size=28 weight=bold fill=#ffffff
+text perB 432,142 "/mo" size=13 fill=#94a3b8
+text featB1 375,182 "✔ Real-time insights" size=13 weight=bold fill=#e2e8f0
+text featB2 375,208 "✔ Unlimited seats" size=13 weight=bold fill=#e2e8f0
+text featB3 375,234 "✔ 24/7 dedicated lead" size=13 weight=bold fill=#38bdf8
+
+# Card animations
+fade cardA,tagA,priceA,perA,featA1,featA2,featA3 0.6s..1.1s
+move cardA,tagA,priceA,perA,featA1,featA2,featA3 0.6s..1.1s from=0,25 ease=out
+sfx 0.7s pop
+
+fade cardB,badgeB,badgeText,tagB,priceB,perB,featB1,featB2,featB3 0.9s..1.4s
+move cardB,badgeB,badgeText,tagB,priceB,perB,featB1,featB2,featB3 0.9s..1.4s from=0,25 ease=out
+sfx 1.0s pop
+
+# Highlight Plan B with pulse and glow
+sfx 2.8s chime
+pulse cardB 2.8s..7.5s period=1.2 min=0.75
+scale cardB 2.8s..3.2s 1..1.04 ease=back
+scale cardB 3.2s..3.5s 1.04..1 ease=out
+color cardB 2.8s..3.2s #18233c>#1e2d52
+color cardB 2.8s..3.2s #6366f1>#818cf8 prop=stroke
+
+# Voiceover
+say 0.5s "Choosing between Plan A and Plan B?"
+say +0.3s "While Plan A covers the basics, Plan B unlocks unlimited seats and real-time insights."
+say +0.3s "It scales with your team, making it the clear winner."
+```

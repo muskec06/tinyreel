@@ -1,0 +1,36 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+icon user 140,130 user size=48 stroke=#e2e8f0
+icon server 320,130 server size=48 stroke=#e2e8f0
+icon db 540,130 database size=48 stroke=#e2e8f0
+text lu 140,215 "User" size=16 anchor=middle fill=#e2e8f0
+text ls 320,215 "Server" size=16 anchor=middle fill=#e2e8f0
+text ld 540,215 "Database" size=16 anchor=middle fill=#e2e8f0
+line fwd1 170,118 290,118 stroke=#7dd3fc width=3
+line fwd2 370,118 515,118 stroke=#7dd3fc width=3
+line back 515,142 170,142 stroke=#4ade80 width=2 dash=4,6
+circle pkt 170,118 6 fill=#fbbf24
+circle pkt2 290,118 6 fill=#fbbf24
+circle pkt3 515,142 6 fill=#4ade80
+fade user 0s..0.6s
+fade server 0.3s..0.9s
+fade db 0.6s..1.2s
+draw fwd1 1s..1.4s
+draw fwd2 3s..3.5s
+draw back 5s..5.8s
+hide pkt2 0s
+hide pkt3 0s
+move pkt 1.5s..2.5s to=120,0
+hide pkt 2.5s
+show pkt2 2.5s
+move pkt2 3s..4.2s to=225,0
+hide pkt2 4.2s
+color db 4s..5s #e2e8f0>#fbbf24 prop=stroke
+show pkt3 5s
+move pkt3 5s..7s to=-345,0
+hide pkt3 7s
+say 0.4s "A user sends a request."
+say +0.3s "The server forwards it."
+say +0.3s "The database finds the answer."
+say +0.3s "The reply returns to the user."
+```

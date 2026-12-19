@@ -1,0 +1,14 @@
+reel 640x360 6s bg=#101c30 poster=2.5 sub=words
+line floor 48,295 592,295 stroke=#2a3b54 width=2 cap=round
+path arc "M125 207 Q325 -74 525 231" fill=none stroke=#91cfff width=3 dash=1,8 cap=round
+path hand "M43 260 L77 232 Q83 225 94 226 L111 226 L130 215 Q136 212 138 217 Q140 221 135 225 L119 240 L98 246 L62 278 Z" fill=#e9ab83
+path sleeve "M41 257 L66 241 L81 264 L53 284 Z" fill=#4c73b7
+ellipse opening 525,217 44,11 fill=#654133 stroke=#f1bd77 width=3
+circle ball 125,207 13 fill=#ff993f stroke=#ffd097 width=2
+path basket "M481 218 Q525 232 569 218 L556 275 Q525 287 494 275 Z" fill=#c78c50 stroke=#f1bd77 width=3
+path weave "M487 236 Q525 249 563 236 M490 253 Q525 267 560 253 M503 225 L510 279 M525 228 L525 281 M547 225 L540 279" fill=none stroke=#8f5b38 width=2
+fade arc 0.6s..1.2s 0..1
+follow ball 1.1s..3.9s path=arc ease=linear
+hide ball 3.9s
+say 0.8s "The dotted line traces the arc: the ball rises, then gravity pulls it down into the basket."
+sfx 3.9s pop vol=0.25

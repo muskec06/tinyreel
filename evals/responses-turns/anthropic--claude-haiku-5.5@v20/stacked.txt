@@ -1,0 +1,19 @@
+```
+reel 640x360 12s bg=#0e1726 poster=3
+text title 320,40 "Energy use by source" size=22 weight=bold anchor=middle
+fade title 0s..0.6s
+chart energy 40,70 440x210 bars 5/3/1,4/3/2,4/2/3,3/2/5 labels=2021,2022,2023,2024 trend=#22c55e
+scale energy 0.5s..2s 0..1 axis=y ease=out
+fade energy 0.5s..1s
+rect k1 500,120 14x14 r=3 fill=#4b5563
+text l1 522,132 "Coal" size=14 anchor=start
+rect k2 500,150 14x14 r=3 fill=#f59e0b
+text l2 522,162 "Gas" size=14 anchor=start
+rect k3 500,180 14x14 r=3 fill=#22c55e
+text l3 522,192 "Solar" size=14 anchor=start
+fade k1,l1,k2,l2,k3,l3 2s..2.6s stagger=0.3
+say 0.5s "Four years of energy use, split by source."
+say +0.3s "Coal is shrinking each year."
+say +0.3s "Gas holds fairly steady."
+say +0.3s "Solar grows every year."
+```

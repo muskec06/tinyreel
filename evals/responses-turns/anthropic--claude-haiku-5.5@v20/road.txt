@@ -1,0 +1,20 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+path road "M60 250 C160 150 240 300 340 200 S520 120 600 180" stroke=#3a4a66 width=14 cap=round
+draw road 0s..1s
+circle a 60,250 r=10 fill=#f5c542
+circle b 600,180 r=10 fill=#f5c542
+text ta 60,285 "Oakvale" size=14 anchor=middle fill=#e6edf7
+text tb 600,215 "Pinecrest" size=14 anchor=middle fill=#e6edf7
+fade a 0s..0.5s
+fade b 0.5s..1s
+fade ta 0.3s..0.8s
+fade tb 0.8s..1.3s
+rect car 51,245 18x10 r=3 fill=#ff6b6b
+fade car 0.5s..0.9s
+follow car 0.8s..6.5s path=road turn
+say 0.5s "A car leaves Oakvale."
+say +0.3s "The road winds through the hills."
+say +0.3s "Every bend turns it a little more."
+say +0.3s "And soon, it reaches Pinecrest."
+```

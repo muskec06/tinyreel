@@ -1,0 +1,22 @@
+```
+reel 640x360 8s bg=#0e1726 audio=music
+path orbit "M430 180 A110 110 0 1 0 210 180 A110 110 0 1 0 430 180"
+draw orbit 0s..1s
+rect_placeholder
+```
+
+Wait, that last line is invalid. Here is the corrected scene:
+
+```
+reel 640x360 8s bg=#0e1726 audio=music
+path orbit "M430 180 A110 110 0 1 0 210 180 A110 110 0 1 0 430 180" stroke=#2a3d61 width=2 dash=4,6
+draw orbit 0s..1s
+circle sun 320,180 40 fill=#ffcc66
+fade sun 0s..0.8s
+circle planet 430,180 12 fill=#4fa3ff
+fade planet 0s..0.5s
+follow planet 0s..8s path=orbit
+text label 320,320 "One orbit: 8 seconds" size=16 anchor=middle fill=#9fb3d1
+fade label 0.5s..1.2s
+notes 0.5s C4,E4,G4,C5,-,G4,E4,C4 0.9 wave=sine vol=0.25
+```

@@ -1,0 +1,17 @@
+reel 640x360 8s bg=#0e1726 poster=7
+rect card 145,54 350x240 r=24 fill=#1d2b4a
+text title 320,91 "ORDER TRACKER" size=14 weight=700 anchor=middle fill=#b9c8e3 in=card
+rect package 286,115 68x62 r=8 fill=#293e63 stroke=#83caff width=3 in=card
+path tape "M310 115 V139 H330 V115" stroke=#83caff width=3 fill=none in=package
+line mark 297,164 310,164 stroke=#83caff width=3 cap=round in=package
+rect badge 205,199 230x58 r=29 fill=#263e60 in=card
+text status 320,237 "Ordered" size=28 weight=700 anchor=middle fill=#ffffff in=badge
+fade card 0s..0.4s
+move card 0s..0.4s from=0,16 ease=out
+words status 0s..8s "Ordered,Packed,Shipped,Delivered"
+color badge 6s..6.3s #263e60>#175441
+say 0.45s "Order placed."
+say 2.05s "Packed and ready."
+say 4.05s "On its way."
+say 6.05s "Delivered to your door."
+sfx 6s chime vol=0.25

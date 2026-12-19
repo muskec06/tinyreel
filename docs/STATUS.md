@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-148/01-follow-in-guide](steps/phase-148/01-follow-in-guide.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-148/02-phase148-gate](steps/phase-148/02-phase148-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147
 
 ## Phases
@@ -170,7 +170,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-follow-in-guide](steps/phase-148/01-follow-in-guide.md) | pending | |
+| [01-follow-in-guide](steps/phase-148/01-follow-in-guide.md) | done | HASH |
 | [02-phase148-gate](steps/phase-148/02-phase148-gate.md) | pending | |
 
 ## Tried and rejected
@@ -183,6 +183,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-148/01-follow-in-guide — done (HASH)
+- What exists: guide v20 (1,299 tokens) with a `follow id 0s..2s path=road turn to=40%` row, paid for by wording trims; test asserts it. Two path briefs (throw, road) in evals/prompts-turns.jsonl. D-128.
+- Eval: v20 74/80 clean (v19 70) → kept; v19b skipped (could not change the result). Turns: 8/8 path answers use follow, 7 clean. Spend $0.48, total $18.84. bench/EVAL.md, warning counts, README numbers, evals/NOTES.md updated.
+- Next step will use: phase-148/02 gate (0.149.0). Left: none.
+
 ### phase-147/02-phase147-gate — done (b545a8f)
 - What exists: report docs/reports/2026-12-19-phase-147.md, 0.148.0, phase-148 step files (follow in the guide, measured; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, evals/prompts-turns.jsonl, tools/eval.mjs --live (v20, v19b), D-124's rule. Left: none.
@@ -191,7 +196,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: `follow … to=40% [from=]` and follow chains (D-127): followKf takes legs [{m, road, ease}], pre-grouped in compileOnce (m._chain / m._skip); holds between legs, from= defaults to the last stop on the same path; errors for overlap, to= range, repeat=/swing= in a chain. Lone follows byte-identical. Test; LANGUAGE `### follow` paragraph. Bench counts 2 offset-distance rows a leg.
 - delivery-route: four legs, stops at bakery, school, library for each voice; 19.5 s, 735 → 814 tokens; bench 787 vs 4,610 (5.9×). Total 16,991 vs 108,892 (6.4×). Stills 31 (delivery poster updated).
 - Next step will use: phase-147/02 gate (0.148.0). Open: follow is not in the guide. Left: none.
-
-### phase-146/03-phase146-gate — done (14b74c4)
-- What exists: report docs/reports/2026-12-19-phase-146.md, 0.147.0, phase-147 step files (follow part of a path, follow chains; gate).
-- Next step will use: followKf in src/compile.js, the fade-chain code (chains, chainCss) as a model, tools/bench.mjs follow branch, examples/delivery-route.reel. Left: none.

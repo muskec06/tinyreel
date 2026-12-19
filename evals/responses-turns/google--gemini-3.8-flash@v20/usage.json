@@ -1,0 +1,30 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "prompt": "0d64fe5b51d9",
+ "answers": {
+  "stages": {
+   "prompt": 1434,
+   "completion": 6765,
+   "cost": 0.026444,
+   "finish": "stop"
+  },
+  "stacked": {
+   "prompt": 1435,
+   "completion": 1635,
+   "cost": 0.007208,
+   "finish": "stop"
+  },
+  "throw": {
+   "prompt": 1436,
+   "completion": 2838,
+   "cost": 0.01172,
+   "finish": "stop"
+  },
+  "road": {
+   "prompt": 1428,
+   "completion": 2986,
+   "cost": 0.012268,
+   "finish": "stop"
+  }
+ }
+}

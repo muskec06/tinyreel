@@ -1,0 +1,45 @@
+reel 640x360 8s bg=#0e1726 poster=4
+text title 56,45 "Energy use by source" size=28 weight=700 fill=#f5f7ff
+text label 56,68 "Illustrative data · energy units" size=14 fill=#b8c5d8
+rect coalkey 326,57 12x12 r=2 fill=#8290a8
+text coaltext 344,68 "Coal" size=14 fill=#f5f7ff
+rect gaskey 410,57 12x12 r=2 fill=#42b9ca
+text gastext 428,68 "Gas" size=14 fill=#f5f7ff
+rect solarkey 486,57 12x12 r=2 fill=#ffca59
+text solartext 504,68 "Solar" size=14 fill=#f5f7ff
+line grid100 92,106 584,106 stroke=#33445c
+line grid50 92,186 584,186 stroke=#33445c
+line grid0 92,266 584,266 stroke=#64758d
+text tick100 82,111 "100" size=13 anchor=end fill=#b8c5d8
+text tick50 82,191 "50" size=13 anchor=end fill=#b8c5d8
+text tick0 82,271 "0" size=13 anchor=end fill=#b8c5d8
+rect coal21 119,162 64x104 fill=#8290a8
+rect gas21 119,114 64x48 fill=#42b9ca
+rect solar21 119,106 64x8 fill=#ffca59
+rect coal22 242,178 64x88 fill=#8290a8
+rect gas22 242,130 64x48 fill=#42b9ca
+rect solar22 242,106 64x24 fill=#ffca59
+rect coal23 365,194 64x72 fill=#8290a8
+rect gas23 365,146 64x48 fill=#42b9ca
+rect solar23 365,106 64x40 fill=#ffca59
+rect coal24 488,210 64x56 fill=#8290a8
+rect gas24 488,162 64x48 fill=#42b9ca
+rect solar24 488,106 64x56 fill=#ffca59
+text year21 151,290 "2021" size=15 anchor=middle fill=#f5f7ff
+text year22 274,290 "2022" size=15 anchor=middle fill=#f5f7ff
+text year23 397,290 "2023" size=15 anchor=middle fill=#f5f7ff
+text year24 520,290 "2024" size=15 anchor=middle fill=#f5f7ff
+scale coal21 0.3s..1s 0..1 axis=y origin=151,266 ease=out
+scale gas21 0.3s..1s 0..1 axis=y origin=151,266 ease=out
+scale solar21 0.3s..1s 0..1 axis=y origin=151,266 ease=out
+scale coal22 0.5s..1.2s 0..1 axis=y origin=274,266 ease=out
+scale gas22 0.5s..1.2s 0..1 axis=y origin=274,266 ease=out
+scale solar22 0.5s..1.2s 0..1 axis=y origin=274,266 ease=out
+scale coal23 0.7s..1.4s 0..1 axis=y origin=397,266 ease=out
+scale gas23 0.7s..1.4s 0..1 axis=y origin=397,266 ease=out
+scale solar23 0.7s..1.4s 0..1 axis=y origin=397,266 ease=out
+scale coal24 0.9s..1.6s 0..1 axis=y origin=520,266 ease=out
+scale gas24 0.9s..1.6s 0..1 axis=y origin=520,266 ease=out
+scale solar24 0.9s..1.6s 0..1 axis=y origin=520,266 ease=out
+say 0.5s "Over four years, total energy use stays flat."
+say +0.3s "Coal declines, gas holds steady, and solar grows every year."

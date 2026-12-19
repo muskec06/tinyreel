@@ -1,0 +1,44 @@
+```reel
+reel 640x360 8s bg=#060913 poster=4 audio=music
+
+# Distant stars
+circle s1 70,60 1.5 fill=#ffffff op=0.6
+circle s2 140,280 1 fill=#ffffff op=0.4
+circle s3 210,90 2 fill=#d8ecf8 op=0.7
+circle s4 280,40 1 fill=#ffffff op=0.3
+circle s5 520,70 1.5 fill=#ffffff op=0.5
+circle s6 570,250 2 fill=#f0f4ff op=0.8
+circle s7 480,310 1 fill=#ffffff op=0.4
+circle s8 100,180 1.5 fill=#ffffff op=0.5
+circle s9 380,320 1.5 fill=#d8ecf8 op=0.6
+
+pulse s3 0s..8s period=3 min=0.3
+pulse s6 1s..8s period=2.4 min=0.3
+pulse s1 0.5s..8s period=2 min=0.2
+
+# Orbit guide
+circle orbit 320,180 115 fill=none stroke=#3a5078 width=1 op=0.35 dash=4,6
+path orbitPath "M 435 180 A 115 115 0 1 1 434.9 180 Z" fill=none stroke=none
+
+# Sun
+circle sunCorona 320,180 54 fill=#ff9900 op=0.12
+circle sunGlow 320,180 38 fill=#ffc233 op=0.22
+circle sun 320,180 24 fill=#fff1a8
+
+scale sunCorona 0s..4s 1.1 swing=2 ease=inout
+scale sunGlow 0s..4s 1.08 swing=2 ease=inout
+
+# Planet
+circle planetGlow 435,180 11 fill=#4cc9f0 op=0.25
+circle planet 435,180 7 fill=#48bfe3
+
+# 8-second orbit
+follow planet 0s..8s path=orbitPath ease=linear
+follow planetGlow 0s..8s path=orbitPath ease=linear
+
+# Ambient music
+notes 0s C4,E4,G4,B4,C5,B4,G4,E4 0.45 wave=bell
+notes 4s F4,A4,C5,E5,D5,C5,A4,F4 0.45 wave=bell
+tone 0s C3 0.18 wave=sine
+tone 4s F3 0.18 wave=sine
+```

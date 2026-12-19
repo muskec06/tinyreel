@@ -1,0 +1,17 @@
+```
+reel 640x360 6s bg=#0e1726
+rect housing 240,40 160x260 r=20 fill=#1b2230
+circle redDim 320,95 30 fill=#3a1414
+circle yelDim 320,170 30 fill=#3a3414
+circle grnDim 320,245 30 fill=#123a1c
+circle redLit 320,95 30 fill=#ff3b3b op=0
+circle yelLit 320,170 30 fill=#ffd23b op=0
+circle grnLit 320,245 30 fill=#3bff6a op=0
+fade redLit 0s..0.1s 0..1
+fade redLit 2s..2.1s 1..0
+fade yelLit 2s..2.1s 0..1
+fade yelLit 4s..4.1s 1..0
+fade grnLit 4s..4.1s 0..1
+sfx 2s click
+sfx 4s click
+```

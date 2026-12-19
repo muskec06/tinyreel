@@ -1,0 +1,19 @@
+```
+reel 640x360 4s bg=#0e1726
+text n3 320,240 "3" size=120 weight=bold anchor=middle fill=#ffffff
+text n2 320,240 "2" size=120 weight=bold anchor=middle fill=#ffffff
+text n1 320,240 "1" size=120 weight=bold anchor=middle fill=#ffffff
+text go 320,240 "Go!" size=120 weight=bold anchor=middle fill=#7ee787
+show n3 0s
+hide n3 1s
+show n2 1s
+hide n2 2s
+show n1 2s
+hide n1 3s
+show go 3s
+scale go 3s..3.5s 0..1 ease=back
+sfx 0s beep
+sfx 1s beep
+sfx 2s beep
+sfx 3s chime
+```

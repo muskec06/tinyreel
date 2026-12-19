@@ -1,0 +1,8 @@
+reel 640x360 4s bg=#0e1726 poster=3 audio=music
+circle ring 320,180 92 fill=#1d2b4a stroke=#33507f width=4
+poly check "280,185 308,214 362,152" fill=none stroke=#7ef9c1 width=12 cap=round
+fade ring 0s..0.6s
+move ring 0s..0.6s from=0,24 to=0,0 ease=out
+notes 0s C4,D4,E4,F4,G4,A4,B4,C5,D5,E5 0.3 wave=bell vol=0.75
+draw check 3.2s..3.85s ease=inout
+sfx 3.85s success vol=0.8

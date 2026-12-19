@@ -1,0 +1,32 @@
+```reel
+reel 640x360 6s bg=#0b132b poster=3.5 sub=words
+
+text title 320,80 "Global Freshwater Withdrawal" size=22 weight=bold fill=#e2e8f0 anchor=middle
+fade title 0.2s..0.8s
+move title 0.2s..0.8s from=0,-15
+
+text pct 320,140 "0%" size=48 weight=bold fill=#38bdf8 anchor=middle
+fade pct 0.5s..1s
+
+rect track 90,172 460x36 r=18 fill=#1e293b
+fade track 0.4s..0.9s
+
+rect fill_bar 90,172 322x36 r=18 fill=#0284c7
+scale fill_bar 1s..3.4s 0..1 axis=x origin=90,190 ease=out
+count pct 1s..3.4s 0..70
+
+line marker 412,162 412,218 stroke=#94a3b8 width=2 dash=4,4
+fade marker 3.2s..3.7s
+
+text label 320,245 "Agriculture & Farming" size=20 weight=bold fill=#7dd3fc anchor=middle
+fade label 1.8s..2.4s
+move label 1.8s..2.4s from=0,15
+
+text note 320,275 "70% of global water goes toward crops and livestock" size=14 fill=#94a3b8 anchor=middle
+fade note 2.6s..3.2s
+
+sfx 1s whoosh
+sfx 3.4s chime
+
+say 0.6s "Around seventy percent of all freshwater is used just for farming."
+```

@@ -1,0 +1,9 @@
+```
+reel 640x360 4s bg=#0e1726 poster=2
+rect box 220,140 200x80 r=10 fill=#1d2b4a
+text msg 320,188 "Check your password" size=18 weight=600 anchor=middle fill=#fff in=box
+fade box 0s..0.5s
+move box 1s..1.6s from=8,0 swing=4
+color box 1.6s..2.2s #1d2b4a>#b3261e
+say 1s "Check your password."
+```

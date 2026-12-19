@@ -1,0 +1,36 @@
+```reel
+640x360 7s bg=#0c1527 poster=3 sub=words
+
+rect card 100,45 440x250 r=16 fill=#162238 stroke=#233554 width=1
+text title 140,78 "Monthly Performance" size=16 weight=bold fill=#e2e8f0
+text subtitle 140,96 "Units sold per month" size=12 fill=#64748b
+
+chart c 140,115 360x145 bars 12,18,9,24 labels=Jan,Feb,Mar,Apr fill=#3b82f6
+
+rect badge 435,70 64x22 r=11 fill=#10b981 op=0
+text badge-txt 467,85 "BEST" size=11 weight=bold fill=#ffffff anchor=middle op=0
+
+fade card 0s..0.5s
+move card 0s..0.6s from=0,20 ease=out
+
+say 0.4s "Let's look at performance over the last four months."
+
+scale c-1 0.8s..1.3s 0..1 ease=out
+sfx 0.8s pop
+
+scale c-2 1.4s..1.9s 0..1 ease=out
+sfx 1.4s pop
+
+scale c-3 2.0s..2.5s 0..1 ease=out
+sfx 2.0s pop
+
+scale c-4 2.6s..3.2s 0..1 ease=out
+sfx 2.6s pop
+
+say +0.4s "April was by far our best month, peaking at twenty-four."
+
+color c-4 3.7s..4.2s #3b82f6>#10b981
+fade badge,badge-txt 3.8s..4.2s
+move badge,badge-txt 3.8s..4.2s from=0,8 ease=out
+sfx 3.9s chime
+```

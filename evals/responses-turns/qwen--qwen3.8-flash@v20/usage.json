@@ -1,0 +1,30 @@
+{
+ "model": "qwen/qwen3.8-flash",
+ "prompt": "0d64fe5b51d9",
+ "answers": {
+  "stages": {
+   "prompt": 1478,
+   "completion": 4528,
+   "cost": 0.00235,
+   "finish": "stop"
+  },
+  "stacked": {
+   "prompt": 1479,
+   "completion": 13525,
+   "cost": 0.006579,
+   "finish": "stop"
+  },
+  "throw": {
+   "prompt": 1480,
+   "completion": 4853,
+   "cost": 0.002503,
+   "finish": "stop"
+  },
+  "road": {
+   "prompt": 1472,
+   "completion": 10450,
+   "cost": 0.005132,
+   "finish": "stop"
+  }
+ }
+}

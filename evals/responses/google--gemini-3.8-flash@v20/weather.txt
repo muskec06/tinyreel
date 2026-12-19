@@ -1,0 +1,15 @@
+```reel
+reel 640x360 4s bg=#0b1329
+
+rect card 195,85 250x150 r=20 fill=#1e293b stroke=#334155 width=1.5
+icon cld 255,150 cloud size=52 stroke=#94a3b8 width=2 in=card
+text temp 310,152 "18°C" size=38 weight=700 fill=#f8fafc anchor=start in=card
+text cond 312,180 "Cloudy" size=15 fill=#64748b anchor=start in=card
+
+scale card 0s..0.6s 0..1 ease=back
+fade card 0s..0.4s
+sfx 0.1s pop
+move cld 1s..3.5s to=0,-5 swing=2 ease=inout
+
+say 0.6s "Mild and cloudy today."
+```

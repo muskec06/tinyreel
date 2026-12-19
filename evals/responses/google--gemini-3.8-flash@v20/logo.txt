@@ -1,0 +1,34 @@
+```reel
+reel 640x360 6s bg=#090d16 audio=music poster=3
+
+# Ambient glow
+circle glow 220,180 90 fill=#38bdf8 op=0.08
+scale glow 0.5s..2.5s 0.6..1.2 ease=out
+
+# Circle emblem
+circle ring 220,180 44 fill=none stroke=#38bdf8 width=4 cap=round
+circle core 220,180 8 fill=#f8fafc
+
+# Brand typography
+text name 284,194 "NOVA" size=46 weight=bold fill=#f8fafc
+text tag 287,216 "STUDIOS" size=11 weight=bold fill=#38bdf8 font=mono
+
+# Motion sequence
+draw ring 0.5s..2.0s ease=inout
+spin ring 0.5s..2.0s 90 ease=inout
+
+fade core 1.7s..2.1s
+scale core 1.7s..2.2s 0..1 ease=back
+
+fade name 2.1s..2.8s
+move name 2.1s..2.9s from=-50,0 ease=out
+
+fade tag 2.6s..3.2s
+move tag 2.6s..3.3s from=-25,0 ease=out
+
+# Audio effects
+sfx 0.5s whoosh vol=0.6
+sfx 1.8s pop vol=0.4
+notes 2.1s E5,B5,E6 0.3
+sfx 2.8s chime vol=0.5
+```

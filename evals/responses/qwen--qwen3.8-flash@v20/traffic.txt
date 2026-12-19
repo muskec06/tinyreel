@@ -1,0 +1,15 @@
+reel 640x360 6s bg=#0e1726 poster=3
+rect body 270,40 100x240 r=18 fill=#1d2b4a stroke=#0a1020 width=4
+circle redDim 320,90 r=28 fill=#3b0f14
+circle yellowDim 320,160 r=28 fill=#3b2f00
+circle greenDim 320,230 r=28 fill=#0f3b1f
+circle redLit 320,90 r=28 fill=#ff3b30 op=0
+circle yellowLit 320,160 r=28 fill=#ffd60a op=0
+circle greenLit 320,230 r=28 fill=#34c759 op=0
+fade redLit 0s..0.1s 1
+fade redLit 2s..2.1s 0
+fade yellowLit 2s..2.1s 1
+fade yellowLit 4s..4.1s 0
+fade greenLit 4s..4.1s 1
+sfx 2s click
+sfx 4s click

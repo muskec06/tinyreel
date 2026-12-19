@@ -1,0 +1,37 @@
+```reel
+reel 640x360 4.8s bg=#0b0f19 poster=3.8
+
+circle ring 320,170 90 fill=none stroke=#1e293b width=8
+circle pulse_ring 320,170 90 fill=none stroke=#10b981 width=6 op=0
+
+text num3 320,202 "3" size=96 weight=bold anchor=middle fill=#f43f5e
+text num2 320,202 "2" size=96 weight=bold anchor=middle fill=#f59e0b
+text num1 320,202 "1" size=96 weight=bold anchor=middle fill=#3b82f6
+text go 320,205 "GO!" size=108 weight=bold anchor=middle fill=#10b981
+
+scale num3 0.5s..0.8s 0..1 ease=back
+fade num3 0.5s..0.7s 0..1
+fade num3 1.3s..1.45s 1..0
+sfx 0.5s beep
+
+scale num2 1.5s..1.8s 0..1 ease=back
+fade num2 1.5s..1.7s 0..1
+fade num2 2.3s..2.45s 1..0
+sfx 1.5s beep
+
+scale num1 2.5s..2.8s 0..1 ease=back
+fade num1 2.5s..2.7s 0..1
+fade num1 3.3s..3.45s 1..0
+sfx 2.5s beep
+
+scale go 3.5s..3.85s 0..1 ease=back
+fade go 3.5s..3.65s 0..1
+
+fade pulse_ring 3.5s..3.7s 0..0.8
+scale pulse_ring 3.5s..4.2s 1..1.6 ease=out
+fade pulse_ring 3.8s..4.2s 0.8..0
+
+color ring 3.5s #1e293b>#10b981 prop=stroke
+sfx 3.5s chime
+sfx 3.5s pop
+```

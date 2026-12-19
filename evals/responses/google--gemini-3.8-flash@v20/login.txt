@@ -1,0 +1,57 @@
+```reel
+reel 640x360 6s bg=#0b0f19 poster=3 sub=words
+
+# Login Card
+rect card 200,64 240x224 r=16 fill=#111827 stroke=#1f2937 width=1.5
+text title 320,98 "Welcome" size=16 weight=700 fill=#f9fafb anchor=middle
+text subtitle 320,116 "Sign in to your account" size=11 fill=#6b7280 anchor=middle
+
+# Form Fields
+rect field1 220,132 200x32 r=8 fill=#1f2937 stroke=#374151 width=1
+text email 232,152 "alex@acme.com" size=11 fill=#9ca3af anchor=start
+
+rect field2 220,172 200x32 r=8 fill=#1f2937 stroke=#374151 width=1
+text pass 232,193 "••••••••••••" size=12 fill=#6b7280 anchor=start
+
+# Action Button
+rect btn 220,218 200x36 r=8 fill=#3b82f6
+text btn_txt 320,241 "Sign In" size=13 weight=600 fill=#ffffff anchor=middle
+
+# Ripple & Tap Animation
+circle ripple 320,236 6 fill=#93c5fd op=0
+circle tap 320,236 18 fill=#ffffff op=0
+
+# Toast Notification
+rect toast 205,16 230x40 r=20 fill=#064e3b stroke=#10b981 width=1.5 op=0
+text toast_icon 226,41 "✓" size=14 weight=bold fill=#34d399 anchor=middle op=0
+text toast_text 240,41 "Welcome back, Alex!" size=12 weight=600 fill=#ecfdf5 anchor=start op=0
+
+# Intro Transitions
+fade card,title,subtitle,field1,email,field2,pass,btn,btn_txt 0s..0.6s
+move card,title,subtitle,field1,email,field2,pass,btn,btn_txt 0s..0.8s from=0,24 ease=back
+
+# Touch & Tap Interaction
+fade tap 1.3s..1.6s 0..0.4
+scale tap 1.3s..1.6s 1.8..1.0 ease=out
+fade tap 1.6s..1.9s 0.4..0
+
+# Click Effect
+sfx 1.6s click
+scale btn,btn_txt 1.6s..1.75s 1..0.94 ease=inout
+scale btn,btn_txt 1.75s..1.95s 0.94..1 ease=back
+color btn 1.6s..2.2s #2563eb
+
+# Ripple Expansion
+fade ripple 1.6s..1.75s 0..0.5
+scale ripple 1.6s..2.3s 0..16 ease=out
+fade ripple 2.0s..2.4s 0.5..0
+
+# Toast Slide In
+sfx 2.4s success
+fade toast,toast_icon,toast_text 2.4s..2.7s 0..1
+move toast,toast_icon,toast_text 2.4s..2.9s from=0,-20 ease=back
+
+# Voiceover
+say 0.4s "Tap to sign in."
+say +0.4s "Get instant feedback with smooth confirmation."
+```

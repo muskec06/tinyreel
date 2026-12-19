@@ -1,0 +1,18 @@
+reel 640x360 8s bg=#0e1726 poster=4 sub=words
+text title 320,68 "Which plan fits?" size=32 weight=700 anchor=middle fill=#f4f7ff
+rect a 48,110 256x168 r=16 fill=#1d2b4a stroke=#536583 width=2
+rect b 336,110 256x168 r=16 fill=#123c39 stroke=#398a78 width=2
+rect highlight 336,110 256x168 r=16 fill=none stroke=#68f5c7 width=3
+text at 176,165 "Plan A" size=30 weight=700 anchor=middle fill=#f4f7ff
+text bt 464,165 "Plan B" size=30 weight=700 anchor=middle fill=#f4f7ff
+text ad 176,206 "Lower upfront cost" size=19 anchor=middle fill=#c1cce2
+text bd 464,206 "Support included" size=19 anchor=middle fill=#c9f7e9
+text pick 464,247 "RECOMMENDED" size=14 weight=700 anchor=middle fill=#68f5c7
+fade a,at,ad 0s..0.4s
+move a,at,ad 0s..0.4s from=0,16
+fade b,bt,bd 0.2s..0.6s
+move b,bt,bd 0.2s..0.6s from=0,16
+fade highlight,pick 2.9s..3.2s
+pulse highlight 3.2s..7.8s period=1.2 min=0.3
+say 0.6s "Plan A costs less upfront."
+say 3.2s "Choose Plan B if you want help after setup. Support is included."

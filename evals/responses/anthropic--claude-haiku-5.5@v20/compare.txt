@@ -1,0 +1,28 @@
+```
+reel 640x360 12s bg=#0e1726 poster=11
+rect cardA 60,80 220x200 r=12 fill=#1d2b4a
+text ta 170,120 "Plan A" size=24 weight=bold anchor=middle
+text a1 90,170 "Lower setup fee" size=16 anchor=start
+text a2 90,200 "Pay monthly" size=16 anchor=start
+text a3 90,230 "Slower support" size=16 anchor=start
+rect cardB 360,80 220x200 r=12 fill=#1d2b4a
+text tb 470,120 "Plan B" size=24 weight=bold anchor=middle fill=#5ad1ff
+text b1 390,170 "Higher setup fee" size=16 anchor=start
+text b2 390,200 "Pay yearly, save 20%" size=16 anchor=start
+text b3 390,230 "Priority support" size=16 anchor=start
+rect glow 350,70 240x220 r=16 fill=none stroke=#5ad1ff width=3
+
+fade cardA 0s..0.5s
+move cardA 0s..0.6s from=0,20
+fade cardB 0.3s..0.8s
+move cardB 0.3s..0.9s from=0,20
+fade a1,a2,a3 1s..1.5s stagger=0.3
+fade b1,b2,b3 2s..2.5s stagger=0.3
+fade glow 8s..8.5s
+pulse glow 8.5s..11.5s period=1 min=0.3
+
+say 0.5s "Plan A has a lower setup fee, but support is slower."
+say +0.3s "Plan B costs more at first."
+say +0.3s "But it saves twenty percent a year, with priority support."
+say +0.3s "That's why I recommend Plan B."
+```

@@ -1,0 +1,32 @@
+reel 640x360 8s bg=#243f36 poster=4 sub=words
+text title 320,40 "The long way to Willow" size=24 weight=700 anchor=middle fill=#f8edce
+path river "M288 55 C250 100 325 134 319 182 C313 222 253 254 284 313" fill=none stroke=#396968 width=27 cap=round
+ellipse fieldA 109,125 78,30 fill=#315344
+ellipse fieldB 488,256 97,44 fill=#315344
+circle treeA 126,116 10 fill=#587852
+circle treeB 149,125 7 fill=#6b8a58
+circle treeC 478,253 12 fill=#587852
+circle treeD 500,266 8 fill=#6b8a58
+circle treeE 455,269 8 fill=#6b8a58
+path verge "M92 241 C148 252 167 169 220 167 C266 165 269 226 323 214 C376 202 367 112 418 102 C467 92 485 161 550 152" fill=none stroke=#ab9874 width=32 cap=round
+path road "M92 241 C148 252 167 169 220 167 C266 165 269 226 323 214 C376 202 367 112 418 102 C467 92 485 161 550 152" fill=none stroke=#30333a width=25 cap=round
+path stripe "M92 241 C148 252 167 169 220 167 C266 165 269 226 323 214 C376 202 367 112 418 102 C467 92 485 161 550 152" fill=none stroke=#d8c494 width=2 dash=6,8 cap=round
+rect oakhouse 49,200 24x22 r=2 fill=#f2cf98
+poly oakroof "45,202 61,187 77,202" fill=#ba694b
+rect oakdoor 58,211 6x11 fill=#705147
+rect oakhouseb 78,210 18x16 r=2 fill=#d7ac79
+poly oakroofb "75,211 87,200 99,211" fill=#a75543
+text oak 73,278 "Oakford" size=16 weight=700 anchor=middle fill=#f8edce
+rect willowhouse 538,111 24x22 r=2 fill=#f2cf98
+poly willowroof "534,113 550,98 566,113" fill=#ba694b
+rect willowdoor 547,122 6x11 fill=#705147
+rect willowhouseb 570,119 19x17 r=2 fill=#d7ac79
+poly willowroofb "567,120 579,109 592,120" fill=#a75543
+text willow 562,186 "Willow" size=16 weight=700 anchor=middle fill=#f8edce
+rect car 77,233 30x16 r=6 fill=#ffac53 stroke=#633c32 width=2
+rect cabin 86,235 12x12 r=3 fill=#344f5b in=car
+line window 95,236 95,246 stroke=#a4c8c7 width=2 in=car
+line headlights 104,237 104,245 stroke=#fff0b3 width=2 cap=round in=car
+follow car 0.5s..7.3s path=road turn ease=inout
+say 0.6s "We leave Oakford and follow the bends."
+say +0.3s "Across the river, one last curve brings us into Willow."

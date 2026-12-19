@@ -1,0 +1,25 @@
+```
+reel 640x360 8s bg=#0e1726 poster=3
+text title 320,70 "Get started in 3 steps" size=26 weight=bold anchor=middle
+rect c1 60,110 180x140 r=12 fill=#1d2b4a
+text n1 150,165 "1" size=34 weight=bold anchor=middle fill=#7dd3fc in=c1
+text h1 150,205 "Sign up" size=18 weight=bold anchor=middle in=c1
+text d1 150,230 "Create your account" size=12 anchor=middle fill=#94a3b8 in=c1
+rect c2 230,110 180x140 r=12 fill=#1d2b4a
+text n2 320,165 "2" size=34 weight=bold anchor=middle fill=#7dd3fc in=c2
+text h2 320,205 "Set up" size=18 weight=bold anchor=middle in=c2
+text d2 320,230 "Pick your preferences" size=12 anchor=middle fill=#94a3b8 in=c2
+rect c3 400,110 180x140 r=12 fill=#1d2b4a
+text n3 490,165 "3" size=34 weight=bold anchor=middle fill=#7dd3fc in=c3
+text h3 490,205 "Explore" size=18 weight=bold anchor=middle in=c3
+text d3 490,230 "Start your first project" size=12 anchor=middle fill=#94a3b8 in=c3
+move c1 0.5s..1.1s from=0,30
+fade c1 0.5s..1s
+sfx 0.8s pop
+move c2 1.8s..2.4s from=0,30
+fade c2 1.8s..2.3s
+sfx 2.1s pop
+move c3 3.1s..3.7s from=0,30
+fade c3 3.1s..3.6s
+sfx 3.4s pop
+```

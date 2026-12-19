@@ -1,0 +1,30 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt": "0d64fe5b51d9",
+ "answers": {
+  "stages": {
+   "prompt": 1745,
+   "completion": 1552,
+   "cost": 0.00095,
+   "finish": "stop"
+  },
+  "stacked": {
+   "prompt": 1745,
+   "completion": 1828,
+   "cost": 0.001089,
+   "finish": "stop"
+  },
+  "throw": {
+   "prompt": 1746,
+   "completion": 2171,
+   "cost": 0.00126,
+   "finish": "stop"
+  },
+  "road": {
+   "prompt": 1732,
+   "completion": 1824,
+   "cost": 0.001085,
+   "finish": "stop"
+  }
+ }
+}

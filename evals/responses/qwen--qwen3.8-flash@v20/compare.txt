@@ -1,0 +1,24 @@
+reel 640x360 8s bg=#0e1726 poster=3 sub=words
+text title 320,55 "Plan A vs Plan B" size=24 anchor=middle fill=#e2e8f0
+rect cardA 40,95 240x150 r=12 fill=#1d2b4a stroke=#334155 width=2
+text a 160,145 "Plan A" size=28 anchor=middle fill=#e2e8f0
+text noteA 160,185 "Standard" size=16 anchor=middle fill=#94a3b8
+rect cardB 360,95 240x150 r=12 fill=#14532d stroke=#22c55e width=3
+text b 480,145 "Plan B" size=28 anchor=middle fill=#f0fdf4
+text noteB 480,185 "Faster" size=16 anchor=middle fill=#86efac
+move cardA 0s..0.6s from=-40,0 ease=out
+move a 0s..0.6s from=-40,0 ease=out
+move noteA 0s..0.6s from=-40,0 ease=out
+move cardB 0.2s..0.8s from=40,0 ease=out
+move b 0.2s..0.8s from=40,0 ease=out
+move noteB 0.2s..0.8s from=40,0 ease=out
+fade title 0s..0.5s
+fade cardA,a,noteA 0s..0.5s
+fade cardB,b,noteB 0.2s..0.7s
+pulse cardB 2.5s..6.0s period=0.8 min=0.2
+pulse b 2.5s..6.0s period=0.8 min=0.2
+pulse noteB 2.5s..6.0s period=0.8 min=0.2
+sfx 2.5s chime
+say 0.6s "Plan A is standard."
+say +0.3s "Plan B is faster."
+say +0.3s "So we choose Plan B."

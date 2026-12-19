@@ -1,0 +1,18 @@
+reel 640x360 6s bg=#0e1726 poster=3 sub=dark,words
+text hand 42,248 "✋" size=46 anchor=start fill=#f8fafc
+rect board 588,62 12x78 r=2 fill=#64748b
+ellipse rim 556,120 rx=36 ry=9 fill=none stroke=#f97316 width=4
+path net "M526 127 L536 168 L576 168 L586 127" fill=none stroke=#cbd5e1 width=2 dash=2,4 op=0.7
+path arc "M70 275 Q315 18 556 120" fill=none stroke=#7dd3fc width=3 dash=4,6 op=0.85
+circle ball 70,275 r=11 fill=#f97316 stroke=#fff width=2
+move hand 0s..0.6s from=0,24
+fade hand 0s..0.5s
+fade board,rim,net 0s..0.7s stagger=0.2
+draw arc 0.4s..1.2s
+scale ball 0.3s..0.7s 0..1 ease=back
+fade ball 0.3s..0.7s
+follow ball 1.2s..3.2s path=arc to=100% ease=inout
+pulse rim 3.2s..3.6s period=0.2 min=0.6
+sfx 3.2s success
+fade ball 3.3s..3.7s 0
+say 0.6s "Watch the ball arc into the basket."

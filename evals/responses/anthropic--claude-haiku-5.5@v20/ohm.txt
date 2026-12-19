@@ -1,0 +1,48 @@
+```
+reel 640x360 12s bg=#0e1726 poster=3 sub=words audio=music
+text title 320,50 "Ohm's law: V = I × R" size=28 weight=700 anchor=middle fill=#e8f0ff
+move title 0s..0.6s from=0,-10
+fade title 0s..0.6s
+path loop "M120 120 L520 120 L520 240 L120 240 Z" stroke=#8aa4c8 width=4 fill=none
+draw loop 0.2s..1.2s
+rect res 290,104 60x32 r=6 fill=#1d2b4a stroke=#e8f0ff width=2
+text rl 320,92 "resistor" size=14 anchor=middle fill=#e8f0ff
+fade rl 0.4s..0.8s
+rect bat 108,135 24x50 r=3 fill=#f5c542
+fade bat 0.4s..1s
+text vl 92,165 "9 V" size=18 anchor=end fill=#f5c542
+fade vl 0.4s..1s
+text rv1 320,170 "R = 10 Ω" size=22 anchor=middle fill=#e8f0ff
+fade rv1 0.6s..1s
+fade rv1 6s..6.4s 0
+text iv1 320,205 "I = 1 A" size=22 anchor=middle fill=#7fd1ff
+fade iv1 0.6s..1s
+fade iv1 6s..6.4s 0
+text rv2 320,170 "R = 20 Ω" size=22 anchor=middle fill=#e8f0ff
+fade rv2 6.4s..6.8s
+text iv2 320,205 "I = 0.5 A" size=22 anchor=middle fill=#f5a6a6
+fade iv2 6.4s..6.8s
+circle d1 120,120 r=5 fill=#7fd1ff
+fade d1 1s..1.1s
+follow d1 1s..3s path=loop repeat=2
+fade d1 5.9s..6s 0
+circle d2 120,120 r=5 fill=#7fd1ff
+fade d2 1.4s..1.5s
+follow d2 1.4s..3.4s path=loop repeat=2
+fade d2 5.9s..6s 0
+circle d3 120,120 r=5 fill=#7fd1ff
+fade d3 1.8s..1.9s
+follow d3 1.8s..3.8s path=loop repeat=2
+fade d3 5.9s..6s 0
+circle d4 120,120 r=5 fill=#f5a6a6
+fade d4 6.4s..6.5s
+follow d4 6.5s..10.5s path=loop
+fade d4 11.5s..12s 0
+circle d5 120,120 r=5 fill=#f5a6a6
+fade d5 7s..7.1s
+follow d5 7s..11s path=loop
+fade d5 11.5s..12s 0
+say 0.8s "Ohm's law: voltage equals current times resistance."
+say +0.3s "Current flows around the loop."
+say 6.2s "Double the resistance, and the current halves."
+```

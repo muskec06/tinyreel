@@ -1,0 +1,13 @@
+reel 640x360 8s bg=#0e1726 poster=3
+icon pkg 320,110 package size=72 stroke=#ffd166 width=4
+text status 320,195 "Ordered" size=28 anchor=middle fill=#f8fafc
+scale pkg 0s..0.7s 0..1 ease=back
+fade pkg 0s..0.5s
+fade status 0.5s..1s
+move status 0.5s..1s from=0,20 to=0,0
+words status 1s..7.5s "Ordered,Packed,Shipped,Delivered"
+sfx 0.7s pop
+say 1s "Your order is placed."
+say +0.3s "It is packed."
+say +0.3s "It is shipped."
+say +0.3s "It is delivered."

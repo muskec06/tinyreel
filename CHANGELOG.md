@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The guide (v20) has a `follow` row; 74 of 80 short answers clean (v19: 70), and all eight answers to two new path briefs use `follow`.
 
 ## 0.148.0 — 2026-12-19 (Stops along the way)
 - `follow … to=40%`: a leg of a path; several `follow` lines on one shape now make one trip that waits between legs (they used to add up). delivery-route's van stops at each house.

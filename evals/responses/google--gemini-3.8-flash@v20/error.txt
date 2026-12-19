@@ -1,0 +1,21 @@
+```reel
+reel 640x360 4s bg=#0b0f17 poster=2
+
+rect alert 170,135 300x70 r=12 fill=#1e293b stroke=#334155 width=2
+circle icon_bg 206,170 18 fill=#334155 in=alert
+icon lock 206,170 lock size=18 stroke=#e2e8f0 in=alert
+text title 236,164 "Authentication Failed" size=15 weight=bold fill=#f8fafc in=alert
+text sub 236,183 "Incorrect password entered" size=12 fill=#94a3b8 in=alert
+
+fade alert 0s..0.4s
+scale alert 0s..0.5s 0.9..1 ease=back
+
+move alert 1s..1.4s from=-8,0 to=8,0 swing=5
+color alert 1s..1.2s #1e293b>#3b1115
+color alert 1s..1.2s #334155>#ef4444 prop=stroke
+color icon_bg 1s..1.2s #334155>#ef4444
+color sub 1s..1.2s #94a3b8>#fca5a5
+sfx 1s error
+
+say 1.2s "Check your password."
+```

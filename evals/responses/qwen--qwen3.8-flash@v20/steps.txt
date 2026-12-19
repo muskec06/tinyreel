@@ -1,0 +1,19 @@
+reel 640x360 6s bg=#0e1726 poster=4
+
+rect card1 70,100 140x160 r=14 fill=#1d2b4a stroke=#3a5a8a width=2
+text num1 140,150 "1" size=42 weight=bold fill=#ffffff anchor=middle in=card1
+text sub1 140,210 "Welcome" size=15 fill=#9fb3d9 anchor=middle in=card1
+fade card1 0s..0.5s
+move card1 0s..0.7s from=0,20 ease=out
+
+rect card2 250,100 140x160 r=14 fill=#1d2b4a stroke=#3a5a8a width=2
+text num2 320,150 "2" size=42 weight=bold fill=#ffffff anchor=middle in=card2
+text sub2 320,210 "Set up" size=15 fill=#9fb3d9 anchor=middle in=card2
+fade card2 1.2s..1.7s
+move card2 1.2s..1.9s from=0,20 ease=out
+
+rect card3 430,100 140x160 r=14 fill=#1d2b4a stroke=#3a5a8a width=2
+text num3 500,150 "3" size=42 weight=bold fill=#ffffff anchor=middle in=card3
+text sub3 500,210 "Go live" size=15 fill=#9fb3d9 anchor=middle in=card3
+fade card3 2.4s..2.9s
+move card3 2.4s..3.1s from=0,20 ease=out

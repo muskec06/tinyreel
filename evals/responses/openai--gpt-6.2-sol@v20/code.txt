@@ -1,0 +1,10 @@
+reel 640x360 9s bg=#0e1726 poster=4.5 sub=words
+text title 64,76 "Python: What prints?" size=30 weight=700 fill=#f1f5ff
+rect panel 64,104 512x126 r=12 fill=#1d2b4a
+code py 88,140 "price = 7\nquantity = 3\nprint(price * quantity)" size=22 fill=#d9f7f0
+type py 0.5s..3.8s cursor
+rect output 64,248 512x54 r=10 fill=#14223b
+text label 88,282 "OUTPUT" size=14 weight=700 fill=#a9bbd4
+text result 168,284 "21" size=24 font=mono fill=#83f2be
+fade output,label,result 4s..4.3s
+say 4.3s "It multiplies seven by three and prints twenty-one."

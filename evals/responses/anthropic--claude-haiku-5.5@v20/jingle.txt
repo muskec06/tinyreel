@@ -1,0 +1,7 @@
+```
+reel 640x360 4s bg=#0e1726 poster=4
+notes 0s C4,E4,G4,C5,E5,G5,-,C6 0.2 wave=bell
+path check "M300 160 L316 176 L346 140" stroke=#4ade80 width=12 cap=round fill=none
+draw check 2.6s..3.4s
+sfx 3.4s success
+```

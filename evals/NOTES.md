@@ -201,3 +201,13 @@ stack ids, "Output only the code"; 1,299 tokens). Same four models and settings,
 - 8 answers use the new keys (16 `repeat=`, 10 `swing=`), 7 clean; the one warning is a voice overlap. None of the 10
   problems touches a new key or a trimmed line (one Qwen answer hit the token cap).
 
+## v20 (phase-148/01): `follow` in the guide
+A motion row "`follow id 0s..2s path=road turn to=40%` | along a path, `turn` faces ahead", paid for by shorter wording
+(the type of the first line, "Languages:", "Style that works", beat and melody notes, "check" among the icons, "(move,
+spin)", "words take turns", "stroke draws"; 1,299 tokens). Same four models and settings, $0.37 (short) and $0.11
+(four turns briefs, two of them new: a ball thrown in an arc, a car on a winding road).
+- Short briefs: 74 of 80 clean (Haiku 19, Gemini 18, GPT 19, Qwen 18), above v19's 70, so above the lower of any two
+  v19 runs: the guide is v20 (D-128). v19 was not run a second time; the result could not change.
+- 7 short answers use `follow` (6 clean; Haiku's planet answer fails on an unrelated made-up command). All 8 path
+  answers (`throw`, `road`) use `follow`, 7 clean; Qwen's throw fails on `ellipse … rx= ry=`.
+

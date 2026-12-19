@@ -1,0 +1,37 @@
+reel 640x360 14s bg=#101a2c poster=8 sub=dark,words
+text title 32,47 "Ohm’s law" size=32 weight=700 fill=#f3f7ff
+rect panel 24,70 592x232 r=18 fill=#192740
+path wire "M88 163 V120 H330 V248 H88 V189" fill=none stroke=#879dbb width=4 cap=round
+line batteryPlus 72,163 104,163 stroke=#ffcb74 width=5 cap=round
+line batteryMinus 79,189 97,189 stroke=#ffcb74 width=5 cap=round
+text plus 114,168 "+" size=20 fill=#ffcb74
+text minus 114,196 "−" size=20 fill=#ffcb74
+text batteryLabel 112,222 "Battery" size=16 fill=#ffcb74
+rect resistor 193,106 72x28 r=6 fill=#ffcb74 stroke=#192740 width=3
+text resistorLabel 229,158 "Resistor" size=16 anchor=middle fill=#ffcb74
+text currentLabel 216,277 "Conventional current" size=15 anchor=middle fill=#71ecd7
+line divider 361,94 361,278 stroke=#354867 width=2
+text eq 486,139 "V = I × R" size=36 weight=700 anchor=middle fill=#f3f7ff
+text voltage 386,173 "V  Voltage (volts)" size=15 fill=#ffcb74
+text current 386,199 "I   Current (amps)" size=15 fill=#71ecd7
+text resistance 386,225 "R  Resistance (ohms)" size=15 fill=#f3f7ff
+text example 486,269 "6 V ÷ 3 Ω = 2 A" size=21 weight=700 anchor=middle fill=#71ecd7
+path route "M88 162 V120 H330 V248 H88 V190" fill=none stroke=none
+circle dot1 88,162 5 fill=#71ecd7
+circle dot2 88,162 5 fill=#71ecd7
+circle dot3 88,162 5 fill=#71ecd7
+draw wire 0s..0.7s
+fade batteryPlus,batteryMinus,plus,minus,batteryLabel,resistor,resistorLabel 0.4s..0.8s
+fade currentLabel 1.5s..2s
+show dot1 1.5s
+follow dot1 1.5s..4.7s path=route repeat=4 ease=linear
+show dot2 2.55s
+follow dot2 2.55s..5.75s path=route repeat=4 ease=linear
+show dot3 3.6s
+follow dot3 3.6s..6.8s path=route repeat=4 ease=linear
+fade eq,voltage,current,resistance 5.3s..6.1s stagger=0.2
+move eq 5.3s..6.1s from=0,14 ease=out
+fade example 9.1s..9.6s
+say 0.8s "The battery provides voltage that drives current through the wire and resistor."
+say +0.3s "Voltage equals current times resistance."
+say 9.6s "With six volts and three ohms, the current is two amps."

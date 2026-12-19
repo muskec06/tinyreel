@@ -1,0 +1,30 @@
+{
+ "model": "openai/gpt-6.2-sol",
+ "prompt": "0d64fe5b51d9",
+ "answers": {
+  "stages": {
+   "prompt": 1336,
+   "completion": 330,
+   "cost": 0.006639,
+   "finish": "stop"
+  },
+  "stacked": {
+   "prompt": 1337,
+   "completion": 1064,
+   "cost": 0.010856,
+   "finish": "stop"
+  },
+  "throw": {
+   "prompt": 1338,
+   "completion": 519,
+   "cost": 0.005409,
+   "finish": "stop"
+  },
+  "road": {
+   "prompt": 1330,
+   "completion": 901,
+   "cost": 0.009209,
+   "finish": "stop"
+  }
+ }
+}

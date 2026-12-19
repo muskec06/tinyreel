@@ -1,0 +1,19 @@
+```reel
+reel 640x360 6s bg=#0e1726 langs=tr,de sub=words poster=2
+
+rect card 140,55 360x210 r=18 fill=#1e293b stroke=#334155 width=2
+icon globe 320,105 globe size=44 stroke=#38bdf8 width=2.5
+text greeting 320,170 "Hello, welcome!" tr="Merhaba, hoş geldiniz!" de="Hallo, willkommen!" size=24 weight=700 anchor=middle fill=#f8fafc
+text submsg 320,205 "We are glad you are here." tr="Burada olmanıza sevindik." de="Schön, dass du da bist." size=15 anchor=middle fill=#94a3b8
+
+scale card 0.1s..0.7s 0..1 ease=back
+fade card 0.1s..0.5s
+scale globe 0.3s..0.8s 0..1 ease=back
+fade greeting 0.5s..0.9s
+move greeting 0.5s..0.9s from=0,15
+fade submsg 0.8s..1.2s
+move submsg 0.8s..1.2s from=0,15
+
+sfx 0.3s chime
+say 0.6s "Hello, welcome! We are glad you are here." tr="Merhaba, hoş geldiniz! Burada olmanıza sevindik." de="Hallo, willkommen! Schön, dass du da bist."
+```

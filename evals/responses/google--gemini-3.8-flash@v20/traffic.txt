@@ -1,0 +1,79 @@
+reel 640x360 7.5s bg=#0e1726 poster=2
+
+# Pole and ground
+line ground 190,305 450,305 stroke=#1e293b width=4 cap=round
+rect pole 274,236 12x68 fill=#334155 r=3
+
+# Housing and backplate
+rect backplate 226,32 108x214 r=24 fill=#0f172a stroke=#1e293b width=2
+rect housing 232,38 96x202 r=20 fill=#1e293b stroke=#334155 width=2
+
+# Visors
+path visor_r "M258 62 Q280 48 302 62" stroke=#0f172a width=3 cap=round fill=none
+path visor_y "M258 127 Q280 113 302 127" stroke=#0f172a width=3 cap=round fill=none
+path visor_g "M258 192 Q280 178 302 192" stroke=#0f172a width=3 cap=round fill=none
+
+# Ambient glows (behind lenses)
+circle glow_r 280,75 32 fill=#ef4444 op=0.35
+circle glow_y 280,140 32 fill=#eab308 op=0.35
+circle glow_g 280,205 32 fill=#22c55e op=0.35
+
+hide glow_r 0s
+show glow_r 1s
+hide glow_r 3s
+
+hide glow_y 0s
+show glow_y 3s
+hide glow_y 5s
+
+hide glow_g 0s
+show glow_g 5s
+hide glow_g 7s
+
+# Signal lenses
+circle light_r 280,75 22 fill=#450a0a stroke=#1e293b width=2
+circle light_y 280,140 22 fill=#422006 stroke=#1e293b width=2
+circle light_g 280,205 22 fill=#052e16 stroke=#1e293b width=2
+
+color light_r 1s #450a0a>#ef4444
+color light_r 3s #ef4444>#450a0a
+
+color light_y 3s #422006>#eab308
+color light_y 5s #eab308>#422006
+
+color light_g 5s #052e16>#22c55e
+color light_g 7s #22c55e>#052e16
+
+# Status indicators
+rect card_r 360,57 150x36 r=8 fill=#1e293b op=0.5
+text txt_r 374,81 "RED" size=15 weight=bold fill=#64748b
+text sub_r 424,81 "STOP" size=13 fill=#475569
+
+rect card_y 360,122 150x36 r=8 fill=#1e293b op=0.5
+text txt_y 374,146 "YELLOW" size=15 weight=bold fill=#64748b
+text sub_y 446,146 "WAIT" size=13 fill=#475569
+
+rect card_g 360,187 150x36 r=8 fill=#1e293b op=0.5
+text txt_g 374,211 "GREEN" size=15 weight=bold fill=#64748b
+text sub_g 440,211 "GO" size=13 fill=#475569
+
+color txt_r 1s #64748b>#ef4444
+color txt_r 3s #ef4444>#64748b
+color sub_r 1s #475569>#fca5a5
+color sub_r 3s #fca5a5>#475569
+
+color txt_y 3s #64748b>#eab308
+color txt_y 5s #eab308>#64748b
+color sub_y 3s #475569>#fde047
+color sub_y 5s #fde047>#475569
+
+color txt_g 5s #64748b>#22c55e
+color txt_g 7s #22c55e>#64748b
+color sub_g 5s #475569>#86efac
+color sub_g 7s #86efac>#475569
+
+# Audio clicks on each change
+sfx 1s click
+sfx 3s click
+sfx 5s click
+sfx 7s click

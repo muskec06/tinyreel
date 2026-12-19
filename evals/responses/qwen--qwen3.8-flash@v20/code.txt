@@ -1,0 +1,7 @@
+reel 640x360 8s bg=#0e1726 poster=3
+rect card 30,70 580x180 r=12 fill=#1d2b4a stroke=#30466f width=2
+code py 50,100 "name = 'Ada'\nage = 36\nprint(f'{name} is {age}')" size=18 fill=#e6edf3 in=card
+move card 0s..0.8s from=0,60
+fade card 0s..0.5s
+type py 0.5s..3.5s cursor
+say 3.8s "This code prints Ada is 36."
