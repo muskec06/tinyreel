@@ -540,14 +540,28 @@ function countMotion(m, o, name, D, notes) {
 function wordsMotion(m, o, name, D) {
   const { args: a, ln } = m;
   if (o.kind !== 'text') throw new Error(`line ${ln}: words needs a text object, "${o.id}" is a ${o.kind}`);
-  if (a[0] === undefined || !String(a[0]).includes('..')) throw new Error(`line ${ln}: words needs a time span and a list, e.g. words ${o.id} 1s..4s "one,two,three"`);
-  const [t0, t1] = span(a[0], ln), words = String(a[1] ?? '').split(',').map((w) => w.trim());
-  if (words.length < 2 || words.some((w) => !w)) throw new Error(`line ${ln}: words needs two or more words with commas, e.g. words ${o.id} ${t0}s..${t1}s "one,two,three"`);
-  const size = +(o.kw.size ?? 16), gap = +(size * 1.6).toFixed(1), k = words.length - 1, step = (t1 - t0) / k, d = Math.min(0.2, step / 2);
-  const pts = [[t0, 'translate(0px,0px)']];
+  const when = String(a[0] ?? ''), cue = !when.includes('..') && /^[\d.]/.test(when);
+  if (!when.includes('..') && !cue) throw new Error(`line ${ln}: words needs a time span or its change times, and a list, e.g. words ${o.id} 1s..4s "one,two,three" or words ${o.id} 2s,3.5s "one,two,three"`);
+  const words = String(a[1] ?? '').split(',').map((w) => w.trim());
+  if (words.length < 2 || words.some((w) => !w)) throw new Error(`line ${ln}: words needs two or more words with commas, e.g. words ${o.id} ${when} "one,two,three"`);
+  const k = words.length - 1;
+  // change times: given (`2s,3.5s`: one per word after the first) or evenly over the span, the last at its end
+  let at, t0;
+  if (cue) {
+    at = when.split(',').map((x) => num(x, ln, 'time'));
+    if (at.length !== k) throw new Error(`line ${ln}: words has ${words.length} words, so it needs ${k} change times (one per word after the first), not ${at.length}`);
+    at.forEach((t, j) => { if (j && !(t > at[j - 1])) throw new Error(`line ${ln}: words change times must go forward: ${at[j - 1]}s then ${t}s`); });
+    t0 = Math.max(0, at[0] - 0.2);
+  } else {
+    let t1;
+    [t0, t1] = span(when, ln);
+    at = Array.from({ length: k }, (_, j) => t0 + ((j + 1) * (t1 - t0)) / k);
+  }
+  const size = +(o.kw.size ?? 16), gap = +(size * 1.6).toFixed(1), pts = [[t0, 'translate(0px,0px)']];
+  // each change rolls in over 0.2 s (at most half the time since the one before) and ends on its time
   for (let j = 1; j <= k; j++) {
-    const at = t0 + j * step;
-    pts.push([Math.max(at - d, t0), `translate(0px,${-(j - 1) * gap}px)`], [at, `translate(0px,${-j * gap}px)`]);
+    const d = Math.min(0.2, (at[j - 1] - (j > 1 ? at[j - 2] : t0)) / (cue && j === 1 ? 1 : 2));
+    pts.push([Math.max(at[j - 1] - d, t0), `translate(0px,${-(j - 1) * gap}px)`], [at[j - 1], `translate(0px,${-j * gap}px)`]);
   }
   const [X, Y] = pair(o.args[0], o.ln);
   const clip = `<clipPath id="${name}"><rect x="-10000" y="${+(Y - size * 1.1).toFixed(1)}" width="20000" height="${+(size * 1.5).toFixed(1)}"/></clipPath>`;

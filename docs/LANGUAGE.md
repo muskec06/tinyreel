@@ -309,6 +309,8 @@ count p 0s..2.5s 0..100 step=5
 `words id 8s..24s "new moon,crescent,full moon"`: the text shows each word in turn, like `count` with words: the first
 from before the span, each next one rolling up in at its turn (evenly spaced), the last from the span's end. One text
 and one line for a label that changes: no stack of texts with fades.
+Or give the change times, one per word after the first, to follow the voice: `words id 4.2s,7.5s "a,b,c"` (`a` until
+4.2 s).
 
 ```reel
 reel 320x180 4s bg=#0e1726 poster=3.5

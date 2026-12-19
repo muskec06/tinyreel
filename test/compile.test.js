@@ -518,3 +518,11 @@ test('words: a text shows each word in turn, rolling up at its turn, the last at
   await assert.rejects(compileRaw('reel 320x180 4s\ntext t 160,90 "x"\nwords t 1s..3s "one"', { voice: null }), /^Error: line 3: words needs two or more words with commas/);
   await assert.rejects(compileRaw('reel 320x180 4s\nrect t 0,0 9x9\nwords t 1s..3s "a,b"', { voice: null }), /^Error: line 3: words needs a text object/);
 });
+
+test('words on cue: given change times, one per word after the first; span lines unchanged (phase 137)', async () => {
+  const kfOf = async (l) => /@keyframes \w+\{([^\n]*translate[^\n]*)\}/.exec((await compileRaw(`reel 320x180 4s\ntext t 160,90 "new" size=20\n${l}`, { voice: null })).svg)[1].replace(/transform:translate/g, '');
+  assert.equal(await kfOf('words t 1s,2.5s "new,half,full"'), '0%{(0px,0px)}20.000%{(0px,0px)}20.000%{(0px,0px)}25.000%{(0px,-32px)}57.500%{(0px,-32px)}62.500%{(0px,-64px)}100%{(0px,-64px)}');
+  assert.equal(await kfOf('words t 2s "a,b"'), '0%{(0px,0px)}45.000%{(0px,0px)}45.000%{(0px,0px)}50.000%{(0px,-32px)}100%{(0px,-32px)}');
+  await assert.rejects(compileRaw('reel 320x180 4s\ntext t 160,90 "x"\nwords t 1s,2s,3s "a,b,c"', { voice: null }), /^Error: line 3: words has 3 words, so it needs 2 change times/);
+  await assert.rejects(compileRaw('reel 320x180 4s\ntext t 160,90 "x"\nwords t 2s,1s "a,b,c"', { voice: null }), /^Error: line 3: words change times must go forward: 2s then 1s/);
+});
