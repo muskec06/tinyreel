@@ -11,6 +11,7 @@ Regenerate with `npm run bench`.
 | compound-interest.reel | 778 | 8295 | 10.7× | 388.1 KB |
 | countdown.reel | 452 | 2394 | 5.3× | 82.8 KB |
 | data-story.reel | 431 | 2722 | 6.3× | 131.9 KB |
+| delivery-route.reel | 710 | 4536 | 6.4× | 296.8 KB |
 | git-branch.reel | 827 | 5756 | 7.0× | 323.4 KB |
 | greeting.reel | 371 | 1175 | 3.2× | 97.6 KB |
 | heartbeat.reel | 814 | 9233 | 11.3× | 398.5 KB |
@@ -25,6 +26,6 @@ Regenerate with `npm run bench`.
 | sound-check.reel | 819 | 2575 | 3.1× | 151.1 KB |
 | sound-waves.reel | 1067 | 7485 | 7.0× | 377.9 KB |
 | water-cycle.reel | 874 | 6576 | 7.5× | 298.9 KB |
-| **total** | **16204** | **104282** | **6.4×** | |
+| **total** | **16914** | **108818** | **6.4×** | |
 
 sub=words on hello.reel: +2221 bytes of CSS and markup for 7.4 s of speech (302 B/s).

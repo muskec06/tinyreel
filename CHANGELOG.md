@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `delivery-route` (17 s): a van drives a small map with one `follow … turn` line; the stops light up and a parcel counter rolls on the voice.
 - `follow … turn`: the follower faces the way it goes (a car round a bend, a plane on its route).
 
 ## 0.146.0 — 2026-12-19 (Along a path)
