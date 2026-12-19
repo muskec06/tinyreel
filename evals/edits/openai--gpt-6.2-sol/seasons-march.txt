@@ -1,0 +1,59 @@
+reel 640x360 auto bg=#0b1222 poster=22 sub=words
+# Earth's axis leans the same way all year. The orbit is schematic.
+text title 320,34 "Why summer is warm" size=22 weight=700 anchor=middle fill=#e8eef7
+path orbit "M455 180 A185 62 0 0 0 85 180 A185 62 0 0 0 455 180" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+circle glow 290,180 30 fill=#ffc14d op=0.25
+circle sun 290,180 20 fill=#ffc14d
+text dec 455,268 "December" size=15 anchor=middle fill=#c8d1de
+text jun 85,268 "June" size=15 anchor=middle fill=#c8d1de
+
+part 12.4s distance
+text near 455,94 "closest: early January" size=14 anchor=middle fill=#ffd166
+circle earth-dec-start 455,180 24 fill=#4ea3ff
+line axis-dec-start 443,208 467,152 stroke=#e8eef7 width=2 in=earth-dec-start
+line eq-dec-start 435,171 475,189 stroke=#1d4f8a width=2 in=earth-dec-start
+text n-dec-start 471,143 "N" size=12 weight=700 fill=#e8eef7 in=earth-dec-start
+fade near 6.2s..6.7s
+say 0.5s "Why is summer warm? Many people think the Earth is closer to the Sun."
+say +0.3s "In fact, it is closest in early January, in the middle of northern winter."
+
+part 6s march
+path to-march "M455 180 A185 62 0 0 0 270 118" fill=none stroke=none
+text mar 320,105 "March" size=15 fill=#c8d1de
+circle earth-mar 455,180 24 fill=#4ea3ff
+line axis-mar 443,208 467,152 stroke=#e8eef7 width=2 in=earth-mar
+line eq-mar 435,171 475,189 stroke=#1d4f8a width=2 in=earth-mar
+text n-mar 471,143 "N" size=12 weight=700 fill=#e8eef7 in=earth-mar
+text tilt-mar 492,210 "23°" size=13 fill=#9fb3c8 in=earth-mar
+pulse axis-mar 0.4s..2.4s period=1 min=0.3
+fade tilt-mar 0.4s..0.9s
+follow earth-mar 1s..3.3s path=to-march ease=inout
+fade mar 3.3s..3.7s
+move mar 3.3s..3.7s from=0,8
+say 0.3s "The reason is the tilt: the Earth's axis leans the same way all year."
+
+part 9.2s june
+path to-june "M270 118 A185 62 0 0 0 85 180" fill=none stroke=none
+text mar-jun 320,105 "March" size=15 fill=#c8d1de
+line ray1 270,180 109,180 stroke=#ffd166 width=2 dash=5,5
+circle earth-jun 270,118 24 fill=#4ea3ff
+line axis-jun 258,146 282,90 stroke=#e8eef7 width=2 in=earth-jun
+line eq-jun 250,109 290,127 stroke=#1d4f8a width=2 in=earth-jun
+text n-jun 286,81 "N" size=12 weight=700 fill=#e8eef7 in=earth-jun
+text tilt-jun 307,148 "23°" size=13 fill=#9fb3c8 in=earth-jun
+fade mar-jun 0s..0.4s 1..0
+follow earth-jun 0s..1.6s path=to-june ease=inout
+fade ray1 1.6s..2s
+say 1.7s "In June, the north leans toward the Sun, so its light falls steeply and days are long."
+
+part 8.4s december
+path to-dec "M85 180 A185 62 0 0 0 455 180" fill=none stroke=none
+line ray2 310,180 431,180 stroke=#ffd166 width=2 dash=5,5
+circle earth-dec 85,180 24 fill=#4ea3ff
+line axis-dec 73,208 97,152 stroke=#e8eef7 width=2 in=earth-dec
+line eq-dec 65,171 105,189 stroke=#1d4f8a width=2 in=earth-dec
+text n-dec 101,143 "N" size=12 weight=700 fill=#e8eef7 in=earth-dec
+text tilt-dec 122,210 "23°" size=13 fill=#9fb3c8 in=earth-dec
+follow earth-dec 0s..1.6s path=to-dec ease=inout
+fade ray2 1.6s..2s
+say 1.7s "In December, the north leans away, and the same light arrives at a slant."

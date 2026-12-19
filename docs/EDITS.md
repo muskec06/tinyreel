@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 74 of 78 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 85 of 92 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1045,6 +1045,407 @@ Qwen 3.8 Flash
 + drums 3.9s..22.5s "k." bpm=100 vol=0.6
 + count bpm 17.6s..19.5s 0..100
 + say +0.3s "At rest, that is about one hundred beats a minute."
+```
+
+</details>
+
+### orbits-10s
+
+> Make one Earth year 10 seconds instead of 8, keeping every planet's period in proportion.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=lZbLbus2EIb3foqBsmlRgSApU5JTaNFFl0EXLbqnpVHERiINkrKP-_QFL1KSkxQ4WRg2qE_zm_9cyAf4w56Vd4_gJ4TRrBaU1mjhMkuN3oE1qx7iwz9XDdKHn8qCRTnDBa0yA1jplXHwU9uWwLkooaoFSD1A3TYwyLv7FYxG-F1aP8EdpQXloAX3cxnjPhmj38hEjBws4gz1kX6ragpcEOHg_Nw90DPjnMPFOI-2Yxzceu5uxg7ucPD4zYNXfkaoOC2rIxRpcwU49S92nMMN1fPku4ZSGNU8dw_YIo7N4SL9BGaB4olXFFjD4beKQkWBAguf5pPFTBbgvDUv2D3wcyWFgJsa_NQxIpKENhpz_GuIL3gKJTgIvsU_th8XM_mF-BjiN3UK1dTQ1Ft8fvy4mMkvxJdQPFUsW8HCD7aZcfp0NcM_JNEr288IbtXAKS1DNFbnLI1jz47DhjzP5rYz_PiOAXPpKOFiYxe0_WrvIVkR3-jz6cxlu1FX1KsLhkem3muj543cGIzly5s6Mk1mjiircdzqh4cEtDmXjAPbc1kfP1lM5P-58-oNKN1F-X1XoWV42yYHNhsfhhHrkX6kpXUhFZEWu12NFKcNeVkQjoyWrdiB7FBsKh0ec1GeKBRPydFHaNvY3Lm52PZe3w5sQJC6n4ztnJfW7yrXpMLYq0w2OclckwzjFIq_Q04ew0D5sgzKJHN8lcl5SjLheZARFIo4bh7jyPqqzJJlGvG9q9m0LNMG16R1j_tA_BGVGONuowSvOBSU0DczdI_RfhxqabPvwx1GOWCejtQRQolwh9HMoZe2JmGOEE5OlYNQz51ZwOIFpe9YtaGpUwIo3oDXDRQbl7olcKcNwg3ag8UyDgwj9a7JN-zIdi4UcORqQndSbiA_9GbV0ay4A-GAEkpIRWja9cuCZSjhcIoQUru8esVSX7F8QVmGkmDBFpZ8SW_JMuSQ1UlZuMNlnd0-f7JUOgTjMFuU7iipDgcn7xACQfHX56eqnGfIZZSP1hLOqweU_RQOWeUdmJuGi-yRFDHeL5RUbm-_EvrZOHQelC7h2eB2UisN_6zOQ6yJe_qKNfc-TOwu8PIFHTi8oobFaD-5MpdYmDqhzEq4TSr_y3hQp3_tMuYnZT2iBq8W_E4ilHwJ42r9hBbM6kvQiEPY_GKcB38zb-v5_cvBt7hDCzK7BsqlC8Mk7YB2v5Nc1nl2ZbxwxDuMDFcDUB4m6cAbWMw1ePgf"><img src="https://muskec06.github.io/tinyreel/media/edits/orbits-10s-before.jpg" width="200" alt="orbits-10s: before"></a><br>[`orbits.reel`](../evals/edit-bases/orbits.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbLbus2FNz7Kw7kTYsKAkk940KLLroMumjRPS0dRawl0iAp-7pfX_ClJDcpcLMwZJCjGZ05D_IIf-izsOYEdkaY1KZBSIkarguXaA1otcnRb_65SeDW_RUaNPIFrqiFGkFzK5SBn7ouB8bqHMqmBi5HaLoWRv4wv4KSCL9zbWd4INcgDFAC5ufcEz8rJd_oeFxx0IgLNBX5VjYESlp0bW3g_NIfyZkyxuCqjEXd0xrMdu7vSo_mcLD4zYIVdkEoGcnLCrIQXwZG_Is9Y3BH8TLbviUEJrEs_RE7xKk9XLmdQa2QPbOSAG0Z_FYSKAkQoO7XfrIYkRkYq9UF-yM7l7yu4S5GO_e0qIOEVBIj_83x1yxQ1Qxqlvir7uNiRH6BHx1_2wSqtoG2Sfys-rgYkV_g55A9lzRaQd0fmsx4-nQ1gn9IYhB6WBDMJoERkjs22sQsTdNAqzFBXhZ13zGseocBde1JweqEXVEPm364ZHl4Qp-fzox3CXVDuRlnuMc0e20MrOUJg76CWdt4TBsxFfJymlL9MJeALuaSMqB7Lpvqk8WA_D93Xr0BIXsvv0flmoZ1XXAg2XgcJ2wm8hHNtXGp8Oh6t6vl9VOCXFaEipK8q3dAdMg3lXTbrM6fCGTPwdETdJ3v79hcNL03dCMdEbgcZqV7Y7m2u8otqFD6KhNNDjK3IEMZgexvl5OTmylflkEeZKpXmZinIOP2nUxNIPMD5-Sn1ldl1ijT1t-7Gk2LMp1zjWtz2mfij6h4jof2EqxkkJGCvBmjO0f3caiFYN_THSY-YpyOxBQFKRpWm8OkFtdNqU1owWpTFGXRuF1wZd2rFTRekduelgkfGiai26Kir-hbQtcJHDongql_Riwm7E7sKztC2f4BLOEqugNdUScgKUi7k_IEZodBbdKbmOIK4qQgLkYSPLmsmLsCb_wp48JxvvidG-byhvkFee6KhrLCh1AWlO2Ylecu04yED_GuXrfFpDn1Rjccmb0_zmAVsidFeTgY_gBS1Aayvz4_hfmyQKy5eBTncN4sIB9mdygLa0DdJVz5gEXm-X4hRWn2Xs1hWJRBY0HIHF4UppNdSPhnMxZ8AT3CwxfoexrfimD5BQ0YvKGEVUk7mzzWoxtRriZzuM8ifqU_18NXmwizs9AWUYIVK34n4fojh2nTdkYNarM5SMTRBb8qY8He1dvif_-y881HqIFH10CYcL-YuR5R73eY67YsJvcXFH_n4e4eAcLCzA1YBau6OQ__Aw"><img src="https://muskec06.github.io/tinyreel/media/edits/orbits-10s-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +13 −13 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVbLbus2FNz7KwbKsgJBUs8E0KKLLoNboEX3tHUUqZFJgaTs6359QeqR68YFbhaGjeOZM9Sch2iJRpQ5_56VHGr2Bse35okfhZQSk3GebCMk3Hxsrsa27jAp65EJVjgYexy8Ozzhmyb8pqzvcSNlMTgIDsfw-6g0eUxkB9M6KEuYrJmM9YPRaoQ3qOsUUhYpsrJIoXSLsq7QqptjB0_fPfzgR0ImeZrlSL5FyQRu-IcaKXGl4a33TcU5umEcmyeqibrqMCnfw5yRvMqMQ1QSv2YcGQeHCJ_qQXBFJnDemndqnuQxU0WB69D6vhGsWCS00bTmv4T8hVxSFRKF3PLn9efgivxCfgr5q3JJVZWoyi2_zD8HV-QX8iskr5lYrRDhh9jMeH4YXcE_JXEa7GkkuFlDcp6GbKJcq9R1J5G3G-RtNNcdI_M7DMzUcCaLDXsme5rtLRQrwjf08fkoVb2hLqRnFwyPmHLvjZOs1Iah2LCyKiOmWjE5qazrtv6RoQD1WkshIfZalvmD4IL8P3c-vMGgmyi_P5UxOtAXBzYbn9qOyo5_RivrQikiutjtqlTxvEHez4Rc8LQudsDqUBwqHf6WRfrMkbwujr6gruPcrcMlNt6pbkVLUPrUG9s4r6zfVS6LihAfMqvJi8xlkRGSI_kr1OQlDPuXZUgtMvmHzFqnRSb8H2QKjiTuoZewTr4sc15lquK_rq6mrTJ1cE1Z97Lvqp9RiTluNkrITCLhjP-wNfcc9eeltjzsfbpDp1patyN3jHFWuENnxjBL25AIx1jGciEcQkM35gxLEynfiAykHDXjoEnZjbeMTWBVTJT5xrpsrOIRaZmjQPrQoY3xUCZ2eySwqtiPJjdOLh6SQtNH0jOrpdxoamPJO9LJzDq6HS0QDpzx4AW_Tx0sfD9TGuahYIVjrHRr9EKpvlD6TioN_SWCx2IxeWGpNDSEKEO8DPFpHt2-zBxjMjxbfPXFzXgedMNZdjg4dUNIhOTPntCZ2WLQmiym-Lp0UOOItSd9T_hj1imOswepUw_lMXgHc9WY1IlYEvP9wlnm9llOcRqNI-cx6BRvhhysmXWLQePv2XnEBrstX8vL9i5NHFV49U4Oji6kcTba9y5d-zWssNCzKa79sJ7yNRR1ObVbYb4frCfS8MOZ_iMR5idFN1vfk4WZfQpNFC4J49k4D381Pw7HPTn4Fp_QQq2uYXBpPEevbEt2Mw7TPI5uuViEUKfCjQaDR69cuH-czSV4-C8"><img src="https://muskec06.github.io/tinyreel/media/edits/orbits-10s-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +9 −8 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lZbLbus2EIb3foqBvGlRgSCpq1No0UWXQRctuqelUcRaIg2Sso_79AUvUpKTFDhZBDGoT_OL_1zII_xhztLZJ3ATwqhXA1IpNHCdhUJnwehVDeHhn6sC4fxPacCgmOGKRuoBjHBSW_ipbXPgvMqhqCsQaoC6bWAQD_sraIXwuzBuggcKA9ICo2B_zkPgZ63VG53AkYNBnKEu6beipsArUlk4v3RHemacc7hq69B0jINdz91dm8EeDg6_OXDSzQgFp3lRQhZ3l4GV_2LHOdxRvkyuayiFUc5zd8QWcWwOV-Em0Atkz7ygwBoOvxUUCgoUmP9rPllMZAbWGX3B7sjPhagquMvBTR0jVZRQWmGKf_PxKx5DVRwqvsUv24-LifxCfPTxmzqGampo6i0-Lz8uJvIL8QVkzwVLVjD_g21mnD5dTfAPSfTS9DOCXRVwSnMfjdUpS-PYs3LYkJdZ33eGl-8Y0NeOEl5t7IKmX83DJyvgG30-nbloN-qGarXe8MDUe230vBEbg6F-eVMHpklMiaIYx61-uE9Am3LJOLA9l3X5yWIk_8-dV29Aqi7I77vyLcPbNjqw2XgcRqxH-pEWxvpUBLra7WpEddqQy4JQMpq31Q4kh0JTKf-YV_mJQvYcHX2Ctg3dnZqLbe_17cAGBKH6SZvOOmHcrnKLKoy9yiSTo8wtyjBOIfvb5-TJT5Qvy6CIMuWrTMpTlPHPvUxFIQvj5inMrK_KLEmmqb53NZmWZFrvmjD2aZ-IP6ISYjxMkOAFh4wS-maI7jHaj0MtbvZ9uMMoBkzTkVpCKKnsYdSz76WtSZglpCAls-DrudMLGLyicB1jGxo7xYMNYfUG3jaw3LjYLZ5jezjcKL4L-zoOEGmqXZVvXFHsoC_hAJ5IyzdS7N936PWqgl0e4pUFSighnJRx35cFc1_E_hwhpLZp9Ya5umF-QZH7omDeGBadiW-J3GeR1X699uvXdbb7BEpS8RwM42yRqqOkOByseIAPBNlfnx-sYp4hFVI6XXM4rw5Q9JM_Z6WzoO8KrqJHkoV4v1BS2L0Bc-hnbdE6kCqHF43bYS0V_LNaB6EqHvFfqLr3YUJ_gRMXtGDxhgoWrdxk81Rkfu74QsvhPsn0leGojl9tE-YmaRyiAicX_E7CF30O42rchAb06nJQiIPf_KKtA3fXbyv6_cvet7BDAyK5BtLGK8MkzIBmv5Zc13m2ebhzhGuM8JcDkA4mYcFpWPTNe_gf"><img src="https://muskec06.github.io/tinyreel/media/edits/orbits-10s-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +7 −7 | no answer |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 8 s), the Moon round the Earth.
+- reel 640x360 25.5s bg=#0b1222 poster=12 sub=words
+- fade title 0s..0.5s
+- follow mercury 1s..2.93s path=om repeat=13
+- follow venus 1s..5.93s path=ov repeat=5
+- follow earth 1s..9s path=oe repeat=3
+- follow moon 1s..1.6s path=om2 repeat=41
+- follow mars 1s..16.06s path=oa repeat=2
+- count yr 1s..25s 0.0..3.0
+- fade kme,nme 5.5s..6s
+- fade kve,nve,kea,nea 10s..10.5s
+- fade kma,nma 16s..16.5s
+- pulse glow 20s..25s period=1.5 min=0.3
++ # Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 10 s), the Moon round the Earth.
++ reel 640x360 31.875s bg=#0b1222 poster=15 sub=words
++ fade title 0s..0.625s
++ follow mercury 1.25s..3.6625s path=om repeat=13
++ follow venus 1.25s..7.4125s path=ov repeat=5
++ follow earth 1.25s..11.25s path=oe repeat=3
++ follow moon 1.25s..2s path=om2 repeat=41
++ follow mars 1.25s..20.075s path=oa repeat=2
++ count yr 1.25s..31.25s 0.0..3.0
++ fade kme,nme 6.875s..7.5s
++ fade kve,nve,kea,nea 12.5s..13.125s
++ fade kma,nma 20s..20.625s
++ pulse glow 25s..31.25s period=1.875 min=0.3
+
+GPT-6.2 Sol
+- # Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 8 s), the Moon round the Earth.
+- reel 640x360 25.5s bg=#0b1222 poster=12 sub=words
+- follow mercury 1s..2.93s path=om repeat=13
+- follow venus 1s..5.93s path=ov repeat=5
+- follow earth 1s..9s path=oe repeat=3
+- follow moon 1s..1.6s path=om2 repeat=41
+- follow mars 1s..16.06s path=oa repeat=2
+- count yr 1s..25s 0.0..3.0
++ reel 640x360 auto bg=#0b1222 poster=12 sub=words
++ part 31.5s orbits
++ # One Earth year is 10 s. Planet periods are proportional to 88, 225, 365, and 687 days.
++ follow mercury 1s..3.411s path=om repeat=13 ease=linear
++ follow venus 1s..7.164s path=ov repeat=5 ease=linear
++ follow earth 1s..11s path=oe repeat=3 ease=linear
++ follow moon 1s..1.75s path=om2 repeat=41 ease=linear
++ follow mars 1s..19.822s path=oa repeat=2 ease=linear
++ count yr 1s..31s 0.0..3.0 ease=linear
+
+Gemini 3.8 Flash
+- # Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 8 s), the Moon round the Earth.
+- follow mercury 1s..2.93s path=om repeat=13
+- follow venus 1s..5.93s path=ov repeat=5
+- follow earth 1s..9s path=oe repeat=3
+- follow moon 1s..1.6s path=om2 repeat=41
+- follow mars 1s..16.06s path=oa repeat=2
+- count yr 1s..25s 0.0..3.0
++ # Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 10 s), the Moon round the Earth.
++ follow mercury 1s..3.41s path=om repeat=11
++ follow venus 1s..7.16s path=ov repeat=4
++ follow earth 1s..11s path=oe repeat=2
++ follow moon 1s..1.75s path=om2 repeat=33
++ follow mars 1s..19.82s path=oa repeat=1
++ count yr 1s..25s 0.0..2.4
+```
+
+</details>
+
+### seasons-march
+
+> Add a stop at March: the Earth pauses a quarter of the way round, with a label March there.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXLruQ0EN3nK0q5QiyILNtxutODIoQEC5CGDSPN2p1Ubsy47cblpm_4Kr6BL0N2HsO9lxlAWURyzjlVrsfJA7ybEAg1eUdvIE4I3-sQpy8J9JMhsKgd5WPSF4S7nkFbCzPq8DUYBz_eHObPzoc4bXB_12HIxz_fXJVw32GPlzMG0Hc9sxw0xwFD0FtPSDHLaXfTYa6APAyGonY9JojzMcuFnCgrAqKFg-JP9YGDPBKcH7sHfhZSSrh6ihg6cQS6nbu7DwMVRcSnCNFEi1BLXtUKyvfTDHS7XDCkCHcdLiWQ-R07KeGO5nGK3ZFzGI213QO2iOOxuOo4gQ9nE6F8q5oGRMvhW9E2cJDA89P-0-EKLYFi8B-we5DnWjcN3M0Qp06wZgnjvEMYNE2dqg5Fb0JvER6tv4M88SrJ1ltC49gLNYC_dpzJZsPSze1Q-Ry6lGDAPiVTyUML5daU9d5izeKhbwcx4EL45eagXfGp2Z_DOtQhq58UlGtX3wDqYOetsxtd7bkN4nAorHEIQc8C5HHJXvBTfm8FW4BrweRSpKZqdqaEWixMVYv_xFxLhnkMU9a5aFtiCnU9jot83gSl6kryFtThWIlG7vLLZOzyxnVZcWHir6DqphJHAeqYIpx2nhjU2OrXvKWSoI6iEqqG8qetZJ-cyhfcaGwEdZKVFBxKWf_5x6ZQr7TTeK77Ns_OR24x6gHXFeHEGGcNLWe5rQ1riLEDFZPZjgSn4nqztBZIcKaIMSGZIrhiMH7oBFyM6zirN3UbdxxnJypGb9N4L00QIgcRDasJ0qp1y6pF3zX8i0UiD4lYYc2azjI54oWcFMSYrFnzd7FdRUL-xJhUVBSkZ0g3XmzB0OYMyRa-gbfazXBFf7XJ7Iz78NEodwMLEP1meazMgl_xdJHyBwej7mMFJr6wu2erkX0yCVzMMFgEPy6misHB3biI4bnsu90Pk2oipvL-Pw9_lWha8epfDZ08mEhg0zjCqK0loIh4tTNoN8CgZwIdEKx3j69CbK7zOkz6N1RZYU92CaFDML8hgY6ggax2kZXFXw"><img src="https://muskec06.github.io/tinyreel/media/edits/seasons-march-before.jpg" width="200" alt="seasons-march: before"></a><br>[`seasons.reel`](../evals/edit-bases/seasons.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXNjuQ0EL7nKUoZIQ5Elu043elFEUKCA0jDhZX27E4qE7Nuu3G56WmeimfgyZDtpHdnZ1eA-hB1-avvK9efH-DtgkCoyTt6A3FB-FGHuHxNoJ8NgUXtKJtJnxCu-gbaWrihDt-CcfDzxWE-dj7EZYP7qw5TNv96cU3C_YAjno4YQF_1jWXRrAOGYLSekGKm0-6iw60B8jAZitqNmCDOx0wXcqCsCogWdoo_tzsOck9wfBoe-FFIKeHsKWIYxB7ochyuPkxUVRGfI0QTLUIredMqqN8tN6DL6YQhKVx1ONVA5k8cpIQrmqclDnvOYTbWDg_YI8776qzjAj4cTYT6UXUdiJ7D96LvYCeB51__OeMKrYFi8O9xeJDHVncdXM0Ul0Gwrsg47xAmTcugml01mjBahCfrryAPvEm07RbQPI9CTeDPA2ey27B0cXeofAktKZhwTME0ctdDvRVlvbdYo3gY-0lMWBx-uzjoV3wq9hewq_5Jh3GZfAS5540QPagX-Svh9oU5YwuQc6gf09_Ps4N24-LDcDLTZNe4HOqQb3JQUK8d9AZQB3vbumgjU_c8TGK3q6xxCEHfRNHuOQh-yN-tOAW4FkeWgnRNd_eU0IriqVrxnzzX9GBu-RR1LtAWmELdznOhz1OnVNtI3oPa7RvRyTv9msWN3rghMxZP_B1U2zViL0Dtk8Lh7icmNff6tV_JJKi9aIRqof5lS9kXJ-AT32hsBHWQjRQcatn-_dfG0K5uh_nYjn0u_AffatYTruPIiTHOOiq2XNaOdcTYjqrFbCbBqTpfLK0JEpwpYkxIpgjOGIyfBgEn4wbO2o3dxjuOswNVs7dplEoRhMgioiVIQz2UoY5-kN1XhaD0p2gziin6yJo6_OODF8RZsGOviDu-EufeE12BdestS0OKT8ikIMZky7qPye4sEvIRY1JRVZG-QUpk2WyGtuWWNtt38KjdDc7ozzbta-Pef9j19x0cIPpta7M6E37D00XqnxzMeowNmPjJxn4xcXnVJ4IyqeDn8i5gcHA1LmJ4Sfv2vtITa3JMVft_z9CrQNOWav71TSIPJhLY1OUwa2sJKCKe7Q20m2DSNwIdEKx3T68ktsX5WiY9b01muAdbJHQI5g8k0BE0kNUusrr6Bw"><img src="https://muskec06.github.io/tinyreel/media/edits/seasons-march-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +6 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nZbNbuM2EMfvfoqBcuihCkFSn15AKAq0hy6QXlqgZ1oaRdqlSJek13Gfqs_QJytISoqd9SbOIgfH9Mx_qJnfzMggSihz-pSVFMTBadg9Nnd0xzjnsNfWoWk4B3vYNUdtOru5g1-FccMPFsTTaEGiUBbcgGDFhHAUJxBSwgmFIfDngKDNbnQwWrDtgJNwY0s2Dp8cuNFJhIzTNMsh-Ws4gT1MExpvexRmSsCO_6APfsTxcXBNRSkI1Q7aNNPYdRKhH6Vs7rBG7KvNXrhhjpY85EUBrKbwM6sLKDnQ8FdfO5xNE7DO6M_Y3PFdJooCjmPnhoaRIoZRWiF0wg5NnpabdjStRHiU-gh8S1Mvm9H5Qn3fsrwDvW8o4cViaw9qNeWXpjEhHbb-Mikva0h-wRanHZo5C6y4-uht3bEOo_ung4J69v54UHiT52YvjAPGSW6hG60Tqp3lFAoTrrPNIWmltmjdB0Bh5Ak-CnUQ5rREyK9G6PuOlWum0ENz32F7b50P6ZVDJvLZPEeR9f1GjgoDWee2eZZyWkNeVikr-FqoWPi5UBxG1byIEtXw73OtrEhZxSCvfPztqsW6vK_Fa1oxK-dSFUtZnkHy-5KIC1TP4bym14sOY5ZLwi0hJansxooTUFLY2BC-a2JP-Ib4CR6EOsEe9V4iuGFUn0PjhX70tqFKBpwOx38cFEmC4I-UZBaS3xT0onUpxH6cawqjuqxq6k-8wFxN3YPSxg1oFBxH5dCQZOamtDAJ0w6x95y-D9--2X68osBYnZw11Jx-_39M8CRMmAmMFpA8eLlnji_IveBqmll9nahg9U6WJmFWioL_O_nx_jM5wf17mFk13ChdlNnylDMKCc_--3dRymb3bb_L2vrSfX-Q9iwLlOSWkND1ezSj7hoG06gaSrLI5RopWlKytZteSz_unjPOLCGZR8uXv1nLj8JiMyp9mBkPJSVZMK7sZtJfXp5Bb_TU0LSe-fe0-t1hUFitPKyeR3-nD8_E37KBFlC3hFs_IHEl1X-B5GFG8uqeeItTr3EbqwEgI07Mt0CAlNFt-FzwicNyxSfsmSItLin38YIAq1-hPFgVdcryEnjN0y19E_JPB7VCHt39Q23juuLVm5B7_xny4F6Xac3ex_gqEcgLmaVVyvL6Nsa9-wJb8KaB2twCI4Reorv8zEj5jG7g4SW5oWTejBAeZzPztPpJ6jdsGqgLw3GhUB-F6Zbxm4LVMDoL0j889EJKC9Yh7uUJhOqgEycLwiBIrR5XWOuwjOf9vwLr3w6Sh9ffYK7zutDHIWORvjxj76fPX6C-YWlDFSfs9uZlfb6moYzzldGb9_PZZgZGv28nn7EXZPg75qt3vwDMK3wFmD-8whf_Bl_L-9_XjImjOKUBn3XmRb6EMeMXtCAcCLBSKEeSzf8"><img src="https://muskec06.github.io/tinyreel/media/edits/seasons-march-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +48 −24 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXNjuQ0EL7nKUoZrTgQWbbjdKcXRQgJDiAtF1baszupTMy67cblpic8Fc_AkyE7P8vMwALqQ0vO91Mulz8_wPsJgVCTd_QW4oTwnQ5x-oJAPxkCi9pRXiZ9QbjrGbS1MKMOX4Fx8MPNYf7sfIjTBvd3HYa8_NPNVQn3LfZ4OWMAfdczy6bZBwxBbz0hxSyn3U2HuQLyMBiK2vWYIM7HLBdyoawIiBYOij_VBw7ySHB-7B74WUgp4eopYujEEeh27u4-DFQUEZ8iRBMtQi15VSsoP0wz0O1ywZAc7jpcSiDzG3ZSwh3N4xS7I-cwGmu7B2wRx2Nx1XECH84mQvlONQ2IlsM3om3gIIHnX_t3iyu0BIrBf8TuQZ5r3TRwN0OcOsGaxcZ5hzBomjpVHYrehN4iPFp_B3niVZKtt4LGsRdqAH_tOJPNhqWb26HyOXRpwYB9KqaShxbK7VDWfYu1ioe-HcSAC-Hnm4N2xafD_hz2ogPII6-OHMp3OvTT58AOdcilnBSU6wi8BdTBztsYbHS1b2QQh0NhjUMIehbZLG1V8FP-37q7ANfuyqWjTdXsTAm1WJiqFv-JufYX88ymqnOHt8IU6nocF_l8bZSqK8lbUIdjJRq5yy9jtMsb12XFhYm_gKqbShwFqGNyOO08Maix1a95SydBHUUlVA3lj1vL_nGEX3CjsRHUSVZScChl_cfvm0K90k7jue7bPGifuMWoB1zvEyfGOGtoWcvH2rCGGDtQMZltSXAqrjdLa4MEZ4oYE5IpgisG44dOwMW4jrN6U7dxx3F2omL0Nt2F5RCEyCZCspYg3ctuuZfRd7J58wJbszZhG1a_xDb8zWKXB0o0C6xZS1-mTLywloIYkzVr_iq2q0jInxiTioqC9AypO0veGNoiJ-XN1_BOuxmu6K82pahxHz8l8J6MAaLfspSVWfBLnjZSfu9g1H2swMQXOfrsGuUATgIXMwwWwY9LWmNwcDcuYngu-34P2qSaiOko_t_j8KrQlB3Vv74U5MFEAptGF0ZtLQFFxKudQbsBBj0T6IBgvXt8ZbHF2Wub9OhUWWEvdrHQIZhfkUBH0EBWu8jK4k8"><img src="https://muskec06.github.io/tinyreel/media/edits/seasons-march-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +3 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=lVXLjuw0EN3nK0oZIRZEVuw43emLIoQEC5CGDVe6a3dSmZjrthuXm57wVXwDX4ZsJ4GZubzUi6idOueU63HyAO9nBEJFztI7CDPCt8qH-XMC9awJDCpL6ZjUBeGuFlDGwILKfwnawvc3i-m1dT7MW7i7Kz-m4x9vtopx3-CAlzN6UHe1sCSadEATDMYRUkh0yt6UXyogB6OmoOyAMcS6kOh8SpQVHtHAQdbPzaEGcSQ4P_UP9ZkLIeDqKKDv-RHodu7vzo9UFAGfAwQdDEIj6qqRUH6YF6Db5YI-KtyVv5RA-lfshYA76qc59Me6hkkb0z9ghzgdi6sKMzh_1gHKR9m2wLsavuZdCwcBdfp1nzpcQ0ug4N1H7B_EuVFtC3c9hrnnrM0y1lmEUdHcy-pQDNoPBuHJuDuIU11F2mZLaJoGLkdw175mot1i6Wb3UPEyNJdgxCEmU4lDB-XWlPXefM3iYehGPmIG_HSz0K3xsdn_FGtR-cR-klCuXX0HqLxZts5ucLnnNvLDoTDaIni1cBDHnD2vT-m5FSwHrgUTuUht1e5IAQ3PSNnw_4RcS4ZpDGPWqWhbYhJVM02ZPm2ClE0l6g7k4VjxVuz0eTJ2em37xJiR-DPIpq34kYM8RoXTjuOjnDr1FpcrCfLIKy4bKH_YSva3U_kKG7QJIE-iEryGUjS__7YxNCvsNJ2boUuz8wp7UX6YUw86AeVj_PfphoOyw-x8f9HjaDBRFcWkRlyXrCbGatZSPkuD0bKWGDtQMevtiNdUXG-G1hLzmklijAsmCa7otRt7Dhdt-5o1G7sJe1zNTlRMzsQFyW3kPInwhiCuap9XNbhetJ8BKsJeW3cLmStflgvWJQgTr8mSSMvekLX1C7J0n5VMJpbInqaZt5miXW-dR5y_EhKcGBMNa_8qtLMISK8YE5KKgtQCsbDZvzRtFhb96yt4VHaBK7qria6s7cc_HX13Wg_Bbd7MykT4RR0vWX5nYVJDqECHV778YoeToUeCrflTdn_0Fu7aBvQvad_vxh1ZIzB28f99bN4kGr2o-tcvDznQgcDEvYFJGUNAAfFqFlB2hFEtBMojGGef3khs9vhWJn7EqsSwJ5sllPf6FyRQARSQUTawsvgD"><img src="https://muskec06.github.io/tinyreel/media/edits/seasons-march-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +5 −1 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- follow earth 11.5s..15.3s path=orbit to=50%
++ circle marchdot 270,118 4 fill=#e8eef7 op=0.8
++ text march 270,100 "March" size=15 fill=#c8d1de anchor=middle
++ follow earth 11.5s..13s path=orbit to=25%
++ fade march 13s..13.4s
++ fade marchdot 13s..13.4s
++ follow earth 14s..15.3s path=orbit to=50%
+
+GPT-6.2 Sol
+- # The seasons: the Earth's axis leans the same way all year; in June the north leans toward the Sun, in December away. The Earth is closest in January, so distance is not the reason.
+- reel 640x360 27s bg=#0b1222 poster=17 sub=words
+- text title 320,34 "Why summer is warm" size=22 weight=700 fill=#e8eef7
+- text dec 455,268 "December" size=15 fill=#c8d1de
+- text jun 85,268 "June" size=15 fill=#c8d1de
+- text near 455,94 "closest: early January" size=14 fill=#ffd166
+- circle earth 455,180 24 fill=#4ea3ff
+- line axis 443,208 467,152 stroke=#e8eef7 width=2 in=earth
+- line eq 435,171 475,189 stroke=#1d4f8a width=2 in=earth
+- text n 471,143 "N" size=12 weight=700 fill=#e8eef7 in=earth
+- text tilt 492,210 "23°" size=13 fill=#9fb3c8 op=0 in=earth
+- fade title 0s..0.5s
+- fade near 5.5s..6s
+- hide near 10s
+- pulse axis 10.4s..12.4s period=1 min=0.3
+- fade tilt 10.4s..10.9s
+- follow earth 11.5s..15.3s path=orbit to=50%
+- fade ray1 15s..15.5s
+- hide ray1 21s
+- follow earth 21s..23.5s path=orbit
+- fade ray2 23.5s..24s
+- say +0.3s "The reason is the tilt: the Earth's axis leans the same way all year."
+- say +0.3s "In June, the north leans toward the Sun, so its light falls steeply and days are long."
+- say +0.3s "In December, the north leans away, and the same light arrives at a slant."
++ reel 640x360 auto bg=#0b1222 poster=22 sub=words
++ # Earth's axis leans the same way all year. The orbit is schematic.
++ text title 320,34 "Why summer is warm" size=22 weight=700 anchor=middle fill=#e8eef7
++ text dec 455,268 "December" size=15 anchor=middle fill=#c8d1de
++ text jun 85,268 "June" size=15 anchor=middle fill=#c8d1de
++ part 12.4s distance
++ text near 455,94 "closest: early January" size=14 anchor=middle fill=#ffd166
++ circle earth-dec-start 455,180 24 fill=#4ea3ff
++ line axis-dec-start 443,208 467,152 stroke=#e8eef7 width=2 in=earth-dec-start
++ line eq-dec-start 435,171 475,189 stroke=#1d4f8a width=2 in=earth-dec-start
++ text n-dec-start 471,143 "N" size=12 weight=700 fill=#e8eef7 in=earth-dec-start
++ fade near 6.2s..6.7s
++ part 6s march
++ path to-march "M455 180 A185 62 0 0 0 270 118" fill=none stroke=none
++ text mar 320,105 "March" size=15 fill=#c8d1de
++ circle earth-mar 455,180 24 fill=#4ea3ff
++ line axis-mar 443,208 467,152 stroke=#e8eef7 width=2 in=earth-mar
++ line eq-mar 435,171 475,189 stroke=#1d4f8a width=2 in=earth-mar
++ text n-mar 471,143 "N" size=12 weight=700 fill=#e8eef7 in=earth-mar
++ text tilt-mar 492,210 "23°" size=13 fill=#9fb3c8 in=earth-mar
++ pulse axis-mar 0.4s..2.4s period=1 min=0.3
++ fade tilt-mar 0.4s..0.9s
++ follow earth-mar 1s..3.3s path=to-march ease=inout
++ fade mar 3.3s..3.7s
++ move mar 3.3s..3.7s from=0,8
++ say 0.3s "The reason is the tilt: the Earth's axis leans the same way all year."
++ part 9.2s june
++ path to-june "M270 118 A185 62 0 0 0 85 180" fill=none stroke=none
++ text mar-jun 320,105 "March" size=15 fill=#c8d1de
++ circle earth-jun 270,118 24 fill=#4ea3ff
++ line axis-jun 258,146 282,90 stroke=#e8eef7 width=2 in=earth-jun
++ line eq-jun 250,109 290,127 stroke=#1d4f8a width=2 in=earth-jun
++ text n-jun 286,81 "N" size=12 weight=700 fill=#e8eef7 in=earth-jun
++ text tilt-jun 307,148 "23°" size=13 fill=#9fb3c8 in=earth-jun
++ fade mar-jun 0s..0.4s 1..0
++ follow earth-jun 0s..1.6s path=to-june ease=inout
++ fade ray1 1.6s..2s
++ say 1.7s "In June, the north leans toward the Sun, so its light falls steeply and days are long."
++ part 8.4s december
++ path to-dec "M85 180 A185 62 0 0 0 455 180" fill=none stroke=none
++ circle earth-dec 85,180 24 fill=#4ea3ff
++ line axis-dec 73,208 97,152 stroke=#e8eef7 width=2 in=earth-dec
++ line eq-dec 65,171 105,189 stroke=#1d4f8a width=2 in=earth-dec
++ text n-dec 101,143 "N" size=12 weight=700 fill=#e8eef7 in=earth-dec
++ text tilt-dec 122,210 "23°" size=13 fill=#9fb3c8 in=earth-dec
++ follow earth-dec 0s..1.6s path=to-dec ease=inout
++ fade ray2 1.6s..2s
++ say 1.7s "In December, the north leans away, and the same light arrives at a slant."
+
+Gemini 3.8 Flash
+- follow earth 11.5s..15.3s path=orbit to=50%
++ text mar 270,70 "March" size=15 fill=#c8d1de
++ follow earth 11.5s..12.8s path=orbit to=25%
++ follow earth 13.8s..15.3s path=orbit to=50%
+
+Qwen 3.8 Flash
+- follow earth 11.5s..15.3s path=orbit to=50%
++ text march 270,82 "March" size=15 fill=#c8d1de anchor=middle op=0
++ follow earth 11.5s..13s path=orbit to=25% ease=inout
++ fade march 12.8s..13.2s
++ follow earth 14s..15.3s path=orbit to=50% ease=inout
++ hide march 14.2s
+```
+
+</details>
+
+### tides-three-days
+
+> Show three days instead of two.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=vVXLjus2DN37K4hk0UU1giW_kim8uIsuurhFgc4PMDYdC-NYhqhM7vTrC8l2Xne6LQwvJJGH5OFrC2-mJX4FJhqhc_YEeLAfBL4n-NM638NfdiARz9-tHYG9I9_0xPHKNoQjmNFb8BcLh_NwJP4tPv2OQduf3RhEnT0fezhY3wN9kPuEFj8FsAWEHt3Bnh30yBGkN8cecGzjYbAX8MFFmTiiAco8_ZGVKeg9w-FYb9OD0lrDZNmTq9Ue-HyoL9a1nCSefnjwxg8EmU5FlsPm7WJnOMDgwQbY_EO11nAhc-x9XaUpdGYY6i3tiLoqmdD3YN3BeNh8z_aZVKB1KXfwTVUVhD-NX1YUsoSqlHoTKLLvVG_1IcOigItpfV8rWczIox0JWuS-zkU54zt79hTxK1D79Cfsai8VKKVlfgWPKFe8hIbBTLzmQ-tUBJwqF4Ve4lFd0eEuaYxrBgKKyVnl8nwR0l3VFrgKNThdRZR-4AXsVKdyB2asI9SqsuZSl3lUW2Ledl2ryvLKzJK1GzPPOKdQatm-mm1nC0qza1VLiWnsCKggU1qoPAV0zl5eXEjgnM88vVqaDS8qeg7nKxVdfq2Sgcr_Q0Xlzyqx4KbzMMx20h1s1r75hePDa1QZjzASOgEXwnfo0G2uiPd0XUl9h7zQQuflE59rhbcEeVkKXSjYLBl4ndsovK3g5WMGcWx662r26HySdNjS0ispS5nKguc7VAK1wEzEuHJZspSFVJz05qdXlXIynYdrHapUapZSaakZJnLGtrWCkxnrVJYJT2ZcClEVsmAptZIFw0vob0cToa_17ET_LmKUqoj2VRkciF0-R68qmZYs1E6WioVOpapYaCUrzUJnUu9Y6Fzucha6lNmev6JJXK_WmSP-X6FN0tkhHGLxr5RUgZIwJeo4JWbWFnrvRV50CdaZoxnrpWeThPETQiZh89YTMCE4w2H2jS10OAxh3pqG5lko5pm7znkzD3hHyHaUm4j1ayozhs0fc5Fz6PaW2IMdoyyHVNjufvr36KHDhhiMnw0MhDeNDl3UesT_297tltu-edoyAsII9PaC7s7tYCLc4wU_531m_CP6N35eT-JuCU3ITI8L6_W2lZbV8bybbivt0dTb6tXJfhCHoBEG431YqGyBsOlvuNDYUwAfTpY94Ah98GdATy7wOBPW4iccqLMuUPYv"><img src="https://muskec06.github.io/tinyreel/media/edits/tides-three-days-before.jpg" width="200" alt="tides-three-days: before"></a><br>[`tides.reel`](../evals/edit-bases/tides.reel) | does not compile | <a href="https://muskec06.github.io/tinyreel/playground/#z=rZdNb-M2EIbv_hUD59CLlhCH-rAX0CFBW7RAFz10L-2NliiLWFkUSLra9NcXJGVbtuzEyQZBgIScD5LzzkNRC9FClsTfWRYD31sFm23xEG8oIkKvjBW6wATMflMMSldmYcV3C1baVgDDOGIJLL8OCqyshAEOFX9egpH_iQIRBiG3jS3yOIZatm3xIFZC1DnwrmyULnayqlqx6LltQOmNtLD8wtaMUEDMyAoeaZ6D-439D0tTkkGeEVyCsVp9E8UDbhhPUxhkZZuCkjTk6VQnoOKmKZIoWyx6ri1QRlID_b5tF6JtZW8EqFLwLgbEOKLrGPIkSnFcKK3Tmq8WpdRlK0BwbZuTYZKMVljnVcoPViXvTzYUz7es-iImx4AN1xu11zFglnjzceEPdV3RLDtub6zDcXsH_51SXQxsnYdcbPQuVxWtxEKWqgNOgVGMaBID11oNn7SrRShNEh8zhISjC4blX3PB7LoLA5rccKHJpYvXjivBH3wj2pAsXsHyayPgi1LdT6FAn71ftxUaOsF1BIPg34SGmuvlMfTZeZ0LquaVAE4jjhFn0SlfStaGkIwwszD8GWInCJ_bCA5aGifgroKat60BO8hSBEFDI7SI_JwdVwrS-L-14EZ1ZOkDZoQaWP4etmhckSthLKjOmxpZCVA1_OLEBLbhFmpeCgPShtit4CfrmmvvQZajfnO32s2-3QpzLuCnewX8dIeAn94m4KcfEfDTTQF7nYS9XioloIa34_RBD9kYYFWVZV1f08M0XGwIiUliFv2-PR2jGyEESWKgF1qqqqCwk10Rk2zUS2Jg-Zfy9fE-bpvClo0rYmcV2EGNeSJwCLJq4HoiGldlN84H_gy1VjuQ9ljgjGBqnNw-qW6EolZ7K6inYg7uoC6JuEaSAk3jCRI9-44UPJcKvVcq9A6p0FekArIrQrAL0dC3imYeycmHviyfij9TSFKMXKjlz49_A4U_fwV2IsjsdjoXj7Fc20PCb-IQLckulh3SNXLbUEiyLMKUwvK3sNXPftxfjpdKPb8KQzIfqVXDtUCtGu6OY3rZHQoZe-Q5aX1iOQOl5VZ2xaF0ghtRtNJhNniNOpl40RedatW6lYWCnLycfItRvlPzxkHQ7zA24Z9wcJSkGaZmYRo1hPnDyMmDEXo0CV7jyCROQrJVfhbnOOI7mBlYPpoDg_e6M5Fvz1Ga0HPjrgHbaLXfNrBRthk7-rPv7mM5w1Xhhg6FMVc62Q5q0snoO_nYsrNuzteEAqVIklvdHD6VXIlcLFyjc8gZSeAxTyBFXy0XiyY5WQPGGckup6Ze_yxvMwDvYADeywC8YAACZkjWEV3FhL6ZAzjlAAYMRuFMb7EAz1mAP8YCfJUF-FEswA9jAb6LBfguFuBVFuBVFuAZC3DGApyxAGcswBkLcMYCvMKCw5cn7NS_rqdb1W1BWhPeIxEYNbJitzfWAwM4tNK650_tJoQGq6Dktmxg319DQKPF9DpnDgKnTp8_cnL3yFmR7HUGuFC4yjxP8kmjYxYYkDKSAiJO8DBOTb1eYgC7gwHsXgawCwYwwHTtGjePSf5mBrApA1iAZxSO9BYD2DkD2I8xgL3KAPZRDGAfxgD2LgawdzGAXWUAu8oAdsYANmMAmzGAzRjAZgxgMwawGwzoubVCd6BFL7g1EWz2dnrZl2ongLc7ZSzwDhr3rdBy67q_4eHF5h6KG1Er7d5s_wM"><img src="https://muskec06.github.io/tinyreel/media/edits/tides-three-days-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>not landed · +88 −26 · 3 warnings | <a href="https://muskec06.github.io/tinyreel/playground/#z=1VXLjus2DN37K4hk0UU1gh5-JFN4cRdddHGLAp0fUGw6FsaxDFGZ3OnXF5LtvO70A4ogC0vkIXko8mzhzbZIr0CII3TencAc3AdC6BH-dD708JcbkKXv786NQMFjaHqkdOQaNCPYMTgIFweH83BE-i1d_W6idzj7MZp6dz72cHChB_xA_wmt-WRADgz0xh_c2UNvKIH09tiDGdv0MbgLhJgizzziAGUufuhSgC4IDsd6Kw5SKQWTo4C-lnug86G-ON9SlgX8ESDYMCBoJZjOYfN2cTMcmJjBBsj-g7VScEF77ENdCQGdHYZ6izvErsomE3pw_mADbL7rveYSlCr5Dr7JqoL4F-mni4KXUJVcbSJF7h3rrTpoUxRwsW3oa8mLGXl0I0JrqK9zVs743p0DJvwK5F78jF3xEqSUPL-CJ5QrXobDYCda-6GUYBGnylmhlnpkV3RmlzXWNwMCpuasdnm-GKmuaguzGjVmuppI9cALuKkWfAd2rBPU6rL2UpV5cltq3nZdK8vyyszStRszzzin-NT0vppj6wWl2bWyxcw2bgQjQUvFZC7AeO8uLz42cO5nLq6R5sCLi5rL-cpFlV-7aJD5f7jI_NklPbjpPAxzHLGDzTo3v1C6eE0u4xFGNJ7BBc07dMZvroj3dF1JfYe8UEzl5ROf6wtvEfKyZKqQsFk68DqPUbxbwcvHDpqx6Z2vKRgfsqwzLS6zIohzwQuaz4xkRjGjWaor5yVxXnBJWW9_upWCsuk8XN-hFFwR51JxRTCht66tJZzsWAteZjTZcXmIsuAFca4kLwhe4nx7nNCEWs9J9O8sVSmLFF-WMYE05XP1suKiJCZ3vJTElOCyIqYkrxQxpbnaEVM53-XEVMn1npiq-L4gpva8EMS0TO5a8VLRVxSy69G6j9j_1WiTdW6IH2nEFuK1jsTHXVSnXTT3ZmnivcmL3oPz9mjHetkMWUbmE-J7gc1bj0BowFuKG3ZsoTPDELe6bXDeuGze7Kua2FlGPBpyI98krF8F1wSbP-ZRorhTWqQAbky2FBvuunuN6U2AzjRIYMMcYEBz8-iMT16P-H-7OwW7qdqTljGIiza4i_F3accQ8dxczOesmjY8on-jZxFkd1I3GSJ8lMXXm_YtAvWsgDfhfAz1tmZ1ch9IsWgDgw0hyjY5QNP0N1xo3CmCDydHAcwIfcxnMAF95HEmrDWfcMDO-UjZvw"><img src="https://muskec06.github.io/tinyreel/media/edits/tides-three-days-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +6 −6 | no answer |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides.
+- reel 640x360 29s bg=#0b1222 poster=19 sub=words
+- spin earth 15.5s..21.5s -360 repeat=2
+- words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.84s,26.39s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+- follow moon 15.5s..27.5s path=route
+- spin ocean 15.5s..27.5s -26 origin=220,190
++ # Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides. Over three days the pattern repeats.
++ reel 640x360 36s bg=#0b1222 poster=19 sub=words
++ spin earth 15.5s..24.5s -360 repeat=3
++ words tide 17.06s,18.61s,20.16s,21.71s,23.26s,24.81s,26.36s,27.91s,29.46s,31.01s,32.56s,34.11s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
++ follow moon 15.5s..33.5s path=route
++ spin ocean 15.5s..33.5s -39 origin=220,190
++ say +0.3s "Over three days, the same pattern repeats, and the highs drift later each time."
+
+GPT-6.2 Sol
+- # Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides.
+- reel 640x360 29s bg=#0b1222 poster=19 sub=words
+- text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7
+- path route "M397 190 A177 177 0 0 0 379.1 112.4" stroke=none fill=none
+- ellipse ocean 220,190 74,52 fill=#1f5fa8
+- circle earth 220,190 44 fill=#2f7d5a
+- circle cap 220,190 12 fill=#e8eef7 op=0.8 in=earth
+- circle harbour 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth
+- circle moon 397,190 13 fill=#c8d1de
+- text pull 220,108 "the Moon's pull: strong near, weak far" size=14 fill=#ffd166
+- circle hk 452,246 5 fill=#ffd166
+- text tide 466,251 "harbour: high tide" size=16 fill=#e8eef7 anchor=start
+- fade title 0s..0.5s
+- fade a1,a2,a3,pull 4.6s..5.1s
+- hide a1,a2,a3,pull 10s
+- pulse ocean 10.2s..12.2s period=1 min=0.6
+- spin earth 15.5s..21.5s -360 repeat=2
+- fade hk,tide 15.6s..16.1s
+- words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.84s,26.39s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+- follow moon 15.5s..27.5s path=route
+- spin ocean 15.5s..27.5s -26 origin=220,190
+- say 0.5s "The sea rises and falls twice a day, and the Moon is the reason."
+- say +0.3s "It pulls hardest on the side of the Earth that faces it, and least on the far side."
+- say +0.3s "So the ocean stretches into two bulges, one toward the Moon and one away from it."
+- say +0.3s "As the Earth turns, a harbour passes through both: two high tides and two low tides every day."
+- say +0.3s "The Moon moves on a little, so each high tide comes almost an hour later than the day before."
++ reel 640x360 auto bg=#0b1222 poster=24 sub=words
++ text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7 anchor=middle
++ part 13.5s pull
++ ellipse ocean0 220,190 74,52 fill=#1f5fa8
++ circle earth0 220,190 44 fill=#2f7d5a
++ circle cap0 220,190 12 fill=#e8eef7 op=0.8
++ circle harbour0 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5
++ circle moon0 397,190 13 fill=#c8d1de
++ text pullLabel 220,108 "The Moon's pull: stronger near, weaker far" size=14 fill=#ffd166 anchor=middle
++ fade a1,a2,a3,pullLabel 5.9s..6.3s
++ say 0.5s "The sea rises and falls twice a day here, and the Moon is the reason."
++ say 6.1s "It pulls hardest on the side of Earth that faces it, and least on the far side."
++ part 7.5s bulges
++ ellipse oceanB 220,190 74,52 fill=#1f5fa8
++ circle earthB 220,190 44 fill=#2f7d5a
++ circle capB 220,190 12 fill=#e8eef7 op=0.8
++ circle harbourB 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5
++ circle moonB 397,190 13 fill=#c8d1de
++ text bulgesLabel 220,108 "Two tidal bulges" size=16 fill=#8dccff anchor=middle
++ fade bulgesLabel 0s..0.4s
++ pulse oceanB 0.4s..2.4s period=1 min=0.6
++ say 0.4s "So the ocean stretches into two bulges, one toward the Moon and one away from it."
++ part 6.25s day-one
++ path route1 "M397 190 A177 177 0 0 0 392.5 150.2" stroke=none fill=none
++ ellipse ocean1 220,190 74,52 fill=#1f5fa8
++ circle earth1 220,190 44 fill=#2f7d5a
++ circle cap1 220,190 12 fill=#e8eef7 op=0.8 in=earth1
++ circle harbour1 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth1
++ circle moon1 397,190 13 fill=#c8d1de
++ text day1 452,222 "DAY 1 OF 3" size=14 weight=700 fill=#8dccff anchor=start
++ circle key1 452,246 5 fill=#ffd166
++ text high1 466,251 "Harbour: high tide" size=16 fill=#e8eef7 anchor=start
++ text low1 466,251 "Harbour: low tide" size=16 fill=#e8eef7 anchor=start
++ spin earth1 0s..6.25s -373 origin=220,190 ease=linear
++ spin ocean1 0s..6.25s -13 origin=220,190 ease=linear
++ follow moon1 0s..6.25s path=route1 ease=linear
++ hide low1 0s
++ hide high1 1.5625s
++ show low1 1.5625s
++ hide low1 3.125s
++ show high1 3.125s
++ hide high1 4.6875s
++ show low1 4.6875s
++ say 0.3s "As Earth turns, the harbour passes through both bulges: two high tides and two low tides."
++ part 6.25s day-two
++ path route2 "M392.5 150.2 A177 177 0 0 0 379.1 112.4" stroke=none fill=none
++ path ocean2 "M292.1 173.4 A74 52 -13 0 0 147.9 206.6 A74 52 -13 0 0 292.1 173.4 Z" fill=#1f5fa8
++ circle earth2 220,190 44 fill=#2f7d5a
++ circle cap2 220,190 12 fill=#e8eef7 op=0.8 in=earth2
++ circle harbour2 262.9,180.1 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth2
++ circle moon2 392.5,150.2 13 fill=#c8d1de
++ text day2 452,222 "DAY 2 OF 3" size=14 weight=700 fill=#8dccff anchor=start
++ circle key2 452,246 5 fill=#ffd166
++ text high2 466,251 "Harbour: high tide" size=16 fill=#e8eef7 anchor=start
++ text low2 466,251 "Harbour: low tide" size=16 fill=#e8eef7 anchor=start
++ spin earth2 0s..6.25s -373 origin=220,190 ease=linear
++ spin ocean2 0s..6.25s -13 origin=220,190 ease=linear
++ follow moon2 0s..6.25s path=route2 ease=linear
++ hide low2 0s
++ hide high2 1.5625s
++ show low2 1.5625s
++ hide low2 3.125s
++ show high2 3.125s
++ hide high2 4.6875s
++ show low2 4.6875s
++ say 0.3s "The Moon moves along its orbit, so Earth must turn a little farther to catch up."
++ part 6.25s day-three
++ path route3 "M379.1 112.4 A177 177 0 0 0 357.6 78.6" stroke=none fill=none
++ path ocean3 "M286.5 157.6 A74 52 -26 0 0 153.5 222.4 A74 52 -26 0 0 286.5 157.6 Z" fill=#1f5fa8
++ circle earth3 220,190 44 fill=#2f7d5a
++ circle cap3 220,190 12 fill=#e8eef7 op=0.8 in=earth3
++ circle harbour3 259.5,170.7 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth3
++ circle moon3 379.1,112.4 13 fill=#c8d1de
++ text day3 452,222 "DAY 3 OF 3" size=14 weight=700 fill=#8dccff anchor=start
++ circle key3 452,246 5 fill=#ffd166
++ text high3 466,251 "Harbour: high tide" size=16 fill=#e8eef7 anchor=start
++ text low3 466,251 "Harbour: low tide" size=16 fill=#e8eef7 anchor=start
++ spin earth3 0s..6.25s -373 origin=220,190 ease=linear
++ spin ocean3 0s..6.25s -13 origin=220,190 ease=linear
++ follow moon3 0s..6.25s path=route3 ease=linear
++ hide low3 0s
++ hide high3 1.5625s
++ show low3 1.5625s
++ hide low3 3.125s
++ show high3 3.125s
++ hide high3 4.6875s
++ show low3 4.6875s
++ say 0.3s "The pattern repeats, but high tides come almost an hour later than the day before."
+
+Gemini 3.8 Flash
+- reel 640x360 29s bg=#0b1222 poster=19 sub=words
+- path route "M397 190 A177 177 0 0 0 379.1 112.4" stroke=none fill=none
+- spin earth 15.5s..21.5s -360 repeat=2
+- words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.84s,26.39s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+- follow moon 15.5s..27.5s path=route
+- spin ocean 15.5s..27.5s -26 origin=220,190
++ reel 640x360 35s bg=#0b1222 poster=19 sub=words
++ path route "M397 190 A177 177 0 0 0 357.6 111.4" stroke=none fill=none
++ spin earth 15.5s..21.5s -360 repeat=3
++ words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.84s,26.39s,27.95s,29.50s,31.06s,32.62s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
++ follow moon 15.5s..33.5s path=route
++ spin ocean 15.5s..33.5s -39 origin=220,190
+```
+
+</details>
+
+### eclipse-longer
+
+> Make totality last two seconds longer.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXLkqQ2ELz3V1Qwhz1YQZQEgu51cPBhHeGDT-MfUEPR4FUjQiW2p_31DvGamd7ZOQFSUpVkZYon-FbbfmT6Cq13VwgdAfcNifnub-cGGA0zMZwp3IiGef15GsAMzXz_zfjQzU99YODONO4GwU11RwxuIOCrsRZGE-ru962JCcvCmza1-0Get_LLBn-_w8URQ2P8971j7bwbDHDnbpwePJGFIseXrEAwU3BwvlRPeJZKKRgdB_KVPKYaeDpXN-cbPhxG4wNIyfOnQj9UrWnoEOglQOiDJcgUiiyH5A9gZ40HWkRKgPv_qFIKbtRfulCViND21lZPdCRqy0Pd-9oS8DRAiUIeEbRaEW1by7zZEDTLposFlG1lcjJZ226gaxQmL1GcCjitiPrYyI2s5dhFFQqS52lY2Un9EZLmXiorIJkn9in4OjctC0jiaD6GRtkiv8Po7H2be5KXJyHLDObrsQSdSSGParmWx2QtgRpLbMCNFe6SjS6scIT8A9zV_VgVkanmNNUMwVUojjmQYar6wU3hECe5shFLyQhNCz6Mk-W1TcFpKpFhJN-7ppJw7YcK0-zA5g4YKz9OHjozjjQw3Lo1A2-zQS-mDvb-eUbSZC7_G6YZQ_LXa1haY22MymNawLWvb4u5mBvsPa55gmbJxR3C5AcIDoboyDTZ3F0yXLybYi5Xf3uqwxwpFLgnZrWdOWFz2kaxBiyGQBYIRbE7uD0Svp_aNKgdqHEHNtmr1ePMFMiYhxxByxUkjVKZ3gtJOKEoEV7j0r7vpEArFAWCSvWvMNnq8k_K5CBzFEp_AtGQZyhyjEZ7xMwidn2cGIoMFyF3HbGRRqpXq6rZTWlazF6VGoXCxa3Rq7Wzzs8TyTfU6vjFxuscdHqMm3EbU61Xi0vBSnAmOBesZ0cXac7AwVwu5CtM39GQMlpe_0SjH96wWEA5w-aHNyzEQ8MFqxhwDU3OkPz5y9Odbd8Qg6m94_2Qf5-Ifx4PfBE_xjPU7krgpiD2PD1PwxeGi3W3frhsMsWAGs-PMYOewRtPX3cyXzjS6-JG6G2gRgA7uDoOcHVD6Bj6sCX734kDmHMU0nk4k40_t539_w"><img src="https://muskec06.github.io/tinyreel/media/edits/eclipse-longer-before.jpg" width="200" alt="eclipse-longer: before"></a><br>[`eclipse.reel`](../evals/edit-bases/eclipse.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXLkqQ2ELz3V1Qwhz1YQZTEq3sdHHxYR_jg0_gH1FA0eNUSoRLb0_56h3jNTO_snAApqUqyMsUTfGvMMDJ9hc67K4SegIeWxHz3t3MWRs1MDGcKNyI7rz9PFrRt5_tv2od-fhoCA_e6dTcIbmp6YnCWgK_aGBh1aPrftyY6LAtv2jTuB3neyi8b_P0OF0cMrfbf946N885q4N7dOD14IgNlji9ZiaCn4OB8qZ_wLJVSMDoO5Gt5TAvg6VzfnG_5cBi1DyAlz58Kg6073dIh0EuAMARDkCkUWQ7JH8DOaA-0iJQAD_9RrRTcaLj0oa4QoRuMqZ_oSNRVh2bwjSHgyUKFQh4RCrUiuq6RebshaJatKBdQtpXJSWddt4GuUZi8QnEq4bQimmMrN7KGYxdVKkieJ7uyk8VHSJp7qayEZJ7Yp-Dr3LQqIYmj-RgaZYv8DqMz923uSV6dhKwymK_HCopMCnlUy7U6JmsJLLDCFtxY4y7Z6MIKR8g_wF3dj1URmRacpgVDcDWKYw6kmerBuikc4iRXNmIpGaFpyYdxMry2KTlNJTKM5AfX1hKug60xzQ6s74Cx8uPkodfjSJbh1q8ZeJsNetFNMPfPM5Imc_nfMM0Ykr9ew9JpY2JUHtMCrnt9W8zFnDX3uOYJ2iUXdwiTtxAc2OjINNncfWK4eDfFXK7-9tSEOVIocE_Majt9wva0jWINWAyBLBHKcndwdyR8P7XJqh1Y4A5ss1erx5kpkDEPOUIhV5DUSmXFXkjCCUWF8BqX7n0nBYVCUSKotPgVJltd_kmZHGSOQhWfQArIMxQ5RqM9YmYR-yFODEWGi5C7jthKLdWrVdXspjQtZ6_KAoXCxa3Rq40zzs8TyTfU6vjFxuscivQYN-M2pkWxWlwKVoIzwbngYnZ0meYMHPTlQr7G9B0NmUXLVz_RGOwbFgsoslj98IaFeGi4YHMGXEOTMyR__vJ0ZzO0xKAb73g_5N8n4p_HA1_Ej_EMjbsSuCmIPU_Pk_3CcDHuNtjLJlMMqPb8GDMYGLz29HUn84UjvT5uhMEEagWwg6vjAFdnQ88whC3Z_04cQJ-jkM7DmUz8ue3s_wc"><img src="https://muskec06.github.io/tinyreel/media/edits/eclipse-longer-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +4 −4 · 1 warning | <a href="https://muskec06.github.io/tinyreel/playground/#z=fZXLjuM4DEX3-QrCtejFCAYlv5IeeNGLbmAWs6r5AcWmY08rliHKncp8_UDyo6qC6lrZka5JijxXcUQGyhxfshJBz97C-VI_4VkqpWCy7MnV8pgWwPO5vlnX8uEJvjdmmJi-QufsFXxPwENLIr79be0Ik2YmhjP5G9EY15_nEfTYxvfv2vk-_ho8A_e6tTfwdm56YrAjAV-1MTBp3_R_bkm0XxbepGnsL3K8hV82-OcdLpYYWu1-7hkb6-yogXt74_RwmLTzICXHumEY6063dPD04sEP3hBkCkWWQ_IN2BrtgJYTJ8DDf1QrBTcaLr2vK0ToBmPqJzoSddWhGVxjCHgeoUIhjwiFWhVd18i83RQUe1CUiyjbwuSks67bRNdwyrxCcSrhtCqaYyu3Yg2HLKpUkDzP41qdLD5SUsylshKS2P5PxdeYtCohCX3-WBraFuo7TNbctyEmeXUSssogPo8VFJkU8qiWZ3VM1hBYYIUt2KnGvWWT9ascIf9Ad7W_1o7ItOA0LRi8rVEccyDNVA-jnf0hTHKtRiwhgzQt-TDNhtc0JaepRIaJ3GDbWsJ1GGtMswPrO2CI_Dh56PU00chw61eg34JOL7rx5v458GkSw_-BacaQ_PVKfqeNCdw_og-2e_1axGB2NPew5gjaBfI7-NmN4C2Mgcg02eg-MVycnYPJVr4dNT76AwXunl-x0ydsT9soVrcEE8gSoSx3grsj4fupzaPahQXuwjZ7RT3MTIEMfsgRCrmKpFYqK_ZAEk4oKoRXu3TvMykoFIoSQaXF7zTZSvknYXKQOQpVfCIpIM9Q5BhAe9TEJvZDmBiKDJdG7n3EVmqpXlFVkaY0LSOrskChcKE1sNpYY12cSL6pVuIXjNc5FOkxbIZtTItiRVwKVoIzwbngIhJdpjkDe325kKsxfVeGzALyFcfbdCvE2zrDeNDVQG8qWj4IFa1svKlIPCRftDkDrgbKGZIfv7222QwtMejGWd5v7_fu-OfxJhfhYI6hsVcCO3uxe-t5Hr8wXIy9DeNla1kwq3b8aDkYGJx29HUv5guH8vqw4QfjqRXAFq6WPVzt6HuGwW8u_3dmD_ocmmodnMmEf629-v8B"><img src="https://muskec06.github.io/tinyreel/media/edits/eclipse-longer-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −4 · 1 warning | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXLkqQ2ELz3V1Qwhz1YQZTEq3sdHHxYR_jg0_gH1FA0eNUSoRLb0_56h3jNTO_snAApqUqyMsUTfGvMMDJ9hc67K4SegIeWxHz3t3MWRs1MDGcKNyI7rz9PFrRt5_tv2od-fhoCA_e6dTcIbmp6YnCWgK_aGBh1aPrftyY6LAtv2jTuB3neyi8b_P0OF0cMrfbf946N885q4N7dOD14IgNlji9ZiaCn4OB8qZ_wLJVSMDoO5Gt5TAvg6VzfnG_5cBi1DyAlz58Kg6073dIh0EuAMARDkCkUWQ7JH8DOaA-0iJQAD_9RrRTcaLj0oa4QoRuMqZ_oSNRVh2bwjSHgyUKFQh4RCrUiuq6RebshaJatKBdQtpXJSWddt4GuUZi8QnEq4bQimmMrN7KGYxdVKkieJ7uyk8VHSJp7qayEZJ7Yp-Dr3LQqIYmj-RgaZYv8DqMz923uSV6dhKwymK_HCopMCnlUy7U6JmsJLLDCFtxY4y7Z6MIKR8g_wF3dj1URmRacpgVDcDWKYw6kmerBuikc4iRXNmIpGaFpyYdxMry2KTlNJTKM5AfX1hKug60xzQ6s74Cx8uPkodfjSJbh1q8ZeJsNetFNMPfPM5Imc_nfMM0Ykr9ew9JpY2JUHtMCrnt9W8zFnDX3uOYJ2iUXdwiTtxAc2OjINNncfWK4eDfFXK7-9tSEOVIocE_Majt9wva0jWINWAyBLBHKcndwdyR8P7XJqh1Y4A5ss1erx5kpkDEPOUIhV5DUSmXFXkjCCUWF8BqX7n0nBYVCUSKotPgVJltd_kmZHGSOQhWfQArIMxQ5RqM9YmYR-yFODEWGi5C7jthKLdWrVdXspjQtZ6_KAoXCxa3Rq40zzs8TyTfU6vjFxuscivQYN-M2pkWxWlwKVoIzwbngYnZ0meYMHPTlQr7G9B0NmUXLVz_RGOwbFgsoslj98IaFeGi4YHMGXEOTMyR__vJ0ZzO0xKAb73g_5N8n4p_HA1_Ej_EMjbsSuCmIPU_Pk_3CcDHuNtjLJlMMqPb8GDMYGLz29HUn84UjvT5uhMEEagWwg6vjAFdnQ88whC3Z_04cQJ-jkM7DmUz8ue3s_wc"><img src="https://muskec06.github.io/tinyreel/media/edits/eclipse-longer-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +4 −4 · 1 warning | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXLkqQ2ELz3V1Qwhz1YQZTEq3sdHHxYR_jg0_gH1FA0eNUSoRLb0_56h3jNTO_snAApqUqyMsUTfGvMMDJ9hc67K4SegIeWxHz3t3MWRs1MDGcKNyI7rz9PFrRt5_tv2od-fhoCA_e6dTcIbmp6YnCWgK_aGBh1aPrftyY6LAtv2jTuB3neyi8b_P0OF0cMrfbf946N885q4N7dOD14IgNlji9ZiaCn4OB8qZ_wLJVSMDoO5Gt5TAvg6VzfnG_5cBi1DyAlz58Kg6073dIh0EuAMARDkCkUWQ7JH8DOaA-0iJQAD_9RrRTcaLj0oa4QoRuMqZ_oSNRVh2bwjSHgyUKFQh4RCrUiuq6RebshaJatKBdQtpXJSWddt4GuUZi8QnEq4bQimmMrN7KGYxdVKkieJ7uyk8VHSJp7qayEZJ7Yp-Dr3LQqIYmj-RgaZYv8DqMz923uSV6dhKwymK_HCopMCnlUy7U6JmsJLLDCFtxY4y7Z6MIKR8g_wF3dj1URmRacpgVDcDWKYw6kmerBuikc4iRXNmIpGaFpyYdxMry2KTlNJTKM5AfX1hKug60xzQ6s74Cx8uPkodfjSJbh1q8ZeJsNetFNMPfPM5Imc_nfMM0Ykr9ew9JpY2JUHtMCrnt9W8zFnDX3uOYJ2iUXdwiTtxAc2OjINNncfWK4eDfFXK7-9tSEOVIocE_Majt9wva0jWINWAyBLBHKcndwdyR8P7XJqh1Y4A5ss1erx5kpkDEPOUIhV5DUSmXFXkjCCUWF8BqX7n0nBYVCUSKotPgVJltd_kmZHGSOQhWfQArIMxQ5RqM9YmYR-yFODEWGi5C7jthKLdWrVdXspjQtZ6_KAoXCxa3Rq40zzs8TyTfU6vjFxuscivQYN-M2pkWxWlwKVoIzwbngYnZ0meYMHPTlQr7G9B0NmUXLVz_RGOwbFgsoslj98IaFeGi4YHMGXEOTMyR__vJ0ZzO0xKAb73g_5N8n4p_HA1_Ej_EMjbsSuCmIPU_Pk_3CcDHuNtjLJlMMqPb8GDMYGLz29HUn84UjvT5uhMEEagWwg6vjAFdnQ88whC3Z_04cQJ-jkM7DmUz8ue3s_wc"><img src="https://muskec06.github.io/tinyreel/media/edits/eclipse-longer-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +4 −4 · 1 warning |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- part 17s ground in=fade
+- move moon2 11s..15s to=150,20 ease=in
+- color sky 11s..14s #4a90d9
+- fade corona,s1,s2,s3,s4,s5 11s..12s 0
++ part 19s ground in=fade
++ move moon2 13s..17s to=150,20 ease=in
++ color sky 13s..16s #4a90d9
++ fade corona,s1,s2,s3,s4,s5 13s..14s 0
+
+GPT-6.2 Sol
+- part 17s ground in=fade
+- move moon2 11s..15s to=150,20 ease=in
+- color sky 11s..14s #4a90d9
+- fade corona,s1,s2,s3,s4,s5 11s..12s 0
++ part 19s ground in=fade
++ move moon2 13s..17s from=150,20 to=300,40 ease=in
++ color sky 13s..16s #4a90d9
++ fade corona,s1,s2,s3,s4,s5 13s..14s 0
+
+Gemini 3.8 Flash
+- part 17s ground in=fade
+- move moon2 11s..15s to=150,20 ease=in
+- color sky 11s..14s #4a90d9
+- fade corona,s1,s2,s3,s4,s5 11s..12s 0
++ part 19s ground in=fade
++ move moon2 13s..17s to=150,20 ease=in
++ color sky 13s..16s #4a90d9
++ fade corona,s1,s2,s3,s4,s5 13s..14s 0
+
+Qwen 3.8 Flash
+- part 17s ground in=fade
+- move moon2 11s..15s to=150,20 ease=in
+- color sky 11s..14s #4a90d9
+- fade corona,s1,s2,s3,s4,s5 11s..12s 0
++ part 19s ground in=fade
++ move moon2 13s..17s to=150,20 ease=in
++ color sky 13s..16s #4a90d9
++ fade corona,s1,s2,s3,s4,s5 13s..14s 0
 ```
 
 </details>

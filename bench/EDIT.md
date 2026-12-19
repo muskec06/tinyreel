@@ -6,14 +6,14 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 80 | 74 | 2 / 2 |
+| 96 | 85 | 2.5 / 2 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 20/20 | 19 | 17 | 17 | 2 / 2 | 1195 | 4.36 | 2 | $0.018 |
-| google/gemini-3.8-flash | 20/20 | 20 | 20 | 19 | 2 / 2 | 1929.5 | 4.36 | 3 | $0.230 |
-| openai/gpt-6.2-sol | 20/20 | 20 | 19 | 19 | 3 / 2.5 | 727.5 | 4.71 | 1 | $0.209 |
-| qwen/qwen3.8-flash | 20/20 | 18 | 18 | 18 | 2 / 2 | 2074 | 4.50 | 2 | $0.055 |
+| anthropic/claude-haiku-5.5 | 24/24 | 22 | 20 | 19 | 2.5 / 2 | 1258.5 | 4.36 | 2 | $0.025 |
+| google/gemini-3.8-flash | 24/24 | 24 | 24 | 22 | 2.5 / 2 | 2295.5 | 4.36 | 3 | $0.364 |
+| openai/gpt-6.2-sol | 24/24 | 24 | 21 | 20 | 4 / 3.5 | 793.5 | 4.71 | 1 | $0.287 |
+| qwen/qwen3.8-flash | 24/24 | 20 | 20 | 19 | 2 / 2.5 | 4485.5 | 4.50 | 2 | $0.082 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -37,20 +37,33 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | van-wait | Make the van wait one second longer at the school; everything after that happens one second later. | 814 | 3/4 | 20 | – |
 | throw-no60 | Remove the 60° throw: its arc, the ball's flight on it, and every mention of sixty in the labels and narration. | 784 | 2/4 | 30 | – |
 | heart-100 | Make the heart beat faster, 100 beats a minute: the squeeze, the drum and the counter should all match. | 843 | 3/4 | 9 | – |
+| orbits-10s | Make one Earth year 10 seconds instead of 8, keeping every planet's period in proportion. | 964 | 3/4 | 21.5 | – |
+| seasons-march | Add a stop at March: the Earth pauses a quarter of the way round, with a label March there. | 655 | 3/4 | 6.5 | – |
+| tides-three-days | Show three days instead of two. | 739 | 1/4 | 21.5 | – |
+| eclipse-longer | Make totality last two seconds longer. | 730 | 4/4 | 8 | – |
 
 ## Not landed, or with warnings
 
 - anthropic/claude-haiku-5.5 · van-wait: missing /^(reel\s+640x360\s+20\.5s\b|part\s+20\.5s\b)/
 - anthropic/claude-haiku-5.5 · throw-no60: line 19: words has 4 words, so it needs 3 change times (one per word after the first), not 4
 - anthropic/claude-haiku-5.5 · heart-100: missing /^scale\s+heart\s+3\.9s\.\.4\.2s\s.*swing=/
+- anthropic/claude-haiku-5.5 · tides-three-days: line 25: words has 12 words, so it needs 11 change times (one per word after the first), not 12
+- anthropic/claude-haiku-5.5 · eclipse-longer: line 38: voice starts at 11.40s while line 18 speaks until 13.28s; move it to 13.5s or later (or write say +0.2s) (in part "ground", which starts at 11s)
 - google/gemini-3.8-flash · flow-voice: line 34: voice starts at 6.20s while line 33 speaks until 7.63s; move it to 7.8s or later (or write say +0.2s)
+- google/gemini-3.8-flash · eclipse-longer: line 38: voice starts at 11.40s while line 18 speaks until 13.28s; move it to 13.5s or later (or write say +0.2s) (in part "ground", which starts at 11s)
 - openai/gpt-6.2-sol · water-rain: missing /^fade\s+d1,d2,d3,d4\s+1[3-9](\.\d+)?s\.\./
+- openai/gpt-6.2-sol · seasons-march: missing /^follow\s+earth\s+\S+\s+path=orbit\b.*to=25%/
+- openai/gpt-6.2-sol · tides-three-days: missing /^spin\s+earth\s+\S+\s+-360\s+repeat=3\b/; missing /^words\s+tide\s+([\d.]+s,){10}/; 6 voices, want 5; line 39: text "high1" covers text "low1" (line 40) at 21s; both show at once; hide one fi
+- openai/gpt-6.2-sol · eclipse-longer: line 38: voice starts at 11.40s while line 18 speaks until 13.28s; move it to 13.5s or later (or write say +0.2s) (in part "ground", which starts at 11s)
 - qwen/qwen3.8-flash · water-rain: no reel in the answer
 - qwen/qwen3.8-flash · throw-no60: no reel in the answer
+- qwen/qwen3.8-flash · orbits-10s: no reel in the answer
+- qwen/qwen3.8-flash · tides-three-days: no reel in the answer
+- qwen/qwen3.8-flash · eclipse-longer: line 38: voice starts at 11.40s while line 18 speaks until 13.28s; move it to 13.5s or later (or write say +0.2s) (in part "ground", which starts at 11s)
 
 ## Does the rest of the scene follow?
 
-[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 56 of 80, $0.325. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (anthropic/claude-sonnet-5.5) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 56 of 96, $0.325. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
 
 | cause (score below 5) | edits | of them ≤ 3 |
 | --- | ---: | ---: |
@@ -73,10 +86,10 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 14/20 | 14 | 14 | 14 | 445.5 | 17, 1195 | $0.008 |
-| google/gemini-3.8-flash | 14/20 | 14 | 14 | 14 | 1102 | 20, 1929.5 | $0.129 |
-| openai/gpt-6.2-sol | 14/20 | 2 | 2 | 2 | 100.5 | 19, 727.5 | $0.048 |
-| qwen/qwen3.8-flash | 14/20 | 14 | 14 | 14 | 731 | 18, 2074 | $0.018 |
+| anthropic/claude-haiku-5.5 | 14/24 | 14 | 14 | 14 | 445.5 | 20, 1258.5 | $0.008 |
+| google/gemini-3.8-flash | 14/24 | 14 | 14 | 14 | 1102 | 24, 2295.5 | $0.129 |
+| openai/gpt-6.2-sol | 14/24 | 2 | 2 | 2 | 100.5 | 21, 793.5 | $0.048 |
+| qwen/qwen3.8-flash | 14/24 | 14 | 14 | 14 | 731 | 20, 4485.5 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer
 - openai/gpt-6.2-sol · hello-led: no JSON list in the answer

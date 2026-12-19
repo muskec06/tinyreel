@@ -1,0 +1,43 @@
+reel 640x360 auto bg=#0b1222 poster=12 sub=words
+part 31.5s orbits
+# One Earth year is 10 s. Planet periods are proportional to 88, 225, 365, and 687 days.
+text title 320,34 "Orbits" size=22 weight=700 fill=#e8eef7
+path om "M230 172 A30 30 0 1 0 170 172 A30 30 0 1 0 230 172" stroke=#2b3a55 width=1.5 fill=none
+path ov "M252 172 A52 52 0 1 0 148 172 A52 52 0 1 0 252 172" stroke=#2b3a55 width=1.5 fill=none
+path oe "M276 172 A76 76 0 1 0 124 172 A76 76 0 1 0 276 172" stroke=#2b3a55 width=1.5 fill=none
+path oa "M310 172 A110 110 0 1 0 90 172 A110 110 0 1 0 310 172" stroke=#2b3a55 width=1.5 fill=none
+circle sun 200,172 16 fill=#ffc14d
+circle glow 200,172 24 fill=#ffc14d op=0.25
+circle mercury 230,172 4 fill=#b9b2a8
+circle venus 252,172 6 fill=#e8c27a
+circle earth 276,172 7 fill=#4ea3ff
+path om2 "M288 172 A12 12 0 1 0 264 172 A12 12 0 1 0 288 172" stroke=#2b3a55 width=1 fill=none in=earth
+circle moon 288,172 2.5 fill=#dfe6f0 in=earth
+circle mars 310,172 5 fill=#ff7a59
+circle kme 410,85 5 fill=#b9b2a8
+text nme 425,90 "Mercury: 88 days" size=15 fill=#c8d1de anchor=start
+circle kve 410,115 5 fill=#e8c27a
+text nve 425,120 "Venus: 225 days" size=15 fill=#c8d1de anchor=start
+circle kea 410,145 5 fill=#4ea3ff
+text nea 425,150 "Earth: 365 days" size=15 fill=#c8d1de anchor=start
+circle kma 410,175 5 fill=#ff7a59
+text nma 425,180 "Mars: 687 days" size=15 fill=#c8d1de anchor=start
+text yr 410,232 "0.0 Earth years" size=18 weight=700 fill=#4ea3ff anchor=start
+
+fade title 0s..0.5s
+follow mercury 1s..3.411s path=om repeat=13 ease=linear
+follow venus 1s..7.164s path=ov repeat=5 ease=linear
+follow earth 1s..11s path=oe repeat=3 ease=linear
+follow moon 1s..1.75s path=om2 repeat=41 ease=linear
+follow mars 1s..19.822s path=oa repeat=2 ease=linear
+count yr 1s..31s 0.0..3.0 ease=linear
+fade kme,nme 5.5s..6s
+fade kve,nve,kea,nea 10s..10.5s
+fade kma,nma 16s..16.5s
+pulse glow 20s..25s period=1.5 min=0.3
+
+say 0.5s "The four inner planets all circle the Sun, but each at its own pace."
+say +0.3s "Mercury, closest in, goes round in just eighty eight days."
+say +0.3s "Venus takes seven months, Earth one year, while the Moon circles Earth thirteen times."
+say +0.3s "Mars, further out, needs almost two Earth years."
+say +0.3s "The closer a planet is, the harder the Sun pulls, and the faster it has to move."

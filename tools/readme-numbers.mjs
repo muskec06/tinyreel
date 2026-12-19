@@ -122,7 +122,7 @@ export function numbers() {
     ['op=0 with a fade-in', `(${p.opZeroShapes} shapes in ${p.opZero} answers)`],
     ['several colors', `several \`color\` lines on one shape, where the last one won (${p.colors})`],
     ['never-seen answers', `a shape that never shows is a warning (${/\| never-seen \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers left)`],
-    ['edit eval', (() => { const m = /\| All answers[^\n]*\n[^\n]*\n\| (\d+) \| (\d+) \| (\d+) \/ (\d+) \|/.exec(read('bench/EDIT.md')); return `${m[2]} of ${m[1]} changes landed; the median edit took out ${m[4]} lines and put in ${m[3]}`; })()],
+    ['edit eval', (() => { const m = /\| All answers[^\n]*\n[^\n]*\n\| (\d+) \| (\d+) \| ([\d.]+) \/ ([\d.]+) \|/.exec(read('bench/EDIT.md')); return `${m[2]} of ${m[1]} changes landed; the median edit took out ${m[4]} lines and put in ${m[3]}`; })()],
     ['long videos clean', (() => { const t = read('bench/EVAL.md'), s = t.slice(t.indexOf('## Long videos in parts')), five = ['anthropic--claude-haiku-5.5', 'anthropic--claude-sonnet-5.5', 'anthropic--claude-opus-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash']; return `${five.reduce((n, m) => n + +new RegExp(`\\| ${m} \\| [^|]+ \\| \\d+ \\| (\\d+) \\|`).exec(s)[1], 0)} of 30 without warnings`; })()],
     ['covers-text answers', `An icon or text laid over other text is a warning too (${/\| covers-text \| (\d+) \|/.exec(read('bench/WARNINGS.md'))[1]} answers`],
     ['faked counters', (() => { const l = counterScan(), g = l.flatMap((r) => r.groups), all = l.reduce((x, r) => x + r.answerTokens, 0); return `${l.filter((r) => r.groups.length).length} of ${l.length} answers build a counting number from a stack of texts that take turns (${(100 * g.reduce((x, y) => x + y.saved, 0) / all).toFixed(1)} % of all answer tokens)`; })()],
@@ -142,7 +142,7 @@ export function launchNumbers() {
   const voice = Math.round(+/\| voice as built[^|]*\| [\d,]+ \| [\d.]+ dB \| ([\d,]+) \|/.exec(read('bench/QUALITY.md'))[1].replace(',', '') / 1000);
   const rows = evalRows(), four = ['anthropic--claude-haiku-5.5', 'openai--gpt-6.2-sol', 'google--gemini-3.8-flash', 'qwen--qwen3.8-flash'];
   const v13 = four.reduce((t, m) => t + (rows[`${m}@v13`]?.[2] ?? 0), 0), eight = Object.entries(rows).filter(([k]) => !k.includes('@')).reduce((t, [, r]) => t + r[1], 0);
-  const edits = /(\d+) of (\d+) changes landed; the median edit took out (\d+) lines? and put in (\d+)/.exec(numbers().find(([k]) => k === 'edit eval')[1]);
+  const edits = /(\d+) of (\d+) changes landed; the median edit took out ([\d.]+) lines? and put in ([\d.]+)/.exec(numbers().find(([k]) => k === 'edit eval')[1]);
   const prompt = getEncoding('o200k_base').encode(read('ai/SYSTEM_PROMPT.md')).length, about = prompt < 1300 && prompt > 1200 ? '1,300' : fmt(Math.round(prompt / 100) * 100);
   return [
     ['show-hn.md', 'title', `in ~${short} tokens`],

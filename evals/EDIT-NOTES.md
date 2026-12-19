@@ -29,3 +29,10 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 - 17 of 24 landed (water-river 4/4, pendulum-wide 4/4, heart-100 3/4, water-rain, van-wait, throw-no60 2/4). Misses: the reel length not raised with a longer stop (2), one `words` cue count wrong, a fade start left early, `swing=` dropped from the heart, Qwen sending no reel twice.
 - Found on the way: GPT-6.2 Sol wrapped scenes in `part`s, and inside a part a `words` cue list (`words t 4.2s,7.5s`) was shifted as one time and failed. Every time in the list is now shifted (test/parse.test.js).
 - Phase 151: the van-wait length check also takes `reel … auto` with a 20.5 s part (GPT-6.2 Sol's answer was right): 74 of 80 landed. Haiku left the reel at 19.5 s; its last voice now ends late and the compiler lengthens the reel (D-042), so the video is right but the check still counts it as missed.
+
+## The new scenes (phase-162/01)
+- Four cases on orbits, seasons, tides and eclipse (bases frozen), four models, one pass, about $0.24. 11 of 16 landed: eclipse-longer 4/4, orbits-10s 3/4, seasons-march 3/4, tides-three-days 1/4. All answers: 85 of 96.
+- orbits-10s: Claude Haiku 5.5 scaled the whole timeline by 1.25 (every period right, every start at 1.25 s); the check takes that reading too. Qwen sent no reel twice (thinking to the cap).
+- seasons-march: GPT-6.2 Sol rebuilt the trip from new paths (`to-march`, `to-june`) instead of a `to=25%` leg; it may work, but the check wants the leg.
+- tides-three-days is hard: the label's cue list has to grow from 7 to 11 times in step with the turn. Haiku wrote 12 times for 12 words (one too many: a clear compiler message); GPT split the Earth into three spinning copies.
+- eclipse-longer: all four landed, but every answer (and the base) warns with estimated voice lengths: part 1's second voice runs past its part by the 0.36 s-a-word estimate, not with the Piper voice. The gallery file is right; the frozen base keeps the case honest.

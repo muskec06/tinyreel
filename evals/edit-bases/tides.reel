@@ -1,0 +1,33 @@
+# Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides.
+reel 640x360 29s bg=#0b1222 poster=19 sub=words
+
+text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7
+path orbit "M393.1 226.8 A177 177 0 0 0 355.6 76.2" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+path route "M397 190 A177 177 0 0 0 379.1 112.4" stroke=none fill=none
+ellipse ocean 220,190 74,52 fill=#1f5fa8
+circle earth 220,190 44 fill=#2f7d5a
+circle cap 220,190 12 fill=#e8eef7 op=0.8 in=earth
+circle harbour 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth
+circle moon 397,190 13 fill=#c8d1de
+icon a1 312,140 arrow-right size=40 stroke=#ffd166
+icon a2 220,140 arrow-right size=26 stroke=#ffd166
+icon a3 140,140 arrow-right size=14 stroke=#ffd166
+text pull 220,108 "the Moon's pull: strong near, weak far" size=14 fill=#ffd166
+circle hk 452,246 5 fill=#ffd166
+text tide 466,251 "harbour: high tide" size=16 fill=#e8eef7 anchor=start
+
+fade title 0s..0.5s
+fade a1,a2,a3,pull 4.6s..5.1s
+hide a1,a2,a3,pull 10s
+pulse ocean 10.2s..12.2s period=1 min=0.6
+spin earth 15.5s..21.5s -360 repeat=2
+fade hk,tide 15.6s..16.1s
+words tide 17.06s,18.61s,20.17s,21.72s,23.28s,24.84s,26.39s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+follow moon 15.5s..27.5s path=route
+spin ocean 15.5s..27.5s -26 origin=220,190
+
+say 0.5s "The sea rises and falls twice a day, and the Moon is the reason."
+say +0.3s "It pulls hardest on the side of the Earth that faces it, and least on the far side."
+say +0.3s "So the ocean stretches into two bulges, one toward the Moon and one away from it."
+say +0.3s "As the Earth turns, a harbour passes through both: two high tides and two low tides every day."
+say +0.3s "The Moon moves on a little, so each high tide comes almost an hour later than the day before."

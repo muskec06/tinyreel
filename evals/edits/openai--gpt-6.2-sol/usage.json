@@ -120,6 +120,30 @@
    "completion": 2351,
    "cost": 0.025896,
    "finish": "stop"
+  },
+  "orbits-10s": {
+   "prompt": 2322,
+   "completion": 1123,
+   "cost": 0.017034,
+   "finish": "stop"
+  },
+  "seasons-march": {
+   "prompt": 2015,
+   "completion": 2115,
+   "cost": 0.023061,
+   "finish": "stop"
+  },
+  "tides-three-days": {
+   "prompt": 2084,
+   "completion": 2458,
+   "cost": 0.026664,
+   "finish": "stop"
+  },
+  "eclipse-longer": {
+   "prompt": 2076,
+   "completion": 917,
+   "cost": 0.011234,
+   "finish": "stop"
   }
  }
 }
