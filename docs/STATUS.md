@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-176/02-phase176-gate](steps/phase-176/02-phase176-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175
+**Next step:** [phase-177/01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176
 
 ## Phases
 
@@ -185,21 +185,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 173 | Photosynthesis | 2 | done |
 | 174 | Supply and demand | 2 | done |
 | 175 | Agents edit photosynthesis and supply-demand | 2 | done |
-| 176 | Edits keep the form | 2 | active |
-
-## Phase 175 — Agents edit photosynthesis and supply-demand
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-edit-leaf-market](steps/phase-175/01-edit-leaf-market.md) | done | e87577d |
-| [02-phase175-gate](steps/phase-175/02-phase175-gate.md) | done | a041442 |
+| 176 | Edits keep the form | 2 | done |
+| 177 | Keep the form, asked in the edit | 2 | active |
 
 ## Phase 176 — Edits keep the form
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-keep-form](steps/phase-176/01-keep-form.md) | done | e7cb253 |
-| [02-phase176-gate](steps/phase-176/02-phase176-gate.md) | pending | |
+| [02-phase176-gate](steps/phase-176/02-phase176-gate.md) | done | HASH |
+
+## Phase 177 — Keep the form, asked in the edit
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) | pending | |
+| [02-phase177-gate](steps/phase-177/02-phase177-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -211,6 +212,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-176/02-phase176-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-176.md, 0.177.0, phase-177 step files (the keep-form rule in the edit request; gate).
+- Next step will use: tools/edit-eval.mjs userMessage, bin/tinyreel-mcp.js, `--dir evals/trials/phase-177`. Needs OpenRouter credit (402 at the end of 176). Left: none.
+
 ### phase-176/01-keep-form — done (e7cb253)
 - What exists: `edit-eval --dir`; evals/trials/phase-176 (two guide wordings, GPT edits + short set, Haiku control); spend counts trials ($21.19).
 - Result: "Edits keep reel, parts, ids." fixed GPT's splitting (11 → 0, landed 24 → 27–28 of 30) but short scenes fell 72 → 61–66 clean; Haiku control on the old guide 20/20 → wording reverted (D-140).
@@ -221,9 +226,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-175/02-phase175-gate — done (a041442)
 - What exists: report docs/reports/2026-12-19-phase-175.md, 0.176.0, phase-176 step files (the guide's parts line and edits; gate).
 - Next step will use: ai/SYSTEM_PROMPT.md, tools/edit-eval.mjs, tools/eval.mjs --live (v21), the token check. Left: none.
-
-### phase-175/01-edit-leaf-market — done (e87577d)
-- What exists: edit cases leaf-third-co2 and market-demand-falls (bases in evals/edit-bases/), four models live ($0.06): 4/4 and 3/4; all answers 106 of 120, median 3 out / 3.5 in. bench/EDIT.md, docs/EDITS.md, README and show-hn updated; notes in evals/EDIT-NOTES.md.
-- Next step will use: the 175/02 gate (report, 0.176.0, plan phase 176).
-- Decision: GPT's rebuilt scene (new id demand2) stays a miss, as for the earlier rebuilt answers.
-- Left: none.

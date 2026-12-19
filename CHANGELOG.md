@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.177.0 — 2026-12-19 (Edits keep the form)
 - `tools/edit-eval.mjs --dir <folder>`: a trial run answers into its own folder and is summed up there. Tried and not kept: an edit rule in the guide (D-140, evals/trials/phase-176); the recorded spend counts trial runs.
 
 ## 0.176.0 — 2026-12-19 (Agents edit photosynthesis and supply-demand)
