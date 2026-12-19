@@ -162,7 +162,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-follow](steps/phase-145/01-follow.md) | done | 26a7e78 |
-| [02-phase145-gate](steps/phase-145/02-phase145-gate.md) | done | HASH |
+| [02-phase145-gate](steps/phase-145/02-phase145-gate.md) | done | 7e8d55b |
 
 ## Phase 146 — Facing the way
 
@@ -182,7 +182,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-145/02-phase145-gate — done (HASH)
+### phase-145/02-phase145-gate — done (7e8d55b)
 - What exists: report docs/reports/2026-12-19-phase-145.md, 0.146.0, phase-146 step files (turn with the path; delivery-route showcase; gate).
 - Next step will use: followKf, flattenPath and centreOf in src/compile.js, the follow branch in tools/bench.mjs, LANGUAGE `### follow`. Left: none.
 
