@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-138/02-phase138-gate](steps/phase-138/02-phase138-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137
+**Next step:** [phase-139/01-sound-waves](steps/phase-139/01-sound-waves.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138
 
 ## Phases
 
@@ -147,21 +147,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 135 | How noisy is the eval | 2 | done |
 | 136 | The water cycle | 2 | done |
 | 137 | Words on cue | 2 | done |
-| 138 | Motion that repeats | 2 | active |
-
-## Phase 137 — Words on cue
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-words-on-cue](steps/phase-137/01-words-on-cue.md) | done | d7986a2 |
-| [02-phase137-gate](steps/phase-137/02-phase137-gate.md) | done | 168200b |
+| 138 | Motion that repeats | 2 | done |
+| 139 | How sound travels | 2 | active |
 
 ## Phase 138 — Motion that repeats
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-repeat](steps/phase-138/01-repeat.md) | done | a4f0410 |
-| [02-phase138-gate](steps/phase-138/02-phase138-gate.md) | pending | |
+| [02-phase138-gate](steps/phase-138/02-phase138-gate.md) | done | HASH |
+
+## Phase 139 — How sound travels
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-sound-waves](steps/phase-139/01-sound-waves.md) | pending | |
+| [02-phase139-gate](steps/phase-139/02-phase139-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -173,6 +174,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-138/02-phase138-gate — done (HASH)
+- What exists: report docs/reports/2026-12-19-phase-138.md, 0.139.0, phase-139 step files (sound-waves showcase; gate).
+- Next step will use: `repeat=` (LANGUAGE `### repeat`), `words` on cue, `say +…`, examples/water-cycle.reel as a model. Left: none.
+
 ### phase-138/01-repeat — done (a4f0410)
 - What exists: `repeat=n` (1–500) on move/fade/scale/spin spans, written as keyframes that restart at the start value each cycle and hold the end value after; a repeated fade must be its shape's only fade. Compile test, LANGUAGE `### repeat` + still. D-121.
 - water-cycle rain: 4 drops with `repeat=3`, was 7 drops (1,011 → 864 tokens by `tinyreel tokens`; bench 831). Bench 13,292 vs 80,484 (6.1×).
@@ -181,9 +186,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-137/02-phase137-gate — done (168200b)
 - What exists: report docs/reports/2026-12-19-phase-137.md, 0.138.0, phase-138 step files (`repeat=n` on move, fade, scale, spin; gate).
 - Next step will use: motionCss and kf in src/compile.js (move offsets add up: check how repeats meet the running sum), docs/LANGUAGE.md motion section, examples/water-cycle.reel. Left: none.
-
-### phase-137/01-words-on-cue — done (d7986a2)
-- What exists: `words id 4.2s,7.5s "a,b,c"` gives each change time (n − 1 for n words), the span form byte-identical (D-120); test (keyframes, wrong count, times backwards); LANGUAGE.md sentence.
-- water-cycle: narration on `say +0.4s`, label on the voices' start times from `tinyreel vtt`, visuals shifted with their voice; 21 s → 18 s; 954 → 978 bench tokens (the time list costs 24); stills 27 match.
-- Not in the guide (1,299 tokens). Bench total seventeen scenes 13,439 vs 80,804 (6.0×).
-- Next step will use: phase-137/02 gate (0.138.0).
