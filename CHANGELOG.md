@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.165.0 — 2026-12-19 (Refraction)
 - New example `refraction` (24.5 s): light entering water at 45° goes on at 32° and slows; a straw in a glass looks broken.
 
 ## 0.164.0 — 2026-12-19 (Clean without a voice)
