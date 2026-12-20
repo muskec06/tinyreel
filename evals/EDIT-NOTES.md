@@ -74,5 +74,5 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 - gd-loss-04 (last loss 0.4): 4 of 4, one line. gd-two-more-steps (stop at 50 %): 4 of 4, the same five lines everywhere: two `follow` steps on the 1.2 s beat, two more cues in the loss `words` list and two clicks; none was asked for the cues or clicks.
 
 ## Binary count (phase-188/01)
-- bin-green (lit lamps green): 4 of 4, the four lamp lines. bin-stop-12: 3 of 4, 8–12 lines out: the three last show/hide and click lines go and the decimal cue list ends at 12. Haiku cut the words but kept one cue time too many, so its scene does not compile (a `words` list needs one time per word after the first).
+- bin-green (lit lamps green): 4 of 4, the four lamp lines. bin-stop-12: 3 of 4, 8–12 lines out: the show/hide and click lines after twelve go and the cue lists end at 12. Haiku cut the words but kept one cue time too many, so its scene does not compile (a `words` list needs one time per word after the first).
 - The first check for bin-stop-12 also matched cue times such as 13.5s, and failed every answer; it now looks only inside the quoted words, and the saved answers were scored again (no new calls).

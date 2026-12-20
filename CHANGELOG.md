@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.189.0 — 2026-12-20 (Agents edit binary count)
 - Edit eval: two cases on binary-count (lit bits green, stop at 12); 7 of 8 land, all 146 of 160.
 
 ## 0.188.0 — 2026-12-20 (Counting in binary)
