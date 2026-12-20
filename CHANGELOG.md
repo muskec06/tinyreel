@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.185.0 — 2026-12-20 (Agents edit neural-net)
 - Edit eval: two cases on neural-net (dog wins, a fifth hidden unit); 7 of 8 land, all 131 of 144.
 
 ## 0.184.0 — 2026-12-20 (Many lines, measured)
