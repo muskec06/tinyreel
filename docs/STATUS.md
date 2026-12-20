@@ -199,7 +199,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) | done | HASH |
+| [01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) | done | eefba27 |
 | [02-phase177-gate](steps/phase-177/02-phase177-gate.md) | pending | |
 
 ## Tried and rejected
@@ -212,7 +212,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-177/01-ask-in-edit — done (HASH)
+### phase-177/01-ask-in-edit — done (eefba27)
 - What exists: the keep-form sentence in tools/edit-eval.mjs messages and the `tinyreel_build` description (test in eval.test.js); evals/edits rerun for four models, old answers in evals/trials/phase-177/before.
 - Result: GPT 24 → 28 of 30, splits 11 → 0; all 106 → 109 of 120; median out 3 → 2 (D-141). Spend $22.13 (this step $0.94).
 - Note: the frame-judge column of bench/EDIT.md is empty now (judge files stay with the old answers).
