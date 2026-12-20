@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `neural-net` (27 s): a 3-4-2 network picks cat from three features; units fade to their activation, strong weights light up layer by layer. 1,791 tokens, 5.6× fewer than SVG + CSS (twenty lines make it the longest scene per second).
 
 ## 0.182.0 — 2026-12-20 (Agents edit half-life)
 - Edit eval: two cases on half-life (decayed atoms red, half-lives of 4 s); 7 of 8 land, all 124 of 136.

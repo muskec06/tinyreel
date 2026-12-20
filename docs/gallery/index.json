@@ -319,6 +319,17 @@
   "sourceBytes": 2447
  },
  {
+  "name": "neural-net",
+  "title": "Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.",
+  "bytes": 458131,
+  "visualBytes": 26155,
+  "audioBytes": 416629,
+  "runtimeBytes": 14636,
+  "tracks": 10,
+  "duration": 27,
+  "sourceBytes": 3930
+ },
+ {
   "name": "ohms-law",
   "title": "Explainer: a circuit draws itself, current starts to flow, the formula lands.",
   "bytes": 150758,
