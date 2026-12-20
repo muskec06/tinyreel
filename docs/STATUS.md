@@ -212,7 +212,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-release-check](steps/phase-190/01-release-check.md) | done | HASH |
+| [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
 | [02-first-screen](steps/phase-190/02-first-screen.md) | pending | |
 | [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | pending | |
 
@@ -226,7 +226,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-190/01-release-check — done (HASH)
+### phase-190/01-release-check — done (fc6dce8)
 - What exists: bench/PACK.md from a fresh tarball (73 files, 166.0 KB, 10/10 checks); docs/launch/RELEASE.md (owner checklist: before, publish, one tag, social preview, where each launch text goes, agent follow-up).
 - Found and fixed: GitHub CI red since 2026-12-17 (ffmpeg-less test job) and Pages failing since dns (WebP budget) and cancelled by every next push (cancel-in-progress now false). Media checked locally for the 9 newest scenes (all WebP under 1.5 MB).
 - Decision: one release tag recommended, not one per past version (owner's call). Routine: after pushing, check the GitHub `ci` run too.
