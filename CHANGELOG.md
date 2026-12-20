@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.186.0 — 2026-12-20 (Gradient descent)
 - New example `gradient-descent` (26 s): a ball steps down a loss valley with chained `follow … to=%`, the loss falls in a `words` cue list, a second ball with too big a step jumps across. 882 tokens, 7.0× fewer than SVG + CSS.
 
 ## 0.185.0 — 2026-12-20 (Agents edit neural-net)
