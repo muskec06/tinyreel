@@ -203,7 +203,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-descent](steps/phase-186/01-edit-descent.md) | done | cfed391 |
-| [02-phase186-gate](steps/phase-186/02-phase186-gate.md) | done | HASH |
+| [02-phase186-gate](steps/phase-186/02-phase186-gate.md) | done | b3df42a |
 
 ## Phase 187 — Counting in binary
 
@@ -222,7 +222,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-186/02-phase186-gate — done (HASH)
+### phase-186/02-phase186-gate — done (b3df42a)
 - What exists: report docs/reports/2026-12-20-phase-186.md, 0.187.0, phase-187 step files (binary-count gallery scene; gate).
 - Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
 
