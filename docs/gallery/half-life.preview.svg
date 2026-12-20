@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, sans-serif" data-duration="30" data-poster="15" id="rbysoj" role="img" aria-labelledby="rbysoj_title rbysoj_desc">
+<title id="rbysoj_title">Half-life</title><desc id="rbysoj_desc">Unstable atoms decay at random: no one can say which goes next. But half of them always go in the same time: the half-life. After one half-life, eight are left. After two, four. After three, two. Then one. Each half-life halves what is left, so the curve falls fast, then slowly, and never quite reaches zero.</desc>
+<!-- made with tinyreel: https://github.com/muskec06/tinyreel -->
+<style>#rbysoj .a{animation-duration:30s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:infinite}
+@media (prefers-reduced-motion:reduce){#rbysoj .a{animation-play-state:paused;animation-delay:-15s}}
+@keyframes rbysojk0{0%{opacity:0}0.000%{opacity:0}1.667%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk1{0%{opacity:0}1.000%{opacity:0}2.000%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk2{0%{opacity:0}1.167%{opacity:0}2.167%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk3{0%{opacity:0}1.333%{opacity:0}2.333%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk4{0%{opacity:0}1.500%{opacity:0}2.500%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk5{0%{opacity:0}1.667%{opacity:0}2.667%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk6{0%{opacity:0}1.833%{opacity:0}2.833%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk7{0%{opacity:0}2.000%{opacity:0}3.000%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk8{0%{opacity:0}2.167%{opacity:0}3.167%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk9{0%{opacity:0}2.333%{opacity:0}3.333%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk10{0%{opacity:0}2.500%{opacity:0}3.500%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk11{0%{opacity:0}2.667%{opacity:0}3.667%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk12{0%{opacity:0}2.833%{opacity:0}3.833%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk13{0%{opacity:0}3.000%{opacity:0}4.000%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk14{0%{opacity:0}3.167%{opacity:0}4.167%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk15{0%{opacity:0}3.333%{opacity:0}4.333%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk16{0%{opacity:0}3.500%{opacity:0}4.500%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk17{0%{opacity:0}4.000%{opacity:0}5.333%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk18{0%{opacity:0}4.000%{opacity:0}5.333%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk19{0%{transform:translate(0px,0px)}32.667%{transform:translate(0px,0px)}32.667%{transform:translate(0px,0px)}33.333%{transform:translate(0px,-28.8px)}44.333%{transform:translate(0px,-28.8px)}45.000%{transform:translate(0px,-57.6px)}56.000%{transform:translate(0px,-57.6px)}56.667%{transform:translate(0px,-86.4px)}67.667%{transform:translate(0px,-86.4px)}68.333%{transform:translate(0px,-115.2px)}100%{transform:translate(0px,-115.2px)}}
+@keyframes rbysojk20{0%{opacity:0}20.000%{opacity:0}21.667%{opacity:1}100%{opacity:1}}
+@keyframes rbysojk21{0%{opacity:0}20.000%{opacity:0}21.667%{opacity:1}74.000%{opacity:1}75.000%{opacity:0}100%{opacity:0}}
+@keyframes rbysojk22{0%{stroke-dashoffset:1.5}21.667%{stroke-dashoffset:1}68.333%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes rbysojk24{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk25{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk26{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk27{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk28{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk29{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk30{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk31{0%{fill:#ffd166}33.333%{fill:#ffd166}34.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk32{0%{fill:#ffd166}45.000%{fill:#ffd166}46.333%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk33{0%{fill:#ffd166}45.000%{fill:#ffd166}46.333%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk34{0%{fill:#ffd166}45.000%{fill:#ffd166}46.333%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk35{0%{fill:#ffd166}45.000%{fill:#ffd166}46.333%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk36{0%{fill:#ffd166}56.667%{fill:#ffd166}58.000%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk37{0%{fill:#ffd166}56.667%{fill:#ffd166}58.000%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk38{0%{fill:#ffd166}68.333%{fill:#ffd166}69.667%{fill:#34405a}100%{fill:#34405a}}
+@keyframes rbysojk39{0%{fill:#ffd166}68.333%{fill:#ffd166}69.000%{fill:#3cff9a}100%{fill:#3cff9a}}
+#rbysoj .w{animation-timing-function:step-end}
+@keyframes rbysoju0{0%{opacity:0}2.000%{opacity:0}2.400%{opacity:1}16.373%{opacity:1}16.873%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju0w0{0%,4.04%{fill:#fff}2%{fill:#ffd166}}
+@keyframes rbysoju0w1{0%,5.47%{fill:#fff}4.04%{fill:#ffd166}}
+@keyframes rbysoju0w2{0%,6.91%{fill:#fff}5.47%{fill:#ffd166}}
+@keyframes rbysoju0w3{0%,7.75%{fill:#fff}6.91%{fill:#ffd166}}
+@keyframes rbysoju0w4{0%,9.55%{fill:#fff}7.75%{fill:#ffd166}}
+@keyframes rbysoju0w5{0%,10.38%{fill:#fff}9.55%{fill:#ffd166}}
+@keyframes rbysoju0w6{0%,11.82%{fill:#fff}10.38%{fill:#ffd166}}
+@keyframes rbysoju0w7{0%,12.66%{fill:#fff}11.82%{fill:#ffd166}}
+@keyframes rbysoju0w8{0%,13.5%{fill:#fff}12.66%{fill:#ffd166}}
+@keyframes rbysoju0w9{0%,14.34%{fill:#fff}13.5%{fill:#ffd166}}
+@keyframes rbysoju0w10{0%,15.18%{fill:#fff}14.34%{fill:#ffd166}}
+@keyframes rbysoju0w11{0%,16.37%{fill:#fff}15.18%{fill:#ffd166}}
+@keyframes rbysoju1{0%{opacity:0}17.373%{opacity:0}17.773%{opacity:1}30.960%{opacity:1}31.460%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju1w0{0%,18.2%{fill:#fff}17.37%{fill:#ffd166}}
+@keyframes rbysoju1w1{0%,19.03%{fill:#fff}18.2%{fill:#ffd166}}
+@keyframes rbysoju1w2{0%,19.85%{fill:#fff}19.03%{fill:#ffd166}}
+@keyframes rbysoju1w3{0%,20.68%{fill:#fff}19.85%{fill:#ffd166}}
+@keyframes rbysoju1w4{0%,22.1%{fill:#fff}20.68%{fill:#ffd166}}
+@keyframes rbysoju1w5{0%,22.93%{fill:#fff}22.1%{fill:#ffd166}}
+@keyframes rbysoju1w6{0%,23.75%{fill:#fff}22.93%{fill:#ffd166}}
+@keyframes rbysoju1w7{0%,24.58%{fill:#fff}23.75%{fill:#ffd166}}
+@keyframes rbysoju1w8{0%,26%{fill:#fff}24.58%{fill:#ffd166}}
+@keyframes rbysoju1w9{0%,27.77%{fill:#fff}26%{fill:#ffd166}}
+@keyframes rbysoju1w10{0%,28.6%{fill:#fff}27.77%{fill:#ffd166}}
+@keyframes rbysoju1w11{0%,30.96%{fill:#fff}28.6%{fill:#ffd166}}
+@keyframes rbysoju2{0%{opacity:0}33.333%{opacity:0}33.733%{opacity:1}42.437%{opacity:1}42.937%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju2w0{0%,34.83%{fill:#fff}33.33%{fill:#ffd166}}
+@keyframes rbysoju2w1{0%,36.33%{fill:#fff}34.83%{fill:#ffd166}}
+@keyframes rbysoju2w2{0%,38.82%{fill:#fff}36.33%{fill:#ffd166}}
+@keyframes rbysoju2w3{0%,39.69%{fill:#fff}38.82%{fill:#ffd166}}
+@keyframes rbysoju2w4{0%,41.19%{fill:#fff}39.69%{fill:#ffd166}}
+@keyframes rbysoju2w5{0%,42.44%{fill:#fff}41.19%{fill:#ffd166}}
+@keyframes rbysoju3{0%{opacity:0}45.000%{opacity:0}45.400%{opacity:1}50.190%{opacity:1}50.690%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju3w0{0%,46.95%{fill:#fff}45%{fill:#ffd166}}
+@keyframes rbysoju3w1{0%,48.57%{fill:#fff}46.95%{fill:#ffd166}}
+@keyframes rbysoju3w2{0%,50.19%{fill:#fff}48.57%{fill:#ffd166}}
+@keyframes rbysoju4{0%{opacity:0}56.667%{opacity:0}57.067%{opacity:1}62.053%{opacity:1}62.553%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju4w0{0%,58.69%{fill:#fff}56.67%{fill:#ffd166}}
+@keyframes rbysoju4w1{0%,60.37%{fill:#fff}58.69%{fill:#ffd166}}
+@keyframes rbysoju4w2{0%,62.05%{fill:#fff}60.37%{fill:#ffd166}}
+@keyframes rbysoju5{0%{opacity:0}68.333%{opacity:0}68.733%{opacity:1}71.320%{opacity:1}71.820%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju5w0{0%,69.28%{fill:#fff}68.33%{fill:#ffd166}}
+@keyframes rbysoju5w1{0%,71.32%{fill:#fff}69.28%{fill:#ffd166}}
+@keyframes rbysoju6{0%{opacity:0}75.000%{opacity:0}75.400%{opacity:1}98.867%{opacity:1}99.367%{opacity:0}100%{opacity:0}}
+@keyframes rbysoju6w0{0%,75.91%{fill:#fff}75%{fill:#ffd166}}
+@keyframes rbysoju6w1{0%,78.13%{fill:#fff}75.91%{fill:#ffd166}}
+@keyframes rbysoju6w2{0%,79.7%{fill:#fff}78.13%{fill:#ffd166}}
+@keyframes rbysoju6w3{0%,80.61%{fill:#fff}79.7%{fill:#ffd166}}
+@keyframes rbysoju6w4{0%,81.52%{fill:#fff}80.61%{fill:#ffd166}}
+@keyframes rbysoju6w5{0%,82.83%{fill:#fff}81.52%{fill:#ffd166}}
+@keyframes rbysoju6w6{0%,83.74%{fill:#fff}82.83%{fill:#ffd166}}
+@keyframes rbysoju6w7{0%,84.65%{fill:#fff}83.74%{fill:#ffd166}}
+@keyframes rbysoju6w8{0%,86.22%{fill:#fff}84.65%{fill:#ffd166}}
+@keyframes rbysoju6w9{0%,87.13%{fill:#fff}86.22%{fill:#ffd166}}
+@keyframes rbysoju6w10{0%,88.43%{fill:#fff}87.13%{fill:#ffd166}}
+@keyframes rbysoju6w11{0%,89.35%{fill:#fff}88.43%{fill:#ffd166}}
+@keyframes rbysoju6w12{0%,91.3%{fill:#fff}89.35%{fill:#ffd166}}
+@keyframes rbysoju6w13{0%,92.22%{fill:#fff}91.3%{fill:#ffd166}}
+@keyframes rbysoju6w14{0%,93.78%{fill:#fff}92.22%{fill:#ffd166}}
+@keyframes rbysoju6w15{0%,95.35%{fill:#fff}93.78%{fill:#ffd166}}
+@keyframes rbysoju6w16{0%,96.91%{fill:#fff}95.35%{fill:#ffd166}}
+@keyframes rbysoju6w17{0%,98.87%{fill:#fff}96.91%{fill:#ffd166}}</style>
+<rect width="640" height="360" fill="#0e1726"/>
+<g id="title"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk0"><text x="320" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#e8eef7">Half-life</text></g></g>
+<g id="left"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk17"><clipPath id="rbysojk19"><rect x="-10000" y="80.2" width="20000" height="27"/></clipPath><g clip-path="url(#rbysojk19)"><g class="a" style="animation-name:rbysojk19"><text x="176" y="100" text-anchor="end" font-size="18" font-weight="700" fill="#ffd166" class="a" style="animation-name:rbysojk39"><tspan x="176">16 atoms</tspan><tspan x="176" dy="28.8">8 atoms</tspan><tspan x="176" dy="28.8">4 atoms</tspan><tspan x="176" dy="28.8">2 atoms</tspan><tspan x="176" dy="28.8">1 atom</tspan></text></g></g></g></g>
+<g id="lab"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk18"><text x="184" y="100" text-anchor="start" font-size="16" font-weight="400" fill="#8fa3bf">left</text></g></g>
+<g id="a1"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk1"><circle cx="90" cy="134" r="14" fill="#ffd166"/></g></g>
+<g id="a2"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk2"><circle cx="134" cy="134" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk24"/></g></g>
+<g id="a3"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk3"><circle cx="178" cy="134" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk25"/></g></g>
+<g id="a4"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk4"><circle cx="222" cy="134" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk32"/></g></g>
+<g id="a5"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk5"><circle cx="90" cy="178" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk26"/></g></g>
+<g id="a6"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk6"><circle cx="134" cy="178" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk36"/></g></g>
+<g id="a7"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk7"><circle cx="178" cy="178" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk33"/></g></g>
+<g id="a8"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk8"><circle cx="222" cy="178" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk27"/></g></g>
+<g id="a9"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk9"><circle cx="90" cy="222" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk38"/></g></g>
+<g id="a10"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk10"><circle cx="134" cy="222" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk28"/></g></g>
+<g id="a11"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk11"><circle cx="178" cy="222" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk34"/></g></g>
+<g id="a12"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk12"><circle cx="222" cy="222" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk37"/></g></g>
+<g id="a13"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk13"><circle cx="90" cy="266" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk29"/></g></g>
+<g id="a14"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk14"><circle cx="134" cy="266" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk35"/></g></g>
+<g id="a15"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk15"><circle cx="178" cy="266" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk30"/></g></g>
+<g id="a16"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk16"><circle cx="222" cy="266" r="14" fill="#ffd166" class="a" style="animation-name:rbysojk31"/></g></g>
+<g id="c"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk20"><g id="c-axis"><line x1="330" y1="250" x2="600" y2="250" stroke="#30363d" stroke-width="2"/></g><g id="c-line"><path d="M357 120 L411 185 L465 217.5 L519 233.8 L573 241.9" fill="none" stroke="#3cff9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="a" style="animation-name:rbysojk22" pathLength="1" stroke-dasharray="1 2"/></g><g id="c-1"><circle cx="357" cy="120" r="5" fill="#3cff9a"/></g><g id="c-l1"><text x="357" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">0</text></g><g id="c-v1"><text x="357" y="111" text-anchor="middle" font-size="14" font-weight="600" fill="#e6edf3">16</text></g><g id="c-2"><circle cx="411" cy="185" r="5" fill="#3cff9a"/></g><g id="c-l2"><text x="411" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">1</text></g><g id="c-v2"><text x="411" y="176" text-anchor="middle" font-size="14" font-weight="600" fill="#e6edf3">8</text></g><g id="c-3"><circle cx="465" cy="217.5" r="5" fill="#3cff9a"/></g><g id="c-l3"><text x="465" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">2</text></g><g id="c-v3"><text x="465" y="208.5" text-anchor="middle" font-size="14" font-weight="600" fill="#e6edf3">4</text></g><g id="c-4"><circle cx="519" cy="233.8" r="5" fill="#3cff9a"/></g><g id="c-l4"><text x="519" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">3</text></g><g id="c-v4"><text x="519" y="224.8" text-anchor="middle" font-size="14" font-weight="600" fill="#e6edf3">2</text></g><g id="c-5"><circle cx="573" cy="241.9" r="5" fill="#3cff9a"/></g><g id="c-l5"><text x="573" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#8b949e">4</text></g><g id="c-v5"><text x="573" y="232.9" text-anchor="middle" font-size="14" font-weight="600" fill="#e6edf3">1</text></g></g></g>
+<g id="hl"><g class="a" style="transform-box:fill-box;transform-origin:center;animation-name:rbysojk21"><text x="465" y="306" text-anchor="middle" font-size="13" font-weight="400" fill="#8fa3bf">half-lives</text></g></g>
+<g class="a sub" style="animation-name:rbysoju0"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="0.60..4.91"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju0w0">Unstable</tspan> <tspan class="a w" style="animation-name:rbysoju0w1">atoms</tspan> <tspan class="a w" style="animation-name:rbysoju0w2">decay</tspan> <tspan class="a w" style="animation-name:rbysoju0w3">at</tspan> <tspan class="a w" style="animation-name:rbysoju0w4">random:</tspan> <tspan class="a w" style="animation-name:rbysoju0w5">no</tspan> <tspan class="a w" style="animation-name:rbysoju0w6">one</tspan> <tspan class="a w" style="animation-name:rbysoju0w7">can</tspan> <tspan class="a w" style="animation-name:rbysoju0w8">say</tspan> <tspan class="a w" style="animation-name:rbysoju0w9">which</tspan> <tspan class="a w" style="animation-name:rbysoju0w10">goes</tspan> <tspan class="a w" style="animation-name:rbysoju0w11">next.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rbysoju1"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="5.21..9.29"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju1w0">But</tspan> <tspan class="a w" style="animation-name:rbysoju1w1">half</tspan> <tspan class="a w" style="animation-name:rbysoju1w2">of</tspan> <tspan class="a w" style="animation-name:rbysoju1w3">them</tspan> <tspan class="a w" style="animation-name:rbysoju1w4">always</tspan> <tspan class="a w" style="animation-name:rbysoju1w5">go</tspan> <tspan class="a w" style="animation-name:rbysoju1w6">in</tspan> <tspan class="a w" style="animation-name:rbysoju1w7">the</tspan> <tspan class="a w" style="animation-name:rbysoju1w8">same</tspan> <tspan class="a w" style="animation-name:rbysoju1w9">time:</tspan> <tspan class="a w" style="animation-name:rbysoju1w10">the</tspan> <tspan class="a w" style="animation-name:rbysoju1w11">half-life.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rbysoju2"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="10.00..12.73"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju2w0">After</tspan> <tspan class="a w" style="animation-name:rbysoju2w1">one</tspan> <tspan class="a w" style="animation-name:rbysoju2w2">half-life,</tspan> <tspan class="a w" style="animation-name:rbysoju2w3">eight</tspan> <tspan class="a w" style="animation-name:rbysoju2w4">are</tspan> <tspan class="a w" style="animation-name:rbysoju2w5">left.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rbysoju3"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="13.50..15.06"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju3w0">After</tspan> <tspan class="a w" style="animation-name:rbysoju3w1">two,</tspan> <tspan class="a w" style="animation-name:rbysoju3w2">four.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rbysoju4"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="17.00..18.62"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju4w0">After</tspan> <tspan class="a w" style="animation-name:rbysoju4w1">three,</tspan> <tspan class="a w" style="animation-name:rbysoju4w2">two.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rbysoju5"><text x="320" y="338" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="20.50..21.40"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju5w0">Then</tspan> <tspan class="a w" style="animation-name:rbysoju5w1">one.</tspan></tspan></text></g>
+<g class="a sub" style="animation-name:rbysoju6"><text x="320" y="316.4" text-anchor="middle" font-size="18" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="4" paint-order="stroke" data-t="22.50..29.66"><tspan x="320"><tspan class="a w" style="animation-name:rbysoju6w0">Each</tspan> <tspan class="a w" style="animation-name:rbysoju6w1">half-life</tspan> <tspan class="a w" style="animation-name:rbysoju6w2">halves</tspan> <tspan class="a w" style="animation-name:rbysoju6w3">what</tspan> <tspan class="a w" style="animation-name:rbysoju6w4">is</tspan> <tspan class="a w" style="animation-name:rbysoju6w5">left,</tspan> <tspan class="a w" style="animation-name:rbysoju6w6">so</tspan> <tspan class="a w" style="animation-name:rbysoju6w7">the</tspan> <tspan class="a w" style="animation-name:rbysoju6w8">curve</tspan> <tspan class="a w" style="animation-name:rbysoju6w9">falls</tspan></tspan><tspan x="320" dy="1.2em"><tspan class="a w" style="animation-name:rbysoju6w10">fast,</tspan> <tspan class="a w" style="animation-name:rbysoju6w11">then</tspan> <tspan class="a w" style="animation-name:rbysoju6w12">slowly,</tspan> <tspan class="a w" style="animation-name:rbysoju6w13">and</tspan> <tspan class="a w" style="animation-name:rbysoju6w14">never</tspan> <tspan class="a w" style="animation-name:rbysoju6w15">quite</tspan> <tspan class="a w" style="animation-name:rbysoju6w16">reaches</tspan> <tspan class="a w" style="animation-name:rbysoju6w17">zero.</tspan></tspan></text></g>
+
+
+</svg>

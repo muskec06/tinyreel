@@ -120,6 +120,7 @@ Every scene is one `.reel` file and one SVG. Click a poster for the MP4, or open
 | <a href="https://muskec06.github.io/tinyreel/media/lever.mp4"><img src="https://muskec06.github.io/tinyreel/media/lever.jpg" width="400" alt="A seesaw tips toward a 2 kg weight until a 1 kg weight moves out to twice the distance and it balances; a crowbar lifts a rock"></a><br>**Physics**: the lever rule, weight times distance; weights ride the beam with `in=` and one `spin` tips it all · [`.reel`](examples/lever.reel) · [SVG](docs/gallery/lever.svg) | <a href="https://muskec06.github.io/tinyreel/media/doppler.mp4"><img src="https://muskec06.github.io/tinyreel/media/doppler.jpg" width="400" alt="A car with a siren drives past a listener; wave rings bunch up ahead of it and spread out behind, and the siren drops in pitch as it passes"></a><br>**Physics, with sound**: the Doppler effect; a two-tone siren written with `notes` drops two semitones as the car passes · [`.reel`](examples/doppler.reel) · [SVG](docs/gallery/doppler.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/dns.mp4"><img src="https://muskec06.github.io/tinyreel/media/dns.jpg" width="400" alt="A browser asks a resolver for example.com; a message dot visits the root, the .com servers and the site's name server, and the address comes back into a cache"></a><br>**Computing**: how a name finds its address; one dot makes every trip with `move`, the answer changes with one `words` line · [`.reel`](examples/dns.reel) · [SVG](docs/gallery/dns.svg) | <a href="https://muskec06.github.io/tinyreel/media/photosynthesis.mp4"><img src="https://muskec06.github.io/tinyreel/media/photosynthesis.jpg" width="400" alt="Sunlight falls on a leaf; carbon dioxide comes in from the air and water rises from the roots; sugar forms inside and oxygen leaves"></a><br>**Biology**: photosynthesis; light rays drawn with `draw`, molecules move in as steps, sugar pops in with `scale` · [`.reel`](examples/photosynthesis.reel) · [SVG](docs/gallery/photosynthesis.svg) |
 | <a href="https://muskec06.github.io/tinyreel/media/supply-demand.mp4"><img src="https://muskec06.github.io/tinyreel/media/supply-demand.jpg" width="400" alt="A falling demand line and a rising supply line cross at five dollars; demand moves right and the crossing rises to six dollars"></a><br>**Economics**: supply and demand; lines drawn with `draw`, one `move` shifts demand and the price follows · [`.reel`](examples/supply-demand.reel) · [SVG](docs/gallery/supply-demand.svg) | <a href="https://muskec06.github.io/tinyreel/media/bubble-sort.mp4"><img src="https://muskec06.github.io/tinyreel/media/bubble-sort.jpg" width="400" alt="Five bars sorted pass by pass; a yellow frame compares two neighbours and the bigger one swaps right until all bars are green"></a><br>**Algorithms**: bubble sort; step `move`s swap the bars, `words` counts the swaps and the passes, `color` marks a sorted bar · [`.reel`](examples/bubble-sort.reel) · [SVG](docs/gallery/bubble-sort.svg) |
+| <a href="https://muskec06.github.io/tinyreel/media/half-life.mp4"><img src="https://muskec06.github.io/tinyreel/media/half-life.jpg" width="400" alt="Sixteen yellow atoms; each half-life half of those left turn grey while a green curve halves from 16 to 1"></a><br>**Physics**: half-life; `color` on a list of atoms decays them, `words` counts what is left, `draw` traces the halving curve · [`.reel`](examples/half-life.reel) · [SVG](docs/gallery/half-life.svg) | |
 
 No network at hand? The silent previews in [`docs/gallery/`](docs/gallery/) (`*.preview.svg`) are plain SVG images that loop anywhere.
 
@@ -144,6 +145,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | eclipse (28 s, parts, `sub=words`) | 679 | 8,140 | 12.0× | 448.4 KB |
 | git-branch (21 s, parts, `sub=words`) | 827 | 5,748 | 7.0× | 323.4 KB |
 | greeting | 371 | 1,175 | 3.2× | 97.6 KB |
+| half-life (30 s, `sub=words`) | 817 | 7,805 | 9.6× | 414.6 KB |
 | heartbeat (22.5 s, `sub=words`) | 814 | 9,245 | 11.4× | 398.5 KB |
 | hello | 579 | 1,848 | 3.2× | 159.5 KB |
 | jingle | 679 | 2,024 | 3.0× | 108.3 KB |
@@ -164,7 +166,7 @@ What a model has to write for the same scene. The right column is the compiler's
 | supply-demand (26 s, `sub=words`) | 727 | 5,569 | 7.7× | 430.0 KB |
 | tides (29 s, `sub=words`) | 699 | 7,213 | 10.3× | 500.6 KB |
 | water-cycle (18 s, `sub=words`) | 874 | 6,582 | 7.5× | 290.7 KB |
-| **total** | **27,226** | **189,347** | **7.0×** | |
+| **total** | **28,043** | **197,152** | **7.0×** | |
 
 The `chart` shape took data-story from 651 to 407 tokens (431 since it also counts "+100%") (`chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4 labels=Q1,Q2,Q3,Q4` replaces twelve shapes).
 

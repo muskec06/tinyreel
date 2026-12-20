@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `half-life` (30 s): sixteen atoms, half of those left decay each half-life (`color` on a list), `words` counts what is left, `draw` traces the halving curve on a line chart. 817 tokens, 9.6× fewer than SVG + CSS.
 
 ## 0.180.0 — 2026-12-20 (Agents edit bubble sort)
 - Edit eval: two cases on bubble-sort (sorted bars orange, every swap 0.8 s); 8 of 8 land, all 117 of 128.
