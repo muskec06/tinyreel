@@ -195,7 +195,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-bubble-sort](steps/phase-178/01-bubble-sort.md) | done | 9c0333d |
-| [02-phase178-gate](steps/phase-178/02-phase178-gate.md) | done | HASH |
+| [02-phase178-gate](steps/phase-178/02-phase178-gate.md) | done | 53a645d |
 
 ## Phase 179 — Agents edit bubble sort
 
@@ -214,7 +214,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-178/02-phase178-gate — done (HASH)
+### phase-178/02-phase178-gate — done (53a645d)
 - What exists: report docs/reports/2026-12-20-phase-178.md, 0.179.0, phase-179 step files (two edit cases on bubble-sort; gate).
 - Next step will use: the edit-eval routine (edit-bases, edits.jsonl, --self, --live cap $0.3). Left: none.
 
