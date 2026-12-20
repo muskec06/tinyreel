@@ -213,7 +213,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
-| [02-first-screen](steps/phase-190/02-first-screen.md) | done | HASH |
+| [02-first-screen](steps/phase-190/02-first-screen.md) | done | c6e364a |
 | [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | pending | |
 
 ## Tried and rejected
@@ -226,7 +226,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-190/02-first-screen — done (HASH)
+### phase-190/02-first-screen — done (c6e364a)
 - What exists: README "Six scenes, one file each" (seasons, neural-net, dns, supply-demand, doppler, agent-edit) above Overview, with a two-line clone+build; docs/launch/{show-hn,linkedin,reddit-*}.md lead with the same six MP4 links; test/first-screen.test.js keeps all of them in step.
 - Picked by range and by a still grid (one per field); the full gallery stays below unchanged.
 - Next step will use: phase-190/03 gate (0.191.0, release candidate).
