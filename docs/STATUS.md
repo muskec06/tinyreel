@@ -197,7 +197,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-half-life](steps/phase-180/01-half-life.md) | done | ef4c960 |
-| [02-phase180-gate](steps/phase-180/02-phase180-gate.md) | done | HASH |
+| [02-phase180-gate](steps/phase-180/02-phase180-gate.md) | done | 3b333e7 |
 
 ## Phase 181 — Agents edit half-life
 
@@ -216,7 +216,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-180/02-phase180-gate — done (HASH)
+### phase-180/02-phase180-gate — done (3b333e7)
 - What exists: report docs/reports/2026-12-20-phase-180.md, 0.181.0, phase-181 step files (two edit cases on half-life; gate).
 - Next step will use: the edit-eval routine (edit-bases, edits.jsonl, --self, --live cap $0.3). Left: none.
 
