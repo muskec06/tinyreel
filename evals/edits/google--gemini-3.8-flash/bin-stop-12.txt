@@ -1,0 +1,76 @@
+```reel
+# Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 15; the carry from 7 to 8 is slowed down.
+reel 640x360 33s bg=#0e1726 poster=21 sub=words
+
+text title 320,48 "Counting in binary" size=26 weight=700 fill=#e8eef7
+text p8 205,108 "8" size=16 fill=#8fa3bf
+rect l8 170,120 70x70 r=12 fill=#1d2b4a stroke=#2c3b5a width=2
+rect g8 170,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+text d8 205,168 "0" size=34 weight=700 font=mono fill=#e8eef7
+text p4 295,108 "4" size=16 fill=#8fa3bf
+rect l4 260,120 70x70 r=12 fill=#1d2b4a stroke=#2c3b5a width=2
+rect g4 260,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+text d4 295,168 "0" size=34 weight=700 font=mono fill=#e8eef7
+text p2 385,108 "2" size=16 fill=#8fa3bf
+rect l2 350,120 70x70 r=12 fill=#1d2b4a stroke=#2c3b5a width=2
+rect g2 350,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+text d2 385,168 "0" size=34 weight=700 font=mono fill=#e8eef7
+text p1 475,108 "1" size=16 fill=#8fa3bf
+rect l1 440,120 70x70 r=12 fill=#1d2b4a stroke=#2c3b5a width=2
+rect g1 440,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+text d1 475,168 "0" size=34 weight=700 font=mono fill=#e8eef7
+text eq 320,250 "0" size=44 weight=700 fill=#3cff9a
+text dl 320,282 "in decimal" size=13 fill=#5c6b8a
+
+fade title 0s..0.5s
+fade l8,l4,l2,l1,d8,d4,d2,d1 0.4s..0.8s stagger=0.12
+fade eq,dl 1s..1.4s
+hide g8,g4,g2,g1 0s
+fade p1,p2,p4,p8 7.4s..7.8s stagger=0.5
+show g8 20.4s
+words d8 20.4s "0,1"
+show g4 13.5s
+hide g4 20.4s
+show g4 26.2s
+words d4 13.5s,20.4s,26.2s "0,1,0,1"
+show g2 11.7s
+hide g2 13.5s
+show g2 15.3s
+hide g2 20.4s
+show g2 24.6s
+hide g2 26.2s
+words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s "0,1,0,1,0,1,0"
+show g1 10.8s
+hide g1 11.7s
+show g1 12.6s
+hide g1 13.5s
+show g1 14.4s
+hide g1 15.3s
+show g1 16.2s
+hide g1 20.4s
+show g1 23.8s
+hide g1 24.6s
+show g1 25.4s
+hide g1 26.2s
+words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,0,1,0,1,0,1,0,1,0,1,0"
+words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,2,3,4,5,6,7,8,9,10,11,12"
+
+say 0.6s "Computers count with bits: little switches that are on or off."
+say +0.3s "Each bit is worth twice the one on its right: one, two, four, eight."
+say 10.8s "Count up, and the right bit flips every time."
+say 17s "At seven, the three right bits are on."
+say 20.4s "One more, and they all carry into the eight."
+say 29.2s "Four bits make sixteen numbers, from zero to fifteen."
+sfx 10.8s click vol=0.3
+sfx 11.7s click vol=0.3
+sfx 12.6s click vol=0.3
+sfx 13.5s click vol=0.3
+sfx 14.4s click vol=0.3
+sfx 15.3s click vol=0.3
+sfx 16.2s click vol=0.3
+sfx 20.4s click vol=0.3
+sfx 23.8s click vol=0.3
+sfx 24.6s click vol=0.3
+sfx 25.4s click vol=0.3
+sfx 26.2s click vol=0.3
+```

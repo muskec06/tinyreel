@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on binary-count (lit bits green, stop at 12); 7 of 8 land, all 146 of 160.
 
 ## 0.188.0 — 2026-12-20 (Counting in binary)
 - New example `binary-count` (33 s): four bits worth 8, 4, 2 and 1 count 0 to 15; `show`/`hide` chains light the bits, `words` cue lists flip the digits and the decimal, the carry from 7 to 8 is slowed down. 1,493 tokens, 6.2× fewer than SVG + CSS.

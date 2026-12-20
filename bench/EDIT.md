@@ -6,14 +6,14 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 152 | 139 | 3 / 3 |
+| 160 | 146 | 3 / 3 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 38/38 | 37 | 35 | 35 | 3 / 2 | 1770.5 | – | 0 | $0.045 |
-| google/gemini-3.8-flash | 38/38 | 38 | 36 | 36 | 3 / 2 | 3222.5 | – | 0 | $0.734 |
-| openai/gpt-6.2-sol | 38/38 | 38 | 36 | 36 | 3.5 / 3 | 910.5 | – | 0 | $0.458 |
-| qwen/qwen3.8-flash | 38/38 | 33 | 32 | 32 | 2.5 / 2.5 | 4461 | – | 0 | $0.125 |
+| anthropic/claude-haiku-5.5 | 40/40 | 38 | 36 | 36 | 3.5 / 2.5 | 1821 | – | 0 | $0.050 |
+| google/gemini-3.8-flash | 40/40 | 40 | 38 | 38 | 3 / 2.5 | 3222.5 | – | 0 | $0.773 |
+| openai/gpt-6.2-sol | 40/40 | 40 | 38 | 38 | 4 / 3 | 913.5 | – | 0 | $0.498 |
+| qwen/qwen3.8-flash | 40/40 | 35 | 34 | 34 | 3 / 3 | 4461 | – | 0 | $0.132 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -55,12 +55,15 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | nn-fifth-hidden | Add a fifth hidden unit. | 1817 | 3/4 | 76 | – |
 | gd-loss-04 | Make the final loss 0.4 instead of 0.5. | 913 | 4/4 | 2 | – |
 | gd-two-more-steps | Add two more small steps so the yellow ball stops at 50%. | 913 | 4/4 | 6 | – |
+| bin-green | Make the lit bits green instead of yellow. | 1532 | 4/4 | 8 | – |
+| bin-stop-12 | Stop counting at 12 instead of 15. | 1532 | 3/4 | 14 | – |
 
 ## Not landed, or with warnings
 
 - anthropic/claude-haiku-5.5 · van-wait: missing /^(reel\s+640x360\s+20\.5s\b|part\s+20\.5s\b)/
 - anthropic/claude-haiku-5.5 · heart-100: missing /^scale\s+heart\s+3\.9s\.\.4\.2s\s.*swing=/
 - anthropic/claude-haiku-5.5 · tides-three-days: line 25: words has 12 words, so it needs 11 change times (one per word after the first), not 12
+- anthropic/claude-haiku-5.5 · bin-stop-12: line 56: words has 13 words, so it needs 12 change times (one per word after the first), not 13
 - google/gemini-3.8-flash · van-wait: missing /^(reel\s+640x360\s+20\.5s\b|part\s+20\.5s\b)/
 - google/gemini-3.8-flash · half-four-seconds: missing /^color\s+a4\b[^\n]*\s14s/; missing /^color\s+a6\b[^\n]*\s18s/; missing /^color\s+a9\b[^\n]*\s22s/; missing /^words\s+left\s+10s,14s,18s,22s\b/; 0 voices, want 7
 - openai/gpt-6.2-sol · ohm-no-r: still /^\w+\s+rlab\b/
@@ -74,7 +77,7 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 ## Does the rest of the scene follow?
 
-[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (–) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 0 of 152, $0.000. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (–) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 0 of 160, $0.000. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
 
 | cause (score below 5) | edits | of them ≤ 3 |
 | --- | ---: | ---: |
@@ -88,10 +91,10 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 14/38 | 14 | 14 | 14 | 445.5 | 35, 1770.5 | $0.008 |
-| google/gemini-3.8-flash | 14/38 | 14 | 14 | 14 | 1102 | 36, 3222.5 | $0.129 |
-| openai/gpt-6.2-sol | 14/38 | 2 | 2 | 2 | 100.5 | 36, 910.5 | $0.048 |
-| qwen/qwen3.8-flash | 14/38 | 14 | 14 | 14 | 731 | 32, 4461 | $0.018 |
+| anthropic/claude-haiku-5.5 | 14/40 | 14 | 14 | 14 | 445.5 | 36, 1821 | $0.008 |
+| google/gemini-3.8-flash | 14/40 | 14 | 14 | 14 | 1102 | 38, 3222.5 | $0.129 |
+| openai/gpt-6.2-sol | 14/40 | 2 | 2 | 2 | 100.5 | 38, 913.5 | $0.048 |
+| qwen/qwen3.8-flash | 14/40 | 14 | 14 | 14 | 731 | 34, 4461 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer
 - openai/gpt-6.2-sol · hello-led: no JSON list in the answer

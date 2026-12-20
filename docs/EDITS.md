@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 139 of 147 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 146 of 155 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -2250,6 +2250,139 @@ Qwen 3.8 Flash
 + words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s,14.7s,15.9s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5,loss 0.4,loss 0.3"
 + sfx 14.7s click vol=0.3
 + sfx 15.9s click vol=0.3
+```
+
+</details>
+
+### bin-green
+
+> Make the lit bits green instead of yellow.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=tVbLbus4DN37K4h0OYQhyvKjHXgxuJjZzjc4tpwIdaxUUur0fv1AsuKmE9-gaHG3pM7hORQl8AF-6NPo1LgDNcJWjY15e4JenwxslbMwaeP2UCEIBA7N2AFB6xHQG30ABk4D5X-C20toG2Pe5njp4xUoC3bQk-yg09OYJkbKAQrBzlnBIMssbHf1A5NU8gKO2jppak5gT9t60qazSeLk2YFTbpCQcYaigs2t3g1Y9VPWvIBJqt3e1SVj0KthqB9kJWVfzjTHCjjLkVgFmypiqIgHq77Jtn1iZOtgqIBKhsQZlOxcMjA18XiOOr4VDVhn9LOsH3ibbfMGJtW5fc1n-O4OPG9EQWKB931HRRHh2SyzizKLCjYsyszEB2t6dPVBj3rNpAD-GE2KuyYF8OIbJu_AP2MyyvyiSQ5ZFU3yuyY5ZPk3TN6Bf8ZklPlFkwSijCbprkkCIb5h8g78MyajzK-ZlC_hXfOcvaOFuH3HWdv3j02sOMyYisNGjdDJVh2a4dKh7CK9LbZVkyR908n4gzCbpizN7RwbKhwEDhwHwq7CTmDHsSNgqQjnKgvWNbudNDVLic8g-YLdAGTTlFJhk73qJOwq3AnccdwRsEh-JDxyPAo8VlAGwvIjYZ7YvZ78X8F9wST8d_PbT4WFDUPaxCMCKPOq52IiAi45XqR8gcejGI5gSAUqvKLjQJSWFzoeyZdcnmbvuetSHLhIi6tcKLzkvL-LjFgCZzGB8iLJU8zCMEAWefg_mQTk7yCWoyh6yfF3KfTBAgGJ96uhaGjJBdGX3LU9Ap5d15vNLrn8mvPaOnnr7CoXGrHkKs8S2xItYWyOt3BpkZccG0Vzc-Z2eUmXpuXLnWIoOTcQQ4mbNuJNW2cR8uV3i-CYocAcCyyxwkckhkRIHClDEkj5Jkls8wYsIH7ow_HkpLFxq5iU24fN4wkG5fyrtZNy7V5acPvGQWMk6BG0Ad336SYw_cHSzMLm76YNUL91zGuLm1Qrw2qixwDzG43xX8uTjyC4SWNYdhDCjxMJQ4fipgGnI4a9x9MEbKjRD-poQb5K8wZOHeQFWVrY_OXAylc5YsC4vZFXSBstREB87v-OEg7ayKXUGzTDEDcqNTodqK418sfwuP9ZNrVD8yzBqrOTcoTxdNhKY3Hexn5Ko_1C1qveZz1Df44u20G1z_Cqh5ql2Rz3k7EW97OyFvfTsxb387QW9xO2Fg_f1W18btFKPFvXHyZ1LZ7_gudXdf18r8fX61a3df8D"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-green-before.jpg" width="200" alt="bin-green: before"></a><br>[`binary-count.reel`](../evals/edit-bases/binary-count.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=tVbLbuM4ELzrKxrKcRsCSVGPZKHDYrB73W-QJcomIosOSUf2fP2CD8vOWmMECebazaquajaJfoIf6jhZOW1BTrCRU6vPLzCoo4aNtAZmpe0OagSOwKCdeqDQOQQMWu2BgFVAiz_B7gR0rdbnEK9cvAZpwIxqFj30ap6yRAsxQsnJKS8J5LmBzbZ5IoJWrISDMlbohlEwx00zK92bJLHiZMFKOwrIGUFeQ3qvNwUjf4qGlTALud3ZpiIEBjmOzZOohRiqQHOogZECKakhrSOGlvFgPbT5Zki06CyMNdCKIGUEKnKqCOiGsniO9mzDWzBWq1fRPLEu3xQtzLK3u4YF-PYRnBckv8LzbhieL_A8yOyjzLKGlESZOf9gTU222atJrZnkwJ6jSf7QJAdWfsPkI_gnTEaZXzTJIK-jSfbQJIO8-IbJR_BPmIwyv2iSAq-iSfrQJAXOv2HyEfwTJqPMr5kUb_5ds4Jc0Zzfv-NQOVYcA6ZmkMoJetHJfTteOpRHRNGVm7pNkqHtRfxBiMkykhUmxMYaR44jw5FiX2PPsWfYUyAZ9-dqA8a2263QDckoCyDxhv0I1GQZzbhJdrIXsK1xy3HLcEuBRPIDxQPDA8dDDZUnrD4SFonZqdn9FcwVTPx_F95-xg2kBGkaj3CguVMdivEIuORYmbEFHo-iP4I-5anwho4BpVl1oWORfMkVWX7N3ZZiwHhW3uR84SXn_F1kxBIYxHjKiyRHEYShhyzy8H8yKVB3B7EcjaKXHLtKoR8sUKD8ejU0GlpyXvQld2uPAstv6wWzS6645by1Tp11cpPzjVhytWOJbYmWMDbHWbi0yEmOjaKhOaFdTtKlacVyp-hLhgaiL3HXRrxraxAh3n63CIY5ciywxAprfEZKkFKkDGmOlCMt0iQx7RmIR_xQ-8PRCm3iVjFLu_ObxwuM0rpXa2Zpu50wYHethVYLUBMoDWoYstQz_UGy3ED6d9t5qNs6wtpiZ9kJv5qoycPcRqPd1_LiIgh2VuiXHQT_40RC36G4acDxgH7vcTQe62sMozwYEO9Cn8HKvbggKwPpXxaMeBcTeozdaXGDNNFCBMTn_u8kYK-0WEqdoR3HuFHJySpPdauRPfvH_c-yqe3bVwFGnqwQE0zH_UZog2Eb-ym0cgvZIAeXdQzDKbrsRtm9wrsaG5LlIe4mYy3uZmUt7qZnLe7maS3uJmwt7r-r-3ho0Uo8X9fvJ3UtXvyC51d13Xyvx9fr1vd1_wM"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-green-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=tVbRbqs4EH3nK0b0cUfINgbcrnhYXe2-7jcQMMQqwantlPR-_crGoemGG1Wt7uuMz5lzxmNrHuCHPk1OTQOoCXZqaszbE_T6ZGCnnIVZG7cHgcARGDRTBxRaj4De6AMQcBpo8Se4vYS2MeZtiVc-LkBZsKOeZQednqcsMVKOUHJyzksCeW5hN9QPRNKKlXDU1klTMwr2tKtnbTqbJE6eHTjlRgk5I8gFpLd6U7Dqp6xZCbNUw97VFSHQq3GsH6SQsq8WmqMARgqkREAqIoaW8aDom3zXJ0a2DkYBtCJIGYGKnCsCpqYsnqMd2_EGrDP6WdYPrM13RQOz6ty-Zgt8uAfnRZMXKzxv-_7xAs8XmV2UWQpISZSZ8w_W9OTqg570lkkO7DGa5HdNcmDlN0zeg3_CZJT5RZMMchFNsrsmGeTFN0zeg3_CZJT5RZMUeBVN0rsmKXD-DZP34J8wGWV-zaR8Ce-aFeQdzfntO14qx4rjghEMUjVBJ1t1aMZLh_KIKNpyJ5ok6ZtOxh-E2CwjWWGX2Chw5DgyHCl2AjuOHcOOAsl4OCcsWNcMgzQ1yShbQPIFuxGozTKacZvsVSdhEDhwHBgOFEgkP1I8MjxyPAqoAmH1kbBI7F7P_q9gvmAS_rvl7WfcQkqQpvEIB5p71UsxHgGXHCsztsLjUQxHMKQCFV7RMaA0qy50LJKvuSLL33PXpRgwnpVXuVB4zXl_FxmxBC5iAuVFkqdYhGGArPLwfzIpUH8HsRyNotcce5dCP1igQPn71dBoaM0F0ZfctT0KLL-ut5hdc8U157V16q2Tq1xoxJoTniW2JVrC2Bxv4dIiLzk2ii7NWdrlJV2aVqx3iqHk0kAMJW7aiDdtXUTIl98tgmGOHAsssUKBj0gJUoqUIc2RcqRFmiS2eQMSED_04Xhy0ti4VczK7cPm8QSjcv7V2lm5di8tuH3joDES9ATagO77LA1Mf5Ast5D-3bQB6reOZW1xs2plWE30FGB-ozH-a3nyEQQ3awzLDkL4cSJh6FDcNOB0xLD3eJqADTX6UR0tyFdp3sCpg7wgKwvpXw6sfJUTBozbG3mFtNFCBMTn_u8k4aCNXEu9QTOOcaNSk9OB6lojewyP-591Uzs0zxKsOjspJ5hOh500Fpdt7Kc02i9kvep91jP05-iyHVX7DK96rEmWL3E_GVtxPytbcT89W3E_T1txP2Fb8fBd3caXFm3E8239YVK34sUveH5V18_3dny7rrit-x8"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-green-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=tVbLbuM4ELzrKxrKcRsCX3okCx0Wg93rfoMsUTIRWXRIOnLm6xekaMVZa4wgwVy7WdVVzSbRD_BDnyanpgHUBDs1NebtCXp9MrBTzsKsjdtDhSAQGDRTBxRaj4De6AMQcBpo_ie4vYS2MeZtiZc-XoGyYEc9yw46PU9ZYqQcoRDkzAsCnFvYDfUDkbRkBRy1ddLUjII97epZm84miZNnB065UQJnBEUF6a3eFKz6KWtWwCzVsHd1SQj0ahzrB1lJ2ZcLzbECRnKkpIK0ihhaxINV3_BdnxjZOhgroCVBygiU5FwSMDVl8Rzt2E40YJ3Rz7J-YC3f5Q3MqnP7mi3w4R6cC8nZCudt3z9e4HyR2UWZRQUpiTK5-GBNT64-6ElvmRTAHqNJcdekAFZ8w-Q9-CdMRplfNMmAV9Eku2uSAc-_YfIe_BMmo8wvmqQgymiS3jVJQYhvmLwH_4TJKPNrJuVLeNcsJ-9oIW7f8VI5VhwXTMUgVRN0slWHZrx0iEdE3ha7qkmSvulk_EGIzTKS5XaJjRWOAkeGI8Wuwk5gx7CjQDIRzlUWrGuGQZqaZJQtIPmC3QjUZhnNhE32qpMwVDgIHBgOFEgkP1I8MjwKPFZQBsLyI2Ge2L2e_V_BfMEk_HfL28-EhZQgTeMRAZR71UsxEQGXHCsytsLjUQxHMKQCFV7RMaA0Ky90LJKvuTzj77nrUgyYyIqrXCi85ry_i4xYAhcxgfIiyVMswjBAVnn4P5kUqL-DWI5G0WuOvUuhHyxQoOL9amg0tOaC6Evu2h4Fxq_rLWbXXH7NeW2deuvkKhcaseYqzxLbEi1hbI63cGmRlxwbRZfmLO3yki5Ny9c7xVByaSCGEjdtxJu2LiLky-8WwZCjwBwLLLHCR6QEKUXKkHKkAmmeJolt3oAExA99OJ6cNDZuFbNy-7B5PMGonH-1dlau3UsLbt84aIwEPYE2oPs-SwPTHyTjFtK_mzZA_daxrC1uVq0Mq4meAsxvNMZ_LU8-guBmjWHZQQg_TiQMHYqbBpyOGPYeTxOwoUY_qqMF-SrNGzh1kBdkaSH9y4GVr3LCgHF7I6-QNlqIgPjc_50kHLSRa6k3aMYxblRqcjpQXWtkj-Fx_7NuaofmWYJVZyflBNPpsJPG4rKN_ZRG-4WsV73Peob-HF22o2qf4VWPNcn4EveTsRX3s7IV99OzFffztBX3E7YVD9_VbXxp0Uacb-sPk7oVz3_B86u6fr6349t1q9u6_wE"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-green-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=tVbLbuM4ELzrKxrKcRsCSVGPZKHDYrB73W-QJUomIosOSUfOfP2CDyvOWmMECebazaquajaJfoAf6jRbOY8gZ9jJudVvTzCok4adtAYWpe0eagSOwKCde6DQOQQMWh2AgFVAiz_B7gV0rdZvIV65eA3SgJnUInro1TJniRZigpKTc14SyHMDu7F5IIJWrISjMlbohlEwp12zKN2bJLHibMFKOwnIGUFeQ3qrNwUjf4qGlbAIOe5tUxECg5ym5kHUQgxVoDnWwEiBlNSQ1hFDy3iwHtp8NyRadBamGmhFkDICFTlXBHRDWTxHe7bjLRir1bNoHliX74oWFtnbfcMCfLwH57xnwwrPu2F4vMDzILOPMssaUhJl5vyDNTXb5qBmtWWSA3uMJvldkxxY-Q2T9-CfMBllftEkg7yOJtldkwzy4hsm78E_YTLK_KJJCryKJuldkxQ4_4bJe_BPmIwyv2ZSvPh3zQryjub89h2HyrHiFDA1g1TO0ItOHtrp0qE8Ioqu3NVtkgxtL-IPQkyWkawwITbVOHGcGE4U-xp7jj3DngLJuD9XGzC2HUehG5JRFkDiBfsJqMkymnGT7GUvYKxx5DgyHCmQSH6keGR45HisofKE1UfCIjF7tbi_grmCif_vwtvPuIGUIE3jEQ40d6pDMR4BlxwrM7bC41H0R9CnPBVe0TGgNKsudCySr7kiy99z16UYMJ6VVzlfeM05fxcZsQQGMZ7yIslRBGHoIas8_J9MCtTdQSxHo-g1x96l0A8WKFD-fjU0GlpzXvQld22PAsuv6wWza6645ry2Tp11cpXzjVhztWOJbYmWMDbHWbi0yEmOjaKhOaFdTtKlacV6p-hLhgaiL3HTRrxpaxAhXn63CIY5ciywxAprfERKkFKkDGmOlCMt0iQx7RsQj_ihDseTFdrErWKRdu83jyeYpHWv1izSdnthwO5bC60WoGZQGtQwZKln-oNkuYH077bzULd1hLXFLrITfjVRs4e5jUa7r-XJRRDsotAvOwj-x4mEvkNx04DTEf3e42g81tcYJnk0IF6FfgMrD-KCrAykf1kw4lXM6DF2r8UV0kQLERCf-7-zgIPSYi31Bu00xY1KzlZ5qmuN7NE_7n_WTe3QPgsw8myFmGE-HXZCGwzb2E-hlVvIBjm4rGMYztFlN8nuGV7V1JAsD3E3GVtxNytbcTc9W3E3T1txN2Fbcf9d3cZDizbi-bZ-P6lb8eIXPL-q6-Z7O75dt76t-x8"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-green-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +4 −4 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- rect g8 170,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g4 260,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g2 350,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g1 440,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
++ rect g8 170,120 70x70 r=12 fill=#14503a stroke=#3cff9a width=3
++ rect g4 260,120 70x70 r=12 fill=#14503a stroke=#3cff9a width=3
++ rect g2 350,120 70x70 r=12 fill=#14503a stroke=#3cff9a width=3
++ rect g1 440,120 70x70 r=12 fill=#14503a stroke=#3cff9a width=3
+
+GPT-6.2 Sol
+- rect g8 170,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g4 260,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g2 350,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g1 440,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
++ rect g8 170,120 70x70 r=12 fill=#145a35 stroke=#3cff9a width=3
++ rect g4 260,120 70x70 r=12 fill=#145a35 stroke=#3cff9a width=3
++ rect g2 350,120 70x70 r=12 fill=#145a35 stroke=#3cff9a width=3
++ rect g1 440,120 70x70 r=12 fill=#145a35 stroke=#3cff9a width=3
+
+Gemini 3.8 Flash
+- rect g8 170,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g4 260,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g2 350,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g1 440,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
++ rect g8 170,120 70x70 r=12 fill=#134e32 stroke=#3cff9a width=3
++ rect g4 260,120 70x70 r=12 fill=#134e32 stroke=#3cff9a width=3
++ rect g2 350,120 70x70 r=12 fill=#134e32 stroke=#3cff9a width=3
++ rect g1 440,120 70x70 r=12 fill=#134e32 stroke=#3cff9a width=3
+
+Qwen 3.8 Flash
+- rect g8 170,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g4 260,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g2 350,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
+- rect g1 440,120 70x70 r=12 fill=#5a4614 stroke=#ffd166 width=3
++ rect g8 170,120 70x70 r=12 fill=#144d2f stroke=#3cff9a width=3
++ rect g4 260,120 70x70 r=12 fill=#144d2f stroke=#3cff9a width=3
++ rect g2 350,120 70x70 r=12 fill=#144d2f stroke=#3cff9a width=3
++ rect g1 440,120 70x70 r=12 fill=#144d2f stroke=#3cff9a width=3
+```
+
+</details>
+
+### bin-stop-12
+
+> Stop counting at 12 instead of 15.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=tVbLbus4DN37K4h0OYQhyvKjHXgxuJjZzjc4tpwIdaxUUur0fv1AsuKmE9-gaHG3pM7hORQl8AF-6NPo1LgDNcJWjY15e4JenwxslbMwaeP2UCEIBA7N2AFB6xHQG30ABk4D5X-C20toG2Pe5njp4xUoC3bQk-yg09OYJkbKAQrBzlnBIMssbHf1A5NU8gKO2jppak5gT9t60qazSeLk2YFTbpCQcYaigs2t3g1Y9VPWvIBJqt3e1SVj0KthqB9kJWVfzjTHCjjLkVgFmypiqIgHq77Jtn1iZOtgqIBKhsQZlOxcMjA18XiOOr4VDVhn9LOsH3ibbfMGJtW5fc1n-O4OPG9EQWKB931HRRHh2SyzizKLCjYsyszEB2t6dPVBj3rNpAD-GE2KuyYF8OIbJu_AP2MyyvyiSQ5ZFU3yuyY5ZPk3TN6Bf8ZklPlFkwSijCbprkkCIb5h8g78MyajzK-ZlC_hXfOcvaOFuH3HWdv3j02sOMyYisNGjdDJVh2a4dKh7CK9LbZVkyR908n4gzCbpizN7RwbKhwEDhwHwq7CTmDHsSNgqQjnKgvWNbudNDVLic8g-YLdAGTTlFJhk73qJOwq3AnccdwRsEh-JDxyPAo8VlAGwvIjYZ7YvZ78X8F9wST8d_PbT4WFDUPaxCMCKPOq52IiAi45XqR8gcejGI5gSAUqvKLjQJSWFzoeyZdcnmbvuetSHLhIi6tcKLzkvL-LjFgCZzGB8iLJU8zCMEAWefg_mQTk7yCWoyh6yfF3KfTBAgGJ96uhaGjJBdGX3LU9Ap5d15vNLrn8mvPaOnnr7CoXGrHkKs8S2xItYWyOt3BpkZccG0Vzc-Z2eUmXpuXLnWIoOTcQQ4mbNuJNW2cR8uV3i-CYocAcCyyxwkckhkRIHClDEkj5Jkls8wYsIH7ow_HkpLFxq5iU24fN4wkG5fyrtZNy7V5acPvGQWMk6BG0Ad336SYw_cHSzMLm76YNUL91zGuLm1Qrw2qixwDzG43xX8uTjyC4SWNYdhDCjxMJQ4fipgGnI4a9x9MEbKjRD-poQb5K8wZOHeQFWVrY_OXAylc5YsC4vZFXSBstREB87v-OEg7ayKXUGzTDEDcqNTodqK418sfwuP9ZNrVD8yzBqrOTcoTxdNhKY3Hexn5Ko_1C1qveZz1Df44u20G1z_Cqh5ql2Rz3k7EW97OyFvfTsxb387QW9xO2Fg_f1W18btFKPFvXHyZ1LZ7_gudXdf18r8fX61a3df8D"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-stop-12-before.jpg" width="200" alt="bin-stop-12: before"></a><br>[`binary-count.reel`](../evals/edit-bases/binary-count.reel) | does not compile | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVbNbqs4FN7zFJ_ocixkG_PTjlhcXc1s5xkImMQqwantlOQ-_cjGpOk0N6raWbA5x9-fseE84Kc-Tk5NW6gJGzW15vyEQR8NNspZzNq4HWoCQcDRTj0YOo_AYPQeFE6D8T_hdhJda8x5qVe-XkNZ2FHPskev5ylLjJQjSkFPeUmR5xabbfNAJat4iYO2TpqGM9jjppm16W2SOHlycMqNEjmnRNRIP_pNYdUv2fASs1TbnWsqSjGocWweZC3lUC00hxqcFoTRGmkdMayMC-uhzTdDYmTnMNZgFSWMU1T0VFGYhvG4jvV8I1pYZ_SzbB54l2-KFrPq3a7hC3x7B160omTiAh-GnpVlhOeLzT7aLGukNNrMxbtoenLNXk_6VkgB_hhDirshBXj5jZB34J8JGW1-MSRHXseQ_G5Ijrz4Rsg78M-EjDa_GJJBVDEkuxuSQYhvhLwD_0zIaPNrIeVLuNe8oG9oIT7e47wbhsc2Ko4LpuZI1YRedmrfjusO5av1rtzUbZIMbS_jF4TaLKNZYZfaWJNRkJGTkZG-Jr0gPSc9A81EWFdbWNdut9I0NGN8AckX0o9gNstYJmyyU73EtiZbQbacbBloJD8wcuDkIMihRhUIq_eERWJ3evbfCu4Fk_C9W-5-JixSSlgalwiw3LtexEQErD1eZvwCj0tJWEJCK1CRKzoOxrJqpeOR_NIrsvytdy3FwUVWXvWuhSMpWeQDyWrCg_5jZXlWQwzM73YkZtHepcffRNk7swxMvL0EFq1fesHe2rsOwsDza70l1qVXXHO-CxmNkhjVG1sDeyMxdhBew3uhdQuKj-_k45NGMfny_4pxkhNBClKSitTkkTBKGCOMp0li2zNoVlr_a90fjk4aG3_xs3K7MAY8YVTOXyE7K9ftpIXbtQ6tkdATtIEehiwNTH_QLLdI_2q7APUjwDJDuFl1MswJegowP14Yf8-ffIXAzZqEyYMgXP9IGLYh_vZxPJAwhHiagA0aw6gOFvJVmjOc2ssVWVmkPxysfJUTCRi3M_IKaWOECIh3759JYq-NvEid0Y5jHG_U5HSguvbIH8NG_30Zm_bts4RVJyflhOm430hjyTIa_ZJG--loUIPveobhFFN2o-qe8arHhmb5Uvev_1bdH4hbdX9EbtX9oblV98foVj0cnY_1ZYtu1PPb_sNxvFUvfsNzQ_df"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-stop-12-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −11 | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVbNbqs4FN7zFJ_ocixkG_PTjlhcXc1s5xkImMQqwantlOQ-_cjGpOk0N6raWbA5x9-fseE84Kc-Tk5NW6gJGzW15vyEQR8NNspZzNq4HWoCQcDRTj0YOo_AYPQeFE6DFX_C7SS61pjzUq98vYaysKOeZY9ez1OWGClHlIKe8pIizy022-aBSlbxEgdtnTQNZ7DHTTNr09skcfLk4JQbJXJOiaiRfvSbwqpfsuElZqm2O9dUlGJQ49g8yFrKoVpoDjU4LQijNdI6YlgZF9ZDm2-GxMjOYazBKkoYp6joqaIwDeNxHev5RrSwzuhn2TzwLt8ULWbVu13DF_j2DrxoRcnEBT4MPSvLCM8Xm320WdZIabSZi3fR9OSavZ70rZAC_DGGFHdDCvDyGyHvwD8TMtr8YkiOvI4h-d2QHHnxjZB34J8JGW1-MSSDqGJIdjckgxDfCHkH_pmQ0ebXQsqXcK95Qd_QQny8x3k3DI9tVBwXTM2Rqgm97NS-HdcdylfrXbmp2yQZ2l7GLwi1WUazwi61sSajICMnIyN9TXpBek56BpqJsK62sK7dbqVpaMb4ApIvpB_BbJaxTNhkp3qJbU22gmw52TLQSH5g5MDJQZBDjSoQVu8Ji8Tu9Oy_FdwLJuF7t9z9TFiklLA0LhFguXe9iIkIWHu8zPgFHpeSsISEVqAiV3QcjGXVSscj-aVXZPlb71qKg4usvOpdC0dSssgHktWEB_3HyvKshhiY3-1IzKK9S4-_ibJ3ZhmYeHsJLFq_9IK9tXcdhIHn13pLrEuvuOZ8FzIaJTGqN7YG9kZi7CC8hvdC6xYUH9_JxyeNYvLl_xXjJCeCFKQkFanJI2GUMEYYT5PEtmfQrLT-17o_HJ00Nv7iZ-V2YQx4wqicv0J2Vq7bSQu3ax1aI6EnaAM9DFkamP6gWW6R_tV2AepHgGWGcLPqZJgT9BRgfrww_p4_-QqBmzUJkwdBuP6RMGxD_O3jeCBhCPE0ARs0hlEdLOSrNGc4tZcrsrJIfzhY-SonEjBuZ-QV0sYIERDv3j-TxF4beZE6ox3HON6oyelAde2RP4aN_vsyNu3bZwmrTk7KCdNxv5HGkmU0-iWN9tPRoAbf9QzDKabsRtU941WPDc3ype5f_626PxC36v6I3Kr7Q3Or7o_RrXo4Oh_ryxbdqOe3_YfjeKte_Ibnhu6_"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-stop-12-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +3 −10 | <a href="https://muskec06.github.io/tinyreel/playground/#z=rVbNbqs4FN7zFJ_ocixkG_PTXrEYXd3ZzjMQMIlVgqntlHaefmRj0nSaG1XtLNic4-_P2HDu8FOfJqemPdSEnZpa8_qAQZ8MdspZLNq4A2oCQcDRTj0YOo_AYPQRFE6D8R9wB4muNeZ1rVe-XkNZ2FEvskevlylLjJQjSkFf8pIizy12--aOSlbxErO2TpqGM9jTrlm06W2SOPni4JQbJXJOiaiRfvSbwqp_ZMNLLFLtD66pKMWgxrG5k7WUQ7XSzDU4LQijNdI6YlgZF9ZDm--GxMjOYazBKkoYp6joS0VhGsbjOtbznWhhndGPsrnjXb4rWiyqd4eGr_D9DXjRipKJM3wYelaWEZ6vNvtos6yR0mgzF--i6ck1Rz3payEF-H0MKW6GFODlN0LegH8mZLT5xZAceR1D8pshOfLiGyFvwD8TMtr8YkgGUcWQ7GZIBiG-EfIG_DMho82vhZRP4V7zgr6hhfh4j_NuGO7bqDiumJojVRN62aljO247lG_Wu3JXt0kytL2MXxBqs4xmhV1rY01GQUZORkb6mvSC9Jz0DDQTYV1tYV2730vT0IzxFSSfSD-C2SxjmbDJQfUS-5rsBdlzsmegkXxmZOZkFmSuUQXC6j1hkdiDXvy3gnvBJHzv1rufCYuUEpbGJQIs965XMREBW4-XGT_D41ISlpDQClTkgo6Dsaza6HgkP_eKLH_rXUpxcJGVF71L4UhKVvlAspnwoP9YWZ_NEAPzux2JWbR37vE3UfbOLAMTby-BRevnXrC39S6DMPD8Um-Nde4Vl5zvQkajJEb1xrbA3kiMHYS38F5o24Li4zv5-KRRTD79v2Kc5ESQgpSkIjW5J4wSxgjjaZLY9hU0K63_tR7nk5PGxl_8otwhjAEPGJXzV8guynUHaeEOrUNrJPQEbaCHIUsD0x80yy3SX20XoH4EWGcIt6hOhjlBTwHmxwvj7_mDrxC4RZMweRCE6x8JwzbE3z5OMwlDiKcJ2KAxjGq2kM_SvMKpo9yQlUX6p4OVz3IiAeMORl4gbYwQAfHu_T1JHLWRZ6lXtOMYxxs1OR2oLj3y-7DRf53HpmP7KGHVi5NywnQ67qSxP7BIWKfnWfZoHdwix-fgdXiJKbtRdY941mNDs3yt-9d_re4PxLW6PyLX6v7QXKv7Y3StHo7Ox_q6RVfq-XX_4Theqxe_4bmi-y8"><img src="https://muskec06.github.io/tinyreel/media/edits/bin-stop-12-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +5 −12 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 15; the carry from 7 to 8 is slowed down.
+- hide g1 27.8s
+- show g1 28.6s
+- words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1"
+- words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+- say 29.2s "Four bits make sixteen numbers, from zero to fifteen."
+- sfx 27.8s click vol=0.3
+- sfx 28.6s click vol=0.3
++ # Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 12; the carry from 7 to 8 is slowed down.
++ words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s "0,1,0,1,0,1,0,1,0,1,0,1,0"
++ words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s "0,1,2,3,4,5,6,7,8,9,10,11,12"
++ say 29.2s "Stop at twelve, and the bits read one, one, zero, zero."
+
+GPT-6.2 Sol
+- # Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 15; the carry from 7 to 8 is slowed down.
+- show g2 27.8s
+- words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s,27.8s "0,1,0,1,0,1,0,1"
+- show g1 27.0s
+- hide g1 27.8s
+- show g1 28.6s
+- words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1"
+- words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+- sfx 27.0s click vol=0.3
+- sfx 27.8s click vol=0.3
+- sfx 28.6s click vol=0.3
++ # Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 12; the carry from 7 to 8 is slowed down.
++ words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s "0,1,0,1,0,1,0"
++ words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,0,1,0,1,0,1,0,1,0,1,0"
++ words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,2,3,4,5,6,7,8,9,10,11,12"
+
+Gemini 3.8 Flash
+- show g2 27.8s
+- words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s,27.8s "0,1,0,1,0,1,0,1"
+- show g1 27.0s
+- hide g1 27.8s
+- show g1 28.6s
+- words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1"
+- words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+- sfx 27.0s click vol=0.3
+- sfx 27.8s click vol=0.3
+- sfx 28.6s click vol=0.3
++ words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s "0,1,0,1,0,1,0"
++ words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,0,1,0,1,0,1,0,1,0,1,0"
++ words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,2,3,4,5,6,7,8,9,10,11,12"
+
+Qwen 3.8 Flash
+- # Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 15; the carry from 7 to 8 is slowed down.
+- show g2 27.8s
+- words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s,27.8s "0,1,0,1,0,1,0,1"
+- show g1 27.0s
+- hide g1 27.8s
+- show g1 28.6s
+- words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1"
+- words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s,27.0s,27.8s,28.6s "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+- say 29.2s "Four bits make sixteen numbers, from zero to fifteen."
+- sfx 27.0s click vol=0.3
+- sfx 27.8s click vol=0.3
+- sfx 28.6s click vol=0.3
++ # Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 12; the carry from 7 to 8 is slowed down.
++ words d2 11.7s,13.5s,15.3s,20.4s,24.6s,26.2s "0,1,0,1,0,1,0"
++ words d1 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,0,1,0,1,0,1,0,1,0,1,0"
++ words eq 10.8s,11.7s,12.6s,13.5s,14.4s,15.3s,16.2s,20.4s,23.8s,24.6s,25.4s,26.2s "0,1,2,3,4,5,6,7,8,9,10,11,12"
++ say 29.2s "Four bits make sixteen numbers; we stopped at twelve."
 ```
 
 </details>

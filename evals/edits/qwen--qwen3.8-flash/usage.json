@@ -228,6 +228,18 @@
    "completion": 4487,
    "cost": 0.00249,
    "finish": "stop"
+  },
+  "bin-green": {
+   "prompt": 3297,
+   "completion": 2178,
+   "cost": 0.001518,
+   "finish": "stop"
+  },
+  "bin-stop-12": {
+   "prompt": 3300,
+   "completion": 11912,
+   "cost": 0.006094,
+   "finish": "stop"
   }
  }
 }
