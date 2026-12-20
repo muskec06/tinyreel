@@ -196,7 +196,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-bubble](steps/phase-179/01-edit-bubble.md) | done | 306b9e5 |
-| [02-phase179-gate](steps/phase-179/02-phase179-gate.md) | done | HASH |
+| [02-phase179-gate](steps/phase-179/02-phase179-gate.md) | done | cdd4a4b |
 
 ## Phase 180 — Half-life
 
@@ -215,7 +215,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-179/02-phase179-gate — done (HASH)
+### phase-179/02-phase179-gate — done (cdd4a4b)
 - What exists: report docs/reports/2026-12-20-phase-179.md, 0.180.0, phase-180 step files (half-life gallery scene; gate).
 - Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
 
