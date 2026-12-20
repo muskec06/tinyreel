@@ -206,7 +206,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-cue-lists](steps/phase-189/01-cue-lists.md) | done | bc76ff6 |
-| [02-phase189-gate](steps/phase-189/02-phase189-gate.md) | done | HASH |
+| [02-phase189-gate](steps/phase-189/02-phase189-gate.md) | done | 38892c8 |
 
 ## Phase 190 — Ready to launch
 
@@ -226,7 +226,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-189/02-phase189-gate — done (HASH)
+### phase-189/02-phase189-gate — done (38892c8)
 - What exists: report docs/reports/2026-12-20-phase-189.md, 0.190.0, phase-190 step files (release check + checklist, first screen, gate).
 - Decision: with the owner, no more example + edit rounds before the release.
 - Next step will use: tools/pack-check.mjs, .github/workflows (Pages media), docs/launch/. Left: none.
