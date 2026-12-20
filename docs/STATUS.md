@@ -194,7 +194,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) | done | eefba27 |
-| [02-phase177-gate](steps/phase-177/02-phase177-gate.md) | done | HASH |
+| [02-phase177-gate](steps/phase-177/02-phase177-gate.md) | done | e80899b |
 
 ## Phase 178 — Bubble sort
 
@@ -213,7 +213,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-177/02-phase177-gate — done (HASH)
+### phase-177/02-phase177-gate — done (e80899b)
 - What exists: report docs/reports/2026-12-20-phase-177.md, 0.178.0, phase-178 step files (bubble-sort gallery scene; gate).
 - Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
 
