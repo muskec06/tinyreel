@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.187.0 — 2026-12-20 (Agents edit gradient descent)
 - Edit eval: two cases on gradient-descent (final loss 0.4, two more steps); 8 of 8 land, all 139 of 152.
 
 ## 0.186.0 — 2026-12-20 (Gradient descent)

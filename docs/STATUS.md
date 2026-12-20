@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-186/02-phase186-gate](steps/phase-186/02-phase186-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185
+**Next step:** [phase-187/01-binary-count](steps/phase-187/01-binary-count.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186
 
 ## Phases
 
@@ -195,21 +195,22 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 183 | Many lines, measured | 2 | done |
 | 184 | Agents edit neural-net | 2 | done |
 | 185 | Gradient descent | 2 | done |
-| 186 | Agents edit gradient descent | 2 | active |
-
-## Phase 185 — Gradient descent
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-gradient-descent](steps/phase-185/01-gradient-descent.md) | done | 12aa244 |
-| [02-phase185-gate](steps/phase-185/02-phase185-gate.md) | done | 5e1bc4c |
+| 186 | Agents edit gradient descent | 2 | done |
+| 187 | Counting in binary | 2 | active |
 
 ## Phase 186 — Agents edit gradient descent
 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-descent](steps/phase-186/01-edit-descent.md) | done | cfed391 |
-| [02-phase186-gate](steps/phase-186/02-phase186-gate.md) | pending | |
+| [02-phase186-gate](steps/phase-186/02-phase186-gate.md) | done | HASH |
+
+## Phase 187 — Counting in binary
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-binary-count](steps/phase-187/01-binary-count.md) | pending | |
+| [02-phase187-gate](steps/phase-187/02-phase187-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -221,6 +222,10 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-186/02-phase186-gate — done (HASH)
+- What exists: report docs/reports/2026-12-20-phase-186.md, 0.187.0, phase-187 step files (binary-count gallery scene; gate).
+- Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
+
 ### phase-186/01-edit-descent — done (cfed391)
 - What exists: cases gd-loss-04 and gd-two-more-steps (base frozen), four models, 8/8 landed; EDIT.md, EDITS.md, README (38 requests on 26 scenes, 139 of 152), show-hn, EDIT-NOTES.
 - Result: every model added the same five lines for two more steps (follows, loss cues, clicks) on the scene's beat. Spend $0.07 (total $22.55).
@@ -229,8 +234,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 ### phase-185/02-phase185-gate — done (5e1bc4c)
 - What exists: report docs/reports/2026-12-20-phase-185.md, 0.186.0, phase-186 step files (two edit cases on gradient-descent; gate).
 - Next step will use: the edit-eval routine (edit-bases, edits.jsonl, --self, --live cap $0.3). Left: none.
-
-### phase-185/01-gradient-descent — done (12aa244)
-- What exists: examples/gradient-descent.reel (26 s; six shrinking `follow` steps to 48 %, three jumps by step moves), gallery SVG + preview, stills (46), bench row, README gallery cell and bench row, launch counts (36 scenes, 30,716 vs 213,239, 6.9×).
-- Decision: the too-big steps are straight `move`s between curve points (a chord reads as a jump; a `follow` back would roll through the valley).
-- Next step will use: the gate (0.186.0, plan phase 186). Left: none.
