@@ -199,7 +199,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-neural-net](steps/phase-182/01-neural-net.md) | done | 1d3df15 |
-| [02-phase182-gate](steps/phase-182/02-phase182-gate.md) | done | HASH |
+| [02-phase182-gate](steps/phase-182/02-phase182-gate.md) | done | 12d5cdb |
 
 ## Phase 183 — Many lines, measured
 
@@ -218,7 +218,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-182/02-phase182-gate — done (HASH)
+### phase-182/02-phase182-gate — done (12d5cdb)
 - What exists: report docs/reports/2026-12-20-phase-182.md, 0.183.0, phase-183 step files (shared-end-point lines measured; gate).
 - Next step will use: saved answers in evals/, examples/*.reel, a new tools/line-share.mjs (no spend). Left: none.
 
