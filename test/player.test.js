@@ -5,10 +5,12 @@ import assert from 'node:assert/strict';
 import { existsSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { compile } from '../src/index.js';
 
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
+const ffmpeg = (() => { try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 
 test('the player works from the keyboard: Space plays and pauses, arrows seek 2 s', { skip: !chrome && 'no Chrome' }, async () => {
   const { chromium } = await import('playwright-core');
@@ -72,7 +74,7 @@ test('a scene in parts: a tick per part on the bar, PageUp and PageDown jump bet
   } finally { await browser.close(); }
 });
 
-test('render --no-subs leaves the drawn subtitles out and still writes the .vtt', { skip: !chrome && 'no Chrome', timeout: 120000 }, async () => {
+test('render --no-subs leaves the drawn subtitles out and still writes the .vtt', { skip: (!chrome && 'no Chrome') || (!ffmpeg && 'no ffmpeg'), timeout: 120000 }, async () => {
   const { execFileSync } = await import('node:child_process');
   const { readFileSync } = await import('node:fs');
   const dir = mkdtempSync(join(tmpdir(), 'tinyreel-'));

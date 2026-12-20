@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- CI: the `render --no-subs` test is skipped where ffmpeg is missing (GitHub CI was red since 2026-12-17). Pages media: long busy scenes step the WebP preview down to 8 or 6 fps at 480 px to stay under 1.5 MB (dns and neural-net broke the media build, so scenes since dns had no MP4 or poster online).
 
 ## 0.190.0 — 2026-12-20 (Cue lists, counted)
 - Measured: `words` cue lists in 2,141 saved answers are right 93 of 96 times; the 3 misses (one time per word) are one model, so the rule stays (D-143).

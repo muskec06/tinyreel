@@ -4,7 +4,7 @@
 //
 // Showcase media for every docs/gallery/<name>.svg (D-011: built in CI, served from Pages, never committed):
 //   media/<name>.mp4   frame-exact video with sound, about 1280 px wide
-//   media/<name>.webp  silent looping preview, 640 px, 12 fps (quality lowered until under 1.5 MB)
+//   media/<name>.webp  silent looping preview, 640 px, 12 fps (quality, then fps and width, lowered until under 1.5 MB)
 //   media/<name>.gif   fallback for places without WebP, 480 px, 10 fps
 //   media/<name>.jpg   poster frame (the scene's poster=, else 1/3 of the way in)
 //   media/index.json   sizes and durations
@@ -42,9 +42,9 @@ for (const name of names) {
   run('node', ['tools/render.mjs', svg, '-o', f('mp4'), '--fps', fps, '--scale', scale]);
   run('node', ['tools/render.mjs', svg, '-o', f('png'), '--still', String(poster), '--scale', scale]);
   run('ffmpeg', ['-loglevel', 'error', '-y', '-i', f('png'), '-q:v', '3', f('jpg')]);
-  // busy scenes (waveforms) cost more: step the quality down until the WebP fits the budget
-  for (const [q, r] of [[60, 12], [45, 12], [35, 10], [25, 10]]) {
-    run('ffmpeg', ['-loglevel', 'error', '-y', '-i', f('mp4'), '-an', '-vf', `fps=${r},scale=640:-2:flags=lanczos`, '-loop', '0', '-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6', f('webp')]);
+  // busy scenes (waveforms, long scenes with many moving parts) cost more: step the quality, then fps and width, down until the WebP fits the budget
+  for (const [q, r, w] of [[60, 12, 640], [45, 12, 640], [35, 10, 640], [25, 10, 640], [30, 8, 480], [20, 6, 480]]) {
+    run('ffmpeg', ['-loglevel', 'error', '-y', '-i', f('mp4'), '-an', '-vf', `fps=${r},scale=${w}:-2:flags=lanczos`, '-loop', '0', '-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6', f('webp')]);
     if (size(f('webp')) <= WEBP_BUDGET) break;
   }
   run('ffmpeg', ['-loglevel', 'error', '-y', '-i', f('mp4'), '-an', '-filter_complex', 'fps=10,scale=480:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer', '-loop', '0', f('gif')]);
