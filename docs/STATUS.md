@@ -2,8 +2,8 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-190/03-phase190-gate](steps/phase-190/03-phase190-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
-**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189
+**Next step:** [phase-191/01-install-check](steps/phase-191/01-install-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190
 
 ## Phases
 
@@ -199,14 +199,8 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 187 | Counting in binary | 2 | done |
 | 188 | Agents edit binary count | 2 | done |
 | 189 | Cue lists, counted | 2 | done |
-| 190 | Ready to launch | 3 | active |
-
-## Phase 189 — Cue lists, counted
-
-| Step | State | Commit |
-| --- | --- | --- |
-| [01-cue-lists](steps/phase-189/01-cue-lists.md) | done | bc76ff6 |
-| [02-phase189-gate](steps/phase-189/02-phase189-gate.md) | done | 38892c8 |
+| 190 | Ready to launch | 3 | done |
+| 191 | After the release (waits for the owner) | 3 | waiting |
 
 ## Phase 190 — Ready to launch
 
@@ -214,7 +208,17 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
 | [02-first-screen](steps/phase-190/02-first-screen.md) | done | c6e364a |
-| [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | pending | |
+| [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | done | HASH |
+
+## Phase 191 — After the release (waits for the owner)
+
+The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEASE.md) is left before this phase can start.
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-install-check](steps/phase-191/01-install-check.md) | pending | |
+| [02-first-feedback](steps/phase-191/02-first-feedback.md) | pending | |
+| [03-phase191-gate](steps/phase-191/03-phase191-gate.md) | pending | |
 
 ## Tried and rejected
 
@@ -225,6 +229,11 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - `display:none` on parts outside their time to cut the first frame's layout: the layout is 2 ms of CPU, and it would cancel the CSS animations the player holds (D-107).
 
 ## Handoff notes (last 3)
+
+### phase-190/03-phase190-gate — done (HASH)
+- What exists: report docs/reports/2026-12-20-phase-190.md, 0.191.0 (release candidate), phase-191 step files (install check, first feedback, gate).
+- The release waits only for the owner: docs/launch/RELEASE.md, phase-5/04. Phase 191 starts after `npm view tinyreel version` shows it.
+- Next step will use: npm, README/AGENTS.md quick starts. Left: none for the agent until the owner publishes.
 
 ### phase-190/02-first-screen — done (c6e364a)
 - What exists: README "Six scenes, one file each" (seasons, neural-net, dns, supply-demand, doppler, agent-edit) above Overview, with a two-line clone+build; docs/launch/{show-hn,linkedin,reddit-*}.md lead with the same six MP4 links; test/first-screen.test.js keeps all of them in step.
@@ -237,9 +246,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Found and fixed: GitHub CI red since 2026-12-17 (ffmpeg-less test job) and Pages failing since dns (WebP budget) and cancelled by every next push (cancel-in-progress now false). Media checked locally for the 9 newest scenes (all WebP under 1.5 MB).
 - Decision: one release tag recommended, not one per past version (owner's call). Routine: after pushing, check the GitHub `ci` run too.
 - Next step will use: README top, docs/launch/*.md, tools/readme-numbers.mjs. Left: confirm Pages green and media online after this push.
-
-### phase-189/02-phase189-gate — done (38892c8)
-- What exists: report docs/reports/2026-12-20-phase-189.md, 0.190.0, phase-190 step files (release check + checklist, first screen, gate).
-- Decision: with the owner, no more example + edit rounds before the release.
-- Next step will use: tools/pack-check.mjs, .github/workflows (Pages media), docs/launch/. Left: none.
-- Fix (4e1b2fd): GitHub CI was red since 2026-12-17 (render --no-subs test needs ffmpeg, CI test job has none: now skipped there) and Pages failed since dns (WebP over 1.5 MB: two more steps, 8 fps and 6 fps at 480 px). Local check.sh could not see either.

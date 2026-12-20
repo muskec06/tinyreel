@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.191.0 — 2026-12-20 (Ready to launch; release candidate)
 - README: the first screen leads with six scenes, one each from science, AI, computing, economics, sound and agent editing, and a two-line start; the launch texts lead with the same six (a test keeps them in step).
 - Pages: a new push no longer cancels a running build (they did, every time, since a media build outlasts the gap between pushes); the newest push waits and is built next. docs/launch/RELEASE.md: the owner's release checklist in order.
 - CI: the `render --no-subs` test is skipped where ffmpeg is missing (GitHub CI was red since 2026-12-17). Pages media: long busy scenes step the WebP preview down to 8 or 6 fps at 480 px to stay under 1.5 MB (dns and neural-net broke the media build, so scenes since dns had no MP4 or poster online).
