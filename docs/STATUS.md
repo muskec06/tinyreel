@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-183/01-many-lines](steps/phase-183/01-many-lines.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-183/02-phase183-gate](steps/phase-183/02-phase183-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182
 
 ## Phases
@@ -205,18 +205,24 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-many-lines](steps/phase-183/01-many-lines.md) | pending | |
+| [01-many-lines](steps/phase-183/01-many-lines.md) | done | HASH |
 | [02-phase183-gate](steps/phase-183/02-phase183-gate.md) | pending | |
 
 ## Tried and rejected
 
+- A fan-out `lines` shorthand: 0.15 % of saved answers, 0.62 % of the gallery (D-142).
 - "Edits keep reel, parts, ids." in the guide: GPT stops splitting edits into parts (11 → 0), but short scenes 61–66 clean of 80 against 72 (D-140).
 - A warning for a shape that leaves the frame on the way and comes back: 0 of 1,818 saved answers and 0 gallery scenes, with or without D-138 (D-139).
 - A guide line that a row's boxes move alone (`move id-3`): v17 70 of 80 clean against 75, and few more moving-box answers used `row` (D-112).
 - `display:none` on parts outside their time to cut the first frame's layout: the layout is 2 ms of CPU, and it would cancel the CSS animations the player holds (D-107).
-- `move` lines as one timeline (like fades): 56 answers use several moves on one id as steps from where the shape is (shakes, loops), which adding offsets already does (phase 13 report).
 
 ## Handoff notes (last 3)
+
+### phase-183/01-many-lines — done (HASH)
+- What exists: tools/line-share.mjs (lines sharing an end point in examples, saved answers and edits; what a fan-out form saves).
+- Result: shared-point lines are 0.55 % of answer tokens; a `lines` form would save 0.15 % (answers), 0.27 % (edits), 0.62 % (gallery, mostly neural-net) → not built (D-142).
+- Fix: the phase-182 report said weight lines are 40 % of neural-net; measured 24 % (440 of 1,817), corrected.
+- Next step will use: the gate (0.184.0, plan phase 184). Left: none.
 
 ### phase-182/02-phase182-gate — done (12d5cdb)
 - What exists: report docs/reports/2026-12-20-phase-182.md, 0.183.0, phase-183 step files (shared-end-point lines measured; gate).
@@ -226,7 +232,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: examples/neural-net.reel (27 s; 20 weight lines, activation fills, cat 92%), gallery SVG + preview, stills (45), bench row, README gallery cell and bench row, intro ratio 6.9×, launch counts (35 scenes, 29,834 vs 207,107).
 - Decision: each unit is a ring plus a fill circle faded to its activation; weights are 20 `line`s (no shorthand), so the scene is 1,791 tokens (5.6×) and the gallery ratio drops from 7.0× to 6.9×.
 - Next step will use: the gate (0.183.0, plan phase 183). Left: none.
-
-### phase-181/02-phase181-gate — done (f80701b)
-- What exists: report docs/reports/2026-12-20-phase-181.md, 0.182.0, phase-182 step files (neural-net gallery scene; gate).
-- Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
