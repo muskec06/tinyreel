@@ -206,7 +206,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-edit-neural](steps/phase-184/01-edit-neural.md) | done | HASH |
+| [01-edit-neural](steps/phase-184/01-edit-neural.md) | done | b8852fa |
 | [02-phase184-gate](steps/phase-184/02-phase184-gate.md) | pending | |
 
 ## Tried and rejected
@@ -219,7 +219,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-184/01-edit-neural — done (HASH)
+### phase-184/01-edit-neural — done (b8852fa)
 - What exists: cases nn-dog and nn-fifth-hidden (base frozen; the line-count check is a non-backtracking regex), four models, 7/8 landed; EDIT.md, EDITS.md, README (36 requests on 25 scenes, 131 of 144), show-hn, EDIT-NOTES.
 - Result: a fifth unit re-spaces the layer, so 75 lines change; Qwen hit the length limit once. Spend $0.16 (total $22.48).
 - Next step will use: the gate (0.185.0, plan phase 185). Left: none.
