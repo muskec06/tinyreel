@@ -202,7 +202,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-gradient-descent](steps/phase-185/01-gradient-descent.md) | done | 12aa244 |
-| [02-phase185-gate](steps/phase-185/02-phase185-gate.md) | done | HASH |
+| [02-phase185-gate](steps/phase-185/02-phase185-gate.md) | done | 5e1bc4c |
 
 ## Phase 186 — Agents edit gradient descent
 
@@ -221,7 +221,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-185/02-phase185-gate — done (HASH)
+### phase-185/02-phase185-gate — done (5e1bc4c)
 - What exists: report docs/reports/2026-12-20-phase-185.md, 0.186.0, phase-186 step files (two edit cases on gradient-descent; gate).
 - Next step will use: the edit-eval routine (edit-bases, edits.jsonl, --self, --live cap $0.3). Left: none.
 
