@@ -201,7 +201,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-neural](steps/phase-184/01-edit-neural.md) | done | b8852fa |
-| [02-phase184-gate](steps/phase-184/02-phase184-gate.md) | done | HASH |
+| [02-phase184-gate](steps/phase-184/02-phase184-gate.md) | done | 4d5f128 |
 
 ## Phase 185 — Gradient descent
 
@@ -220,7 +220,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-184/02-phase184-gate — done (HASH)
+### phase-184/02-phase184-gate — done (4d5f128)
 - What exists: report docs/reports/2026-12-20-phase-184.md, 0.185.0, phase-185 step files (gradient-descent gallery scene; gate). EDIT-NOTES nn-dog line corrected (three models re-lit the weights, not one).
 - Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
 
