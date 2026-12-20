@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Playground: every example is in the menu (17 of 45 were), and a test keeps the list complete; opening a share link fetches only the gallery scenes whose voice lines it reuses, not all of them.
 
 ## 0.189.0 — 2026-12-20 (Agents edit binary count)
 - Edit eval: two cases on binary-count (lit bits green, stop at 12); 7 of 8 land, all 146 of 160.

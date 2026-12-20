@@ -93,7 +93,7 @@
 <script type="module">
 import { compile, toVtt, voiceCache, builtVoice, attachPlayer, decodeModel, domToModel, SR, quickFix } from '../src/index.js';
 
-const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'countdown', 'jingle', 'request-flow', 'passwords', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction'];
+const EXAMPLES = ['hello', 'banner', 'greeting', 'agent-edit', 'code-to-video', 'ohms-law', 'app-tap', 'data-story', 'countdown', 'jingle', 'request-flow', 'passwords', 'atom-3d', 'explain-windowing', 'explain-cosines', 'explain-ladder', 'explain-reconstruction', 'binary-count', 'binary-search', 'bubble-sort', 'compound-interest', 'delivery-route', 'dns', 'doppler', 'eclipse', 'explain-attacks', 'git-branch', 'gradient-descent', 'half-life', 'heartbeat', 'lever', 'moon-phases', 'neural-net', 'orbits', 'pendulum-clock', 'photosynthesis', 'projectile', 'pythagoras', 'refraction', 'seasons', 'sound-check', 'sound-waves', 'supply-demand', 'tides', 'water-cycle']; // every examples/*.reel (test/playground.test.js checks it): the first ones are the tour, then A–Z
 const $ = (id) => document.getElementById(id), src = $('src'), stage = $('stage');
 const cache = new Map(), clips = new Map();
 let lastSvg = '', lastVtt = '', timer = 0, marks = new Map();
@@ -264,7 +264,13 @@ async function fromLink() {
     if (!text.trim()) throw new Error('it holds an empty scene');
     src.value = text;
   } catch (e) { notice = `this share link could not be read (${/^it /.test(e.message) ? e.message : 'it is cut short or changed'}), so an example is shown`; return false; }
-  for (const n of EXAMPLES) await fetch(`../docs/gallery/${n}.svg`).then((r) => r.text()).then((s) => voiceCache(s).forEach((v, k) => cache.set(k, v)));
+  // reuse gallery voices, but fetch only the examples that share a spoken line with the linked scene
+  const said = new Set([...src.value.matchAll(/^say\s+\S+\s+"([^"]*)"/gm)].map((m) => m[1]));
+  for (const n of EXAMPLES) {
+    const reel = await fetch(`../examples/${n}.reel`).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+    if (![...reel.matchAll(/^say\s+\S+\s+"([^"]*)"/gm)].some((m) => said.has(m[1]))) continue;
+    await fetch(`../docs/gallery/${n}.svg`).then((r) => r.text()).then((s) => voiceCache(s).forEach((v, k) => cache.set(k, v)));
+  }
   build();
   return true;
 }

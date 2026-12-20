@@ -15,3 +15,11 @@ test('the playground offers captions only for a scene with subtitles, one cue pe
   assert.match(still('countdown'), /captions button saves 4 cues/);
   assert.match(still('banner'), /no subtitles, no captions button/);
 });
+
+test('the playground lists every example in examples/', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const html = readFileSync(new URL('../playground/index.html', import.meta.url), 'utf8');
+  const listed = /const EXAMPLES = \[([^\]]*)\]/.exec(html)[1].split(',').map((x) => x.trim().replace(/'/g, ''));
+  const files = readdirSync(new URL('../examples/', import.meta.url)).filter((f) => f.endsWith('.reel')).map((f) => f.slice(0, -5));
+  assert.deepEqual([...listed].sort(), files.sort());
+});
