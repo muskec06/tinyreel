@@ -220,6 +220,17 @@
   "sourceBytes": 1976
  },
  {
+  "name": "gradient-descent",
+  "title": "Gradient descent: a ball steps down a loss valley in shrinking steps; a second one, with too big a step, jumps across and never settles.",
+  "bytes": 445137,
+  "visualBytes": 20436,
+  "audioBytes": 409327,
+  "runtimeBytes": 14636,
+  "tracks": 15,
+  "duration": 26,
+  "sourceBytes": 2084
+ },
+ {
   "name": "greeting",
   "title": "One scene, three languages: build with --lang tr or --lang de.",
   "bytes": 99989,

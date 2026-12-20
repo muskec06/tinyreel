@@ -17,6 +17,7 @@ Regenerate with `npm run bench`.
 | doppler.reel | 1331 | 7274 | 5.5× | 549.7 KB |
 | eclipse.reel | 679 | 8140 | 12.0× | 448.4 KB |
 | git-branch.reel | 827 | 5748 | 7.0× | 323.4 KB |
+| gradient-descent.reel | 882 | 6132 | 7.0× | 434.7 KB |
 | greeting.reel | 371 | 1175 | 3.2× | 97.6 KB |
 | half-life.reel | 817 | 7805 | 9.6× | 414.6 KB |
 | heartbeat.reel | 814 | 9245 | 11.4× | 398.5 KB |
@@ -40,6 +41,6 @@ Regenerate with `npm run bench`.
 | supply-demand.reel | 727 | 5569 | 7.7× | 430.0 KB |
 | tides.reel | 699 | 7213 | 10.3× | 500.6 KB |
 | water-cycle.reel | 874 | 6582 | 7.5× | 290.7 KB |
-| **total** | **29834** | **207107** | **6.9×** | |
+| **total** | **30716** | **213239** | **6.9×** | |
 
 sub=words on hello.reel: +2227 bytes of CSS and markup for 7.8 s of speech (286 B/s).
