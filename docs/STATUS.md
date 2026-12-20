@@ -200,7 +200,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-many-lines](steps/phase-183/01-many-lines.md) | done | 02d7383 |
-| [02-phase183-gate](steps/phase-183/02-phase183-gate.md) | done | HASH |
+| [02-phase183-gate](steps/phase-183/02-phase183-gate.md) | done | cfa4fa4 |
 
 ## Phase 184 — Agents edit neural-net
 
@@ -219,7 +219,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-183/02-phase183-gate — done (HASH)
+### phase-183/02-phase183-gate — done (cfa4fa4)
 - What exists: report docs/reports/2026-12-20-phase-183.md, 0.184.0, phase-184 step files (two edit cases on neural-net; gate).
 - Next step will use: the edit-eval routine (edit-bases, edits.jsonl, --self, --live cap $0.3). Left: none.
 
