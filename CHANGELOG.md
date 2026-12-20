@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.178.0 — 2026-12-20 (Keep the form, asked in the edit)
 - Edits keep the form: the edit eval message and the MCP build tool ask to change only what is asked (reel line, parts, ids kept). Edit eval rerun: 109 of 120 land (was 106), GPT-6.2 Sol 28 of 30 with no part splits (D-141).
 
 ## 0.177.0 — 2026-12-19 (Edits keep the form)
