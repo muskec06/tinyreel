@@ -55,6 +55,17 @@
   "sourceBytes": 2044
  },
  {
+  "name": "bubble-sort",
+  "title": "Bubble sort: five bars sorted pass by pass; each compare lights a pair, a bigger left bar swaps right.",
+  "bytes": 400366,
+  "visualBytes": 23574,
+  "audioBytes": 361493,
+  "runtimeBytes": 14636,
+  "tracks": 13,
+  "duration": 27,
+  "sourceBytes": 2981
+ },
+ {
   "name": "code-to-video",
   "title": "Code → video: A board wakes up and says hello. Picture, motion, subtitles and voice: one file.",
   "bytes": 177149,

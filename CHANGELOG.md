@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `bubble-sort` (27 s): five bars sorted in four passes; a frame lights each compare, step moves swap the bars, `words` counts swaps and passes, a sorted bar turns green. 1,403 tokens, 6.1× fewer than SVG + CSS.
 
 ## 0.178.0 — 2026-12-20 (Keep the form, asked in the edit)
 - Edits keep the form: the edit eval message and the MCP build tool ask to change only what is asked (reel line, parts, ids kept). Edit eval rerun: 109 of 120 land (was 106), GPT-6.2 Sol 28 of 30 with no part splits (D-141).
