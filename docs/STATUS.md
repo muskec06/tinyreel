@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-190/01-release-check](steps/phase-190/01-release-check.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-190/02-first-screen](steps/phase-190/02-first-screen.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189
 
 ## Phases
@@ -212,7 +212,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-release-check](steps/phase-190/01-release-check.md) | pending | |
+| [01-release-check](steps/phase-190/01-release-check.md) | done | HASH |
 | [02-first-screen](steps/phase-190/02-first-screen.md) | pending | |
 | [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | pending | |
 
@@ -226,6 +226,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-190/01-release-check — done (HASH)
+- What exists: bench/PACK.md from a fresh tarball (73 files, 166.0 KB, 10/10 checks); docs/launch/RELEASE.md (owner checklist: before, publish, one tag, social preview, where each launch text goes, agent follow-up).
+- Found and fixed: GitHub CI red since 2026-12-17 (ffmpeg-less test job) and Pages failing since dns (WebP budget) and cancelled by every next push (cancel-in-progress now false). Media checked locally for the 9 newest scenes (all WebP under 1.5 MB).
+- Decision: one release tag recommended, not one per past version (owner's call). Routine: after pushing, check the GitHub `ci` run too.
+- Next step will use: README top, docs/launch/*.md, tools/readme-numbers.mjs. Left: confirm Pages green and media online after this push.
+
 ### phase-189/02-phase189-gate — done (38892c8)
 - What exists: report docs/reports/2026-12-20-phase-189.md, 0.190.0, phase-190 step files (release check + checklist, first screen, gate).
 - Decision: with the owner, no more example + edit rounds before the release.
@@ -236,8 +242,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - What exists: the count in D-143 (scratch script, not kept: one-off). 2,141 saved answers: 96 `words` cue lists, 93 right, 3 one-time-per-word (Haiku, 2 edit answers), 0 other; 29 more use a span.
 - Decision: no change to the compiler (fewer than two models make the mistake); the error message stays the fix.
 - Next step will use: the gate (0.190.0, plan phase 190: release preparation, as agreed with the owner). Left: none.
-
-### phase-188/02-phase188-gate — done (26fd045)
-- What exists: report docs/reports/2026-12-20-phase-188.md, 0.189.0, phase-189 step files (count `words` cue-list mistakes; maybe accept one time per word); EDIT-NOTES bin-stop-12 line made exact.
-- Next step will use: saved answers, src/compile.js `words`, LANGUAGE.md (no spend). Left: none.
-- Fix (556291b): the playground listed 17 of 45 examples; now all, checked by a test; a share link fetches only the gallery voices it reuses.
