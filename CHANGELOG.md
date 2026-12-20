@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.182.0 — 2026-12-20 (Agents edit half-life)
 - Edit eval: two cases on half-life (decayed atoms red, half-lives of 4 s); 7 of 8 land, all 124 of 136.
 
 ## 0.181.0 — 2026-12-20 (Half-life)

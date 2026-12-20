@@ -213,4 +213,5 @@ editable, diffable text file (SVG). Public showcase for the owner: stars, talks,
 - Phase 178 — Bubble sort (done; 1,403 tokens, 6.1x): 01 examples/bubble-sort.reel, a row of bars sorted pass by pass with compares and swaps, narrated; gallery, stills, bench, README · 02 gate.
 - Phase 179 — Agents edit bubble sort (done; 8/8 landed, 117/128 overall): 01 two edit-eval cases on examples/bubble-sort.reel (bases frozen in evals/edit-bases), four models one pass (cap $0.3), notes · 02 gate.
 - Phase 180 — Half-life (done; 817 tokens, 9.6x): 01 examples/half-life.reel, a grid of atoms where half decay each half-life, a line chart of what is left, `count` on the number left, narrated; gallery, stills, bench, README · 02 gate.
-- Phase 181 — Agents edit half-life: 01 two edit-eval cases on examples/half-life.reel (bases frozen in evals/edit-bases), four models one pass (cap $0.3), notes · 02 gate.
+- Phase 181 — Agents edit half-life (done; 7/8 landed, 124/136 overall): 01 two edit-eval cases on examples/half-life.reel (bases frozen in evals/edit-bases), four models one pass (cap $0.3), notes · 02 gate.
+- Phase 182 — Neural network: 01 examples/neural-net.reel, a small network (3-4-2) where a forward pass lights the layers in turn, weights as lines that glow, an output that picks cat or dog, narrated; gallery, stills, bench, README · 02 gate.
