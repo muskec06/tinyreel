@@ -198,7 +198,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-half-life](steps/phase-181/01-edit-half-life.md) | done | 2c05089 |
-| [02-phase181-gate](steps/phase-181/02-phase181-gate.md) | done | HASH |
+| [02-phase181-gate](steps/phase-181/02-phase181-gate.md) | done | f80701b |
 
 ## Phase 182 — Neural network
 
@@ -217,7 +217,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-181/02-phase181-gate — done (HASH)
+### phase-181/02-phase181-gate — done (f80701b)
 - What exists: report docs/reports/2026-12-20-phase-181.md, 0.182.0, phase-182 step files (neural-net gallery scene; gate).
 - Next step will use: the gallery routine (Piper build, stills, bench, README). Left: none.
 
