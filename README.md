@@ -135,8 +135,8 @@ What a model has to write for the same scene. The right column is the compiler's
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit | 856 | 4,030 | 4.7× | 175.2 KB |
 | app-tap | 764 | 2,080 | 2.7× | 117.4 KB |
-| binary-search (30 s, parts, `sub=words`) | 906 | 9,288 | 10.3× | 425.0 KB |
 | binary-count (33 s, `sub=words`) | 1,493 | 9,259 | 6.2× | 432.7 KB |
+| binary-search (30 s, parts, `sub=words`) | 906 | 9,288 | 10.3× | 425.0 KB |
 | bubble-sort (27 s, `sub=words`) | 1,403 | 8,602 | 6.1× | 391.0 KB |
 | compound-interest (24 s, `sub=words`) | 778 | 8,295 | 10.7× | 388.1 KB |
 | countdown | 452 | 2,396 | 5.3× | 82.8 KB |
