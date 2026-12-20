@@ -205,7 +205,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-edit-binary](steps/phase-188/01-edit-binary.md) | done | ae42d2f |
-| [02-phase188-gate](steps/phase-188/02-phase188-gate.md) | done | HASH |
+| [02-phase188-gate](steps/phase-188/02-phase188-gate.md) | done | 26fd045 |
 
 ## Phase 189 — Cue lists, counted
 
@@ -224,7 +224,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-188/02-phase188-gate — done (HASH)
+### phase-188/02-phase188-gate — done (26fd045)
 - What exists: report docs/reports/2026-12-20-phase-188.md, 0.189.0, phase-189 step files (count `words` cue-list mistakes; maybe accept one time per word); EDIT-NOTES bin-stop-12 line made exact.
 - Next step will use: saved answers, src/compile.js `words`, LANGUAGE.md (no spend). Left: none.
 
