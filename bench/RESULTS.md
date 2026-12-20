@@ -7,6 +7,7 @@ Regenerate with `npm run bench`.
 | --- | ---: | ---: | ---: | ---: |
 | agent-edit.reel | 856 | 4030 | 4.7× | 175.2 KB |
 | app-tap.reel | 764 | 2080 | 2.7× | 117.4 KB |
+| binary-count.reel | 1493 | 9259 | 6.2× | 432.7 KB |
 | binary-search.reel | 906 | 9288 | 10.3× | 425.0 KB |
 | bubble-sort.reel | 1403 | 8602 | 6.1× | 391.0 KB |
 | compound-interest.reel | 778 | 8295 | 10.7× | 388.1 KB |
@@ -41,6 +42,6 @@ Regenerate with `npm run bench`.
 | supply-demand.reel | 727 | 5569 | 7.7× | 430.0 KB |
 | tides.reel | 699 | 7213 | 10.3× | 500.6 KB |
 | water-cycle.reel | 874 | 6582 | 7.5× | 290.7 KB |
-| **total** | **30716** | **213239** | **6.9×** | |
+| **total** | **32209** | **222498** | **6.9×** | |
 
 sub=words on hello.reel: +2227 bytes of CSS and markup for 7.8 s of speech (286 B/s).

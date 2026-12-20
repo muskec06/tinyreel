@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New example `binary-count` (33 s): four bits worth 8, 4, 2 and 1 count 0 to 15; `show`/`hide` chains light the bits, `words` cue lists flip the digits and the decimal, the carry from 7 to 8 is slowed down. 1,493 tokens, 6.2× fewer than SVG + CSS.
 
 ## 0.187.0 — 2026-12-20 (Agents edit gradient descent)
 - Edit eval: two cases on gradient-descent (final loss 0.4, two more steps); 8 of 8 land, all 139 of 152.

@@ -44,6 +44,17 @@
   "sourceBytes": 4989
  },
  {
+  "name": "binary-count",
+  "title": "Counting in binary: four bits worth 8, 4, 2 and 1 count from 0 to 15; the carry from 7 to 8 is slowed down.",
+  "bytes": 443095,
+  "visualBytes": 23727,
+  "audioBytes": 404033,
+  "runtimeBytes": 14636,
+  "tracks": 21,
+  "duration": 33,
+  "sourceBytes": 2911
+ },
+ {
   "name": "binary-search",
   "title": "Binary search: find 37 among 15 sorted numbers in three looks, then why it scales.",
   "bytes": 435197,
