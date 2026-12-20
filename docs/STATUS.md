@@ -201,7 +201,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-edit-bubble](steps/phase-179/01-edit-bubble.md) | done | HASH |
+| [01-edit-bubble](steps/phase-179/01-edit-bubble.md) | done | 306b9e5 |
 | [02-phase179-gate](steps/phase-179/02-phase179-gate.md) | pending | |
 
 ## Tried and rejected
@@ -214,7 +214,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-179/01-edit-bubble — done (HASH)
+### phase-179/01-edit-bubble — done (306b9e5)
 - What exists: cases bubble-orange and bubble-slow-swaps (base frozen in evals/edit-bases), four models, 8/8 landed; EDIT.md, EDITS.md, README (32 requests on 23 scenes, 117 of 128), show-hn, EDIT-NOTES.
 - Result: on slow-swaps every model changed exactly the 12 swap moves. Spend $0.08 (total $22.21).
 - Next step will use: the gate (0.180.0, plan phase 180). Left: none.
