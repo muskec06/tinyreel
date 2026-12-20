@@ -14,6 +14,22 @@ A tiny scene language for AI models: a narrated video in about **600 tokens**, *
 
 </div>
 
+## Six scenes, one file each
+
+Each is one hand-written `.reel` file compiled to one SVG; click a poster for the MP4. [Full gallery](#gallery) · [try one in the playground](https://muskec06.github.io/tinyreel/)
+
+| | | |
+|:-:|:-:|:-:|
+| <a href="https://muskec06.github.io/tinyreel/media/seasons.mp4"><img src="https://muskec06.github.io/tinyreel/media/seasons.jpg" width="260" alt="The Earth with its tilted axis going round the Sun"></a><br>**Science**: why summer is warm: the tilt, not the distance · [`.reel`](examples/seasons.reel) | <a href="https://muskec06.github.io/tinyreel/media/neural-net.mp4"><img src="https://muskec06.github.io/tinyreel/media/neural-net.jpg" width="260" alt="A 3-4-2 network lights up layer by layer and picks cat"></a><br>**AI**: a neural network's forward pass, weight by weight · [`.reel`](examples/neural-net.reel) | <a href="https://muskec06.github.io/tinyreel/media/dns.mp4"><img src="https://muskec06.github.io/tinyreel/media/dns.jpg" width="260" alt="A message dot visits the root, .com and name servers"></a><br>**Computing**: how a name finds its address, trip by trip · [`.reel`](examples/dns.reel) |
+| <a href="https://muskec06.github.io/tinyreel/media/supply-demand.mp4"><img src="https://muskec06.github.io/tinyreel/media/supply-demand.jpg" width="260" alt="Supply and demand lines cross; demand shifts right and the price rises"></a><br>**Economics**: demand moves and the price follows · [`.reel`](examples/supply-demand.reel) | <a href="https://muskec06.github.io/tinyreel/media/doppler.mp4"><img src="https://muskec06.github.io/tinyreel/media/doppler.jpg" width="260" alt="A car with a siren passes a listener; the rings bunch up ahead of it"></a><br>**Sound**: a siren written as notes drops in pitch as the car passes · [`.reel`](examples/doppler.reel) | <a href="https://muskec06.github.io/tinyreel/media/agent-edit.mp4"><img src="https://muskec06.github.io/tinyreel/media/agent-edit.jpg" width="260" alt="A scene changes after a two-line edit"></a><br>**Edit by agent**: "make it orange, call it Ready": two lines change · [`.reel`](examples/agent-edit.reel) |
+
+```bash
+git clone https://github.com/muskec06/tinyreel && cd tinyreel && npm install
+node bin/tinyreel.js build examples/hello.reel -o out/hello.svg   # open it in a browser and click
+```
+
+More commands: [Quick start](#quick-start).
+
 ## Overview
 
 Video made by AI usually ends up as a pile of files: frames, an MP3, an SRT, a project file. Change one word of the narration and everything is rendered again.

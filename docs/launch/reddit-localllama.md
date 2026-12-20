@@ -4,6 +4,8 @@
 
 I built tinyreel, a tiny language for short narrated videos aimed at LLM output. A scene is 20–40 lines; the compiler turns it into one SVG with animation, subtitles and the voice embedded as text.
 
+Six scenes to watch first, each one `.reel` file: why summer is warm https://muskec06.github.io/tinyreel/media/seasons.mp4 · a neural network's forward pass https://muskec06.github.io/tinyreel/media/neural-net.mp4 · how a name finds its address (DNS) https://muskec06.github.io/tinyreel/media/dns.mp4 · supply and demand https://muskec06.github.io/tinyreel/media/supply-demand.mp4 · the Doppler effect, its siren written as notes https://muskec06.github.io/tinyreel/media/doppler.mp4 · an agent's two-line edit https://muskec06.github.io/tinyreel/media/agent-edit.mp4
+
 Why it may interest this sub:
 - Token budget: 37 hand-written scenes are 32,209 tokens of .reel vs 222,498 for the same picture and motion in SVG + CSS (6.9×, o200k_base, `npm run bench`). The whole system prompt is ~1,300 tokens, so it fits small context windows.
 - Fully local: voices come from Piper (offline neural TTS) or espeak-ng; no cloud service anywhere in the pipeline.

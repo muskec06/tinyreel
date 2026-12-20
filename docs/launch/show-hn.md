@@ -6,6 +6,8 @@
 
 I wanted AI-made explainer videos that live in git like code: one file, readable diffs, no MP3 + SRT + frames.
 
+Six scenes to watch first, each one `.reel` file: why summer is warm https://muskec06.github.io/tinyreel/media/seasons.mp4 · a neural network's forward pass https://muskec06.github.io/tinyreel/media/neural-net.mp4 · how a name finds its address (DNS) https://muskec06.github.io/tinyreel/media/dns.mp4 · supply and demand https://muskec06.github.io/tinyreel/media/supply-demand.mp4 · the Doppler effect, its siren written as notes https://muskec06.github.io/tinyreel/media/doppler.mp4 · an agent's two-line edit https://muskec06.github.io/tinyreel/media/agent-edit.mp4
+
 tinyreel is a small scene language. A model writes lines like `move board 0s..0.9s from=0,70` and `say 0.4s "Hello."`; the compiler emits one SVG with CSS keyframes on a single timeline, subtitles timed to the real voice, and the sound itself as text: `<cosine>` lines of MDCT coefficients quantised to digits −9…9. A 14 KB player inside the file plays it in any browser, and a renderer makes frame-exact MP4s.
 
 Numbers (from `npm run bench`, o200k_base): 37 hand-written scenes take 32,209 tokens of .reel versus 222,498 tokens of the equivalent SVG + CSS for picture and motion alone, 6.9× fewer. The language guide is about 1,300 tokens.

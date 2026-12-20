@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-190/02-first-screen](steps/phase-190/02-first-screen.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-190/03-phase190-gate](steps/phase-190/03-phase190-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189
 
 ## Phases
@@ -213,7 +213,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
-| [02-first-screen](steps/phase-190/02-first-screen.md) | pending | |
+| [02-first-screen](steps/phase-190/02-first-screen.md) | done | HASH |
 | [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | pending | |
 
 ## Tried and rejected
@@ -226,6 +226,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-190/02-first-screen — done (HASH)
+- What exists: README "Six scenes, one file each" (seasons, neural-net, dns, supply-demand, doppler, agent-edit) above Overview, with a two-line clone+build; docs/launch/{show-hn,linkedin,reddit-*}.md lead with the same six MP4 links; test/first-screen.test.js keeps all of them in step.
+- Picked by range and by a still grid (one per field); the full gallery stays below unchanged.
+- Next step will use: phase-190/03 gate (0.191.0, release candidate).
+- Open/Left: confirm Pages built the media for the newest scenes (dns, neural-net, binary-count …) so the first-screen posters load.
+
 ### phase-190/01-release-check — done (fc6dce8)
 - What exists: bench/PACK.md from a fresh tarball (73 files, 166.0 KB, 10/10 checks); docs/launch/RELEASE.md (owner checklist: before, publish, one tag, social preview, where each launch text goes, agent follow-up).
 - Found and fixed: GitHub CI red since 2026-12-17 (ffmpeg-less test job) and Pages failing since dns (WebP budget) and cancelled by every next push (cancel-in-progress now false). Media checked locally for the 9 newest scenes (all WebP under 1.5 MB).
@@ -237,8 +243,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Decision: with the owner, no more example + edit rounds before the release.
 - Next step will use: tools/pack-check.mjs, .github/workflows (Pages media), docs/launch/. Left: none.
 - Fix (4e1b2fd): GitHub CI was red since 2026-12-17 (render --no-subs test needs ffmpeg, CI test job has none: now skipped there) and Pages failed since dns (WebP over 1.5 MB: two more steps, 8 fps and 6 fps at 480 px). Local check.sh could not see either.
-
-### phase-189/01-cue-lists — done (bc76ff6)
-- What exists: the count in D-143 (scratch script, not kept: one-off). 2,141 saved answers: 96 `words` cue lists, 93 right, 3 one-time-per-word (Haiku, 2 edit answers), 0 other; 29 more use a span.
-- Decision: no change to the compiler (fewer than two models make the mistake); the error message stays the fix.
-- Next step will use: the gate (0.190.0, plan phase 190: release preparation, as agreed with the owner). Left: none.
