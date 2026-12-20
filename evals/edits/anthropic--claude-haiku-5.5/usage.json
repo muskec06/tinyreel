@@ -180,6 +180,18 @@
    "completion": 1811,
    "cost": 0.001206,
    "finish": "stop"
+  },
+  "bubble-orange": {
+   "prompt": 3588,
+   "completion": 1992,
+   "cost": 0.001355,
+   "finish": "stop"
+  },
+  "bubble-slow-swaps": {
+   "prompt": 3593,
+   "completion": 2391,
+   "cost": 0.001555,
+   "finish": "stop"
   }
  }
 }

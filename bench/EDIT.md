@@ -6,14 +6,14 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 120 | 109 | 3 / 2 |
+| 128 | 117 | 3 / 2 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 30/30 | 29 | 27 | 27 | 3 / 2 | 1532 | – | 0 | $0.032 |
-| google/gemini-3.8-flash | 30/30 | 30 | 29 | 29 | 3 / 2 | 3055 | – | 0 | $0.508 |
-| openai/gpt-6.2-sol | 30/30 | 30 | 28 | 28 | 3 / 3 | 859.5 | – | 0 | $0.310 |
-| qwen/qwen3.8-flash | 30/30 | 26 | 25 | 25 | 2 / 2 | 4177 | – | 0 | $0.094 |
+| anthropic/claude-haiku-5.5 | 32/32 | 31 | 29 | 29 | 3 / 2 | 1714.5 | – | 0 | $0.035 |
+| google/gemini-3.8-flash | 32/32 | 32 | 31 | 31 | 3 / 2 | 3133 | – | 0 | $0.537 |
+| openai/gpt-6.2-sol | 32/32 | 32 | 30 | 30 | 3 / 3 | 888 | – | 0 | $0.351 |
+| qwen/qwen3.8-flash | 32/32 | 28 | 27 | 27 | 2 / 2 | 4177 | – | 0 | $0.101 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -47,6 +47,8 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | dns-wikipedia | Look up wikipedia.org instead of example.com. | 887 | 4/4 | 18 | – |
 | market-demand-falls | Make demand fall instead, so the price drops to four dollars. | 759 | 4/4 | 16 | – |
 | leaf-third-co2 | Add a third carbon dioxide molecule. | 928 | 4/4 | 5 | – |
+| bubble-orange | Make the sorted bars turn orange instead of green. | 1447 | 4/4 | 8 | – |
+| bubble-slow-swaps | Make every swap take 0.8 seconds instead of 0.5. | 1447 | 4/4 | 24 | – |
 
 ## Not landed, or with warnings
 
@@ -64,7 +66,7 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 ## Does the rest of the scene follow?
 
-[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (–) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 0 of 120, $0.000. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (–) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 0 of 128, $0.000. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
 
 | cause (score below 5) | edits | of them ≤ 3 |
 | --- | ---: | ---: |
@@ -78,10 +80,10 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 14/30 | 14 | 14 | 14 | 445.5 | 27, 1532 | $0.008 |
-| google/gemini-3.8-flash | 14/30 | 14 | 14 | 14 | 1102 | 29, 3055 | $0.129 |
-| openai/gpt-6.2-sol | 14/30 | 2 | 2 | 2 | 100.5 | 28, 859.5 | $0.048 |
-| qwen/qwen3.8-flash | 14/30 | 14 | 14 | 14 | 731 | 25, 4177 | $0.018 |
+| anthropic/claude-haiku-5.5 | 14/32 | 14 | 14 | 14 | 445.5 | 29, 1714.5 | $0.008 |
+| google/gemini-3.8-flash | 14/32 | 14 | 14 | 14 | 1102 | 31, 3133 | $0.129 |
+| openai/gpt-6.2-sol | 14/32 | 2 | 2 | 2 | 100.5 | 30, 888 | $0.048 |
+| qwen/qwen3.8-flash | 14/32 | 14 | 14 | 14 | 731 | 27, 4177 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer
 - openai/gpt-6.2-sol · hello-led: no JSON list in the answer

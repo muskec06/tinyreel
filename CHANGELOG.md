@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on bubble-sort (sorted bars orange, every swap 0.8 s); 8 of 8 land, all 117 of 128.
 
 ## 0.179.0 — 2026-12-20 (Bubble sort)
 - New example `bubble-sort` (27 s): five bars sorted in four passes; a frame lights each compare, step moves swap the bars, `words` counts swaps and passes, a sorted bar turns green. 1,403 tokens, 6.1× fewer than SVG + CSS.

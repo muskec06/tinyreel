@@ -1,0 +1,75 @@
+```reel
+# Bubble sort: five bars sorted pass by pass; each compare lights a pair, a bigger left bar swaps right.
+reel 640x360 27s bg=#0e1726 poster=14 sub=words
+
+text title 320,52 "Bubble sort" size=26 weight=700 fill=#e8eef7
+text swl 560,52 "swaps" size=16 anchor=end fill=#8fa3bf
+text sw 572,52 "0" size=18 weight=700 anchor=start fill=#ffd166
+text pass 60,52 "pass 1" size=16 anchor=start fill=#8fa3bf
+rect v4 168,162 48x128 r=6 fill=#82aaff
+text n4 192,281 "4" size=18 weight=700 fill=#0e1726 in=v4
+rect v2 232,226 48x64 r=6 fill=#82aaff
+text n2 256,281 "2" size=18 weight=700 fill=#0e1726 in=v2
+rect v5 296,130 48x160 r=6 fill=#82aaff
+text n5 320,281 "5" size=18 weight=700 fill=#0e1726 in=v5
+rect v1 360,258 48x32 r=6 fill=#82aaff
+text n1 384,281 "1" size=18 weight=700 fill=#0e1726 in=v1
+rect v3 424,194 48x96 r=6 fill=#82aaff
+text n3 448,281 "3" size=18 weight=700 fill=#0e1726 in=v3
+rect cmp 162,118 124x180 r=10 fill=none stroke=#ffd166 width=3
+text end 320,96 "n numbers: about n²/2 compares" size=18 weight=600 fill=#3cff9a
+
+fade title 0s..0.5s
+fade v4,v2,v5,v1,v3 0.3s..0.7s stagger=0.15
+move v4,v2,v5,v1,v3 0.3s..0.7s from=0,20 stagger=0.15
+fade swl,sw,pass 5.8s..6.2s
+fade cmp 6s..6.3s
+# pass 1
+move v4 6.8s..7.3s from=0,0 to=64,0 ease=inout
+move v2 6.8s..7.3s from=0,0 to=-64,0 ease=inout
+move cmp 7.6s..7.8s from=0,0 to=64,0
+move cmp 8.8s..9s from=0,0 to=64,0
+move v5 9.2s..9.7s from=0,0 to=64,0 ease=inout
+move v1 9.2s..9.7s from=0,0 to=-64,0 ease=inout
+move cmp 10s..10.2s from=0,0 to=64,0
+move v5 10.4s..10.9s from=0,0 to=64,0 ease=inout
+move v3 10.4s..10.9s from=0,0 to=-64,0 ease=inout
+color v5 11.2s #82aaff>#ff8c00
+# pass 2
+move cmp 12s..12.3s from=0,0 to=-192,0
+words pass 12s,16.4s,19s "pass 1,pass 2,pass 3,pass 4"
+move cmp 13.2s..13.4s from=0,0 to=64,0
+move v4 13.6s..14.1s from=0,0 to=64,0 ease=inout
+move v1 13.6s..14.1s from=0,0 to=-64,0 ease=inout
+move cmp 14.4s..14.6s from=0,0 to=64,0
+move v4 14.8s..15.3s from=0,0 to=64,0 ease=inout
+move v3 14.8s..15.3s from=0,0 to=-64,0 ease=inout
+color v4 15.6s #82aaff>#ff8c00
+# pass 3
+move cmp 16.4s..16.7s from=0,0 to=-128,0
+move v2 16.8s..17.3s from=0,0 to=64,0 ease=inout
+move v1 16.8s..17.3s from=0,0 to=-64,0 ease=inout
+move cmp 17.6s..17.8s from=0,0 to=64,0
+color v3 18.4s #82aaff>#ff8c00
+# pass 4
+move cmp 19s..19.3s from=0,0 to=-64,0
+fade cmp 19.9s..20.2s 0
+color v1,v2 20.2s #82aaff>#ff8c00
+words sw 6.8s,9.2s,10.4s,13.6s,14.8s,16.8s "0,1,2,3,4,5,6"
+fade pass 20.6s..21s 0
+fade end 21s..21.5s
+
+say 0.6s "Bubble sort: compare two neighbours, and swap them if the left one is bigger."
+say 6.4s "Pass one. The biggest number bubbles up to the end."
+say 12s "Pass two needs one compare less."
+say 16.4s "Each pass gets shorter."
+say 19s "No swaps left: sorted."
+say 21.5s "Ten compares for five numbers. Twice the numbers, about four times the work."
+sfx 6.8s click vol=0.5
+sfx 9.2s click vol=0.5
+sfx 10.4s click vol=0.5
+sfx 13.6s click vol=0.5
+sfx 14.8s click vol=0.5
+sfx 16.8s click vol=0.5
+sfx 20.2s success
+```

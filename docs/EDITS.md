@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 109 of 116 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 117 of 124 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1453,6 +1453,179 @@ Qwen 3.8 Flash
 + text c3t 540,124 "CO2" size=9 weight=700 fill=#0b1222 in=c3
 + move c3 8.4s..10.2s to=-110,54 ease=inout
 + fade c1,c2,c3,h1 13.2s..13.7s 0
+```
+
+</details>
+
+### bubble-orange
+
+> Make the sorted bars turn orange instead of green.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZNbvM2EN37FANny7IckqKlFOqiQLdFF7mAJFO2EFk0RFrK12P1CD1ZwR85_mDL8ErJeN68x_kh5w3-uNR1r8Ga0b1D200a6mq04X-9h3NlLdQ_wvc30FVzhMacztWooe8OR2ehgnPVjQQqqLvDQY_Q69b5GGDn6mxh9G50M2rdg5LsSygGfGehPpRvTOOOKzgb6_RYogR7qcvZjHu72Tj95cB1rtcgOCMZh-2N1C3Y7h9dcgWz9gTljjFou74v33SudbuLeDv3kKmIDnISDhVUQ3M0Y6mHfcLlbSXqdsFBtuMBxhZIfkuV0NZVo0v4tt2jUhEf0pZ4w994R3wLTdSjbhxMElDlBBUHmX8hz2Es1eLHq6pNEgcJWHDCc4StfKgxYlKOu6GcZGLgwAUnnCvPoOQaAQeeqUjAXyPgiSADXiiCgoUjKLbGkIXSBobsNYYsMSAIxQjPcs8g-BoBgshlJMDXCDARCJBcEiykJyjUGoEAKfNIIF4jEJGgOZ0BFSeIOSCXX5j7LGECDGbQYN1oPvXSWDB3e3csRST2betzVyjYDjBcTrUe7TtUtbk4GP7791e-zKm9k6WuskTTtkW12bTVXqdZY5ZSRjMbbZMkEydTRiYkkwBGRfh5Z8G6yk97yShmm5OZnvm2ozmVjHD2Myow2LkndiZhSDKaW0oV5Ynd50gFi7CbtzhUuJCBCt47Kq4EDJwplSQMdGV12Q3m4pI7X3P_5aG_Z95RFQD5ffxvpzxELdZcpgwKyr3HTR6eyMQ193WZ6CuGjPInGpBRGb2KV1SIdcCdjsb0Zgwc6CWk6fh9aa1UNX6j158P-V0d_GXGNuHyT5XmlqCi0hIs7HKNxkbh8SPiR25voouQPxRUruZDei9fW5QUX6vKKuBJXWRMoaTqmRIZGgiz19pYrAPWKiMBMy9hpTLiRrGKitVd8yHPr5q59wsSXhw9XAc8yV6cPnw8fuloAjD3dV45mrwJV_hgxUP-77sGC-r9eBimKwsS_2CyR90du9XO4XIhfnRJmBwS-oWEWpFwetgygoQTQSTJiNpG0tjMLByVo-cMZn-5cww2fxNvbPUDvNNPG9D7dRFzs4HBX-21uYyWQDXsw-4F7qhP0LX-G7cy_6p0Ni1qdBsC-6LD9m-vxAyawsdRRwfr0rsCdWC1cDmDMyGaHvYJjnxBRxl6H-J8b4na2sU1Uv3pl8hw8oN2FuzRb5qLmjDqf5m0O3rR72kVTQ4hJbD90MP1gYPWjHFzTe8ghY-5a3RQmkwkPY2tuYzgupO24dfZjJ8-cPsVSghN3zWfMJm-ZDQLZl_UB-ZQ5kd2X_hHdvk4PK7Qxn6zl6bR1m7-Bw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-orange-before.jpg" width="200" alt="bubble-orange: before"></a><br>[`bubble-sort.reel`](../evals/edit-bases/bubble-sort.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZNbvM2EN37FANny7IckqKlFOqiQLdFF7mAJFO2EFk0RFrK12P1CD1ZwR85_mDL8ErJeN68x_kh5w3-uNR1r8Ga0b1D200a6mq04X-9h3NlLdQ_wvc30FVzhMacztWooe8OR2ehgnPVjQQqqLvDQY_Q69b5GGDn6mxh9G50M2rdg5LsSygGfGehPpRvTOOOKzgb6_RYogR7qcvZjHu72Tj95cB1rtcgOCMZh-2N1C3Y7h9dcgWz9gTljjFou74v33SudbuLeDv3kKmIDnISDhVUQ3M0Y6mHfcLlbSXqdsFBtuMBxhZIfkuV0NZVo0v4tt2jUhEf0pZ4w994R3wLTdSjbhxMElDlBBUHmX8hz2Es1eLHq6pNEgcJWHDCc4StfKgxYlKOu6GcZGLgwAUnnCvPoOQaAQeeqUjAXyPgiSADXiiCgoUjKLbGkIXSBobsNYYsMSAIxQjPcs8g-BoBgshlJMDXCDARCJBcEiykJyjUGoEAKfNIIF4jEJGgOZ0BFSeIOSCXX5j7LGECDGbQYN1oPvXSWDB3e3csRST2betzVyjYDjBcTrUe7TtUtbk4GP7791e-zKm9k6WuskTTtkW12bTVXqdZY5ZSRjMbbZMkEydTRiYkkwBGRfh5Z8G6yk97yShmm5OZnvm2ozmVjHD2Myow2LkndiZhSDKaW0oV5Ynd50gFi7CbtzhUuJCBCt47Kq4EDJwplSQMdGV12Q3m4pI7X3P_5aG_Z95RFQD5ffxvpzxELdZcpgwKyr3HTR6eyMQ193WZ6CuGjPInGpBRGb2KV1SIdcCdjsb0Zgwc6CWk6fj9rW2LVoqlavxGrz8f8rs6-MuMbcLlnyrNLUFFpSVY2OUajY3C40fEj9zeRBchfyioXM2H9F6-tigpvlaVVcCTusiYQknVMyUyNBBmr7WxWAesVUYCZl7CSmXEjWIVFau75kOeXzVz7xckvDh6uA54kr04ffh4_NLRBGDu67xyNHkTrvDBiof833cNFtT78TBMVxYk_sFkj7o7dqudw-VC_OiSMDkk9AsJtSLh9LBlBAkngkiSEbWNpLGZWTgqR88ZzP5y5xhs_ibe2OoHeKefNqD36yLmZgODv9prcxktgWrYh90L3FGfoGv9N25l_lXpbFrU6DYE9kWH7d9eiRk0hY-jjg7WpXcF6sBq4XIGZ0I0PewTHPmCjjL0PsT53hK1tYtrpPrTL5Hh5AftLNij3zQXNWHU_zJpd_Si39MqmhxCSmD7oYfrAwetGePmmt5BCh9z1-igNJlIehpbcxnBdSdtw6-zGT994PYrlBCavms-YTJ9yWgWzL6oD8yhzI_svvCP7PJxeFyhjf1mL02jrd38Dw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-orange-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jZbNjvI2FIb3XMURs3Vdn2PHJCOli0rdVl3MDYTgDNGEGMUGpr2sXkKvrPJP-PgEQaxA5rx-Xvv8mMmYAbQS31ILoI2D7Wf9JgxuSMPROm-mGhW407a-2GnnVitvvj343g8GJAlWEKx_P223gwFnJ78G1_9jatJwMf3n3tcbIaDrh6F-M6Ux3Sbp3WWAQie1uzRHl3WooRnbvZ1qM-6yruwaue1mHRQbijIxS8pbVFY730w-67tuh1on_bFxDjI3fsc78K00oyfTejgrQF0y1ASq_EYqYar1HEdN02WLowKsiFGJsFYPPSZNvuN-rM8qEwhIEiPSgaDVEoCACp0A9BqAMqAAqjRDKeIRtFgiFDG1kVC8RigyAUFqwagoA0HSEgBBlioB8DUAZoAERYphpQKg0ksACUqVCSBfA8gEaA9HQE0MsQQk9Y1luCXMgtGOBpyf7JeZCwsu_c7va5nAoWzD3VUa1iOMp8PWTO4dmq09eRj_-_dXgtYejs1k3J0tfbUl266rmtWqa3Ym95pwnAteuLR2VuxM7FywM7KzBMFl_HnjwPnm89NMteBYrA72_Cy2m-yhFozEz6pIcJeBuQuLTVLw0nGuOWV6uCMdV6RbvaWmwhkGOkZvuLwCBHhba8UEmMaZuh_tyedwWgr_5WF8IG-4joLyfv8fQWXctVoKORdQcQoRN_fwxCYuhS_bxJAxFJyeeEDBVYqqXnEhlwV3Plo72CkyMFjI3fHbW9c1hRBz1ujGbzgf0l0ewjATqzj8c6bJMdRcOYaVm8doKhRKHzJ9qPXN7jLeH0quFu9DhaiQW1QcX8vKouBJXlS6QsX1MycqFhAWr5WxXBYsZUYBFsHCQmbkjWOdHOu74kMqr54pxEULL7YeLgue3F7qPnzcfvloErAMeV44mrrZrgqbVQ_5P2YNVjzEUWymKwVZeDDFo-pO1eoucbiw0Losdg6L9cJirlg8PawFQ0ZMMsUKptcJmopZxKMSBmZcDsOdMK6FSbxyzd8Qgn76B_Q-D3jwFwtjGO1be5ocg2bcQfizA35vDtB34RMG03kIr0rvYNuHIczXceOQdFj_FZzY0XD42JsU4Hx-V2AbqQ5OR_A27mbGXZYjzepkw-ziPldzg3FuDk2oP5p2n07-abwDt7eTv7qJrf6njf5dNP0eT2tmXrwSWH-Y8frAQWcn6Pqzmd9BDh-XvjXRaV5i-Wns7GkC3x-Mi79e7PQVNu6-YwqhHfr2C852qAUv4nJI6oPlmOZH6yHxj9bV4-1xAZvqzZ3a1ji3-h8"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-orange-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −5 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZNbvM2EN37FANny7IckqKlFOqiQLdFF7mAJFO2EFk0RFrK12P1CD1ZwR85_mDL8ErJeN68x_kh5w3-uNR1r8Ga0b1D200a6mq04X-9h3NlLdQ_wvc30FVzhMacztWooe8OR2ehgnPVjQQqqLvDQY_Q69b5GGDn6mxh9G50M2rdg5LsSygGfGehPpRvTOOOKzgb6_RYogR7qcvZjHu72Tj95cB1rtcgOCMZh-2N1C3Y7h9dcgWz9gTljjFou74v33SudbuLeDv3kKmIDnISDhVUQ3M0Y6mHfcLlbSXqdsFBtuMBxhZIfkuV0NZVo0v4tt2jUhEf0pZ4w994R3wLTdSjbhxMElDlBBUHmX8hz2Es1eLHq6pNEgcJWHDCc4StfKgxYlKOu6GcZGLgwAUnnCvPoOQaAQeeqUjAXyPgiSADXiiCgoUjKLbGkIXSBobsNYYsMSAIxQjPcs8g-BoBgshlJMDXCDARCJBcEiykJyjUGoEAKfNIIF4jEJGgOZ0BFSeIOSCXX5j7LGECDGbQYN1oPvXSWDB3e3csRST2betzVyjYDjBcTrUe7TtUtbk4GP7791e-zKm9k6WuskTTtkW12bTVXqdZY5ZSRjMbbZMkEydTRiYkkwBGRfh5Z8G6yk97yShmm5OZnvm2ozmVjHD2Myow2LkndiZhSDKaW0oV5Ynd50gFi7CbtzhUuJCBCt47Kq4EDJwplSQMdGV12Q3m4pI7X3P_5aG_Z95RFQD5ffxvpzxELdZcpgwKyr3HTR6eyMQ193WZ6CuGjPInGpBRGb2KV1SIdcCdjsb0Zgwc6CWk6fj9rW3zhrGlavxGrz8f8rs6-MuMbcLlnyrNLUFFpSVY2OUajY3C40fEj9zeRBchfyioXM2H9F6-tigpvlaVVcCTusiYQknVMyUyNBBmr7WxWAesVUYCZl7CSmXEjWIVFau75kOeXzVz7xckvDh6uA54kr04ffh4_NLRBGDu67xyNHkTrvDBiof833cNFtT78TBMVxYk_sFkj7o7dqudw-VC_OiSMDkk9AsJtSLh9LBlBAkngkiSEbWNpLGZWTgqR88ZzP5y5xhs_ibe2OoHeKefNqD36yLmZgODv9prcxktgWrYh90L3FGfoGv9N25l_lXpbFrU6DYE9kWH7d9eiRk0hY-jjg7WpXcF6sBq4XIGZ0I0PewTHPmCjjL0PsT53hK1tYtrpPrTL5Hh5AftLNij3zQXNWHU_zJpd_Si39MqmhxCSmD7oYfrAwetGePmmt5BCh9z1-igNJlIehpbcxnBdSdtw6-zGT994PYrlBCavms-YTJ9yWgWzL6oD8yhzI_svvCP7PJxeFyhjf1mL02jrd38Dw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-orange-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZNbvM2EN37FANny7IckqKlFOqiQLdFF7mAJFO2EFk0RFrK12P1CD1ZwR85_mDL8ErJeN68x_kh5w3-uNR1r8Ga0b1D200a6mq04X-9h3NlLdQ_wvc30FVzhMacztWooe8OR2ehgnPVjQQqqLvDQY_Q69b5GGDn6mxh9G50M2rdg5LsSygGfGehPpRvTOOOKzgb6_RYogR7qcvZjHu72Tj95cB1rtcgOCMZh-2N1C3Y7h9dcgWz9gTljjFou74v33SudbuLeDv3kKmIDnISDhVUQ3M0Y6mHfcLlbSXqdsFBtuMBxhZIfkuV0NZVo0v4tt2jUhEf0pZ4w994R3wLTdSjbhxMElDlBBUHmX8hz2Es1eLHq6pNEgcJWHDCc4StfKgxYlKOu6GcZGLgwAUnnCvPoOQaAQeeqUjAXyPgiSADXiiCgoUjKLbGkIXSBobsNYYsMSAIxQjPcs8g-BoBgshlJMDXCDARCJBcEiykJyjUGoEAKfNIIF4jEJGgOZ0BFSeIOSCXX5j7LGECDGbQYN1oPvXSWDB3e3csRST2betzVyjYDjBcTrUe7TtUtbk4GP7791e-zKm9k6WuskTTtkW12bTVXqdZY5ZSRjMbbZMkEydTRiYkkwBGRfh5Z8G6yk97yShmm5OZnvm2ozmVjHD2Myow2LkndiZhSDKaW0oV5Ynd50gFi7CbtzhUuJCBCt47Kq4EDJwplSQMdGV12Q3m4pI7X3P_5aG_Z95RFQD5ffxvpzxELdZcpgwKyr3HTR6eyMQ193WZ6CuGjPInGpBRGb2KV1SIdcCdjsb0Zgwc6CWk6fj9rW2LVoqlavxGrz8f8rs6-MuMbcLlnyrNLUFFpSVY2OUajY3C40fEj9zeRBchfyioXM2H9F6-tigpvlaVVcCTusiYQknVMyUyNBBmr7WxWAesVUYCZl7CSmXEjWIVFau75kOeXzVz7xckvDh6uA54kr04ffh4_NLRBGDu67xyNHkTrvDBiof833cNFtT78TBMVxYk_sFkj7o7dqudw-VC_OiSMDkk9AsJtSLh9LBlBAkngkiSEbWNpLGZWTgqR88ZzP5y5xhs_ibe2OoHeKefNqD36yLmZgODv9prcxktgWrYh90L3FGfoGv9N25l_lXpbFrU6DYE9kWH7d9eiRk0hY-jjg7WpXcF6sBq4XIGZ0I0PewTHPmCjjL0PsT53hK1tYtrpPrTL5Hh5AftLNij3zQXNWHU_zJpd_Si39MqmhxCSmD7oYfrAwetGePmmt5BCh9z1-igNJlIehpbcxnBdSdtw6-zGT994PYrlBCavms-YTJ9yWgWzL6oD8yhzI_svvCP7PJxeFyhjf1mL02jrd38Dw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-orange-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +4 −4 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- color v5 11.2s #82aaff>#3cff9a
+- color v4 15.6s #82aaff>#3cff9a
+- color v3 18.4s #82aaff>#3cff9a
+- color v1,v2 20.2s #82aaff>#3cff9a
++ color v5 11.2s #82aaff>#ff9f43
++ color v4 15.6s #82aaff>#ff9f43
++ color v3 18.4s #82aaff>#ff9f43
++ color v1,v2 20.2s #82aaff>#ff9f43
+
+GPT-6.2 Sol
+- # Bubble sort: five bars sorted pass by pass; each compare lights a pair, a bigger left bar swaps right.
+- color v5 11.2s #82aaff>#3cff9a
+- color v4 15.6s #82aaff>#3cff9a
+- color v3 18.4s #82aaff>#3cff9a
+- color v1,v2 20.2s #82aaff>#3cff9a
++ color v5 11.2s #82aaff>#ffa500
++ color v4 15.6s #82aaff>#ffa500
++ color v3 18.4s #82aaff>#ffa500
++ color v1,v2 20.2s #82aaff>#ffa500
+
+Gemini 3.8 Flash
+- color v5 11.2s #82aaff>#3cff9a
+- color v4 15.6s #82aaff>#3cff9a
+- color v3 18.4s #82aaff>#3cff9a
+- color v1,v2 20.2s #82aaff>#3cff9a
++ color v5 11.2s #82aaff>#ff8c00
++ color v4 15.6s #82aaff>#ff8c00
++ color v3 18.4s #82aaff>#ff8c00
++ color v1,v2 20.2s #82aaff>#ff8c00
+
+Qwen 3.8 Flash
+- color v5 11.2s #82aaff>#3cff9a
+- color v4 15.6s #82aaff>#3cff9a
+- color v3 18.4s #82aaff>#3cff9a
+- color v1,v2 20.2s #82aaff>#3cff9a
++ color v5 11.2s #82aaff>#ff9f43
++ color v4 15.6s #82aaff>#ff9f43
++ color v3 18.4s #82aaff>#ff9f43
++ color v1,v2 20.2s #82aaff>#ff9f43
+```
+
+</details>
+
+### bubble-slow-swaps
+
+> Make every swap take 0.8 seconds instead of 0.5.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZNbvM2EN37FANny7IckqKlFOqiQLdFF7mAJFO2EFk0RFrK12P1CD1ZwR85_mDL8ErJeN68x_kh5w3-uNR1r8Ga0b1D200a6mq04X-9h3NlLdQ_wvc30FVzhMacztWooe8OR2ehgnPVjQQqqLvDQY_Q69b5GGDn6mxh9G50M2rdg5LsSygGfGehPpRvTOOOKzgb6_RYogR7qcvZjHu72Tj95cB1rtcgOCMZh-2N1C3Y7h9dcgWz9gTljjFou74v33SudbuLeDv3kKmIDnISDhVUQ3M0Y6mHfcLlbSXqdsFBtuMBxhZIfkuV0NZVo0v4tt2jUhEf0pZ4w994R3wLTdSjbhxMElDlBBUHmX8hz2Es1eLHq6pNEgcJWHDCc4StfKgxYlKOu6GcZGLgwAUnnCvPoOQaAQeeqUjAXyPgiSADXiiCgoUjKLbGkIXSBobsNYYsMSAIxQjPcs8g-BoBgshlJMDXCDARCJBcEiykJyjUGoEAKfNIIF4jEJGgOZ0BFSeIOSCXX5j7LGECDGbQYN1oPvXSWDB3e3csRST2betzVyjYDjBcTrUe7TtUtbk4GP7791e-zKm9k6WuskTTtkW12bTVXqdZY5ZSRjMbbZMkEydTRiYkkwBGRfh5Z8G6yk97yShmm5OZnvm2ozmVjHD2Myow2LkndiZhSDKaW0oV5Ynd50gFi7CbtzhUuJCBCt47Kq4EDJwplSQMdGV12Q3m4pI7X3P_5aG_Z95RFQD5ffxvpzxELdZcpgwKyr3HTR6eyMQ193WZ6CuGjPInGpBRGb2KV1SIdcCdjsb0Zgwc6CWk6fh9aa1UNX6j158P-V0d_GXGNuHyT5XmlqCi0hIs7HKNxkbh8SPiR25voouQPxRUruZDei9fW5QUX6vKKuBJXWRMoaTqmRIZGgiz19pYrAPWKiMBMy9hpTLiRrGKitVd8yHPr5q59wsSXhw9XAc8yV6cPnw8fuloAjD3dV45mrwJV_hgxUP-77sGC-r9eBimKwsS_2CyR90du9XO4XIhfnRJmBwS-oWEWpFwetgygoQTQSTJiNpG0tjMLByVo-cMZn-5cww2fxNvbPUDvNNPG9D7dRFzs4HBX-21uYyWQDXsw-4F7qhP0LX-G7cy_6p0Ni1qdBsC-6LD9m-vxAyawsdRRwfr0rsCdWC1cDmDMyGaHvYJjnxBRxl6H-J8b4na2sU1Uv3pl8hw8oN2FuzRb5qLmjDqf5m0O3rR72kVTQ4hJbD90MP1gYPWjHFzTe8ghY-5a3RQmkwkPY2tuYzgupO24dfZjJ8-cPsVSghN3zWfMJm-ZDQLZl_UB-ZQ5kd2X_hHdvk4PK7Qxn6zl6bR1m7-Bw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-slow-swaps-before.jpg" width="200" alt="bubble-slow-swaps: before"></a><br>[`bubble-sort.reel`](../evals/edit-bases/bubble-sort.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZLjuM2EN37FAX3lmH4Ey11oCwCZBtk0ReQZKottCwaIi315Fg5Qk4WsEh5PGOp4ZW66ffqPbKqyHqBP6513RtwdvSv0HaTgboaHf5vjnCpnIP6G35_A1M1J2js-VKNBvru_eQdVHCpupFABXX3_m5G6E3rQwxwc3VxMAYY3Y3G9KAV-5SagTg4qN_LF2b4QWi4WOfNWHIF7lqXsx2Pbrfz5tOD73xvQApGMgH7O6t7cN0_phQaZhMEygNj0HZ9X76Y3Jj2EPlu7iHTkY12Eo9rqIbmZMfSDMfEy9tK1u3Cg-wgkMYWSn4vldjOV6NP_LY9cq0jH48t6eLf_EH4npqkR9N4mBRwnROuBaj8k4scxlIvOFFVbbI4KOCFICLnsFerHiMnnXE3lJNKCgKEFEQIHRS02hIQIDIdBcRzAiIJZCAKTbhkuAXNthQyTC0qZM8pZEmBg9SMiCwPClJsCXCQuYoC_DkBngQkKKEIL1QQKPSWgASl8iggnxOQUaA5X4BrQTjPgQv1yfNwSjwRBjsYcH60H2YpLJi7oz-VMgqHsg1nV2jYDzBcz7UZ3StUtb16GP7791ex9Kl7sKVvtmTTtkW127XV0aReY45SRjMX1yZFJkGmjEycTBIYlfjzwYHzVej2klGe7c52-grbjvZcMiLYjyxUcHNP3EywSTKaO0o1FUk9nJHGFel2L7Gp-CIGGtEHqm8CDLwttSIMTOVM2Q326hNcbMF_WcUH5QANhPwx_ndQjlGLLciUQUGFo5SzZ1zyDfS2Sc4QTsUXDjijKqD4GurRhNwmPPhobG9H1EBs6o3fl8JKORN3fnF7gsqfAoerjO3w6k95Fo5wTZUjvHDLJRrLRMSPjB-1v4su4_FJqjbPQwVUyCxXa6i1pGwSvsiLikeo1srzuxOF5cOz54pYbhO2MqMgYjcyI-8c6-hY33Vsyo3Ib55FwKGFJxuPbxO-OL3Ye3y9-dLWJPA8JGRja-ouXBGCFQ9Fh9FuNw0vaMAJbKabCifhuWRr1R2r1c14tZDQuQQ7h2C9EMwVwd3DnhFOBJFEkYzofRSNxcxwq4IHTVwOV7vguBbu4Z2rvkEA_TD_vN7GMD9bGMLFXtvr6AhUwxEnL_Anc4auDd84k4U3pXNpTKN7DBySDvu_gxM7GApvJxMBzqdXBWpUdXC9gLcYzQzHROdiYUcb5ohxvs-IxrkFGqX-DCMk7vzdeAfuFObMxQ22-l82TY7B9GsaRBMAjwT2b2a4PW_Q2jHOrekVpPA2d41Bp2mJpIextdcRfHc2Dn-d7fgRArefmEJo-q75gMn2JaMZLoekrixjmtfWQ-LX1tV6eL4hG-vNXZvGOLf7Hw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-slow-swaps-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +12 −12 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZLjuM2EN37FAX3lmH4Ey11oCwCZBtk0ReQZKottCwaIi315Fg5Qk4WsEh5PGOp4ZW66ffqPbKqyHqBP6513RtwdvSv0HaTgboaHf5vjnCpnIP6G35_A1M1J2js-VKNBvru_eQdVHCpupFABXX3_m5G6E3rQwxwc3VxMAYY3Y3G9KAV-5SagTg4qN_LF2b4QWi4WOfNWHIF7lqXsx2Pbrfz5tOD73xvQApGMgH7O6t7cN0_phQaZhMEygNj0HZ9X76Y3Jj2EPlu7iHTkY12Eo9rqIbmZMfSDMfEy9tK1u3Cg-wgkMYWSn4vldjOV6NP_LY9cq0jH48t6eLf_EH4npqkR9N4mBRwnROuBaj8k4scxlIvOFFVbbI4KOCFICLnsFerHiMnnXE3lJNKCgKEFEQIHRS02hIQIDIdBcRzAiIJZCAKTbhkuAXNthQyTC0qZM8pZEmBg9SMiCwPClJsCXCQuYoC_DkBngQkKKEIL1QQKPSWgASl8iggnxOQUaA5X4BrQTjPgQv1yfNwSjwRBjsYcH60H2YpLJi7oz-VMgqHsg1nV2jYDzBcz7UZ3StUtb16GP7791ex9Kl7sKVvtmTTtkW127XV0aReY45SRjMX1yZFJkGmjEycTBIYlfjzwYHzVej2klGe7c52-grbjvZcMiLYjyxUcHNP3EywSTKaO0o1FUk9nJHGFel2L7Gp-CIGGtEHqm8CDLwttSIMTOVM2Q326hNcbMF_WcUH5QANhPwx_ndQjlGLLciUQUGFo5SzZ1zyDfS2Sc4QTsUXDjijKqD4GurRhNwmPPhobG9H1EBs6o3fl8JKORN3fnF7gsqfAoerjO3w6k95Fo5wTZUjvHDLJRrLRMSPjB-1v4su4_FJqjbPQwVUyCxXa6i1pGwSvsiLikeo1srzuxOF5cOz54pYbhO2MqMgYjcyI-8c6-hY33Vsyo3Ib55FwKGFJxuPbxO-OL3Ye3y9-dLWJPA8JGRja-ouXBGCFQ9Fh9FuNw0vaMAJbKabCifhuWRr1R2r1c14tZDQuQQ7h2C9EMwVwd3DnhFOBJFEkYzofRSNxcxwq4IHTVwOV7vguBbu4Z2rvkEA_TD_vN7GMD9bGMLFXtvr6AhUwxEnL_Anc4auDd84k4U3pXNpTKN7DBySDvu_gxM7GApvJxMBzqdXBWpUdXC9gLcYzQzHROdiYUcb5ohxvs-IxrkFGqX-DCMk7vzdeAfuFObMxQ22-l82TY7B9GsaRBMAjwT2b2a4PW_Q2jHOrekVpPA2d41Bp2mJpIextdcRfHc2Dn-d7fgRArefmEJo-q75gMn2JaMZLoekrixjmtfWQ-LX1tV6eL4hG-vNXZvGOLf7Hw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-slow-swaps-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +12 −12 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZLjuM2EN37FAX3lmH4Ey11oCwCZBtk0ReQZKottCwaIi315Fg5Qk4WsEh5PGOp4ZW66ffqPbKqyHqBP6513RtwdvSv0HaTgboaHf5vjnCpnIP6G35_A1M1J2js-VKNBvru_eQdVHCpupFABXX3_m5G6E3rQwxwc3VxMAYY3Y3G9KAV-5SagTg4qN_LF2b4QWi4WOfNWHIF7lqXsx2Pbrfz5tOD73xvQApGMgH7O6t7cN0_phQaZhMEygNj0HZ9X76Y3Jj2EPlu7iHTkY12Eo9rqIbmZMfSDMfEy9tK1u3Cg-wgkMYWSn4vldjOV6NP_LY9cq0jH48t6eLf_EH4npqkR9N4mBRwnROuBaj8k4scxlIvOFFVbbI4KOCFICLnsFerHiMnnXE3lJNKCgKEFEQIHRS02hIQIDIdBcRzAiIJZCAKTbhkuAXNthQyTC0qZM8pZEmBg9SMiCwPClJsCXCQuYoC_DkBngQkKKEIL1QQKPSWgASl8iggnxOQUaA5X4BrQTjPgQv1yfNwSjwRBjsYcH60H2YpLJi7oz-VMgqHsg1nV2jYDzBcz7UZ3StUtb16GP7791ex9Kl7sKVvtmTTtkW127XV0aReY45SRjMX1yZFJkGmjEycTBIYlfjzwYHzVej2klGe7c52-grbjvZcMiLYjyxUcHNP3EywSTKaO0o1FUk9nJHGFel2L7Gp-CIGGtEHqm8CDLwttSIMTOVM2Q326hNcbMF_WcUH5QANhPwx_ndQjlGLLciUQUGFo5SzZ1zyDfS2Sc4QTsUXDjijKqD4GurRhNwmPPhobG9H1EBs6o3fl8JKORN3fnF7gsqfAoerjO3w6k95Fo5wTZUjvHDLJRrLRMSPjB-1v4su4_FJqjbPQwVUyCxXa6i1pGwSvsiLikeo1srzuxOF5cOz54pYbhO2MqMgYjcyI-8c6-hY33Vsyo3Ib55FwKGFJxuPbxO-OL3Ye3y9-dLWJPA8JGRja-ouXBGCFQ9Fh9FuNw0vaMAJbKabCifhuWRr1R2r1c14tZDQuQQ7h2C9EMwVwd3DnhFOBJFEkYzofRSNxcxwq4IHTVwOV7vguBbu4Z2rvkEA_TD_vN7GMD9bGMLFXtvr6AhUwxEnL_Anc4auDd84k4U3pXNpTKN7DBySDvu_gxM7GApvJxMBzqdXBWpUdXC9gLcYzQzHROdiYUcb5ohxvs-IxrkFGqX-DCMk7vzdeAfuFObMxQ22-l82TY7B9GsaRBMAjwT2b2a4PW_Q2jHOrekVpPA2d41Bp2mJpIextdcRfHc2Dn-d7fgRArefmEJo-q75gMn2JaMZLoekrixjmtfWQ-LX1tV6eL4hG-vNXZvGOLf7Hw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-slow-swaps-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +12 −12 | <a href="https://muskec06.github.io/tinyreel/playground/#z=jVZLjuM2EN37FAX3lmH4Ey11oCwCZBtk0ReQZKottCwaIi315Fg5Qk4WsEh5PGOp4ZW66ffqPbKqyHqBP6513RtwdvSv0HaTgboaHf5vjnCpnIP6G35_A1M1J2js-VKNBvru_eQdVHCpupFABXX3_m5G6E3rQwxwc3VxMAYY3Y3G9KAV-5SagTg4qN_LF2b4QWi4WOfNWHIF7lqXsx2Pbrfz5tOD73xvQApGMgH7O6t7cN0_phQaZhMEygNj0HZ9X76Y3Jj2EPlu7iHTkY12Eo9rqIbmZMfSDMfEy9tK1u3Cg-wgkMYWSn4vldjOV6NP_LY9cq0jH48t6eLf_EH4npqkR9N4mBRwnROuBaj8k4scxlIvOFFVbbI4KOCFICLnsFerHiMnnXE3lJNKCgKEFEQIHRS02hIQIDIdBcRzAiIJZCAKTbhkuAXNthQyTC0qZM8pZEmBg9SMiCwPClJsCXCQuYoC_DkBngQkKKEIL1QQKPSWgASl8iggnxOQUaA5X4BrQTjPgQv1yfNwSjwRBjsYcH60H2YpLJi7oz-VMgqHsg1nV2jYDzBcz7UZ3StUtb16GP7791ex9Kl7sKVvtmTTtkW127XV0aReY45SRjMX1yZFJkGmjEycTBIYlfjzwYHzVej2klGe7c52-grbjvZcMiLYjyxUcHNP3EywSTKaO0o1FUk9nJHGFel2L7Gp-CIGGtEHqm8CDLwttSIMTOVM2Q326hNcbMF_WcUH5QANhPwx_ndQjlGLLciUQUGFo5SzZ1zyDfS2Sc4QTsUXDjijKqD4GurRhNwmPPhobG9H1EBs6o3fl8JKORN3fnF7gsqfAoerjO3w6k95Fo5wTZUjvHDLJRrLRMSPjB-1v4su4_FJqjbPQwVUyCxXa6i1pGwSvsiLikeo1srzuxOF5cOz54pYbhO2MqMgYjcyI-8c6-hY33Vsyo3Ib55FwKGFJxuPbxO-OL3Ye3y9-dLWJPA8JGRja-ouXBGCFQ9Fh9FuNw0vaMAJbKabCifhuWRr1R2r1c14tZDQuQQ7h2C9EMwVwd3DnhFOBJFEkYzofRSNxcxwq4IHTVwOV7vguBbu4Z2rvkEA_TD_vN7GMD9bGMLFXtvr6AhUwxEnL_Anc4auDd84k4U3pXNpTKN7DBySDvu_gxM7GApvJxMBzqdXBWpUdXC9gLcYzQzHROdiYUcb5ohxvs-IxrkFGqX-DCMk7vzdeAfuFObMxQ22-l82TY7B9GsaRBMAjwT2b2a4PW_Q2jHOrekVpPA2d41Bp2mJpIextdcRfHc2Dn-d7fgRArefmEJo-q75gMn2JaMZLoekrixjmtfWQ-LX1tV6eL4hG-vNXZvGOLf7Hw"><img src="https://muskec06.github.io/tinyreel/media/edits/bubble-slow-swaps-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +12 −12 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- move v4 6.8s..7.3s from=0,0 to=64,0 ease=inout
+- move v2 6.8s..7.3s from=0,0 to=-64,0 ease=inout
+- move v5 9.2s..9.7s from=0,0 to=64,0 ease=inout
+- move v1 9.2s..9.7s from=0,0 to=-64,0 ease=inout
+- move v5 10.4s..10.9s from=0,0 to=64,0 ease=inout
+- move v3 10.4s..10.9s from=0,0 to=-64,0 ease=inout
+- move v4 13.6s..14.1s from=0,0 to=64,0 ease=inout
+- move v1 13.6s..14.1s from=0,0 to=-64,0 ease=inout
+- move v4 14.8s..15.3s from=0,0 to=64,0 ease=inout
+- move v3 14.8s..15.3s from=0,0 to=-64,0 ease=inout
+- move v2 16.8s..17.3s from=0,0 to=64,0 ease=inout
+- move v1 16.8s..17.3s from=0,0 to=-64,0 ease=inout
++ move v4 6.8s..7.6s from=0,0 to=64,0 ease=inout
++ move v2 6.8s..7.6s from=0,0 to=-64,0 ease=inout
++ move v5 9.2s..10s from=0,0 to=64,0 ease=inout
++ move v1 9.2s..10s from=0,0 to=-64,0 ease=inout
++ move v5 10.4s..11.2s from=0,0 to=64,0 ease=inout
++ move v3 10.4s..11.2s from=0,0 to=-64,0 ease=inout
++ move v4 13.6s..14.4s from=0,0 to=64,0 ease=inout
++ move v1 13.6s..14.4s from=0,0 to=-64,0 ease=inout
++ move v4 14.8s..15.6s from=0,0 to=64,0 ease=inout
++ move v3 14.8s..15.6s from=0,0 to=-64,0 ease=inout
++ move v2 16.8s..17.6s from=0,0 to=64,0 ease=inout
++ move v1 16.8s..17.6s from=0,0 to=-64,0 ease=inout
+
+GPT-6.2 Sol
+- move v4 6.8s..7.3s from=0,0 to=64,0 ease=inout
+- move v2 6.8s..7.3s from=0,0 to=-64,0 ease=inout
+- move v5 9.2s..9.7s from=0,0 to=64,0 ease=inout
+- move v1 9.2s..9.7s from=0,0 to=-64,0 ease=inout
+- move v5 10.4s..10.9s from=0,0 to=64,0 ease=inout
+- move v3 10.4s..10.9s from=0,0 to=-64,0 ease=inout
+- move v4 13.6s..14.1s from=0,0 to=64,0 ease=inout
+- move v1 13.6s..14.1s from=0,0 to=-64,0 ease=inout
+- move v4 14.8s..15.3s from=0,0 to=64,0 ease=inout
+- move v3 14.8s..15.3s from=0,0 to=-64,0 ease=inout
+- move v2 16.8s..17.3s from=0,0 to=64,0 ease=inout
+- move v1 16.8s..17.3s from=0,0 to=-64,0 ease=inout
++ move v4 6.8s..7.6s from=0,0 to=64,0 ease=inout
++ move v2 6.8s..7.6s from=0,0 to=-64,0 ease=inout
++ move v5 9.2s..10s from=0,0 to=64,0 ease=inout
++ move v1 9.2s..10s from=0,0 to=-64,0 ease=inout
++ move v5 10.4s..11.2s from=0,0 to=64,0 ease=inout
++ move v3 10.4s..11.2s from=0,0 to=-64,0 ease=inout
++ move v4 13.6s..14.4s from=0,0 to=64,0 ease=inout
++ move v1 13.6s..14.4s from=0,0 to=-64,0 ease=inout
++ move v4 14.8s..15.6s from=0,0 to=64,0 ease=inout
++ move v3 14.8s..15.6s from=0,0 to=-64,0 ease=inout
++ move v2 16.8s..17.6s from=0,0 to=64,0 ease=inout
++ move v1 16.8s..17.6s from=0,0 to=-64,0 ease=inout
+
+Gemini 3.8 Flash
+- move v4 6.8s..7.3s from=0,0 to=64,0 ease=inout
+- move v2 6.8s..7.3s from=0,0 to=-64,0 ease=inout
+- move v5 9.2s..9.7s from=0,0 to=64,0 ease=inout
+- move v1 9.2s..9.7s from=0,0 to=-64,0 ease=inout
+- move v5 10.4s..10.9s from=0,0 to=64,0 ease=inout
+- move v3 10.4s..10.9s from=0,0 to=-64,0 ease=inout
+- move v4 13.6s..14.1s from=0,0 to=64,0 ease=inout
+- move v1 13.6s..14.1s from=0,0 to=-64,0 ease=inout
+- move v4 14.8s..15.3s from=0,0 to=64,0 ease=inout
+- move v3 14.8s..15.3s from=0,0 to=-64,0 ease=inout
+- move v2 16.8s..17.3s from=0,0 to=64,0 ease=inout
+- move v1 16.8s..17.3s from=0,0 to=-64,0 ease=inout
++ move v4 6.8s..7.6s from=0,0 to=64,0 ease=inout
++ move v2 6.8s..7.6s from=0,0 to=-64,0 ease=inout
++ move v5 9.2s..10s from=0,0 to=64,0 ease=inout
++ move v1 9.2s..10s from=0,0 to=-64,0 ease=inout
++ move v5 10.4s..11.2s from=0,0 to=64,0 ease=inout
++ move v3 10.4s..11.2s from=0,0 to=-64,0 ease=inout
++ move v4 13.6s..14.4s from=0,0 to=64,0 ease=inout
++ move v1 13.6s..14.4s from=0,0 to=-64,0 ease=inout
++ move v4 14.8s..15.6s from=0,0 to=64,0 ease=inout
++ move v3 14.8s..15.6s from=0,0 to=-64,0 ease=inout
++ move v2 16.8s..17.6s from=0,0 to=64,0 ease=inout
++ move v1 16.8s..17.6s from=0,0 to=-64,0 ease=inout
+
+Qwen 3.8 Flash
+- move v4 6.8s..7.3s from=0,0 to=64,0 ease=inout
+- move v2 6.8s..7.3s from=0,0 to=-64,0 ease=inout
+- move v5 9.2s..9.7s from=0,0 to=64,0 ease=inout
+- move v1 9.2s..9.7s from=0,0 to=-64,0 ease=inout
+- move v5 10.4s..10.9s from=0,0 to=64,0 ease=inout
+- move v3 10.4s..10.9s from=0,0 to=-64,0 ease=inout
+- move v4 13.6s..14.1s from=0,0 to=64,0 ease=inout
+- move v1 13.6s..14.1s from=0,0 to=-64,0 ease=inout
+- move v4 14.8s..15.3s from=0,0 to=64,0 ease=inout
+- move v3 14.8s..15.3s from=0,0 to=-64,0 ease=inout
+- move v2 16.8s..17.3s from=0,0 to=64,0 ease=inout
+- move v1 16.8s..17.3s from=0,0 to=-64,0 ease=inout
++ move v4 6.8s..7.6s from=0,0 to=64,0 ease=inout
++ move v2 6.8s..7.6s from=0,0 to=-64,0 ease=inout
++ move v5 9.2s..10s from=0,0 to=64,0 ease=inout
++ move v1 9.2s..10s from=0,0 to=-64,0 ease=inout
++ move v5 10.4s..11.2s from=0,0 to=64,0 ease=inout
++ move v3 10.4s..11.2s from=0,0 to=-64,0 ease=inout
++ move v4 13.6s..14.4s from=0,0 to=64,0 ease=inout
++ move v1 13.6s..14.4s from=0,0 to=-64,0 ease=inout
++ move v4 14.8s..15.6s from=0,0 to=64,0 ease=inout
++ move v3 14.8s..15.6s from=0,0 to=-64,0 ease=inout
++ move v2 16.8s..17.6s from=0,0 to=64,0 ease=inout
++ move v1 16.8s..17.6s from=0,0 to=-64,0 ease=inout
 ```
 
 </details>
