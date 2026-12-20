@@ -1,0 +1,88 @@
+```reel
+# Neural network: a 3-4-2 network looks at a picture's features and picks dog, layer by layer.
+reel 640x360 27s bg=#0e1726 poster=20 sub=words
+
+text title 320,48 "A neural network" size=26 weight=700 fill=#e8eef7
+line l11 140,140 320,115 stroke=#2a3a5c width=2
+line l12 140,140 320,165 stroke=#2a3a5c width=2
+line l13 140,140 320,215 stroke=#2a3a5c width=2
+line l14 140,140 320,265 stroke=#2a3a5c width=2
+line l21 140,190 320,115 stroke=#2a3a5c width=2
+line l22 140,190 320,165 stroke=#2a3a5c width=2
+line l23 140,190 320,215 stroke=#2a3a5c width=2
+line l24 140,190 320,265 stroke=#2a3a5c width=2
+line l31 140,240 320,115 stroke=#2a3a5c width=2
+line l32 140,240 320,165 stroke=#2a3a5c width=2
+line l33 140,240 320,215 stroke=#2a3a5c width=2
+line l34 140,240 320,265 stroke=#2a3a5c width=2
+line m11 320,115 500,160 stroke=#2a3a5c width=2
+line m12 320,115 500,220 stroke=#2a3a5c width=2
+line m21 320,165 500,160 stroke=#2a3a5c width=2
+line m22 320,165 500,220 stroke=#2a3a5c width=2
+line m31 320,215 500,160 stroke=#2a3a5c width=2
+line m32 320,215 500,220 stroke=#2a3a5c width=2
+line m41 320,265 500,160 stroke=#2a3a5c width=2
+line m42 320,265 500,220 stroke=#2a3a5c width=2
+circle i1 140,140 16 fill=#0e1726 stroke=#82aaff width=2
+circle i1f 140,140 16 fill=#ffd166
+circle i2 140,190 16 fill=#0e1726 stroke=#82aaff width=2
+circle i2f 140,190 16 fill=#ffd166
+circle i3 140,240 16 fill=#0e1726 stroke=#82aaff width=2
+circle i3f 140,240 16 fill=#ffd166
+circle h1 320,115 16 fill=#0e1726 stroke=#82aaff width=2
+circle h1f 320,115 16 fill=#ffd166
+circle h2 320,165 16 fill=#0e1726 stroke=#82aaff width=2
+circle h2f 320,165 16 fill=#ffd166
+circle h3 320,215 16 fill=#0e1726 stroke=#82aaff width=2
+circle h3f 320,215 16 fill=#ffd166
+circle h4 320,265 16 fill=#0e1726 stroke=#82aaff width=2
+circle h4f 320,265 16 fill=#ffd166
+circle o1 500,160 20 fill=#0e1726 stroke=#82aaff width=2
+circle o1f 500,160 20 fill=#ffd166
+circle o2 500,220 20 fill=#0e1726 stroke=#82aaff width=2
+circle o2f 500,220 20 fill=#ffd166
+text t1 116,145 "ears" size=14 anchor=end fill=#8fa3bf
+text t2 116,195 "whiskers" size=14 anchor=end fill=#8fa3bf
+text t3 116,245 "barks" size=14 anchor=end fill=#8fa3bf
+text cat 532,166 "cat" size=18 weight=700 anchor=start fill=#8fa3bf
+text dog 532,226 "dog" size=18 weight=700 anchor=start fill=#8fa3bf
+text pc 584,166 "8%" size=14 anchor=start fill=#8fa3bf
+text pd 584,226 "92%" size=14 anchor=start fill=#3cff9a
+text lin 140,296 "input" size=12 fill=#5c6b8a
+text lhid 320,306 "hidden" size=12 fill=#5c6b8a
+text lout 500,256 "output" size=12 fill=#5c6b8a
+
+fade title 0s..0.5s
+fade i1,i2,i3,h1,h2,h3,h4,o1,o2 0.4s..0.8s stagger=0.12
+fade l11,l12,l13,l14,l21,l22,l23,l24,l31,l32,l33,l34,m11,m12,m21,m22,m31,m32,m41,m42 1.6s..2.4s
+fade lin,lhid,lout 2s..2.5s
+fade t1,t2,t3 5.8s..6.3s
+fade i1f 6.2s..6.7s 0..0.9
+fade i2f 6.4s..6.9s 0..0.8
+fade i3f 6.6s..7.1s 0..0.9
+color l11,l13,l21,l23 11s..11.8s #2a3a5c>#ffd166 prop=stroke
+color l12,l14,l22,l24 11s..11.8s #2a3a5c>#3d5580 prop=stroke
+color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#3d5580 prop=stroke
+fade h1f 12.2s..12.7s 0..0.8
+fade h2f 12.2s..12.7s 0..0.3
+fade h3f 12.2s..12.7s 0..0.9
+fade h4f 12.2s..12.7s 0..0.15
+color m12,m32 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
+color m11,m21,m31 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
+fade o1f 19.6s..20.1s 0..0.08
+fade o2f 19.6s..20.1s 0..0.92
+color dog 20.1s #8fa3bf>#3cff9a
+fade pc,pd 20.1s..20.5s
+pulse o2 20.2s..22.2s period=0.6 min=0.4
+
+say 0.6s "A neural network: layers of simple units, joined by weighted lines."
+say 5.8s "A picture comes in as numbers: floppy ears, whiskers, and barking."
+say 11s "Each unit adds up its inputs, times their weights."
+say +0.3s "Strong signals pass on; weak ones fade."
+say 18.4s "At the end, one output wins: dog."
+say +0.3s "Training only tunes the weights, until the answers come out right."
+sfx 6.2s pop vol=0.3
+sfx 12.2s pop vol=0.3
+sfx 19.6s pop vol=0.3
+sfx 20.1s success vol=0.6
+```

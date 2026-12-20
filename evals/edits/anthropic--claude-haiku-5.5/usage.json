@@ -204,6 +204,18 @@
    "completion": 2127,
    "cost": 0.001355,
    "finish": "stop"
+  },
+  "nn-dog": {
+   "prompt": 4083,
+   "completion": 3359,
+   "cost": 0.002088,
+   "finish": "stop"
+  },
+  "nn-fifth-hidden": {
+   "prompt": 4081,
+   "completion": 5869,
+   "cost": 0.003343,
+   "finish": "stop"
   }
  }
 }

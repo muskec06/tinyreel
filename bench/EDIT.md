@@ -6,14 +6,14 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | All answers | landed | median lines added / removed |
 | --- | ---: | ---: |
-| 136 | 124 | 3 / 3 |
+| 144 | 131 | 3 / 3 |
 
 | model | answered | compile | change landed | landed, no new warnings | median lines changed (+/−) | median answer tokens | rest follows (judge, mean 1–5) | judge ≤ 3 | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 34/34 | 33 | 31 | 31 | 3 / 2 | 1714.5 | – | 0 | $0.038 |
-| google/gemini-3.8-flash | 34/34 | 34 | 32 | 32 | 3 / 2 | 3177 | – | 0 | $0.613 |
-| openai/gpt-6.2-sol | 34/34 | 34 | 32 | 32 | 3 / 3 | 901 | – | 0 | $0.375 |
-| qwen/qwen3.8-flash | 34/34 | 30 | 29 | 29 | 2.5 / 2.5 | 4177 | – | 0 | $0.107 |
+| anthropic/claude-haiku-5.5 | 36/36 | 35 | 33 | 33 | 3 / 2.5 | 1770.5 | – | 0 | $0.043 |
+| google/gemini-3.8-flash | 36/36 | 36 | 34 | 34 | 3 / 2.5 | 3222.5 | – | 0 | $0.695 |
+| openai/gpt-6.2-sol | 36/36 | 36 | 34 | 34 | 3.5 / 3 | 907 | – | 0 | $0.430 |
+| qwen/qwen3.8-flash | 36/36 | 31 | 30 | 30 | 2.5 / 3 | 4609.5 | – | 0 | $0.121 |
 
 | case | request | reel tokens | landed | median lines changed | rest follows (judge) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -51,6 +51,8 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 | bubble-slow-swaps | Make every swap take 0.8 seconds instead of 0.5. | 1447 | 4/4 | 24 | – |
 | half-red | Make the decayed atoms turn red instead of grey. | 841 | 4/4 | 8 | – |
 | half-four-seconds | Make each half-life 4 seconds instead of 3.5, keeping the first decay at 10 s. | 841 | 3/4 | 24.5 | – |
+| nn-dog | Make the network pick dog instead of cat. | 1817 | 4/4 | 22.5 | – |
+| nn-fifth-hidden | Add a fifth hidden unit. | 1817 | 3/4 | 76 | – |
 
 ## Not landed, or with warnings
 
@@ -66,10 +68,11 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 - qwen/qwen3.8-flash · heart-100: no reel in the answer
 - qwen/qwen3.8-flash · orbits-10s: no reel in the answer
 - qwen/qwen3.8-flash · tides-three-days: no reel in the answer
+- qwen/qwen3.8-flash · nn-fifth-hidden: no reel in the answer
 
 ## Does the rest of the scene follow?
 
-[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (–) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 0 of 136, $0.000. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
+[`tools/edit-judge.mjs`](../tools/edit-judge.mjs): one judge model (–) sees the request, the lines out and in, and the poster and 80 % frames before and after, and rates 1–5 whether the rest of the scene still fits the change (not whether the change was made), naming a cause below 5. Judged: 0 of 144, $0.000. Notes and causes by hand: [`evals/EDIT-NOTES.md`](../evals/EDIT-NOTES.md).
 
 | cause (score below 5) | edits | of them ≤ 3 |
 | --- | ---: | ---: |
@@ -83,10 +86,10 @@ A working reel from examples/ and a one-sentence change request, one pass, no to
 
 | model | answered | applied | change landed | landed, no new warnings | median answer tokens | whole scene: landed, median tokens | cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| anthropic/claude-haiku-5.5 | 14/34 | 14 | 14 | 14 | 445.5 | 31, 1714.5 | $0.008 |
-| google/gemini-3.8-flash | 14/34 | 14 | 14 | 14 | 1102 | 32, 3177 | $0.129 |
-| openai/gpt-6.2-sol | 14/34 | 2 | 2 | 2 | 100.5 | 32, 901 | $0.048 |
-| qwen/qwen3.8-flash | 14/34 | 14 | 14 | 14 | 731 | 29, 4177 | $0.018 |
+| anthropic/claude-haiku-5.5 | 14/36 | 14 | 14 | 14 | 445.5 | 33, 1770.5 | $0.008 |
+| google/gemini-3.8-flash | 14/36 | 14 | 14 | 14 | 1102 | 34, 3222.5 | $0.129 |
+| openai/gpt-6.2-sol | 14/36 | 2 | 2 | 2 | 100.5 | 34, 907 | $0.048 |
+| qwen/qwen3.8-flash | 14/36 | 14 | 14 | 14 | 731 | 30, 4609.5 | $0.018 |
 
 - openai/gpt-6.2-sol · hello-title: no JSON list in the answer
 - openai/gpt-6.2-sol · hello-led: no JSON list in the answer

@@ -65,3 +65,7 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 ## Half-life (phase-181/01)
 - half-red (decayed atoms red, no grey left): 4 of 4, four lines each. half-four-seconds (half-lives at 10, 14, 18, 22 s): 3 of 4, 12–14 lines each, colours, `words` cues and voices moved together, no warnings.
 - Gemini 3.8 Flash's half-four-seconds answer stopped at the length limit (16,000 tokens) after five lines, a repeat loop: the only miss, not a wrong edit.
+
+## Neural network (phase-184/01)
+- nn-dog (dog wins: fills, percents, voice): 4 of 4, 8–20 lines each; Gemini also re-lit the strong weights toward dog.
+- nn-fifth-hidden: 3 of 4. Each landed answer moved the hidden layer to make room, so every hidden circle, fill and weight line changed (33–34 out, 41–42 in): the cost of a layout written as coordinates. Qwen 3.8 Flash ran out of length (16,000 tokens) before any reel.

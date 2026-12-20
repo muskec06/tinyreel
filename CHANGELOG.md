@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on neural-net (dog wins, a fifth hidden unit); 7 of 8 land, all 131 of 144.
 
 ## 0.184.0 — 2026-12-20 (Many lines, measured)
 - `tools/line-share.mjs`: how much of the saved reels are lines sharing an end point, and what a fan-out form would save (0.15 % of answers; not built, D-142).

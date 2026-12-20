@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 124 of 132 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 131 of 139 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1803,6 +1803,375 @@ Qwen 3.8 Flash
 + sfx 14s pop vol=0.4
 + sfx 18s pop vol=0.4
 + sfx 22s pop vol=0.4
+```
+
+</details>
+
+### nn-dog
+
+> Make the network pick dog instead of cat.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBkqM2EL37K7o8lcohWopuAcaTYqv2kGsuyQ_IIGzFskQhEe_k61MC2TMMztrOjVK_9_TUdLfgBX6XQy80GOnPtj--ggD-JftClwXQ1h4dCA8COlX7oZc_O2ilCE8OhGnC8tFBLTwDLd5kD7u36SFZ9VJqKLL0Oy9SoI2D3b56SSVuqIDOOi_7ilJww646275xq5WX3z145bUETinLSlh_AzOzuAan_pEVFXCWan_w1SZNoVVaVy-ylLLdrLQyEjQiYJYyzNJRCjEH53t7lNULCS7yGs6q8YeKLnia44t7eD7D0139bI6_p0_R__ZB_0Rz_F19PsPf9U_ZHH9Pn0_-6dH8c5rj7-rzGf6uf57N8Xf0T4hX33ka_KR38DTDE93BE17P-ZA-0Qx_V5_jNS8P6XOa4e_qZ3jN40P6Gc3wP9CvVV9rCeq9gbGIHR5nx4VYkhBtuyS2S2bbNlgUV8h7szypTe2S-Un7vTCf1ObtkjnXPrwX5XPaB2yXzE_a7wX2pDa1S-YnbX4trie1ebtkftLOroX1pHbWLplzbYvX4qb0GW2L7ZL5SZuujfCkNrVLZtSeLlAExIJhlsNait7FKxMzEKY-2L6Spom0shV810YaTbRtDuvzQbmjfJzKRyqFHXeiPz7Kq4WHnBPDooB1LfyFVn683KOC86L3NzQaux81iApYN3b_fzS6GvIym2xs6aeF-488XrftVkReM_LGrcsf0z5up5WZOn1bwFqZbrgenCI6r4tdGTfRB9WMhcrTAtYH1TTS_BBvBz8VSF7A2g7-v_VXrWhk_OBKXZKkSe6mNYVMEVOcHZAdiB04O2TMIrMEaZKN0NKB82K_l32VJkgTTyMyjcQ0cqYxY5qQaSKmiTNNGdMcmebENOdM84ydENkJiZ0I2YmInTiyEyd2ypCFOwOTwiUJJVn0pZVhISFsPCWNsYtnj8wT8xzypHRJUiT8epgWioTGtY2DNLjfxhCFUDaGtjFUxhAPobD9JsEYwlVtte3jMXk8Xqh-lySIISfxOvsaWxK63nbV1NFXMsXchLxkN8m8yfMyvUWeJxAwSzaBnif5BzoKyng5o49nCvcA0pgKpGsu4oHDIF8GeQzyW8GYxTBKl0HMo-fxJYcPwnLMNG4TeiRPY02E2gjfhjepN7I0-gnjF7dT6aTXl7eNNRoG6DKalnHbMJSm9di0Xy89P7K7mnXNBBj5uVt1g3bjZUHpmAMKqYBO9so2VZoUcFKmSpNstXLiDdKkcMv_mtfpp8mBbcGpU6clDEZ5x-Avq4xswm_VNNBkE7pAumQ9yoViD3Lx9wxqe5IOlAHhwAynnezdK3RWGf8G4TZgcBnubPx_MxbCyFZmHwURHax_E_VhNACiaRwMHSgfVLshWPIq7OEPUvXR1MXNL2nCHaz_8L01e3Bqb4R20AnnwJpf4SzFEayRDkIuLxuGdwvrbz4ogjQNCxCYJheclXGv4aXMd_izF8ooswdr9Bv4wUyGLnYYDMYrPS4J484hsyEzQRX6AAly7fdxLkBnO_jb6ipUe1hEurkaamaxOpWKG-paOhcjxepf"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-dog-before.jpg" width="200" alt="nn-dog: before"></a><br>[`neural-net.reel`](../evals/edit-bases/neural-net.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBkqM2EL37K7o8lcohWopuAcaT8lbtIddckh-QQRjFskQhOd7J16cEMrMM3rW9N0r93tNT092CF_hTnnuhwUh_sf3xFQTwT9knui6AtvboQHgQ0KnKn3v5q4NGivDkQJg6LB8d1PbAQIs32cP-bXxIVr2UGoos_cqLFGjjYH_YvaQSN1RAZ52X_Y5ScOf97mL72q1WXn714JXXEjilLCth_QXMzOIanPpP7qiAi1SH1u82aQqN0nr3Ikspm81KKyNBIwJmKcMsHaQQc3C-t0e5eyHBRV7BRdW-3dEVT3N8cQ_PZ3i6q5_N8ff0KfrfPuifaI6_q89n-Lv-KZvj7-nz0T89mn9Oc_xdfT7D3_XPszn-jv4JcfKdp8FPegdPMzzRHTzhdM6H9Ilm-Lv6HKe8PKTPaYa_q5_hlMeH9DOa4X-gX6m-0hLUewNjETs8zo4rsSQhmmZJbJbMpqmxKCbIe7M8qU3NkvlB-70wn9TmzZI5127fi_I57RabJfOD9nuBPalNzZL5QZtPxfWkNm-WzA_a2VRYT2pnzZI517Y4FTelz2hbbJbMD9o0NcKT2tQsmVF7vEAREAuGWQ5rKXoXr0zMQJiqtf1OmjrSykbwfRNpNNK2OawvrXJH-TiVD1QKO-5Ff3yUVwkPOSeGRQHrSvgrrfz2co8Kzove39Co7WHQICpgXdvDz2h0FeRlNtoof1mY_y6tHmjDzlv6MY9XTbMVI08rM3b6toC1Mt15OjhFdF4V-_KKblU9FCpPC1i3qq6l-SHenv1YIHkBa3v239dfNaKW8YMrdUmSJrkb1xQyRUxx1iJribWctRmzyCxBmmQDtHTgvDgcZL9LE6SRpxGZRmIaOdOYMU3INBHTxJmmjGmOTHNimnOmecZOiOyExE6E7ETEThzZiRM7ZcjCnYFJ4ZKEkiz60sqwkBA2nJKG2NWzR-aJeQ55UrokKRI-HaaBIqFhbeMgDe63MUQhlA2hbQyVMcRDKGy_STCGcFVZbft4TB6PF6rfJQliyEm8zj7HloSut91u7OiJTDE3IS_ZTTKv87xMb5HnCQTMkk2g50n-DR0FZbyc0YczhXsAaUgF0pSLeOAwyJdBHoP8VjBmMYzSZRDz6Hl4yeGDsBwyjduEHsnTUBOhNsK34U3qjSwNfsL4xe1YOun08tJ4zjBAl9EtxW3DQBnXY7N_vjbvwO4q1tUjYODnbtWdtRsGOqVDDiikAjrZK1vv0qSAkzK7NMlWKyfeIE0Kt_yveR1_mhzYBpw6dVrC2SjvGPxjlZF1-K0aB5qsQxdIl6wHuVDsQS7-nkFlT9KBMiAcmPNpL3v3Cp1Vxr9BuA0YXIc7G_7fjIUwspU5REFEB-s_RNUOBkDUtYNzB8oH1e4cLHkV9vCtVH00dXXzW5pwB-u_fG_NAZw6GKEddMI5sOZ3uEhxBGukg5DL64bh3cL6iw-KIE3NAgTGyQUXZdxreCnzHf7uhTLKHMAa_Qb-bEZDVzsMzsYrPSwJ4y4hsyEzQRX6AAlyzddhLkBnO_jX6l2o9rCIdHM11MxidSwVd64q6VyMFKv_AQ"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-dog-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +8 −8 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nZfBkqM2EIbvfooub-UUFUW3AONNsVV7yBMkL6ABYZSRJQqJeCdPnxLIzDJ41_Ze1f__qdW0WvYgpYYiS7_xIgU6OHg5VZ9SiQcqoLfOy6GiFNz4Ul3s0LjdzstvHrzyWgKnlGUl7L-CkeMgNBjpL3Z43YNT_8mKCrhIdep8dUhTaJXW1SdZStkedloZCRoRMEsZZumEQszB-cG-yuoTCS7yGi6q8V1FVz2t9cU9PV_p6S4_W-vv8Snmf3wwf6K1_i6fr_R386dsrb_H53P-9Gj9Oa31d_l8pb-bP8_W-jv8M-KSd56GfNI7elrpie7oCZdzPsQnWunv8jkudXmIz2mlv8vPcKnjQ_yMVvqf8Gs11FqCer_AWMQbHmfH1ViSEG27NbZbZ9s2WBSL5P2yPMmmduv8wH5vzCfZvN061-zuvSmfY3fYbp0f2O8N9iSb2q3zA5svzfUkm7db5wd2tjTWk-ys3TrXbItLc1P6DNtiu3V-YNNyEZ5kU7t1Rvb8gCIgFgyzHPZSDC4-mZiBMHVnh0qaJtrKVvCXNtpoth1z2F865V7l41Y-WSns-CKG10d9tfCQc2JYFLCvhb_ayu8f90hwXgz-BqOxp4lBVMC-sadfYfQ15GU2p1H-tkn-h7Zmsk07H-nnPl637VHMPq3MfNOPBeyV6cfl4BTVeV28lFd1p5qpUXlawL5TTSPNT_V29HOD5AXs7eh_zN-1opHxB1fqkiRNcjevKWSKmOKsQ9YR6zjrMmaRWYI0ySZp6cB5cTrJoUoTpNmnEZlGYho505gxTcg0EdPEmaaMaY5Mc2Kac6Z5xs6I7IzEzoTsTMTOHNmZEztnyMKbgUnhkoSSLOallWGhIGw6JU2xa84emSfmOeRJ6ZKkSPhymBaKhKa1g4M0ZH-MIQqhbAodY6iMIR5CYftDgjGEu9pqO8Rj8ni80P0uSRBDTeJz9iVeSegH21fzjV7MFGsT6pLdNPMmz8v0lnldQMAsOQR7nuTf2VFQxsuVfTpTeAeQplIgLbWIBw6DfBvkMchvBWMVwyjdBjGPOU8fOPzAK6dK4zGhR-o09UPoj_Bb8qb1RpWmfML4xePcOuny8dJ4zjBAt9EjxW3DQJnX42X_cr28k7uvWd_Mgsmfu10_ajcNdEqnGlAoBfRyULap0qSAszJVmmS7nRNvkCaF2_6v-QxavMnBgW3BqXOvJYxGecfgH6uMbODlLQ402YRbIF2yn3Ch2QOuV7UfBwm1PUsHyoBwYMbzixzcZ-itMv4NwmvA4DrcGQjTgLEQRrYypwhEdLD_U9TdlACIpnEw9qB8oPZjSMmrsIfvpBpiUtdsfk8T7mD_lx-sOYFTJyO0g144B9b8ARcpXsEa6SDU8rph-Law_-oDEaRpWJDAPLngooz7HD7Keoe_B6GMMiewRr-BH82c0DUdBqPxSk9LwrhLqGyoTKDCECQB136b5gL0tod_ra5Ct4dFpJuroWc2q3OruLGupXMxUuz-Bw"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-dog-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +9 −10 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nZfBkuMmEIbvfoouT6VyCKtSN0iWJ6Wt2kOuuSQvgCVkE2NQCRTv5OlTSLJmNfau7b256P__aFoNmBf4U_WdNGBVOLvu-AoS-CfxiS4DYJw7epABJLS6Cn2nfvXQKBl_eZC2jsNHD7XbMzDyTXWwext_JKtOKQO5SL_yPAXaeNjty5dU4YZyaJ0PqispBd_vyrPrar9aBfU1QNDBKOCUMlHA-gvYRYpr8Po_VVIOZ6X3h1Bu0hQabUz5ogqlms3KaKvAIAKKlKFIBxRiBj507qjKF5JcZhWcdR0OJV30tNTn9_R8oae7fLHU3-PTlP_2wfyJlvq7fL7Q382fxFJ_j8_H_OnR-nNa6u_y-UJ_N38ulvo7_BPinHeWxnzSO3pa6Inu6AnndT7EJ1ro7_I5znV5iM9pob_LFzjX8SG-oIX-B_xKd5VRoN83MObTDp_OjouxICmb5trYXDubpsY8nyXvm-VJNjXXzg_s98Z8ks2ba-eSfXhvyufYB2yunR_Y7w32JJuaa-cHNp-b60k2b66dH9hibqwn2aK5di7ZDufmpvQZtsPm2vmBTfNGeJJNzbVzYo8XKAJizlBksFay89OViQKkrQ6uK5WtJ1vRSL5rJhuNtm0G6_NB-6N63MoHK8UZd7I7PuqrZICME8M8h3Ulw8VWfHu5TwQfZBduMGq3HxhEOaxrt_8ZRltBVogxjeKXq-S_a6sH2zDzln7s41XTbOXoM9qOO32bw1rbtp8XTpM6q_JdcVEfdD00Kk9zWB90XSv7Q73rw9ggWQ5r14fv81eNrNX0hyv1SZImmR_HNDJNTHN2QHYgduDsIJhD5gjSRAzSwoMPcr9XXZkmSKPPIDKDxAxyZlAwQ8gMETPEmSHBDEdmODHDOTNcsBMiOyGxEyE7EbETR3bixE4CWbwzMMl9klAipryMtiwWhA2rpCF2yTkgC8QChywpfJLkCZ8X00Ce0DC28ZDG7LdTiGJIDKHtFMIpxGMoTr9JcHZVzrgOxiWKaSkCEH2SIMaaTNfZ52lLQtu5thx39GzGsT5DLfhNM6-zrEhvmZcFBRTJJtqzJPvGjpIELxb2YU3xHkAaSoE01wKzKUq3osUU5LeCfAqKW8FLtYYPGz9mMVQatwk9Uqe5LwR-x3qjSkM68fjF7dg66fzx0mkl8QC9jm5pmjYeKOP4tNk_Xzbv4G4r1tajYPBnftX2xg8HOqVDCShWAlrVaVeXaZLDSdsyTcRq5eUbpEnur981r-OjyYNrwOtTaxT0VgfP4B-nrarjs2o80FQdd4HyyXrAxWaPuOl5BpU7KQ_agvRg-9NOdf4VGuPa9g3ibcDAOric72x4whnX1xDPbW33ExXRw_oPWR2GLEDWtYe-BR0iuu1jXkHHicJB6W7K7JLSb2nCPaz_Cp2ze_B6b6Xx0Ervwdnf4azkEZxVHmJBLxPGDwzrLyESQdmaRQmMxxectfWv8cssZ_i7k9pquwdnzRuE3o4JXdJh0NugzTAkrT_H8sbyRCp0URJxzdfhcIDWtfCvM2Vs6jiIdHM0Ns7V6Ngvvq8q5f0UyVf_Aw"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-dog-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +20 −20 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBjuM2DL3nK4gMih6qNUzKdpIpvMAeeu2l_QGNLcdqFMmw5GanX1_IVjz1eHaS9GaI7z2RFElZT_C7HHqhwUh_sf3pGQTwL9kXui6AtvbkQHgQ0KnKD7382UEjRfhyIEwdlk8OantkoMWr7OHldfpINr2UGoos_c6LFGjn4OVYPqUSd1RAZ52XfUkpuOGlvNi-dpuNl989eOW1BE4py_aw_QZm4eIWnPpHllTARapj68tdmkKjtC6f5F7KZrfRykjQiIBZyjBLRynEHJzv7UmWTyS4yCu4qNq3JV3xtMQXt_B8gaeb-tkSf0ufov-HO_0nWuJv6vMF_qb_lC3xt_T55D_dm39OS_xNfb7A3_SfZ0v8Df0z4ux3ngZ_0ht4WuCJbuAJ5zjv0ida4G_qc5zzcpc-pwX-pn6Gcx7v0s9ogf9Ev1J9pSWotwbGInZ4nB1X4p6EaJo1sVkzm6bGopghb83yoDY1a-Y77bfCfFCbN2vmUrt9K8rHtFts1sx32m8F9qA2NWvmO20-F9eD2rxZM99pZ3NhPaidNWvmUtviXNyUPqJtsVkz32nT3AgPalOzZkbt6QJFQCwYZjlspehdvDIxA2Gq1valNHWk7RvBX5pIo4l2yGF7aZU7yfupfKRS2PFF9Kd7eZXwkHNiWBSwrYS_0vb_vdyjgvOi9x9o1PY4ahAVsK3t8f9odBXk-2xyY__Tyvkf0uqRNu58oM95vGqag5h4Wpmp0w8FbJXphjlwiui8Kl72V3Sr6rFQeVrAtlV1Lc2neDv4qUDyArZ28D_W3zSilvGHK3VJkia5m9YUMkVMcdYia4m1nLUZs8gsQZpkI3TvwHlxPMq-TBOkiacRmUZiGjnTmDFNyDQR08SZpoxpjkxzYppzpnnGzojsjMTOhOxMxM4c2ZkTO2fIwp2BSeGShJIs-qWVYSEhbIySRtvVZ4_ME_Mc8mTvkqRI-BxMA0VC49rOQRq8P0QTBVM2mg7RtI8mHkxh-12CM6uy2vYxTB7DC9XvkgQx5CReZ19jS0LX266cOnomU8xNyEv2IZnXeb5PPyIvEwiYJbtAz5P8c_oYU7gHkMZUIM25iAGHQb428mjkHxljFsMoXRsxjz6PBxx-8PZjpvGQ0D15Gmsj1EX4l_yQ-qMww_jFw1Q66Xx4aYwzDNC19UBx2zBQpvXY7F-vzTuyu4p19QQY-bnbdIN240CndMwBhVRAJ3tl6zJNCjgrU6ZJttk48QppUrj1u-Z5ejQ5sA04de60hMEo7xj8ZZWRdXhWTQNN1qELpEu2o1wo9iAXn2dQ2bN0oAwIB2Y4v8jePUOjbde9QrgNGFyHOxvfb2FeK3OMaogOtr-Jqh13B1HXDoYOlA-S3RD88Sps4Fup-ujR1ZVf0oQ72P7he2uO4NTRCO2gE86BNb_CRYoTWCMdhEReNwwHC9tvPiiCNDULEJjGFlyUcc_hRJY7_NkLZZQ5gjX6FfxgJoeu7jAYjFd6XBLGXUJaQ1qCKvQBEuSa7-NQgM528LfVZSj1sIj04WoomNXqVCduqCrpXLQUm38B"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-dog-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +13 −13 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- text pc 584,166 "92%" size=14 anchor=start fill=#3cff9a
+- text pd 584,226 "8%" size=14 anchor=start fill=#8fa3bf
+- fade o1f 19.6s..20.1s 0..0.92
+- fade o2f 19.6s..20.1s 0..0.08
+- color cat 20.1s #8fa3bf>#3cff9a
+- pulse o1 20.2s..22.2s period=0.6 min=0.4
+- say 18.4s "At the end, one output wins: cat."
++ # Neural network: a 3-4-2 network looks at a picture's features and picks dog, layer by layer.
++ text pc 584,166 "8%" size=14 anchor=start fill=#8fa3bf
++ text pd 584,226 "92%" size=14 anchor=start fill=#3cff9a
++ fade o1f 19.6s..20.1s 0..0.08
++ fade o2f 19.6s..20.1s 0..0.92
++ color dog 20.1s #8fa3bf>#3cff9a
++ pulse o2 20.2s..22.2s period=0.6 min=0.4
++ say 18.4s "At the end, one output wins: dog."
+
+GPT-6.2 Sol
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- text pc 584,166 "92%" size=14 anchor=start fill=#3cff9a
+- text pd 584,226 "8%" size=14 anchor=start fill=#8fa3bf
+- color m11,m31 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
+- color m21,m12,m32 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
+- fade o1f 19.6s..20.1s 0..0.92
+- fade o2f 19.6s..20.1s 0..0.08
+- color cat 20.1s #8fa3bf>#3cff9a
+- pulse o1 20.2s..22.2s period=0.6 min=0.4
+- say 18.4s "At the end, one output wins: cat."
++ text pc 584,166 "8%" size=14 anchor=start fill=#8fa3bf
++ text pd 584,226 "92%" size=14 anchor=start fill=#3cff9a
++ color m12,m32 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
++ color m22,m11,m31 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
++ fade o1f 19.6s..20.1s 0..0.08
++ fade o2f 19.6s..20.1s 0..0.92
++ color dog 20.1s #8fa3bf>#3cff9a
++ pulse o2 20.2s..22.2s period=0.6 min=0.4
++ say 18.4s "At the end, one output wins: dog."
+
+Gemini 3.8 Flash
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- text pc 584,166 "92%" size=14 anchor=start fill=#3cff9a
+- text pd 584,226 "8%" size=14 anchor=start fill=#8fa3bf
+- fade i2f 6.4s..6.9s 0..0.8
+- fade i3f 6.6s..7.1s 0..0.1
+- color l11,l13,l21,l23 11s..11.8s #2a3a5c>#ffd166 prop=stroke
+- color l12,l14,l22,l24 11s..11.8s #2a3a5c>#3d5580 prop=stroke
+- color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
+- fade h1f 12.2s..12.7s 0..0.8
+- fade h2f 12.2s..12.7s 0..0.3
+- fade h3f 12.2s..12.7s 0..0.9
+- fade h4f 12.2s..12.7s 0..0.15
+- color m11,m31 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
+- color m21,m12,m32 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
+- fade o1f 19.6s..20.1s 0..0.92
+- fade o2f 19.6s..20.1s 0..0.08
+- color cat 20.1s #8fa3bf>#3cff9a
+- pulse o1 20.2s..22.2s period=0.6 min=0.4
+- say 5.8s "A picture comes in as numbers: pointy ears, whiskers, and no barking."
+- say 18.4s "At the end, one output wins: cat."
++ # Neural network: a 3-4-2 network looks at a picture's features and picks dog, layer by layer.
++ text pc 584,166 "8%" size=14 anchor=start fill=#8fa3bf
++ text pd 584,226 "92%" size=14 anchor=start fill=#3cff9a
++ fade i2f 6.4s..6.9s 0..0.1
++ fade i3f 6.6s..7.1s 0..0.9
++ color l12,l14,l32,l34 11s..11.8s #2a3a5c>#ffd166 prop=stroke
++ color l11,l13,l31,l33 11s..11.8s #2a3a5c>#3d5580 prop=stroke
++ color l21,l22,l23,l24 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
++ fade h1f 12.2s..12.7s 0..0.15
++ fade h2f 12.2s..12.7s 0..0.8
++ fade h3f 12.2s..12.7s 0..0.3
++ fade h4f 12.2s..12.7s 0..0.9
++ color m22,m42 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
++ color m12,m21,m41 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
++ fade o1f 19.6s..20.1s 0..0.08
++ fade o2f 19.6s..20.1s 0..0.92
++ color dog 20.1s #8fa3bf>#3cff9a
++ pulse o2 20.2s..22.2s period=0.6 min=0.4
++ say 5.8s "A picture comes in as numbers: floppy ears, no whiskers, and loud barking."
++ say 18.4s "At the end, one output wins: dog."
+
+Qwen 3.8 Flash
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- text pc 584,166 "92%" size=14 anchor=start fill=#3cff9a
+- text pd 584,226 "8%" size=14 anchor=start fill=#8fa3bf
+- fade i3f 6.6s..7.1s 0..0.1
+- color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
+- color m11,m31 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
+- color m21,m12,m32 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
+- fade o1f 19.6s..20.1s 0..0.92
+- fade o2f 19.6s..20.1s 0..0.08
+- color cat 20.1s #8fa3bf>#3cff9a
+- pulse o1 20.2s..22.2s period=0.6 min=0.4
+- say 5.8s "A picture comes in as numbers: pointy ears, whiskers, and no barking."
+- say 18.4s "At the end, one output wins: cat."
++ # Neural network: a 3-4-2 network looks at a picture's features and picks dog, layer by layer.
++ text pc 584,166 "8%" size=14 anchor=start fill=#8fa3bf
++ text pd 584,226 "92%" size=14 anchor=start fill=#3cff9a
++ fade i3f 6.6s..7.1s 0..0.9
++ color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#3d5580 prop=stroke
++ color m12,m32 18.4s..19.2s #2a3a5c>#ffd166 prop=stroke
++ color m11,m21,m31 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
++ fade o1f 19.6s..20.1s 0..0.08
++ fade o2f 19.6s..20.1s 0..0.92
++ color dog 20.1s #8fa3bf>#3cff9a
++ pulse o2 20.2s..22.2s period=0.6 min=0.4
++ say 5.8s "A picture comes in as numbers: floppy ears, whiskers, and barking."
++ say 18.4s "At the end, one output wins: dog."
+```
+
+</details>
+
+### nn-fifth-hidden
+
+> Add a fifth hidden unit.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBkqM2EL37K7o8lcohWopuAcaTYqv2kGsuyQ_IIGzFskQhEe_k61MC2TMMztrOjVK_9_TUdLfgBX6XQy80GOnPtj--ggD-JftClwXQ1h4dCA8COlX7oZc_O2ilCE8OhGnC8tFBLTwDLd5kD7u36SFZ9VJqKLL0Oy9SoI2D3b56SSVuqIDOOi_7ilJww646275xq5WX3z145bUETinLSlh_AzOzuAan_pEVFXCWan_w1SZNoVVaVy-ylLLdrLQyEjQiYJYyzNJRCjEH53t7lNULCS7yGs6q8YeKLnia44t7eD7D0139bI6_p0_R__ZB_0Rz_F19PsPf9U_ZHH9Pn0_-6dH8c5rj7-rzGf6uf57N8Xf0T4hX33ka_KR38DTDE93BE17P-ZA-0Qx_V5_jNS8P6XOa4e_qZ3jN40P6Gc3wP9CvVV9rCeq9gbGIHR5nx4VYkhBtuyS2S2bbNlgUV8h7szypTe2S-Un7vTCf1ObtkjnXPrwX5XPaB2yXzE_a7wX2pDa1S-YnbX4trie1ebtkftLOroX1pHbWLplzbYvX4qb0GW2L7ZL5SZuujfCkNrVLZtSeLlAExIJhlsNait7FKxMzEKY-2L6Spom0shV810YaTbRtDuvzQbmjfJzKRyqFHXeiPz7Kq4WHnBPDooB1LfyFVn683KOC86L3NzQaux81iApYN3b_fzS6GvIym2xs6aeF-488XrftVkReM_LGrcsf0z5up5WZOn1bwFqZbrgenCI6r4tdGTfRB9WMhcrTAtYH1TTS_BBvBz8VSF7A2g7-v_VXrWhk_OBKXZKkSe6mNYVMEVOcHZAdiB04O2TMIrMEaZKN0NKB82K_l32VJkgTTyMyjcQ0cqYxY5qQaSKmiTNNGdMcmebENOdM84ydENkJiZ0I2YmInTiyEyd2ypCFOwOTwiUJJVn0pZVhISFsPCWNsYtnj8wT8xzypHRJUiT8epgWioTGtY2DNLjfxhCFUDaGtjFUxhAPobD9JsEYwlVtte3jMXk8Xqh-lySIISfxOvsaWxK63nbV1NFXMsXchLxkN8m8yfMyvUWeJxAwSzaBnif5BzoKyng5o49nCvcA0pgKpGsu4oHDIF8GeQzyW8GYxTBKl0HMo-fxJYcPwnLMNG4TeiRPY02E2gjfhjepN7I0-gnjF7dT6aTXl7eNNRoG6DKalnHbMJSm9di0Xy89P7K7mnXNBBj5uVt1g3bjZUHpmAMKqYBO9so2VZoUcFKmSpNstXLiDdKkcMv_mtfpp8mBbcGpU6clDEZ5x-Avq4xswm_VNNBkE7pAumQ9yoViD3Lx9wxqe5IOlAHhwAynnezdK3RWGf8G4TZgcBnubPx_MxbCyFZmHwURHax_E_VhNACiaRwMHSgfVLshWPIq7OEPUvXR1MXNL2nCHaz_8L01e3Bqb4R20AnnwJpf4SzFEayRDkIuLxuGdwvrbz4ogjQNCxCYJheclXGv4aXMd_izF8ooswdr9Bv4wUyGLnYYDMYrPS4J484hsyEzQRX6AAly7fdxLkBnO_jb6ipUe1hEurkaamaxOpWKG-paOhcjxepf"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-fifth-hidden-before.jpg" width="200" alt="nn-fifth-hidden: before"></a><br>[`neural-net.reel`](../evals/edit-bases/neural-net.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBjuM2DL3nK4gMih6qNUzKcpwpssAeeu2l_QGNLcfqKLJhKc1Ov76QrXjG43Sd9GaI7z2RFEnJT_C7OvfSgFX-0vavzyCBfxFf6LoApm1fHUgPEjpd-nOvfnZQKxm-HEhbheVXB6X0DIx8Uz28vI0fyaZXykCepd95ngLtHLwcD0-pwh3l0LXOq_5AKbjzy-HS9pXbbLz67sFrbxRwSllWwPYb2JmLW3D6H3WgHC5KHxt_2KUp1NqYw5MqlKp3G6OtAoMImKUMs3SQ2qfgfN--qsMTSS5FCRdd-eZAVzjN4MjX8HyO363hsxmecA0v5nixgqcY7v6-cIlm8NVwic_xa-FSNsOvhktijl8Ll4_h0p2ny2kGXw2X8zl-LVyezfCr4XIxx6-Ee0K8hinSlGG-BqePcKIVOOGUlbvkiWb4VX2OUxbv0uc0w6_qZzhl_S79jGb4VX2B0yndpS9ohv-Bfqn70ijQ77MK8zjM4pi8EguSsq6XxHrJrOsK83yCvHf6g9pUL5mftN_b5EFtXi-Zc-1mKvnHpBusF8RPyu_l-6A01UvmJ20-le6D2rxeMj9pZ1PZPqid1UvmJ20xleyD2qJeMufaLU5tQ-kj2i3WS-YnbZpa7EFtqpfMqD2-QhAQc4aZgK2SvYvvDsxA2rJp-4OyVaQVteQvdaTRSNsL2F4a7V7V_VQ-UCns-CL713t5pfQgODHMc9iW0l9pxccXUlRwXvb-hkbVHgcNohy2VXv8PxpdCaLIRjf29NPC-488Xtb1XkZeNfCGrYsf0z5uZ7QdZ8g-h6223XkKnCJalPlLETcxja7GQg3wRleVsj_Et2c_FojIYdue_X_rb2pZqfhqTV2SpIlw45pGpolpzhpkDbGGsyZjjWAtspYgTbIBXThwXh6Pqj-kCdJINYjMIDGDnBnMmEHBDCEzRMwQZ4YyZkgww5EZTsxwzgzPmOGCnRDZCYmdCNmJiJ04shMndsqQnTJiJ4EsXFKY5C5JKMmiu0ZbFvLEhuBpsF1D8cg8Mc9BJIVLkjzhU4w15AkNazsHaYhoH00UTNlg2kdTEU08mML2uwSjCTdla9o-hs5juKEpXJIghjzF-_Nr7FTo-rY7jI0-kelDvuiap5sivBKiSG-JLJMKmCW7ICES8UECJWW8mEkM8YVbCGlIC9KUlxh8uEeWRh6N_JYxZjRM8qURRbSKW1YRgxqqIrybi-FIcJ_QPQkdiigUU3hD36TeSOPgThjfuB9rLJ1OeR8LPAzgpTUt4rZhqI3rsem_XmfGwO5K1lUjYOALt-nOxg2XDaVDCihkAjrV67Y6pEkOJ20PaZJtNk6-QZrkbvlz-Tz-uTpoa3D61BkFZ6u9Y_BXq62qwr_tOBBVFdpFuWQ7yIWuCHLxHxnK9qQcaAvSgT2fXlTvnqFrtfVvEG4TBtfLgQ0_0baFMPK1PUZBRAfb32TZDA6ArCoH5w60D6rdObjkddjDN0r30amrN7-kCXew_cP3rT2C00crjYNOOget_RUuSr5Ca5WDkMvrhuFsYfvNB0VQtmIBAuPkg4u27jkcynyHP3uprbZHaK15A3-2o0NXdxicrddmWJLWXUJmQ2aCKvQBEuTq78MAga7t4O_WHEIrhEWkm6uhZharY6m4c1kq56Il3_wL"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-fifth-hidden-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +42 −34 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBjuM2DL3nK4gMih6qNUzKcpwpskAPvfbS_oDGlmN1FMuwlGanX1_IVjzjcXad9GaI7z2RFEnJT_CHOvfSQKv8xfavzyCBfxFf6LoAxtpXB9KDhE6X_tyrnx3USoYvB7KtwvKrg1J6Bka-qR5e3saPZNMrZSDP0m88T4F2Dl6Oh6dU4Y5y6Kzzqj9QCu78crjYvnKbjVffPHjtjQJOKcsK2P4G7czFLTj9rzpQDhelj40_7NIUam3M4UkVStW7jdGtAoMImKUMs3SQQkzB-d6-qsMTSS5FCRdd-eZAVzzN8WINz-f4_Ro-m-GJr-HFHL9bwVOMd39nvERz_Fq8xOf4tXgpm-FX4yUxx6_Fy8d46d7z5TTHr8XL-Ry_Fi_PZvjVeLmY41fiPSFOcYo0ZZiv4WmGJ1rBE055uUufaIZf1ec45fEufU4z_Kp-hlPe79LPaIZf1Rc4ndNd-oJm-B_ol7ovjQL9PrAwjxMtzsorsSAp63pJrJfMuq4wzyfIe7M_qE31kvlJ-71RHtTm9ZI5127ei_4x7QbrJfOT9nsBP6hN9ZL5SZtPxfugNq-XzE_a2VS4D2pn9ZL5SVtMRfugtqiXzLm2xalxKH1E22K9ZH7SpqnJHtSmesmM2uNjBAExZ5gJ2CrZu_j8wAxkWza2P6i2irSilvyljjQaaXsB20uj3au6n8oHKoUdX2T_ei-vlB4EJ4Z5DttS-iut-PhQigrOy97f0KjscdAgymFb2eP_0ehKEEU2urGnnxbef-Txsq73MvKqgTdsXfyY9nE7o9txiuxz2Oq2O0-BU0SLMn8p4iam0dVQqDzNYdvoqlLtD_H27McCETls7dl_X39Ty0rFx2vqkiRNhBvXNDJNTHPWIGuINZw1GWsEs8gsQZpkA7pw4Lw8HlV_SBOkkWoQmUFiBjkzmDGDghlCZoiYIc4MZcyQYIYjM5yY4ZwZnjHDBTshshMSOxGyExE7cWQnTuyUITtlxE4CWbimMMldklCSRXeNblnIExuCp8F2DcUj88Q8B5EULknyhE8x1pAnNKztHKQhon00UTBlg2kfTUU08WAK2-8SjCbclNbYPobOY7ihKVySIIY8xRv0a-xU6HrbHcZGn8j0IV90zdNNEV4JUaS3RJZJBcySXZAQifgggZIyXswkhvjCNYQ0pAVpyksMPtwjSyOPRn7LGDMaJvnSiCJaxS1rFoMaqiI8novhSHCf0D0JHYooFBMfCuc79BupHFwKIxz3Y52l00nvY5GHIby0pkXcOgy2cT02_tfr3BjYXcm6agQMfOE23dm44cKhdEgDhWxAp3ptq0Oa5HDS7SGkZOPkG6RJ7pb_mc_jT6wDW4PTp84oOLfaOwZ_W92qKvzmjkNRVaFllEu2g1zojCAXf5ehtCflQLcgHbTn04vq3TN0Vrf-DcKNwuB6QbDhf7q1EMa-bo9RENHB9ndZNoMDIKvKwbkD7YNqdw4ueR328I3SfXTq6s0vacIdbP_0vW2P4PSxlcZBJ50D2_4KFyVfwbbKQcjldcNwtrD9zQdFUG3FAgTG6QcX3brncCjzHf7qpW51ewTbmjfw53Z06OoOg3PrtRmWZOsuIbMhM0EV-gAJcvW3YYhAZzv4x5pDaIewiHRzNdTMYnUsFXcuS-VctOSb_wA"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-fifth-hidden-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +42 −34 | <a href="https://muskec06.github.io/tinyreel/playground/#z=nVfBjuM2DL3nK4gMih6qNUzKcpwpssAeeu2l_QGNLcfqKLJhKc1Ov76QrXjG43Sd9GaI7z2RFEnJT_C7OvfSgFX-0vavzyCBfxFf6LoApm1fHUgPEjpd-nOvfnZQKxm-HEhbheVXB6X0DIx8Uz28vI0fyaZXykCepd95ngLtHLwcD0-pwh3l0LXOq_5AKbjzy-HS9pXbbLz67sFrbxRwSllWwPYb2JmLW3D6H3WgHC5KHxt_2KUp1NqYw5MqlKp3G6OtAoMImKUMs3SQQkzB-b59VYcnklyKEi668s2Brnia48Uans_x-zV8NsMTX8OLOX63gqcY7_7OeInm-LV4ic_xa_FSNsOvxktijl-Ll4_x0r3ny2mOX4uX8zl-LV6ezfCr8XIxx6_Ee0Kc4hRpyjBfw9MMT7SCJ5zycpc-0Qy_qs9xyuNd-pxm-FX9DKe836Wf0Qy_qi9wOqe79AXN8D_QL3VfGgX6fWBhHidanJVXYkFS1vWSWC-ZdV1hnk-Q92Z_UJvqJfOT9nujPKjN6yVzrt28F_1j2g3WS-Yn7fcCflCb6iXzkzafivdBbV4vmZ-0s6lwH9TO6iXzk7aYivZBbVEvmXPtFqfGofQR7RbrJfOTNk1N9qA21Utm1B4fIwiIOcNMwFbJ3sXnB2Ygbdm0_UHZKtKKWvKXOtJopO0FbC-Ndq_qfiofqBR2fJH96728UnoQnBjmOWxL6a-04uNDKSo4L3t_Q6Nqj4MGUQ7bqj3-H42uBFFkoxt7-mnh_UceL-t6LyOvGnjD1sWPaR-3M9qOU2Sfw1bb7jwFThEtyvyliJuYRldDofI0h22jq0rZH-Lbsx8LROSwbc_-v_U3taxUfLymLknSRLhxTSPTxDRnDbKGWMNZk7FGsBZZS5Am2YAuHDgvj0fVH9IEaaQaRGaQmEHODGbMoGCGkBkiZogzQxkzJJjhyAwnZjhnhmfMcMFOiOyExE6E7ETEThzZiRM7ZchOGbGTQBauKUxylySUZNFdoy0LeWJD8DTYrqF4ZJ6Y5yCSwiVJnvApxhryhIa1nYM0RLSPJgqmbDDto6mIJh5MYftdgtGEm7I1bR9D5zHc0BQuSRBDnuIN-jV2KnR92x3GRp_I9CFfdM3TTRFeCVGkt0SWSQXMkl2QEIn4IIGSMl7MJIb4wjWENKQFacpLDD7cI0sjj0Z-yxgzGib50ogiWsUtK8WghqoIj-diOBLcJ3RPQociCsUU3tE3qTfSOLgTxjfuxxpLp1PexwIPA3hpTYu4bRhq43ps-q_XmTGwu5J11QgY-MJturNxw2VD6ZACCpmATvW6rQ5pksNJ20OaZJuNk2-QJrlb_mM-jz-wDtoanD51RsHZau8Y_NVqq6rwizsORFWFdlEu2Q5yoSuCXPxVhrI9KQfagnRgz6cX1btn6Fpt_RuE24TB9XJgw7-0bSGMfG2PURDRwfY3WTaDAyCrysG5A-2DancOLnkd9vCN0n106urNL2nCHWz_8H1rj-D00UrjoJPOQWt_hYuSr9Ba5SDk8rphOFvYfvNBEZStWIDAOPngoq17Docy3-HPXmqr7RFaa97An-3o0NUdBmfrtRmWpHWXkNmQmaAKfYAEufr7MECgazv4uzWH0AphEenmaqiZxepYKu5clsq5aMk3_wI"><img src="https://muskec06.github.io/tinyreel/media/edits/nn-fifth-hidden-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +41 −33 | no answer |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- line l11 140,140 320,115 stroke=#2a3a5c width=2
+- line l12 140,140 320,165 stroke=#2a3a5c width=2
+- line l13 140,140 320,215 stroke=#2a3a5c width=2
+- line l14 140,140 320,265 stroke=#2a3a5c width=2
+- line l21 140,190 320,115 stroke=#2a3a5c width=2
+- line l22 140,190 320,165 stroke=#2a3a5c width=2
+- line l23 140,190 320,215 stroke=#2a3a5c width=2
+- line l24 140,190 320,265 stroke=#2a3a5c width=2
+- line l31 140,240 320,115 stroke=#2a3a5c width=2
+- line l32 140,240 320,165 stroke=#2a3a5c width=2
+- line l33 140,240 320,215 stroke=#2a3a5c width=2
+- line l34 140,240 320,265 stroke=#2a3a5c width=2
+- line m11 320,115 500,160 stroke=#2a3a5c width=2
+- line m12 320,115 500,220 stroke=#2a3a5c width=2
+- line m21 320,165 500,160 stroke=#2a3a5c width=2
+- line m22 320,165 500,220 stroke=#2a3a5c width=2
+- line m31 320,215 500,160 stroke=#2a3a5c width=2
+- line m32 320,215 500,220 stroke=#2a3a5c width=2
+- line m41 320,265 500,160 stroke=#2a3a5c width=2
+- line m42 320,265 500,220 stroke=#2a3a5c width=2
+- circle h1 320,115 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h1f 320,115 16 fill=#ffd166
+- circle h2 320,165 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h2f 320,165 16 fill=#ffd166
+- circle h3 320,215 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h3f 320,215 16 fill=#ffd166
+- circle h4 320,265 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h4f 320,265 16 fill=#ffd166
+- text lhid 320,306 "hidden" size=12 fill=#5c6b8a
+- fade i1,i2,i3,h1,h2,h3,h4,o1,o2 0.4s..0.8s stagger=0.12
+- fade l11,l12,l13,l14,l21,l22,l23,l24,l31,l32,l33,l34,m11,m12,m21,m22,m31,m32,m41,m42 1.6s..2.4s
+- color l12,l14,l22,l24 11s..11.8s #2a3a5c>#3d5580 prop=stroke
+- color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
++ # Neural network: a 3-5-2 network looks at a picture's features and picks cat, layer by layer.
++ line l11 140,140 320,90 stroke=#2a3a5c width=2
++ line l12 140,140 320,130 stroke=#2a3a5c width=2
++ line l13 140,140 320,170 stroke=#2a3a5c width=2
++ line l14 140,140 320,210 stroke=#2a3a5c width=2
++ line l15 140,140 320,250 stroke=#2a3a5c width=2
++ line l21 140,190 320,90 stroke=#2a3a5c width=2
++ line l22 140,190 320,130 stroke=#2a3a5c width=2
++ line l23 140,190 320,170 stroke=#2a3a5c width=2
++ line l24 140,190 320,210 stroke=#2a3a5c width=2
++ line l25 140,190 320,250 stroke=#2a3a5c width=2
++ line l31 140,240 320,90 stroke=#2a3a5c width=2
++ line l32 140,240 320,130 stroke=#2a3a5c width=2
++ line l33 140,240 320,170 stroke=#2a3a5c width=2
++ line l34 140,240 320,210 stroke=#2a3a5c width=2
++ line l35 140,240 320,250 stroke=#2a3a5c width=2
++ line m11 320,90 500,160 stroke=#2a3a5c width=2
++ line m12 320,90 500,220 stroke=#2a3a5c width=2
++ line m21 320,130 500,160 stroke=#2a3a5c width=2
++ line m22 320,130 500,220 stroke=#2a3a5c width=2
++ line m31 320,170 500,160 stroke=#2a3a5c width=2
++ line m32 320,170 500,220 stroke=#2a3a5c width=2
++ line m41 320,210 500,160 stroke=#2a3a5c width=2
++ line m42 320,210 500,220 stroke=#2a3a5c width=2
++ line m51 320,250 500,160 stroke=#2a3a5c width=2
++ line m52 320,250 500,220 stroke=#2a3a5c width=2
++ circle h1 320,90 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h1f 320,90 16 fill=#ffd166
++ circle h2 320,130 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h2f 320,130 16 fill=#ffd166
++ circle h3 320,170 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h3f 320,170 16 fill=#ffd166
++ circle h4 320,210 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h4f 320,210 16 fill=#ffd166
++ circle h5 320,250 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h5f 320,250 16 fill=#ffd166
++ text lhid 320,296 "hidden" size=12 fill=#5c6b8a
++ fade i1,i2,i3,h1,h2,h3,h4,h5,o1,o2 0.4s..0.8s stagger=0.12
++ fade l11,l12,l13,l14,l15,l21,l22,l23,l24,l25,l31,l32,l33,l34,l35,m11,m12,m21,m22,m31,m32,m41,m42,m51,m52 1.6s..2.4s
++ color l12,l14,l15,l22,l24,l25 11s..11.8s #2a3a5c>#3d5580 prop=stroke
++ color l31,l32,l33,l34,l35 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
++ fade h5f 12.2s..12.7s 0..0.5
+
+GPT-6.2 Sol
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- line l11 140,140 320,115 stroke=#2a3a5c width=2
+- line l12 140,140 320,165 stroke=#2a3a5c width=2
+- line l13 140,140 320,215 stroke=#2a3a5c width=2
+- line l14 140,140 320,265 stroke=#2a3a5c width=2
+- line l21 140,190 320,115 stroke=#2a3a5c width=2
+- line l22 140,190 320,165 stroke=#2a3a5c width=2
+- line l23 140,190 320,215 stroke=#2a3a5c width=2
+- line l24 140,190 320,265 stroke=#2a3a5c width=2
+- line l31 140,240 320,115 stroke=#2a3a5c width=2
+- line l32 140,240 320,165 stroke=#2a3a5c width=2
+- line l33 140,240 320,215 stroke=#2a3a5c width=2
+- line l34 140,240 320,265 stroke=#2a3a5c width=2
+- line m11 320,115 500,160 stroke=#2a3a5c width=2
+- line m12 320,115 500,220 stroke=#2a3a5c width=2
+- line m21 320,165 500,160 stroke=#2a3a5c width=2
+- line m22 320,165 500,220 stroke=#2a3a5c width=2
+- line m31 320,215 500,160 stroke=#2a3a5c width=2
+- line m32 320,215 500,220 stroke=#2a3a5c width=2
+- line m41 320,265 500,160 stroke=#2a3a5c width=2
+- line m42 320,265 500,220 stroke=#2a3a5c width=2
+- circle h1 320,115 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h1f 320,115 16 fill=#ffd166
+- circle h2 320,165 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h2f 320,165 16 fill=#ffd166
+- circle h3 320,215 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h3f 320,215 16 fill=#ffd166
+- circle h4 320,265 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h4f 320,265 16 fill=#ffd166
+- fade i1,i2,i3,h1,h2,h3,h4,o1,o2 0.4s..0.8s stagger=0.12
+- fade l11,l12,l13,l14,l21,l22,l23,l24,l31,l32,l33,l34,m11,m12,m21,m22,m31,m32,m41,m42 1.6s..2.4s
+- color l12,l14,l22,l24 11s..11.8s #2a3a5c>#3d5580 prop=stroke
+- color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
+- color m21,m12,m32 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
++ # Neural network: a 3-5-2 network looks at a picture's features and picks cat, layer by layer.
++ line l11 140,140 320,110 stroke=#2a3a5c width=2
++ line l12 140,140 320,150 stroke=#2a3a5c width=2
++ line l13 140,140 320,190 stroke=#2a3a5c width=2
++ line l14 140,140 320,230 stroke=#2a3a5c width=2
++ line l15 140,140 320,270 stroke=#2a3a5c width=2
++ line l21 140,190 320,110 stroke=#2a3a5c width=2
++ line l22 140,190 320,150 stroke=#2a3a5c width=2
++ line l23 140,190 320,190 stroke=#2a3a5c width=2
++ line l24 140,190 320,230 stroke=#2a3a5c width=2
++ line l25 140,190 320,270 stroke=#2a3a5c width=2
++ line l31 140,240 320,110 stroke=#2a3a5c width=2
++ line l32 140,240 320,150 stroke=#2a3a5c width=2
++ line l33 140,240 320,190 stroke=#2a3a5c width=2
++ line l34 140,240 320,230 stroke=#2a3a5c width=2
++ line l35 140,240 320,270 stroke=#2a3a5c width=2
++ line m11 320,110 500,160 stroke=#2a3a5c width=2
++ line m12 320,110 500,220 stroke=#2a3a5c width=2
++ line m21 320,150 500,160 stroke=#2a3a5c width=2
++ line m22 320,150 500,220 stroke=#2a3a5c width=2
++ line m31 320,190 500,160 stroke=#2a3a5c width=2
++ line m32 320,190 500,220 stroke=#2a3a5c width=2
++ line m41 320,230 500,160 stroke=#2a3a5c width=2
++ line m42 320,230 500,220 stroke=#2a3a5c width=2
++ line m51 320,270 500,160 stroke=#2a3a5c width=2
++ line m52 320,270 500,220 stroke=#2a3a5c width=2
++ circle h1 320,110 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h1f 320,110 16 fill=#ffd166
++ circle h2 320,150 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h2f 320,150 16 fill=#ffd166
++ circle h3 320,190 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h3f 320,190 16 fill=#ffd166
++ circle h4 320,230 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h4f 320,230 16 fill=#ffd166
++ circle h5 320,270 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h5f 320,270 16 fill=#ffd166
++ fade i1,i2,i3,h1,h2,h3,h4,h5,o1,o2 0.4s..0.8s stagger=0.12
++ fade l11,l12,l13,l14,l15,l21,l22,l23,l24,l25,l31,l32,l33,l34,l35,m11,m12,m21,m22,m31,m32,m41,m42,m51,m52 1.6s..2.4s
++ color l12,l14,l15,l22,l24,l25 11s..11.8s #2a3a5c>#3d5580 prop=stroke
++ color l31,l32,l33,l34,l35 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
++ fade h5f 12.2s..12.7s 0..0.4
++ color m21,m12,m32,m51 18.4s..19.2s #2a3a5c>#3d5580 prop=stroke
+
+Gemini 3.8 Flash
+- # Neural network: a 3-4-2 network looks at a picture's features and picks cat, layer by layer.
+- line l11 140,140 320,115 stroke=#2a3a5c width=2
+- line l12 140,140 320,165 stroke=#2a3a5c width=2
+- line l13 140,140 320,215 stroke=#2a3a5c width=2
+- line l14 140,140 320,265 stroke=#2a3a5c width=2
+- line l21 140,190 320,115 stroke=#2a3a5c width=2
+- line l22 140,190 320,165 stroke=#2a3a5c width=2
+- line l23 140,190 320,215 stroke=#2a3a5c width=2
+- line l24 140,190 320,265 stroke=#2a3a5c width=2
+- line l31 140,240 320,115 stroke=#2a3a5c width=2
+- line l32 140,240 320,165 stroke=#2a3a5c width=2
+- line l33 140,240 320,215 stroke=#2a3a5c width=2
+- line l34 140,240 320,265 stroke=#2a3a5c width=2
+- line m11 320,115 500,160 stroke=#2a3a5c width=2
+- line m12 320,115 500,220 stroke=#2a3a5c width=2
+- line m21 320,165 500,160 stroke=#2a3a5c width=2
+- line m22 320,165 500,220 stroke=#2a3a5c width=2
+- line m31 320,215 500,160 stroke=#2a3a5c width=2
+- line m32 320,215 500,220 stroke=#2a3a5c width=2
+- line m41 320,265 500,160 stroke=#2a3a5c width=2
+- line m42 320,265 500,220 stroke=#2a3a5c width=2
+- circle h1 320,115 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h1f 320,115 16 fill=#ffd166
+- circle h2 320,165 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h2f 320,165 16 fill=#ffd166
+- circle h3 320,215 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h3f 320,215 16 fill=#ffd166
+- circle h4 320,265 16 fill=#0e1726 stroke=#82aaff width=2
+- circle h4f 320,265 16 fill=#ffd166
+- fade i1,i2,i3,h1,h2,h3,h4,o1,o2 0.4s..0.8s stagger=0.12
+- fade l11,l12,l13,l14,l21,l22,l23,l24,l31,l32,l33,l34,m11,m12,m21,m22,m31,m32,m41,m42 1.6s..2.4s
+- color l12,l14,l22,l24 11s..11.8s #2a3a5c>#3d5580 prop=stroke
+- color l31,l32,l33,l34 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
++ # Neural network: a 3-5-2 network looks at a picture's features and picks cat, layer by layer.
++ line l11 140,140 320,110 stroke=#2a3a5c width=2
++ line l12 140,140 320,150 stroke=#2a3a5c width=2
++ line l13 140,140 320,190 stroke=#2a3a5c width=2
++ line l14 140,140 320,230 stroke=#2a3a5c width=2
++ line l15 140,140 320,270 stroke=#2a3a5c width=2
++ line l21 140,190 320,110 stroke=#2a3a5c width=2
++ line l22 140,190 320,150 stroke=#2a3a5c width=2
++ line l23 140,190 320,190 stroke=#2a3a5c width=2
++ line l24 140,190 320,230 stroke=#2a3a5c width=2
++ line l25 140,190 320,270 stroke=#2a3a5c width=2
++ line l31 140,240 320,110 stroke=#2a3a5c width=2
++ line l32 140,240 320,150 stroke=#2a3a5c width=2
++ line l33 140,240 320,190 stroke=#2a3a5c width=2
++ line l34 140,240 320,230 stroke=#2a3a5c width=2
++ line l35 140,240 320,270 stroke=#2a3a5c width=2
++ line m11 320,110 500,160 stroke=#2a3a5c width=2
++ line m12 320,110 500,220 stroke=#2a3a5c width=2
++ line m21 320,150 500,160 stroke=#2a3a5c width=2
++ line m22 320,150 500,220 stroke=#2a3a5c width=2
++ line m31 320,190 500,160 stroke=#2a3a5c width=2
++ line m32 320,190 500,220 stroke=#2a3a5c width=2
++ line m41 320,230 500,160 stroke=#2a3a5c width=2
++ line m42 320,230 500,220 stroke=#2a3a5c width=2
++ line m51 320,270 500,160 stroke=#2a3a5c width=2
++ line m52 320,270 500,220 stroke=#2a3a5c width=2
++ circle h1 320,110 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h1f 320,110 16 fill=#ffd166
++ circle h2 320,150 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h2f 320,150 16 fill=#ffd166
++ circle h3 320,190 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h3f 320,190 16 fill=#ffd166
++ circle h4 320,230 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h4f 320,230 16 fill=#ffd166
++ circle h5 320,270 16 fill=#0e1726 stroke=#82aaff width=2
++ circle h5f 320,270 16 fill=#ffd166
++ fade i1,i2,i3,h1,h2,h3,h4,h5,o1,o2 0.4s..0.8s stagger=0.12
++ fade l11,l12,l13,l14,l15,l21,l22,l23,l24,l25,l31,l32,l33,l34,l35,m11,m12,m21,m22,m31,m32,m41,m42,m51,m52 1.6s..2.4s
++ color l12,l14,l15,l22,l24,l25 11s..11.8s #2a3a5c>#3d5580 prop=stroke
++ color l31,l32,l33,l34,l35 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
++ fade h5f 12.2s..12.7s 0..0.2
 ```
 
 </details>
