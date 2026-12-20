@@ -209,7 +209,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-binary-count](steps/phase-187/01-binary-count.md) | done | HASH |
+| [01-binary-count](steps/phase-187/01-binary-count.md) | done | 55fc4b2 |
 | [02-phase187-gate](steps/phase-187/02-phase187-gate.md) | pending | |
 
 ## Tried and rejected
@@ -222,7 +222,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
-### phase-187/01-binary-count — done (HASH)
+### phase-187/01-binary-count — done (55fc4b2)
 - What exists: examples/binary-count.reel (33 s; 26 show/hide lines, five `words` cue lists), gallery SVG + preview, stills (47), bench row, README gallery cell and bench row, launch counts (37 scenes, 32,209 vs 222,498, 6.9×).
 - Decision: a lit bit is a dark amber lamp with a yellow edge (white digits on full yellow were unreadable; `op=` dims the edge too).
 - Next step will use: the gate (0.188.0, plan phase 188). Left: none.
