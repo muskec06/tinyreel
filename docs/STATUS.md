@@ -208,7 +208,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | --- | --- | --- |
 | [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
 | [02-first-screen](steps/phase-190/02-first-screen.md) | done | c6e364a |
-| [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | done | HASH |
+| [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | done | 5d82598 |
 
 ## Phase 191 — After the release (waits for the owner)
 
@@ -230,7 +230,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 ## Handoff notes (last 3)
 
-### phase-190/03-phase190-gate — done (HASH)
+### phase-190/03-phase190-gate — done (5d82598)
 - What exists: report docs/reports/2026-12-20-phase-190.md, 0.191.0 (release candidate), phase-191 step files (install check, first feedback, gate).
 - The release waits only for the owner: docs/launch/RELEASE.md, phase-5/04. Phase 191 starts after `npm view tinyreel version` shows it.
 - Next step will use: npm, README/AGENTS.md quick starts. Left: none for the agent until the owner publishes.
