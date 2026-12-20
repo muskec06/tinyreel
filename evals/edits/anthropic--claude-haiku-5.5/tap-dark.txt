@@ -1,6 +1,6 @@
 ```reel
 # Product demo: a tap, a ripple, a toast. Click sound and narration included.
-reel 640x360 7.4s bg=#0e1726 poster=4.2 sub=words
+reel 640x360 7.4s bg=#0e1726 poster=4.2
 
 rect phone  250,20 140x300 r=22 fill=#11151c
 rect screen 258,34 124x272 r=14 fill=#ffffff

@@ -8,6 +8,7 @@ text plus  150,172 "+" size=18 weight=700 fill=#3a2a00
 text vlab  108,186 "V" size=22 weight=600 fill=#f2b134 anchor=end
 rect rbody 270,98 100x24 r=4 fill=#0b1220
 path res   "M270 110 l10 -10 l16 20 l16 -20 l16 20 l16 -20 l16 20 l10 -10" stroke=#ff7a59 width=4 join=round fill=none
+text rlab  320,84 "" size=22 weight=600 fill=#ff7a59
 circle e1  190,110 6 fill=#5cc8ff
 circle e2  410,110 6 fill=#5cc8ff
 circle e3  490,190 6 fill=#5cc8ff
@@ -21,6 +22,7 @@ fade  plus  1.6s..2s
 fade  vlab  1.8s..2.2s
 fade  rbody 2.2s..2.4s
 draw  res   2.2s..3.2s
+fade  rlab  2.6s..3s
 fade  e1    3.6s..3.8s
 fade  e2    3.6s..3.8s
 fade  e3    3.6s..3.8s

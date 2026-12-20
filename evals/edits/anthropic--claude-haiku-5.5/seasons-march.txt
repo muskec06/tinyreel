@@ -8,9 +8,9 @@ circle glow 290,180 30 fill=#ffc14d op=0.25
 circle sun 290,180 20 fill=#ffc14d
 text dec 455,268 "December" size=15 fill=#c8d1de
 text jun 85,268 "June" size=15 fill=#c8d1de
-circle marchdot 270,118 4 fill=#e8eef7 op=0.8
-text march 270,100 "March" size=15 fill=#c8d1de anchor=middle
 text near 455,94 "closest: early January" size=14 fill=#ffd166
+circle marchdot 270,118 4 fill=#ffd166
+text march 270,98 "March" size=14 fill=#ffd166 anchor=middle
 line ray1 270,180 109,180 stroke=#ffd166 width=2 dash=5,5
 line ray2 310,180 431,180 stroke=#ffd166 width=2 dash=5,5
 circle earth 455,180 24 fill=#4ea3ff
@@ -24,10 +24,10 @@ fade near 5.5s..6s
 hide near 10s
 pulse axis 10.4s..12.4s period=1 min=0.3
 fade tilt 10.4s..10.9s
-follow earth 11.5s..13s path=orbit to=25%
-fade march 13s..13.4s
-fade marchdot 13s..13.4s
-follow earth 14s..15.3s path=orbit to=50%
+follow earth 11.5s..13.5s path=orbit to=25%
+fade march 11.5s..12s
+fade marchdot 11.5s..12s
+follow earth 14.5s..15.3s path=orbit to=50%
 fade ray1 15s..15.5s
 hide ray1 21s
 follow earth 21s..23.5s path=orbit

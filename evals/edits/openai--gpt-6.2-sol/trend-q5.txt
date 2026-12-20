@@ -1,5 +1,5 @@
 reel 640x360 8s bg=#0d1117 poster=6
-# Sample data: bars grow, then the highest quarter lights up.
+# Data story: bars grow, the best quarter lights up, the narrator gives the number. (Sample data.)
 
 text title 60,52 "Orders per quarter (sample data)" size=20 weight=600 fill=#e6edf3 anchor=start
 chart q 80,70 480x240 bars 1.2,1.4,1.7,2.4,2.9 labels=Q1,Q2,Q3,Q4,Q5 values=1.2k,1.4k,1.7k,2.4k,2.9k trend=#3cff9a
@@ -16,10 +16,10 @@ fade q-v2 1.8s..2.1s
 fade q-v3 2.2s..2.5s
 fade q-v4 2.8s..3.1s
 fade q-v5 3.2s..3.5s
-color q-5 3.6s..4s #58a6ff>#3cff9a
-color q-v5 3.6s..4s #e6edf3>#3cff9a
+color q-4 3.6s..4s #3cff9a
+color q-v4 3.6s..4s #3cff9a
 draw q-trend 4.2s..4.8s
 
-say 0.5s "Orders grew every quarter."
-say 3.6s "Orders peaked in Q five at two point nine thousand."
+say 0.5s "Orders grew every quarter this year."
+say 3.6s "The fourth quarter doubled the first, at two point four thousand."
 sfx 3.6s chime vol=0.6

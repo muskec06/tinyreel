@@ -1,5 +1,5 @@
-reel 640x360 12s bg=#0e1726 poster=4.4
 # Icons: a request travels from a phone to the database and back, in 40 lines.
+reel 640x360 8s bg=#0e1726 poster=4.4
 
 text title 320,44 "One request, end to end" size=20 weight=600 fill=#e8eef7
 rect lane 40,96 560x120 r=14 fill=#14213a
@@ -11,7 +11,7 @@ circle glow 540,156 34 fill=#3cff9a op=0.22 in=lane
 icon db 540,156 database size=44 stroke=#3cff9a in=lane
 circle pkt 150,156 6 fill=#ffd166
 icon ok 540,262 check size=40 stroke=#3cff9a width=2.5
-text lbl 320,268 "about 90 ms" size=14 fill=#8fa3bf
+text lbl 320,268 "about 120 ms" size=14 fill=#8fa3bf
 
 fade title 0s..0.5s
 fade lane 0.2s..0.6s

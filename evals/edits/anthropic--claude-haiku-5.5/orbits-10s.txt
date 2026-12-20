@@ -1,6 +1,6 @@
 ```reel
 # Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 10 s), the Moon round the Earth.
-reel 640x360 31.875s bg=#0b1222 poster=15 sub=words
+reel 640x360 31.9s bg=#0b1222 poster=12 sub=words
 
 text title 320,34 "Orbits" size=22 weight=700 fill=#e8eef7
 path om "M230 172 A30 30 0 1 0 170 172 A30 30 0 1 0 230 172" stroke=#2b3a55 width=1.5 fill=none
@@ -25,17 +25,17 @@ circle kma 410,175 5 fill=#ff7a59
 text nma 425,180 "Mars: 687 days" size=15 fill=#c8d1de anchor=start
 text yr 410,232 "0.0 Earth years" size=18 weight=700 fill=#4ea3ff anchor=start
 
-fade title 0s..0.625s
-follow mercury 1.25s..3.6625s path=om repeat=13
-follow venus 1.25s..7.4125s path=ov repeat=5
+fade title 0s..0.5s
+follow mercury 1.25s..3.66s path=om repeat=13
+follow venus 1.25s..7.41s path=ov repeat=5
 follow earth 1.25s..11.25s path=oe repeat=3
 follow moon 1.25s..2s path=om2 repeat=41
-follow mars 1.25s..20.075s path=oa repeat=2
+follow mars 1.25s..20.08s path=oa repeat=2
 count yr 1.25s..31.25s 0.0..3.0
-fade kme,nme 6.875s..7.5s
-fade kve,nve,kea,nea 12.5s..13.125s
-fade kma,nma 20s..20.625s
-pulse glow 25s..31.25s period=1.875 min=0.3
+fade kme,nme 6.88s..7.5s
+fade kve,nve,kea,nea 12.5s..13.13s
+fade kma,nma 20s..20.63s
+pulse glow 25s..31.25s period=1.5 min=0.3
 
 say 0.5s "The four inner planets all circle the Sun, but each at its own pace."
 say +0.3s "Mercury, closest in, goes round in just eighty eight days."

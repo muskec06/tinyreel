@@ -1,47 +1,41 @@
-reel 640x360 auto bg=#0b1222 poster=21 sub=words
-part 14.5s refraction
-text title 320,38 "Why light bends in glass" size=26 weight=700 anchor=middle fill=#e8eef7
-rect glass 90,180 460x115 fill=#193f55
-line surface 90,180 550,180 stroke=#8dd7e7 width=2
-text lair 108,166 "air" size=15 fill=#b0c3d6
-text lglass 108,207 "glass · n = 1.5" size=15 fill=#b9eaf2
-line normal 320,66 320,295 stroke=#b0c3d6 width=1.5 dash=4,5
-line straight 320,180 418,278 stroke=#ffd166 width=1.5 dash=3,5
-path ray1 "M220 80 L320 180" stroke=#ffd166 width=3 fill=none
-path ray2 "M320 180 L372.4 278" stroke=#ffd166 width=3 fill=none
-circle marker 220,80 5 fill=#fff6d5
-text a1 298,117 "45°" size=16 anchor=end fill=#ffd166
-text a2 335,260 "28°" size=16 anchor=middle fill=#ffd166
-fade title 0s..0.5s
-move title 0s..0.5s from=0,12
-draw ray1 0.6s..1.6s
-fade marker 0.6s..0.8s
-follow marker 0.6s..1.6s path=ray1
-draw ray2 1.6s..3.1s
-follow marker 1.6s..3.1s path=ray2
-fade marker 3.2s..3.6s 1..0
-fade normal 4.5s..5s
-fade straight 5.4s..5.9s
-fade a1 9.2s..9.6s
-fade a2 11.2s..11.6s
-say 0.6s "Light slows down when it passes from air into glass."
-say +0.3s "It bends toward the dashed line perpendicular to the surface."
-say +0.3s "Measured from that line, forty-five degrees becomes about twenty-eight."
+reel 640x360 24.5s bg=#0b1222 poster=21 sub=words
+# Refraction: light entering glass at 45 degrees goes on at about 28 (n = 1.5) and slows down; the same effect in water makes a straw look broken.
 
-part 10s apparent_depth in=fade
-text depth_title 320,38 "Why the rod looks bent" size=26 weight=700 anchor=middle fill=#e8eef7
-rect block 115,150 410x140 r=5 fill=#193f55 stroke=#8dd7e7 width=2
-text block_label 135,177 "glass" size=15 fill=#b9eaf2
-line exposed 218,77 270,150 stroke=#ff9c73 width=6 cap=round
-line apparent 270,150 350,225 stroke=#ff9c73 width=6 cap=round
-line actual 270,150 350,262 stroke=#ffbd9f width=2 dash=4,5
-line apparent_leader 361,225 382,225 stroke=#ff9c73 width=1
-text apparent_label 390,230 "apparent tip" size=15 fill=#ffbfaa
-line actual_leader 361,262 382,262 stroke=#ffbd9f width=1
-text actual_label 390,267 "actual tip" size=15 fill=#ffdfd0
-fade block,block_label,exposed 0s..0.6s
-fade apparent 0.6s..1s
-fade apparent_leader,apparent_label 4.2s..4.7s
-fade actual,actual_leader,actual_label 6s..6.6s
-say 0.6s "A straight rod partly embedded in glass can look bent."
-say +0.3s "Light bends as it leaves the glass, so the tip looks closer to the surface than it really is."
+text title 320,34 "Why light bends" size=22 weight=700 fill=#e8eef7
+rect water 40,180 290x100 fill=#16406b
+line surface 40,180 330,180 stroke=#7fb3e6 width=2
+text lair 52,168 "air" size=14 fill=#9fb3c8 anchor=start
+text lwater 52,200 "glass" size=14 fill=#9fb3c8 anchor=start
+line normal 185,70 185,284 stroke=#9fb3c8 width=1.5 dash=4,5 op=0
+line straight 185,180 275,270 stroke=#ffd166 width=1.5 dash=3,5 op=0
+path ray1 "M85 80 L185 180" stroke=#ffd166 width=3 fill=none
+path ray2 "M185 180 L237.2 277.6" stroke=#ffd166 width=3 fill=none
+circle photon 85,80 5 fill=#fff6d5
+text a1 160,112 "45°" size=15 fill=#ffd166
+text a2 202,252 "28°" size=15 fill=#ffd166
+
+rect glass 420,100 130x180 fill=none stroke=#c8d1de width=2 op=0
+rect gwater 422,190 126x88 fill=#16406b op=0
+line straw 440,80 490,190 stroke=#ff8a5b width=6 cap=round op=0
+line seen 508,190 534,262 stroke=#ff8a5b width=6 cap=round op=0
+line real 490,190 523,262 stroke=#ff8a5b width=2 dash=3,5 op=0
+
+fade title 0s..0.5s
+draw ray1 1s..2s
+follow photon 1s..2s path=ray1
+draw ray2 2s..3.3s
+follow photon 2s..3.3s path=ray2
+fade normal 5.2s..5.7s
+follow photon 6s..7s path=ray1 from=0%
+follow photon 7s..8.3s path=ray2 from=0%
+fade straight 10.2s..10.7s
+fade a1 11.2s..11.7s
+fade a2 13s..13.5s
+fade glass,gwater,straw,seen 14.9s..15.5s
+fade real 20s..20.5s
+
+say 0.5s "Light travels in straight lines, until it crosses from air into glass."
+say +0.3s "At the surface it bends toward this dashed line, because light is slower in glass."
+say +0.3s "Coming in at forty five degrees, it goes on at about twenty eight."
+say +0.3s "The same effect makes a straw look broken at the water’s surface."
+say +0.3s "Light from the part under water bends on its way out, so you see it in the wrong place."

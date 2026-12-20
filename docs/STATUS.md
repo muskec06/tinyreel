@@ -2,7 +2,7 @@
 
 Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md → "Session routine".
 
-**Next step:** [phase-177/01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
+**Next step:** [phase-177/02-phase177-gate](steps/phase-177/02-phase177-gate.md) · owner, last: [phase-5/04-release](steps/phase-5/04-release.md) (npm publish, tags, launch)
 **Finished phases:** 0, 1, 2, 3, 4, 5 (5/04 release waits for the owner), 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176
 
 ## Phases
@@ -199,7 +199,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) | pending | |
+| [01-ask-in-edit](steps/phase-177/01-ask-in-edit.md) | done | HASH |
 | [02-phase177-gate](steps/phase-177/02-phase177-gate.md) | pending | |
 
 ## Tried and rejected
@@ -212,6 +212,12 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 
 ## Handoff notes (last 3)
 
+### phase-177/01-ask-in-edit — done (HASH)
+- What exists: the keep-form sentence in tools/edit-eval.mjs messages and the `tinyreel_build` description (test in eval.test.js); evals/edits rerun for four models, old answers in evals/trials/phase-177/before.
+- Result: GPT 24 → 28 of 30, splits 11 → 0; all 106 → 109 of 120; median out 3 → 2 (D-141). Spend $22.13 (this step $0.94).
+- Note: the frame-judge column of bench/EDIT.md is empty now (judge files stay with the old answers).
+- Next step will use: the gate (0.178.0, plan phase 178). Left: none.
+
 ### phase-176/02-phase176-gate — done (c255465)
 - What exists: report docs/reports/2026-12-19-phase-176.md, 0.177.0, phase-177 step files (the keep-form rule in the edit request; gate).
 - Next step will use: tools/edit-eval.mjs userMessage, bin/tinyreel-mcp.js, `--dir evals/trials/phase-177`. Needs OpenRouter credit (402 at the end of 176). Left: none.
@@ -222,7 +228,3 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 - Open: OpenRouter credit ran out (402) during the control; live evals wait for the owner to add credit.
 - Next step will use: the trial README's idea — put the keep-form rule in the edit request (MCP edit tool, edit eval message), not the system prompt.
 - Run: `node tools/edit-eval.mjs --live --model … --dir evals/trials/<x>`
-
-### phase-175/02-phase175-gate — done (a041442)
-- What exists: report docs/reports/2026-12-19-phase-175.md, 0.176.0, phase-176 step files (the guide's parts line and edits; gate).
-- Next step will use: ai/SYSTEM_PROMPT.md, tools/edit-eval.mjs, tools/eval.mjs --live (v21), the token check. Left: none.

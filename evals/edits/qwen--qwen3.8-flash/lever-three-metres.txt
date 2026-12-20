@@ -22,7 +22,7 @@ spin beam 1.5s..2.5s -10 origin=220,228 ease=inout
 fade eq1,eq2 3.5s..4s
 move lw 9.6s..11.6s to=120,0 ease=inout
 spin beam 11.6s..13s 20 origin=220,228 ease=inout
-words eq2 11.5s..12.5s "1 kg × 1 m = 1,1 kg × 3 m = 3"
+words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 3 m = 3"
 fade push 19.2s..19.6s
 pulse eq1,eq2 14s..18s period=2 min=0.4
 spin bar 20.5s..22s -8 origin=530,262 ease=inout
@@ -30,7 +30,7 @@ move rock 20.5s..22s to=0,-12 ease=inout
 
 say 0.5s "A seesaw tips toward the heavier side."
 say +0.3s "Here two kilograms sit one metre from the pivot, and one kilogram one metre on the other side."
-say +0.3s "Move the light weight out to three metres, and it tips the other way."
-say +0.3s "Weight times distance: two times one equals two, but one times three equals three."
+say +0.3s "Move the light weight out to three metres, and the seesaw tips the other way."
+say +0.3s "What counts is weight times distance: two times one is less than one times three."
 say +0.3s "A crowbar uses the same rule: a small push far from the pivot lifts a heavy rock."
 ```

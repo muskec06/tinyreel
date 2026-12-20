@@ -30,9 +30,9 @@ fade  e3    3.6s..3.8s
 move  e1    3.6s..6.8s from=0,0 to=60,0 ease=linear
 move  e2    3.6s..6.8s from=0,0 to=60,0 ease=linear
 move  e3    3.6s..6.8s from=0,-60 to=0,40 ease=linear
-pulse e1    6.8s..9s period=0.8s
-pulse e2    6.8s..9s period=0.8s
-pulse e3    6.8s..9s period=0.8s
+pulse e1    5.2s..9s period=0.8s
+pulse e2    5.2s..9s period=0.8s
+pulse e3    5.2s..9s period=0.8s
 fade  ilab  4s..4.4s
 fade  law   5.8s..6.2s
 scale law   5.8s..6.4s 0.6..1 ease=back

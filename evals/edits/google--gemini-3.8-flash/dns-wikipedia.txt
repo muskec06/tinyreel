@@ -13,8 +13,8 @@ text rl 310,180 "resolver" size=15 weight=700 fill=#ffd166
 text ans 310,232 "ask the root" size=14 fill=#ffd166 op=0
 rect root 470,60 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
 text rootl 540,88 "root" size=15 fill=#e8eef7
-rect org 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
-text orgl 540,178 ".org servers" size=15 fill=#e8eef7
+rect com 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+text coml 540,178 ".org servers" size=15 fill=#e8eef7
 rect ns 470,240 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
 text nsl 540,268 "ns1.wikipedia.org" size=14 fill=#e8eef7
 circle msg 310,175 7 fill=#fff6d5 op=0

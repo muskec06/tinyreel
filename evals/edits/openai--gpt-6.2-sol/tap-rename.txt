@@ -1,5 +1,4 @@
 reel 640x360 7.4s bg=#eef1f6 poster=4.2 sub=dark
-# Product demo: a tap, a ripple, a toast. Click sound and narration included.
 
 rect phone  250,20 140x300 r=22 fill=#11151c
 rect screen 258,34 124x272 r=14 fill=#ffffff

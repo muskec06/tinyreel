@@ -1,0 +1,35 @@
+```reel
+# Icons: a request travels from a phone to the database and back, in 40 lines.
+reel 640x360 8s bg=#0e1726 poster=4.4
+
+text title 320,44 "One request, end to end" size=20 weight=600 fill=#e8eef7
+rect lane 40,96 560x120 r=14 fill=#14213a
+icon phone 100,156 user size=44 stroke=#82aaff in=lane
+icon app 220,156 phone size=44 stroke=#82aaff in=lane
+icon net 320,156 cloud size=52 stroke=#c792ea in=lane
+icon api 420,156 server size=44 stroke=#f5a97f in=lane
+circle glow 540,156 34 fill=#3cff9a op=0.22 in=lane
+icon db 540,156 database size=44 stroke=#3cff9a in=lane
+circle pkt 150,156 6 fill=#ffd166
+icon ok 540,262 check size=40 stroke=#3cff9a width=2.5
+text lbl 320,268 "about 80 ms" size=14 fill=#8fa3bf
+
+fade title 0s..0.5s
+fade lane 0.2s..0.6s
+scale phone,app,net,api,db 0.4s..0.8s 0..1 ease=back stagger=0.2
+fade pkt 1.8s..1.9s
+move pkt 1.9s..3.9s to=390,0 ease=inout
+fade glow 3.9s..4s
+fade glow 4.4s..4.9s 1..0
+move pkt 4.2s..5.8s to=-390,0 ease=inout
+fade pkt 5.8s..6s 1..0
+scale ok 5.9s..6.3s 0..1 ease=back
+draw ok 5.9s..6.4s
+fade lbl 6.2s..6.6s
+
+sfx 1.9s whoosh vol=0.5
+sfx 3.9s click
+sfx 5.9s success
+say 0.4s "A tap sends a request through the cloud to the server."
+say 4.3s "The database answers, and the screen updates."
+```

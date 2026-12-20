@@ -49,7 +49,7 @@ const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'im
 const TOOLS = [
   {
     name: 'tinyreel_build',
-    description: 'Compile a tinyreel scene (.reel text) into one self-contained SVG video with animation, subtitles and voice. To change a scene you built, send edits ([{old, new}]) with the same name instead of the whole scene. Returns the file path, size and warnings; fix warnings and build again. Call tinyreel_guide first if you do not know the language.',
+    description: 'Compile a tinyreel scene (.reel text) into one self-contained SVG video with animation, subtitles and voice. To change a scene you built, send edits ([{old, new}]) with the same name instead of the whole scene. Change only what is asked: keep the reel line, parts and ids. Returns the file path, size and warnings; fix warnings and build again. Call tinyreel_guide first if you do not know the language.',
     inputSchema: {
       type: 'object',
       properties: {

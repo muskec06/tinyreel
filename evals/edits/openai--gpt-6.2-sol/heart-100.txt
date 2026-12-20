@@ -1,41 +1,12 @@
-reel 640x360 auto bg=#0e1a2e poster=20 sub=words audio=music
-text title 320,34 "The heartbeat" size=22 weight=700 fill=#e8eef7 anchor=middle
-fade title 0s..0.5s
+```reel
+# The heartbeat: a pump that squeezes and relaxes, blood round the lungs and the body, a monitor trace, beats a minute.
+reel 640x360 22.5s bg=#0e1a2e poster=20 sub=words audio=music
 
-part 11.7s pump-and-lungs
-text pump 320,62 "pump" size=17 weight=600 fill=#82aaff anchor=middle
-text beat 320,62 "beat" size=17 weight=600 fill=#82aaff anchor=middle
-text lungsStage 320,62 "lungs" size=17 weight=600 fill=#82aaff anchor=middle
+text title 320,34 "The heartbeat" size=22 weight=700 fill=#e8eef7
+text stage 320,62 "pump" size=17 weight=600 fill=#82aaff
 path heart "M200 250 C120 200 120 130 165 128 C186 127 200 140 200 155 C200 140 214 127 235 128 C280 130 280 200 200 250 Z" fill=#e5484d
-circle lungs 470,130 48 fill=none stroke=#4ea3ff width=3 dash=4,6
-text ll 560,134 "lungs" size=15 fill=#9fd0ff anchor=start
-circle a1 470,82 6 fill=#4ea3ff
-circle a2 470,178 6 fill=#4ea3ff
-
-fade pump 0s..0.5s
-hide pump 3.9s
-fade beat 3.9s..4.2s
-hide beat 8s
-fade lungsStage 8s..8.4s
-fade heart 0.3s..0.8s
-move heart 0.3s..0.9s from=0,20 ease=out
-# Each beat is 0.6 seconds: 0.3 to squeeze and 0.3 to relax.
-scale heart 3.9s..4.2s 1..0.88 swing=26 ease=inout origin=200,190
-drums 3.9s..11.7s "k." bpm=100 vol=0.6
-fade lungs,ll,a1,a2 8s..8.4s
-spin a1,a2 8.2s..10.2s 360 repeat=1 ease=linear origin=470,130
-
-say 0.5s "Your heart is a pump, about the size of your fist." rate=220
-say +0.3s "It squeezes, then relaxes, again and again." rate=120
-say +0.3s "Blood picks up oxygen as it passes through the lungs." rate=200
-
-part 10.8s body-and-rate
-text bodyStage 320,62 "body" size=17 weight=600 fill=#82aaff anchor=middle
-text monitorStage 320,62 "monitor" size=17 weight=600 fill=#82aaff anchor=middle
-text rateStage 320,62 "rate" size=17 weight=600 fill=#82aaff anchor=middle
-path heart "M200 250 C120 200 120 130 165 128 C186 127 200 140 200 155 C200 140 214 127 235 128 C280 130 280 200 200 250 Z" fill=#e5484d
-text bpm 200,190 "0" size=28 weight=700 fill=#fff anchor=middle
-text per 200,212 "beats a minute" size=12 fill=#ffd9d9 anchor=middle
+text bpm 200,190 "0" size=28 weight=700 fill=#fff
+text per 200,212 "a minute" size=12 fill=#ffd9d9
 circle lungs 470,130 48 fill=none stroke=#4ea3ff width=3 dash=4,6
 circle body 470,240 48 fill=none stroke=#e5484d width=3 dash=4,6
 text ll 560,134 "lungs" size=15 fill=#9fd0ff anchor=start
@@ -44,21 +15,25 @@ circle a1 470,82 6 fill=#4ea3ff
 circle a2 470,178 6 fill=#4ea3ff
 circle b1 470,192 6 fill=#e5484d
 circle b2 470,288 6 fill=#e5484d
-path trace "M60 296 h30 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20" stroke=#5ee08a width=3 fill=none cap=round
+path trace "M60 296 h30 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20 l6 -6 l6 6 h8 l5 -34 l6 52 l5 -18 h20" stroke=#5ee08a width=3 fill=none join=round cap=round
 
-fade bodyStage 0s..0.3s
-hide bodyStage 2.4s
-fade monitorStage 2.4s..2.7s
-hide monitorStage 5.8s
-fade rateStage 5.8s..6.1s
-scale heart 0s..0.3s 1..0.88 swing=36 ease=inout origin=200,190
-drums 0s..10.8s "k." bpm=100 vol=0.6
-fade body,bl,b1,b2 0s..0.4s
-spin b1,b2 0.2s..2.2s 360 repeat=4 ease=linear origin=470,240
-draw trace 2.4s..4.8s ease=linear
-fade bpm,per 5.8s..6.1s
-count bpm 6s..7.8s 0..100
+fade title,stage 0s..0.5s
+words stage 3.9s,8s,11.6s,14.1s,17.5s "pump,beat,lungs,body,monitor,rate"
+scale heart 0.3s..0.9s 0..1 ease=back origin=200,190
+scale heart 3.9s..4.2s 1..0.88 swing=62 ease=inout origin=200,190
+drums 3.9s..22.3s "k." bpm=100 vol=0.6
+fade lungs,ll,a1,a2 8s..8.4s
+spin a1,a2 8.2s..10.2s 360 repeat=7 ease=linear origin=470,130
+fade body,bl,b1,b2 11.6s..12s
+spin b1,b2 11.8s..13.8s 360 repeat=5 ease=linear origin=470,240
+draw trace 14.1s..16.5s ease=linear
+fade bpm,per 17.5s..17.8s
+count bpm 17.6s..19.5s 0..100
 
-say 0s "Then the heart pumps that blood around the body." rate=200
-say +0.3s "A heart monitor shows each beat as a spike." rate=200
-say +0.3s "Here, the heart beats one hundred times a minute." rate=180
+say 0.5s "Your heart is a pump, about the size of your fist."
+say +0.3s "It squeezes, then relaxes, again and again."
+say +0.3s "Each beat sends blood through the lungs to pick up oxygen,"
+say +0.3s "and then out around the whole body."
+say +0.3s "A heart monitor draws every beat as a spike."
+say +0.3s "Here, that is one hundred beats a minute."
+```

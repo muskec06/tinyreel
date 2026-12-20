@@ -2,183 +2,183 @@
  "model": "anthropic/claude-haiku-5.5",
  "answers": {
   "hello-title": {
-   "prompt": 2524,
+   "prompt": 2514,
    "completion": 740,
-   "cost": 0.000622,
+   "cost": 0.000621,
    "finish": "stop"
   },
   "hello-led": {
-   "prompt": 2532,
-   "completion": 934,
-   "cost": 0.00072,
+   "prompt": 2522,
+   "completion": 856,
+   "cost": 0.00068,
    "finish": "stop"
   },
   "greeting-french": {
-   "prompt": 2352,
-   "completion": 801,
-   "cost": 0.000636,
+   "prompt": 2342,
+   "completion": 949,
+   "cost": 0.000709,
    "finish": "stop"
   },
   "greeting-spin": {
-   "prompt": 2338,
-   "completion": 713,
-   "cost": 0.00059,
+   "prompt": 2328,
+   "completion": 709,
+   "cost": 0.000587,
    "finish": "stop"
   },
   "data-q5": {
-   "prompt": 2333,
-   "completion": 1772,
-   "cost": 0.001119,
+   "prompt": 2323,
+   "completion": 1061,
+   "cost": 0.000763,
    "finish": "stop"
   },
   "data-orange": {
-   "prompt": 2335,
-   "completion": 856,
-   "cost": 0.000661,
+   "prompt": 2325,
+   "completion": 649,
+   "cost": 0.000557,
    "finish": "stop"
   },
   "flow-latency": {
-   "prompt": 2483,
-   "completion": 768,
-   "cost": 0.000632,
+   "prompt": 2473,
+   "completion": 813,
+   "cost": 0.000654,
    "finish": "stop"
   },
   "flow-voice": {
-   "prompt": 2490,
-   "completion": 1236,
-   "cost": 0.000867,
+   "prompt": 2480,
+   "completion": 872,
+   "cost": 0.000684,
    "finish": "stop"
   },
   "ohm-slow": {
-   "prompt": 2727,
-   "completion": 1252,
-   "cost": 0.000899,
+   "prompt": 2717,
+   "completion": 1192,
+   "cost": 0.000868,
    "finish": "stop"
   },
   "ohm-no-r": {
-   "prompt": 2716,
-   "completion": 998,
-   "cost": 0.000771,
+   "prompt": 2706,
+   "completion": 938,
+   "cost": 0.00074,
    "finish": "stop"
   },
   "tap-rename": {
-   "prompt": 2769,
-   "completion": 1076,
-   "cost": 0.000815,
+   "prompt": 2759,
+   "completion": 1085,
+   "cost": 0.000818,
    "finish": "stop"
   },
   "tap-dark": {
-   "prompt": 2774,
-   "completion": 1459,
-   "cost": 0.001007,
+   "prompt": 2764,
+   "completion": 1365,
+   "cost": 0.000959,
    "finish": "stop"
   },
   "trend-q5": {
-   "prompt": 2294,
-   "completion": 1154,
-   "cost": 0.000806,
+   "prompt": 2281,
+   "completion": 1166,
+   "cost": 0.000811,
    "finish": "stop"
   },
   "trend-orange": {
-   "prompt": 2296,
-   "completion": 684,
-   "cost": 0.000572,
+   "prompt": 2283,
+   "completion": 611,
+   "cost": 0.000534,
    "finish": "stop"
   },
   "water-rain": {
-   "prompt": 2962,
-   "completion": 2297,
-   "cost": 0.001445,
+   "prompt": 2983,
+   "completion": 2104,
+   "cost": 0.00135,
    "finish": "stop"
   },
   "water-river": {
-   "prompt": 2947,
-   "completion": 1265,
-   "cost": 0.000927,
+   "prompt": 2968,
+   "completion": 1267,
+   "cost": 0.00093,
    "finish": "stop"
   },
   "pendulum-wide": {
-   "prompt": 3043,
-   "completion": 1592,
-   "cost": 0.0011,
+   "prompt": 3064,
+   "completion": 1699,
+   "cost": 0.001156,
    "finish": "stop"
   },
   "van-wait": {
-   "prompt": 2805,
-   "completion": 2312,
-   "cost": 0.001437,
+   "prompt": 2826,
+   "completion": 2770,
+   "cost": 0.001668,
    "finish": "stop"
   },
   "throw-no60": {
-   "prompt": 2791,
-   "completion": 1760,
-   "cost": 0.001159,
+   "prompt": 2812,
+   "completion": 1730,
+   "cost": 0.001146,
    "finish": "stop"
   },
   "heart-100": {
-   "prompt": 2899,
-   "completion": 2199,
-   "cost": 0.001389,
+   "prompt": 2920,
+   "completion": 2806,
+   "cost": 0.001695,
    "finish": "stop"
   },
   "orbits-10s": {
-   "prompt": 3025,
-   "completion": 2998,
-   "cost": 0.001801,
+   "prompt": 3046,
+   "completion": 3216,
+   "cost": 0.001913,
    "finish": "stop"
   },
   "seasons-march": {
-   "prompt": 2625,
-   "completion": 3342,
-   "cost": 0.001934,
+   "prompt": 2646,
+   "completion": 3555,
+   "cost": 0.002042,
    "finish": "stop"
   },
   "tides-three-days": {
-   "prompt": 2738,
-   "completion": 3031,
-   "cost": 0.001789,
+   "prompt": 2759,
+   "completion": 2072,
+   "cost": 0.001312,
    "finish": "stop"
   },
   "eclipse-longer": {
-   "prompt": 2730,
-   "completion": 2020,
-   "cost": 0.001283,
+   "prompt": 2751,
+   "completion": 1906,
+   "cost": 0.001228,
    "finish": "stop"
   },
   "refraction-glass": {
-   "prompt": 2743,
-   "completion": 2126,
-   "cost": 0.001337,
+   "prompt": 2764,
+   "completion": 1909,
+   "cost": 0.001231,
    "finish": "stop"
   },
   "lever-three-metres": {
-   "prompt": 2708,
-   "completion": 2589,
-   "cost": 0.001565,
-   "finish": "stop"
-  },
-  "doppler-three-semitones": {
-   "prompt": 3467,
-   "completion": 2252,
+   "prompt": 2729,
+   "completion": 2401,
    "cost": 0.001473,
    "finish": "stop"
   },
+  "doppler-three-semitones": {
+   "prompt": 3488,
+   "completion": 2407,
+   "cost": 0.001552,
+   "finish": "stop"
+  },
   "dns-wikipedia": {
-   "prompt": 2912,
-   "completion": 1777,
-   "cost": 0.00118,
+   "prompt": 2933,
+   "completion": 1831,
+   "cost": 0.001209,
    "finish": "stop"
   },
   "market-demand-falls": {
-   "prompt": 2761,
-   "completion": 2287,
-   "cost": 0.00142,
+   "prompt": 2782,
+   "completion": 1973,
+   "cost": 0.001265,
    "finish": "stop"
   },
   "leaf-third-co2": {
-   "prompt": 2987,
-   "completion": 2072,
-   "cost": 0.001335,
+   "prompt": 3008,
+   "completion": 1811,
+   "cost": 0.001206,
    "finish": "stop"
   }
  }

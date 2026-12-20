@@ -1,11 +1,8 @@
-reel 640x360 auto bg=#0e1a2e poster=11 sub=words
-part 18s water-cycle
+# The water cycle: the Sun lifts vapour from the sea, a cloud forms, the wind brings it over the mountain, rain, a river runs back.
+reel 640x360 18s bg=#0e1a2e poster=11 sub=words
+
 text title 320,34 "The water cycle" size=22 weight=700 fill=#e8eef7
 text stage 320,62 "evaporation" size=17 weight=600 fill=#82aaff
-text condensation 320,62 "condensation" size=17 weight=600 fill=#82aaff
-text wind 320,62 "wind" size=17 weight=600 fill=#82aaff
-text rain 320,62 "rain" size=17 weight=600 fill=#82aaff
-text collection 320,62 "collection" size=17 weight=600 fill=#82aaff
 circle sun 64,74 26 fill=#ffd166
 rect sea 0,250 372x70 fill=#1e5aa8
 poly mount "350,320 470,160 600,320" fill=#33483c
@@ -25,14 +22,7 @@ path river "M448 200 C430 225 420 240 410 262 S372 284 350 292" stroke=#4ea3ff w
 circle flow 448,200 5 fill=#e8eef7
 
 fade title,stage 0s..0.5s
-hide stage 4.2s
-show condensation 4.2s
-hide condensation 7.5s
-show wind 7.5s
-hide wind 10.2s
-show rain 10.2s
-hide rain 12.3s
-show collection 12.3s
+words stage 4.2s,7.5s,10.4s,12.3s "evaporation,condensation,wind,rain,collection"
 fade v1,v2,v3,v4 1.2s..1.6s stagger=0.3
 move v1,v2,v3,v4 1.2s..4.2s to=60,-130 stagger=0.3 ease=linear
 fade v1,v2,v3,v4 3.6s..3.9s 1..0 stagger=0.3
@@ -41,9 +31,9 @@ scale cloud 3.9s..6s 0.5..1 ease=out
 move cloud 7.5s..9.5s to=180,0 ease=inout
 color cloud,c1,c2 9.1s..10.1s #e8eef7>#8a97ab
 fade d1,d2,d3,d4 10.2s..10.4s stagger=0.15
-move d1,d2,d3,d4 10.2s..10.5s to=-8,60 stagger=0.15 repeat=5 ease=in
-fade d1,d2,d3,d4 12.15s..12.3s 1..0
-draw river 12.3s..13.8s
+move d1,d2,d3,d4 10.2s..10.8s to=-8,60 stagger=0.15 repeat=5 ease=in
+fade d1,d2,d3,d4 13.2s..13.4s 1..0 stagger=0.15
+draw river 12s..13.8s
 fade flow 13.8s..14s
 follow flow 13.8s..15s path=river repeat=3
 

@@ -17,7 +17,7 @@ circle ball 90,290 8 fill=#ff8a5b
 poly arrow "100,287 114,287 114,282 124,290 114,298 114,293 100,293" fill=#ff8a5b in=ball
 
 fade title,stage 0s..0.5s
-words stage 4.8s,7.4s,10.9s,15.6s "parabola,gravity,30°,45°"
+words stage 4.8s,7.4s,10.9s "parabola,gravity,30°,45°"
 draw a30 1.5s..3.3s
 follow ball 1.5s..3.3s path=a30 turn
 sfx 1.5s whoosh vol=0.4

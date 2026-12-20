@@ -1,0 +1,47 @@
+reel 640x360 auto bg=#0b1222 poster=21 sub=words
+part 14.5s refraction
+text title 320,38 "Why light bends in glass" size=26 weight=700 anchor=middle fill=#e8eef7
+rect glass 90,180 460x115 fill=#193f55
+line surface 90,180 550,180 stroke=#8dd7e7 width=2
+text lair 108,166 "air" size=15 fill=#b0c3d6
+text lglass 108,207 "glass · n = 1.5" size=15 fill=#b9eaf2
+line normal 320,66 320,295 stroke=#b0c3d6 width=1.5 dash=4,5
+line straight 320,180 418,278 stroke=#ffd166 width=1.5 dash=3,5
+path ray1 "M220 80 L320 180" stroke=#ffd166 width=3 fill=none
+path ray2 "M320 180 L372.4 278" stroke=#ffd166 width=3 fill=none
+circle marker 220,80 5 fill=#fff6d5
+text a1 298,117 "45°" size=16 anchor=end fill=#ffd166
+text a2 335,260 "28°" size=16 anchor=middle fill=#ffd166
+fade title 0s..0.5s
+move title 0s..0.5s from=0,12
+draw ray1 0.6s..1.6s
+fade marker 0.6s..0.8s
+follow marker 0.6s..1.6s path=ray1
+draw ray2 1.6s..3.1s
+follow marker 1.6s..3.1s path=ray2
+fade marker 3.2s..3.6s 1..0
+fade normal 4.5s..5s
+fade straight 5.4s..5.9s
+fade a1 9.2s..9.6s
+fade a2 11.2s..11.6s
+say 0.6s "Light slows down when it passes from air into glass."
+say +0.3s "It bends toward the dashed line perpendicular to the surface."
+say +0.3s "Measured from that line, forty-five degrees becomes about twenty-eight."
+
+part 10s apparent_depth in=fade
+text depth_title 320,38 "Why the rod looks bent" size=26 weight=700 anchor=middle fill=#e8eef7
+rect block 115,150 410x140 r=5 fill=#193f55 stroke=#8dd7e7 width=2
+text block_label 135,177 "glass" size=15 fill=#b9eaf2
+line exposed 218,77 270,150 stroke=#ff9c73 width=6 cap=round
+line apparent 270,150 350,225 stroke=#ff9c73 width=6 cap=round
+line actual 270,150 350,262 stroke=#ffbd9f width=2 dash=4,5
+line apparent_leader 361,225 382,225 stroke=#ff9c73 width=1
+text apparent_label 390,230 "apparent tip" size=15 fill=#ffbfaa
+line actual_leader 361,262 382,262 stroke=#ffbd9f width=1
+text actual_label 390,267 "actual tip" size=15 fill=#ffdfd0
+fade block,block_label,exposed 0s..0.6s
+fade apparent 0.6s..1s
+fade apparent_leader,apparent_label 4.2s..4.7s
+fade actual,actual_leader,actual_label 6s..6.6s
+say 0.6s "A straight rod partly embedded in glass can look bent."
+say +0.3s "Light bends as it leaves the glass, so the tip looks closer to the surface than it really is."

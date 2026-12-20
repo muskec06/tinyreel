@@ -307,3 +307,11 @@ test('build-time: median of odd and even runs', async () => {
   assert.equal(median([5, 1, 3]), 3);
   assert.equal(median([4, 1, 3, 2]), 2.5);
 });
+
+test('edit eval and the MCP build tool ask an edit to keep the form (phase 177)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { userMessage, pairsMessage, loadCases } = await import('../tools/edit-eval.mjs');
+  const k = 'Change only what is asked: keep the reel line, parts and ids.', c = loadCases()[0];
+  assert.ok(userMessage(c).includes(k) && pairsMessage(c).includes(k));
+  assert.ok(readFileSync(new URL('../bin/tinyreel-mcp.js', import.meta.url), 'utf8').includes(k));
+});

@@ -1,5 +1,4 @@
 reel 640x360 8s bg=#0e1726 poster=4.4
-# Icons: a request travels from a phone to the database and back, in 40 lines.
 
 text title 320,44 "One request, end to end" size=20 weight=600 fill=#e8eef7
 rect lane 40,96 560x120 r=14 fill=#14213a

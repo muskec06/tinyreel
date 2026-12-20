@@ -15,8 +15,8 @@ circle c1 560,96 13 fill=#9fb3c8
 text c1t 560,100 "CO2" size=9 weight=700 fill=#0b1222 in=c1
 circle c2 600,140 13 fill=#9fb3c8
 text c2t 600,144 "CO2" size=9 weight=700 fill=#0b1222 in=c2
-circle c3 520,120 13 fill=#9fb3c8
-text c3t 520,124 "CO2" size=9 weight=700 fill=#0b1222 in=c3
+circle c3 540,120 13 fill=#9fb3c8
+text c3t 540,124 "CO2" size=9 weight=700 fill=#0b1222 in=c3
 circle h1 300,284 13 fill=#4ea3ff
 text h1t 300,288 "H2O" size=9 weight=700 fill=#0b1222 in=h1
 text sugar 380,186 "sugar" size=16 weight=700 fill=#fff6d5 op=0
@@ -29,7 +29,7 @@ draw ray1 4.9s..5.9s
 draw ray2 5.2s..6.2s
 move c1 8.2s..10s to=-150,70 ease=inout
 move c2 8.6s..10.4s to=-160,46 ease=inout
-move c3 8.4s..10.2s to=-120,50 ease=inout
+move c3 8.4s..10.2s to=-110,54 ease=inout
 move h1 10.6s..11.8s to=0,-80 ease=inout
 move h1 11.8s..12.6s to=50,-14 ease=inout
 fade c1,c2,c3,h1 13.2s..13.7s 0

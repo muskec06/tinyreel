@@ -1,58 +1,40 @@
-reel 640x360 auto bg=#0b1222 poster=16 sub=words
-# DNS lookup: the root points to .org, .org points to Wikimedia's name servers, and the resolver caches the answer.
-text title 320,34 "How a name finds its address" size=22 weight=700 fill=#e8eef7 anchor=middle
+# DNS lookup: a name like wikipedia.org becomes a number address by asking the root, the .org servers and the site's own name server; the answer is cached for next time.
+reel 640x360 27s bg=#0b1222 poster=16 sub=words
+text title 320,34 "How a name finds its address" size=22 weight=700 fill=#e8eef7
 rect browser 30,72 170x86 r=8 fill=#16233a stroke=#4ea3ff width=2
-text bl 115,96 "browser" size=13 fill=#9fb3c8 anchor=middle
+text bl 115,96 "browser" size=13 fill=#9fb3c8
+text url 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7
 rect cache 30,200 170x70 r=8 fill=#16233a stroke=#9fb3c8 width=2 dash=5,4
-text cl 115,222 "cache" size=13 fill=#9fb3c8 anchor=middle
+text cl 115,222 "cache" size=13 fill=#9fb3c8
+text cip 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 op=0
 rect res 250,150 120x50 r=8 fill=#1d2b44 stroke=#ffd166 width=2
-text rl 310,180 "resolver" size=15 weight=700 fill=#ffd166 anchor=middle
+text rl 310,180 "resolver" size=15 weight=700 fill=#ffd166
+text ans 310,232 "ask the root" size=14 fill=#ffd166 op=0
 rect root 470,60 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
-text rootl 540,88 "root" size=15 fill=#e8eef7 anchor=middle
-rect org 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
-text orgl 540,178 ".org servers" size=15 fill=#e8eef7 anchor=middle
+text rootl 540,88 "root" size=15 fill=#e8eef7
+rect com 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
+text coml 540,178 ".org servers" size=15 fill=#e8eef7
 rect ns 470,240 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
-text nsl 540,268 "ns0.wikimedia.org" size=13 fill=#e8eef7 anchor=middle
-part 10s root-referral
-text url1 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7 anchor=middle
-text askroot 310,232 "ask the root" size=14 fill=#ffd166 anchor=middle
-circle msg1 310,175 7 fill=#fff6d5
-type url1 0.5s..2s cursor
-fade msg1 4.5s..4.7s
-move msg1 4.5s..5.5s from=-110,-60 to=0,0 ease=inout
-fade askroot 5.5s..5.8s
-move msg1 6.2s..7.2s from=0,0 to=160,-92 ease=inout
-move msg1 8.2s..9.2s from=160,-92 to=0,0 ease=inout
-say 0.5s "When you type Wikipedia dot org, your browser needs an IP address."
-say +0.3s "A resolver asks a root server, which points it to the dot org servers."
-part 10s authoritative-answer
-text url2 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7 anchor=middle
-text askorg 310,232 "ask .org" size=14 fill=#ffd166 anchor=middle
-text askns 310,232 "ask ns0.wikimedia.org" size=14 fill=#ffd166 anchor=middle
-text answer 310,232 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 anchor=middle
-text cip2 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 anchor=middle
-circle msg2 310,175 7 fill=#fff6d5
-move msg2 0.5s..1.5s from=0,0 to=160,-2 ease=inout
-move msg2 2.3s..3.3s from=160,-2 to=0,0 ease=inout
-hide askorg 3.3s
-fade askns 3.3s..3.6s
-move msg2 3.8s..4.8s from=0,0 to=160,88 ease=inout
-move msg2 5.6s..6.6s from=160,88 to=0,0 ease=inout
-hide askns 6.6s
-fade answer 6.6s..6.9s
-move msg2 7.3s..8.4s from=0,0 to=-110,-60 ease=inout
-fade msg2 8.4s..8.7s 0
-fade cip2 8.7s..9.1s
-say 0.4s "Dot org points to Wikimedia's name servers. One of them returns an IP address."
-say +0.3s "The resolver sends it back to the browser and saves it in its cache."
-part 7s cached-answer
-text url3 115,130 "wikipedia.org" size=17 weight=700 fill=#e8eef7 anchor=middle
-text cip3 115,252 "208.80.154.224" size=15 weight=700 fill=#7ee0a1 anchor=middle
-text hit 310,232 "cache hit" size=14 weight=700 fill=#7ee0a1 anchor=middle
-circle msg3 115,234 7 fill=#fff6d5
-fade hit 1.2s..1.5s
-pulse cip3 1.2s..3.2s period=1 min=0.4
-fade msg3 1.6s..1.9s
-move msg3 1.9s..3s from=0,0 to=0,-76 ease=inout
-fade msg3 3s..3.3s 0
-say 0.5s "If the cached answer is still fresh, the resolver can reuse it without asking those servers again."
+text nsl 540,268 "ns0.wikimedia.org" size=14 fill=#e8eef7
+circle msg 310,175 7 fill=#fff6d5 op=0
+fade title 0s..0.5s
+type url 1s..2.4s cursor
+fade msg 5.8s..6s
+move msg 6s..7s from=-110,-60 ease=inout
+move msg 7.4s..8.4s to=160,-92 ease=inout
+move msg 8.6s..9.6s to=-160,92 ease=inout
+fade ans 9.6s..9.9s
+words ans 14s,16.5s "ask .org,ask ns0.wikimedia.org,208.80.154.224"
+move msg 11.8s..12.8s to=160,-2 ease=inout
+move msg 13s..14s to=-160,2 ease=inout
+move msg 14.3s..15.3s to=160,88 ease=inout
+move msg 15.5s..16.5s to=-160,-88 ease=inout
+move msg 18s..19.2s to=-110,-60 ease=inout
+fade cip 19.4s..19.8s
+fade msg 19.2s..19.5s 0
+pulse cache 22.5s..24.5s period=1 min=0.4
+say 0.5s "When you type a name like Wikipedia dot org, your computer first needs its number."
+say +0.3s "It asks a resolver, which starts at the root servers: they say, ask dot org."
+say +0.3s "The dot org servers point to the site's own name server, and that one gives the number."
+say +0.3s "The number comes back to your browser, and is kept in a cache."
+say +0.3s "Next time, the answer comes straight from the cache, with no trip at all."

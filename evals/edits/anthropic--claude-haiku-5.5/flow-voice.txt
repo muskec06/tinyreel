@@ -1,6 +1,6 @@
 ```reel
 # Icons: a request travels from a phone to the database and back, in 40 lines.
-reel 640x360 11s bg=#0e1726 poster=4.4
+reel 640x360 8s bg=#0e1726 poster=4.4
 
 text title 320,44 "One request, end to end" size=20 weight=600 fill=#e8eef7
 rect lane 40,96 560x120 r=14 fill=#14213a
@@ -32,5 +32,5 @@ sfx 3.9s click
 sfx 5.9s success
 say 0.4s "A tap sends a request through the cloud to the server."
 say 4.3s "The database answers, and the screen updates."
-say 7.3s "All in under a tenth of a second."
+say +0.3s "All in under a tenth of a second."
 ```

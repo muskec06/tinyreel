@@ -5,3 +5,7 @@
 - Next step will use: the 175/02 gate (report, 0.176.0, plan phase 176).
 - Decision: GPT's rebuilt scene (new id demand2) stays a miss, as for the earlier rebuilt answers.
 - Left: none.
+
+### phase-175/02-phase175-gate — done (a041442)
+- What exists: report docs/reports/2026-12-19-phase-175.md, 0.176.0, phase-176 step files (the guide's parts line and edits; gate).
+- Next step will use: ai/SYSTEM_PROMPT.md, tools/edit-eval.mjs, tools/eval.mjs --live (v21), the token check. Left: none.

@@ -1,6 +1,7 @@
-reel 640x360 auto bg=#0b1222 poster=12 sub=words
-part 31.5s orbits
-# One Earth year is 10 s. Planet periods are proportional to 88, 225, 365, and 687 days.
+```reel
+# Orbits: the four inner planets round the Sun at their real period ratios (88, 225, 365 and 687 days; one Earth year is 10 s), the Moon round the Earth.
+reel 640x360 25.5s bg=#0b1222 poster=12 sub=words
+
 text title 320,34 "Orbits" size=22 weight=700 fill=#e8eef7
 path om "M230 172 A30 30 0 1 0 170 172 A30 30 0 1 0 230 172" stroke=#2b3a55 width=1.5 fill=none
 path ov "M252 172 A52 52 0 1 0 148 172 A52 52 0 1 0 252 172" stroke=#2b3a55 width=1.5 fill=none
@@ -25,12 +26,12 @@ text nma 425,180 "Mars: 687 days" size=15 fill=#c8d1de anchor=start
 text yr 410,232 "0.0 Earth years" size=18 weight=700 fill=#4ea3ff anchor=start
 
 fade title 0s..0.5s
-follow mercury 1s..3.411s path=om repeat=13 ease=linear
-follow venus 1s..7.164s path=ov repeat=5 ease=linear
-follow earth 1s..11s path=oe repeat=3 ease=linear
-follow moon 1s..1.75s path=om2 repeat=41 ease=linear
-follow mars 1s..19.822s path=oa repeat=2 ease=linear
-count yr 1s..31s 0.0..3.0 ease=linear
+follow mercury 1s..3.41s path=om repeat=13
+follow venus 1s..7.16s path=ov repeat=5
+follow earth 1s..11s path=oe repeat=3
+follow moon 1s..1.75s path=om2 repeat=41
+follow mars 1s..19.82s path=oa repeat=2
+count yr 1s..25s 0.0..2.4
 fade kme,nme 5.5s..6s
 fade kve,nve,kea,nea 10s..10.5s
 fade kma,nma 16s..16.5s
@@ -41,3 +42,4 @@ say +0.3s "Mercury, closest in, goes round in just eighty eight days."
 say +0.3s "Venus takes seven months, Earth one year, while the Moon circles Earth thirteen times."
 say +0.3s "Mars, further out, needs almost two Earth years."
 say +0.3s "The closer a planet is, the harder the Sun pulls, and the faster it has to move."
+```

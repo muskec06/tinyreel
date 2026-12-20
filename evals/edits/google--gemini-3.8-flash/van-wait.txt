@@ -1,6 +1,6 @@
 ```reel
 # The delivery route: a van leaves the depot, follows the road round its corners and stops to drop a parcel at each house.
-reel 640x360 20.5s bg=#0e1a2e poster=12 sub=words
+reel 640x360 19.5s bg=#0e1a2e poster=12 sub=words
 
 text title 320,34 "The delivery route" size=22 weight=700 fill=#e8eef7
 text stage 320,62 "depot" size=17 weight=600 fill=#82aaff

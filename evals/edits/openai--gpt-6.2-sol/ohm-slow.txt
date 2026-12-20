@@ -1,5 +1,6 @@
-reel 640x360 9s bg=#0b1220 poster=6.5
+```reel
 # Explainer: a circuit draws itself, current starts to flow, the formula lands.
+reel 640x360 9s bg=#0b1220 poster=6.5
 
 text title 320,44 "Ohm's law" size=26 weight=600 fill=#e6edf7
 path loop  "M150 110 H490 V250 H150 Z" stroke=#5b6b88 width=4 join=round fill=none
@@ -39,3 +40,4 @@ scale law   5.8s..6.4s 0.6..1 ease=back
 say 0.4s "A battery pushes. A resistor resists."
 say 3.6s "The current that flows is the voltage divided by the resistance."
 sfx 5.8s pop
+```

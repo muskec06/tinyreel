@@ -4,7 +4,7 @@ reel 640x360 25s bg=#0b1222 poster=16 sub=words
 
 text title 320,34 "The lever" size=22 weight=700 fill=#e8eef7
 poly pivot "203,262 237,262 220,232" fill=#9fb3c8
-rect beam 25,224 390x8 r=2 fill=#c8a46e
+rect beam 70,224 300x8 r=2 fill=#c8a46e
 rect hw 140,184 40x40 r=4 fill=#ff8a5b in=beam
 text hl 160,210 "2 kg" size=13 weight=700 fill=#0b1222 in=hw
 rect lw 265,198 30x26 r=4 fill=#4ea3ff in=beam

@@ -1,41 +1,35 @@
-# When demand falls, the demand curve shifts left and the equilibrium price drops.
-reel 640x360 auto bg=#0b1222 poster=23 sub=words
-text title 320,30 "Supply and demand" size=22 weight=700 fill=#e8eef7 anchor=middle
+# Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand falls, the line moves left and the price drops.
+reel 640x360 26s bg=#0b1222 poster=23 sub=words
+text title 320,30 "Supply and demand" size=22 weight=700 fill=#e8eef7
 line yaxis 90,270 90,56 stroke=#9fb3c8 width=2
 line xaxis 90,270 560,270 stroke=#9fb3c8 width=2
 text ylab 96,52 "price" size=13 fill=#9fb3c8 anchor=start
 text xlab 556,290 "quantity" size=13 fill=#9fb3c8 anchor=end
-fade title 0s..0.5s
-part 14.5s curves
-path demand "M170 105 L470 255" stroke=#4ea3ff width=4 fill=none
+path demand "M130 85 L470 255" stroke=#4ea3ff width=4 fill=none
 text dlab 478,250 "demand" size=13 fill=#4ea3ff anchor=start
 path supply "M130 255 L470 85" stroke=#ff8a5b width=4 fill=none
 text slab 478,90 "supply" size=13 fill=#ff8a5b anchor=start
+line h1 90,170 300,170 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+line v1 300,170 300,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+circle meet 300,170 8 fill=#ffd166 op=0
+text p1 82,175 "$5" size=15 weight=700 fill=#ffd166 anchor=end op=0
+line h2 90,190 260,190 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+line v2 260,190 260,270 stroke=#e8eef7 width=1.5 dash=4,5 op=0
+text p2 82,195 "$4" size=15 weight=700 fill=#ffd166 anchor=end op=0
+fade title 0s..0.5s
 draw demand 4.6s..6.1s
 fade dlab 5.8s..6.2s
-draw supply 9.9s..11.4s
-fade slab 11.1s..11.5s
-say 0.5s "Market prices depend on what buyers want and sellers offer."
-say 4.7s "The demand line falls: the higher the price, the less people buy."
-say 9.9s "The supply line rises: a higher price brings more to sell."
-part 11.5s lower-demand
-path demand2 "M170 105 L470 255" stroke=#4ea3ff width=4 fill=none
-text dlab2 478,250 "demand" size=13 fill=#4ea3ff anchor=start
-path supply2 "M130 255 L470 85" stroke=#ff8a5b width=4 fill=none
-text slab2 478,90 "supply" size=13 fill=#ff8a5b anchor=start
-line h1 90,170 300,170 stroke=#e8eef7 width=1.5 dash=4,5
-line v1 300,170 300,270 stroke=#e8eef7 width=1.5 dash=4,5
-text p1 82,175 "$5" size=15 weight=700 fill=#ffd166 anchor=end
-line h2 90,190 260,190 stroke=#e8eef7 width=1.5 dash=4,5
-line v2 260,190 260,270 stroke=#e8eef7 width=1.5 dash=4,5
-text p2 82,195 "$4" size=15 weight=700 fill=#ffd166 anchor=end
-circle meet 300,170 8 fill=#ffd166
-fade meet 0.2s..0.6s
-fade h1,v1,p1 0.7s..1.2s
-fade h1,v1,p1 4.9s..5.3s 0.25
-move demand2 5.1s..6.6s to=-80,0 ease=inout
-move dlab2 5.1s..6.6s to=-80,0 ease=inout
-move meet 5.1s..6.6s to=-40,20 ease=inout
-fade h2,v2,p2 6.6s..7.1s
-say 0.2s "Where the lines cross, the price settles at five dollars."
-say 4.7s "Now demand falls. The line shifts left, and the price drops to four dollars."
+draw supply 10s..11.5s
+fade slab 11.2s..11.6s
+fade meet 14.7s..15.1s
+fade h1,v1,p1 15.2s..15.7s
+fade h1,v1,p1 19.4s..19.8s 0.25
+move demand 19.6s..21.1s to=-80,0 ease=inout
+move dlab 19.6s..21.1s to=-80,0 ease=inout
+move meet 19.6s..21.1s to=-40,20 ease=inout
+fade h2,v2,p2 21.1s..21.6s
+say 0.5s "A price settles where what people want meets what sellers offer."
+say +0.3s "The demand line falls: the higher the price, the less people buy."
+say +0.3s "The supply line rises: a higher price brings more to sell."
+say +0.3s "Where they cross, the market settles, here at five dollars."
+say +0.3s "Now fewer people want it: demand moves left, and the price drops to four dollars."

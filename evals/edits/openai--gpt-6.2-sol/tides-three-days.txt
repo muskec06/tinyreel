@@ -1,97 +1,33 @@
-reel 640x360 auto bg=#0b1222 poster=24 sub=words
-text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7 anchor=middle
-path orbit "M393.1 226.8 A177 177 0 0 0 355.6 76.2" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+reel 640x360 29s bg=#0b1222 poster=19 sub=words
+# Tides: seen from above the North Pole, the Moon stretches the ocean into two bulges; the Earth turns through both every day, so a harbour has two high and two low tides.
 
-part 13.5s pull
-ellipse ocean0 220,190 74,52 fill=#1f5fa8
-circle earth0 220,190 44 fill=#2f7d5a
-circle cap0 220,190 12 fill=#e8eef7 op=0.8
-circle harbour0 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5
-circle moon0 397,190 13 fill=#c8d1de
+text title 320,34 "Two tides a day" size=22 weight=700 fill=#e8eef7
+path orbit "M393.1 226.8 A177 177 0 0 0 355.6 76.2" stroke=#2b3a55 width=1.5 fill=none dash=4,6
+path route "M397 190 A177 177 0 0 0 357.6 78.6" stroke=none fill=none
+ellipse ocean 220,190 74,52 fill=#1f5fa8
+circle earth 220,190 44 fill=#2f7d5a
+circle cap 220,190 12 fill=#e8eef7 op=0.8 in=earth
+circle harbour 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth
+circle moon 397,190 13 fill=#c8d1de
 icon a1 312,140 arrow-right size=40 stroke=#ffd166
 icon a2 220,140 arrow-right size=26 stroke=#ffd166
 icon a3 140,140 arrow-right size=14 stroke=#ffd166
-text pullLabel 220,108 "The Moon's pull: stronger near, weaker far" size=14 fill=#ffd166 anchor=middle
-fade a1,a2,a3,pullLabel 5.9s..6.3s
-say 0.5s "The sea rises and falls twice a day here, and the Moon is the reason."
-say 6.1s "It pulls hardest on the side of Earth that faces it, and least on the far side."
+text pull 220,108 "the Moon's pull: strong near, weak far" size=14 fill=#ffd166
+circle hk 452,246 5 fill=#ffd166
+text tide 466,251 "harbour: high tide" size=16 fill=#e8eef7 anchor=start
 
-part 7.5s bulges
-ellipse oceanB 220,190 74,52 fill=#1f5fa8
-circle earthB 220,190 44 fill=#2f7d5a
-circle capB 220,190 12 fill=#e8eef7 op=0.8
-circle harbourB 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5
-circle moonB 397,190 13 fill=#c8d1de
-text bulgesLabel 220,108 "Two tidal bulges" size=16 fill=#8dccff anchor=middle
-fade bulgesLabel 0s..0.4s
-pulse oceanB 0.4s..2.4s period=1 min=0.6
-say 0.4s "So the ocean stretches into two bulges, one toward the Moon and one away from it."
+fade title 0s..0.5s
+fade a1,a2,a3,pull 4.6s..5.1s
+hide a1,a2,a3,pull 10s
+pulse ocean 10.2s..12.2s period=1 min=0.6
+spin earth 15.5s..19.5s -360 repeat=3
+fade hk,tide 15.6s..16.1s
+words tide 16.54s,17.57s,18.61s,19.65s,20.69s,21.72s,22.76s,23.80s,24.84s,25.87s,26.91s "harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide,harbour: high tide,harbour: low tide"
+follow moon 15.5s..27.5s path=route
+spin ocean 15.5s..27.5s -39 origin=220,190
 
-part 6.25s day-one
-path route1 "M397 190 A177 177 0 0 0 392.5 150.2" stroke=none fill=none
-ellipse ocean1 220,190 74,52 fill=#1f5fa8
-circle earth1 220,190 44 fill=#2f7d5a
-circle cap1 220,190 12 fill=#e8eef7 op=0.8 in=earth1
-circle harbour1 264,190 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth1
-circle moon1 397,190 13 fill=#c8d1de
-text day1 452,222 "DAY 1 OF 3" size=14 weight=700 fill=#8dccff anchor=start
-circle key1 452,246 5 fill=#ffd166
-text high1 466,251 "Harbour: high tide" size=16 fill=#e8eef7 anchor=start
-text low1 466,251 "Harbour: low tide" size=16 fill=#e8eef7 anchor=start
-spin earth1 0s..6.25s -373 origin=220,190 ease=linear
-spin ocean1 0s..6.25s -13 origin=220,190 ease=linear
-follow moon1 0s..6.25s path=route1 ease=linear
-hide low1 0s
-hide high1 1.5625s
-show low1 1.5625s
-hide low1 3.125s
-show high1 3.125s
-hide high1 4.6875s
-show low1 4.6875s
-say 0.3s "As Earth turns, the harbour passes through both bulges: two high tides and two low tides."
-
-part 6.25s day-two
-path route2 "M392.5 150.2 A177 177 0 0 0 379.1 112.4" stroke=none fill=none
-path ocean2 "M292.1 173.4 A74 52 -13 0 0 147.9 206.6 A74 52 -13 0 0 292.1 173.4 Z" fill=#1f5fa8
-circle earth2 220,190 44 fill=#2f7d5a
-circle cap2 220,190 12 fill=#e8eef7 op=0.8 in=earth2
-circle harbour2 262.9,180.1 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth2
-circle moon2 392.5,150.2 13 fill=#c8d1de
-text day2 452,222 "DAY 2 OF 3" size=14 weight=700 fill=#8dccff anchor=start
-circle key2 452,246 5 fill=#ffd166
-text high2 466,251 "Harbour: high tide" size=16 fill=#e8eef7 anchor=start
-text low2 466,251 "Harbour: low tide" size=16 fill=#e8eef7 anchor=start
-spin earth2 0s..6.25s -373 origin=220,190 ease=linear
-spin ocean2 0s..6.25s -13 origin=220,190 ease=linear
-follow moon2 0s..6.25s path=route2 ease=linear
-hide low2 0s
-hide high2 1.5625s
-show low2 1.5625s
-hide low2 3.125s
-show high2 3.125s
-hide high2 4.6875s
-show low2 4.6875s
-say 0.3s "The Moon moves along its orbit, so Earth must turn a little farther to catch up."
-
-part 6.25s day-three
-path route3 "M379.1 112.4 A177 177 0 0 0 357.6 78.6" stroke=none fill=none
-path ocean3 "M286.5 157.6 A74 52 -26 0 0 153.5 222.4 A74 52 -26 0 0 286.5 157.6 Z" fill=#1f5fa8
-circle earth3 220,190 44 fill=#2f7d5a
-circle cap3 220,190 12 fill=#e8eef7 op=0.8 in=earth3
-circle harbour3 259.5,170.7 5 fill=#ffd166 stroke=#0b1222 width=1.5 in=earth3
-circle moon3 379.1,112.4 13 fill=#c8d1de
-text day3 452,222 "DAY 3 OF 3" size=14 weight=700 fill=#8dccff anchor=start
-circle key3 452,246 5 fill=#ffd166
-text high3 466,251 "Harbour: high tide" size=16 fill=#e8eef7 anchor=start
-text low3 466,251 "Harbour: low tide" size=16 fill=#e8eef7 anchor=start
-spin earth3 0s..6.25s -373 origin=220,190 ease=linear
-spin ocean3 0s..6.25s -13 origin=220,190 ease=linear
-follow moon3 0s..6.25s path=route3 ease=linear
-hide low3 0s
-hide high3 1.5625s
-show low3 1.5625s
-hide low3 3.125s
-show high3 3.125s
-hide high3 4.6875s
-show low3 4.6875s
-say 0.3s "The pattern repeats, but high tides come almost an hour later than the day before."
+say 0.5s "The sea rises and falls twice a day, and the Moon is the reason."
+say +0.3s "It pulls hardest on the side of the Earth that faces it, and least on the far side."
+say +0.3s "So the ocean stretches into two bulges, one toward the Moon and one away from it."
+say +0.3s "As the Earth turns, a harbour passes through both: two high tides and two low tides every day."
+say +0.3s "The Moon moves on a little, so each high tide comes almost an hour later than the day before."

@@ -1,5 +1,5 @@
 ```reel
-# Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand shrinks, the line moves left and the price drops.
+# Supply and demand: the price settles where the falling demand line meets the rising supply line; when demand falls, the line moves left and the price drops.
 reel 640x360 26s bg=#0b1222 poster=23 sub=words
 text title 320,30 "Supply and demand" size=22 weight=700 fill=#e8eef7
 line yaxis 90,270 90,56 stroke=#9fb3c8 width=2

@@ -56,7 +56,7 @@ scale w10 15.3s..19.8s 0.01..1 ease=linear
 fade w10 18.3s..19.8s 0
 fade hi 9s..9.5s
 fade lo 14.5s..15s
-notes 4s B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4 0.4 wave=tri vol=0.12
+notes 4s B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4,B4,G4 0.4 wave=tri vol=0.12
 notes 12.2s G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4,G#4,E4 0.4 wave=tri vol=0.12
 say 0.5s "Listen to a siren as it drives past you."
 say +0.3s "Each ring is one wave of sound, sent out from where the car was at that moment."

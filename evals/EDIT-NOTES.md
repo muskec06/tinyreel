@@ -52,3 +52,8 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 ## Photosynthesis and supply-demand (phase-175/01)
 - Two cases, bases frozen, four models, one pass, $0.06. 7 of 8 landed: leaf-third-co2 4/4 (median 5 lines changed), market-demand-falls 3/4. All answers: 106 of 120.
 - market-demand-falls: GPT-6.2 Sol rebuilt the scene in parts with a new line `demand2` moved left; right, but not an edit, so the check misses it (as before).
+
+## The edit asks to keep the form (phase-177/01)
+- The edit message (and the MCP build tool) now ends: "Change only what is asked: keep the reel line, parts and ids." All 120 answers were asked again; the earlier ones, with their frame-judge files, are in evals/trials/phase-177/before.
+- GPT-6.2 Sol: 24 → 28 landed, part-less scenes split into parts 11 → 0. Haiku 26 → 27, Gemini 30 → 29, Qwen 26 → 25. All: 106 → 109 of 120; median lines out 3 → 2.
+- The system prompt for new scenes is unchanged (D-140), so the short set needs no rerun.

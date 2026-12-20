@@ -1,48 +1,34 @@
-reel 640x360 auto bg=#0b1222 poster=16 sub=words
-text title 320,38 "The lever" size=24 weight=700 anchor=middle fill=#e8eef7
+reel 640x360 25s bg=#0b1222 poster=16 sub=words
+# The lever: weight times distance decides the balance. 2 kg at 1 m tips a seesaw against 1 kg at 1 m; at 3 m the 1 kg tips it the other way. A crowbar uses the same rule.
 
-part 8s equal-distance
-poly pivot "302,264 338,264 320,234" fill=#9fb3c8
-rect beam 130,226 380x8 r=2 fill=#c8a46e
-rect hw 250,186 40x40 r=4 fill=#ff8a5b in=beam
-text hl 270,212 "2 kg" size=13 weight=700 anchor=middle fill=#0b1222 in=hw
-rect lw 355,200 30x26 r=4 fill=#4ea3ff in=beam
-text ll 370,218 "1 kg" size=11 weight=700 anchor=middle fill=#0b1222 in=lw
-text eq1 205,116 "2 kg × 1 m = 2 kg·m" size=16 anchor=middle fill=#ff8a5b
-text eq2 435,116 "1 kg × 1 m = 1 kg·m" size=16 anchor=middle fill=#4ea3ff
+text title 320,34 "The lever" size=22 weight=700 fill=#e8eef7
+poly pivot "203,262 237,262 220,232" fill=#9fb3c8
+rect beam 70,224 300x8 r=2 fill=#c8a46e
+rect hw 140,184 40x40 r=4 fill=#ff8a5b in=beam
+text hl 160,210 "2 kg" size=13 weight=700 fill=#0b1222 in=hw
+rect lw 265,198 30x26 r=4 fill=#4ea3ff in=beam
+text ll 280,216 "1 kg" size=11 weight=700 fill=#0b1222 in=lw
+text eq1 150,100 "2 kg × 1 m = 2" size=15 fill=#ff8a5b op=0
+text eq2 290,100 "1 kg × 1 m = 1" size=15 fill=#4ea3ff op=0
+
+poly fulcrum "516,282 544,282 530,262" fill=#9fb3c8
+ellipse rock 585,236 34,24 fill=#6b7280
+line bar 430,200 600,266 stroke=#c8d1de width=5 cap=round
+icon push 424,166 arrow-down size=30 stroke=#ffd166 op=0
+
 fade title 0s..0.5s
-spin beam 2.2s..3.2s -10 origin=320,230 ease=inout
-fade eq1,eq2 3.2s..3.7s
-say 0.5s "At equal distances, the heavier side tips down."
-say +0.3s "Two kilograms at one metre outweighs one kilogram at the same distance."
+spin beam 1.5s..2.5s -10 origin=220,228 ease=inout
+fade eq1,eq2 3.5s..4s
+move lw 9.6s..11.6s to=120,0 ease=inout
+spin beam 11.6s..13s 20 origin=220,228 ease=inout
+words eq2 11.5s..11.6s "1 kg × 1 m = 1,1 kg × 3 m = 3"
+fade push 19.2s..19.6s
+pulse eq1,eq2 14s..18s period=2 min=0.4
+spin bar 20.5s..22s -8 origin=530,262 ease=inout
+move rock 20.5s..22s to=0,-12 ease=inout
 
-part 10s longer-arm in=fade
-poly pivot3 "302,264 338,264 320,234" fill=#9fb3c8
-rect beam3 130,226 380x8 r=2 fill=#c8a46e
-rect hw3 250,186 40x40 r=4 fill=#ff8a5b in=beam3
-text hl3 270,212 "2 kg" size=13 weight=700 anchor=middle fill=#0b1222 in=hw3
-rect lw3 355,200 30x26 r=4 fill=#4ea3ff in=beam3
-text ll3 370,218 "1 kg" size=11 weight=700 anchor=middle fill=#0b1222 in=lw3
-text left3 205,116 "2 kg × 1 m = 2 kg·m" size=16 anchor=middle fill=#ff8a5b
-text right1 435,116 "1 kg × 1 m = 1 kg·m" size=16 anchor=middle fill=#4ea3ff
-text right3 435,116 "1 kg × 3 m = 3 kg·m" size=16 anchor=middle fill=#4ea3ff
-text result 320,300 "The lighter side tips down." size=19 weight=700 anchor=middle fill=#e8eef7
-move lw3 0.8s..3s to=100,0 ease=inout
-hide right1 3s
-fade right3 3s..3.4s
-spin beam3 3s..4.2s 10 origin=320,230 ease=inout
-fade result 4.2s..4.7s
-say 0.5s "Now slide the one-kilogram weight out to three metres."
-say +0.3s "Weight times distance is greater on the right: three beats two, so the seesaw tips the other way."
-
-part 7s crowbar in=fade
-poly fulcrum "363,279 397,279 380,256" fill=#9fb3c8
-ellipse rock 460,235 34,24 fill=#6b7280
-line bar 158,198 460,258 stroke=#c8d1de width=5 cap=round
-line push 158,143 158,183 stroke=#ffd166 width=4 cap=round
-poly arrow "149,175 167,175 158,187" fill=#ffd166
-text label 158,126 "Small push" size=17 weight=700 anchor=middle fill=#ffd166
-fade push,arrow,label 0.9s..1.3s
-spin bar 3s..4.5s -8 origin=380,242 ease=inout
-move rock 3s..4.5s to=0,-11 ease=inout
-say 0.5s "A crowbar uses the same rule: a small push far from the pivot can lift a heavy rock."
+say 0.5s "A seesaw tips toward the heavier side."
+say +0.3s "Here two kilograms sit one metre from the pivot, and one kilogram one metre on the other side."
+say +0.3s "At three metres, the lighter weight tips the seesaw the other way."
+say +0.3s "What counts is weight times distance: one times three beats two times one."
+say +0.3s "A crowbar uses the same rule: a small push far from the pivot lifts a heavy rock."

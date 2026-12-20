@@ -1,5 +1,5 @@
-reel 640x360 7.4s bg=#0e1726 poster=4.2
 # Product demo: a tap, a ripple, a toast. Click sound and narration included.
+reel 640x360 7.4s bg=#0e1726 poster=4.2 sub=dark
 
 rect phone  250,20 140x300 r=22 fill=#11151c
 rect screen 258,34 124x272 r=14 fill=#ffffff
@@ -16,9 +16,9 @@ circle ripple 320,267 22 fill=#2b6cff op=0.35
 circle finger 420,330 14 fill=#11151c op=0.25
 rect toast  264,190 112x40 r=10 fill=#11151c
 text toastl 320,215 "All 12 sensors OK" size=11 fill=#ffffff
-text cap1   120,120 "1. Open the app" size=15 weight=600 fill=#f1f4f9
-text cap2   520,180 "2. One tap" size=15 weight=600 fill=#f1f4f9
-text cap3   520,226 "3. Instant answer" size=15 weight=600 fill=#f1f4f9
+text cap1   120,120 "1. Open the app" size=15 weight=600 fill=#eef1f6
+text cap2   520,180 "2. One tap" size=15 weight=600 fill=#eef1f6
+text cap3   520,226 "3. Instant answer" size=15 weight=600 fill=#eef1f6
 
 fade  phone  0s..0.6s
 move  phone  0s..0.8s from=0,30

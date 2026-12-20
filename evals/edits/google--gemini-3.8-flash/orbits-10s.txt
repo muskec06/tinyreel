@@ -26,11 +26,11 @@ text nma 425,180 "Mars: 687 days" size=15 fill=#c8d1de anchor=start
 text yr 410,232 "0.0 Earth years" size=18 weight=700 fill=#4ea3ff anchor=start
 
 fade title 0s..0.5s
-follow mercury 1s..3.41s path=om repeat=11
-follow venus 1s..7.16s path=ov repeat=4
-follow earth 1s..11s path=oe repeat=2
-follow moon 1s..1.75s path=om2 repeat=33
-follow mars 1s..19.82s path=oa repeat=1
+follow mercury 1s..3.41s path=om repeat=13
+follow venus 1s..7.16s path=ov repeat=5
+follow earth 1s..11s path=oe repeat=3
+follow moon 1s..1.75s path=om2 repeat=41
+follow mars 1s..19.82s path=oa repeat=2
 count yr 1s..25s 0.0..2.4
 fade kme,nme 5.5s..6s
 fade kve,nve,kea,nea 10s..10.5s

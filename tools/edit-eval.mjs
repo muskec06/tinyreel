@@ -25,9 +25,9 @@ const BASE = join(ROOT, 'evals/edits'), PAIRS = join(ROOT, 'evals/edits-pairs');
 
 export const loadCases = () => readFileSync(join(ROOT, 'evals/edits.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
 
-export const userMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nReply with the whole edited scene in one \`\`\`reel block.\n`;
+export const userMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nReply with the whole edited scene in one \`\`\`reel block. Change only what is asked: keep the reel line, parts and ids.\n`;
 
-export const pairsMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nDo not reply with the whole scene. Reply with the change as a JSON list of replacements in one \`\`\`json block: [{"old": "…", "new": "…"}]. Each old is text copied exactly from the scene (a line, or part of one) that occurs there once; new is what takes its place (new lines included, joined with \\n). They are applied in order.`;
+export const pairsMessage = (c) => `Here is a tinyreel scene:\n\n\`\`\`reel\n${readFileSync(join(ROOT, c.file), 'utf8').trimEnd()}\n\`\`\`\n\nChange: ${c.request}\nDo not reply with the whole scene. Reply with the change as a JSON list of replacements in one \`\`\`json block: [{"old": "…", "new": "…"}]. Each old is text copied exactly from the scene (a line, or part of one) that occurs there once; new is what takes its place (new lines included, joined with \\n). They are applied in order. Change only what is asked: keep the reel line, parts and ids.`;
 
 /** A pairs answer applied to the case's scene: { src } or { src: '', why }. */
 export function applyAnswer(c, text) {

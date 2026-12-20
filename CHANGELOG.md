@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edits keep the form: the edit eval message and the MCP build tool ask to change only what is asked (reel line, parts, ids kept). Edit eval rerun: 109 of 120 land (was 106), GPT-6.2 Sol 28 of 30 with no part splits (D-141).
 
 ## 0.177.0 — 2026-12-19 (Edits keep the form)
 - `tools/edit-eval.mjs --dir <folder>`: a trial run answers into its own folder and is summed up there. Tried and not kept: an edit rule in the guide (D-140, evals/trials/phase-176); the recorded spend counts trial runs.

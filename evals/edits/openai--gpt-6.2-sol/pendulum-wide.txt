@@ -1,6 +1,5 @@
-reel 640x360 auto bg=#0e1a2e poster=13.6 sub=words audio=music
 # The pendulum clock: a pendulum swings in equal times, each swing lets the escape wheel turn one tooth with a tick, gears pass it on to the hands.
-part 21s pendulum-clock
+reel 640x360 21s bg=#0e1a2e poster=13.6 sub=words audio=music
 
 text title 320,34 "The pendulum clock" size=22 weight=700 fill=#e8eef7
 text stage 320,62 "pendulum" size=17 weight=600 fill=#82aaff

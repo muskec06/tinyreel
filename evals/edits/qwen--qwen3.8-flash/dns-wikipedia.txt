@@ -16,7 +16,7 @@ text rootl 540,88 "root" size=15 fill=#e8eef7
 rect com 470,150 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
 text coml 540,178 ".org servers" size=15 fill=#e8eef7
 rect ns 470,240 140x46 r=8 fill=#16233a stroke=#c8a46e width=2
-text nsl 540,268 "ns0.wikimedia.org" size=14 fill=#e8eef7
+text nsl 540,268 "ns1.wikipedia.org" size=14 fill=#e8eef7
 circle msg 310,175 7 fill=#fff6d5 op=0
 fade title 0s..0.5s
 type url 1s..2.4s cursor
@@ -25,7 +25,7 @@ move msg 6s..7s from=-110,-60 ease=inout
 move msg 7.4s..8.4s to=160,-92 ease=inout
 move msg 8.6s..9.6s to=-160,92 ease=inout
 fade ans 9.6s..9.9s
-words ans 14s,16.5s "ask .org,ask ns0.wikimedia.org,208.80.154.224"
+words ans 14s,16.5s "ask .org,ask ns1.wikipedia.org,208.80.154.224"
 move msg 11.8s..12.8s to=160,-2 ease=inout
 move msg 13s..14s to=-160,2 ease=inout
 move msg 14.3s..15.3s to=160,88 ease=inout

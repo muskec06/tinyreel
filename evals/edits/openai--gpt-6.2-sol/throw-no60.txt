@@ -1,17 +1,14 @@
-reel 640x360 15s bg=#0e1a2e poster=14.8 sub=words
-# Same launch speed: the 45° throw lands farther than the 30° throw.
+reel 640x360 19.5s bg=#0e1a2e poster=18.6 sub=words
+# Throw and catch: the same throw at 30 and 45 degrees; real parabolas, so 45 goes furthest.
 
-text title 320,34 "Throw and catch" size=22 weight=700 fill=#e8eef7 anchor=middle
-text stage 320,62 "Parabola" size=17 weight=600 fill=#82aaff anchor=middle
-text stageG 320,62 "Gravity" size=17 weight=600 fill=#82aaff anchor=middle
-text stage30 320,62 "30°" size=17 weight=600 fill=#4ea3ff anchor=middle
-text stage45 320,62 "45°" size=17 weight=600 fill=#ffd166 anchor=middle
+text title 320,34 "Throw and catch" size=22 weight=700 fill=#e8eef7
+text stage 320,62 "parabola" size=17 weight=600 fill=#82aaff
 rect ground 0,298 640x4 fill=#33483c
 icon thrower 60,266 user size=52 stroke=#c8d1de
 path a30 "M90 290 Q280.5 180 471 290" stroke=#4ea3ff width=2 fill=none dash=5,6
 path a45 "M90 290 Q310 70 530 290" stroke=#ffd166 width=3 fill=none dash=5,6
-line m1 471,284 471,306 stroke=#4ea3ff width=2
-text l1 464,317 "30°" size=13 fill=#4ea3ff anchor=end
+line m1 471,284 471,306 stroke=#c8d1de width=2
+text l1 464,317 "30°" size=13 fill=#c8d1de anchor=end
 line m2 530,284 530,306 stroke=#ffd166 width=2
 text l2 552,280 "45°: furthest" size=13 fill=#ffd166 anchor=start
 icon g 290,190 arrow-down size=44 stroke=#9fd0ff
@@ -19,24 +16,20 @@ circle ball 90,290 8 fill=#ff8a5b
 poly arrow "100,287 114,287 114,282 124,290 114,298 114,293 100,293" fill=#ff8a5b in=ball
 
 fade title,stage 0s..0.5s
-move title,stage 0s..0.5s from=0,20
+words stage 4.8s,7.4s,15.6s "parabola,gravity,30°,45°"
 draw a30 1.5s..3.3s
 follow ball 1.5s..3.3s path=a30 turn
 sfx 1.5s whoosh vol=0.4
-hide stage 5.6s
-fade stageG,g 5.6s..6s
-hide stageG 8.7s
-hide g 8.7s
-fade stage30,m1,l1 8.7s..9.1s
-hide stage30 12.2s
-fade stage45 12.2s..12.6s
-draw a45 12.2s..14.2s
-follow ball 12.2s..14.2s path=a45 turn
-sfx 12.2s whoosh vol=0.4
-fade m2,l2 14.2s..14.5s
-sfx 14.2s success
+fade g 4.8s..5.2s
+hide g 7.2s
+fade m1,l1 7.8s..8.2s
+draw a45 15.6s..17.6s
+follow ball 15.6s..17.6s path=a45 turn
+sfx 15.6s whoosh vol=0.4
+fade m2,l2 17.6s..17.9s
+sfx 17.6s success
 
 say 0.5s "Throw a ball, and it flies in a curve called a parabola."
 say +0.3s "Gravity pulls it down the whole way."
 say +0.3s "Throw at thirty degrees, and it lands here."
-say +0.3s "Forty-five degrees goes furthest of all."
+say +0.3s "Forty five degrees goes furthest of all."
