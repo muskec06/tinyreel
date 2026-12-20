@@ -1,0 +1,49 @@
+# Half-life: sixteen unstable atoms; each half-life half of those left decay, and the curve halves with them.
+reel 640x360 30s bg=#0e1726 poster=15 sub=words
+
+text title 320,48 "Half-life" size=26 weight=700 fill=#e8eef7
+text left 176,100 "16 atoms" size=18 weight=700 anchor=end fill=#ffd166
+text lab 184,100 "left" size=16 anchor=start fill=#8fa3bf
+circle a1 90,134 14 fill=#ffd166
+circle a2 134,134 14 fill=#ffd166
+circle a3 178,134 14 fill=#ffd166
+circle a4 222,134 14 fill=#ffd166
+circle a5 90,178 14 fill=#ffd166
+circle a6 134,178 14 fill=#ffd166
+circle a7 178,178 14 fill=#ffd166
+circle a8 222,178 14 fill=#ffd166
+circle a9 90,222 14 fill=#ffd166
+circle a10 134,222 14 fill=#ffd166
+circle a11 178,222 14 fill=#ffd166
+circle a12 222,222 14 fill=#ffd166
+circle a13 90,266 14 fill=#ffd166
+circle a14 134,266 14 fill=#ffd166
+circle a15 178,266 14 fill=#ffd166
+circle a16 222,266 14 fill=#ffd166
+chart c 330,96 270x180 line 16,8,4,2,1 labels=0,1,2,3,4 fill=#3cff9a
+text hl 465,306 "half-lives" size=13 fill=#8fa3bf
+
+fade title 0s..0.5s
+fade a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16 0.3s..0.6s stagger=0.05
+fade left,lab 1.2s..1.6s
+words left 10s,14s,18s,22s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
+fade c,hl 6s..6.5s
+draw c-line 6.5s..22s ease=linear
+fade hl 22.2s..22.5s 0
+color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#34405a
+color a4,a7,a11,a14 14s..14.4s #ffd166>#34405a
+color a6,a12 18s..18.4s #ffd166>#34405a
+color a9 22s..22.4s #ffd166>#34405a
+color left 22s #ffd166>#3cff9a
+
+say 0.6s "Unstable atoms decay at random: no one can say which goes next."
+say +0.3s "But half of them always go in the same time: the half-life."
+say 10s "After one half-life, eight are left."
+say 14s "After two, four."
+say 18s "After three, two."
+say 22s "Then one."
+say 22.5s "Each half-life halves what is left, so the curve falls fast, then slowly, and never quite reaches zero."
+sfx 10s pop vol=0.4
+sfx 14s pop vol=0.4
+sfx 18s pop vol=0.4
+sfx 22s pop vol=0.4

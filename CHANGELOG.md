@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on half-life (decayed atoms red, half-lives of 4 s); 7 of 8 land, all 124 of 136.
 
 ## 0.181.0 — 2026-12-20 (Half-life)
 - New example `half-life` (30 s): sixteen atoms, half of those left decay each half-life (`color` on a list), `words` counts what is left, `draw` traces the halving curve on a line chart. 817 tokens, 9.6× fewer than SVG + CSS.

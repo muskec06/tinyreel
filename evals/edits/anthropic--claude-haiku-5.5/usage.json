@@ -192,6 +192,18 @@
    "completion": 2391,
    "cost": 0.001555,
    "finish": "stop"
+  },
+  "half-red": {
+   "prompt": 2904,
+   "completion": 1240,
+   "cost": 0.00091,
+   "finish": "stop"
+  },
+  "half-four-seconds": {
+   "prompt": 2919,
+   "completion": 2127,
+   "cost": 0.001355,
+   "finish": "stop"
   }
  }
 }

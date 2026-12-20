@@ -61,3 +61,7 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 ## Bubble sort (phase-179/01)
 - bubble-orange (every sorted bar orange, no green `color` left) and bubble-slow-swaps (all twelve swap moves 0.8 s): 8 of 8 landed, no warnings.
 - The slow-swaps edit touches 12 lines (median 24 changed); every model changed only the swap moves' end times and left compares, voices and counters alone.
+
+## Half-life (phase-181/01)
+- half-red (decayed atoms red, no grey left): 4 of 4, four lines each. half-four-seconds (half-lives at 10, 14, 18, 22 s): 3 of 4, 12–14 lines each, colours, `words` cues and voices moved together, no warnings.
+- Gemini 3.8 Flash's half-four-seconds answer stopped at the length limit (16,000 tokens) after five lines, a repeat loop: the only miss, not a wrong edit.

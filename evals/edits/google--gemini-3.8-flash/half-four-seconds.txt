@@ -1,0 +1,28 @@
+```reel
+# Half-life: sixteen unstable atoms; each half-life half of those left decay, and the curve halves with them.
+reel 640x360 30s bg=#0e1726 poster=15 sub=words
+
+text title 320,48 "Half-life" size=26 weight=700 fill=#e8eef7
+text left 176,100 "16 atoms" size=18 weight=700 anchor=end fill=#ffd166
+text lab 184,100 "left" size=16 anchor=start fill=#8fa3bf
+circle a1 90,134 14 fill=#ffd166
+circle a2 134,134 14 fill=#ffd166
+circle a3 178,134 14 fill=#ffd166
+circle a4 222,134 14 fill=#ffd166
+circle a5 90,178 14 fill=#ffd166
+circle a6 134,178 14 fill=#ffd166
+circle a7 178,178 14 fill=#ffd166
+circle a8 222,178 14 fill=#ffd166
+circle a9 90,222 14 fill=#ffd166
+circle a10 134,222 14 fill=#ffd166
+circle a11 178,222 14 fill=#ffd166
+circle a12 222,222 14 fill=#ffd166
+circle a13 90,266 14 fill=#ffd166
+circle a14 134,266 14 fill=#ffd166
+circle a15 178,266 14 fill=#ffd166
+circle a16 222,266 14 fill=#ffd166
+chart c 330,96 270x180 line 16,8,4,2,1 labels=0,1,2,3,4 fill=#3cff9a
+text hl 465,306 "half-lives" size=13 fill=#8fa3bf
+
+fade title 0s..0.5s
+fade a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16 0.

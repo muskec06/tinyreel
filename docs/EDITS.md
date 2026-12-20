@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 117 of 124 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 124 of 132 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -1626,6 +1626,183 @@ Qwen 3.8 Flash
 + move v3 14.8s..15.6s from=0,0 to=-64,0 ease=inout
 + move v2 16.8s..17.6s from=0,0 to=64,0 ease=inout
 + move v1 16.8s..17.6s from=0,0 to=-64,0 ease=inout
+```
+
+</details>
+
+### half-red
+
+> Make the decayed atoms turn red instead of grey.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXdjrQ2DL2fp7DYy_pD-YHAbEWlVqrUB2gfwMOYASkDW5L52e_pqyQwu6vtcBVwjk-OHTt-gb_Idj_s0PEruOHumUe4jM7TwTKQn87uV2Bqe-hXXPyCqQPfT47BcufhyC29I9B4BN8ztJf5GnFXdnAbfB-s53w3M1swhbhrI0ALB4dT8yJYVsrA2-Q8z40swV0OzW2aj26383z34AdvGbQSWNSQPfRm4Iaf3CgDNx5OvW8qIaAbrG1euGbuquQd9cnKoBQCMmlSUIuzrD8709j209zweFx4uu4ojVl46ACyLhJNIF0pzOrnPM1-8aw70odu1w5zG_IoYS9Q6gJk8ZV6BSiQuthEaJBVvYkoQCm1iSijjKp-CjBJxgaiSjI2EHWSsYHYBxlKqacAKaKOTYiMQjYhKirZhOgoxZjniCJJ2YKUScoWxCQp_wfpQ9W0oLXAvQFVibusBdhhZJAGayxQoQzlx9Y1AiUq1LiS6Lbr9pQqtLdQmBK1MJAt3XrlR6Xrr5W56-jIS2sJl-ciL12ykURSSBqpQCqRDFKFVCPtkaRAkhJJKiSpkWSBJEsM8YlcRxrjwHk6nXhuRC7KxBn6BWMH5crlucyN28UWX9pTOJQ6Lx3KyqEKWj5aFetlLZZVLauMa5ZOaLG3YFyemxDIcaYbtD9iEoMhzxMpk-MmWGlObr0FpaImpQJA7NrJTjMsGShj4DFq_YhUhnxJkRcOlkv87UUXhShpdS5iymKiQvlEAVLn-6cOJqQUZBVw1QbxHmIcMZynbDGlKd4PQKqTnaN3iHeU_fPlkU8vOJCHmcbjdH6FcYJpZGhphOB064e2h9PEDka--zyLVL-EW4fsj4v_NBX4DGRv9O7gNMEwxong6Byq7cyv8fcxTBYeKRxkv3ee53joYxshvs5Ac6qhFa5jhSQHf5sQuukyr5vVx1Y_M2NALHtLaf3d8xgOWq3x6rM_v425OL568jCkQkVw06cB15G1DjpyHoN1BGenm13m4MhXnuHfy-AZ5jBB2cFPnqOS7h4jfpve4DrZRuRFssWwvlmr77YUx2frfw"><img src="https://muskec06.github.io/tinyreel/media/edits/half-red-before.jpg" width="200" alt="half-red: before"></a><br>[`half-life.reel`](../evals/edit-bases/half-life.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXbjuM2DH3PVxCex3INXWzZmcILtECBfkD7AYxNxwYUe9ZSLrNfX0hysjOYxk-yqcOjQ4oUX-Bvsv03O_b8Cm68eeYJzpPzdLAM5OeT-x2Y2gGGOy5-wdyDH2bHYLn30HFL7wg0deAHhva8XCLuwg6uox-C9ZTvFmYLphA3bQRo4eBwbF4Ey0oZeJud56WRJbjzobnOS-d2O883D370lkErgUUN2UNvBm78yY0ycOXxOPimEgL60drmhWvmvkreUZ-sDEohIJMmBbU6y_qjM03tMC8NT93K0_edNGbloQPIukg0gfROYe5-ztPiV8-6J33od-24tCGPEvYCpS5AFp-p7wAFUhebCA2yqjcRBSilNhFllFHVTwEmydhAVEnGBqJOMjYQ-yBDKfUUIEXUsQmRUcgmREUlmxAdpRjzHFEkKVuQMknZgpgk5f8gQ6iaFrQWuDegKnGTtQA7TgzSYI0FKpSh_Ni6RqBEhRrvJLrt-z2lCh0sFKZELQxka7de-FHp-nNl7nrqeG0t4fJc5KVLNpJICkkjFUglkkGqkGqkPZIUSFIiSYUkNZIskGSJIT6R60hjHDhPxyMvjchFmThDv2DsoFy5PJe5cbvY4mt7CodS56VDWTlUQcuvVsV6XYt1Vesq45qlE1ocLBiX5yYE0i10hfZbTGIw5HkiZXLcBCstyW2woFTUpFQAiF0723mBNQNlDDxGrR-RypAvKfLCwXqJ31_6vuiK7u5cxJTFRIXyiQKkzvdPHUxIKcgq4KoN4j3EOGI4T9liSlO8D8BaJztH7xDvKPv30yOfXnAgDwtN3Xx6hWmGeWJoaYLgdB3GdoDjzA4mvvk8i1S_hVuH7M-z_zAV-ARkr_Tu4DjDOMWJ4OgUqu3Er_H3MUxWHikcZH_0npd46GMbIb7OQEuqoTtcxwpJDv46I_TzeblvVr-2hoUZA2LdW0vrn4GncNDdGq8---vLmIvjayAPYypUBDd_GHA9WeugJ-cxWCdwdr7adQ5OfOEFfpxHz7CECcoOfvISlfS3GPHb_AaX2TYiL5IthvXFWn21pTg-Wv8D"><img src="https://muskec06.github.io/tinyreel/media/edits/half-red-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXbjuM2DH3PVxCex3IN3SI7U3iBFijQD2g_gHHo2IBiz1rKZfbrC0lOdgbT-Ek2dXh0SJHiC_xNrvvmho5fwQ-3wDzCefSB9o6BwnTyvwNT20N_x6UvmDoI_eQZHHcBDtzSOwKNBwg9Q3ueLwl3YQ_XIfTReio3M7MDa8RNWwFaeNgfmxfBslIW3iYfeG7kFvx531yn-eA3m8C3AGEIjkErgaaG4qG3AD_85EZZuPJw7ENTCQHd4FzzwjVzV2XvpE9WFqUQUEibg1qcZf3Rmca2n-aGx8PC03UHae3CQ3uQtck0kfROYe9-PtAcFs-6I73vNu0wtzGPEnYCpTYgzWfqO0CB1GYVoUFW9SrCgFJqFbFNMqr6KcBmGSuIKstYQdRZxgpiF2UopZ4CpEg6ViEyCVmFqKRkFaKTFGufI0yWsgbZZilrEJul_B-kj1XTgtYCdxZUJW6yFuCGkUFarNGgQhnLj51vBEpUqPFOotuu21Gu0N6BsVvUwkKxdOuFH5WuP1fmpqMDL60lfFmKcuuzjSSSQtJIBmmLZJEqpBpphyQFkpRIUiFJjSQNktxijE-UOtFYDz7Q8chzI0qxzZyxXzB1UKl8WcrS-k1q8aU9hUepy61HWXlUUcuvVsV6Wc2yqmWVaS3yCS32DqwvSxsDOcx0hfZbSmI0lGUmZfLcRCvN2a13oFTSpFQEiE07uWmGJQPbFHiKWj8ilTFfUpTGw3KJ31-4M8aYu7NJKUuJiuWTBEhd7p462JhSkFXEVSvEO0hxpHCesqWU5ngfgKVONp7eId1R8e-nRz6_4EABZhoP0-kVxgmmkaGlEaLTtR_aHo4Texj5FsoiUf0Wbx2KP8_hw1TgE5C70ruH4wTDmCaCp1OsthO_pt_HMFl4pPBQ_NEFntOhj22E9DoDzbmG7nCdKiQ7hOuE0E3n-b5Z_drqZ2aMiGVvKa1_eh7jQXdruvriry9jLo2vngIMuVAR_PRhwHXknIeOfMBoHcG76eqWOTjyhWf4cR4CwxwnKHv4yXNS0t1SxG_TG1wm14jSZFsK64u1-mrLcXy0_gc"><img src="https://muskec06.github.io/tinyreel/media/edits/half-red-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXbjuM2DH3PVxCex3IN3SI7U3iBFijQD2g_gHHo2IBiz1rKZfbrC0lOdgbT-Ek2dXh0SJHiC_xNrvvmho5fwQ-3wDzCefSB9o6BwnTyvwNT20N_x6UvmDoI_eQZHHcBDtzSOwKNBwg9Q3ueLwl3YQ_XIfTReio3M7MDa8RNWwFaeNgfmxfBslIW3iYfeG7kFvx531yn-eA3m8C3AGEIjkErgaaG4qG3AD_85EZZuPJw7ENTCQHd4FzzwjVzV2XvpE9WFqUQUEibg1qcZf3Rmca2n-aGx8PC03UHae3CQ3uQtck0kfROYe9-PtAcFs-6I73vNu0wtzGPEnYCpTYgzWfqO0CB1GYVoUFW9SrCgFJqFbFNMqr6KcBmGSuIKstYQdRZxgpiF2UopZ4CpEg6ViEyCVmFqKRkFaKTFGufI0yWsgbZZilrEJul_B-kj1XTgtYCdxZUJW6yFuCGkUFarNGgQhnLj51vBEpUqPFOotuu21Gu0N6BsVvUwkKxdOuFH5WuP1fmpqMDL60lfFmKcuuzjSSSQtJIBmmLZJEqpBpphyQFkpRIUiFJjSQNktxijE-UOtFYDz7Q8chzI0qxzZyxXzB1UKl8WcrS-k1q8aU9hUepy61HWXlUUcuvVsV6Wc2yqmWVaS3yCS32DqwvSxsDOcx0hfZbSmI0lGUmZfLcRCvN2a13oFTSpFQEiE07uWmGJQPbFHiKWj8ilTFfUpTGw3KJ31-4M8aYu7NJKUuJiuWTBEhd7p462JhSkFXEVSvEO0hxpHCesqWU5ngfgKVONp7eId1R8e-nRz6_4EABZhoP0-kVxgmmkaGlEaLTtR_aHo4Texj5FsoiUf0Wbx2KP8_hw1TgE5C70ruH4wTDmCaCp1OsthO_pt_HMFl4pPBQ_NEFntOhj22E9DoDzbmG7nCdKiQ7hOuE0E3n-b5Z_drqZ2aMiGVvKa1_eh7jQXdruvriry9jLo2vngIMuVAR_PRhwHXknIeOfMBoHcG76eqWOTjyhWf4cR4CwxwnKHv4yXNS0t1SxG_TG1wm14jSZFsK64u1-mrLcXy0_gc"><img src="https://muskec06.github.io/tinyreel/media/edits/half-red-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +4 −4 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXbjuM2DH3PVxCex3INXWzZmcILtECBfkD7AYxNxwYUe9ZSLrNfX0hysjOYxk-yqcOjQ4oUX-Bvsv03O_b8Cm68eeYJzpPzdLAM5OeT-x2Y2gGGOy5-wdyDH2bHYLn30HFL7wg0deAHhva8XCLuwg6uox-C9ZTvFmYLphA3bQRo4eBwbF4Ey0oZeJud56WRJbjzobnOS-d2O883D370lkErgUUN2UNvBm78yY0ycOXxOPimEgL60drmhWvmvkreUZ-sDEohIJMmBbU6y_qjM03tMC8NT93K0_edNGbloQPIukg0gfROYe5-ztPiV8-6J33od-24tCGPEvYCpS5AFp-p7wAFUhebCA2yqjcRBSilNhFllFHVTwEmydhAVEnGBqJOMjYQ-yBDKfUUIEXUsQmRUcgmREUlmxAdpRjzHFEkKVuQMknZgpgk5f8gQ6iaFrQWuDegKnGTtQA7TgzSYI0FKpSh_Ni6RqBEhRrvJLrt-z2lCh0sFKZELQxka7de-FHp-nNl7nrqeG0t4fJc5KVLNpJICkkjFUglkkGqkGqkPZIUSFIiSYUkNZIskGSJIT6R60hjHDhPxyMvjchFmThDv2DsoFy5PJe5cbvY4mt7CodS56VDWTlUQcuvVsV6XYt1Vesq45qlE1ocLBiX5yYE0i10hfZbTGIw5HkiZXLcBCstyW2woFTUpFQAiF0723mBNQNlDDxGrR-RypAvKfLCwXqJ31_6vuiK7u5cxJTFRIXyiQKkzvdPHUxIKcgq4KoN4j3EOGI4T9liSlO8D8BaJztH7xDvKPv30yOfXnAgDwtN3Xx6hWmGeWJoaYLgdB3GdoDjzA4mvvk8i1S_hVuH7M-z_zAV-ARkr_Tu4DjDOMWJ4OgUqu3Er_H3MUxWHikcZH_0npd46GMbIb7OQEuqoTtcxwpJDv46I_TzeblvVr-2hoUZA2LdW0vrn4GncNDdGq8---vLmIvjayAPYypUBDd_GHA9WeugJ-cxWCdwdr7adQ5OfOEFfpxHz7CECcoOfvISlfS3GPHb_AaX2TYiL5IthvXFWn21pTg-Wv8D"><img src="https://muskec06.github.io/tinyreel/media/edits/half-red-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +4 −4 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#34405a
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
++ color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#ff4d4d
++ color a4,a7,a11,a14 13.5s..13.9s #ffd166>#ff4d4d
++ color a6,a12 17s..17.4s #ffd166>#ff4d4d
++ color a9 20.5s..20.9s #ffd166>#ff4d4d
+
+GPT-6.2 Sol
+- color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#34405a
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
++ color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#ef4444
++ color a4,a7,a11,a14 13.5s..13.9s #ffd166>#ef4444
++ color a6,a12 17s..17.4s #ffd166>#ef4444
++ color a9 20.5s..20.9s #ffd166>#ef4444
+
+Gemini 3.8 Flash
+- color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#34405a
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
++ color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#ef4444
++ color a4,a7,a11,a14 13.5s..13.9s #ffd166>#ef4444
++ color a6,a12 17s..17.4s #ffd166>#ef4444
++ color a9 20.5s..20.9s #ffd166>#ef4444
+
+Qwen 3.8 Flash
+- color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#34405a
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
++ color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#ff4d4d
++ color a4,a7,a11,a14 13.5s..13.9s #ffd166>#ff4d4d
++ color a6,a12 17s..17.4s #ffd166>#ff4d4d
++ color a9 20.5s..20.9s #ffd166>#ff4d4d
+```
+
+</details>
+
+### half-four-seconds
+
+> Make each half-life 4 seconds instead of 3.5, keeping the first decay at 10 s.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXdjrQ2DL2fp7DYy_pD-YHAbEWlVqrUB2gfwMOYASkDW5L52e_pqyQwu6vtcBVwjk-OHTt-gb_Idj_s0PEruOHumUe4jM7TwTKQn87uV2Bqe-hXXPyCqQPfT47BcufhyC29I9B4BN8ztJf5GnFXdnAbfB-s53w3M1swhbhrI0ALB4dT8yJYVsrA2-Q8z40swV0OzW2aj26383z34AdvGbQSWNSQPfRm4Iaf3CgDNx5OvW8qIaAbrG1euGbuquQd9cnKoBQCMmlSUIuzrD8709j209zweFx4uu4ojVl46ACyLhJNIF0pzOrnPM1-8aw70odu1w5zG_IoYS9Q6gJk8ZV6BSiQuthEaJBVvYkoQCm1iSijjKp-CjBJxgaiSjI2EHWSsYHYBxlKqacAKaKOTYiMQjYhKirZhOgoxZjniCJJ2YKUScoWxCQp_wfpQ9W0oLXAvQFVibusBdhhZJAGayxQoQzlx9Y1AiUq1LiS6Lbr9pQqtLdQmBK1MJAt3XrlR6Xrr5W56-jIS2sJl-ciL12ykURSSBqpQCqRDFKFVCPtkaRAkhJJKiSpkWSBJEsM8YlcRxrjwHk6nXhuRC7KxBn6BWMH5crlucyN28UWX9pTOJQ6Lx3KyqEKWj5aFetlLZZVLauMa5ZOaLG3YFyemxDIcaYbtD9iEoMhzxMpk-MmWGlObr0FpaImpQJA7NrJTjMsGShj4DFq_YhUhnxJkRcOlkv87UUXhShpdS5iymKiQvlEAVLn-6cOJqQUZBVw1QbxHmIcMZynbDGlKd4PQKqTnaN3iHeU_fPlkU8vOJCHmcbjdH6FcYJpZGhphOB064e2h9PEDka--zyLVL-EW4fsj4v_NBX4DGRv9O7gNMEwxong6Byq7cyv8fcxTBYeKRxkv3ee53joYxshvs5Ac6qhFa5jhSQHf5sQuukyr5vVx1Y_M2NALHtLaf3d8xgOWq3x6rM_v425OL568jCkQkVw06cB15G1DjpyHoN1BGenm13m4MhXnuHfy-AZ5jBB2cFPnqOS7h4jfpve4DrZRuRFssWwvlmr77YUx2frfw"><img src="https://muskec06.github.io/tinyreel/media/edits/half-four-seconds-before.jpg" width="200" alt="half-four-seconds: before"></a><br>[`half-life.reel`](../evals/edit-bases/half-life.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVXbjts4DH3PVxCZx2UN3Sw7U3iBLVBgP6D9AMahYwOKPSspl-nXLyQ7mRm04ycl5OHxIUWKT_Avue6LGzp-hjDcIvMI5zFE2jsGitMpfAWmtof-jsu_YOog9lNgcNxFOHBLrwg0HiD2DO3ZXzLuwgGuQ-yT9VRsPLMDa8RNWwFaBNgfmyfBslIWXqYQ2TeyhHDeN9fJH8JmE_kWIQ7RMWgl0NSwfejdQhh-caMsXHk49rGphIBucK554pq5q-borE9WFqUQsJV2TmoJlvX7YBrbfvINj4eFp-sO0tqFh_YgazPTJNI7hb3HhUg-LpF1R3rfbdrBt6mOEnYCpTYgzUfqO0CB1GYVoUFW9SrCgFJqFVFmGVX9KcDOMlYQ1SxjBVHPMlYQuyRDKfUpQIqsYxUis5BViMpKViE6S7H2c4SZpaxBylnKGsTOUv4E6VPXtKC1wJ0FVYmbrAW4YWSQFms0qFCm9mMXGoESFWq8k-i263Y0d2jvwNgStbCwXab1wo9O1x87c9PRgZfREqEoRFGG2UYSSSFpJINUIlmkCqlG2iFJgSQlklRIUiNJgyRLTPmJQmcaGyBEOh7ZN6IQ5cyZ5gXzBBUqFIUsbNjkEV_GUwSUJqCsAyoV3sYU6-U0y6mWU-ZzO7O32DuwoShsSuLg6Qrtl1zAZCiKRMkUuEk28nNQ70DpokpuE0Bs2slNHpbMy5xwzlY_MpSpTlIUJsByeX8_aWNESfdgk0uVC5SGMMHNCtymQoKsE65ewe1AqZzG55hcxpTnm3vujE2gV8i3sv354Vmf32ygCJ7Gw3R6hnGCaWRoaYQUdO2HtofjxAFGvsVim6n-SvcM22_n-G4P8AnIXek1wHGCYcw7INAp9deJn_Pfx_pYeKQIsP2ni-zzRx9uhPweA_m5a-5w84DH64TQTWd_d9Vvrt4zY0IsvtxMP3oe00futkT1_beVlldVTxGGuSkRwvRumXXkXICOQsRkHSG46eqWnTfyhT38dx4ig0_bkgP8Yp9VdLec68v0ApfJNaIws838wVb_bksZvLf9Dw"><img src="https://muskec06.github.io/tinyreel/media/edits/half-four-seconds-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +14 −14 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fVTbjts4DH3PVxCex7KGbpadAi7QAgvsB-x-AOPQsQHFnkrKZfr1C8lOpsV2_KSEPDw6pA7tmR1YI-7aCtAiwOHUvgiWtbLwOofIvpUVhMuhvc3-GHa7yPcIcYyOQSuBpoHib3L9Zzf2XEAYf3KrLNx4PA2xrYWAfnSufeGGua-Xasd9BFlblEJAIS1QnM9hLZbNr8U0dcPsW56OK0_fH6W1Kw8dQDZmoUmkDwr7qAuRfFwrm570od91o-8cA0nYC5TagDS_Uz8ACqQ2mwgNsm42EQaUUpuIKsuomw8BdpGxgagXGRuIZpGxgdgnGUqpDwFSZB2bEJmFbEJUVrIJ0VmKtR8jzCJlC1ItUrYgdpHyJ8iQXNOB1gL3FlQt7rIR4MaJQVps0KBCmezHLrQCJSrU-CDRXd_vaXHo4MDYCrWwUAzLllz56XT9uzN3PR15XS0RylKUVVhiJJEUkkYySBWSRaqRGqQ9khRIUiJJhSQ1kjRIssLUnyh1prEBQqTTiX0rSlEtnGlfMG9QqUJZytKGXV7xdT1FQGkCyiagUuF9TbFZT7Oeaj1lPouFvcPBgQ1laVMTR0836D7nAaZAWSZKpsBtipFfigYHSmU1SpVVALHrZjd7WHuvcsu5X_3sUaZJSVGaAOvzfX3RxoiKHsUmDyuPKK1hgpsNuE2jBNkkXLOB24NalX6IyYNMnb6nF2_sAr1Bfpfi3ylEOiRDpiHCkTt6A4rgaTrO5y8wzTBPDB1NkIpuw9gNcJo5wMT3WBaZ6lN6aSi-XyIkl8HcQxz4DORu9BbgNMM4pQgEOieHnflL_js8PtwrjxQBim99ZJ8vfaYR8hcZyC--ecDNEx5vM0I_X_wj1bynBs-MCbHmsp3-GXhKlzxj6cGLv6gb3q9Nv64c4DZQhHExJkKYs_bu4q8MPTkXoKcQMUUnCG6-uTcEmo4w8ZU9_LiMkcEzdQMH-Mk-6-jvudvX-RWus2tFaZaY-UOs-X8s9fBr7D8"><img src="https://muskec06.github.io/tinyreel/media/edits/half-four-seconds-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +12 −13 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fZPRjtsgEEXf_RWj7Os0mgEM-MHv_Y2JA2tLNFkZ2o369ZWNU3Wlhld07tVBurOGkMAaemhLoCnD5X18o8BOWfi45xLWkXvIPy_j53295q4r4VGgLCUF0IrQeDh9lxS_pSWGE-TldxiVhc-wvM9ldEQQl5TGt-BDiK6mU4gF2FlkIjixBSn3H_kIs_83LLdpvq9juF2PnhivbO3RIxdgb2rNVvqssM9cLrKWI-mj6EvspmWdUgBhGAhZG2DztfoJKGBtmoQGdr5JGFBKNYl-13D-JWCrRoNwVaNB-KrRIIZNQyn1EmDaPZoI7yJNRO0mTUTvKta-JkxVaSF9VWkhtqr8D5m31UygNeFgQTl6sCdIyy0AW_RoUCFv8wspj4SMCjU-S_QU4yB1oXMCY3vUZOE01yv5Ff4uXX9dZhflGo7Tonw-07nP9U0YRaFoFIPSo1gUh-JRBhQmFGYUViisUdigcI_b_-jc_QE"><img src="https://muskec06.github.io/tinyreel/media/edits/half-four-seconds-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>not landed · +1 −23 | <a href="https://muskec06.github.io/tinyreel/playground/#z=fZXbjts4DIbv8xSE53JZQycrzhReYAsU2AdoH4Bx6NiAYs9KymH69AvJTmYG7fhKCfWR_imR4hP8S6774oaOnyEMt8g8wnkMkfaOgeJ0Cl-Bqe2hv3P5F0wdxH4KDI67CAdu6RWBxgPEnqE9-0vmLhzgOsQ-WU_lxjM7sEbctBWgRYD9sXkSLLfKwssUIvtGVhDO--Y6-UPYbCLfIsQhOgatBJoaiofeAsLwixtl4crDsY_NVgjoBueaJ66Zu-3snfXJrUUpBBTSzkktzrJ-70xj20--4fGwxOm6g7R2iUN7kLWZw6Sg9xD27hci-bh41h3pfbdpB9-mc5SwEyi1AWk-hr4DCqQ2q4QGua1XCQNKqVWiyjK29aeAnWWsENtZxgpRzzJWiF2SoZT6FJAi61hFZBayiqisZBXRWYq1nxNmlrKGVLOUNcTOUv6E9KlqWtBa4M6C2oqbrAW4YWSQFms0qFCm8mMXGoESFWq8B9Ft1-1ortDegbEVamGhWLr1wo9K1x8rc9PRgZfWEqEsRVmF2UYSSSFpJINUIVmkLVKNtEOSAklKJKmQpEaSBklWmPITpc5hbIAQ6Xhk34hSVHPM1C-YO6hUoSxlacMmt_jSniKgNAFlHVCp8NamWC-rWVa1rDKvxRy9xd6BDWVpUxIHT1dov-QDTIayTCGZAjfJRn526h0oldUoVVYBxKad3ORhyb3KKed89SNHmU5KitIEWK7v7ydtjKjo7mzyYeUjSm2YcLOC23SUIOvE1SvcDtSi9FMmH2TK9G17ro1NoFfI91L8_PCwz682UARP42E6PcM4wTQytDRCcrr2Q9vDceIAI99iWeRQf6WbhuLbOb6bBHwCcld6DXCcYBjzFAh0ShV24uf89zFAljhSBCj-6SL7_NHHNkJ-kYH8XDd33DzweJ0Quuns71v121bvmTERy14upx89j-kjD1u68OL7b2Mtj6ueIgxzYSKE6d1A68i5AB2FiMk6QnDT1S1zb-QLe_jvPEQGnyYmB_jFPuvobjnbl-kFLpNrRGlmm_mDrf7dlnJ4b_sf"><img src="https://muskec06.github.io/tinyreel/media/edits/half-four-seconds-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +12 −12 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- words left 10s,13.5s,17s,20.5s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
+- draw c-line 6.5s..20.5s ease=linear
+- fade hl 22.2s..22.5s 0
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
+- color left 20.5s #ffd166>#3cff9a
+- say 13.5s "After two, four."
+- say 17s "After three, two."
+- say 20.5s "Then one."
+- say 22.5s "Each half-life halves what is left, so the curve falls fast, then slowly, and never quite reaches zero."
+- sfx 13.5s pop vol=0.4
+- sfx 17s pop vol=0.4
+- sfx 20.5s pop vol=0.4
++ words left 10s,14s,18s,22s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
++ draw c-line 6.5s..22s ease=linear
++ fade hl 23.7s..24s 0
++ color a4,a7,a11,a14 14s..14.4s #ffd166>#34405a
++ color a6,a12 18s..18.4s #ffd166>#34405a
++ color a9 22s..22.4s #ffd166>#34405a
++ color left 22s #ffd166>#3cff9a
++ say 14s "After two, four."
++ say 18s "After three, two."
++ say 22s "Then one."
++ say 24s "Each half-life halves what is left, so the curve falls fast, then slowly, and never quite reaches zero."
++ sfx 14s pop vol=0.4
++ sfx 18s pop vol=0.4
++ sfx 22s pop vol=0.4
+
+GPT-6.2 Sol
+- # Half-life: sixteen unstable atoms; each half-life half of those left decay, and the curve halves with them.
+- words left 10s,13.5s,17s,20.5s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
+- draw c-line 6.5s..20.5s ease=linear
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
+- color left 20.5s #ffd166>#3cff9a
+- say 13.5s "After two, four."
+- say 17s "After three, two."
+- say 20.5s "Then one."
+- sfx 13.5s pop vol=0.4
+- sfx 17s pop vol=0.4
+- sfx 20.5s pop vol=0.4
++ words left 10s,14s,18s,22s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
++ draw c-line 6.5s..22s ease=linear
++ color a4,a7,a11,a14 14s..14.4s #ffd166>#34405a
++ color a6,a12 18s..18.4s #ffd166>#34405a
++ color a9 22s..22.4s #ffd166>#34405a
++ color left 22s #ffd166>#3cff9a
++ say 14s "After two, four."
++ say 18s "After three, two."
++ say 22s "Then one."
++ sfx 14s pop vol=0.4
++ sfx 18s pop vol=0.4
++ sfx 22s pop vol=0.4
+
+Gemini 3.8 Flash
+- # Half-life: sixteen unstable atoms; each half-life half of those left decay, and the curve halves with them.
+- fade a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16 0.3s..0.6s stagger=0.05
+- fade left,lab 1.2s..1.6s
+- words left 10s,13.5s,17s,20.5s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
+- fade c,hl 6s..6.5s
+- draw c-line 6.5s..20.5s ease=linear
+- fade hl 22.2s..22.5s 0
+- color a2,a3,a5,a8,a10,a13,a15,a16 10s..10.4s #ffd166>#34405a
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
+- color left 20.5s #ffd166>#3cff9a
+- say 0.6s "Unstable atoms decay at random: no one can say which goes next."
+- say +0.3s "But half of them always go in the same time: the half-life."
+- say 10s "After one half-life, eight are left."
+- say 13.5s "After two, four."
+- say 17s "After three, two."
+- say 20.5s "Then one."
+- say 22.5s "Each half-life halves what is left, so the curve falls fast, then slowly, and never quite reaches zero."
+- sfx 10s pop vol=0.4
+- sfx 13.5s pop vol=0.4
+- sfx 17s pop vol=0.4
+- sfx 20.5s pop vol=0.4
++ fade a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16 0.
+
+Qwen 3.8 Flash
+- words left 10s,13.5s,17s,20.5s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
+- draw c-line 6.5s..20.5s ease=linear
+- color a4,a7,a11,a14 13.5s..13.9s #ffd166>#34405a
+- color a6,a12 17s..17.4s #ffd166>#34405a
+- color a9 20.5s..20.9s #ffd166>#34405a
+- color left 20.5s #ffd166>#3cff9a
+- say 13.5s "After two, four."
+- say 17s "After three, two."
+- say 20.5s "Then one."
+- sfx 13.5s pop vol=0.4
+- sfx 17s pop vol=0.4
+- sfx 20.5s pop vol=0.4
++ words left 10s,14s,18s,22s "16 atoms,8 atoms,4 atoms,2 atoms,1 atom"
++ draw c-line 6.5s..22s ease=linear
++ color a4,a7,a11,a14 14s..14.4s #ffd166>#34405a
++ color a6,a12 18s..18.4s #ffd166>#34405a
++ color a9 22s..22.4s #ffd166>#34405a
++ color left 22s #ffd166>#3cff9a
++ say 14s "After two, four."
++ say 18s "After three, two."
++ say 22s "Then one."
++ sfx 14s pop vol=0.4
++ sfx 18s pop vol=0.4
++ sfx 22s pop vol=0.4
 ```
 
 </details>
