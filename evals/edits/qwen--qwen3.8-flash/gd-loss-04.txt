@@ -1,0 +1,48 @@
+```reel
+# Gradient descent: a ball steps down a loss valley in shrinking steps; a second one, with too big a step, jumps across and never settles.
+reel 640x360 26s bg=#0e1726 poster=12 sub=words
+
+text title 320,44 "Gradient descent" size=26 weight=700 fill=#e8eef7
+path loss "M60 100 C220 340 420 340 580 100" stroke=#82aaff width=3 fill=none
+text yl 40,190 "loss" size=13 anchor=middle fill=#5c6b8a
+text xl 600,296 "weights" size=13 anchor=end fill=#5c6b8a
+circle b1 60,100 10 fill=#ffd166
+circle b2 109,157 10 fill=#ff6b6b
+text lv 600,80 "loss 9.0" size=15 weight=600 anchor=end fill=#ffd166
+text k1 80,74 "small steps" size=14 anchor=start fill=#ffd166
+text k2 80,74 "too big a step" size=14 anchor=start fill=#ff6b6b
+
+fade title 0s..0.5s
+draw loss 0.4s..2.4s
+fade yl,xl 1.6s..2s
+fade b1,k1,lv 6.4s..6.8s
+follow b1 7.5s..8.0s path=loss to=18% ease=inout
+follow b1 8.7s..9.2s path=loss to=30% ease=inout
+follow b1 9.9s..10.4s path=loss to=38% ease=inout
+follow b1 11.1s..11.6s path=loss to=43% ease=inout
+follow b1 12.3s..12.8s path=loss to=46% ease=inout
+follow b1 13.5s..14.0s path=loss to=48% ease=inout
+words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.4"
+fade b1 16.8s..17.2s 0.35
+fade k1,lv 16.8s..17.2s 0
+fade b2,k2 17.2s..17.6s
+move b2 18.5s..19.1s from=0,0 to=412,11 ease=inout
+move b2 19.7s..20.3s from=0,0 to=-432,-35 ease=inout
+move b2 20.9s..21.5s from=0,0 to=476,-20 ease=inout
+
+say 0.6s "Training a model means finding the weights with the lowest loss: the bottom of this valley."
+say 6.8s "Gradient descent feels the slope and takes a step downhill."
+say +0.3s "Where it is steep, the steps are big; near the bottom, they shrink."
+say +0.3s "How big a step it takes is the learning rate."
+say +0.3s "Too large, and it jumps across the valley and never settles."
+say +0.4s "Small steps reach the bottom."
+sfx 7.5s click vol=0.3
+sfx 8.7s click vol=0.3
+sfx 9.9s click vol=0.3
+sfx 11.1s click vol=0.3
+sfx 12.3s click vol=0.3
+sfx 13.5s click vol=0.3
+sfx 18.5s whoosh vol=0.3
+sfx 19.7s whoosh vol=0.3
+sfx 20.9s whoosh vol=0.3
+```

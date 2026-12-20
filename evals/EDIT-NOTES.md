@@ -69,3 +69,6 @@ So one cause, coordinates that depend on another shape's place, covers 4 of the 
 ## Neural network (phase-184/01)
 - nn-dog (dog wins: fills, percents, voice): 4 of 4, 8–20 lines each; Gemini, GPT and Qwen also re-lit the strong output weights toward dog (Haiku left them on cat).
 - nn-fifth-hidden: 3 of 4. Each landed answer moved the hidden layer to make room, so every hidden circle, fill and weight line changed (33–34 out, 41–42 in): the cost of a layout written as coordinates. Qwen 3.8 Flash ran out of length (16,000 tokens) before any reel.
+
+## Gradient descent (phase-186/01)
+- gd-loss-04 (last loss 0.4): 4 of 4, one line. gd-two-more-steps (stop at 50 %): 4 of 4, the same five lines everywhere: two `follow` steps on the 1.2 s beat, two more cues in the loss `words` list and two clicks; none was asked for the cues or clicks.

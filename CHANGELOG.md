@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Edit eval: two cases on gradient-descent (final loss 0.4, two more steps); 8 of 8 land, all 139 of 152.
 
 ## 0.186.0 — 2026-12-20 (Gradient descent)
 - New example `gradient-descent` (26 s): a ball steps down a loss valley with chained `follow … to=%`, the loss falls in a `words` cue list, a second ball with too big a step jumps across. 882 tokens, 7.0× fewer than SVG + CSS.

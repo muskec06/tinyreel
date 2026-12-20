@@ -216,6 +216,18 @@
    "completion": 2206,
    "cost": 0.026874,
    "finish": "stop"
+  },
+  "gd-loss-04": {
+   "prompt": 2281,
+   "completion": 916,
+   "cost": 0.014861,
+   "finish": "stop"
+  },
+  "gd-two-more-steps": {
+   "prompt": 2280,
+   "completion": 1066,
+   "cost": 0.013234,
+   "finish": "stop"
   }
  }
 }

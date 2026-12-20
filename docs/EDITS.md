@@ -2,7 +2,7 @@
 
 Every answer of the edit eval: a working scene from [examples/](../examples/), a one-sentence change request, four
 models, one pass each, given only [ai/SYSTEM_PROMPT.md](../ai/SYSTEM_PROMPT.md) and the scene (temperature 0,
-OpenRouter). None is picked or touched up: 131 of 139 changes landed (the case's own check passes).
+OpenRouter). None is picked or touched up: 139 of 147 changes landed (the case's own check passes).
 Under each still: the lines the model took out (−) and put in (+); blank lines are not counted. Click a still to open
 that scene in the playground. Scores: [bench/EDIT.md](../bench/EDIT.md). Regenerate: `node tools/edits-page.mjs --write`.
 
@@ -2172,6 +2172,84 @@ Gemini 3.8 Flash
 + color l12,l14,l15,l22,l24,l25 11s..11.8s #2a3a5c>#3d5580 prop=stroke
 + color l31,l32,l33,l34,l35 14.7s..15.5s #2a3a5c>#1a2438 prop=stroke
 + fade h5f 12.2s..12.7s 0..0.2
+```
+
+</details>
+
+### gd-loss-04
+
+> Make the final loss 0.4 instead of 0.5.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVNj-M2DL3nVxAe9FSNIMmOYu_Cpx7aS09doGclpsdqFCsQNUmmv76Q7GTjTAY92SD5yMcv8QV-D6azOEbokHY4xm9gYGucA4p4JOj8eQQDzhPByTiHH2BHoCHYcW_Ht8nqOxgg3PmxAz8ig7ONA0TvYWvfkirikcE_74cjgdmF5MqMHYx4wgCEMTokvgqIDnQlLqUWoDTB9q19ESg3SsPRU8TQSgX0vm3PPnS0WkW8RIg2OoRSCVZVUDwmUwDZf7FVGs5o34bYboSA3jrXvmCN2G9WRxOHKbviTy1ACgG_KSWgrARU83ddZ0UBFIPfY_tSK2P6Hs62i0NbTg5HP-JE6cNBJZhsBBTJ8cxBlmDG3eBDe7Bd53Cmsd7pbW0m4MWBFoKpRkMx8f0MxrFbInc27BzCVoIWLNGX1wz7vpNa3wwUSNEwud7cW-it3k7B3SkHr2fW0HBxDb6-Vk8L8ZnHHCY72UuoBdtUUNDhNkNXN9UVS9GE-Aytrujl7PyPg5zDqjcdztMgiHPB17TqgjlPzRW8Is4Vr2gy_HDs4kBynaSzbCvZXrJUh2yseU2r3jvnz6m6G74mzmsuCNLMtNlt9K2sfwE0hK0d_Xu8A9R8Q5w3XD0ASvEFoOENcS4T1QfEVyGk5DJBUh5LSFV-BVG8TBDF60eI_gpS5tRl9Sn3akks72UapFQrlvJnKSeWabIcmWVnP0eM5Z81V9OP4s30I7lmc-Oa689Nsi6uDQOZusS53KQyC16uJ83Ux6Vyxii2V5BFWaNpdfCnaT3qKc-GS4I--EMrmMhpSsWkvM_0Bmlyk5Xg5RLyWpWKvZbrZyAlcqOVTJVYxNlo9qrEPWZF5iOlTlD8CMaO6ck1cPAdOjigGQl6O3ZJGgec15Tm93dAcP6MFPMKfMuCrY_RH8D3EAd7fdF5kcOkan1-QqFHdJTB5PwR89MdzR5p3s58Igbr3Ozm11yM4u8BA4KNYCmZpQuQfeSrYgKm_f4OI5pwRyzbfMznZenvjzSMtychOZ5I2ImbQxNydYKJuET-8B6cCW_IMncbl6cooefL9vkq3RxVBMVfP980CGh2wx3zZNlf8uTDztndHk7etYKXWZx24Yk4bccTcd6XZ_K0Qc_k5fOoeaDhPHhPw1KRxvaZIo_mo-I_"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-loss-04-before.jpg" width="200" alt="gd-loss-04: before"></a><br>[`gradient-descent.reel`](../evals/edit-bases/gradient-descent.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVNj-M2DL3nVxAe9FSNIMmOYu_Cpx7aS09doGclpsdqFCsQNUmmv76Q7GTjTAY92SD5yMcv8QV-D6azOEbokHY4xm9gYGucA4p4JOj8eQQDzhPByTiHH2BHoCHYcW_Ht8nqOxgg3PmxAz8ig7ONA0TvYWvfkirikcE_74cjgdmF5MqMHYx4wgCEMTokvgqIDnQlLqUWoDTB9q19ESg3SsPRU8TQSgX0vm3PPnS0WkW8RIg2OoRSCVZVUDwmUwDZf7FVGs5o34bYboSA3jrXvmCN2G9WRxOHKbviTy1ACgG_KSWgrARU83ddZ0UBFIPfY_tSK2P6Hs62i0NbTg5HP-JE6cNBJZhsBBTJ8cxBlmDG3eBDe7Bd53Cmsd7pbW0m4MWBFoKpRkMx8f0MxrFbInc27BzCVoIWLNGX1wz7vpNa3wwUSNEwud7cW-it3k7B3SkHr2fW0HBxDb6-Vk8L8ZnHHCY72UuoBdtUUNDhNkNXN9UVS9GE-Aytrujl7PyPg5zDqjcdztMgiHPB17TqgjlPzRW8Is4Vr2gy_HDs4kBynaSzbCvZXrJUh2yseU2r3jvnz6m6G74mzmsuCNLMtNlt9K2sfwE0hK0d_Xu8A9R8Q5w3XD0ASvEFoOENcS4T1QfEVyGk5DJBUh5LSFV-BVG8TBDF60eI_gpS5tRl9Sn3akks72UapFQrlvJnKSeWabIcmWVnP0eM5Z81V9OP4s30I7lmc-Oa689NUhXXhoFMXeJcblKZBS_Xk2bq41I5YxTbK8iirNG0OvjTtB71lGfDJUEf_KEVTOQ0pWJS3md6gzS5yUrwcgl5rUrFXsv1M5ASudFKpkos4mw0e1XiHrMi85FSJyh-BGPH9OQaOPgOHRzQjAS9HbskjQPOa0rz-zsgOH9GinkFvmXB1sfoD-B7iIO9vui8yGFStT4_odAjOspgcv6I-emOZo80b2c-EYN1bnbzay5G8feAAcFGsJTM0gXIPvJVMQHTfn-HEU24I5ZtPubzsvT3RxrG25OQHE8k7MTNoQm5OsFEXCJ_eA_OhDdkmbuNy1OU0PNl-3yVbo4qguKvn28aBDS74Y55suwvefJh5-xuDyfvWsHLLE678ESctuOJOO_LM3naoGfy8nnUPNBwHrynYalIY_tMkUfzUfEf"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-loss-04-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVS7jus2EO39FQMtUoVLkJRMSwlUpUiaVLlAatoarRjTosHh-pGvD0jJXmvXi1QiZuacOfNSQHSgK3EptQClCbZv7YtAuVEajp4ihlYqoPdte_aho9Uq4iVCtNEhlEqwqoLi92A6i2OEDmmHYyyA7L_YKg1ntG9DbDdCQG-da1-wRuw3q6OJAzhPBMWfWoAUAn5TSkBZCajm77rOjgIoBr_H9qVWxvQ9nG0Xh7acCEc_4iTp6qASTDYCikQ8a5AlmHE3-NAebNc5nGWsd3pbmwl4caCFYKrRUEx6v4Jx7JbInQ07h7CVoAVL8uWtwr7vpNb3AAVSNEyuN48Requ3U3J3ysnrWTU0XNySr2_d00J81TGnySR7CbVgmwoKOhjngCIe7zVUNyxFE-IztLqho_ewtW9gMsP_EOQaVr3pcN4GQZwLvqZVF8x5Gq7gFXGueEVT4NWxiwPJdbLOtq1ke8lSH3Kw5jWteu-cP6fubviaOK-5IEg702ba6FtZ_wRoCFs7-vf4AKj5hjhvuPoEKMU3gIY3xLlMUj8hvkshJZcJkupYQqryO4jiZYIoXn-G6O8gZS5dVl9qr5bC8l2mRUq9Yql-lmpiWSbLmVkm-1gxlh9rrqaH4s30kFyzeXDN7XG3VMVtYCDTlDiXm9Rmwcv15JnmuHTOGMX2CrIpezStDv40nUc91dlwSdAHf2gFE7lMqZiUj5XeIU0eshK8XEJeq1Kx13L9DKREHrSSqROLPBvNXpV4xKzIXFPpBMWPYOxox3QUB9-hgwOakaC3Y5esccD5TAnONg7Z4PwZKeYT-CUbtj5GfwDfQxwswck4h1de5DSpW19_odAjOspgcv6IYMYOotkjzdcJnT-Pg3Vupvk5N6P4e8CAYCNYSmF4ZBNH-iOACZju-1cY0YQHYTnmCjQEO-6XfH-kZbz_EhLxJMJO2hyakLsTTMQl8of34Ex4Q5a12wj_vB-SiF3Iezzg3IfsHvGEAQhjdEgfRBVB8dfHPw0Cmt3woDxF9pe8-bBzdreHk3et4GU2p1t4Yk7X8cSc7-WZPV3QM3v5PGteaDgP3tOwdKS1febIq_nZ8R8"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-loss-04-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +1 −2 | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVNj-M2DL3nVxAe9FSNIMmOYu_Cpx7aS09doGclpsdqFCsQNUmmv76Q7GTjTAY92SD5yMcv8QV-D6azOEbokHY4xm9gYGucA4p4JOj8eQQDzhPByTiHH2BHoCHYcW_Ht8nqOxgg3PmxAz8ig7ONA0TvYWvfkirikcE_74cjgdmF5MqMHYx4wgCEMTokvgqIDnQlLqUWoDTB9q19ESg3SsPRU8TQSgX0vm3PPnS0WkW8RIg2OoRSCVZVUDwmUwDZf7FVGs5o34bYboSA3jrXvmCN2G9WRxOHKbviTy1ACgG_KSWgrARU83ddZ0UBFIPfY_tSK2P6Hs62i0NbTg5HP-JE6cNBJZhsBBTJ8cxBlmDG3eBDe7Bd53Cmsd7pbW0m4MWBFoKpRkMx8f0MxrFbInc27BzCVoIWLNGX1wz7vpNa3wwUSNEwud7cW-it3k7B3SkHr2fW0HBxDb6-Vk8L8ZnHHCY72UuoBdtUUNDhNkNXN9UVS9GE-Aytrujl7PyPg5zDqjcdztMgiHPB17TqgjlPzRW8Is4Vr2gy_HDs4kBynaSzbCvZXrJUh2yseU2r3jvnz6m6G74mzmsuCNLMtNlt9K2sfwE0hK0d_Xu8A9R8Q5w3XD0ASvEFoOENcS4T1QfEVyGk5DJBUh5LSFV-BVG8TBDF60eI_gpS5tRl9Sn3akks72UapFQrlvJnKSeWabIcmWVnP0eM5Z81V9OP4s30I7lmc-Oa689NUhXXhoFMXeJcblKZBS_Xk2bq41I5YxTbK8iirNG0OvjTtB71lGfDJUEf_KEVTOQ0pWJS3md6gzS5yUrwcgl5rUrFXsv1M5ASudFKpkos4mw0e1XiHrMi85FSJyh-BGPH9OQaOPgOHRzQjAS9HbskjQPOa0rz-zsgOH9GinkFvmXB1sfoD-B7iIO9vui8yGFStT4_odAjOspgcv6I-emOZo80b2c-EYN1bnbzay5G8feAAcFGsJTM0gXIPvJVMQHTfn-HEU24I5ZtPubzsvT3RxrG25OQHE8k7MTNoQm5OsFEXCJ_eA_OhDdkmbuNy1OU0PNl-3yVbo4qguKvn28aBDS74Y55suwvefJh5-xuDyfvWsHLLE678ESctuOJOO_LM3naoGfy8nnUPNBwHrynYalIY_tMkUfzUfEf"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-loss-04-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +1 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVNj-M2DL3nVxAe9FSNIMmOYu_Cpx7aS09doGclpsdqFCsQNUmmv76Q7GTjTAY92SD5yMcv8QV-D6azOEbokHY4xm9gYGucA4p4JOj8eQQDzhPByTiHH2BHoCHYcW_Ht8nqOxgg3PmxAz8ig7ONA0TvYWvfkirikcE_74cjgdmF5MqMHYx4wgCEMTokvgqIDnQlLqUWoDTB9q19ESg3SsPRU8TQSgX0vm3PPnS0WkW8RIg2OoRSCVZVUDwmUwDZf7FVGs5o34bYboSA3jrXvmCN2G9WRxOHKbviTy1ACgG_KSWgrARU83ddZ0UBFIPfY_tSK2P6Hs62i0NbTg5HP-JE6cNBJZhsBBTJ8cxBlmDG3eBDe7Bd53Cmsd7pbW0m4MWBFoKpRkMx8f0MxrFbInc27BzCVoIWLNGX1wz7vpNa3wwUSNEwud7cW-it3k7B3SkHr2fW0HBxDb6-Vk8L8ZnHHCY72UuoBdtUUNDhNkNXN9UVS9GE-Aytrujl7PyPg5zDqjcdztMgiHPB17TqgjlPzRW8Is4Vr2gy_HDs4kBynaSzbCvZXrJUh2yseU2r3jvnz6m6G74mzmsuCNLMtNlt9K2sfwE0hK0d_Xu8A9R8Q5w3XD0ASvEFoOENcS4T1QfEVyGk5DJBUh5LSFV-BVG8TBDF60eI_gpS5tRl9Sn3akks72UapFQrlvJnKSeWabIcmWVnP0eM5Z81V9OP4s30I7lmc-Oa689NUhXXhoFMXeJcblKZBS_Xk2bq41I5YxTbK8iirNG0OvjTtB71lGfDJUEf_KEVTOQ0pWJS3md6gzS5yUrwcgl5rUrFXsv1M5ASudFKpkos4mw0e1XiHrMi85FSJyh-BGPH9OQaOPgOHRzQjAS9HbskjQPOa0rz-zsgOH9GinkFvmXB1sfoD-B7iIO9vui8yGFStT4_odAjOspgcv6I-emOZo80b2c-EYN1bnbzay5G8feAAcFGsJTM0gXIPvJVMQHTfn-HEU24I5ZtPubzsvT3RxrG25OQHE8k7MTNoQm5OsFEXCJ_eA_OhDdkmbuNy1OU0PNl-3yVbo4qguKvn28aBDS74Y55suwvefJh5-xuDyfvWsHLLE678ESctuOJOO_LM3naoGfy8nnUPNBwHrynYalIY_tMkUfzUfEf"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-loss-04-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +1 −1 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.4"
+
+GPT-6.2 Sol
+- # Gradient descent: a ball steps down a loss valley in shrinking steps; a second one, with too big a step, jumps across and never settles.
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.4"
+
+Gemini 3.8 Flash
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.4"
+
+Qwen 3.8 Flash
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.4"
+```
+
+</details>
+
+### gd-two-more-steps
+
+> Add two more small steps so the yellow ball stops at 50%.
+
+| before | Claude Haiku 5.5 | GPT-6.2 Sol | Gemini 3.8 Flash | Qwen 3.8 Flash |
+| --- | --- | --- | --- | --- |
+| <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVNj-M2DL3nVxAe9FSNIMmOYu_Cpx7aS09doGclpsdqFCsQNUmmv76Q7GTjTAY92SD5yMcv8QV-D6azOEbokHY4xm9gYGucA4p4JOj8eQQDzhPByTiHH2BHoCHYcW_Ht8nqOxgg3PmxAz8ig7ONA0TvYWvfkirikcE_74cjgdmF5MqMHYx4wgCEMTokvgqIDnQlLqUWoDTB9q19ESg3SsPRU8TQSgX0vm3PPnS0WkW8RIg2OoRSCVZVUDwmUwDZf7FVGs5o34bYboSA3jrXvmCN2G9WRxOHKbviTy1ACgG_KSWgrARU83ddZ0UBFIPfY_tSK2P6Hs62i0NbTg5HP-JE6cNBJZhsBBTJ8cxBlmDG3eBDe7Bd53Cmsd7pbW0m4MWBFoKpRkMx8f0MxrFbInc27BzCVoIWLNGX1wz7vpNa3wwUSNEwud7cW-it3k7B3SkHr2fW0HBxDb6-Vk8L8ZnHHCY72UuoBdtUUNDhNkNXN9UVS9GE-Aytrujl7PyPg5zDqjcdztMgiHPB17TqgjlPzRW8Is4Vr2gy_HDs4kBynaSzbCvZXrJUh2yseU2r3jvnz6m6G74mzmsuCNLMtNlt9K2sfwE0hK0d_Xu8A9R8Q5w3XD0ASvEFoOENcS4T1QfEVyGk5DJBUh5LSFV-BVG8TBDF60eI_gpS5tRl9Sn3akks72UapFQrlvJnKSeWabIcmWVnP0eM5Z81V9OP4s30I7lmc-Oa689Nsi6uDQOZusS53KQyC16uJ83Ux6Vyxii2V5BFWaNpdfCnaT3qKc-GS4I--EMrmMhpSsWkvM_0Bmlyk5Xg5RLyWpWKvZbrZyAlcqOVTJVYxNlo9qrEPWZF5iOlTlD8CMaO6ck1cPAdOjigGQl6O3ZJGgec15Tm93dAcP6MFPMKfMuCrY_RH8D3EAd7fdF5kcOkan1-QqFHdJTB5PwR89MdzR5p3s58Igbr3Ozm11yM4u8BA4KNYCmZpQuQfeSrYgKm_f4OI5pwRyzbfMznZenvjzSMtychOZ5I2ImbQxNydYKJuET-8B6cCW_IMncbl6cooefL9vkq3RxVBMVfP980CGh2wx3zZNlf8uTDztndHk7etYKXWZx24Yk4bccTcd6XZ_K0Qc_k5fOoeaDhPHhPw1KRxvaZIo_mo-I_"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-two-more-steps-before.jpg" width="200" alt="gd-two-more-steps: before"></a><br>[`gradient-descent.reel`](../evals/edit-bases/gradient-descent.reel) | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVLj-M2DL7nVxAe7KkaQZJtxd6FT3toLz11gZ6VmI7VKFYgaZJMf30h2c7EeaAnCyQ_8iPNxxv87lSrcQjQot_iEL6Dgo0yBnzAo4fWngdQYKz3cFLG4CfoAXzv9LDXw260-gEKPG7t0IIdkMBZhx6CtbDRu6gKeCTwz8fh6EFtXXSlhhYGPKEDjyEY9HTlEA3Igl1yyUBID5td88aQr4WEo_UBXcMF-I9Nc7au9atVwEuAoINByAUjRQHZfTIZeP0vNkLCGfWuD82aMei0Mc0bVojdenVUoR-zy_6UDDhj8FMIBnnBoJi-ZZUUGfjg7B6bt0oo1XVw1m3om3x0ONgBR0qfBgpGeM0gi44nDjwHNWx765qDbluDE41yKzeVGoEXA5IxImoJ2cj3EYxDu0RutdsahA0HyUikz-cMu67lUl4NBHBWE16uby3kRm7G4OaUglcTa6gpm4OXc_UkY488pjDJyZ5Dxci6gMwfrj00uylmrA_KhWdoMaOXvfM_DlIOq061OHUD85QyWvpV69R5_LmMFp5SQQs_Gn4acjHAqYzSSbbhZM9JrEMylrTyq84aY8-xumtaekoryjzEnmmS22AbXn0DVB4bPdiPcAOo6NpTWlNxB8jZC0BNa08pj1TvEK9CcE55hMQ8lpAifwURNI8QQat7iHwFyVPqvHjIvXhJrKTxJ_CSlveQ-hVEUhEhkq7vIOWyYGn6Y7vGP0JilUmsHEnFICk_kiiTxIIkx19NTdKjpGJ8CFqPD04lmVqlnh9XSTk_iq-XyOa2idyryH0dIzGal6Nm7KalcsIIsheQREkj_epgT-OQVmO1a8o9dM4eGkZYqhwXhPPbSlwhdWo1wWi-hLwXuSDvefkMJFhqN8HjL1rEWUvyLtgtZuXVZyyHh-yXU3qIi1_BwbZo4IBq8NDpoY3S0OO0LPx0BXoEY8_oQxrE70mwsSHYA9gOQq_nu0KzFCZW63GRQ4dofAJ7Y4-YDkhQe_TTjkiHqtfGTG5-S8XI_u7RIegA2kezeIeSj3TblMO4ZX7AgMrdEEs2n9ORW_r7IzbrdTFFxyMJPXIzqFyqjlMBl8hf1oJRbockcddheRAjerqvj7fx6qjwkP31tVnBodr2N8yjZXdJkwFbo7d7OFnTMJoncZyVJ-I4PU_EaZ6eyeOEPZPnz6OmKXwmT3P5RB4HAM69tb5fKmKbP1OkVr5X_Ac"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-two-more-steps-claude-haiku-5.5.jpg" width="200" alt="Claude Haiku 5.5: after"></a><br>landed · +5 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVQ_j_s2DN3zKQgfOlUnSLKt2C08dWiXTv0BnZWYPqtRrEDUJXf99IVk5y5_0ckCyUc-PpMMiA50JT5KLUBpgs1b9yJQrpWGg6eIoZMK6H3TnXzoabWK-BEh2ugQSiVYVUHxezC9xSlCj7TFKRZA9l_slIYT2rcxdmshYLDOdS_YIA7r1cHEEZwnguJPLUAKAb8pJaCsBFTLt26yowCKwe-we2mUMcMAJ9vHsSvnhJOfcKb06aASTLYCipR44SBLMNN29KHb2753uNCot3rTmBn44UALwVSroZj53oNx6q-RWxu2DmEjQQuW6Mtzh8PQS62_AhRI0TJZry8j9EZv5uLumIs3C2touTgXr8_qaSHueSxlcpKdhEawdQUF7Y1zQBEPXz1UZyxFE-IjtDqjo_ewsW9gcob_SZB7WA2mx2UaBHEueE2rPpjT_HMFr4hzxSuaAz8d-3AguU7WxbaRbCdZ0iEHa97QavDO-VNSd81r4rzhgiDNTJfTRt_J5idAQ9jZyb_HC0DD18R5y9UNoBRPAC1viXOZqN4gnpWQkssESX1cQ6ryGUTxMkEUb24h-hmkzK3L6q736imxKjcv67vuq5bXz0D1LIC-E6C-lizvfxrY9E9Y0pkl7ViWg-UOWSbNMg-WE3-PNcuPmqv5oXg7PyTXbBmW9vz4stTnR3V-lMV5bECmWeFcrlO7gpf17Jmn6dq5YBTbKcim7NG02vvjvKTNrHbLJcEQ_L4TTGTlpGJSXurwBWmz2krw8hryWpWKvZb1I5ASWW0leX1TZ63ZqxKXmBWZzyQGQfEjGDvZKa3m3vfoYI9mIhjs1CdrHHE5FgQnG8dscP6EFPMi_pINGx-j34MfII6W4Gicw09e5DJJrftDDgOiowwm5w8IZuohmh3SciOg96dptM4taX7OYhR_jxgQbARLKQwPbM6R7hKYgOnK_AoTmnBBLMd8Ao3BTrvrfH-kUf06TCnxTMLO3ByakNUJJuI18of34Ex4Q5a52wj_vO8TiW3IUz7iokN2T3jEAIQxOqTvRBVB8df3ZYWAZjteME-Rw0feC9g6u93B0btO8DKb06Y8MKfdeWDO2_TInvbrkb18XDXv4CN7_aRuWgA4jd7TeO1IY_7IkUf51vEf"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-two-more-steps-gpt-6.2-sol.jpg" width="200" alt="GPT-6.2 Sol: after"></a><br>landed · +5 −2 | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVVNj-M2DL3nVxAe9FSNIMm2Yu_Cpx7aS09doGclpsdqFCsQNZOZ_vpCspPNJ3qyQOqRj8-k-AK_B9NbnCL0SFuc4jcwsDHOAUU8EPT-OIEB54ngwziHX2AnoDHYaWent_nWdzBAuPVTD35CBkcbR4jew8a-JVfEA4N_3vcHArMNKZSZepjwAwMQxuiQ-CogOtCV-Cy1AKUJNm_di0C5VhoOniKGTiqg90139KGn1SriZ4Roo0MolWBVBcVtMQWQ_Rc7peGI9m2M3VoIGKxz3Qs2iMN6dTBxnKsr_tQCpBDwm1ICykpAtXzrJjsKoBj8DruXRhkzDHC0fRy7cg44-QlnSl8OKsFkK6BIgRcOsgQzbUcfur3te4cLjXqrN42ZgZ8OtBBMtRqKme89GKf-Grm1YesQNhK0YIm-PFU4DL3U-nxBgRQtk_X68obe6M2c3H3k5M3CGlouTsnrk3paiHseS5ocZCehEWxdQUH7cw-dwlQnLEUT4iO0OqGve-d_AuQaVoPpcekGQZwLXtOqD-Y4_1zBK-Jc8Yrmi1-OfTqQXCfrYttItpMs6ZAva97QavDO-WNSd81r4rzhgiD1TJfDRt_J5hdAQ9jZyb_HC0DD18R5y9UNoBRPAC1viXOZqN4gnqWQkssESXVcQ6ryGUTxMkEUb24h-hmkzKXL6q726imxKhcv67vqq5Y_pVbPAug7AepryfL8p4ZN_4QlnVnSjmU5WK6QZdIs82A58M-2ZvlQczUfFG_ng-SaLc3Sng5nS306VD9Pqjg1DsjULZzLdSpY8LKePXM_XTsXjGI7BdmUPZpWe_8xj2kz691ySTAEv-8EE1k7qZiUl0qcIW3WWwleXkNeq1Kx17J-BFIi660kr2_yrDV7VeISsyLzleQgKH4EY6f09BvY-x4d7NFMBIOd-mSNIy7PBS17YERw_ogU8yh-y4aNj9HvwQ8QR3vaLLzIaZJa9085DIiOMpicP2BeIdHskJZXIq-q0Tq3hPk1i1H8PWJAsBEspWtpE-UYebuZgOmd-Q4TmnBBLN_5Wtbcdbw_UrOen6YUeCZhZ24OTcjqBBPxGvnDe3AmvCHL3G28XokJvWzY--14DlQRFH_9fFshoNmOF8zTzeEzTwZsnd3u4MO7TvAym9OsPDCn6XlgzvP0yJ4m7JG9fJw1T-Eje_0kbxoAOI7e03jtSG3-yJFb-dbxHw"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-two-more-steps-gemini-3.8-flash.jpg" width="200" alt="Gemini 3.8 Flash: after"></a><br>landed · +5 −1 | <a href="https://muskec06.github.io/tinyreel/playground/#z=hVXLruM2DN3nKwhfdFVdQZJtxZ6BV120m646QNeKTcdqFCuQdPPo1xeS7Uye6MoCqUMeHpPiB_zuVKdxDNChb3EM30DBRhkDPuDBQ2dPIygw1ns4KmPwAnoEPzg97vS4nW59BwUeWzt2YEckcNJhgGAtbPQ2ugIeCPzztT94UK2LodTYwYhHdOAxBIOerhyiAVmwcy4ZCOlhs20-GPK1kHCwPqBruAD_tWlO1nV-tQp4DhB0MAi5YKQoIHssJgOv_8VGSDih3g6hWTMGvTam-cAKsV-vDioMU3XZn5IBZwx-E4JBXjAo5m9ZJUcGPji7w-ajEkr1PZx0F4YmnwKOdsSJ0sVAwQivGWQx8MyB56DGdrCu2euuMzjTKFu5qdQEPBuQjBFRS8gmvs9gHLt7ZKtdaxA2HCQjkT5fKuz7jkt5vSCAs5rwcn17Q27kZkpujil5NbOGmrIlebmoJxl75jGnSUF2HCpG1gVkfn_toSVMsWB9UC68QosFfd87_xMg1bDqVYdzNzBPKaOlX3VOnaafy2jhKRW08NPFiyFnA5zKaJ1tG052nEQd0mVJK7_qrTH2FNVd09JTWlHmIfZMk8IG2_DqF0DlsdGj_Qo3gIquPaU1FQ-AnL0B1LT2lPJI9QHxLgXnlEdIrOMeUuTvIILmESJo9QiR7yB5Kp0XT7UXb4kVqXhePlVf1O8g5VS-fCq_vBcsTX9s1_hHSFSZROVIEoOk-kiiTBILkgL_bGqSDiUV00HQejpwKsncKvVyuFrK5VAshzxbmgZ47BRK-ToWy2heTp6pl-6dM0aQnYBkSh7pV3t7nEa0mrSuKffQO7tvGGFJNy4I57c6XCF10lowmt9DPotckM-8fAUSLKktOC0f8qwl-RTsFrPy6hLF8JD9cEqP8dlXsLcdGtijGj30euyiNQw4PxV-3gEDgrEn9CGN4bdk2NgQ7B5sD2HQy1ahWUoT1Xp-xqFHND6BvbEHTOsjqB36-YVIa2rQxsxhfk1iZH8P6BB0AO3jtbiFUoy02ZTD-MZ8hxGVuyGW7lzmFXcf74_YqtdnKQaeSOiJm0HlkjpOBbxH_rAWjHJbJIm7DvfrMKLn7fq8Ga-BCg_ZXz_fVXCo2uGGebzZn9NcQGt0u4OjNQ2jeTLHSXlhjrPzwpym6ZU9ztcre_46a5rBV_byTd44AHAarPXDvSO2-StHauVHx38"><img src="https://muskec06.github.io/tinyreel/media/edits/gd-two-more-steps-qwen3.8-flash.jpg" width="200" alt="Qwen 3.8 Flash: after"></a><br>landed · +5 −1 |
+
+<details><summary>Lines out and in</summary>
+
+```diff
+Claude Haiku 5.5
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ follow b1 15.0s..15.5s path=loss to=49% ease=inout
++ follow b1 16.2s..16.7s path=loss to=50% ease=inout
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s,15.0s,16.2s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5,loss 0.45,loss 0.42"
++ sfx 15.0s click vol=0.3
++ sfx 16.2s click vol=0.3
+
+GPT-6.2 Sol
+- # Gradient descent: a ball steps down a loss valley in shrinking steps; a second one, with too big a step, jumps across and never settles.
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ follow b1 14.7s..15.2s path=loss to=49.5% ease=inout
++ follow b1 15.9s..16.4s path=loss to=50% ease=inout
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s,14.7s,15.9s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5,loss 0.4,loss 0.3"
++ sfx 14.7s click vol=0.3
++ sfx 15.9s click vol=0.3
+
+Gemini 3.8 Flash
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ follow b1 14.7s..15.2s path=loss to=49.3% ease=inout
++ follow b1 15.9s..16.4s path=loss to=50% ease=inout
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s,14.7s,15.9s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5,loss 0.45,loss 0.42"
++ sfx 14.7s click vol=0.3
++ sfx 15.9s click vol=0.3
+
+Qwen 3.8 Flash
+- words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5"
++ follow b1 14.7s..15.2s path=loss to=49% ease=inout
++ follow b1 15.9s..16.4s path=loss to=50% ease=inout
++ words lv 7.5s,8.7s,9.9s,11.1s,12.3s,13.5s,14.7s,15.9s "loss 9.0,loss 5.2,loss 2.9,loss 1.6,loss 0.9,loss 0.6,loss 0.5,loss 0.4,loss 0.3"
++ sfx 14.7s click vol=0.3
++ sfx 15.9s click vol=0.3
 ```
 
 </details>
