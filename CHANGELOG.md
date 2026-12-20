@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Measured: `words` cue lists in 2,141 saved answers are right 93 of 96 times; the 3 misses (one time per word) are one model, so the rule stays (D-143).
 - Playground: every example is in the menu (17 of 45 were), and a test keeps the list complete; opening a share link fetches only the gallery scenes whose voice lines it reuses, not all of them.
 
 ## 0.189.0 — 2026-12-20 (Agents edit binary count)
