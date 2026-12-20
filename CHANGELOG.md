@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.183.0 — 2026-12-20 (Neural network)
 - New example `neural-net` (27 s): a 3-4-2 network picks cat from three features; units fade to their activation, strong weights light up layer by layer. 1,791 tokens, 5.6× fewer than SVG + CSS (twenty lines make it the longest scene per second).
 
 ## 0.182.0 — 2026-12-20 (Agents edit half-life)
