@@ -201,7 +201,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 189 | Cue lists, counted | 2 | done |
 | 190 | Ready to launch | 4 | done |
 | 191 | After the release (waits for the owner) | 3 | waiting |
-| 192 | Piper in the playground (after the release; license question first) | 3 | planned |
+| 192 | Piper in the playground (02 waits for the owner's yes) | 3 | waiting |
 
 ## Phase 190 — Ready to launch
 
@@ -222,6 +222,14 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 | [02-first-feedback](steps/phase-191/02-first-feedback.md) | pending | |
 | [03-phase191-gate](steps/phase-191/03-phase191-gate.md) | pending | |
 
+## Phase 192 — Piper in the playground
+
+| Step | State | Commit |
+| --- | --- | --- |
+| [01-feasibility](steps/phase-192/01-feasibility.md) | done | HASH |
+| [02-natural-voice](steps/phase-192/02-natural-voice.md) | pending | |
+| [03-phase192-gate](steps/phase-192/03-phase192-gate.md) | pending | |
+
 ## Tried and rejected
 
 - A fan-out `lines` shorthand: 0.15 % of saved answers, 0.62 % of the gallery (D-142).
@@ -231,6 +239,11 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 - `display:none` on parts outside their time to cut the first frame's layout: the layout is 2 ms of CPU, and it would cancel the CSS animations the player holds (D-107).
 
 ## Handoff notes (last 3)
+
+### phase-192/01-feasibility — done (HASH)
+- What exists: docs/reports/2026-12-22-piper-browser.md; the gallery voice runs in Chromium (4× real time) with GPL-free phonemes (misaki-js); step files for 192. Done early because 191 waits for npm.
+- Decision: D-146. Open: the owner's yes for 192/02; a real phone, Safari and Firefox are not tried.
+- Next step will use: npm for 191/01, or playground/index.html #mix for 192/02. Left: none.
 
 ### phase-190/04-playground-voices — done (d8eab3e)
 - What exists: share links reuse the recorded voices; edited `say` lines are named and striped, with "One voice for all lines"; only the newest build shows (playground/index.html).
@@ -242,9 +255,3 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 - What exists: report docs/reports/2026-12-20-phase-190.md, 0.191.0 (release candidate), phase-191 step files (install check, first feedback, gate).
 - The release waits only for the owner: docs/launch/RELEASE.md, phase-5/04. Phase 191 starts after `npm view tinyreel version` shows it.
 - Next step will use: npm, README/AGENTS.md quick starts. Left: none for the agent until the owner publishes.
-
-### phase-190/02-first-screen — done (c6e364a)
-- What exists: README "Six scenes, one file each" (seasons, neural-net, dns, supply-demand, doppler, agent-edit) above Overview, with a two-line clone+build; docs/launch/{show-hn,linkedin,reddit-*}.md lead with the same six MP4 links; test/first-screen.test.js keeps all of them in step.
-- Picked by range and by a still grid (one per field); the full gallery stays below unchanged.
-- Next step will use: phase-190/03 gate (0.191.0, release candidate).
-- Open/Left: confirm Pages built the media for the newest scenes (dns, neural-net, binary-count …) so the first-screen posters load.
