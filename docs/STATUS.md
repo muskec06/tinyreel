@@ -227,7 +227,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-feasibility](steps/phase-192/01-feasibility.md) | done | a46965d |
-| [02-natural-voice](steps/phase-192/02-natural-voice.md) | done | HASH |
+| [02-natural-voice](steps/phase-192/02-natural-voice.md) | done | 38531fa |
 | [03-phase192-gate](steps/phase-192/03-phase192-gate.md) | pending | |
 
 ## Tried and rejected
@@ -240,7 +240,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 ## Handoff notes (last 3)
 
-### phase-192/02-natural-voice — done (HASH)
+### phase-192/02-natural-voice — done (38531fa)
 - What exists: "Natural voice" in playground/index.html, playground/voice-worker.js, tools/vendor.mjs (Pages runs it); tidyVoice and resample moved to src/synth.js (still exported by src/node.js).
 - Run: `node tools/vendor.mjs`, then `node tools/playground-voices.mjs passwords --model <voice.onnx>` (real voice in Chromium: 7 s to the first line, 2 s for the next).
 - Decision: D-147. Left: Firefox, Safari and a real phone are not tried; the owner has not listened yet.
