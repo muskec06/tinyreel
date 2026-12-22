@@ -34,6 +34,7 @@ test('playground voices: a share link keeps the recorded voice, an edited line i
   // the natural voice (a stand-in worker): offered with its size, speaks the edited line and the next edit; a failure is said and can be tried again
   assert.match(r.offer.natural, /^Natural voice \(about \d+ MB, once\)$/);
   for (const k of ['natural', 'again']) assert.deepEqual([r[k].browser, r[k].message], [0, ''], k);
+  assert.ok(r.natural.downloadedDb > -40, `the edited line in the downloaded SVG is at ${r.natural.downloadedDb} dB`);
   assert.match(r.failed.message, /^The natural voice did not work \(.+\)\. Line \d+ is new or changed/);
   assert.match(r.failed.natural, /^Try/);
 });

@@ -12,6 +12,7 @@ import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
+import { decodeModel, xmlToModel } from '../src/codeaudio.js';
 
 const a = process.argv.slice(2), oi = a.indexOf('-o'), out = oi >= 0 ? a.splice(oi, 2)[1] : null, take = (f) => { const i = a.indexOf(f); return i >= 0 ? a.splice(i, 2)[1] : null; }, model = take('--model'), save = take('--save'), ex = a[0] ?? 'hello';
 const ROOT = resolve('.'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.json': 'application/json' };
@@ -68,7 +69,11 @@ const quiet = (p) => p.waitForFunction(() => document.getElementById('mix').hidd
   await p.waitForFunction(() => document.getElementById('mix').hidden || /did not work/.test(document.getElementById('mixmsg').textContent), null, { timeout: 120000 });
   r.natural = { ...await read(p), ms: Date.now() - t0 };
   if (!r.natural.browser) {
-    if (save) writeFileSync(save, await p.evaluate(() => document.querySelector('#stage > svg').outerHTML));
+    // the file a visitor gets from "Download SVG": how loud is the edited line in it?
+    const [d] = await Promise.all([p.waitForEvent('download'), p.click('#dl')]), svg = readFileSync(await d.path(), 'utf8');
+    if (save) writeFileSync(save, svg);
+    const xml = /<audio-code[\s\S]*<\/audio-code>/.exec(svg)[0], m = xmlToModel(xml), t = m.tracks.find((x) => /Indeed\.$/.test(x.text ?? '')), y = decodeModel(m).slice(t.at * m.sr, t.at * m.sr + t.frames * m.hop);
+    r.natural.downloadedDb = +(10 * Math.log10(y.reduce((s, v) => s + v * v, 0) / y.length)).toFixed(1);
     const t1 = Date.now();
     await built(p, () => p.fill('#src', edited.replace('Indeed.', 'Indeed so.')));
     await quiet(p);
