@@ -209,7 +209,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
 | [02-first-screen](steps/phase-190/02-first-screen.md) | done | c6e364a |
 | [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | done | 5d82598 |
-| [04-playground-voices](steps/phase-190/04-playground-voices.md) | done | HASH |
+| [04-playground-voices](steps/phase-190/04-playground-voices.md) | done | d8eab3e |
 
 ## Phase 191 — After the release (waits for the owner)
 
@@ -231,7 +231,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 ## Handoff notes (last 3)
 
-### phase-190/04-playground-voices — done (HASH)
+### phase-190/04-playground-voices — done (d8eab3e)
 - What exists: share links reuse the recorded voices; edited `say` lines are named and striped, with "One voice for all lines"; only the newest build shows (playground/index.html).
 - Run: `node tools/playground-voices.mjs passwords -o x.png`; checked on all 43 examples with a voice.
 - Decision: D-144 (recorded voices stay by default). Open: Piper in the browser, the owner's license decision.
