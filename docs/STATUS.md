@@ -226,7 +226,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 | Step | State | Commit |
 | --- | --- | --- |
-| [01-feasibility](steps/phase-192/01-feasibility.md) | done | HASH |
+| [01-feasibility](steps/phase-192/01-feasibility.md) | done | a46965d |
 | [02-natural-voice](steps/phase-192/02-natural-voice.md) | pending | |
 | [03-phase192-gate](steps/phase-192/03-phase192-gate.md) | pending | |
 
@@ -240,7 +240,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 ## Handoff notes (last 3)
 
-### phase-192/01-feasibility — done (HASH)
+### phase-192/01-feasibility — done (a46965d)
 - What exists: docs/reports/2026-12-22-piper-browser.md; the gallery voice runs in Chromium (4× real time) with GPL-free phonemes (misaki-js); step files for 192. Done early because 191 waits for npm.
 - Decision: D-146. Open: the owner's yes for 192/02; a real phone, Safari and Firefox are not tried.
 - Next step will use: npm for 191/01, or playground/index.html #mix for 192/02. Left: none.
