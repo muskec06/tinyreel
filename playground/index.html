@@ -27,7 +27,7 @@
   #lane:empty { display:none; }
   #lane div { position:absolute; top:4px; height:12px; border-radius:3px; background:#38bdf8; color:#06121f; font:10px/12px ui-monospace, monospace; padding-left:3px; overflow:hidden; white-space:nowrap; cursor:pointer; box-sizing:border-box; }
   #lane div.browser { background:repeating-linear-gradient(135deg, #f0b429 0 6px, #d99a1c 6px 12px); }
-  #mix { padding:8px 16px; border-top:1px solid var(--line); color:#f0b429; font-size:12.5px; } #mix label { color:var(--text); white-space:nowrap; cursor:pointer; }
+  #mix { padding:8px 16px; border-top:1px solid var(--line); color:#f0b429; font-size:12.5px; } #mix label { color:var(--text); white-space:nowrap; cursor:pointer; } #mix button { padding:2px 8px; } #mix button:disabled { opacity:.6; cursor:default; }
   #lane div.bad { background:var(--bad); } #lane div:hover { outline:1px solid var(--text); }
   #err { padding:0 16px; font:12.5px ui-monospace, monospace; white-space:pre-wrap; max-height:30%; overflow:auto; }
   #err:not(:empty) { padding:8px 16px; border-top:1px solid var(--line); }
@@ -74,9 +74,9 @@
   <div class="left">
     <div class="ed"><pre id="gut" aria-hidden="true"></pre><textarea id="src" spellcheck="false" aria-label="tinyreel source"></textarea></div>
     <div id="lane" title="Voices on the reel's clock: one bar per say line (red: it talks over the one before; yellow stripes: read by this browser's voice)"></div>
-    <div id="mix" role="status" hidden><span id="mixmsg"></span> <label id="onelabel"><input type="checkbox" id="one"> One voice for all lines</label></div>
+    <div id="mix" role="status" hidden><span id="mixmsg"></span> <label id="onelabel"><input type="checkbox" id="one"> One voice for all lines</label> <button id="natural" hidden>Natural voice</button></div>
     <div id="err"></div>
-    <div id="note">Drop a WAV or MP3 here to add it as a <code>clip</code> track. New or changed <code>say</code> lines are read by your browser's voice until you build with the CLI.</div>
+    <div id="note">Drop a WAV or MP3 here to add it as a <code>clip</code> track. New or changed <code>say</code> lines are read by your browser's voice until you turn on the natural voice (English) or build with the CLI.</div>
     <div id="drop">Drop audio to encode it into the SVG</div>
   </div>
   <div class="right">
@@ -152,12 +152,58 @@ function lane(voices, D, warnings, silent = []) {
 // Lines without recorded sound are read by the browser, so an edited line can bring in a second speaker: say which
 // lines, and offer one voice for the whole scene. `one` = the recorded voices were left out to keep one speaker.
 const unvoiced = (r) => [...new Set(r.warnings.filter((w) => /: no voice engine/.test(w)).map((w) => +/^line (\d+)/.exec(w)[1]))];
-function mix(silent, says, one) {
+function mix(silent, says, one, want) {
   const mixed = silent.length > 0 && silent.length < says, who = silent.length > 1 ? `Lines ${silent.join(', ')} are` : `Line ${silent[0]} is`;
   $('mix').hidden = !silent.length;
-  $('onelabel').hidden = !mixed && !one;
-  $('mixmsg').textContent = mixed ? `${who} new or changed: this browser's voice reads ${silent.length > 1 ? 'them' : 'it'}, so the speaker changes, and a downloaded SVG has no recorded sound there.`
-    : "This browser's voice reads every line; a downloaded SVG has no recorded voice (build with the CLI for one).";
+  $('onelabel').hidden = (!mixed && !one) || natural.state === 'on';
+  $('mixmsg').textContent = natural.state === 'on' && want.length ? `Speaking ${want.length > 1 ? `${want.length} lines` : 'the line'} with the natural voice…`
+    : mixed ? `${who} new or changed: this browser's voice reads ${silent.length > 1 ? 'them' : 'it'}, so the speaker changes, and a downloaded SVG has no recorded sound there.`
+      : "This browser's voice reads every line; a downloaded SVG has no recorded voice (build with the CLI for one).";
+  if (natural.error) $('mixmsg').textContent = `The natural voice did not work (${natural.error}). ${$('mixmsg').textContent}`;
+  const b = $('natural');
+  b.hidden = !want.length || natural.state === 'on';
+  b.disabled = natural.state === 'loading';
+  if (natural.state === 'off') b.textContent = natural.error ? 'Try the natural voice again' : natural.kept ? 'Natural voice' : 'Natural voice (about 75 MB, once)';
+}
+
+// "Natural voice": the gallery's own voice, run in this browser by voice-worker.js after a click (English only).
+const VOICE = 'piper:en_US-ljspeech-medium';
+const natural = { state: 'off', error: '', kept: false, worker: null, calls: new Map(), n: 0, spoken: new Map() };
+globalThis.caches?.open('tinyreel-voice').then((c) => c.keys()).then((k) => { natural.kept = k.length > 0; }).catch(() => {});
+function ask(msg) {
+  if (!natural.worker) {
+    const w = natural.worker = new Worker('voice-worker.js', { type: 'module' });
+    const end = (e) => { for (const c of natural.calls.values()) c.no(new Error(e)); natural.calls.clear(); w.terminate(); if (natural.worker === w) natural.worker = null; };
+    w.onerror = (e) => end(e.message || 'its program did not load');
+    w.onmessage = ({ data: d }) => {
+      if (d.total) { $('natural').textContent = `Downloading the voice: ${Math.round(d.got / 1e6)} of ${Math.round(d.total / 1e6)} MB`; if (d.got > d.total - 1e6) $('natural').textContent = 'Starting the voice…'; return; }
+      const c = natural.calls.get(d.id); natural.calls.delete(d.id);
+      if (c) d.error ? c.no(new Error(d.error)) : c.ok(d);
+    };
+  }
+  return new Promise((ok, no) => { const id = ++natural.n; natural.calls.set(id, { ok, no }); natural.worker.postMessage({ id, ...msg }); });
+}
+const spokenKey = (text, o) => JSON.stringify([text, +o.rate, o.sr]);
+function naturalFailed(e) { natural.state = 'off'; natural.error = e.message; }
+$('natural').onclick = async () => {
+  natural.state = 'loading'; natural.error = '';
+  $('natural').disabled = true; $('natural').textContent = 'Starting the voice…';
+  try { await ask({ load: true }); natural.state = 'on'; natural.kept = true; } catch (e) { naturalFailed(e); }
+  build();
+};
+// Speak the lines a build left to the browser, then build again; typing goes on meanwhile and a newer build wins.
+async function speakLines(want, run) {
+  try {
+    await new Promise((ok) => setTimeout(ok, 400)); // a pause in typing, not every half-written line
+    for (const w of want) {
+      if (run !== builds) return;
+      const k = spokenKey(w.text, w);
+      if (!natural.spoken.has(k)) natural.spoken.set(k, (await ask(w)).pcm);
+    }
+    // a scene that plays now ends or is paused before its picture is replaced
+    while (run === builds && stage.querySelector('svg [role=status]')?.textContent.startsWith('playing')) await new Promise((ok) => setTimeout(ok, 300));
+  } catch (e) { naturalFailed(e); }
+  if (run === builds) build();
 }
 function selectLine(ln) {
   const lines = src.value.split('\n'), start = lines.slice(0, ln - 1).reduce((s, l) => s + l.length + 1, 0);
@@ -169,7 +215,7 @@ const kb = (n) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
 for (const n of EXAMPLES) $('ex').add(new Option(n, n));
 // MP4s are built in CI (tools/media.mjs) and served from Pages under /media/; absent locally.
 const media = fetch('../media/index.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
-const voices = {}; // language -> voice name used in the gallery
+const voices = { en: 'piper:en_US-ljspeech-medium' }; // language -> voice name used in the gallery
 // Take an example's recorded voices, each language under the name it was built with (part of the cache key).
 async function takeVoices(n, reel, first) {
   const [base, ...more] = langsOf(reel);
@@ -207,16 +253,19 @@ async function build() {
   const t0 = performance.now(), size = new Blob([src.value]).size;
   if (size > MAX_SCENE) { problems([['e', `this scene is ${kb(size)}; the playground builds scenes up to ${kb(MAX_SCENE)} (tinyreel build on your computer takes any size)`]]); $('lane').replaceChildren(); return; }
   try {
+    let want = []; // lines the natural voice could speak
     const make = (reuse) => compile(src.value, {
-      reuse, voice: null, lang: syncLangs(), defaultVoice: voices[langsOf(src.value)[0]], voiceFor: (l) => voices[l] ?? l,
+      reuse, voice: (text, o) => { if (o.voice !== VOICE) return null; const k = spokenKey(text, o), pcm = natural.spoken.get(k); if (!pcm) want.push({ text, rate: +o.rate, sr: o.sr }); return pcm ? pcm.slice() : null; }, lang: syncLangs(), defaultVoice: voices[langsOf(src.value)[0]], voiceFor: (l) => voices[l] ?? l,
       clip: async (name) => { const c = clips.get(name); if (!c) throw new Error(`clip "${name}": drop that audio file on the editor first`); return c; },
       shot: async (name) => { const r = await fetch(`../examples/${name}`); if (!r.ok) throw new Error(`shot "${name}": only files in examples/ can be loaded here`); return r.text(); },
     });
     let r = await make(cache), silent = unvoiced(r);
-    const one = $('one').checked && silent.length > 0;
-    if (one) { r = await make(new Map()); silent = unvoiced(r); }
+    const one = $('one').checked && silent.length > 0 && natural.state !== 'on';
+    if (one) { want = []; r = await make(new Map()); silent = unvoiced(r); }
     if (run !== builds) return;
-    mix(silent, new Set((r.voices ?? []).map((v) => v.ln)).size, one);
+    mix(silent, new Set((r.voices ?? []).map((v) => v.ln)).size, one, want);
+    for (const [k, v] of voiceCache(r.svg)) cache.set(k, v); // a line spoken here is not encoded again
+    if (natural.state === 'on' && want.length) speakLines(want, run);
     problems([...r.warnings.filter((w) => !/no voice engine/.test(w)).map((w) => ['w', w]), ...(r.notes ?? []).map((n) => ['n', n])]);
     lane(r.voices ?? [], r.stats.duration, r.warnings, silent);
     stage.innerHTML = r.svg;

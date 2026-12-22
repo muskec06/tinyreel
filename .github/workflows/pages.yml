@@ -23,6 +23,8 @@ jobs:
         run: CHROME_PATH=$(command -v google-chrome || command -v chromium) node tools/models-page.mjs --stills --out media/models
       - name: Stills for docs/EDITS.md -> /media/edits/
         run: CHROME_PATH=$(command -v google-chrome || command -v chromium) node tools/edits-page.mjs --stills --out media/edits
+      - name: What the playground's natural voice runs on -> /playground/vendor/
+        run: node tools/vendor.mjs
       - run: rm -rf node_modules evals   # keep the Pages artifact small
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

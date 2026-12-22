@@ -201,7 +201,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 189 | Cue lists, counted | 2 | done |
 | 190 | Ready to launch | 4 | done |
 | 191 | After the release (waits for the owner) | 3 | waiting |
-| 192 | Piper in the playground (02 waits for the owner's yes) | 3 | waiting |
+| 192 | Piper in the playground (03 after a try on a phone, Firefox and Safari) | 3 | active |
 
 ## Phase 190 — Ready to launch
 
@@ -227,7 +227,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 | Step | State | Commit |
 | --- | --- | --- |
 | [01-feasibility](steps/phase-192/01-feasibility.md) | done | a46965d |
-| [02-natural-voice](steps/phase-192/02-natural-voice.md) | pending | |
+| [02-natural-voice](steps/phase-192/02-natural-voice.md) | done | HASH |
 | [03-phase192-gate](steps/phase-192/03-phase192-gate.md) | pending | |
 
 ## Tried and rejected
@@ -240,6 +240,12 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 ## Handoff notes (last 3)
 
+### phase-192/02-natural-voice — done (HASH)
+- What exists: "Natural voice" in playground/index.html, playground/voice-worker.js, tools/vendor.mjs (Pages runs it); tidyVoice and resample moved to src/synth.js (still exported by src/node.js).
+- Run: `node tools/vendor.mjs`, then `node tools/playground-voices.mjs passwords --model <voice.onnx>` (real voice in Chromium: 7 s to the first line, 2 s for the next).
+- Decision: D-147. Left: Firefox, Safari and a real phone are not tried; the owner has not listened yet.
+- Next step will use: 192/03 gate after that; 191/01 waits for npm.
+
 ### phase-192/01-feasibility — done (a46965d)
 - What exists: docs/reports/2026-12-22-piper-browser.md; the gallery voice runs in Chromium (4× real time) with GPL-free phonemes (misaki-js); step files for 192. Done early because 191 waits for npm.
 - Decision: D-146. Open: the owner's yes for 192/02; a real phone, Safari and Firefox are not tried.
@@ -250,8 +256,3 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 - Run: `node tools/playground-voices.mjs passwords -o x.png`; checked on all 43 examples with a voice.
 - Decision: D-144 (recorded voices stay by default). Open: Piper in the browser is phase 192 (D-145).
 - Next step will use: npm, once the owner has published 0.191.0 (phase-5/04). Left: none.
-
-### phase-190/03-phase190-gate — done (5d82598)
-- What exists: report docs/reports/2026-12-20-phase-190.md, 0.191.0 (release candidate), phase-191 step files (install check, first feedback, gate).
-- The release waits only for the owner: docs/launch/RELEASE.md, phase-5/04. Phase 191 starts after `npm view tinyreel version` shows it.
-- Next step will use: npm, README/AGENTS.md quick starts. Left: none for the agent until the owner publishes.

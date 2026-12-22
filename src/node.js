@@ -7,6 +7,8 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync, existsSy
 import { tmpdir } from 'node:os';
 import { join, dirname, basename } from 'node:path';
 import { SR } from './codeaudio.js';
+import { resample, tidyVoice } from './synth.js';
+export { resample, tidyVoice };
 
 /** Read a 16-bit PCM or 32-bit float WAV; returns mono Float32Array resampled to `to` Hz (default SR). */
 export function readWav(buf, to = SR) {
@@ -32,33 +34,6 @@ export function readWav(buf, to = SR) {
   return resample(mono, fmt.rate, to);
 }
 
-/** Kaiser window weight for |u| <= 1 (I0 by its power series). */
-function kaiser(u, beta) {
-  const i0 = (x) => { let s = 1, t = 1; for (let k = 1; k < 30; k++) { t *= (x / (2 * k)) ** 2; s += t; } return s; };
-  return i0(beta * Math.sqrt(Math.max(0, 1 - u * u))) / i0(beta);
-}
-
-/**
- * Band-limited resampler: windowed-sinc low-pass at 94 % of the lower Nyquist, 64 zero crossings a side,
- * Kaiser beta 8 (about 80 dB stopband), so nothing above the new Nyquist folds back (bench/ABOVE-8K.md).
- */
-export function resample(x, from, to) {
-  if (from === to) return x;
-  const fc = (0.47 * Math.min(from, to)) / from, W = Math.ceil(32 / fc), n = Math.floor((x.length * to) / from), out = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const t = (i * from) / to, j0 = Math.ceil(t - W), j1 = Math.floor(t + W);
-    let acc = 0, norm = 0;
-    for (let j = j0; j <= j1; j++) {
-      const d = t - j, a = 2 * Math.PI * fc * d;
-      const h = (d === 0 ? 2 * fc : Math.sin(a) / (Math.PI * d)) * kaiser(d / W, 8);
-      norm += h;
-      if (j >= 0 && j < x.length) acc += x[j] * h;
-    }
-    out[i] = acc / norm;
-  }
-  return out;
-}
-
 export function writeWav(path, pcm, rate = SR) {
   const b = Buffer.alloc(44 + pcm.length * 2);
   b.write('RIFF', 0); b.writeUInt32LE(36 + pcm.length * 2, 4); b.write('WAVEfmt ', 8);
@@ -72,17 +47,6 @@ let espeak;
 export function hasEspeak() {
   if (espeak === undefined) { try { execFileSync('espeak-ng', ['--version'], { stdio: 'ignore' }); espeak = true; } catch { espeak = false; } }
   return espeak;
-}
-
-/** Trim silence at both ends and peak-normalise to 0.8. */
-export function tidyVoice(x) {
-  let a = 0, b = x.length - 1, peak = 0;
-  while (a < b && Math.abs(x[a]) < 1e-3) a++;
-  while (b > a && Math.abs(x[b]) < 1e-3) b--;
-  x = x.slice(a, b + 1);
-  for (const v of x) peak = Math.max(peak, Math.abs(v));
-  if (peak > 0) for (let i = 0; i < x.length; i++) x[i] *= 0.8 / peak;
-  return x;
 }
 
 function withTmp(fn) {

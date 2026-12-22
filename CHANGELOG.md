@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Playground: "Natural voice" speaks new and changed English `say` lines with the gallery's own Piper voice, in the browser, after a click and one download of about 75 MB; the downloaded SVG then has their sound too. No GPL code (misaki-js for phonemes, D-146); nothing added to the npm package or to `npm install` (tools/vendor.mjs, run by the Pages workflow).
 - Playground voices: a scene opened from a share link keeps the recorded voices (it never did: the voice name was not set, so the browser read every line). A new or changed `say` line is named under the editor and striped in the voice lane, and "One voice for all lines" lets the browser read the whole scene so the speaker does not change. A slow older build no longer replaces a newer one.
 - bench/LOUDNESS.md measured again over all 47 gallery scenes: voices within 0.8 dB.
 

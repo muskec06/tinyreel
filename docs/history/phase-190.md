@@ -11,3 +11,8 @@
 - Picked by range and by a still grid (one per field); the full gallery stays below unchanged.
 - Next step will use: phase-190/03 gate (0.191.0, release candidate).
 - Open/Left: confirm Pages built the media for the newest scenes (dns, neural-net, binary-count …) so the first-screen posters load.
+
+### phase-190/03-phase190-gate — done (5d82598)
+- What exists: report docs/reports/2026-12-20-phase-190.md, 0.191.0 (release candidate), phase-191 step files (install check, first feedback, gate).
+- The release waits only for the owner: docs/launch/RELEASE.md, phase-5/04. Phase 191 starts after `npm view tinyreel version` shows it.
+- Next step will use: npm, README/AGENTS.md quick starts. Left: none for the agent until the owner publishes.
