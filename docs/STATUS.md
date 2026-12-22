@@ -201,6 +201,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 189 | Cue lists, counted | 2 | done |
 | 190 | Ready to launch | 4 | done |
 | 191 | After the release (waits for the owner) | 3 | waiting |
+| 192 | Piper in the playground (after the release; license question first) | 3 | planned |
 
 ## Phase 190 — Ready to launch
 
@@ -234,7 +235,7 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 ### phase-190/04-playground-voices — done (d8eab3e)
 - What exists: share links reuse the recorded voices; edited `say` lines are named and striped, with "One voice for all lines"; only the newest build shows (playground/index.html).
 - Run: `node tools/playground-voices.mjs passwords -o x.png`; checked on all 43 examples with a voice.
-- Decision: D-144 (recorded voices stay by default). Open: Piper in the browser, the owner's license decision.
+- Decision: D-144 (recorded voices stay by default). Open: Piper in the browser is phase 192 (D-145).
 - Next step will use: npm, once the owner has published 0.191.0 (phase-5/04). Left: none.
 
 ### phase-190/03-phase190-gate — done (5d82598)
