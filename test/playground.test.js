@@ -23,3 +23,12 @@ test('the playground lists every example in examples/', async () => {
   const files = readdirSync(new URL('../examples/', import.meta.url)).filter((f) => f.endsWith('.reel')).map((f) => f.slice(0, -5));
   assert.deepEqual([...listed].sort(), files.sort());
 });
+
+test('playground voices: a share link keeps the recorded voice, an edited line is named, one voice reads all on request', { skip: !chrome && 'no Chrome', timeout: 120000 }, () => {
+  const r = JSON.parse(execFileSync(process.execPath, ['tools/playground-voices.mjs', 'hello'], { encoding: 'utf8', env: { ...process.env, CHROME_PATH: chrome } }));
+  const n = r.menu.lines;
+  assert.ok(n > 1);
+  for (const k of ['menu', 'link', 'undone']) assert.deepEqual([r[k].browser, r[k].message], [0, ''], k);
+  for (const k of ['edited', 'linkEdited']) { assert.deepEqual([r[k].browser, r[k].marked, r[k].choice], [1, 1, true], k); assert.match(r[k].message, /^Line \d+ is new or changed/); }
+  assert.deepEqual([r.oneVoice.browser, r.oneVoice.choice], [n, true]);
+});

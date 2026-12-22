@@ -199,7 +199,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | 187 | Counting in binary | 2 | done |
 | 188 | Agents edit binary count | 2 | done |
 | 189 | Cue lists, counted | 2 | done |
-| 190 | Ready to launch | 3 | done |
+| 190 | Ready to launch | 4 | done |
 | 191 | After the release (waits for the owner) | 3 | waiting |
 
 ## Phase 190 — Ready to launch
@@ -209,6 +209,7 @@ Each session does the first "pending" or "partial" step below. Rules: CLAUDE.md 
 | [01-release-check](steps/phase-190/01-release-check.md) | done | fc6dce8 |
 | [02-first-screen](steps/phase-190/02-first-screen.md) | done | c6e364a |
 | [03-phase190-gate](steps/phase-190/03-phase190-gate.md) | done | 5d82598 |
+| [04-playground-voices](steps/phase-190/04-playground-voices.md) | done | HASH |
 
 ## Phase 191 — After the release (waits for the owner)
 
@@ -230,6 +231,12 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 
 ## Handoff notes (last 3)
 
+### phase-190/04-playground-voices — done (HASH)
+- What exists: share links reuse the recorded voices; edited `say` lines are named and striped, with "One voice for all lines"; only the newest build shows (playground/index.html).
+- Run: `node tools/playground-voices.mjs passwords -o x.png`; checked on all 43 examples with a voice.
+- Decision: D-144 (recorded voices stay by default). Open: Piper in the browser, the owner's license decision.
+- Next step will use: npm, once the owner has published 0.191.0 (phase-5/04). Left: none.
+
 ### phase-190/03-phase190-gate — done (5d82598)
 - What exists: report docs/reports/2026-12-20-phase-190.md, 0.191.0 (release candidate), phase-191 step files (install check, first feedback, gate).
 - The release waits only for the owner: docs/launch/RELEASE.md, phase-5/04. Phase 191 starts after `npm view tinyreel version` shows it.
@@ -240,9 +247,3 @@ The release candidate is 0.191.0. Only the owner's phase-5/04 (docs/launch/RELEA
 - Picked by range and by a still grid (one per field); the full gallery stays below unchanged.
 - Next step will use: phase-190/03 gate (0.191.0, release candidate).
 - Open/Left: confirm Pages built the media for the newest scenes (dns, neural-net, binary-count …) so the first-screen posters load.
-
-### phase-190/01-release-check — done (fc6dce8)
-- What exists: bench/PACK.md from a fresh tarball (73 files, 166.0 KB, 10/10 checks); docs/launch/RELEASE.md (owner checklist: before, publish, one tag, social preview, where each launch text goes, agent follow-up).
-- Found and fixed: GitHub CI red since 2026-12-17 (ffmpeg-less test job) and Pages failing since dns (WebP budget) and cancelled by every next push (cancel-in-progress now false). Media checked locally for the 9 newest scenes (all WebP under 1.5 MB).
-- Decision: one release tag recommended, not one per past version (owner's call). Routine: after pushing, check the GitHub `ci` run too.
-- Next step will use: README top, docs/launch/*.md, tools/readme-numbers.mjs. Left: confirm Pages green and media online after this push.

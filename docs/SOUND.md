@@ -39,7 +39,7 @@ for every hit, for example click -9.4 → -24.0 dB, snare -8.7 → -25.3 dB (the
 onset, against the hit). The fifth explainer scene, [explain-attacks](gallery/explain-attacks.svg), draws
 both from the coded data.
 
-**Loudness** ([bench/LOUDNESS.md](../bench/LOUDNESS.md)): across the gallery, voices play at -19.5 to -18.9 dBFS (spread 0.7 dB);
+**Loudness** ([bench/LOUDNESS.md](../bench/LOUDNESS.md)): across the gallery, voices play at -19.6 to -18.9 dBFS (spread 0.8 dB);
 a voice whose peaks would clip at that level has them brought down over about a millisecond first, which costs
 no band error ([bench/VOICE-PEAKS.md](../bench/VOICE-PEAKS.md)). Effects and music sit under the voice in every
 scene that has one.

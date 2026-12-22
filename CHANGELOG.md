@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Playground voices: a scene opened from a share link keeps the recorded voices (it never did: the voice name was not set, so the browser read every line). A new or changed `say` line is named under the editor and striped in the voice lane, and "One voice for all lines" lets the browser read the whole scene so the speaker does not change. A slow older build no longer replaces a newer one.
+- bench/LOUDNESS.md measured again over all 47 gallery scenes: voices within 0.8 dB.
 
 ## 0.191.0 — 2026-12-20 (Ready to launch; release candidate)
 - README: the first screen leads with six scenes, one each from science, AI, computing, economics, sound and agent editing, and a two-line start; the launch texts lead with the same six (a test keeps them in step).
